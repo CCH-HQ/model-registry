@@ -1,0 +1,87 @@
+{
+  "name": "Ink Preview",
+  "publisher": "org:cartesia/cartesia",
+  "family": "family:cartesia/ink",
+  "revision": "1",
+  "release": {
+    "date": "2026-11-17",
+    "source": "source:cartesia/docs-stt-latest",
+    "sourceKind": "api_docs"
+  },
+  "description": {
+    "zh-CN": "Ink Preview 是 Cartesia 推出的下一代多语种实时流式语音识别预览模型，通过 wss://api.cartesia.ai/stt/turns/websocket 接口以 ink-preview 标识调用。该模型将实时流式识别与语义话轮检测能力从 Ink-2 的 5 种语言扩展至 44 种语言，支持句中自然语码切换、最多 6 个可在流传输期间动态更新的语种提示、0 至 1 置信度排序的检测语种输出、词级时间戳以及最多 500 条共 5,000 字符关键词提示，面向多语种全球语音智能体。",
+    "en": "Ink Preview is Cartesia's preview-stage multilingual real-time streaming speech-to-text model invoked as ink-preview on the wss://api.cartesia.ai/stt/turns/websocket endpoint. Expanding Cartesia's semantic turn-detection architecture from 5 languages on Ink-2 to 44 languages with mid-sentence code-switching, it returns ranked detected-language confidence scores from 0 to 1, supports up to 6 mid-stream updatable language hints, emits word-level start and end timestamps, and accepts up to 500 keyterms (5,000 characters total) changeable mid-session without dropping connections for global voice agents."
+  },
+  "tasks": [
+    "asr",
+    "realtime"
+  ],
+  "positioning": [
+    "fast"
+  ],
+  "stage": "preview",
+  "architecture": {
+    "kind": "proprietary",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "text",
+      "structured-data"
+    ]
+  },
+  "features": {
+    "streaming": true,
+    "word_timestamps": true,
+    "language_detection": true,
+    "keyterm_prompting": true
+  },
+  "docsUrl": "https://docs.cartesia.ai/build-with-cartesia/stt/latest",
+  "tags": [
+    "asr",
+    "stt",
+    "streaming",
+    "preview",
+    "multilingual",
+    "code-switching"
+  ],
+  "sources": [
+    "source:cartesia/docs-stt-latest",
+    "source:cartesia/docs-stt-languages",
+    "source:cartesia/docs-stt-turns",
+    "source:cartesia/docs-api-stt-turns"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:ee8a6810282bdcf54eb90108c2ebafcf6e1f889645f6ad0936d77ba27bbb6598",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:ee8a6810282bdcf54eb90108c2ebafcf6e1f889645f6ad0936d77ba27bbb6598",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

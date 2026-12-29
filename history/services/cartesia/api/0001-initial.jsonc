@@ -1,0 +1,160 @@
+{
+  "changeId": "0001-initial",
+  "subject": "service:cartesia/cartesia-api/api",
+  "subjectPath": "providers/cartesia/cartesia-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial Cartesia Voice AI API service record covering TTS Bytes/SSE/WebSocket, STT Auto/Manual WebSocket & Batch, and Managed Agents endpoints.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Cartesia Voice AI API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:cartesia/cartesia-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:cartesia/cartesia"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:cartesia/cartesia"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:cartesia/cartesia"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "cartesia-rest",
+        "cartesia-ws",
+        "cartesia-sse"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.cartesia.ai/tts/bytes",
+          "protocol": "cartesia-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Synchronous TTS REST bytes endpoint returning complete WAV/MP3/PCM audio."
+        },
+        {
+          "url": "https://api.cartesia.ai/tts/sse",
+          "protocol": "cartesia-sse",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Server-Sent Events streaming TTS endpoint for progressive HTTP audio chunks."
+        },
+        {
+          "url": "https://api.cartesia.ai/tts/websocket",
+          "protocol": "cartesia-ws",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Low-latency bidirectional TTS WebSocket endpoint accessed via wss://api.cartesia.ai/tts/websocket with context continuations and word timestamps."
+        },
+        {
+          "url": "https://api.cartesia.ai/stt/turns/websocket",
+          "protocol": "cartesia-ws",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Realtime STT WebSocket endpoint with automatic semantic turn detection accessed via wss://api.cartesia.ai/stt/turns/websocket (ink-2 and ink-preview)."
+        },
+        {
+          "url": "https://api.cartesia.ai/stt/websocket",
+          "protocol": "cartesia-ws",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Realtime STT manual-finalize WebSocket endpoint accessed via wss://api.cartesia.ai/stt/websocket (ink-whisper); batch file REST transcription is served at POST https://api.cartesia.ai/stt."
+        },
+        {
+          "url": "https://api.cartesia.ai/agents",
+          "protocol": "cartesia-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Cartesia Managed Agents REST and WebSocket session orchestration API."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "global",
+        "US",
+        "EU",
+        "APAC"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:cartesia/docs-api-tts-bytes",
+        "source:cartesia/docs-api-tts-ws",
+        "source:cartesia/docs-api-tts-sse",
+        "source:cartesia/docs-api-stt-turns",
+        "source:cartesia/docs-api-stt-ws",
+        "source:cartesia/docs-api-agents",
+        "source:cartesia/docs-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "USD tax-exclusive credit-backed billing (1 credit/char Sonic TTS, 3 credits/sec Ink-2 & Ink Preview, 1 credit/sec Ink-Whisper realtime / 1 credit per 2 sec batch) plus per-minute Managed Agents metering ($0.06/min list, +$0.014/min Cartesia telephony)."
+    }
+  ],
+  "sources": [
+    "source:cartesia/docs-api-tts-bytes",
+    "source:cartesia/docs-api-tts-ws",
+    "source:cartesia/docs-api-tts-sse",
+    "source:cartesia/docs-api-stt-turns",
+    "source:cartesia/docs-api-stt-ws",
+    "source:cartesia/docs-api-agents",
+    "source:cartesia/docs-pricing"
+  ]
+}

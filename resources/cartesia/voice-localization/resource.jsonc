@@ -1,0 +1,62 @@
+{
+  "name": "Cartesia Voice Localization & Accents",
+  "owner": "provider:cartesia/cartesia-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Cartesia 音色跨语种本地化与口音扩展服务，允许为现有或克隆音色添加目标语言与区域口音，按每次新增目标口音消耗 225 积分从订阅套餐额度或超额按量费率中扣除。",
+    "en": "Cartesia Voice Localization and Add Voice Accents service enabling existing and cloned voices to speak additional target languages and regional accents, metered at 225 credits per added voice accent from plan credit allowances or opt-in overages."
+  },
+  "meter": "225 credits per added voice accent",
+  "invocationModes": [
+    "rest_api"
+  ],
+  "applicableModels": [
+    "model:cartesia/sonic-3.6",
+    "model:cartesia/sonic-3.5",
+    "model:cartesia/sonic-3"
+  ],
+  "applicableServices": [
+    "service:cartesia/cartesia-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:cartesia/docs-pricing",
+      "sources": [
+        "source:cartesia/pricing",
+        "source:cartesia/blog-multilingual-voices"
+      ],
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "tts": {
+          "price": "0.014625",
+          "unit": "per_request",
+          "note": "225 credits per added accent at Pro opt-in overage ($65/1M credits = $0.014625 per accent)."
+        }
+      },
+      "rateTables": {
+        "pro_included_per_accent_usd": {
+          "tts": "0.01125"
+        },
+        "startup_overage_per_accent_usd": {
+          "tts": "0.010125"
+        },
+        "startup_included_per_accent_usd": {
+          "tts": "0.00882"
+        },
+        "scale_overage_per_accent_usd": {
+          "tts": "0.00855"
+        },
+        "scale_included_per_accent_usd": {
+          "tts": "0.008409375"
+        }
+      },
+      "notes": "Metered at exactly 225 credits per added voice accent across Pro, Startup, and Scale credit rates."
+    }
+  },
+  "sources": [
+    "source:cartesia/docs-pricing",
+    "source:cartesia/pricing",
+    "source:cartesia/blog-multilingual-voices"
+  ]
+}

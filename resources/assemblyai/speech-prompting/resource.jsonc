@@ -1,0 +1,44 @@
+{
+  "name": "AssemblyAI Speech Prompting & Keyterms Add-on",
+  "owner": "provider:assemblyai/assemblyai-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "AssemblyAI 语音识别指令提示（Prompting）与预录关键词提示（Keyterms Prompting）附加计费项，允许开发者通过自然语言指令或最多 1,000 条专业词汇列表引导转写格式与术语识别，在基础语音识别费率之外按处理音频小时数独立计量。",
+    "en": "AssemblyAI Speech Prompting and Pre-recorded Keyterms Prompting add-on enabling custom natural-language transcription instructions and domain vocabulary lists, metered per audio hour on top of base STT rates (keyterms prompting is included at no extra charge on streaming, Sync, and Universal-2)."
+  },
+  "meter": "Processed audio duration with custom prompting or paid pre-recorded keyterms enabled (per hour, billed per second)",
+  "invocationModes": [
+    "request_parameter"
+  ],
+  "applicableModels": [
+    "model:assemblyai/assemblyai-stt-3-7",
+    "model:assemblyai/assemblyai-stt-3-7-realtime",
+    "model:assemblyai/assemblyai-stt-3-7-realtime-agent",
+    "model:assemblyai/universal-3-6-pro"
+  ],
+  "applicableServices": [
+    "service:assemblyai/assemblyai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:assemblyai/pricing",
+      "sources": [
+        "source:assemblyai/docs-models"
+      ],
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.05",
+          "unit": "per_hour",
+          "note": "Prompting add-on (+$0.05/hr on pre-recorded STT-3.7, streaming STT-3.7 models, and Sync API) and pre-recorded Keyterms Prompting (+$0.05/hr on STT-3.7; included free on Universal-2, Streaming, and Sync)."
+        }
+      },
+      "notes": "Billed per second at $0.05/hour when enabled. Keyterms Prompting is included at $0 on Universal-2, STT-3.7-Realtime, STT-3.7-Realtime-Agent, and Sync API."
+    }
+  },
+  "sources": [
+    "source:assemblyai/pricing",
+    "source:assemblyai/docs-models"
+  ]
+}

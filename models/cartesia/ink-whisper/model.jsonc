@@ -1,0 +1,86 @@
+{
+  "name": "Ink-Whisper",
+  "publisher": "org:cartesia/cartesia",
+  "family": "family:cartesia/ink",
+  "revision": "1",
+  "release": {
+    "date": "2025-06-10",
+    "source": "source:cartesia/blog-ink-whisper",
+    "sourceKind": "official_blog"
+  },
+  "description": {
+    "zh-CN": "Ink-Whisper 是 Cartesia Ink 系列的首发语音识别模型，基于 Whisper 架构针对真实电话与对话场景进行动态分块与低延迟优化，同时支持手动控制 finalize 的实时 WebSocket 接口（wss://api.cartesia.ai/stt/websocket）以及批量文件 REST 接口（POST /stt）。该模型覆盖 99 种语言，提供词级时间戳与噪声通话鲁棒性，适合需要广语种覆盖或自主控制外部端点切分的流式与离线转写流程。",
+    "en": "Ink-Whisper is the debut model in Cartesia's Ink speech-to-text family, adapting the Whisper architecture with dynamic chunking for low-latency telephony, background-noise resilience, and real-world conversational audio. Supporting 99 languages with word-level timestamps, it operates over both the manual-finalize realtime WebSocket endpoint (wss://api.cartesia.ai/stt/websocket) and the batch REST file transcription endpoint (POST /stt). Unlike Ink-2 and Ink Preview, it omits built-in semantic turn detection, making it tailored to 99-language batch transcription and pipelines using custom external endpointing."
+  },
+  "tasks": [
+    "asr",
+    "realtime"
+  ],
+  "positioning": [
+    "workhorse"
+  ],
+  "stage": "ga",
+  "architecture": {
+    "kind": "proprietary",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "text",
+      "structured-data"
+    ]
+  },
+  "features": {
+    "streaming": true,
+    "batch_api": true,
+    "word_timestamps": true,
+    "language_detection": true
+  },
+  "docsUrl": "https://docs.cartesia.ai/build-with-cartesia/stt/latest",
+  "tags": [
+    "asr",
+    "stt",
+    "streaming",
+    "batch",
+    "whisper-derived",
+    "multilingual"
+  ],
+  "sources": [
+    "source:cartesia/blog-ink-whisper",
+    "source:cartesia/docs-stt-latest",
+    "source:cartesia/docs-api-stt-ws"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:c5c67b40c2d8e158ca7bc7d3c40c9826626cfcb9217b50ea61cdf248150260d3",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:c5c67b40c2d8e158ca7bc7d3c40c9826626cfcb9217b50ea61cdf248150260d3",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

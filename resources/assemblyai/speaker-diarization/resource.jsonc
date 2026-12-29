@@ -1,0 +1,55 @@
+{
+  "name": "AssemblyAI Speaker Diarization & Identification",
+  "owner": "provider:assemblyai/assemblyai-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "AssemblyAI 说话人分离（Speaker Diarization）与说话人身份识别（Speaker Identification）附加服务，用于在会议、电话与访谈录音中按话轮标注不同发言者标签或识别姓名角色，预录与流式场景按独立小时费率计量。",
+    "en": "AssemblyAI Speaker Diarization and Speaker Identification add-ons labeling individual speakers or inferring speaker names and roles across pre-recorded and streaming audio, billed per processed audio hour on top of base STT rates."
+  },
+  "meter": "Processed audio duration with speaker diarization or speaker identification enabled (per hour, billed per second)",
+  "invocationModes": [
+    "request_parameter"
+  ],
+  "applicableModels": [
+    "model:assemblyai/assemblyai-stt-3-7",
+    "model:assemblyai/universal-2",
+    "model:assemblyai/assemblyai-stt-3-7-realtime",
+    "model:assemblyai/assemblyai-stt-3-7-realtime-agent"
+  ],
+  "applicableServices": [
+    "service:assemblyai/assemblyai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:assemblyai/pricing",
+      "sources": [
+        "source:assemblyai/docs-models"
+      ],
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.02",
+          "unit": "per_hour",
+          "note": "Pre-recorded Speaker Diarization (+$0.02/hr on STT-3.7 and Universal-2)."
+        }
+      },
+      "rateTables": {
+        "streaming_diarization_per_hour_usd": {
+          "transcription": "0.12"
+        },
+        "speaker_identification_low_effort_per_hour_usd": {
+          "transcription": "0.02"
+        },
+        "speaker_identification_medium_effort_per_hour_usd": {
+          "transcription": "0.10"
+        }
+      },
+      "notes": "Pre-recorded Speaker Diarization: $0.02/hr; Streaming Speaker Diarization: $0.12/hr; Speaker Identification: $0.02/hr (Low effort default) or $0.10/hr (Medium effort)."
+    }
+  },
+  "sources": [
+    "source:assemblyai/pricing",
+    "source:assemblyai/docs-models"
+  ]
+}

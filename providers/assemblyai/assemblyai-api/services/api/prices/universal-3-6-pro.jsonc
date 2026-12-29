@@ -1,0 +1,78 @@
+{
+  "offer": "universal-3-6-pro",
+  "service": "service:assemblyai/assemblyai-api/api",
+  "target": "model:assemblyai/universal-3-6-pro",
+  "seller": "org:assemblyai/assemblyai",
+  "billingEntity": "org:assemblyai/assemblyai",
+  "callIds": [
+    "universal-3-6-pro"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "pay_as_you_go",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "coverage": "complete",
+  "serviceMode": "standard",
+  "unit": "per_hour",
+  "quotes": {
+    "USD": {
+      "source": "source:assemblyai/pricing",
+      "sources": [
+        "source:assemblyai/billing-and-pricing",
+        "source:assemblyai/docs-sync-quickstart"
+      ],
+      "coverage": "complete",
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.30",
+          "unit": "per_hour",
+          "note": "Sync API base rate ($0.30/hour, billed per second of audio; reduced from $0.45/hr effective 2026-10-01). Keyterms prompting and conversation context are included; custom prompting adds $0.05/hr. See rules for Realtime Streaming ($0.45/hr) and Dictation API ($0.62/hr)."
+        }
+      },
+      "notes": "Tax-exclusive USD pay-as-you-go rates across global, US, and EU endpoints: Sync API $0.30/hour (audio duration; keyterms and conversation context included), Universal-3.6 Pro Realtime streaming $0.45/hour (session duration), and Dictation API $0.62/hour (all-inclusive with cleanup and rewrite).",
+      "rules": {
+        "streaming-realtime": {
+          "kind": "service_tier",
+          "tier": "streaming",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.45"
+          },
+          "note": "Universal-3.6 Pro Realtime WebSocket streaming mode ($0.45/hour, billed per second of open WebSocket session duration)."
+        },
+        "dictation-api": {
+          "kind": "service_tier",
+          "tier": "dictation",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.62"
+          },
+          "note": "Dictation API all-inclusive rate ($0.62/hour, including transcription, dictation cleanup, transcript rewriting, keyterms prompting, and STT prompting)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "streaming-realtime",
+            "dictation-api"
+          ]
+        }
+      ]
+    }
+  }
+}

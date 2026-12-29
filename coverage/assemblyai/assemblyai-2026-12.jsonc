@@ -1,0 +1,142 @@
+{
+  "lab": "org:assemblyai/assemblyai",
+  "group": "vertical",
+  "baselineDate": "2026-12-30",
+  "catalogRevision": "2026-12-30",
+  "scope": {
+    "includeRetired": false,
+    "includeOpenWeightsOnly": false,
+    "includePreview": true,
+    "regions": [
+      "global",
+      "US",
+      "EU"
+    ],
+    "notes": "Covers all 7 active first-party AssemblyAI speech-to-text and text-to-speech models published on assemblyai.com/docs/getting-started/models and assemblyai.com/pricing as of 2026-12-30. Legacy routing aliases (universal-3-pro, universal-3-5-pro, universal-streaming, best, nano, slam-1) and third-party LLM Gateway pass-through models are explicitly classified outside active first-party coverage."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://www.assemblyai.com/docs/getting-started/models",
+      "kind": "models_docs",
+      "label": "AssemblyAI Models Documentation",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://www.assemblyai.com/pricing",
+      "kind": "pricing_page",
+      "label": "AssemblyAI Official Pricing Page",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://www.assemblyai.com/changelog",
+      "kind": "release_notes",
+      "label": "AssemblyAI API Changelog",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://www.assemblyai.com/docs/getting-started/model-versions-and-deprecations",
+      "kind": "models_docs",
+      "label": "AssemblyAI Speech Model Versions and Deprecations",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "AssemblyAI-STT-3.7",
+      "callId": "assemblyai-stt-3-7",
+      "modelRef": "model:assemblyai/assemblyai-stt-3-7",
+      "status": "covered"
+    },
+    {
+      "officialName": "AssemblyAI-STT-3.7-Realtime",
+      "callId": "assemblyai-stt-3-7-realtime",
+      "modelRef": "model:assemblyai/assemblyai-stt-3-7-realtime",
+      "status": "covered"
+    },
+    {
+      "officialName": "AssemblyAI-STT-3.7-Realtime-Agent",
+      "callId": "assemblyai-stt-3-7-realtime-agent",
+      "modelRef": "model:assemblyai/assemblyai-stt-3-7-realtime-agent",
+      "status": "covered"
+    },
+    {
+      "officialName": "Universal-3.6 Pro",
+      "callId": "universal-3-6-pro",
+      "modelRef": "model:assemblyai/universal-3-6-pro",
+      "status": "covered"
+    },
+    {
+      "officialName": "Universal-2",
+      "callId": "universal-2",
+      "modelRef": "model:assemblyai/universal-2",
+      "status": "covered"
+    },
+    {
+      "officialName": "AssemblyAI-TTS-1.1",
+      "callId": "assemblyai-tts-1-1",
+      "modelRef": "model:assemblyai/assemblyai-tts-1-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "AssemblyAI-TTS-1",
+      "callId": "assemblyai-tts-1",
+      "modelRef": "model:assemblyai/assemblyai-tts-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "Universal-3.5 Pro / Universal-3 Pro",
+      "callId": "universal-3-pro",
+      "status": "excluded",
+      "reason": "Superseded generation per model-versions-and-deprecations; requests route automatically to AssemblyAI-STT-3.7 / Universal-3.6 Pro."
+    },
+    {
+      "officialName": "Universal-Streaming / Best / Nano / Slam-1",
+      "callId": "universal-streaming-english",
+      "status": "excluded",
+      "reason": "Legacy tier aliases and deprecated speech models superseded by the AssemblyAI-STT-3.7 family and Universal-2."
+    },
+    {
+      "officialName": "AssemblyAI Voice Agent API",
+      "status": "excluded",
+      "reason": "Orchestration service deprecated on 2026-10-28 and scheduled for retirement on 2027-02-01 per AssemblyAI changelog."
+    },
+    {
+      "officialName": "AssemblyAI LLM Gateway (Third-Party Models)",
+      "status": "excluded",
+      "reason": "Pass-through gateway serving third-party LLMs (OpenAI, Anthropic, Google, etc.) rather than first-party AssemblyAI models."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "Pre-recorded STT (AssemblyAI-STT-3.7 & Universal-2, per_hour)",
+      "serviceRef": "service:assemblyai/assemblyai-api/api",
+      "status": "covered"
+    },
+    {
+      "unit": "Streaming STT (AssemblyAI-STT-3.7-Realtime & Realtime-Agent, per_hour)",
+      "serviceRef": "service:assemblyai/assemblyai-api/api",
+      "status": "covered"
+    },
+    {
+      "unit": "Sync STT & Dictation Speech (Universal-3.6 Pro, per_hour)",
+      "serviceRef": "service:assemblyai/assemblyai-api/api",
+      "status": "covered"
+    },
+    {
+      "unit": "Streaming & HTTP TTS (AssemblyAI-TTS-1.1 & TTS-1, per_M_characters)",
+      "serviceRef": "service:assemblyai/assemblyai-api/api",
+      "status": "covered"
+    },
+    {
+      "unit": "STT Add-ons, Speech Understanding & Safety Redaction (per_hour)",
+      "serviceRef": "service:assemblyai/assemblyai-api/api",
+      "status": "covered"
+    },
+    {
+      "unit": "Enterprise Volume Discounts & Self-Hosted Docker/SageMaker",
+      "serviceRef": "service:assemblyai/assemblyai-api/api",
+      "status": "inquiry_only",
+      "reason": "Custom enterprise contracts and self-hosted deployments require contacting AssemblyAI sales."
+    }
+  ]
+}

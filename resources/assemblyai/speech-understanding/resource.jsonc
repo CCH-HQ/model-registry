@@ -1,0 +1,68 @@
+{
+  "name": "AssemblyAI Speech Understanding Add-ons",
+  "owner": "provider:assemblyai/assemblyai-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "AssemblyAI 预录语音理解分析附加功能集合，在转写任务基础上按处理音频小时数叠加计费，涵盖翻译、自定义格式规范化、命名实体识别、情感分析、关键词短语抽取、IAB 主题分类以及自动章节摘要。",
+    "en": "AssemblyAI Speech Understanding pre-recorded analytics add-ons layered over transcription jobs and billed per processed audio hour, covering translation, custom formatting, entity detection, sentiment analysis, key phrases, IAB topic detection, and auto-chapter summarization."
+  },
+  "meter": "Processed audio duration per enabled Speech Understanding add-on (per hour, billed per second)",
+  "invocationModes": [
+    "request_parameter"
+  ],
+  "applicableModels": [
+    "model:assemblyai/assemblyai-stt-3-7",
+    "model:assemblyai/universal-2"
+  ],
+  "applicableServices": [
+    "service:assemblyai/assemblyai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:assemblyai/pricing",
+      "sources": [
+        "source:assemblyai/docs-models"
+      ],
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.06",
+          "unit": "per_hour",
+          "note": "Translation add-on base rate ($0.06/hr); see rateTables for all Speech Understanding modules."
+        }
+      },
+      "rateTables": {
+        "key_phrases_per_hour_usd": {
+          "transcription": "0.01"
+        },
+        "sentiment_analysis_per_hour_usd": {
+          "transcription": "0.02"
+        },
+        "summarization_low_effort_per_hour_usd": {
+          "transcription": "0.02"
+        },
+        "custom_formatting_per_hour_usd": {
+          "transcription": "0.03"
+        },
+        "translation_per_hour_usd": {
+          "transcription": "0.06"
+        },
+        "summarization_medium_effort_per_hour_usd": {
+          "transcription": "0.07"
+        },
+        "entity_detection_per_hour_usd": {
+          "transcription": "0.08"
+        },
+        "topic_detection_iab_per_hour_usd": {
+          "transcription": "0.15"
+        }
+      },
+      "notes": "Each enabled module is billed independently per audio hour: Key Phrases $0.01, Sentiment $0.02, Summarization/Auto Chapters $0.02 (Low) / $0.07 (Medium), Custom Formatting $0.03, Translation $0.06, Entity Detection $0.08, Topic Detection (IAB) $0.15."
+    }
+  },
+  "sources": [
+    "source:assemblyai/pricing",
+    "source:assemblyai/docs-models"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "AssemblyAI Safety & PII Redaction Add-ons",
+  "owner": "provider:assemblyai/assemblyai-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "AssemblyAI 合规安全与个人敏感信息脱敏附加服务，涵盖预录与流式文本 PII 脱敏、音频 PII 消音脱敏、敏感内容审核以及粗俗词过滤，按开启功能的处理音频小时数独立计量。",
+    "en": "AssemblyAI compliance, safety, and PII redaction add-ons providing pre-recorded and streaming PII text redaction, PII audio redaction, content moderation, and profanity filtering, billed independently per processed audio hour."
+  },
+  "meter": "Processed audio duration per enabled safety or redaction add-on (per hour, billed per second)",
+  "invocationModes": [
+    "request_parameter"
+  ],
+  "applicableModels": [
+    "model:assemblyai/assemblyai-stt-3-7",
+    "model:assemblyai/universal-2",
+    "model:assemblyai/assemblyai-stt-3-7-realtime",
+    "model:assemblyai/assemblyai-stt-3-7-realtime-agent"
+  ],
+  "applicableServices": [
+    "service:assemblyai/assemblyai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:assemblyai/pricing",
+      "sources": [
+        "source:assemblyai/docs-models"
+      ],
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.08",
+          "unit": "per_hour",
+          "note": "Pre-recorded PII Text Redaction ($0.08/hr); see rateTables for streaming PII redaction, audio redaction, content moderation, and profanity filtering."
+        }
+      },
+      "rateTables": {
+        "profanity_filtering_per_hour_usd": {
+          "transcription": "0.01"
+        },
+        "pii_audio_redaction_per_hour_usd": {
+          "transcription": "0.05"
+        },
+        "pii_text_redaction_prerecorded_per_hour_usd": {
+          "transcription": "0.08"
+        },
+        "pii_text_redaction_streaming_per_hour_usd": {
+          "transcription": "0.12"
+        },
+        "content_moderation_per_hour_usd": {
+          "transcription": "0.15"
+        }
+      },
+      "notes": "Profanity Filtering $0.01/hr, PII Audio Redaction $0.05/hr, Pre-recorded PII Text Redaction $0.08/hr, Streaming PII Text Redaction $0.12/hr, Content Moderation $0.15/hr."
+    }
+  },
+  "sources": [
+    "source:assemblyai/pricing",
+    "source:assemblyai/docs-models"
+  ]
+}

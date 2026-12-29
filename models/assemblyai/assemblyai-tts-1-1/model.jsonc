@@ -1,0 +1,92 @@
+{
+  "name": "AssemblyAI-TTS-1.1",
+  "publisher": "org:assemblyai/assemblyai",
+  "family": "family:assemblyai/assemblyai-tts",
+  "revision": "1",
+  "release": {
+    "date": "2026-12-09",
+    "source": "source:assemblyai/blog-tts-1-1",
+    "sourceKind": "official_blog"
+  },
+  "description": {
+    "zh-CN": "AssemblyAI-TTS-1.1 是 AssemblyAI 的默认流式与 HTTP 文本转语音模型，原生支持涵盖英语、中文普通话、粤语、日语、韩语、阿拉伯语、印地语及欧洲主要语种在内的 25 种语言。相较前代 AssemblyAI-TTS-1，该模型新增 19 种语言并为每段合成音频默认嵌入内容水印，提供单次最多 2,000 字符输入、最长 3,600 秒 WebSocket 会话、词级边界时间戳、对话打断取消、按美国与欧盟数据区隔离的克隆音色及 OpenAI 兼容语音合成路径。",
+    "en": "AssemblyAI-TTS-1.1 is AssemblyAI's default streaming and HTTP text-to-speech model supporting 25 languages across WebSocket, REST, and OpenAI-compatible POST /audio/speech endpoints in dedicated US (AWS us-east-1) and EU (AWS eu-north-1) data zones. Expanding from the 6 languages of AssemblyAI-TTS-1, it adds 19 languages and embeds audio watermarking on every synthesized clip. Sessions support up to 2,000 Unicode code points per Generate call, 3,600-second default WebSocket lifetimes, word-boundary timestamps, barge-in cancellation, and zone-scoped voice cloning for real-time voice agents."
+  },
+  "tasks": [
+    "tts",
+    "realtime"
+  ],
+  "positioning": [
+    "flagship"
+  ],
+  "stage": "ga",
+  "architecture": {
+    "kind": "proprietary",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "audio"
+    ]
+  },
+  "features": {
+    "streaming": true,
+    "word_timestamps": true,
+    "voice_cloning": true,
+    "watermarking": true
+  },
+  "docsUrl": "https://www.assemblyai.com/docs/tts/getting-started/select-the-model",
+  "tags": [
+    "tts",
+    "streaming",
+    "voice-agent",
+    "watermarked",
+    "multilingual"
+  ],
+  "sources": [
+    "source:assemblyai/blog-tts-1-1",
+    "source:assemblyai/changelog",
+    "source:assemblyai/docs-tts-select",
+    "source:assemblyai/docs-tts-endpoints",
+    "source:assemblyai/docs-tts-openai",
+    "source:assemblyai/docs-tts-limits"
+  ],
+  "limits": {
+    "maxDurationSeconds": "3600"
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:0b271382130458b6df26fc20c745846a8fff38f2bf7b9a8976a5e2b9c120ac1c",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:0b271382130458b6df26fc20c745846a8fff38f2bf7b9a8976a5e2b9c120ac1c",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

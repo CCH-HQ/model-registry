@@ -1,0 +1,88 @@
+{
+  "name": "AssemblyAI-TTS-1",
+  "publisher": "org:assemblyai/assemblyai",
+  "family": "family:assemblyai/assemblyai-tts",
+  "revision": "1",
+  "release": {
+    "date": "2026-10-28",
+    "source": "source:assemblyai/changelog",
+    "sourceKind": "api_changelog"
+  },
+  "description": {
+    "zh-CN": "AssemblyAI-TTS-1 是 AssemblyAI 推出的初代通用流式与 HTTP 文本转语音模型，需在请求参数中显式指定 model_id 为 assemblyai-tts-1 调用。该模型支持英语、西班牙语、德语、法语、意大利语和葡萄牙语 6 种语言，与继任版本共享美国与欧盟双数据区架构、WebSocket 实时流式输出、HTTP 合成与 OpenAI 兼容接口、词级边界时间戳、单次 2,000 字符上限、最长 3,600 秒会话以及对话打断控制能力，用于既有集成兼容运行。",
+    "en": "AssemblyAI-TTS-1 is AssemblyAI's first-generation streaming and HTTP text-to-speech model, selectable explicitly via the model_id parameter after AssemblyAI-TTS-1.1 became the default. Supporting 6 languages (English, Spanish, German, French, Italian, and Portuguese), it runs across both US and EU data zones over WebSocket, HTTP REST, and the OpenAI-compatible POST /audio/speech route. It shares the same 2,000-code-point per-Generate limit, 3,600-second default session duration, word-boundary timestamps, barge-in controls, and zone-scoped voice cloning for existing production deployments."
+  },
+  "tasks": [
+    "tts",
+    "realtime"
+  ],
+  "positioning": [
+    "workhorse"
+  ],
+  "stage": "ga",
+  "architecture": {
+    "kind": "proprietary",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "audio"
+    ]
+  },
+  "features": {
+    "streaming": true,
+    "word_timestamps": true,
+    "voice_cloning": true
+  },
+  "docsUrl": "https://www.assemblyai.com/docs/tts/getting-started/select-the-model",
+  "tags": [
+    "tts",
+    "streaming",
+    "voice-agent"
+  ],
+  "sources": [
+    "source:assemblyai/changelog",
+    "source:assemblyai/docs-models",
+    "source:assemblyai/docs-tts-select",
+    "source:assemblyai/docs-tts-endpoints",
+    "source:assemblyai/docs-tts-limits"
+  ],
+  "limits": {
+    "maxDurationSeconds": "3600"
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:8700a02ab59ee2eb19b1764d49d988eccdd65fcd01bb03aa35f935dd119fe05e",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:8700a02ab59ee2eb19b1764d49d988eccdd65fcd01bb03aa35f935dd119fe05e",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

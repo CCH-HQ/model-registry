@@ -1,0 +1,117 @@
+{
+  "offer": "ink-preview",
+  "service": "service:cartesia/cartesia-api/api",
+  "target": "model:cartesia/ink-preview",
+  "seller": "org:cartesia/cartesia",
+  "billingEntity": "org:cartesia/cartesia",
+  "callIds": [
+    "ink-preview"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "pro",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "coverage": "complete",
+  "serviceMode": "realtime",
+  "unit": "per_hour",
+  "quotes": {
+    "USD": {
+      "source": "source:cartesia/pricing",
+      "sources": [
+        "source:cartesia/docs-pricing",
+        "source:cartesia/docs-stt-latest"
+      ],
+      "coverage": "complete",
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.702",
+          "unit": "per_hour",
+          "note": "Metered at 3 credits per second of streamed audio including silence (10,800 credits/hour). Base rate reflects Pro ($5/mo) commercial opt-in overage ($65/1M credits = $0.702/hour); see service_tier rules for Pro/Startup/Scale included and overage tiers."
+        }
+      },
+      "rules": {
+        "pro-included": {
+          "kind": "service_tier",
+          "tier": "pro_included",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.54"
+          },
+          "note": "Pro plan ($5/month, 100K included credits -> $50/1M credits x 10,800 credits/hr at 3 credits/sec = $0.54/hour; STT concurrency 12)."
+        },
+        "startup-overage": {
+          "kind": "service_tier",
+          "tier": "startup_overage",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.486"
+          },
+          "note": "Startup plan ($49/month) opt-in overage ($45/1M credits x 10,800 credits/hr at 3 credits/sec = $0.486/hour; STT concurrency 20)."
+        },
+        "startup-included": {
+          "kind": "service_tier",
+          "tier": "startup_included",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.42336"
+          },
+          "note": "Startup plan ($49/month, 1.25M included credits -> $39.20/1M credits x 10,800 credits/hr at 3 credits/sec = $0.42336/hour; STT concurrency 20)."
+        },
+        "scale-overage": {
+          "kind": "service_tier",
+          "tier": "scale_overage",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.4104"
+          },
+          "note": "Scale plan ($299/month) opt-in overage ($38/1M credits x 10,800 credits/hr at 3 credits/sec = $0.4104/hour; STT concurrency 60)."
+        },
+        "scale-included": {
+          "kind": "service_tier",
+          "tier": "scale_included",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.40365"
+          },
+          "note": "Scale plan ($299/month, 8M included credits -> $37.375/1M credits x 10,800 credits/hr at 3 credits/sec = $0.40365/hour; STT concurrency 60)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "pro-included",
+            "startup-overage",
+            "startup-included",
+            "scale-overage",
+            "scale-included"
+          ]
+        }
+      ],
+      "notes": "Cartesia bills Ink-2 and Ink Preview at 3 credits per second (10,800 credits/hour, including silence) across credit-backed plans (Pro $0.54/hr incl. / $0.702/hr overage; Startup $0.42336/hr incl. / $0.486/hr overage; Scale $0.40365/hr incl. / $0.4104/hr overage; Free 20K non-commercial credits/month)."
+    }
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "changeId": "0001-initial",
+  "subject": "service:cartesia/cartesia-api/api#prices/ink-whisper",
+  "subjectPath": "providers/cartesia/cartesia-api/services/api/prices/ink-whisper.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial USD credit-derived tariff record for Ink-Whisper across Cartesia Pro, Startup, and Scale tiers.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "ink-whisper"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:cartesia/cartesia-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:cartesia/ink-whisper"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:cartesia/cartesia"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:cartesia/cartesia"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "ink-whisper"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/accountTier",
+      "newValue": "pro"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/serviceMode",
+      "newValue": "realtime"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_hour"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:cartesia/pricing",
+          "sources": [
+            "source:cartesia/docs-pricing",
+            "source:cartesia/docs-stt-latest"
+          ],
+          "coverage": "complete",
+          "unit": "per_hour",
+          "pricingStatus": "public",
+          "charges": {
+            "transcription": {
+              "price": "0.234",
+              "unit": "per_hour",
+              "note": "Realtime WebSocket (wss://api.cartesia.ai/stt/websocket) is metered at 1 credit per second of audio (3,600 credits/hour; Pro opt-in overage $65/1M credits = $0.234/hour). Batch REST (POST /stt) is 1 credit per 2 seconds (0.5x via batch-rest rule)."
+            }
+          },
+          "rules": {
+            "pro-included": {
+              "kind": "service_tier",
+              "tier": "pro_included",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.18"
+              },
+              "note": "Pro plan ($5/month, 100K included credits -> $50/1M credits x 3,600 credits/hr at 1 credit/sec = $0.18/hour; STT concurrency 12)."
+            },
+            "startup-overage": {
+              "kind": "service_tier",
+              "tier": "startup_overage",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.162"
+              },
+              "note": "Startup plan ($49/month) opt-in overage ($45/1M credits x 3,600 credits/hr at 1 credit/sec = $0.162/hour; STT concurrency 20)."
+            },
+            "startup-included": {
+              "kind": "service_tier",
+              "tier": "startup_included",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.14112"
+              },
+              "note": "Startup plan ($49/month, 1.25M included credits -> $39.20/1M credits x 3,600 credits/hr at 1 credit/sec = $0.14112/hour; STT concurrency 20)."
+            },
+            "scale-overage": {
+              "kind": "service_tier",
+              "tier": "scale_overage",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.1368"
+              },
+              "note": "Scale plan ($299/month) opt-in overage ($38/1M credits x 3,600 credits/hr at 1 credit/sec = $0.1368/hour; STT concurrency 60)."
+            },
+            "scale-included": {
+              "kind": "service_tier",
+              "tier": "scale_included",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.13455"
+              },
+              "note": "Scale plan ($299/month, 8M included credits -> $37.375/1M credits x 3,600 credits/hr at 1 credit/sec = $0.13455/hour; STT concurrency 60)."
+            },
+            "batch-rest": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "multiplier": "0.5",
+              "affects": [
+                "transcription"
+              ],
+              "note": "Batch file REST endpoint (POST /stt) bills at 1 credit per 2 seconds of audio (1,800 credits/hour = 0.5x realtime rate), stackable with any subscription tier."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "pro-included",
+                "startup-overage",
+                "startup-included",
+                "scale-overage",
+                "scale-included"
+              ],
+              "note": "Subscription credit tiers are mutually exclusive."
+            },
+            {
+              "kind": "stack",
+              "order": [
+                "pro-included",
+                "batch-rest"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "transcription"
+              ],
+              "note": "Batch REST 0.5x rate (1 credit per 2 seconds) stacks on top of the active subscription plan credit rate."
+            },
+            {
+              "kind": "stack",
+              "order": [
+                "startup-overage",
+                "batch-rest"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "transcription"
+              ],
+              "note": "Batch REST 0.5x rate (1 credit per 2 seconds) stacks on top of the active subscription plan credit rate."
+            },
+            {
+              "kind": "stack",
+              "order": [
+                "startup-included",
+                "batch-rest"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "transcription"
+              ],
+              "note": "Batch REST 0.5x rate (1 credit per 2 seconds) stacks on top of the active subscription plan credit rate."
+            },
+            {
+              "kind": "stack",
+              "order": [
+                "scale-overage",
+                "batch-rest"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "transcription"
+              ],
+              "note": "Batch REST 0.5x rate (1 credit per 2 seconds) stacks on top of the active subscription plan credit rate."
+            },
+            {
+              "kind": "stack",
+              "order": [
+                "scale-included",
+                "batch-rest"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "transcription"
+              ],
+              "note": "Batch REST 0.5x rate (1 credit per 2 seconds) stacks on top of the active subscription plan credit rate."
+            }
+          ],
+          "notes": "Cartesia bills Ink-Whisper at 1 credit per second (3,600 credits/hour) for realtime WebSocket streaming (Pro $0.18/hr incl. / $0.234/hr overage; Startup $0.14112/hr incl. / $0.162/hr overage; Scale $0.13455/hr incl. / $0.1368/hr overage) and 1 credit per 2 seconds (0.5x) for batch REST transcription (POST /stt)."
+        }
+      }
+    }
+  ],
+  "sources": [
+    "source:cartesia/pricing",
+    "source:cartesia/docs-pricing",
+    "source:cartesia/docs-stt-latest"
+  ]
+}

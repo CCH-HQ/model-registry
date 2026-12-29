@@ -1,0 +1,173 @@
+{
+  "changeId": "0001-initial",
+  "subject": "model:cartesia/ink-whisper",
+  "subjectPath": "models/cartesia/ink-whisper/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified model record for Ink-Whisper from official cartesia primary documentation.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Ink-Whisper"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:cartesia/cartesia"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:cartesia/ink"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "1"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-06-10",
+        "source": "source:cartesia/blog-ink-whisper",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Ink-Whisper 是 Cartesia Ink 系列的首发语音识别模型，基于 Whisper 架构针对真实电话与对话场景进行动态分块与低延迟优化，同时支持手动控制 finalize 的实时 WebSocket 接口（wss://api.cartesia.ai/stt/websocket）以及批量文件 REST 接口（POST /stt）。该模型覆盖 99 种语言，提供词级时间戳与噪声通话鲁棒性，适合需要广语种覆盖或自主控制外部端点切分的流式与离线转写流程。",
+        "en": "Ink-Whisper is the debut model in Cartesia's Ink speech-to-text family, adapting the Whisper architecture with dynamic chunking for low-latency telephony, background-noise resilience, and real-world conversational audio. Supporting 99 languages with word-level timestamps, it operates over both the manual-finalize realtime WebSocket endpoint (wss://api.cartesia.ai/stt/websocket) and the batch REST file transcription endpoint (POST /stt). Unlike Ink-2 and Ink Preview, it omits built-in semantic turn detection, making it tailored to 99-language batch transcription and pipelines using custom external endpointing."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "asr",
+        "realtime"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "proprietary",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text",
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": true,
+        "batch_api": true,
+        "word_timestamps": true,
+        "language_detection": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.cartesia.ai/build-with-cartesia/stt/latest"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "asr",
+        "stt",
+        "streaming",
+        "batch",
+        "whisper-derived",
+        "multilingual"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:cartesia/blog-ink-whisper",
+        "source:cartesia/docs-stt-latest",
+        "source:cartesia/docs-api-stt-ws"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:c5c67b40c2d8e158ca7bc7d3c40c9826626cfcb9217b50ea61cdf248150260d3",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:c5c67b40c2d8e158ca7bc7d3c40c9826626cfcb9217b50ea61cdf248150260d3",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    }
+  ],
+  "sources": [
+    "source:cartesia/blog-ink-whisper",
+    "source:cartesia/docs-stt-latest",
+    "source:cartesia/docs-api-stt-ws"
+  ]
+}

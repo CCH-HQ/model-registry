@@ -1,0 +1,60 @@
+{
+  "name": "Cartesia Audio Infill",
+  "owner": "provider:cartesia/cartesia-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Cartesia 音频局部修补（Audio Infill）编辑接口，用于在两段现有音频之间自然衔接生成插入语音，每次调用按 300 积分基础费加约 1 积分/字符从账户积分额度中计费。",
+    "en": "Cartesia Audio Infill editing capability generating seamless transitional speech between two existing audio segments, metered at a base charge of 300 credits per request plus roughly 1 credit per synthesized character."
+  },
+  "meter": "300 base credits per request plus ~1 credit per character",
+  "invocationModes": [
+    "rest_api"
+  ],
+  "applicableModels": [
+    "model:cartesia/sonic-3.6",
+    "model:cartesia/sonic-3.5",
+    "model:cartesia/sonic-3"
+  ],
+  "applicableServices": [
+    "service:cartesia/cartesia-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:cartesia/docs-pricing",
+      "sources": [
+        "source:cartesia/pricing"
+      ],
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "tts": {
+          "price": "0.0195",
+          "unit": "per_request",
+          "note": "300 base credits per infill request at Pro overage ($65/1M credits = $0.0195 base), plus ~1 credit per generated character."
+        }
+      },
+      "rateTables": {
+        "pro_included_base_per_request_usd": {
+          "tts": "0.015"
+        },
+        "startup_overage_base_per_request_usd": {
+          "tts": "0.0135"
+        },
+        "startup_included_base_per_request_usd": {
+          "tts": "0.01176"
+        },
+        "scale_overage_base_per_request_usd": {
+          "tts": "0.0114"
+        },
+        "scale_included_base_per_request_usd": {
+          "tts": "0.0112125"
+        }
+      },
+      "notes": "Base per-request fee is 300 credits (shown in USD across plan credit rates) plus ~1 credit per generated character billed at Sonic TTS character rates."
+    }
+  },
+  "sources": [
+    "source:cartesia/docs-pricing",
+    "source:cartesia/pricing"
+  ]
+}

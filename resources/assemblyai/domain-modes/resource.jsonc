@@ -1,0 +1,51 @@
+{
+  "name": "AssemblyAI Domain Modes & Voice Focus",
+  "owner": "provider:assemblyai/assemblyai-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "AssemblyAI 垂直领域转写增强与语音聚焦附加组件，包含面向英语、西班牙语、德语和法语临床医学术语的 Medical Mode、面向兽医诊疗的 Veterinary Mode（Beta）以及专供 AssemblyAI-STT-3.7-Realtime-Agent 使用的 Voice Focus 背景人声隔离功能。",
+    "en": "AssemblyAI specialized domain transcription and audio isolation add-ons including Medical Mode (clinical terminology in English, Spanish, German, and French), Veterinary Mode (beta), and Voice Focus background-speaker filtering exclusive to AssemblyAI-STT-3.7-Realtime-Agent."
+  },
+  "meter": "Processed audio duration with Medical Mode, Veterinary Mode, or Voice Focus enabled (per hour, billed per second)",
+  "invocationModes": [
+    "request_parameter"
+  ],
+  "applicableModels": [
+    "model:assemblyai/assemblyai-stt-3-7",
+    "model:assemblyai/universal-2",
+    "model:assemblyai/assemblyai-stt-3-7-realtime",
+    "model:assemblyai/assemblyai-stt-3-7-realtime-agent"
+  ],
+  "applicableServices": [
+    "service:assemblyai/assemblyai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:assemblyai/pricing",
+      "sources": [
+        "source:assemblyai/blog-medical-mode",
+        "source:assemblyai/docs-streaming-select"
+      ],
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.15",
+          "unit": "per_hour",
+          "note": "Medical Mode (domain='medical-v1') and Veterinary Mode (domain='veterinary-v1', beta): +$0.15/hour on pre-recorded and streaming STT."
+        }
+      },
+      "rateTables": {
+        "voice_focus_realtime_agent_per_hour_usd": {
+          "transcription": "0.10"
+        }
+      },
+      "notes": "Medical Mode and Veterinary Mode (beta): +$0.15/hr across pre-recorded and streaming STT. Voice Focus: +$0.10/hr on assemblyai-stt-3-7-realtime-agent only."
+    }
+  },
+  "sources": [
+    "source:assemblyai/pricing",
+    "source:assemblyai/blog-medical-mode",
+    "source:assemblyai/docs-streaming-select"
+  ]
+}

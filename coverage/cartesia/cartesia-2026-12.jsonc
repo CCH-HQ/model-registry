@@ -1,0 +1,134 @@
+{
+  "lab": "org:cartesia/cartesia",
+  "group": "vertical",
+  "baselineDate": "2026-12-30",
+  "catalogRevision": "2026-12-30",
+  "scope": {
+    "includeRetired": false,
+    "includeOpenWeightsOnly": false,
+    "includePreview": true,
+    "regions": [
+      "global",
+      "US",
+      "EU",
+      "APAC"
+    ],
+    "notes": "Covers all 6 active first-party Cartesia Sonic TTS and Ink STT models plus Managed Agents, Voice Localization, and Audio Infill resources as of 2026-12-30. Discontinued Sonic 1/2/Turbo models (sunsetted June 1 and October 20, 2026) are honestly marked retired_historical."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://docs.cartesia.ai/build-with-cartesia/tts-models/latest",
+      "kind": "models_docs",
+      "label": "Cartesia Sonic TTS Models Documentation",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.cartesia.ai/build-with-cartesia/stt/latest",
+      "kind": "models_docs",
+      "label": "Cartesia Ink STT Models Documentation",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://www.cartesia.ai/pricing",
+      "kind": "pricing_page",
+      "label": "Cartesia Official Pricing Page",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.cartesia.ai/pricing",
+      "kind": "pricing_page",
+      "label": "Cartesia Billing & Credits Documentation",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "Sonic-3.6",
+      "callId": "sonic-3.6",
+      "modelRef": "model:cartesia/sonic-3.6",
+      "status": "covered"
+    },
+    {
+      "officialName": "Sonic-3.5",
+      "callId": "sonic-3.5",
+      "modelRef": "model:cartesia/sonic-3.5",
+      "status": "covered"
+    },
+    {
+      "officialName": "Sonic-3",
+      "callId": "sonic-3",
+      "modelRef": "model:cartesia/sonic-3",
+      "status": "covered"
+    },
+    {
+      "officialName": "Ink-2",
+      "callId": "ink-2",
+      "modelRef": "model:cartesia/ink-2",
+      "status": "covered"
+    },
+    {
+      "officialName": "Ink Preview",
+      "callId": "ink-preview",
+      "modelRef": "model:cartesia/ink-preview",
+      "status": "covered"
+    },
+    {
+      "officialName": "Ink-Whisper",
+      "callId": "ink-whisper",
+      "modelRef": "model:cartesia/ink-whisper",
+      "status": "covered"
+    },
+    {
+      "officialName": "Sonic-2",
+      "callId": "sonic-2",
+      "status": "retired_historical",
+      "reason": "Discontinued after October 20, 2026 per Cartesia deprecation schedule; replaced by Sonic-3.6."
+    },
+    {
+      "officialName": "Sonic Turbo",
+      "callId": "sonic-turbo",
+      "status": "retired_historical",
+      "reason": "Discontinued after October 20, 2026 per Cartesia deprecation schedule; replaced by Sonic-3.6."
+    },
+    {
+      "officialName": "Sonic (v1) / Sonic English / Sonic Multilingual",
+      "callId": "sonic",
+      "status": "retired_historical",
+      "reason": "First-generation Sonic TTS models discontinued effective June 1, 2026 per Cartesia changelog."
+    },
+    {
+      "officialName": "sonic-3-latest",
+      "callId": "sonic-3-latest",
+      "status": "excluded",
+      "reason": "Legacy preview rolling alias superseded by sonic-preview and Sonic-3.6."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "Sonic TTS Credit Metering (1 credit/character across Pro, Startup, Scale)",
+      "serviceRef": "service:cartesia/cartesia-api/api",
+      "status": "covered"
+    },
+    {
+      "unit": "Ink STT Credit Metering (3 credits/sec Ink-2 & Ink Preview; 1 credit/sec Ink-Whisper realtime, 1 credit/2 sec batch)",
+      "serviceRef": "service:cartesia/cartesia-api/api",
+      "status": "covered"
+    },
+    {
+      "unit": "Cartesia Managed Agents ($0.06/min list; $0.03/min 50%-off promo through 2026-12-31; +$0.014/min Cartesia telephony)",
+      "serviceRef": "service:cartesia/cartesia-api/api",
+      "status": "covered"
+    },
+    {
+      "unit": "Voice Localization (225 credits/accent) & Audio Infill (300 credits + ~1 cr/char)",
+      "serviceRef": "service:cartesia/cartesia-api/api",
+      "status": "covered"
+    },
+    {
+      "unit": "Enterprise Custom Credits, High Concurrency & Self-Hosted Deployments",
+      "serviceRef": "service:cartesia/cartesia-api/api",
+      "status": "inquiry_only",
+      "reason": "Custom credit pricing, ZDR, BAA/DPA, and on-prem deployments require contacting Cartesia sales."
+    }
+  ]
+}

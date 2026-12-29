@@ -1,0 +1,118 @@
+{
+  "offer": "sonic-3",
+  "service": "service:cartesia/cartesia-api/api",
+  "target": "model:cartesia/sonic-3",
+  "seller": "org:cartesia/cartesia",
+  "billingEntity": "org:cartesia/cartesia",
+  "callIds": [
+    "sonic-3",
+    "sonic-3-2026-01-12"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "pro",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "coverage": "complete",
+  "serviceMode": "standard",
+  "unit": "per_M_characters",
+  "quotes": {
+    "USD": {
+      "source": "source:cartesia/pricing",
+      "sources": [
+        "source:cartesia/docs-pricing",
+        "source:cartesia/docs-tts-latest"
+      ],
+      "coverage": "complete",
+      "unit": "per_M_characters",
+      "pricingStatus": "public",
+      "charges": {
+        "tts": {
+          "price": "65",
+          "unit": "per_M_characters",
+          "note": "Metered at 1 credit per character. Base rate reflects Pro ($5/mo) commercial opt-in overage ($65.00 per 1M credits); see service_tier rules for Pro/Startup/Scale included and overage tiers. Free plan includes 20K non-commercial credits/month."
+        }
+      },
+      "rules": {
+        "pro-included": {
+          "kind": "service_tier",
+          "tier": "pro_included",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "50"
+          },
+          "note": "Pro plan ($5/month, 100K included credits at 1 credit/character = $50.00 per 1M characters; TTS concurrency 3)."
+        },
+        "startup-overage": {
+          "kind": "service_tier",
+          "tier": "startup_overage",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "45"
+          },
+          "note": "Startup plan ($49/month) opt-in overage rate ($45.00 per 1M credits at 1 credit/character; TTS concurrency 5)."
+        },
+        "startup-included": {
+          "kind": "service_tier",
+          "tier": "startup_included",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "39.2"
+          },
+          "note": "Startup plan ($49/month, 1.25M included credits at 1 credit/character = $39.20 per 1M characters; TTS concurrency 5)."
+        },
+        "scale-overage": {
+          "kind": "service_tier",
+          "tier": "scale_overage",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "38"
+          },
+          "note": "Scale plan ($299/month) opt-in overage rate ($38.00 per 1M credits at 1 credit/character; TTS concurrency 15)."
+        },
+        "scale-included": {
+          "kind": "service_tier",
+          "tier": "scale_included",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "37.375"
+          },
+          "note": "Scale plan ($299/month, 8M included credits at 1 credit/character = $37.375 per 1M characters; TTS concurrency 15)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "pro-included",
+            "startup-overage",
+            "startup-included",
+            "scale-overage",
+            "scale-included"
+          ]
+        }
+      ],
+      "notes": "Cartesia bills Sonic TTS at 1 credit per input character across credit-backed plans (Free 20K non-commercial; Pro $5/100K + $65/1M overage; Startup $49/1.25M + $45/1M overage; Scale $299/8M + $38/1M overage; Enterprise custom). Unused credits roll over up to 2x monthly allowance."
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Cartesia Managed Agents",
+  "owner": "provider:cartesia/cartesia-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Cartesia Managed Agents 是端到端托管实时语音智能体运行平台，于 2026 年 10 月 29 日发布。该平台整合 Ink 语音识别、Sonic 语音合成、语义话轮切换、工具调用、电话 SIP/Twilio 接入以及托管或自带（BYO）OpenAI 兼容大语言模型，按通话分钟数独立计量计费；各订阅套餐同时附带对应月度预付智能体使用额度。",
+    "en": "Cartesia Managed Agents is an end-to-end hosted voice agent platform launched on October 29, 2026 that integrates Ink STT, Sonic TTS, semantic turn-taking, tool execution, Twilio and SIP telephony, and hosted or custom BYO OpenAI-compatible LLMs. Metered per call minute independently from TTS and STT credit pools, with prepaid monthly agent usage allowances included across subscription tiers."
+  },
+  "meter": "Voice agent call duration (per minute)",
+  "invocationModes": [
+    "websocket_session",
+    "telephony_call"
+  ],
+  "applicableModels": [
+    "model:cartesia/sonic-3.6",
+    "model:cartesia/sonic-3.5",
+    "model:cartesia/ink-2",
+    "model:cartesia/ink-preview"
+  ],
+  "applicableServices": [
+    "service:cartesia/cartesia-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:cartesia/pricing",
+      "sources": [
+        "source:cartesia/docs-pricing",
+        "source:cartesia/docs-agents-intro",
+        "source:cartesia/docs-agents-models",
+        "source:cartesia/blog-managed-agents"
+      ],
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_output": {
+          "price": "0.06",
+          "unit": "per_minute",
+          "note": "Standard published list rate ($0.06/minute). 50%-off promotional rate of $0.03/minute runs through 2026-12-31 (see rateTables)."
+        }
+      },
+      "rateTables": {
+        "promotional_2026_50pct_off_through_2026_12_31": {
+          "audio_output": "0.03"
+        },
+        "cartesia_telephony_phone_number_addon_per_minute_usd": {
+          "audio_output": "0.014"
+        }
+      },
+      "notes": "Standard list price: $0.06/min; 50%-off promotional rate: $0.03/min through December 31, 2026. Cartesia-provided phone number telephony adds $0.014/min; hosted LLM inference is tracked separately on the usage dashboard. Free/Pro/Startup/Scale plans include $1/$5/$49/$299 prepaid monthly agent usage respectively."
+    }
+  },
+  "sources": [
+    "source:cartesia/pricing",
+    "source:cartesia/docs-pricing",
+    "source:cartesia/docs-agents-intro",
+    "source:cartesia/blog-managed-agents"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "name": "Universal-2",
+  "publisher": "org:assemblyai/assemblyai",
+  "family": "family:assemblyai/universal",
+  "revision": "1",
+  "release": {
+    "date": "2024-11-05",
+    "source": "source:assemblyai/changelog",
+    "sourceKind": "api_changelog"
+  },
+  "description": {
+    "zh-CN": "Universal-2 是 AssemblyAI 面向大规模批量音视频转写推出的高吞吐多语种预录语音识别模型，通过预录转写接口以 universal-2 标识调用。该模型支持 99 种语言与自动语种检测，兼容单文件最高 5 GB、最长 10 小时媒体输入，免费包含关键词提示并支持说话人分离、医疗与兽医模式以及全套语音理解与内容安全审核附加组件，同时在多模型列表中可作为经济型主选或自动回退层级服务于批量归档与字幕生产。",
+    "en": "Universal-2 is AssemblyAI's high-throughput multilingual pre-recorded speech-to-text model invoked via the universal-2 model identifier on the asynchronous transcription API. Supporting 99 languages with automatic language detection on audio and video files up to 5 GB and 10 hours long, it includes keyterms prompting at no extra charge and integrates with speaker diarization, Medical and Veterinary modes, and the full suite of Speech Understanding and Safety add-ons. Unlike AssemblyAI-STT-3.7, it does not support free-form instruction prompting, making it tailored to high-volume batch transcription and archival captioning."
+  },
+  "tasks": [
+    "asr",
+    "audio-understanding"
+  ],
+  "positioning": [
+    "workhorse"
+  ],
+  "stage": "ga",
+  "architecture": {
+    "kind": "proprietary",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "video"
+    ],
+    "output": [
+      "text",
+      "structured-data"
+    ]
+  },
+  "features": {
+    "batch_api": true,
+    "speaker_diarization": true,
+    "word_timestamps": true,
+    "language_detection": true,
+    "keyterm_prompting": true
+  },
+  "docsUrl": "https://www.assemblyai.com/docs/pre-recorded-audio/select-the-speech-model",
+  "tags": [
+    "asr",
+    "stt",
+    "pre-recorded",
+    "batch",
+    "multilingual"
+  ],
+  "sources": [
+    "source:assemblyai/changelog",
+    "source:assemblyai/docs-models",
+    "source:assemblyai/docs-prerecorded-select",
+    "source:assemblyai/docs-versions-deprecations"
+  ],
+  "limits": {
+    "maxDurationSeconds": "36000",
+    "maxFileSizeBytes": 5000000000
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:0d922b4c33b0de83f64b39bcdbbbea1873d76c01dc388e762b41bba6d5721939",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:0d922b4c33b0de83f64b39bcdbbbea1873d76c01dc388e762b41bba6d5721939",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

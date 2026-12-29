@@ -1,0 +1,187 @@
+{
+  "changeId": "0001-initial",
+  "subject": "service:assemblyai/assemblyai-api/api",
+  "subjectPath": "providers/assemblyai/assemblyai-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial AssemblyAI Speech & Audio API service record covering pre-recorded, streaming, Sync, Dictation, and Streaming TTS endpoints across global, US, and EU zones.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "AssemblyAI Speech & Audio API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:assemblyai/assemblyai-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:assemblyai/assemblyai"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:assemblyai/assemblyai"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:assemblyai/assemblyai"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "assemblyai-rest",
+        "assemblyai-ws",
+        "openai-compatible"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.assemblyai.com/v2/transcript",
+          "protocol": "assemblyai-rest",
+          "accessRegion": "US",
+          "processingScope": "US",
+          "notes": "Default US pre-recorded speech-to-text REST endpoint supporting files up to 5 GB and 10 hours."
+        },
+        {
+          "url": "https://api.eu.assemblyai.com/v2/transcript",
+          "protocol": "assemblyai-rest",
+          "accessRegion": "EU",
+          "processingScope": "EU",
+          "notes": "EU data-residency pre-recorded speech-to-text REST endpoint."
+        },
+        {
+          "url": "https://streaming.assemblyai.com/v3/ws",
+          "protocol": "assemblyai-ws",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Global nearest-region streaming STT WebSocket endpoint accessed via wss://streaming.assemblyai.com/v3/ws."
+        },
+        {
+          "url": "https://streaming.us.assemblyai.com/v3/ws",
+          "protocol": "assemblyai-ws",
+          "accessRegion": "US",
+          "processingScope": "US",
+          "notes": "US data-residency streaming STT WebSocket endpoint accessed via wss://streaming.us.assemblyai.com/v3/ws."
+        },
+        {
+          "url": "https://streaming.eu.assemblyai.com/v3/ws",
+          "protocol": "assemblyai-ws",
+          "accessRegion": "EU",
+          "processingScope": "EU",
+          "notes": "EU data-residency streaming STT WebSocket endpoint accessed via wss://streaming.eu.assemblyai.com/v3/ws."
+        },
+        {
+          "url": "https://sync.assemblyai.com/v1/transcribe",
+          "protocol": "assemblyai-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Global Sync STT endpoint for single-HTTP-call transcription (US/EU dedicated hosts available at sync.us.assemblyai.com and sync.eu.assemblyai.com)."
+        },
+        {
+          "url": "https://dictation.assemblyai.com/v1/transcribe",
+          "protocol": "assemblyai-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Dictation API synchronous and live upload (/v1/transcribe/live) endpoint powered by Universal-3.6 Pro with optional LLM rewrite."
+        },
+        {
+          "url": "https://tts.us.assemblyai.com/v1/ws",
+          "protocol": "assemblyai-ws",
+          "accessRegion": "US",
+          "processingScope": "US",
+          "notes": "US data-zone (AWS us-east-1) Streaming TTS WebSocket (wss://tts.us.assemblyai.com/v1/ws) and HTTP synthesis host."
+        },
+        {
+          "url": "https://tts.eu.assemblyai.com/v1/ws",
+          "protocol": "assemblyai-ws",
+          "accessRegion": "EU",
+          "processingScope": "EU",
+          "notes": "EU data-zone (AWS eu-north-1) Streaming TTS WebSocket (wss://tts.eu.assemblyai.com/v1/ws) and HTTP synthesis host."
+        },
+        {
+          "url": "https://tts.us.assemblyai.com/v1/openai",
+          "protocol": "openai-compatible",
+          "accessRegion": "US",
+          "processingScope": "US",
+          "notes": "OpenAI-compatible POST /audio/speech base URL in US data zone (EU equivalent at https://tts.eu.assemblyai.com/v1/openai)."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "global",
+        "US",
+        "EU"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:assemblyai/docs-prerecorded-region",
+        "source:assemblyai/docs-streaming-region",
+        "source:assemblyai/docs-sync-region",
+        "source:assemblyai/docs-dictation-region",
+        "source:assemblyai/docs-tts-endpoints",
+        "source:assemblyai/docs-tts-openai",
+        "source:assemblyai/billing-and-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "USD tax-exclusive pay-as-you-go billing applies identically across global, US, and EU data-residency endpoints."
+    }
+  ],
+  "sources": [
+    "source:assemblyai/docs-prerecorded-region",
+    "source:assemblyai/docs-streaming-region",
+    "source:assemblyai/docs-sync-region",
+    "source:assemblyai/docs-dictation-region",
+    "source:assemblyai/docs-tts-endpoints",
+    "source:assemblyai/docs-tts-openai",
+    "source:assemblyai/billing-and-pricing"
+  ]
+}
