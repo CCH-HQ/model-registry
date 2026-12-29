@@ -1,0 +1,78 @@
+{
+  "name": "FLUX.1 Expand [pro]",
+  "family": "family:bfl/flux-1",
+  "publisher": "org:bfl/bfl",
+  "revision": "1",
+  "tasks": [
+    "image-generation"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "ga",
+  "release": {
+    "dateStatus": "pending",
+    "source": "source:bfl/openapi",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "flow-matching-transformer",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "image"
+    ]
+  },
+  "features": {
+    "image_output": true,
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "FLUX.1 Expand [pro] 是 Black Forest Labs 公开 OpenAPI 规范中保留的第一代图像边缘扩展托管模型，允许调用方在原图上、下、左、右任意组合方向指定新增像素数量，在保持原图内容与上下文连贯的前提下向外延展画面。该闭源模型仍通过 /v1/flux-pro-1.0-expand 端点可调用，但未在当前公开价格表与计算器中单列定价；新建画幅外延工作流通常建议迁移至专门定价并支持高速模式的 FLUX Outpainting 工具接口。",
+    "en": "FLUX.1 Expand [pro] is Black Forest Labs' first-generation hosted image expansion model retained in the live BFL OpenAPI specification at /v1/flux-pro-1.0-expand. It extends an input image by a caller-specified pixel margin on any combination of top, bottom, left, or right edges while maintaining scene continuity. Operating as a closed-weight endpoint whose per-request rate is not separately published on the current BFL pricing page, it serves legacy expansion integrations while newer workflows can adopt the dedicated FLUX Outpainting endpoint."
+  },
+  "docsUrl": "https://api.bfl.ai/openapi.json",
+  "tags": [
+    "outpainting",
+    "previous-generation"
+  ],
+  "sources": [
+    "source:bfl/openapi",
+    "source:bfl/flux1-fill"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:9535710c381fcd1ddcedfb679eb2a21c405e6428c5e40d0080fdd6505e140cce",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:9535710c381fcd1ddcedfb679eb2a21c405e6428c5e40d0080fdd6505e140cce",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "changeId": "fishaudio-service-api-0001",
+  "subject": "service:fishaudio/fishaudio-api/api",
+  "subjectPath": "providers/fishaudio/fishaudio-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:25:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Fish Audio API service for Q-070.",
+  "sources": [
+    "source:fishaudio/models-overview",
+    "source:fishaudio/pricing",
+    "source:fishaudio/duplex-api",
+    "source:fishaudio/fish-realtime"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Fish Audio API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:fishaudio/fishaudio-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:fishaudio/fishaudio"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:fishaudio/fishaudio"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:fishaudio/fishaudio"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "fishaudio-rest",
+        "fishaudio-ws",
+        "openai-compatible",
+        "openai-realtime"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.fish.audio/v1/tts",
+          "protocol": "fishaudio-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Text-to-speech REST endpoint (live streaming WebSocket at wss://api.fish.audio/v1/tts/live)."
+        },
+        {
+          "url": "https://api.fish.audio/v1/asr",
+          "protocol": "fishaudio-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "File speech-to-text REST endpoint (live streaming WebSocket at wss://api.fish.audio/v1/asr/realtime)."
+        },
+        {
+          "url": "https://api.fish.audio/v1/duplex/converse",
+          "protocol": "fishaudio-ws",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Full-duplex voice layer WebSocket endpoint accessed via wss://api.fish.audio/v1/duplex/converse (Live 3)."
+        },
+        {
+          "url": "https://api.fish.audio/v1/realtime",
+          "protocol": "openai-realtime",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "End-to-end speech-to-speech WebSocket endpoint accessed via wss://api.fish.audio/v1/realtime (Realtime1-Mini)."
+        },
+        {
+          "url": "https://api.fish.audio/v1/chat/completions",
+          "protocol": "openai-compatible",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "OpenAI-compatible Chat Completions REST endpoint for Realtime1-Mini token billing."
+        },
+        {
+          "url": "https://api.fish.audio/v1/voice-design",
+          "protocol": "fishaudio-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Prompt-driven voice creation endpoint for Voice Design 1."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "global"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:fishaudio/models-overview",
+        "source:fishaudio/pricing",
+        "source:fishaudio/duplex-api",
+        "source:fishaudio/fish-realtime"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Unified API surface at https://api.fish.audio with Bearer token authentication."
+    }
+  ]
+}

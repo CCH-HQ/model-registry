@@ -1,0 +1,60 @@
+{
+  "offer": "transcribe-stream-2",
+  "service": "service:fishaudio/fishaudio-api/api",
+  "target": "model:fishaudio/transcribe-stream-2",
+  "seller": "org:fishaudio/fishaudio",
+  "billingEntity": "org:fishaudio/fishaudio",
+  "callIds": [
+    "transcribe-stream-2"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_hour",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fishaudio/pricing",
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.26",
+          "unit": "per_hour",
+          "note": "Standard list rate $0.26/hr; launch promo $0.12/hr through 2026-12-31."
+        }
+      },
+      "rules": {
+        "launch-promo": {
+          "kind": "promotion",
+          "name": "Transcribe Stream 2 Launch Promo",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.12"
+          },
+          "term": {
+            "kind": "effective",
+            "effectiveFrom": "2026-12-02T00:00:00Z",
+            "effectiveUntil": "2027-01-01T08:00:00Z"
+          },
+          "source": "source:fishaudio/pricing",
+          "note": "Launch promotion of $0.12 / session hour through December 31, 2026 (2027-01-01 08:00 UTC)."
+        }
+      },
+      "notes": "Billed per second (rounded up) on max(session open time, sent audio duration). Pro diarization add-on adds $0.06/hr (resource:fishaudio/diarization-pro)."
+    }
+  },
+  "resourceRefs": [
+    "resource:fishaudio/diarization-pro"
+  ]
+}

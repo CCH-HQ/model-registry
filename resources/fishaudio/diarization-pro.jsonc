@@ -1,0 +1,39 @@
+{
+  "name": "Pro Speaker Diarization (transcribe-stream-2)",
+  "owner": "org:fishaudio/fishaudio",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Fish Audio 为实时流式语音识别模型 transcribe-stream-2 提供的增强版说话人分离附加项，开启 results.diarization_mode=\"pro\" 时作为独立计费项（diarization-pro）按秒随会话激活时长叠加计费。该附加功能于 2026 年 12 月推出，可从会话开始或中途启用，开启后在剩余会话内持续计费，面向多人客服通话、会议实时转写与需要高区分度说话人标签的实时语音代理场景。",
+    "en": "Pro Speaker Diarization is a metered real-time ASR add-on for Fish Audio's transcribe-stream-2 streaming model, activated by setting results.diarization_mode to \"pro\" while diarization is enabled. Launched in December 2026 and billed per second as a separate line item (diarization-pro) for the active portion of the session once turned on, it can be enabled at session start or mid-session and targets multi-speaker call centers, live meeting transcription, and real-time voice agents requiring accurate speaker attribution."
+  },
+  "meter": "session_hour",
+  "invocationModes": [
+    "api_parameter"
+  ],
+  "applicableModels": [
+    "model:fishaudio/transcribe-stream-2"
+  ],
+  "applicableServices": [
+    "service:fishaudio/fishaudio-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:fishaudio/pricing",
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.06",
+          "unit": "per_hour",
+          "meter": "session_hour",
+          "note": "Adds $0.06 / session hour (billed per second as line item 'diarization-pro') while Pro diarization is active on transcribe-stream-2."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:fishaudio/pricing",
+    "source:fishaudio/changelog"
+  ],
+  "notes": "Launched 2026-12-18 for transcribe-stream-2 via results.diarization_mode='pro'."
+}

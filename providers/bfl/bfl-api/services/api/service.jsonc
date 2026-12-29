@@ -1,0 +1,36 @@
+{
+  "name": "BFL REST API",
+  "provider": "provider:bfl/bfl-api",
+  "seller": "org:bfl/bfl",
+  "operator": "org:bfl/bfl",
+  "billingEntity": "org:bfl/bfl",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "bfl-rest"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.bfl.ai",
+      "protocol": "bfl-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Asynchronous REST API base URL hosting POST /v1/<model> endpoints and GET /v1/get_result task polling."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:bfl/openapi",
+    "source:bfl/pricing-docs"
+  ],
+  "notes": "Credit-backed USD billing (1 credit = $0.01 USD); failed or content-moderated generations are not billed."
+}

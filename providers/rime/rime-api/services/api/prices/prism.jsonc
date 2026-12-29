@@ -1,0 +1,52 @@
+{
+  "offer": "prism",
+  "service": "service:rime/rime-api/api",
+  "target": "model:rime/prism",
+  "seller": "org:rime/rime",
+  "billingEntity": "org:rime/rime",
+  "callIds": [
+    "prism"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:rime/pricing",
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_output": {
+          "price": "0.08",
+          "unit": "per_minute",
+          "note": "Flex pay-as-you-go $0.080/min ($0.064/min on Scale plan)."
+        }
+      },
+      "rules": {
+        "scale-plan": {
+          "kind": "service_tier",
+          "tier": "scale",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_output"
+          ],
+          "charges": {
+            "audio_output": "0.064"
+          },
+          "source": "source:rime/pricing",
+          "note": "Scale plan ($100/mo with rollover up to $200): 20% off Flex rate ($0.064/min)."
+        }
+      },
+      "notes": "Flex $0.080/min, Scale ($100/mo plan) $0.064/min; free tier provides $50/mo credit."
+    }
+  }
+}

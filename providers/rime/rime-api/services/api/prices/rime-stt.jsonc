@@ -1,0 +1,52 @@
+{
+  "offer": "rime-stt",
+  "service": "service:rime/rime-api/api",
+  "target": "model:rime/rime-stt",
+  "seller": "org:rime/rime",
+  "billingEntity": "org:rime/rime",
+  "callIds": [
+    "rime-stt"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:rime/pricing",
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.002",
+          "unit": "per_minute",
+          "note": "Flex pay-as-you-go $0.002/min ($0.0016/min on Scale plan; free launch promo ended 2026-11-19)."
+        }
+      },
+      "rules": {
+        "scale-plan": {
+          "kind": "service_tier",
+          "tier": "scale",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.0016"
+          },
+          "source": "source:rime/pricing",
+          "note": "Scale plan ($100/mo with rollover up to $200): 20% off Flex rate ($0.0016/min)."
+        }
+      },
+      "notes": "Flex $0.002/min, Scale $0.0016/min effective 2026-11-20. Endpoints: wss://stt.api.rime.ai/ws and gRPC stt.api.rime.ai:443."
+    }
+  }
+}

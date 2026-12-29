@@ -1,0 +1,93 @@
+{
+  "name": "Realtime1-Mini",
+  "family": "family:fishaudio/fish-realtime",
+  "publisher": "org:fishaudio/fishaudio",
+  "revision": "1",
+  "tasks": [
+    "realtime",
+    "audio-understanding",
+    "audio-generation",
+    "text-generation"
+  ],
+  "positioning": [
+    "specialized",
+    "fast"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-12-14",
+    "dateStatus": "confirmed",
+    "source": "source:fishaudio/changelog",
+    "sourceKind": "api_changelog"
+  },
+  "architecture": {
+    "kind": "speech-to-speech-lm",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "audio",
+      "text",
+      "tool-call"
+    ]
+  },
+  "features": {
+    "audio_input": true,
+    "audio_output": true,
+    "stream": true,
+    "function_calling": true,
+    "prompt_caching": true,
+    "reasoning": true
+  },
+  "description": {
+    "zh-CN": "Realtime1-Mini 是 Fish Audio 的端到端全双工语音到语音模型，将实时聆听、内部推理思考与语音回复融合于单一模型中。开发者可通过标准 OpenAI SDK 从两种官方协议接入：兼容 GA 事件格式的 Realtime WebSocket（/v1/realtime）按会话时长计费，或 Chat Completions（/v1/chat/completions）按文本、音频与前缀缓存 token 计费，无额外 TTS 叠加费。该闭源模型面向低延迟语音助手与对话代理。",
+    "en": "Realtime1-Mini is Fish Audio's end-to-end full-duplex speech-to-speech model unifying listening, internal reasoning, and spoken replies under one model and API key. Accessible via standard OpenAI SDKs across two official surfaces, it offers a GA-event Realtime WebSocket endpoint (/v1/realtime) metered per session hour and an OpenAI-compatible Chat Completions endpoint (/v1/chat/completions) metered across text, cached, and audio token buckets with no separate TTS fee. Delivered as a closed-weight hosted API, it fits low-latency conversational voice agents."
+  },
+  "docsUrl": "https://docs.fish.audio/features/fish-realtime",
+  "tags": [
+    "speech-to-speech",
+    "realtime",
+    "openai-compatible"
+  ],
+  "sources": [
+    "source:fishaudio/fish-realtime",
+    "source:fishaudio/chat-completions",
+    "source:fishaudio/models-overview",
+    "source:fishaudio/pricing",
+    "source:fishaudio/changelog"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:18586b2c5bdb252f14cc95f8a7b8017abf293d1114ae3d164e193e1157a6bca4",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:18586b2c5bdb252f14cc95f8a7b8017abf293d1114ae3d164e193e1157a6bca4",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

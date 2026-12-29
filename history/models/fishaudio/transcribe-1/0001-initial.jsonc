@@ -1,0 +1,166 @@
+{
+  "changeId": "fishaudio-model-transcribe-1-0001",
+  "subject": "model:fishaudio/transcribe-1",
+  "subjectPath": "models/fishaudio/transcribe-1/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:25:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Transcribe 1 for Q-070.",
+  "sources": [
+    "source:fishaudio/deprecations",
+    "source:fishaudio/migrate-transcribe-1",
+    "source:fishaudio/pricing",
+    "source:fishaudio/changelog"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Transcribe 1"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:fishaudio/fish-transcribe"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:fishaudio/fishaudio"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "1"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "asr"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:fishaudio/deprecations",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "speech-recognition",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "audio_input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Transcribe 1 是 Fish Audio 初代录音文件语音识别模型，曾作为未显式指定 model 请求头及兼容接口调用时的默认文件转写引擎。官方已宣布弃用 transcribe-1 并定于 2026 年 12 月 31 日正式退役；退役后所有指向 transcribe-1 或省略模型头的 /v1/asr 请求均会自动由 transcribe-2-pro 承接并按其费率结算。当前模型按音频时长维持原费率过渡运行，供存量客户端完成向 Transcribe 2 Pro 的迁移。",
+        "en": "Transcribe 1 is Fish Audio's original file speech-to-text model, formerly serving as the default engine for POST /v1/asr and compatible transcription calls without an explicit model header. Officially deprecated with retirement scheduled on December 31, 2026, all requests naming transcribe-1 or omitting the model header will automatically route to and be billed as transcribe-2-pro after retirement. It remains temporarily active per audio hour solely to provide a migration window for legacy callers."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.fish.audio/developer-guide/models-pricing/deprecations"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "asr",
+        "deprecated"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:fishaudio/deprecations",
+        "source:fishaudio/migrate-transcribe-1",
+        "source:fishaudio/pricing",
+        "source:fishaudio/changelog"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:2de8bd8457ca9338d50ae4888cbd7b002db9b6b92759f4fe461c7e1462fca574",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:2de8bd8457ca9338d50ae4888cbd7b002db9b6b92759f4fe461c7e1462fca574",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

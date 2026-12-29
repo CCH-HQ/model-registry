@@ -1,0 +1,76 @@
+{
+  "name": "Fish Audio API",
+  "provider": "provider:fishaudio/fishaudio-api",
+  "seller": "org:fishaudio/fishaudio",
+  "operator": "org:fishaudio/fishaudio",
+  "billingEntity": "org:fishaudio/fishaudio",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "fishaudio-rest",
+    "fishaudio-ws",
+    "openai-compatible",
+    "openai-realtime"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.fish.audio/v1/tts",
+      "protocol": "fishaudio-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Text-to-speech REST endpoint (live streaming WebSocket at wss://api.fish.audio/v1/tts/live)."
+    },
+    {
+      "url": "https://api.fish.audio/v1/asr",
+      "protocol": "fishaudio-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "File speech-to-text REST endpoint (live streaming WebSocket at wss://api.fish.audio/v1/asr/realtime)."
+    },
+    {
+      "url": "https://api.fish.audio/v1/duplex/converse",
+      "protocol": "fishaudio-ws",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Full-duplex voice layer WebSocket endpoint accessed via wss://api.fish.audio/v1/duplex/converse (Live 3)."
+    },
+    {
+      "url": "https://api.fish.audio/v1/realtime",
+      "protocol": "openai-realtime",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "End-to-end speech-to-speech WebSocket endpoint accessed via wss://api.fish.audio/v1/realtime (Realtime1-Mini)."
+    },
+    {
+      "url": "https://api.fish.audio/v1/chat/completions",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "OpenAI-compatible Chat Completions REST endpoint for Realtime1-Mini token billing."
+    },
+    {
+      "url": "https://api.fish.audio/v1/voice-design",
+      "protocol": "fishaudio-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Prompt-driven voice creation endpoint for Voice Design 1."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:fishaudio/models-overview",
+    "source:fishaudio/pricing",
+    "source:fishaudio/duplex-api",
+    "source:fishaudio/fish-realtime"
+  ],
+  "notes": "Unified API surface at https://api.fish.audio with Bearer token authentication."
+}

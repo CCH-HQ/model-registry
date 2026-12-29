@@ -1,0 +1,133 @@
+{
+  "changeId": "rime-tariff-coda-0001",
+  "subject": "service:rime/rime-api/api#prices/coda",
+  "subjectPath": "providers/rime/rime-api/services/api/prices/coda.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:25:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of coda tariff for Q-084.",
+  "sources": [
+    "source:rime/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "coda"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:rime/rime-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:rime/coda"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:rime/rime"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:rime/rime"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "coda"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/market",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_minute"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:rime/pricing",
+          "unit": "per_minute",
+          "pricingStatus": "public",
+          "charges": {
+            "tts": {
+              "price": "0.05",
+              "unit": "per_minute",
+              "note": "Flex pay-as-you-go $0.050/min (~1K chars/min; $0.040/min on Scale plan)."
+            }
+          },
+          "rules": {
+            "scale-plan": {
+              "kind": "service_tier",
+              "tier": "scale",
+              "effect": "absolute_replace",
+              "affects": [
+                "tts"
+              ],
+              "charges": {
+                "tts": "0.04"
+              },
+              "source": "source:rime/pricing",
+              "note": "Scale plan ($100/mo with rollover up to $200): 20% off Flex rate ($0.04/min)."
+            }
+          },
+          "notes": "Flex $0.050/min, Scale $0.040/min (~1,000 characters/min). Also accessible via wss://coda.api.rime.ai/ws and on-premises Coda v2 images."
+        }
+      }
+    }
+  ]
+}

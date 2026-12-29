@@ -1,0 +1,145 @@
+{
+  "changeId": "fishaudio-tariff-transcribe-stream-2-0001",
+  "subject": "service:fishaudio/fishaudio-api/api#prices/transcribe-stream-2",
+  "subjectPath": "providers/fishaudio/fishaudio-api/services/api/prices/transcribe-stream-2.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:25:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of transcribe-stream-2 tariff for Q-070.",
+  "sources": [
+    "source:fishaudio/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "transcribe-stream-2"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:fishaudio/fishaudio-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:fishaudio/transcribe-stream-2"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:fishaudio/fishaudio"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:fishaudio/fishaudio"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "transcribe-stream-2"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/market",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_hour"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:fishaudio/pricing",
+          "unit": "per_hour",
+          "pricingStatus": "public",
+          "charges": {
+            "transcription": {
+              "price": "0.26",
+              "unit": "per_hour",
+              "note": "Standard list rate $0.26/hr; launch promo $0.12/hr through 2026-12-31."
+            }
+          },
+          "rules": {
+            "launch-promo": {
+              "kind": "promotion",
+              "name": "Transcribe Stream 2 Launch Promo",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.12"
+              },
+              "term": {
+                "kind": "effective",
+                "effectiveFrom": "2026-12-02T00:00:00Z",
+                "effectiveUntil": "2027-01-01T08:00:00Z"
+              },
+              "source": "source:fishaudio/pricing",
+              "note": "Launch promotion of $0.12 / session hour through December 31, 2026 (2027-01-01 08:00 UTC)."
+            }
+          },
+          "notes": "Billed per second (rounded up) on max(session open time, sent audio duration). Pro diarization add-on adds $0.06/hr (resource:fishaudio/diarization-pro)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/resourceRefs",
+      "newValue": [
+        "resource:fishaudio/diarization-pro"
+      ]
+    }
+  ]
+}

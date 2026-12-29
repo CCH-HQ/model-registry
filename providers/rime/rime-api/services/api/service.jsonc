@@ -1,0 +1,63 @@
+{
+  "name": "Rime Cloud API",
+  "provider": "provider:rime/rime-api",
+  "seller": "org:rime/rime",
+  "operator": "org:rime/rime",
+  "billingEntity": "org:rime/rime",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "rime-rest",
+    "rime-ws",
+    "rime-grpc",
+    "openai-realtime"
+  ],
+  "endpoints": [
+    {
+      "url": "https://prism.api.rime.ai/v1/realtime",
+      "protocol": "openai-realtime",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Prism speech-to-speech WebSocket endpoint (wss://prism.api.rime.ai/v1/realtime) implementing OpenAI Realtime beta conventions."
+    },
+    {
+      "url": "https://coda.api.rime.ai",
+      "protocol": "rime-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Coda streaming HTTP and WebSocket (wss://coda.api.rime.ai/ws) TTS endpoint."
+    },
+    {
+      "url": "https://mist.api.rime.ai",
+      "protocol": "rime-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Mist v3 streaming HTTP and WebSocket (wss://mist.api.rime.ai/ws) TTS endpoint."
+    },
+    {
+      "url": "https://stt.api.rime.ai",
+      "protocol": "rime-ws",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Rime STT WebSocket (wss://stt.api.rime.ai/ws) and gRPC (stt.api.rime.ai:443) endpoint."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:rime/intro",
+    "source:rime/pricing",
+    "source:rime/websockets",
+    "source:rime/stt",
+    "source:rime/prism"
+  ],
+  "notes": "Per-minute USD pricing across Flex pay-as-you-go and Scale ($100/mo, 20% off every rate)."
+}

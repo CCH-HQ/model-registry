@@ -1,0 +1,138 @@
+{
+  "changeId": "fishaudio-tariff-realtime-1-mini-chat-completions-0001",
+  "subject": "service:fishaudio/fishaudio-api/api#prices/realtime-1-mini-chat-completions",
+  "subjectPath": "providers/fishaudio/fishaudio-api/services/api/prices/realtime-1-mini-chat-completions.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:25:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of realtime-1-mini-chat-completions tariff for Q-070.",
+  "sources": [
+    "source:fishaudio/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "realtime-1-mini-chat-completions"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:fishaudio/fishaudio-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:fishaudio/realtime-1-mini"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:fishaudio/fishaudio"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:fishaudio/fishaudio"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "realtime-1-mini"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/market",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:fishaudio/pricing",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": {
+              "price": "1.00",
+              "unit": "per_M_tokens",
+              "note": "Uncached prompt text, system prompt, and tool definitions."
+            },
+            "cache_read": {
+              "price": "0.15",
+              "unit": "per_M_tokens",
+              "note": "Automatic unified prefix cache hits across text and audio."
+            },
+            "audio_input": {
+              "price": "8.00",
+              "unit": "per_M_tokens",
+              "note": "Uncached input audio (~13 tokens/s)."
+            },
+            "output": {
+              "price": "3.00",
+              "unit": "per_M_tokens",
+              "note": "Completion text plus internal <think> reasoning."
+            },
+            "audio_output": {
+              "price": "20.00",
+              "unit": "per_M_tokens",
+              "note": "Reply speech at 20 tokens/s (ceil(audio_seconds * 20)); no separate TTS charge."
+            }
+          },
+          "notes": "OpenAI-compatible Chat Completions REST billing surface (POST /v1/chat/completions)."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "offer": "realtime-1-mini-chat-completions",
+  "service": "service:fishaudio/fishaudio-api/api",
+  "target": "model:fishaudio/realtime-1-mini",
+  "seller": "org:fishaudio/fishaudio",
+  "billingEntity": "org:fishaudio/fishaudio",
+  "callIds": [
+    "realtime-1-mini"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fishaudio/pricing",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "1.00",
+          "unit": "per_M_tokens",
+          "note": "Uncached prompt text, system prompt, and tool definitions."
+        },
+        "cache_read": {
+          "price": "0.15",
+          "unit": "per_M_tokens",
+          "note": "Automatic unified prefix cache hits across text and audio."
+        },
+        "audio_input": {
+          "price": "8.00",
+          "unit": "per_M_tokens",
+          "note": "Uncached input audio (~13 tokens/s)."
+        },
+        "output": {
+          "price": "3.00",
+          "unit": "per_M_tokens",
+          "note": "Completion text plus internal <think> reasoning."
+        },
+        "audio_output": {
+          "price": "20.00",
+          "unit": "per_M_tokens",
+          "note": "Reply speech at 20 tokens/s (ceil(audio_seconds * 20)); no separate TTS charge."
+        }
+      },
+      "notes": "OpenAI-compatible Chat Completions REST billing surface (POST /v1/chat/completions)."
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "offer": "transcribe-2-pro",
+  "service": "service:fishaudio/fishaudio-api/api",
+  "target": "model:fishaudio/transcribe-2-pro",
+  "seller": "org:fishaudio/fishaudio",
+  "billingEntity": "org:fishaudio/fishaudio",
+  "callIds": [
+    "transcribe-2-pro"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_hour",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fishaudio/pricing",
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.16",
+          "unit": "per_hour",
+          "note": "Standard list rate $0.16/hr; launch promo $0.06/hr through 2026-12-31."
+        }
+      },
+      "rules": {
+        "launch-promo": {
+          "kind": "promotion",
+          "name": "Transcribe 2 Pro Launch Promo",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.06"
+          },
+          "term": {
+            "kind": "effective",
+            "effectiveFrom": "2026-12-02T00:00:00Z",
+            "effectiveUntil": "2027-01-01T08:00:00Z"
+          },
+          "source": "source:fishaudio/pricing",
+          "note": "Launch promotion of $0.06 / audio hour through December 31, 2026 (2027-01-01 08:00 UTC)."
+        }
+      },
+      "notes": "Billed on audio duration (including silence) per successful POST /v1/asr call."
+    }
+  }
+}

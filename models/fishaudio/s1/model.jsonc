@@ -1,0 +1,87 @@
+{
+  "name": "Fish Audio S1",
+  "family": "family:fishaudio/fish-speech",
+  "publisher": "org:fishaudio/fishaudio",
+  "revision": "1",
+  "tasks": [
+    "tts"
+  ],
+  "positioning": [
+    "workhorse"
+  ],
+  "stage": "ga",
+  "release": {
+    "dateStatus": "pending",
+    "source": "source:fishaudio/legacy-models",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "audio-lm",
+    "openWeights": false,
+    "parameters": {
+      "total": {
+        "raw": "4B"
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "audio"
+    ],
+    "output": [
+      "audio"
+    ]
+  },
+  "features": {
+    "audio_input": true,
+    "audio_output": true,
+    "stream": true
+  },
+  "description": {
+    "zh-CN": "Fish Audio S1 是 Fish Audio 早期推出的 4B 参数闭源托管多语言语音合成模型，曾作为 OpenAudio S1 世代主力云端引擎提供基础情感标签与声音克隆合成能力。官方已于 2026 年 10 月 8 日正式宣布弃用 S1 并定于 2026 年 12 月 31 日退役；退役后继续指定 model: s1 的请求将自动路由至 s3-pro 处理。当前该模型按输入 UTF-8 字节维持原费率过渡运行，仅供存量系统完成向 S3 Pro 的平滑迁移。",
+    "en": "Fish Audio S1 is Fish Audio's earlier 4B-parameter hosted text-to-speech model from the OpenAudio S1 generation, offering multilingual speech synthesis, preset emotion tags, and voice cloning. Officially deprecated on October 8, 2026 with retirement scheduled for December 31, 2026, requests specifying s1 after retirement will automatically route to s3-pro. It remains temporarily active on the Fish Audio API per million UTF-8 bytes solely to support orderly migration of legacy workloads onto S3 Pro."
+  },
+  "docsUrl": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
+  "tags": [
+    "tts",
+    "deprecated"
+  ],
+  "sources": [
+    "source:fishaudio/deprecations",
+    "source:fishaudio/migrate-s1",
+    "source:fishaudio/legacy-models",
+    "source:fishaudio/pricing",
+    "source:fishaudio/changelog"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:d08cbf9284369ac6b95110aac57f3f237e5ec80633b01b5bcd7c50d86a99f740",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:d08cbf9284369ac6b95110aac57f3f237e5ec80633b01b5bcd7c50d86a99f740",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

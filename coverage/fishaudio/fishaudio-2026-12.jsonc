@@ -1,0 +1,172 @@
+{
+  "lab": "org:fishaudio/fishaudio",
+  "group": "vertical",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": true,
+    "includeOpenWeightsOnly": true,
+    "includePreview": true,
+    "notes": "Complete coverage of active and deprecated Fish Audio API models across TTS (UTF-8 bytes), file & streaming ASR (hourly + Pro diarization add-on), Duplex Live 3, dual-surface Realtime1-Mini, Voice Design 1, open-weight S1-mini, and retired Fish Speech 1.5/1.6."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://docs.fish.audio/developer-guide/models-pricing/models-overview",
+      "kind": "models_docs",
+      "label": "Fish Audio Models Overview",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+      "kind": "pricing_page",
+      "label": "Fish Audio Pricing & Rate Limits",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
+      "kind": "models_docs",
+      "label": "Fish Audio Model Deprecations",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.fish.audio/developer-guide/getting-started/changelog",
+      "kind": "release_notes",
+      "label": "Fish Audio Changelog",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "Fish Audio S3 Pro",
+      "callId": "s3-pro",
+      "modelRef": "model:fishaudio/s3-pro",
+      "status": "covered"
+    },
+    {
+      "officialName": "Fish Audio S3 Pro Free",
+      "callId": "s3-pro-free",
+      "modelRef": "model:fishaudio/s3-pro-free",
+      "status": "covered"
+    },
+    {
+      "officialName": "Fish Audio Drama 3",
+      "callId": "drama-3",
+      "modelRef": "model:fishaudio/drama-3",
+      "status": "covered"
+    },
+    {
+      "officialName": "Fish Audio S2.1 Pro",
+      "callId": "s2.1-pro",
+      "modelRef": "model:fishaudio/s2-1-pro",
+      "status": "covered"
+    },
+    {
+      "officialName": "Fish Audio S2 Pro",
+      "callId": "s2-pro",
+      "modelRef": "model:fishaudio/s2-pro",
+      "status": "covered"
+    },
+    {
+      "officialName": "Fish Audio S1",
+      "callId": "s1",
+      "modelRef": "model:fishaudio/s1",
+      "status": "covered",
+      "reason": "Deprecated 2026-10-08; retiring 2026-12-31 (auto-routes to s3-pro)."
+    },
+    {
+      "officialName": "OpenAudio S1-mini",
+      "modelRef": "model:fishaudio/s1-mini",
+      "status": "covered",
+      "reason": "Open-weights-only 0.5B model on Hugging Face."
+    },
+    {
+      "officialName": "Transcribe 2 Pro",
+      "callId": "transcribe-2-pro",
+      "modelRef": "model:fishaudio/transcribe-2-pro",
+      "status": "covered"
+    },
+    {
+      "officialName": "Transcribe 1 Pro",
+      "callId": "transcribe-1-pro",
+      "modelRef": "model:fishaudio/transcribe-1-pro",
+      "status": "covered"
+    },
+    {
+      "officialName": "Transcribe 1",
+      "callId": "transcribe-1",
+      "modelRef": "model:fishaudio/transcribe-1",
+      "status": "covered",
+      "reason": "Deprecated; retiring 2026-12-31 (auto-routes to transcribe-2-pro)."
+    },
+    {
+      "officialName": "Transcribe Stream 2",
+      "callId": "transcribe-stream-2",
+      "modelRef": "model:fishaudio/transcribe-stream-2",
+      "status": "covered"
+    },
+    {
+      "officialName": "Transcribe Stream 1",
+      "callId": "transcribe-stream-1",
+      "modelRef": "model:fishaudio/transcribe-stream-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "Fish Audio Live 3",
+      "callId": "live-3",
+      "modelRef": "model:fishaudio/live-3",
+      "status": "covered"
+    },
+    {
+      "officialName": "Realtime1-Mini",
+      "callId": "realtime-1-mini",
+      "modelRef": "model:fishaudio/realtime-1-mini",
+      "status": "covered"
+    },
+    {
+      "officialName": "Voice Design 1",
+      "callId": "voice-design-1",
+      "modelRef": "model:fishaudio/voice-design-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "Fish Audio S2.1 Pro Free",
+      "callId": "s2.1-pro-free",
+      "status": "excluded",
+      "reason": "Deprecated legacy free alias superseded by s3-pro-free."
+    },
+    {
+      "officialName": "Fish Speech v1.6",
+      "callId": "speech-1.6",
+      "status": "retired_historical",
+      "reason": "Deprecated on 2026-02-28 per Fish Audio deprecations docs."
+    },
+    {
+      "officialName": "Fish Speech v1.5",
+      "callId": "speech-1.5",
+      "status": "retired_historical",
+      "reason": "Deprecated on 2026-02-28 per Fish Audio deprecations docs."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "TTS UTF-8 Bytes (per_1000000_bytes)",
+      "status": "covered",
+      "serviceRef": "service:fishaudio/fishaudio-api/api#prices/s3-pro"
+    },
+    {
+      "unit": "ASR & Duplex & Realtime WS Hourly (per_hour)",
+      "status": "covered",
+      "serviceRef": "service:fishaudio/fishaudio-api/api#prices/transcribe-2-pro"
+    },
+    {
+      "unit": "Realtime1-Mini Chat Completions Tokens (per_M_tokens)",
+      "status": "covered",
+      "serviceRef": "service:fishaudio/fishaudio-api/api#prices/realtime-1-mini-chat-completions"
+    },
+    {
+      "unit": "Voice Design 1 Per-Request (per_request)",
+      "status": "covered",
+      "serviceRef": "service:fishaudio/fishaudio-api/api#prices/voice-design-1"
+    }
+  ],
+  "notes": "100% of Fish Audio active/deprecated API models, custom per_1000000_bytes unit, Pro diarization add-on, dual Realtime1-Mini surfaces, and open-weight S1-mini are covered."
+}

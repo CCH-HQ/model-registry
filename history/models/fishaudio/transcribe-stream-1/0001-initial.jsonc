@@ -1,0 +1,170 @@
+{
+  "changeId": "fishaudio-model-transcribe-stream-1-0001",
+  "subject": "model:fishaudio/transcribe-stream-1",
+  "subjectPath": "models/fishaudio/transcribe-stream-1/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:25:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Transcribe Stream 1 for Q-070.",
+  "sources": [
+    "source:fishaudio/asr-realtime",
+    "source:fishaudio/models-overview",
+    "source:fishaudio/pricing",
+    "source:fishaudio/changelog"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Transcribe Stream 1"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:fishaudio/fish-transcribe"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:fishaudio/fishaudio"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "1"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "asr",
+        "realtime"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-20",
+        "dateStatus": "confirmed",
+        "source": "source:fishaudio/changelog",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "streaming-speech-recognition",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "audio_input": true,
+        "stream": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Transcribe Stream 1 是 Fish Audio 第一代实时流式语音识别模型，运行于实时 WebSocket 端点 /v1/asr/realtime，同时作为未携带模型名或模型名未精确匹配时的默认流式识别回退引擎。该闭源模型按会话持续时间与音频总长度较大者按秒计费，为既有实时转写与语音交互集成提供稳定向后兼容；面向新建低延迟语音代理及需要增强说话人分离能力的项目，官方文档推荐选用 Transcribe Stream 2。",
+        "en": "Transcribe Stream 1 is Fish Audio's first-generation real-time streaming speech-to-text model on wss://api.fish.audio/v1/asr/realtime, also serving as the default streaming recognition engine when a connection omits or does not exactly match a newer model identifier. Metered per second on the longer of session open duration or submitted audio length, this closed-weight hosted model preserves backward compatibility for existing real-time transcription pipelines and voice integrations while new voice-agent workloads are encouraged to adopt Transcribe Stream 2."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.fish.audio/features/speech-to-text/realtime"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "asr",
+        "streaming-asr",
+        "previous-generation"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:fishaudio/asr-realtime",
+        "source:fishaudio/models-overview",
+        "source:fishaudio/pricing",
+        "source:fishaudio/changelog"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:d9bb0add710f452cb93b2e1b02c1c9d3fd8857e40611589f61006f2027870690",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:d9bb0add710f452cb93b2e1b02c1c9d3fd8857e40611589f61006f2027870690",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}
