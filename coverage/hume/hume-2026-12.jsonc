@@ -1,0 +1,95 @@
+{
+  "lab": "org:hume/hume",
+  "group": "vertical",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": true,
+    "includeOpenWeightsOnly": false,
+    "includePreview": true,
+    "regions": [
+      "global",
+      "US"
+    ],
+    "notes": "Covers Hume AI active cloud API models (Audio Decisions v1.1 with published $0.47/1M input-token USD pricing; limited-release Expression Measurement Audio and Face with inquiry-only per-second pricing) alongside retired historical voice APIs (Octave 2, EVI 3, EVI 4 mini retired 2026-11-13)."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://dev.hume.ai/audio-decisions/docs/overview",
+      "kind": "models_docs",
+      "label": "Hume Audio Decisions Overview Documentation",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://dev.hume.ai/audio-decisions/docs/billing",
+      "kind": "pricing_page",
+      "label": "Hume Audio Decisions Billing & Pricing",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://dev.hume.ai/expression-measurement/docs/overview",
+      "kind": "models_docs",
+      "label": "Hume Expression Measurement Overview Documentation",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://dev.hume.ai/home/support/retired-voice-apis",
+      "kind": "release_notes",
+      "label": "Hume Retired Voice APIs Notice (Octave & EVI)",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "Hume Audio Decisions v1.1",
+      "callId": "v0/decisions/file",
+      "modelRef": "model:hume/audio-decisions-v1-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hume Expression Measurement Audio",
+      "callId": "v1/expression/audio/file",
+      "modelRef": "model:hume/expression-measurement-audio",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hume Expression Measurement Face",
+      "callId": "v1/expression/video/file",
+      "modelRef": "model:hume/expression-measurement-face",
+      "status": "covered"
+    },
+    {
+      "officialName": "Octave 2",
+      "modelRef": "model:hume/octave-2",
+      "status": "retired_historical",
+      "reason": "Hosted Octave TTS API (including Octave 2) retired on 2026-11-13 per dev.hume.ai/home/support/retired-voice-apis."
+    },
+    {
+      "officialName": "EVI 3",
+      "modelRef": "model:hume/evi-3",
+      "status": "retired_historical",
+      "reason": "Hosted Empathic Voice Interface (EVI) speech-to-speech API (including EVI 3) retired on 2026-11-13 per dev.hume.ai/home/support/retired-voice-apis."
+    },
+    {
+      "officialName": "EVI 4 mini",
+      "modelRef": "model:hume/evi-4-mini",
+      "status": "retired_historical",
+      "reason": "Hosted Empathic Voice Interface (EVI) speech-to-speech API (including EVI 4 mini) retired on 2026-11-13 per dev.hume.ai/home/support/retired-voice-apis."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "Hume Audio Decisions v1.1 (USD per 1M input tokens; output unbilled)",
+      "serviceRef": "service:hume/hume-api/api",
+      "tariffOffer": "audio-decisions-v1-1",
+      "status": "covered"
+    },
+    {
+      "unit": "Hume Expression Measurement Audio & Face (per-second billing, limited release)",
+      "serviceRef": "service:hume/hume-api/api",
+      "status": "inquiry_only",
+      "reason": "Expression Measurement is in limited release via sales inquiry; billing is per second (10-second minimum per run, 1/3 second per video frame) without a published public USD rate card."
+    }
+  ],
+  "notes": "Tracks Hume AI's active Audio Decisions v1.1 (published $0.47/1M input tokens) and limited-release Expression Measurement Audio/Face models (inquiry-only pricing), alongside hard-retired historical records for Octave 2, EVI 3, and EVI 4 mini.",
+  "catalogRevision": "2026-12-30"
+}

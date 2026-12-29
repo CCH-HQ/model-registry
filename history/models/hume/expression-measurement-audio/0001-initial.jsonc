@@ -1,0 +1,173 @@
+{
+  "changeId": "hume-models-expression-measurement-audio-0001",
+  "subject": "model:hume/expression-measurement-audio",
+  "subjectPath": "models/hume/expression-measurement-audio/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-10-06"
+  },
+  "recordedAt": "2026-12-30T03:00:00Z",
+  "actor": {
+    "id": "agent:author-3",
+    "role": "trusted_agent",
+    "identity": "author-3@cch-hq.org"
+  },
+  "reason": "Initial verified model record for Hume Expression Measurement Audio.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Hume Expression Measurement Audio 是 Hume AI 于 2026 年 10 月进入受限开放阶段的语音韵律与非语言情绪测量模型，归属 Hume Expression Measurement 家族。该闭源模型面向音频文件批量上传与 WebSocket 实时流式输入两种模式，对每段语音时间窗提取结构化情绪与发声特征得分，覆盖 413 项情绪表达标签及 190 项声音属性维度，输出标准化 JSON 结果，适用于语音数据集标注、合成语音情感质量评估及实时通话情绪监测场景。",
+        "en": "Hume Expression Measurement Audio is Hume AI's proprietary speech prosody and vocal expression analysis model in the Hume Expression Measurement family, introduced in limited release in October 2026. Serving both batch file uploads and real-time WebSocket audio streams, it evaluates each speech window to return structured JSON scores across 413 expression categories and 190 vocal attribute dimensions rather than generating transcripts or prose. It supports offline speech dataset labeling, synthetic voice quality evaluation, and continuous emotional monitoring over live voice interactions."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:33eda3bffa027bdfa7268163bdf1dfade94c0acb4ca22a899fbf52a594dc1b5c",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:33eda3bffa027bdfa7268163bdf1dfade94c0acb4ca22a899fbf52a594dc1b5c",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://dev.hume.ai/expression-measurement/docs/overview"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:hume/expression-measurement"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "audio_input": true,
+        "structured_output": true,
+        "stream": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "structured-data"
+        ],
+        "inputFormats": [
+          "mp3",
+          "wav"
+        ],
+        "outputFormats": [
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Hume Expression Measurement Audio"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Limited-release Expression Measurement audio endpoints (POST /v1/expression/audio/file and WSS /v1/expression/audio/realtime). Scores 413 expressions (plus neutral added 2026-10-20) and 190 voice attributes per speech window; metered per second with a 10-second minimum per run, access granted via inquiry."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:hume/hume"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-06",
+        "dateStatus": "confirmed",
+        "source": "source:hume/changelog-em-launch",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:hume/changelog-em-launch",
+        "source:hume/blog-expression-measurement",
+        "source:hume/docs-em-overview",
+        "source:hume/docs-em-billing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "preview"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-understanding",
+        "classification"
+      ]
+    }
+  ],
+  "sources": [
+    "source:hume/changelog-em-launch",
+    "source:hume/blog-expression-measurement",
+    "source:hume/docs-em-overview",
+    "source:hume/docs-em-billing"
+  ]
+}

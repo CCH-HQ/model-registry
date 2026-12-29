@@ -1,0 +1,196 @@
+{
+  "changeId": "inception-models-mercury-decide-0001",
+  "subject": "model:inception/mercury-decide",
+  "subjectPath": "models/inception/mercury-decide/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:00:00Z",
+  "actor": {
+    "id": "agent:author-3",
+    "role": "trusted_agent",
+    "identity": "author-3@cch-hq.org"
+  },
+  "reason": "Initial verified model record for Mercury Decide.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "diffusion",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Mercury Decide 是 Inception 在 Mercury 家族中推出的专用多模态类型化决策预览模型，面向专用决策端点而非通用对话补全设计。该模型支持 65,536 token 上下文窗口，可同时接收文本、JSON 结构数据与多张图像作为共享状态，并围绕命名问题单次返回经过校准的概率分布或精确原文子串抽取结果，涵盖二元判断、多选分类、有序评分与带字符偏移的字段提取四种题型，不支持流式传输或工具调用，适用于路由分级、审核护栏与置信度门控。",
+        "en": "Mercury Decide is Inception's specialized proprietary multimodal typed-decision preview model in the Mercury family, served through a dedicated decisions endpoint rather than chat completions. Featuring a 65,536-token context window and up to 20 MiB total request payload, it evaluates named questions over shared text, JSON, and image inputs in a single call. It supports four typed question modes—binary noul, categorical choice, ordinal score, and exact-substring span extraction with character offsets—returning calibrated JSON probabilities without streaming or tool calling for routing, moderation, and guardrail workflows."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:709fb75a5715e0c2fa1e6f68b6f82acd72f1671cb6eb8e5dd2ece7b7666e8caa",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:709fb75a5715e0c2fa1e6f68b6f82acd72f1671cb6eb8e5dd2ece7b7666e8caa",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.inceptionlabs.ai/capabilities/decisions"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:inception/mercury"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "vision": true,
+        "structured_output": true,
+        "stream": {
+          "state": "unsupported",
+          "source": "source:inception/docs-decisions"
+        },
+        "function_calling": {
+          "state": "unsupported",
+          "source": "source:inception/docs-decisions"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 65536,
+        "maxFileSizeBytes": 20971520
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "structured-data"
+        ],
+        "output": [
+          "structured-data"
+        ],
+        "inputFormats": [
+          "jpeg",
+          "png",
+          "webp",
+          "json"
+        ],
+        "outputFormats": [
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Mercury Decide"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Dedicated POST /v1/decisions endpoint supporting noul (binary), choice (1-255 options), score (1-10 levels), and extract (1-26 fields with exact character-offset spans). Supports up to 16 images (10 MiB each) within a 20 MiB request body. Does not support chat completions, streaming, or tool calling."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "fast"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:inception/inception"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:inception/docs-decisions",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:inception/docs-decisions",
+        "source:inception/docs-extract",
+        "source:inception/docs-models",
+        "source:inception/api-models-live"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "preview"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "classification",
+        "image-understanding"
+      ]
+    }
+  ],
+  "sources": [
+    "source:inception/docs-decisions",
+    "source:inception/docs-extract",
+    "source:inception/docs-models",
+    "source:inception/api-models-live"
+  ]
+}

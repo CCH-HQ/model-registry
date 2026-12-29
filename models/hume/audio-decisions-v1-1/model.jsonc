@@ -1,0 +1,108 @@
+{
+  "name": "Hume Audio Decisions v1.1",
+  "family": "family:hume/audio-decisions",
+  "publisher": "org:hume/hume",
+  "revision": "2026-12-30.1",
+  "tasks": [
+    "decision",
+    "audio-understanding",
+    "classification"
+  ],
+  "positioning": [
+    "flagship",
+    "specialized"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-12-22",
+    "dateStatus": "confirmed",
+    "source": "source:hume/blog-ad-v1-1",
+    "sourceKind": "official_blog",
+    "earlierSignals": [
+      {
+        "date": "2026-12-14",
+        "source": "source:hume/changelog-ad-v1-1",
+        "sourceKind": "api_changelog",
+        "note": "API rollout of Audio Decisions v1.1 began 2026-12-14 (runs with started_at after 2026-12-15T04:00:00Z run v1.1) ahead of the 2026-12-22 official release notes blog; initial Audio Decisions v1.0 launched 2026-11-02."
+      }
+    ]
+  },
+  "architecture": {
+    "openWeights": false
+  },
+  "limits": {
+    "maxDurationSeconds": "300",
+    "sampleRatesHz": [
+      16000,
+      44100,
+      48000
+    ],
+    "maxFileSizeBytes": 25000000
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "structured-data"
+    ],
+    "inputFormats": [
+      "mp3",
+      "wav"
+    ],
+    "outputFormats": [
+      "json"
+    ]
+  },
+  "features": {
+    "audio_input": true,
+    "structured_output": true
+  },
+  "docsUrl": "https://dev.hume.ai/audio-decisions/docs/overview",
+  "sources": [
+    "source:hume/changelog-ad-v1-1",
+    "source:hume/blog-ad-v1-1",
+    "source:hume/blog-audio-decisions",
+    "source:hume/docs-ad-overview",
+    "source:hume/docs-ad-limits",
+    "source:hume/docs-ad-billing"
+  ],
+  "notes": "Endpoint-addressed model served at POST https://api.cloud.hume.ai/v0/decisions/file (all requests with started_at after 2026-12-15T04:00:00Z run v1.1). Supports MP3, WAV, and raw mono PCM (s16le at 16/44.1/48 kHz), 1s to 5 min per file, up to 8 files per multi-file comparison (up to 5 files / 10 min per question), 25,000,000-byte request body cap, up to 20 noul/choice/score questions and 5 span questions.",
+  "description": {
+    "zh-CN": "Hume Audio Decisions v1.1 是 Hume AI 于 2026 年 12 月全量上线的音频原生结构化决策模型，归属 Hume Audio Decisions 家族，直接基于原始音频与自然语言问题推理而无需语音转录。该闭源模型支持 MP3、WAV 与单声道原始 PCM 输入，单文件限 1 秒至 5 分钟、请求上限 25 MB，并支持最多 8 份音频跨文件对比；返回概率化 JSON 结果，涵盖二元判断、多选分类、有序评分与时间戳区间定位四种原语，适用于语音质检、路由与语音工具选择。",
+    "en": "Hume Audio Decisions v1.1 is Hume AI's proprietary audio-native structured decision model in the Hume Audio Decisions family, rolled out across the API in December 2026. Evaluating plain-language questions directly over raw audio without an intermediate speech-to-text step, it accepts MP3, WAV, and headerless mono PCM audio (16, 44.1, or 48 kHz) from 1 second to 5 minutes per clip within a 25,000,000-byte request cap and supports multi-file comparisons of up to 8 clips. It returns calibrated JSON probabilities across four typed primitives—binary noul, categorical choice, ordinal score, and timestamped span—for call QA, routing, and speech-driven tool selection."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:de44014885cd8486205b4283d9e490a40828166c2fdad2220a0ea996463a3059",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:de44014885cd8486205b4283d9e490a40828166c2fdad2220a0ea996463a3059",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

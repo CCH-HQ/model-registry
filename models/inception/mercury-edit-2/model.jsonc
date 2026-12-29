@@ -1,0 +1,89 @@
+{
+  "name": "Mercury Edit 2",
+  "family": "family:inception/mercury",
+  "publisher": "org:inception/inception",
+  "revision": "2026-12-30.1",
+  "tasks": [
+    "code"
+  ],
+  "positioning": [
+    "specialized",
+    "fast"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-03-30",
+    "dateStatus": "confirmed",
+    "source": "source:inception/blog-mercury-edit-2",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "diffusion",
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 32000,
+    "maxOutputTokens": 8192
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "code"
+    ],
+    "output": [
+      "code"
+    ]
+  },
+  "features": {
+    "stream": true,
+    "function_calling": {
+      "state": "unsupported",
+      "source": "source:inception/docs-models"
+    },
+    "context_caching_implicit": true
+  },
+  "docsUrl": "https://docs.inceptionlabs.ai/capabilities/next-edit",
+  "sources": [
+    "source:inception/blog-mercury-edit-2",
+    "source:inception/docs-models",
+    "source:inception/docs-fim",
+    "source:inception/docs-next-edit"
+  ],
+  "notes": "Official model table documents 32,000 context window and 8,192 max output tokens across /v1/fim/completions (streaming supported) and /v1/edit/completions (non-streaming next-edit prediction); live /v1/fim/completions/models metadata reported 128,000/32,000 on 2026-12-30.",
+  "description": {
+    "zh-CN": "Mercury Edit 2 是 Inception 于 2026 年 3 月发布的专用代码补全与下一步编辑预测扩散模型，归属 Mercury 家族，采用闭源并行扩散架构服务于集成开发环境中的高频实时交互。该模型接收代码与文本上下文并直接输出代码修改，官方文档规格提供 32,000 token 上下文窗口与 8,192 token 输出上限，同时支持代码中间填充（FIM，含流式返回）与结合近期编辑历史的多点下一步编辑预测，不支持函数工具调用，并具备自动前缀缓存能力。",
+    "en": "Mercury Edit 2 is Inception's specialized proprietary diffusion model in the Mercury family, released in March 2026 for latency-sensitive developer workflows inside code editors. Taking code and text context to produce direct code updates, it is documented with a 32,000-token context window and 8,192-token output cap across two dedicated endpoints: fill-in-the-middle autocomplete (with streaming support) and non-streaming next-edit prediction conditioned on recent file context and edit history. It supports automatic prefix caching and omits chat tool calling in favor of inline IDE completion and multi-edit suggestions."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:5f88a019d3e1456ed3850b35173269c1ffc72d176c48493cf1dd549adab29e73",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:5f88a019d3e1456ed3850b35173269c1ffc72d176c48493cf1dd549adab29e73",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

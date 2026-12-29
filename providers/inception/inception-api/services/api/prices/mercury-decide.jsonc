@@ -1,0 +1,59 @@
+{
+  "offer": "mercury-decide",
+  "service": "service:inception/inception-api/api",
+  "target": "model:inception/mercury-decide",
+  "seller": "org:inception/inception",
+  "billingEntity": "org:inception/inception",
+  "callIds": [
+    "mercury-decide"
+  ],
+  "accessRegion": "global",
+  "processingScope": "us",
+  "market": "global",
+  "serviceMode": "on_demand",
+  "taxBehavior": "unknown",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "effective",
+    "effectiveUntil": "2026-12-28"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:inception/docs-models",
+      "sources": [
+        "source:inception/docs-decisions",
+        "source:inception/api-models-live",
+        "source:inception/docs-wind-down"
+      ],
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "0.04",
+          "unit": "per_M_tokens",
+          "note": "Input tokens only (text, JSON, and image inputs). Typed decision output tokens are reported in usage but unbilled ($0), and cached input tokens are not separately billed ($0)."
+        }
+      },
+      "rules": {
+        "launch_promo": {
+          "kind": "promotion",
+          "name": "Mercury Decide Launch 50% Off Promotion",
+          "effect": "absolute_replace",
+          "affects": [
+            "input"
+          ],
+          "charges": {
+            "input": "0.02"
+          },
+          "unit": "per_M_tokens",
+          "source": "source:inception/docs-models",
+          "note": "50% launch promotional input rate ($0.02 per 1M input tokens) displayed alongside regular $0.04 per 1M input tokens on docs.inceptionlabs.ai/get-started/models and live GET /v1/models."
+        }
+      },
+      "notes": "Input-only pricing for POST /v1/decisions: output tokens and cached input tokens carry no separate charge. Final first-party Mercury API tariff prior to wind-down on 2026-12-28."
+    }
+  },
+  "notes": "Historical final first-party Mercury API tariff (effectiveUntil 2026-12-28 per docs.inceptionlabs.ai/support/wind-down)."
+}

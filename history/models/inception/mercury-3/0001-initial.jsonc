@@ -1,0 +1,197 @@
+{
+  "changeId": "inception-models-mercury-3-0001",
+  "subject": "model:inception/mercury-3",
+  "subjectPath": "models/inception/mercury-3/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-10-19"
+  },
+  "recordedAt": "2026-12-30T03:00:00Z",
+  "actor": {
+    "id": "agent:author-3",
+    "role": "trusted_agent",
+    "identity": "author-3@cch-hq.org"
+  },
+  "reason": "Initial verified model record for Mercury 3.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "diffusion",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Mercury 3 是 Inception 于 2026 年 10 月推出的旗舰级扩散大语言模型，归属 Mercury 家族，采用闭源并行扩散去噪解码架构以实现高吞吐文本与代码推理。该模型仅接受文本输入，提供百万级上下文窗口与最高 131,072 token 输出上限，内置四档可调推理强度（默认低档，并支持关闭深度推理的即时模式），同时具备流式生成、函数工具调用、JSON 模式结构化输出及自动前缀缓存能力，面向实时多步代理编排、代码工程与长文档分析工作流。",
+        "en": "Mercury 3 is Inception's flagship proprietary diffusion large language model in the Mercury family, released in October 2026 with a parallel iterative denoising architecture designed for high-throughput text generation, coding, and multi-step reasoning. Accepting text input across a 1,000,000-token context window with up to 131,072 output tokens (including reasoning tokens), it offers four configurable reasoning effort levels (instant, low, medium, and high, defaulting to low). It supports streaming, function calling, JSON Schema structured outputs, and automatic prefix caching for agentic workflows, code generation, and long-context analysis."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:46aedd7e1f6a27fc5837444b637c4bc483c473644d9c35b66ca29bbf9f46ac8e",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:46aedd7e1f6a27fc5837444b637c4bc483c473644d9c35b66ca29bbf9f46ac8e",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.inceptionlabs.ai/get-started/models"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:inception/mercury"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "stream": true,
+        "function_calling": true,
+        "structured_output": true,
+        "json_schema": true,
+        "reasoning": true,
+        "context_caching_implicit": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 1000000,
+        "maxOutputTokens": 131072,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text",
+          "tool-call",
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Mercury 3"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "reasoning",
+        "fast"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:inception/inception"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": true,
+        "defaultEffort": "low",
+        "effortLevels": [
+          "instant",
+          "low",
+          "medium",
+          "high"
+        ],
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-19",
+        "dateStatus": "confirmed",
+        "source": "source:inception/blog-mercury-3",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:inception/blog-mercury-3",
+        "source:inception/docs-models",
+        "source:inception/api-models-live"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "code"
+      ]
+    }
+  ],
+  "sources": [
+    "source:inception/blog-mercury-3",
+    "source:inception/docs-models",
+    "source:inception/api-models-live"
+  ]
+}

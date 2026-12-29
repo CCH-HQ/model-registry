@@ -1,0 +1,111 @@
+{
+  "name": "Mercury Voice",
+  "family": "family:inception/mercury",
+  "publisher": "org:inception/inception",
+  "revision": "2026-12-30.1",
+  "tasks": [
+    "text-generation",
+    "reasoning"
+  ],
+  "positioning": [
+    "specialized",
+    "fast",
+    "reasoning"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-09-29",
+    "dateStatus": "confirmed",
+    "source": "source:inception/blog-mercury-voice",
+    "sourceKind": "official_blog",
+    "earlierSignals": [
+      {
+        "date": "2026-09-08",
+        "source": "source:inception/blog-mercury-voice",
+        "sourceKind": "official_blog",
+        "note": "Previewed alongside Mercury 2.5 prior to general enterprise availability on 2026-09-29."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "diffusion",
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 128000,
+    "maxOutputTokens": 50000,
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text",
+      "tool-call",
+      "structured-data"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": false,
+    "effortLevels": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "thinkingIncludedInOutput": true
+  },
+  "features": {
+    "stream": true,
+    "function_calling": true,
+    "structured_output": true,
+    "json_schema": true,
+    "reasoning": true,
+    "context_caching_implicit": true
+  },
+  "docsUrl": "https://docs.inceptionlabs.ai/get-started/models",
+  "sources": [
+    "source:inception/blog-mercury-voice",
+    "source:inception/docs-models"
+  ],
+  "notes": "Text-only diffusion reasoning LLM tuned for voice-agent pipelines (LiveKit, Pipecat, Vapi, Retell); enterprise access enabled via sales@inceptionlabs.ai rather than self-serve /v1/models.",
+  "description": {
+    "zh-CN": "Mercury Voice 是 Inception 于 2026 年 9 月面向企业级语音智能体管道推出的专用扩散推理语言模型，归属 Mercury 家族，采用闭源并行扩散架构。该模型本质上处理文本输入与文本输出，在语音识别与语音合成之间承担低延迟对话推理引擎职责，提供 128,000 token 上下文窗口与 50,000 token 输出上限，支持低、中、高三档推理强度调节，以及流式输出、工具调用、结构化输出和自动前缀缓存，适合长系统提示词与多轮电话客服交互。",
+    "en": "Mercury Voice is Inception's specialized proprietary diffusion reasoning language model in the Mercury family, released for enterprise voice-agent pipelines in September 2026. Operating strictly over text inputs and outputs as the low-latency reasoning core between speech-to-text and text-to-speech components in frameworks such as LiveKit, Pipecat, Vapi, and Retell, it provides a 128,000-token context window and up to 50,000 output tokens. It supports low, medium, and high reasoning effort levels alongside streaming, tool calling, JSON Schema structured outputs, and automatic prefix caching for long system-prompt conversational flows."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:89722d43f698a50d04a795d5b19b774602ff51fd1119c1f6ed6afa9a1fcd22fd",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:89722d43f698a50d04a795d5b19b774602ff51fd1119c1f6ed6afa9a1fcd22fd",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

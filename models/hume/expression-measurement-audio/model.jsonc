@@ -1,0 +1,85 @@
+{
+  "name": "Hume Expression Measurement Audio",
+  "family": "family:hume/expression-measurement",
+  "publisher": "org:hume/hume",
+  "revision": "2026-12-30.1",
+  "tasks": [
+    "audio-understanding",
+    "classification"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "preview",
+  "release": {
+    "date": "2026-10-06",
+    "dateStatus": "confirmed",
+    "source": "source:hume/changelog-em-launch",
+    "sourceKind": "api_changelog"
+  },
+  "architecture": {
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "structured-data"
+    ],
+    "inputFormats": [
+      "mp3",
+      "wav"
+    ],
+    "outputFormats": [
+      "json"
+    ]
+  },
+  "features": {
+    "audio_input": true,
+    "structured_output": true,
+    "stream": true
+  },
+  "docsUrl": "https://dev.hume.ai/expression-measurement/docs/overview",
+  "sources": [
+    "source:hume/changelog-em-launch",
+    "source:hume/blog-expression-measurement",
+    "source:hume/docs-em-overview",
+    "source:hume/docs-em-billing"
+  ],
+  "notes": "Limited-release Expression Measurement audio endpoints (POST /v1/expression/audio/file and WSS /v1/expression/audio/realtime). Scores 413 expressions (plus neutral added 2026-10-20) and 190 voice attributes per speech window; metered per second with a 10-second minimum per run, access granted via inquiry.",
+  "description": {
+    "zh-CN": "Hume Expression Measurement Audio 是 Hume AI 于 2026 年 10 月进入受限开放阶段的语音韵律与非语言情绪测量模型，归属 Hume Expression Measurement 家族。该闭源模型面向音频文件批量上传与 WebSocket 实时流式输入两种模式，对每段语音时间窗提取结构化情绪与发声特征得分，覆盖 413 项情绪表达标签及 190 项声音属性维度，输出标准化 JSON 结果，适用于语音数据集标注、合成语音情感质量评估及实时通话情绪监测场景。",
+    "en": "Hume Expression Measurement Audio is Hume AI's proprietary speech prosody and vocal expression analysis model in the Hume Expression Measurement family, introduced in limited release in October 2026. Serving both batch file uploads and real-time WebSocket audio streams, it evaluates each speech window to return structured JSON scores across 413 expression categories and 190 vocal attribute dimensions rather than generating transcripts or prose. It supports offline speech dataset labeling, synthetic voice quality evaluation, and continuous emotional monitoring over live voice interactions."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:33eda3bffa027bdfa7268163bdf1dfade94c0acb4ca22a899fbf52a594dc1b5c",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:33eda3bffa027bdfa7268163bdf1dfade94c0acb4ca22a899fbf52a594dc1b5c",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

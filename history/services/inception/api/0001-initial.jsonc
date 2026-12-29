@@ -1,0 +1,115 @@
+{
+  "changeId": "inception-services-api-0001",
+  "subject": "service:inception/inception-api/api",
+  "subjectPath": "providers/inception/inception-api/services/api/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:00:00Z",
+  "actor": {
+    "id": "agent:author-3",
+    "role": "trusted_agent",
+    "identity": "author-3@cch-hq.org"
+  },
+  "reason": "Initial onboarding of Inception Labs first-party Mercury API service record.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:inception/inception"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "notApplicable"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.inceptionlabs.ai/v1",
+          "protocol": "openai-compatible",
+          "accessRegion": "global",
+          "processingScope": "us",
+          "notes": "Serves OpenAI-compatible /v1/chat/completions and /v1/models plus Inception-specific /v1/decisions, /v1/fim/completions, and /v1/edit/completions on US datacenters."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "US",
+        "GLOBAL"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Inception Mercury API"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Inception published an official wind-down notice stating the hosted Mercury API remains available through December 28, 2026; on 2026-12-30 the live /v1/models endpoint remained reachable during transition. See service wind-down lifecycle event."
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:inception/inception"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "us"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-compatible"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:inception/inception-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:inception/inception"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:inception/docs-models",
+        "source:inception/docs-rate-limits",
+        "source:inception/api-openapi",
+        "source:inception/api-models-live",
+        "source:inception/docs-wind-down"
+      ]
+    }
+  ],
+  "sources": [
+    "source:inception/docs-models",
+    "source:inception/api-openapi",
+    "source:inception/docs-wind-down"
+  ]
+}

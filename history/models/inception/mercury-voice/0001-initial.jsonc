@@ -1,0 +1,205 @@
+{
+  "changeId": "inception-models-mercury-voice-0001",
+  "subject": "model:inception/mercury-voice",
+  "subjectPath": "models/inception/mercury-voice/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-09-29"
+  },
+  "recordedAt": "2026-12-30T03:00:00Z",
+  "actor": {
+    "id": "agent:author-3",
+    "role": "trusted_agent",
+    "identity": "author-3@cch-hq.org"
+  },
+  "reason": "Initial verified model record for Mercury Voice.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "diffusion",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Mercury Voice 是 Inception 于 2026 年 9 月面向企业级语音智能体管道推出的专用扩散推理语言模型，归属 Mercury 家族，采用闭源并行扩散架构。该模型本质上处理文本输入与文本输出，在语音识别与语音合成之间承担低延迟对话推理引擎职责，提供 128,000 token 上下文窗口与 50,000 token 输出上限，支持低、中、高三档推理强度调节，以及流式输出、工具调用、结构化输出和自动前缀缓存，适合长系统提示词与多轮电话客服交互。",
+        "en": "Mercury Voice is Inception's specialized proprietary diffusion reasoning language model in the Mercury family, released for enterprise voice-agent pipelines in September 2026. Operating strictly over text inputs and outputs as the low-latency reasoning core between speech-to-text and text-to-speech components in frameworks such as LiveKit, Pipecat, Vapi, and Retell, it provides a 128,000-token context window and up to 50,000 output tokens. It supports low, medium, and high reasoning effort levels alongside streaming, tool calling, JSON Schema structured outputs, and automatic prefix caching for long system-prompt conversational flows."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:89722d43f698a50d04a795d5b19b774602ff51fd1119c1f6ed6afa9a1fcd22fd",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:89722d43f698a50d04a795d5b19b774602ff51fd1119c1f6ed6afa9a1fcd22fd",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.inceptionlabs.ai/get-started/models"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:inception/mercury"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "stream": true,
+        "function_calling": true,
+        "structured_output": true,
+        "json_schema": true,
+        "reasoning": true,
+        "context_caching_implicit": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 128000,
+        "maxOutputTokens": 50000,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text",
+          "tool-call",
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Mercury Voice"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Text-only diffusion reasoning LLM tuned for voice-agent pipelines (LiveKit, Pipecat, Vapi, Retell); enterprise access enabled via sales@inceptionlabs.ai rather than self-serve /v1/models."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "fast",
+        "reasoning"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:inception/inception"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": false,
+        "effortLevels": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-09-29",
+        "dateStatus": "confirmed",
+        "source": "source:inception/blog-mercury-voice",
+        "sourceKind": "official_blog",
+        "earlierSignals": [
+          {
+            "date": "2026-09-08",
+            "source": "source:inception/blog-mercury-voice",
+            "sourceKind": "official_blog",
+            "note": "Previewed alongside Mercury 2.5 prior to general enterprise availability on 2026-09-29."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:inception/blog-mercury-voice",
+        "source:inception/docs-models"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning"
+      ]
+    }
+  ],
+  "sources": [
+    "source:inception/blog-mercury-voice",
+    "source:inception/docs-models"
+  ]
+}
