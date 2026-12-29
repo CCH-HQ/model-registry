@@ -1,0 +1,81 @@
+{
+  "name": "LLaDA2.0-flash",
+  "publisher": "org:inclusionai/inclusionai",
+  "family": "family:inclusionai/llada",
+  "positioning": [
+    "general",
+    "coding"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-11-25",
+    "dateStatus": "confirmed",
+    "source": "source:inclusionai/hf-llada-2-0-flash",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "diffusion",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/inclusionAI/LLaDA2.0-flash",
+    "modelCardUrl": "https://huggingface.co/inclusionAI/LLaDA2.0-flash",
+    "parameters": {
+      "total": {
+        "raw": "102.89B",
+        "exact": 102889705216
+      },
+      "activePerToken": {
+        "raw": "6B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "LLaDA2.0-flash 是 InclusionAI 推出的百亿级稀疏混合专家指令微调扩散语言模型，隶属 LLaDA 家族，将掩码扩散文本生成扩展至千亿总参规模。模型基于 LLaDA2MoeModelLM 架构，配置 256 个专家网络并每词元路由激活 8 个，总参数规模 102.89B（官方标称 100BA6B），激活参数约 6B，原生支持 32,768 词元文本上下文长度。模型以 Apache 2.0 协议在 Hugging Face 公开开放权重，面向大规模扩散语言模型研究与部署。",
+    "en": "LLaDA2.0-flash is a 100B-scale instruction-tuned discrete diffusion language model from InclusionAI in the LLaDA family, scaling masked diffusion generation with sparse mixture-of-experts layers. Built on LLaDA2MoeModelLM with 256 experts (8 active per token), it contains 102.89B total parameters (100BA6B nominal, roughly 6B active) and a 32,768-token text context window. Distributed under the Apache 2.0 license on Hugging Face, it serves large-scale diffusion language modeling research and self-hosted workloads. Complete checkpoint weights and configuration files are maintained in the inclusionAI/LLaDA2.0-flash repository for self-hosted deployment without a direct first-party commercial inference endpoint."
+  },
+  "sources": [
+    "source:inclusionai/hf-llada-2-0-flash"
+  ],
+  "limits": {
+    "contextWindow": 32768
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:1018de9029e0223f2ae31a03b98df59ff2088724e63320081168e6883f17057f",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:1018de9029e0223f2ae31a03b98df59ff2088724e63320081168e6883f17057f",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

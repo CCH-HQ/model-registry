@@ -1,0 +1,148 @@
+{
+  "changeId": "baai-model-bge-reranker-v2-m3-0001",
+  "subject": "model:baai/bge-reranker-v2-m3",
+  "subjectPath": "models/baai/bge-reranker-v2-m3/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of BGE Reranker v2 M3 model for Q-055.",
+  "sources": [
+    "source:baai/hf-bge-reranker-v2-m3",
+    "source:baai/gh-flagembedding"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "BGE Reranker v2 M3"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:baai/baai"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:baai/bge"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "rerank",
+        "retrieval"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-03-15",
+        "dateStatus": "confirmed",
+        "source": "source:baai/hf-bge-reranker-v2-m3",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+        "modelCardUrl": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+        "parameters": {
+          "total": {
+            "raw": "567.76M",
+            "exact": 567755777
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "rerank"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "BGE Reranker v2 M3 是北京智源研究院基于 BGE-M3 多语言底座构建的轻量级交叉编码器重排序模型，归属 BGE 家族。该模型采用 XLM-RoBERTa 序列分类架构，总参数量 567.76M，支持长达 8,192 词元（位置上限 8,194）的查询与候选文档拼接输入，直接输出细粒度相关性得分以精排检索增强生成候选集。模型权重以 Apache 2.0 协议在 Hugging Face 公开发布。",
+        "en": "BGE Reranker v2 M3 is a multilingual cross-encoder reranking model from BAAI in the BGE family built on the BGE-M3 backbone. Using an XLM-RoBERTa sequence-classification architecture with 567.76M parameters and an 8,194-token positional limit (8,192 effective tokens), it scores query-document pairs jointly to refine top-k retrieval results in multilingual RAG pipelines. Distributed under the Apache 2.0 license on Hugging Face for self-hosted inference. Complete checkpoint weights and model cards are maintained in the BAAI/bge-reranker-v2-m3 repository for reproducible research and self-hosted inference without a direct first-party commercial API."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:baai/hf-bge-reranker-v2-m3",
+        "source:baai/gh-flagembedding"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8194
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:8583e621394caaedb1d53c9dd1540be060e384f69e233e8488653a9ead5c9222",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:8583e621394caaedb1d53c9dd1540be060e384f69e233e8488653a9ead5c9222",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

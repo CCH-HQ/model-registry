@@ -1,0 +1,153 @@
+{
+  "changeId": "baai-model-emu-3-5-0001",
+  "subject": "model:baai/emu-3-5",
+  "subjectPath": "models/baai/emu-3-5/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Emu3.5 model for Q-055.",
+  "sources": [
+    "source:baai/hf-emu-3-5",
+    "source:baai/arxiv-emu3-5",
+    "source:baai/gh-emu3-5"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Emu3.5"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:baai/baai"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:baai/emu"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "multimodal",
+        "omni",
+        "image_generation"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-10-31",
+        "dateStatus": "confirmed",
+        "source": "source:baai/hf-emu-3-5",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/BAAI/Emu3.5",
+        "modelCardUrl": "https://huggingface.co/BAAI/Emu3.5",
+        "parameters": {
+          "total": {
+            "raw": "34.10B",
+            "exact": 34103460864
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text",
+          "image"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Emu3.5 是北京智源研究院发布的 34B 级原生多模态世界模型，归属 Emu 家族。该模型采用统一的 Emu3ForCausalLM 自回归下一词元预测架构，总参数量 34.10B，支持 32,768 词元上下文窗口，无需独立扩散解码器即可端到端接受文本与图像输入并交错生成视觉与语言状态，覆盖文生图、多步视觉故事推演、图像编辑及具身操作规划任务。权重以 Apache 2.0 协议公开。",
+        "en": "Emu3.5 is BAAI's 34B-scale native multimodal world model in the Emu family, trained end-to-end with a unified next-token prediction objective across interleaved vision and language tokens. Using the Emu3ForCausalLM architecture with 34.10B parameters and a 32,768-token context window alongside its discrete vision tokenizer, it accepts text and image inputs to generate interleaved text and images for visual storytelling, editing, and world-state prediction under the Apache 2.0 license. Complete checkpoint weights and model cards are maintained in the BAAI/Emu3.5 repository for reproducible research and self-hosted inference without a direct first-party commercial API."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:baai/hf-emu-3-5",
+        "source:baai/arxiv-emu3-5",
+        "source:baai/gh-emu3-5"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:aab3e865b99e9af1cab0537dfa81cd049ca0e4da9d270e12791e62158800d895",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:aab3e865b99e9af1cab0537dfa81cd049ca0e4da9d270e12791e62158800d895",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

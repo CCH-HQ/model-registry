@@ -1,0 +1,153 @@
+{
+  "changeId": "inclusionai-model-ring-flash-2-0-0001",
+  "subject": "model:inclusionai/ring-flash-2-0",
+  "subjectPath": "models/inclusionai/ring-flash-2-0/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Ring-flash-2.0 model for Q-031.",
+  "sources": [
+    "source:inclusionai/hf-ring-flash-2-0"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Ring-flash-2.0"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:inclusionai/inclusionai"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:inclusionai/ring"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "reasoning",
+        "efficient"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-09-19",
+        "dateStatus": "confirmed",
+        "source": "source:inclusionai/hf-ring-flash-2-0",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/inclusionAI/Ring-flash-2.0",
+        "modelCardUrl": "https://huggingface.co/inclusionAI/Ring-flash-2.0",
+        "parameters": {
+          "total": {
+            "raw": "102.89B",
+            "exact": 102889705216
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Ring-flash-2.0 是 InclusionAI 基于 Ling-flash-base-2.0 经大规模强化学习后训练构建的百亿激活级稀疏混合专家推理模型，归属 Ring 家族。该模型采用 BailingMoeV2 架构，配置 256 个专家并每词元路由激活 8 个专家，总参数规模 102.89B，原生支持 32,768 词元文本上下文窗口，专注于平衡思考推理能力与多卡集群部署吞吐。模型以 MIT 协议在 Hugging Face 公开权重并配套开源 Ring-V2 训练推理代码。",
+        "en": "Ring-flash-2.0 is a 102.89B sparse mixture-of-experts reasoning model from InclusionAI in the Ring family, post-trained via reinforcement learning from Ling-flash-base-2.0. Built on the BailingMoeV2 architecture with 256 experts (8 routed per token) and a 32,768-token context window, it balances multi-step reasoning capability with efficient serving throughput on multi-GPU clusters. Released under the MIT license on Hugging Face alongside the Ring-V2 open-source code repository, it is distributed exclusively as open weights. Complete checkpoint weights and configuration files are maintained in the inclusionAI/Ring-flash-2.0 repository for self-hosted deployment without a direct first-party commercial inference endpoint."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:inclusionai/hf-ring-flash-2-0"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:be1bc61e4bd205287ecf8837eb79a345c306d38a5f689164cd54caf899a555ae",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:be1bc61e4bd205287ecf8837eb79a345c306d38a5f689164cd54caf899a555ae",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}
