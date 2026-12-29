@@ -1,0 +1,43 @@
+{
+  "id": "benchmark:gaia-benchmark/gaia",
+  "name": "GAIA",
+  "maintainer": "org:gaia-benchmark/gaia-benchmark",
+  "version": "2023",
+  "task": "agent",
+  "subsets": [
+    {
+      "key": "validation",
+      "name": "GAIA Validation Split (165 Questions)",
+      "sampleCount": 165
+    },
+    {
+      "key": "test",
+      "name": "GAIA Private Test Leaderboard (301 Questions)",
+      "sampleCount": 301
+    }
+  ],
+  "metric": "exact_match_accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://huggingface.co/spaces/gaia-benchmark/leaderboard",
+  "kind": "static_dataset",
+  "tags": [
+    "agent",
+    "tool-use",
+    "web-browsing",
+    "reasoning",
+    "multimodal"
+  ],
+  "description": {
+    "zh-CN": "GAIA（General AI Assistants）是由 Meta FAIR、Hugging Face 等机构研究者联合发布的通用人工智能助手基准，包含 466 道面向现实场景的复杂问题，划分为 165 道公开验证集与 301 道私有测试集，并按步骤复杂度分为三个难度等级。题目对人类而言概念清晰但要求模型综合运用网页检索、文件解析、代码执行与多步逻辑推理才能得出简短唯一答案，采用严格精确匹配准确率百分比评判整体任务完成度。",
+    "en": "GAIA (General AI Assistants) is a real-world benchmark created by researchers from Meta FAIR, Hugging Face, and collaborators to test general-purpose AI assistant capabilities. It consists of 466 questions divided into a 165-item public validation split and a 301-item private leaderboard test split spanning three difficulty levels. Tasks are conceptually straightforward for humans yet require web browsing, file inspection, coding, and multi-step reasoning to produce concise verifiable answers scored by exact-match accuracy percentage."
+  },
+  "sources": [
+    "source:benchmarks/gaia-paper",
+    "source:benchmarks/gaia-leaderboard"
+  ]
+}
