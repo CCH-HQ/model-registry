@@ -1,0 +1,106 @@
+{
+  "name": "Voyage 4 Large",
+  "family": "family:voyageai/voyage",
+  "publisher": "org:voyageai/voyageai",
+  "revision": "2026-01-15",
+  "release": {
+    "date": "2026-01-15",
+    "dateStatus": "confirmed",
+    "source": "source:voyageai/blog-voyage-4",
+    "sourceKind": "official_blog"
+  },
+  "tasks": [
+    "embedding",
+    "search",
+    "classification"
+  ],
+  "positioning": [
+    "flagship",
+    "specialized"
+  ],
+  "stage": "ga",
+  "architecture": {
+    "kind": "moe",
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 32000,
+    "embeddingDimensions": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "defaultEmbeddingDimension": 1024,
+    "supportsTruncation": true,
+    "maxDocumentsPerRequest": 1000
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "features": {
+    "batch_api": true
+  },
+  "description": {
+    "zh-CN": "Voyage 4 Large 是 Voyage AI 推出的 Voyage 4 旗舰通用文本向量嵌入模型，首次在生产级文本嵌入中引入混合专家（MoE）骨干。它支持 32K 上下文多语言文本输入、256 至 2048 套娃维度与多精度量化输出，并与同系列型号共享同一向量空间，可实现大模型建库、小模型查询的非对称检索。模型面向企业 RAG 与大规模语义搜索，支持 12 小时异步批处理，仅输出向量而不执行文本生成，单次同步请求总上限为 120K token。",
+    "en": "Voyage 4 Large is Voyage AI's flagship general-purpose text embedding model in the Voyage family and its first production Mixture-of-Experts (MoE) embedding architecture. Accepting multilingual text up to a 32K-token context window, it outputs Matryoshka vectors at 256, 512, 1024, or 2048 dimensions across float, int8, uint8, binary, and ubinary data types. All Voyage 4 models share a unified embedding space, enabling asymmetric retrieval that indexes documents with Voyage 4 Large while querying with smaller siblings. It supports 12-hour asynchronous batch processing for large-scale enterprise RAG and semantic search, handles vectorization only rather than text generation, and caps synchronous requests at 120K total tokens."
+  },
+  "docsUrl": "https://docs.voyageai.com/docs/embeddings",
+  "tags": [
+    "embedding",
+    "moe",
+    "shared-embedding-space",
+    "matryoshka",
+    "voyage-4"
+  ],
+  "sources": [
+    "source:voyageai/blog-voyage-4",
+    "source:voyageai/docs-embeddings",
+    "source:voyageai/docs-pricing",
+    "source:voyageai/docs-batch-inference"
+  ],
+  "notes": "First production Mixture-of-Experts (MoE) embedding model from Voyage AI. Shares a compatible embedding space with voyage-4, voyage-4-lite, and voyage-4-nano for asymmetric retrieval. Max 120,000 total tokens per synchronous /v1/embeddings request.",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture/kind",
+        "/architecture/openWeights",
+        "/family",
+        "/features/batch_api",
+        "/limits/contextWindow",
+        "/limits/embeddingDimensions",
+        "/modalities/input",
+        "/modalities/output",
+        "/name",
+        "/positioning",
+        "/tasks"
+      ],
+      "revision": "2026-01-15",
+      "factFingerprint": "sha256:4a9824fb46cf7149120379720b7708e51fce429ef85fc420359287de8ac2392e",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture/kind",
+        "/architecture/openWeights",
+        "/family",
+        "/features/batch_api",
+        "/limits/contextWindow",
+        "/limits/embeddingDimensions",
+        "/modalities/input",
+        "/modalities/output",
+        "/name",
+        "/positioning",
+        "/tasks"
+      ],
+      "revision": "2026-01-15",
+      "factFingerprint": "sha256:4a9824fb46cf7149120379720b7708e51fce429ef85fc420359287de8ac2392e",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

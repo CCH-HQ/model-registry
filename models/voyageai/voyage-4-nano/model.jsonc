@@ -1,0 +1,120 @@
+{
+  "name": "Voyage 4 Nano",
+  "family": "family:voyageai/voyage",
+  "publisher": "org:voyageai/voyageai",
+  "revision": "2026-01-15",
+  "release": {
+    "date": "2026-01-15",
+    "dateStatus": "confirmed",
+    "source": "source:voyageai/blog-voyage-4",
+    "sourceKind": "official_blog"
+  },
+  "tasks": [
+    "embedding",
+    "search",
+    "classification"
+  ],
+  "positioning": [
+    "lightweight",
+    "edge",
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/MongoDB/voyage-4-nano",
+    "modelCardUrl": "https://huggingface.co/MongoDB/voyage-4-nano",
+    "parameters": {
+      "total": {
+        "raw": "340M (180M non-embedding + 160M embedding)",
+        "exact": 340000000,
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 32000,
+    "embeddingDimensions": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "defaultEmbeddingDimension": 2048,
+    "supportsTruncation": true
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "Voyage 4 Nano 是 Voyage AI 在 Voyage 4 系列中推出的首款开放权重多语言文本嵌入模型，按 Apache-2.0 协议公开发布于 Hugging Face。该稠密模型基于 12 层双向 Qwen3 架构，总参数 340M（180M 非嵌入与 160M 嵌入），默认输出 2048 维向量并支持 32K 上下文、256 至 2048 套娃维度与量化感知格式。该模型与云端系列共享统一向量空间，便于本地原型验证与边缘查询编码，且仅提供开放权重自托管运行，不设官方托管接口。",
+    "en": "Voyage 4 Nano is Voyage AI's first open-weight multilingual text embedding model in the Voyage 4 family, released under the Apache-2.0 license on Hugging Face (MongoDB/voyage-4-nano). Built on a 12-layer bidirectional Qwen3 dense architecture totaling 340M parameters (180M non-embedding plus 160M embedding), it outputs 2048-dimensional vectors by default while supporting a 32K-token context window, 256 to 2048 Matryoshka dimensions, and quantization-aware precision formats. Sharing the unified Voyage 4 embedding space with hosted Voyage 4 models, it enables local prototyping, edge query encoding, and production migration without re-indexing; it is distributed strictly for self-hosted execution rather than via the hosted Voyage AI REST API."
+  },
+  "docsUrl": "https://huggingface.co/MongoDB/voyage-4-nano",
+  "tags": [
+    "embedding",
+    "open-weights",
+    "apache-2.0",
+    "qwen3-backbone",
+    "shared-embedding-space",
+    "voyage-4"
+  ],
+  "sources": [
+    "source:voyageai/blog-voyage-4",
+    "source:voyageai/hf-voyage-4-nano",
+    "source:voyageai/docs-embeddings"
+  ],
+  "notes": "Canonical Hugging Face repo is https://huggingface.co/MongoDB/voyage-4-nano (voyageai/voyage-4-nano redirects there). Uses custom modeling_qwen3_bidirectional.Qwen3BidirectionalModel (12 layers, hidden_size 1024, max_position_embeddings 40960, 32K recommended context). Self-hosted open-weights distribution only; no hosted Voyage API endpoint.",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture/kind",
+        "/architecture/license",
+        "/architecture/openWeights",
+        "/architecture/parameters/total/raw",
+        "/family",
+        "/limits/contextWindow",
+        "/limits/defaultEmbeddingDimension",
+        "/limits/embeddingDimensions",
+        "/modalities/input",
+        "/modalities/output",
+        "/name",
+        "/positioning",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "2026-01-15",
+      "factFingerprint": "sha256:d381ace61548ee6ba304e94b5d84f1ee2520bfb87bcbcd45fed829fd02f09eca",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture/kind",
+        "/architecture/license",
+        "/architecture/openWeights",
+        "/architecture/parameters/total/raw",
+        "/family",
+        "/limits/contextWindow",
+        "/limits/defaultEmbeddingDimension",
+        "/limits/embeddingDimensions",
+        "/modalities/input",
+        "/modalities/output",
+        "/name",
+        "/positioning",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "2026-01-15",
+      "factFingerprint": "sha256:d381ace61548ee6ba304e94b5d84f1ee2520bfb87bcbcd45fed829fd02f09eca",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

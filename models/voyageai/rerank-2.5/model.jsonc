@@ -1,0 +1,88 @@
+{
+  "name": "Rerank 2.5",
+  "family": "family:voyageai/rerank",
+  "publisher": "org:voyageai/voyageai",
+  "revision": "2025-08-11",
+  "release": {
+    "date": "2025-08-11",
+    "dateStatus": "confirmed",
+    "source": "source:voyageai/blog-rerank-2-5",
+    "sourceKind": "official_blog"
+  },
+  "tasks": [
+    "rerank",
+    "search"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "ga",
+  "architecture": {
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 32000,
+    "maxInputTokens": 600000,
+    "supportsTruncation": true,
+    "maxDocumentsPerRequest": 1000
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "description": {
+    "zh-CN": "Rerank 2.5 是 Voyage AI 在 Voyage Rerank 家族中首次引入自然语言指令遵循与 32K 长上下文能力的第二代交叉编码器语义重排模型。它允许在查询中附带自然语言相关性约束动态引导排序，单请求支持最长 8K 查询、1,000 篇候选文档与 600K 总 token，覆盖多语言、法律、金融及技术文档精排。目前保留在官方旧版目录中供存量系统稳定调用，新任务通常由接口兼容的 rerank-3 承接。",
+    "en": "Rerank 2.5 is Voyage AI's second-generation cross-encoder reranker in the Voyage Rerank family, introducing natural-language instruction following alongside a 32K-token combined query-document context window. Allowing developers to steer relevance scoring by attaching task instructions directly to queries, it handles up to 8K query tokens, 1,000 candidate documents, and 600K total tokens per request across multilingual, legal, financial, and technical search pipelines. Maintained under Voyage AI's older-models catalog for existing integrations, it produces structured relevance rankings without text generation and has been succeeded by drop-in upgrade rerank-3."
+  },
+  "docsUrl": "https://docs.voyageai.com/docs/reranker",
+  "tags": [
+    "rerank",
+    "cross-encoder",
+    "instruction-following",
+    "legacy-maintained"
+  ],
+  "sources": [
+    "source:voyageai/blog-rerank-2-5",
+    "source:voyageai/docs-reranker",
+    "source:voyageai/docs-pricing"
+  ],
+  "notes": "Prior-generation instruction-following reranker maintained in Voyage AI's Older Models catalog; superseded by drop-in upgrade rerank-3. Max 8,000 query tokens, 1,000 documents, and 600,000 total tokens per request.",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture/openWeights",
+        "/family",
+        "/limits/contextWindow",
+        "/limits/maxDocumentsPerRequest",
+        "/modalities/input",
+        "/modalities/output",
+        "/name",
+        "/positioning",
+        "/tasks"
+      ],
+      "revision": "2025-08-11",
+      "factFingerprint": "sha256:eee9d8ed38e673c263e247a5d6d8f470ff1ed553041b879962357947908114b0",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture/openWeights",
+        "/family",
+        "/limits/contextWindow",
+        "/limits/maxDocumentsPerRequest",
+        "/modalities/input",
+        "/modalities/output",
+        "/name",
+        "/positioning",
+        "/tasks"
+      ],
+      "revision": "2025-08-11",
+      "factFingerprint": "sha256:eee9d8ed38e673c263e247a5d6d8f470ff1ed553041b879962357947908114b0",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "name": "Rerank 3 Lite",
+  "family": "family:voyageai/rerank",
+  "publisher": "org:voyageai/voyageai",
+  "revision": "2026-09-30",
+  "release": {
+    "date": "2026-09-30",
+    "dateStatus": "confirmed",
+    "source": "source:voyageai/blog-rerank-3",
+    "sourceKind": "official_blog"
+  },
+  "tasks": [
+    "rerank",
+    "search"
+  ],
+  "positioning": [
+    "fast",
+    "lightweight",
+    "specialized"
+  ],
+  "stage": "ga",
+  "inherits": {
+    "from": "model:voyageai/rerank-2.5-lite",
+    "revision": "2025-08-11"
+  },
+  "architecture": {
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 32000,
+    "maxInputTokens": 600000,
+    "supportsTruncation": true,
+    "maxDocumentsPerRequest": 1000
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "features": {
+    "batch_api": true
+  },
+  "description": {
+    "zh-CN": "Rerank 3 Lite 是 Voyage AI 在 Voyage Rerank 家族中面向低延迟场景推出的轻量级第三代交叉编码器重排模型，承接 rerank-2.5-lite 并保持分数分布校准兼容。它完整保留 32K 联合上下文（查询上限 8K）、单请求 1,000 篇文档与 600K 总 token 上限以及自然语言指令引导能力，面向实时 RAG、多语言搜索与高频代码精排。模型支持异步批处理，仅输出结构化分数，复杂细粒度判别略低于旗舰 Rerank 3。",
+    "en": "Rerank 3 Lite is Voyage AI's latency-optimized third-generation cross-encoder reranker in the Voyage Rerank family, serving as a drop-in successor to rerank-2.5-lite with calibrated score distributions. Retaining the full 32K-token combined query-document context window (8K-token query limit), 1,000-document and 600K-total-token request ceilings, and natural-language instruction following, it targets real-time RAG, multilingual search, and high-frequency coding-agent reranking where response speed matters. It supports 12-hour asynchronous batch processing, outputs structured relevance scores without text generation, and trades a small margin of maximum discrimination relative to flagship Rerank 3 for faster serving."
+  },
+  "docsUrl": "https://docs.voyageai.com/docs/reranker",
+  "tags": [
+    "rerank",
+    "lightweight",
+    "cross-encoder",
+    "instruction-following"
+  ],
+  "sources": [
+    "source:voyageai/blog-rerank-3",
+    "source:voyageai/docs-reranker",
+    "source:voyageai/docs-pricing",
+    "source:voyageai/docs-batch-inference"
+  ],
+  "notes": "Latency-optimized drop-in upgrade over rerank-2.5-lite with calibrated scores, 32,000-token combined query+document context (max 8,000 query tokens), max 1,000 documents and 600,000 total tokens per request on POST /v1/rerank.",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture/openWeights",
+        "/family",
+        "/features/batch_api",
+        "/inherits/from",
+        "/limits/contextWindow",
+        "/limits/maxDocumentsPerRequest",
+        "/modalities/input",
+        "/modalities/output",
+        "/name",
+        "/positioning",
+        "/tasks"
+      ],
+      "revision": "2026-09-30",
+      "factFingerprint": "sha256:a65ce8f1582215d9ea506b165e043083e6a7cb6820c0c63e793accd933fd6af5",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture/openWeights",
+        "/family",
+        "/features/batch_api",
+        "/inherits/from",
+        "/limits/contextWindow",
+        "/limits/maxDocumentsPerRequest",
+        "/modalities/input",
+        "/modalities/output",
+        "/name",
+        "/positioning",
+        "/tasks"
+      ],
+      "revision": "2026-09-30",
+      "factFingerprint": "sha256:a65ce8f1582215d9ea506b165e043083e6a7cb6820c0c63e793accd933fd6af5",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

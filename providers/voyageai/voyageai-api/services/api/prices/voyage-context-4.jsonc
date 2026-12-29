@@ -1,0 +1,56 @@
+{
+  "offer": "voyage-context-4",
+  "service": "service:voyageai/voyageai-api/api",
+  "target": "model:voyageai/voyage-context-4",
+  "seller": "org:voyageai/voyageai",
+  "billingEntity": "org:voyageai/voyageai",
+  "callIds": [
+    "voyage-context-4"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "standard",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:voyageai/docs-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "embedding": {
+          "price": "0.12",
+          "unit": "per_M_tokens",
+          "freeAllowance": {
+            "quantity": 200000000,
+            "unit": "tokens",
+            "resetPeriod": "lifetime",
+            "scope": "account"
+          },
+          "source": "source:voyageai/docs-pricing",
+          "note": "First 200,000,000 synchronous tokens per account are free; free token credits do not apply to Batch API usage."
+        }
+      },
+      "rules": {
+        "batch_tier": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "embedding"
+          ],
+          "multiplier": "0.67",
+          "source": "source:voyageai/docs-batch-inference",
+          "note": "Asynchronous Batch API (POST /v1/batches, 12-hour completion window) provides a 33% discount (0.67x) relative to standard synchronous pricing. Free account token credits do not apply to Batch API usage; uploaded batch files on /v1/files incur $0.05/GB/month storage with 30-day retention."
+        }
+      }
+    }
+  }
+}

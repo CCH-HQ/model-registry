@@ -1,0 +1,68 @@
+{
+  "name": "Voyage AI REST API",
+  "provider": "provider:voyageai/voyageai-api",
+  "seller": "org:voyageai/voyageai",
+  "operator": "org:voyageai/voyageai",
+  "billingEntity": "org:voyageai/voyageai",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "typesafe",
+    "openai-compatible"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.voyageai.com/v1/embeddings",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "typesafe",
+      "notes": "Text and domain-specific embedding endpoint (also compatible with OpenAI-style /v1/embeddings payloads for basic vectorization)."
+    },
+    {
+      "url": "https://api.voyageai.com/v1/contextualizedembeddings",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "typesafe",
+      "notes": "Contextualized chunk embedding endpoint encoding document chunks jointly with full-document context and optional server-side auto-chunking."
+    },
+    {
+      "url": "https://api.voyageai.com/v1/multimodalembeddings",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "typesafe",
+      "notes": "Unified multimodal embedding endpoint accepting interleaved text, image, and video inputs."
+    },
+    {
+      "url": "https://api.voyageai.com/v1/rerank",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "typesafe",
+      "notes": "Cross-encoder passage reranking endpoint supporting natural-language instructions and up to 1,000 candidate documents per request."
+    },
+    {
+      "url": "https://api.voyageai.com/v1/batches",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "typesafe",
+      "notes": "OpenAI-Batch-compatible asynchronous batch inference endpoint (12-hour completion window, 33% discount) supporting /v1/embeddings, /v1/contextualizedembeddings, and /v1/rerank; Files API storage (/v1/files) is billed at $0.05/GB/month with 30-day automatic retention."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:voyageai/docs-introduction",
+    "source:voyageai/docs-pricing",
+    "source:voyageai/docs-batch-inference",
+    "source:voyageai/blog-batch-api",
+    "source:voyageai/docs-rate-limits"
+  ],
+  "notes": "Usage-based USD billing tied to API key accounts with Tier 1–3 dynamic RPM/TPM limits. Introductory lifetime free allowances (50M–200M tokens; 150B pixels for multimodal) apply to synchronous standard endpoints on active models and do not apply to Batch API requests."
+}

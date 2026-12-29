@@ -1,0 +1,213 @@
+{
+  "changeId": "models-voyageai-voyage-context-4-0001-initial",
+  "subject": "model:voyageai/voyage-context-4",
+  "subjectPath": "models/voyageai/voyage-context-4/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T18:45:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial primary-source model record for model:voyageai/voyage-context-4 verified against official Voyage AI release blogs and docs on 2026-12-29.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Voyage Context 4"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:voyageai/voyage-context"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:voyageai/voyageai"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-06-29"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-06-29",
+        "dateStatus": "confirmed",
+        "source": "source:voyageai/blog-voyage-context-4",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "search"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/inherits",
+      "newValue": {
+        "from": "model:voyageai/voyage-context-3",
+        "revision": "2025-07-23"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32000,
+        "maxInputTokens": 120000,
+        "embeddingDimensions": [
+          256,
+          512,
+          1024,
+          2048
+        ],
+        "defaultEmbeddingDimension": 1024,
+        "supportsTruncation": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "batch_api": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Voyage Context 4 是 Voyage AI 在 Voyage Context 家族中推出的第二代上下文分块嵌入模型，在 voyage-context-3 基础上升级为混合专家（MoE）架构。模型单次前向即可联合编码整篇文档与各分块，新增内置自动分块、超 32K 长文档透明切分（单请求上限 120K 词元、16,000 块）及原生重叠分块能力，支持 256 至 2048 套娃维度与量化输出。适用于长合同、研报与技术手册检索增强生成，支持十二小时异步批处理，仅通过专用上下文分块端点接收纯文本输入。",
+        "en": "Voyage Context 4 is Voyage AI's second-generation contextualized chunk embedding model in the Voyage Context family, succeeding voyage-context-3 with a Mixture-of-Experts (MoE) backbone. Encoding all chunks jointly against full-document context in a single pass, it adds built-in server-side auto-chunking, transparent splitting for documents exceeding 32K tokens up to 120K total tokens and 16,000 chunks per request, and native overlapping-chunk support alongside 256 to 2048 Matryoshka dimensions and quantized formats. Serving both single-vector and chunk-level long-document RAG pipelines with 12-hour batch inference, it operates exclusively on text inputs through the dedicated contextualized embeddings endpoint."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.voyageai.com/docs/contextualized-chunk-embeddings"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "embedding",
+        "contextualized-chunks",
+        "moe",
+        "auto-chunking",
+        "matryoshka"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:voyageai/blog-voyage-context-4",
+        "source:voyageai/docs-contextualized-embeddings",
+        "source:voyageai/docs-pricing",
+        "source:voyageai/docs-batch-inference"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Drop-in MoE replacement for voyage-context-3 on POST /v1/contextualizedembeddings. Supports enable_auto_chunking, transparent splitting beyond 32,000 tokens (up to 120,000 total tokens and 16,000 chunks per request), overlapping chunks, and float/int8/uint8/binary/ubinary dtypes."
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture/kind",
+            "/architecture/openWeights",
+            "/family",
+            "/features/batch_api",
+            "/inherits/from",
+            "/limits/contextWindow",
+            "/limits/embeddingDimensions",
+            "/limits/maxInputTokens",
+            "/modalities/input",
+            "/modalities/output",
+            "/name",
+            "/positioning",
+            "/tasks"
+          ],
+          "revision": "2026-06-29",
+          "factFingerprint": "sha256:979e196b0b1bc404189e2848426ee4e1699036650c95761dcaebfb4aae20dbe5",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture/kind",
+            "/architecture/openWeights",
+            "/family",
+            "/features/batch_api",
+            "/inherits/from",
+            "/limits/contextWindow",
+            "/limits/embeddingDimensions",
+            "/limits/maxInputTokens",
+            "/modalities/input",
+            "/modalities/output",
+            "/name",
+            "/positioning",
+            "/tasks"
+          ],
+          "revision": "2026-06-29",
+          "factFingerprint": "sha256:979e196b0b1bc404189e2848426ee4e1699036650c95761dcaebfb4aae20dbe5",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    }
+  ],
+  "sources": [
+    "source:voyageai/blog-voyage-context-4",
+    "source:voyageai/docs-contextualized-embeddings",
+    "source:voyageai/docs-pricing",
+    "source:voyageai/docs-batch-inference"
+  ]
+}

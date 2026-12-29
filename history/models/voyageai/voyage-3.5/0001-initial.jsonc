@@ -1,0 +1,187 @@
+{
+  "changeId": "models-voyageai-voyage-3-5-0001-initial",
+  "subject": "model:voyageai/voyage-3.5",
+  "subjectPath": "models/voyageai/voyage-3.5/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T18:45:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial primary-source model record for model:voyageai/voyage-3.5 verified against official Voyage AI release blogs and docs on 2026-12-29.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Voyage 3.5"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:voyageai/voyage"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:voyageai/voyageai"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2025-05-20"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-05-20",
+        "dateStatus": "confirmed",
+        "source": "source:voyageai/blog-voyage-3-5",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "search",
+        "classification"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32000,
+        "embeddingDimensions": [
+          256,
+          512,
+          1024,
+          2048
+        ],
+        "defaultEmbeddingDimension": 1024,
+        "supportsTruncation": true,
+        "maxDocumentsPerRequest": 1000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Voyage 3.5 是 Voyage AI 在 Voyage 家族中推出的上一代通用多语言文本向量嵌入模型，经由大模型蒸馏并结合重排信号训练而成。它支持 32K 上下文、256 至 2048 套娃维度以及多种量化输出格式，单次请求总容量上限 320K token，适用于语义检索、二值初筛重打分与企业 RAG 索引。当前该型号列于官方旧版目录持续维持兼容访问以保护存量向量库，不与后续 Voyage 4 系列共享向量空间。",
+        "en": "Voyage 3.5 is a prior-generation general-purpose multilingual text embedding model developed by Voyage AI in the Voyage family, trained with distillation and reranker supervision. Supporting a 32K-token context window, Matryoshka dimensions of 256, 512, 1024, and 2048, and quantization-aware float, int8, uint8, binary, and ubinary outputs, it accommodates up to 320K total tokens per request for semantic retrieval, binary rescoring, and enterprise RAG indexing. Retained under Voyage AI's older-models catalog to keep existing vector indexes operational, it has been succeeded by Voyage 4 and does not share the Voyage 4 cross-model vector space."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.voyageai.com/docs/embeddings"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "embedding",
+        "legacy-maintained",
+        "matryoshka",
+        "voyage-3.5"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:voyageai/blog-voyage-3-5",
+        "source:voyageai/docs-embeddings",
+        "source:voyageai/docs-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Prior-generation general-purpose embedding model maintained in Voyage AI's Older Models catalog for existing indexes; superseded by voyage-4. Max 320,000 total tokens per /v1/embeddings request."
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture/openWeights",
+            "/family",
+            "/limits/contextWindow",
+            "/limits/embeddingDimensions",
+            "/modalities/input",
+            "/modalities/output",
+            "/name",
+            "/positioning",
+            "/tasks"
+          ],
+          "revision": "2025-05-20",
+          "factFingerprint": "sha256:9beb206ac4b91156d7844f1a5e38f447af74597e7725bd1cf48c19789a8fac69",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture/openWeights",
+            "/family",
+            "/limits/contextWindow",
+            "/limits/embeddingDimensions",
+            "/modalities/input",
+            "/modalities/output",
+            "/name",
+            "/positioning",
+            "/tasks"
+          ],
+          "revision": "2025-05-20",
+          "factFingerprint": "sha256:9beb206ac4b91156d7844f1a5e38f447af74597e7725bd1cf48c19789a8fac69",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    }
+  ],
+  "sources": [
+    "source:voyageai/blog-voyage-3-5",
+    "source:voyageai/docs-embeddings",
+    "source:voyageai/docs-pricing"
+  ]
+}
