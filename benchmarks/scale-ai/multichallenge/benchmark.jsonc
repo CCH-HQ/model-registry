@@ -1,0 +1,37 @@
+{
+  "id": "benchmark:scale-ai/multichallenge",
+  "name": "MultiChallenge",
+  "maintainer": "org:scale-ai/scale-ai",
+  "version": "1.0",
+  "task": "instruction_following",
+  "subsets": [
+    {
+      "key": "overall",
+      "name": "Overall MultiChallenge Set",
+      "sampleCount": 273
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://labs.scale.com/leaderboard/multichallenge",
+  "kind": "static_dataset",
+  "tags": [
+    "multi-turn",
+    "instruction-following",
+    "dialogue",
+    "memory"
+  ],
+  "description": {
+    "zh-CN": "MultiChallenge 是由 Scale AI 研究团队推出的真实多轮对话评测基准，旨在检验语言模型在连续交互场景下维持指令遵循与上下文一致性的能力。测试集包含涵盖指令保持、跨轮推理记忆、可靠版本编辑与自我连贯性四大难点的真实多轮对话样本，并采用基于细粒度实例评分准则的自动评估框架计算通过率与置信区间，弥补单轮提示测试难以暴露长对话退化的不足。",
+    "en": "MultiChallenge is a multi-turn conversation benchmark developed by Scale AI Research to evaluate whether language models remain accurate and consistent across extended user interactions. The dataset targets four failure modes common in realistic dialogues: persistent instruction retention, inference memory across turns, reliable iterative document editing, and self-coherence without sycophantic drift. Responses are graded against instance-level rubrics to produce percentage accuracy scores alongside statistical confidence intervals on the public leaderboard."
+  },
+  "sources": [
+    "source:benchmarks/scale-multichallenge-lb",
+    "source:benchmarks/scale-multichallenge-paper"
+  ]
+}

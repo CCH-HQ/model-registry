@@ -1,0 +1,54 @@
+{
+  "id": "benchmark:arcprize/arc-agi-1",
+  "name": "ARC-AGI-1",
+  "maintainer": "org:arcprize/arcprize",
+  "version": "1.0",
+  "task": "reasoning",
+  "subsets": [
+    {
+      "key": "training",
+      "name": "Training Set",
+      "sampleCount": 400
+    },
+    {
+      "key": "public-eval",
+      "name": "Public Evaluation",
+      "sampleCount": 400
+    },
+    {
+      "key": "semi-private-eval",
+      "name": "Semi-Private Evaluation",
+      "sampleCount": 100
+    },
+    {
+      "key": "private-eval",
+      "name": "Private Evaluation",
+      "sampleCount": 100
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://arcprize.org/arc-agi/1",
+  "kind": "static_dataset",
+  "tags": [
+    "abstract-reasoning",
+    "fluid-intelligence",
+    "generalization"
+  ],
+  "description": {
+    "zh-CN": "ARC-AGI-1 是由抽象推理语料库发展而来并由 ARC Prize 基金会维护的第一代通用流体推理基准测试，用于衡量人工智能系统从极少量示例中归纳全新抽象规则的泛化能力。基准划分为训练、公开评估、半私有评估与全私有评估四个拆分，每道题呈现若干二维彩色网格输入输出对，要求模型在缺乏先验训练任务的前提下准确推断变换规律并生成完全匹配的测试网格，按两次尝试通过率计分。",
+    "en": "ARC-AGI-1 is the foundational abstract reasoning and fluid intelligence benchmark originally introduced by Francois Chollet and maintained by the ARC Prize Foundation to test skill acquisition efficiency on unfamiliar tasks. Organized into training, public evaluation, semi-private evaluation, and private holdout splits, every puzzle presents a handful of colored two-dimensional grid demonstrations and requires synthesizing exact output grids under pass-at-two scoring. The suite isolates novel rule induction and symbolic generalization from memorized domain knowledge."
+  },
+  "sources": [
+    "source:benchmarks/arc-agi-1-site",
+    "source:benchmarks/arc-agi-1-repo",
+    "source:benchmarks/arc-agi-1-paper",
+    "source:benchmarks/arcprize-leaderboard"
+  ],
+  "notes": "Training and public evaluation splits are open under Apache-2.0; semi-private (100 tasks) and private (100 tasks) splits are evaluated independently by ARC Prize Foundation."
+}
