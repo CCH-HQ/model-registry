@@ -1,0 +1,89 @@
+{
+  "name": "Solar Embedding 2 Query",
+  "family": "family:upstage/solar-embedding",
+  "publisher": "org:upstage/upstage",
+  "revision": "1",
+  "tasks": [
+    "embedding"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-06-30",
+    "dateStatus": "confirmed",
+    "source": "source:upstage/models-history",
+    "sourceKind": "api_changelog"
+  },
+  "architecture": {
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 8000,
+    "embeddingDimensions": [
+      1024
+    ],
+    "defaultEmbeddingDimension": 1024
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "features": {
+    "embeddings": true
+  },
+  "description": {
+    "zh-CN": "Solar Embedding 2 Query 是 Upstage 推出的第二代非对称检索查询端文本嵌入模型，基于 microsoft/harrier-oss-v1-0.6b 微调并专为用户检索问题表征优化。该模型接受最高 8,000 令牌的文本输入并输出 1024 维归一化稠密向量，单次请求支持最多 100 条文本与 204,800 令牌批处理，需与 Solar Embedding 2 Passage 配对使用以提升跨文档检索精度，广泛服务于企业检索增强生成、多语种知识库问答与语义搜索系统，以闭源托管接口形式运行。",
+    "en": "Solar Embedding 2 Query is Upstage's second-generation asymmetric query-side text embedding model, fine-tuned from microsoft/harrier-oss-v1-0.6b specifically to represent user search queries in information-seeking retrieval tasks. Accepting text inputs up to 8,000 tokens and outputting 1,024-dimensional normalized vectors via the OpenAI-compatible embeddings endpoint (up to 100 texts or 204,800 tokens per batch), it pairs directly with Solar Embedding 2 Passage for asymmetric document indexing. Built for enterprise retrieval-augmented generation, multilingual knowledge search, and semantic reranking pipelines, it is hosted as a proprietary API on Upstage Console."
+  },
+  "docsUrl": "https://console.upstage.ai/docs/capabilities/embed",
+  "tags": [
+    "embedding",
+    "query-encoder",
+    "asymmetric",
+    "retrieval"
+  ],
+  "sources": [
+    "source:upstage/docs-embed",
+    "source:upstage/models-history",
+    "source:upstage/changelog"
+  ],
+  "notes": "Released on 2026-06-30; fine-tuned from microsoft/harrier-oss-v1-0.6b. Proprietary query-specialized dense text embedding model fine-tuned from microsoft/harrier-oss-v1-0.6b outputting 1024-dim normalized vectors. Published limits: 8,000 token context window, 1,024-dimensional normalized vectors; up to 100 texts / 204,800 tokens per batch",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:6c230375fdcc92c70646d6483955152914c363e5cde61d7fccaf72cfdee763c0",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:6c230375fdcc92c70646d6483955152914c363e5cde61d7fccaf72cfdee763c0",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

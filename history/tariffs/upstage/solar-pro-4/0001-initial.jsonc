@@ -1,0 +1,180 @@
+{
+  "changeId": "upstage-tariff-solar-pro-4-0001",
+  "subject": "service:upstage/upstage-api/api#prices/solar-pro-4",
+  "subjectPath": "providers/upstage/upstage-api/services/api/prices/solar-pro-4.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Upstage solar-pro-4 USD tariff for Q-041.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "solar-pro-4"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:upstage/upstage-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:upstage/solar-pro-4"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:upstage/upstage"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:upstage/upstage"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "solar-pro-4",
+        "solar-pro-4-260806",
+        "solar-pro-4-contributor",
+        "solar-pro-4-260806-contributor"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/market",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:upstage/pricing",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": {
+              "price": "0.30",
+              "unit": "per_M_tokens",
+              "note": "Standard list input rate (50% promotional discount active at $0.15/1M since 2026-10-20)."
+            },
+            "cache_read": {
+              "price": "0.06",
+              "unit": "per_M_tokens",
+              "note": "Standard list cached input rate ($0.03/1M under active promo)."
+            },
+            "output": {
+              "price": "1.20",
+              "unit": "per_M_tokens",
+              "note": "Standard list output rate ($0.60/1M under active promo)."
+            }
+          },
+          "notes": "Published USD rates exclude 10% VAT. Active 50% promotional rate since 2026-10-20T00:00:00Z; opt-in Contributor tier grants 70% off list with 1-year data retention/training.",
+          "rules": {
+            "active-promo": {
+              "kind": "promotion",
+              "name": "Solar Pro 4 50% Launch Promo",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "charges": {
+                "input": "0.15",
+                "cache_read": "0.03",
+                "output": "0.60"
+              },
+              "term": {
+                "kind": "effective",
+                "effectiveFrom": "2026-10-20T00:00:00Z"
+              },
+              "source": "source:upstage/pricing",
+              "note": "Active 50% promotional rate effective since 2026-10-20T00:00:00Z."
+            },
+            "contributor-tier": {
+              "kind": "service_tier",
+              "tier": "contributor",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "charges": {
+                "input": "0.09",
+                "cache_read": "0.018",
+                "output": "0.36"
+              },
+              "source": "source:upstage/pricing",
+              "note": "Contributor call IDs (solar-pro-4-contributor, solar-pro-4-260806-contributor) offer 70% off list with opt-in 1-year storage and training."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "active-promo",
+                "contributor-tier"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    "source:upstage/pricing"
+  ]
+}

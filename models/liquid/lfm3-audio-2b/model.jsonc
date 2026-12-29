@@ -1,0 +1,105 @@
+{
+  "name": "LFM3-Audio-2B",
+  "family": "family:liquid/lfm3",
+  "publisher": "org:liquid/liquid",
+  "revision": "1",
+  "tasks": [
+    "audio-understanding",
+    "audio-generation",
+    "asr",
+    "tts"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-10-27",
+    "dateStatus": "confirmed",
+    "source": "source:liquid/blog-lfm3",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "hybrid",
+    "openWeights": true,
+    "license": "LFM Open License v1.0",
+    "weightsUrl": "https://huggingface.co/LiquidAI/LFM3-Audio-2B",
+    "parameters": {
+      "total": {
+        "raw": "2000000000"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 32768
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "audio"
+    ],
+    "output": [
+      "text",
+      "audio",
+      "tool-call"
+    ]
+  },
+  "features": {
+    "streaming": true,
+    "function_calling": true,
+    "prompt_caching": true,
+    "audio_input": true,
+    "audio_output": true
+  },
+  "description": {
+    "zh-CN": "LFM3-Audio-2B 是 Liquid AI 推出的 LFM3 系列 2B 级端到端语音对话与音频基础模型，融合 LFM3 三混合主干、因果音频编码器与 24kHz 语音编解码器。该模型支持 16kHz 音频与文本输入及文本、24kHz 语音、交替多模态与工具调用输出，具备 32,768 令牌上下文窗口并覆盖 18 种语音语言，单模型统一承担语音识别、文本转语音与端到端语音问答，适用于低延迟语音助手与离线端侧语音交互，以 LFM Open License v1.0 开源并托管于 Liquid API。",
+    "en": "LFM3-Audio-2B is Liquid AI's 2B-class end-to-end speech-to-speech foundation model in the LFM3 family, combining the LFM3 tri-hybrid backbone with a causal audio encoder and 24kHz audio codec decoder. Accepting 16kHz audio and text inputs to output text, 24kHz speech, interleaved responses, and tool calls within a 32,768-token context window across 18 speech languages, it unifies automatic speech recognition, text-to-speech, and real-time voice dialogue in one checkpoint. Designed for low-latency voice assistants and local edge audio interfaces, it ships under LFM Open License v1.0 and on Liquid API."
+  },
+  "docsUrl": "https://docs.liquid.ai/lfm/models/lfm3-audio-2b",
+  "tags": [
+    "audio",
+    "speech-to-speech",
+    "asr",
+    "tts",
+    "open-weights"
+  ],
+  "sources": [
+    "source:liquid/blog-lfm3",
+    "source:liquid/docs-lfm3-audio-2b",
+    "source:liquid/api-models",
+    "source:liquid/lfm-license"
+  ],
+  "notes": "Launched on 2026-10-27 as the speech-to-speech member of the LFM3 family. 2B-class end-to-end speech-to-speech model combining the LFM3 tri-hybrid backbone with a causal audio encoder and 24kHz audio codec decoder. Published limits: 32,768 token context window; 16kHz audio input and 24kHz audio output",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:1c1a3f74b70d3250f3e2d52ca7d1357a2f52e7590407400509681a71d65dcaba",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:1c1a3f74b70d3250f3e2d52ca7d1357a2f52e7590407400509681a71d65dcaba",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

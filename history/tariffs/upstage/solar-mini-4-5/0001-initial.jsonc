@@ -1,0 +1,232 @@
+{
+  "changeId": "upstage-tariff-solar-mini-4-5-0001",
+  "subject": "service:upstage/upstage-api/api#prices/solar-mini-4-5",
+  "subjectPath": "providers/upstage/upstage-api/services/api/prices/solar-mini-4-5.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Upstage solar-mini-4-5 USD tariff for Q-041.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "solar-mini-4-5"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:upstage/upstage-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:upstage/solar-mini-4-5"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:upstage/upstage"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:upstage/upstage"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "solar-mini-4-5",
+        "solar-mini-4-5-261203",
+        "solar-mini-4-5-contributor",
+        "solar-mini-4-5-261203-contributor",
+        "solar-mini-4",
+        "solar-mini4"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/market",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:upstage/pricing",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": {
+              "price": "0.10",
+              "unit": "per_M_tokens",
+              "note": "Standard list input rate ($0.03/1M promo until 2027-01-07, then $0.08/1M)."
+            },
+            "cache_read": {
+              "price": "0.01",
+              "unit": "per_M_tokens",
+              "note": "Standard list cached input rate ($0.003/1M promo until 2027-01-07, then $0.008/1M)."
+            },
+            "output": {
+              "price": "0.40",
+              "unit": "per_M_tokens",
+              "note": "Standard list output rate ($0.12/1M promo until 2027-01-07, then $0.32/1M)."
+            }
+          },
+          "notes": "Published USD rates exclude 10% VAT. Active 70% promotional discount runs 2026-12-16T00:00:00Z through 2027-01-07T00:00:00Z ($0.03/$0.003/$0.12), followed by scheduled standard $0.08/$0.008/$0.32 from 2027-01-07T00:00:00Z. Contributor promotional tier ($0.01/$0.001/$0.04) runs 2027-01-04T05:00:00Z through 2027-01-18T00:00:00Z, followed by scheduled Contributor $0.03/$0.003/$0.12 from 2027-01-18T00:00:00Z.",
+          "rules": {
+            "launch-promo": {
+              "kind": "promotion",
+              "name": "Solar Mini 4.5 70% Launch Promo",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "charges": {
+                "input": "0.03",
+                "cache_read": "0.003",
+                "output": "0.12"
+              },
+              "term": {
+                "kind": "effective",
+                "effectiveFrom": "2026-12-16T00:00:00Z",
+                "effectiveUntil": "2027-01-07T00:00:00Z"
+              },
+              "source": "source:upstage/pricing",
+              "note": "Active 70% off promo through 2027-01-07T00:00:00Z."
+            },
+            "standard-post-promo": {
+              "kind": "promotion",
+              "name": "Solar Mini 4.5 Scheduled Standard Rate (Post-Launch Promo)",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "charges": {
+                "input": "0.08",
+                "cache_read": "0.008",
+                "output": "0.32"
+              },
+              "term": {
+                "kind": "effective",
+                "effectiveFrom": "2027-01-07T00:00:00Z"
+              },
+              "source": "source:upstage/pricing",
+              "note": "Scheduled standard USD pricing effective 2027-01-07T00:00:00Z per upstage.ai/pricing/api."
+            },
+            "contributor-promo": {
+              "kind": "service_tier",
+              "tier": "contributor",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "charges": {
+                "input": "0.01",
+                "cache_read": "0.001",
+                "output": "0.04"
+              },
+              "term": {
+                "kind": "effective",
+                "effectiveFrom": "2027-01-04T05:00:00Z",
+                "effectiveUntil": "2027-01-18T00:00:00Z"
+              },
+              "source": "source:upstage/pricing",
+              "note": "Scheduled Contributor promotional tier from 2027-01-04T05:00:00Z through 2027-01-18T00:00:00Z."
+            },
+            "contributor-post-promo": {
+              "kind": "service_tier",
+              "tier": "contributor",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "charges": {
+                "input": "0.03",
+                "cache_read": "0.003",
+                "output": "0.12"
+              },
+              "term": {
+                "kind": "effective",
+                "effectiveFrom": "2027-01-18T00:00:00Z"
+              },
+              "source": "source:upstage/pricing",
+              "note": "Scheduled Contributor tier effective 2027-01-18T00:00:00Z per upstage.ai/pricing/api."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "launch-promo",
+                "standard-post-promo",
+                "contributor-promo",
+                "contributor-post-promo"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    "source:upstage/pricing"
+  ]
+}

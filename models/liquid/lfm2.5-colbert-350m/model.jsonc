@@ -1,0 +1,99 @@
+{
+  "name": "LFM2.5-ColBERT-350M",
+  "family": "family:liquid/lfm2-5-retrievers",
+  "publisher": "org:liquid/liquid",
+  "revision": "1",
+  "tasks": [
+    "embedding",
+    "rerank"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-06-18",
+    "dateStatus": "confirmed",
+    "source": "source:liquid/blog-retrievers",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "hybrid",
+    "openWeights": true,
+    "license": "LFM Open License v1.0",
+    "weightsUrl": "https://huggingface.co/LiquidAI/LFM2.5-ColBERT-350M",
+    "parameters": {
+      "total": {
+        "raw": "353000000"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 512,
+    "embeddingDimensions": [
+      128
+    ],
+    "defaultEmbeddingDimension": 128
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "features": {
+    "embeddings": true
+  },
+  "description": {
+    "zh-CN": "LFM2.5-ColBERT-350M 是 Liquid AI 推出的 353M 参数晚交互多向量检索与重排模型，采用 ColBERT 范式为每个令牌生成 128 维表征并通过 MaxSim 算子计算细粒度相关性。该模型支持 512 令牌文档与 32 令牌查询输入并覆盖 11 种语言，在保持低计算开销的同时较单向量检索保留更精准的词元级匹配能力，适用于高精度企业知识检索、多阶段混合搜索重排与检索增强生成管线，基于 LFM Open License v1.0 仅以开放权重形式分发。",
+    "en": "LFM2.5-ColBERT-350M is Liquid AI's 353-million-parameter late-interaction multi-vector retrieval and reranking model in the LFM2.5 Retrievers family. Encoding documents up to 512 tokens and queries up to 32 tokens across 11 languages, it emits 128-dimensional per-token vectors scored via MaxSim late interaction for fine-grained token-level matching. Designed to deliver higher retrieval precision than single-vector encoders while keeping inference compact, it fits enterprise search, multi-stage hybrid reranking, and retrieval-augmented generation pipelines, and is distributed solely as open weights under LFM Open License v1.0."
+  },
+  "docsUrl": "https://docs.liquid.ai/lfm/models/lfm25-colbert-350m",
+  "tags": [
+    "colbert",
+    "rerank",
+    "multi-vector",
+    "embedding",
+    "open-weights"
+  ],
+  "sources": [
+    "source:liquid/blog-retrievers",
+    "source:liquid/docs-colbert-350m",
+    "source:liquid/lfm-license"
+  ],
+  "notes": "Released on 2026-06-18 alongside LFM2.5-Embedding-350M. ~353M-parameter late-interaction ColBERT multi-vector retriever producing 128-dim per-token vectors scored via MaxSim. Published limits: 512-token document / 32-token query limit; 128-dim per-token MaxSim vectors across 11 languages",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:80c4fab445ccb4a9e657e10b98c98b8eecaf309f418e0d7473b79dc8e5627c41",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:80c4fab445ccb4a9e657e10b98c98b8eecaf309f418e0d7473b79dc8e5627c41",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Liquid Hosted API",
+  "provider": "provider:liquid/liquid-api",
+  "seller": "org:liquid/liquid",
+  "operator": "org:liquid/liquid",
+  "billingEntity": "org:liquid/liquid",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-compatible",
+    "typesafe"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.liquid.ai/openai/v1",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "openai-compatible",
+      "notes": "OpenAI-compatible Chat Completions and Batch API (/openai/v1/batches) endpoint serving LFM3 and LFM2.5-24B-A2B models."
+    },
+    {
+      "url": "https://api.liquid.ai/decisions/v1/systemone",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "typesafe",
+      "notes": "TypeSafe System One single-pass structured decision endpoint serving d1.3-ultra, d1.3, d1.2-ultra, and d1.2 (up to 128 questions per call, 4.5 MB max payload)."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:liquid/api-overview",
+    "source:liquid/api-models",
+    "source:liquid/api-decisions"
+  ],
+  "notes": "Each API response includes list-price USD usage.cost alongside token counts."
+}

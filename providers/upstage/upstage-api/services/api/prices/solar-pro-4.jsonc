@@ -1,0 +1,99 @@
+{
+  "offer": "solar-pro-4",
+  "service": "service:upstage/upstage-api/api",
+  "target": "model:upstage/solar-pro-4",
+  "seller": "org:upstage/upstage",
+  "billingEntity": "org:upstage/upstage",
+  "callIds": [
+    "solar-pro-4",
+    "solar-pro-4-260806",
+    "solar-pro-4-contributor",
+    "solar-pro-4-260806-contributor"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:upstage/pricing",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "0.30",
+          "unit": "per_M_tokens",
+          "note": "Standard list input rate (50% promotional discount active at $0.15/1M since 2026-10-20)."
+        },
+        "cache_read": {
+          "price": "0.06",
+          "unit": "per_M_tokens",
+          "note": "Standard list cached input rate ($0.03/1M under active promo)."
+        },
+        "output": {
+          "price": "1.20",
+          "unit": "per_M_tokens",
+          "note": "Standard list output rate ($0.60/1M under active promo)."
+        }
+      },
+      "notes": "Published USD rates exclude 10% VAT. Active 50% promotional rate since 2026-10-20T00:00:00Z; opt-in Contributor tier grants 70% off list with 1-year data retention/training.",
+      "rules": {
+        "active-promo": {
+          "kind": "promotion",
+          "name": "Solar Pro 4 50% Launch Promo",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "0.15",
+            "cache_read": "0.03",
+            "output": "0.60"
+          },
+          "term": {
+            "kind": "effective",
+            "effectiveFrom": "2026-10-20T00:00:00Z"
+          },
+          "source": "source:upstage/pricing",
+          "note": "Active 50% promotional rate effective since 2026-10-20T00:00:00Z."
+        },
+        "contributor-tier": {
+          "kind": "service_tier",
+          "tier": "contributor",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "0.09",
+            "cache_read": "0.018",
+            "output": "0.36"
+          },
+          "source": "source:upstage/pricing",
+          "note": "Contributor call IDs (solar-pro-4-contributor, solar-pro-4-260806-contributor) offer 70% off list with opt-in 1-year storage and training."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "active-promo",
+            "contributor-tier"
+          ]
+        }
+      ]
+    }
+  }
+}

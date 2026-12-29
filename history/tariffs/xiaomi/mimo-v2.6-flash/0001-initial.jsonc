@@ -1,0 +1,190 @@
+{
+  "changeId": "xiaomi-tariff-mimo-v2.6-flash-0001",
+  "subject": "service:xiaomi/mimo-api/api#prices/mimo-v2.6-flash",
+  "subjectPath": "providers/xiaomi/mimo-api/services/api/prices/mimo-v2.6-flash.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Xiaomi mimo-v2.6-flash native dual-currency tariff for Q-030.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "mimo-v2.6-flash"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:xiaomi/mimo-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:xiaomi/mimo-v2.6-flash"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:xiaomi/xiaomi"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:xiaomi/xiaomi"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "mimo-v2.6-flash"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/market",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "CNY": {
+          "source": "source:xiaomi/pricing-zh",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": {
+              "price": "1",
+              "unit": "per_M_tokens",
+              "note": "Cache miss input token rate."
+            },
+            "cache_read": {
+              "price": "0.02",
+              "unit": "per_M_tokens",
+              "note": "Cache hit input token rate."
+            },
+            "cache_write": {
+              "status": "free",
+              "note": "Cache creation is limited-time free per official Xiaomi MiMo pricing table."
+            },
+            "output": {
+              "price": "2",
+              "unit": "per_M_tokens"
+            }
+          },
+          "notes": "Official China mainland native CNY rate card.",
+          "rules": {
+            "batch-api": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "multiplier": "0.5",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "source": "source:xiaomi/pricing-zh",
+              "note": "Batch API asynchronous processing is priced at 50% of standard token rates (cache write remains free)."
+            }
+          }
+        },
+        "USD": {
+          "source": "source:xiaomi/pricing-en",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": {
+              "price": "0.14",
+              "unit": "per_M_tokens",
+              "note": "Cache miss input token rate."
+            },
+            "cache_read": {
+              "price": "0.0028",
+              "unit": "per_M_tokens",
+              "note": "Cache hit input token rate."
+            },
+            "cache_write": {
+              "status": "free",
+              "note": "Cache creation is limited-time free per official Xiaomi MiMo pricing table."
+            },
+            "output": {
+              "price": "0.28",
+              "unit": "per_M_tokens"
+            }
+          },
+          "notes": "Official international native USD rate card.",
+          "rules": {
+            "batch-api": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "multiplier": "0.5",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "source": "source:xiaomi/pricing-en",
+              "note": "Batch API asynchronous processing is priced at 50% of standard token rates (cache write remains free)."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/resourceRefs",
+      "newValue": [
+        "resource:xiaomi/web-search"
+      ]
+    }
+  ],
+  "sources": [
+    "source:xiaomi/pricing-en",
+    "source:xiaomi/pricing-zh"
+  ]
+}

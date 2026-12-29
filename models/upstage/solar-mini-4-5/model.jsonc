@@ -1,0 +1,113 @@
+{
+  "name": "Solar Mini 4.5",
+  "family": "family:upstage/solar-llm",
+  "publisher": "org:upstage/upstage",
+  "revision": "1",
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "code"
+  ],
+  "positioning": [
+    "fast"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-12-03",
+    "dateStatus": "confirmed",
+    "source": "source:upstage/models-history",
+    "sourceKind": "api_changelog",
+    "earlierSignals": [
+      {
+        "date": "2026-11-23",
+        "source": "source:upstage/models-history",
+        "sourceKind": "api_changelog",
+        "note": "Initial announcement date preceding general API release."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": false,
+    "parameters": {
+      "total": {
+        "raw": "34000000000"
+      },
+      "activePerToken": {
+        "raw": "3000000000"
+      }
+    },
+    "knowledgeCutoff": "2026-08"
+  },
+  "limits": {
+    "contextWindow": 524288,
+    "maxOutputTokens": 131072
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ]
+  },
+  "features": {
+    "streaming": true,
+    "function_calling": true,
+    "structured_outputs": true,
+    "reasoning": true,
+    "thinking_control": true,
+    "prompt_caching": true
+  },
+  "description": {
+    "zh-CN": "Solar Mini 4.5 是 Upstage 推出的高效率稀疏混合专家推理语言模型，总参数 34B、每令牌激活 3B 并融合混合注意力设计，知识截止于 2026 年 8 月，专注英语、韩语与日语任务。该模型接收文本输入并输出文本与工具调用，具备 512K 上下文窗口与 128K 最大输出长度，支持推理强度调节、函数调用、结构化输出与上下文缓存，面向高并发客服问答、长文本摘要与轻量级工具编排，通过 Upstage 全球与韩国区域云端闭源接口提供服务。",
+    "en": "Solar Mini 4.5 is Upstage's high-efficiency sparse Mixture-of-Experts reasoning model in the Solar 4 family, combining 34 billion total parameters with 3 billion active parameters per token and hybrid attention across English, Korean, and Japanese with an August 2026 knowledge cutoff. Accepting text prompts to emit text and tool calls across a 512K-token context window and 128K-token maximum output, it supports controllable reasoning, function calling, structured outputs, and prompt caching. Built for high-throughput enterprise chat, long-document summarization, and tool orchestration, it is hosted as a proprietary API across Upstage Global and Korea regions."
+  },
+  "docsUrl": "https://console.upstage.ai/docs/models/solar-mini-4-5",
+  "tags": [
+    "fast",
+    "moe",
+    "reasoning",
+    "korean",
+    "japanese"
+  ],
+  "sources": [
+    "source:upstage/docs-solar-mini-4-5",
+    "source:upstage/models-history",
+    "source:upstage/changelog"
+  ],
+  "notes": "Preview launched 2026-11-23; GA snapshot solar-mini-4-5-261203 released 2026-12-03, with legacy solar-mini-4/solar-mini4 aliases auto-routed. Proprietary 34B total / 3B active sparse MoE architecture with hybrid attention optimized for English, Korean, and Japanese. Published limits: 512K context window, 128K max output tokens",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:a01d4d81960379f19b65a8f56c66957faa8c4e2a5c519d809ce3824a1cd13532",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:a01d4d81960379f19b65a8f56c66957faa8c4e2a5c519d809ce3824a1cd13532",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

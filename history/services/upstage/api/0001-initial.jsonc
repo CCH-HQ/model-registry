@@ -1,0 +1,136 @@
+{
+  "changeId": "upstage-service-0001",
+  "subject": "service:upstage/upstage-api/api",
+  "subjectPath": "providers/upstage/upstage-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Upstage Cloud API service for Q-041.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Upstage Cloud API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:upstage/upstage-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:upstage/upstage"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:upstage/upstage"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:upstage/upstage"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-compatible",
+        "typesafe",
+        "upstage-document-ai"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.upstage.ai/v1",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "openai-compatible",
+          "notes": "Global OpenAI-compatible base endpoint for /v1/chat/completions (Solar LLMs) and /v1/embeddings (Solar Embeddings)."
+        },
+        {
+          "url": "https://api.upstage.ai/v1/systemone",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "typesafe",
+          "notes": "Global TypeSafe System One single-pass structured decision endpoint for Solar Decide and Solar Decide Flash."
+        },
+        {
+          "url": "https://api.upstage.ai/v1/document-digitization",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "upstage-document-ai",
+          "notes": "Global Document AI REST base (sync & async Document Parse, Document OCR, Document Classify, Information Extract)."
+        },
+        {
+          "url": "https://kr.api.upstage.ai/v1",
+          "accessRegion": "kr",
+          "processingScope": "kr",
+          "protocol": "openai-compatible",
+          "notes": "Korea Closed Beta regional endpoint supporting Solar Mini 4.5, Solar Decide, Document Parse (standard), OCR, and KR sync Information Extract."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "global",
+        "KR"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:upstage/getting-started",
+        "source:upstage/region-usage",
+        "source:upstage/docs-solar-decide",
+        "source:upstage/docs-document-parse"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Standard API calls do not train on customer prompts; Contributor model variants offer discounted rates with 1-year opt-in data retention and training."
+    }
+  ],
+  "sources": [
+    "source:upstage/getting-started",
+    "source:upstage/region-usage"
+  ]
+}

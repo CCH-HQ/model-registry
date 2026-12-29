@@ -1,0 +1,95 @@
+{
+  "name": "d1.3",
+  "family": "family:liquid/d1",
+  "publisher": "org:liquid/liquid",
+  "revision": "1",
+  "tasks": [
+    "decision",
+    "classification",
+    "moderation",
+    "image-understanding",
+    "audio-understanding"
+  ],
+  "positioning": [
+    "fast"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-12-11",
+    "dateStatus": "confirmed",
+    "source": "source:liquid/pr-d1-3",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 65536
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "audio"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "features": {
+    "structured_outputs": true,
+    "image_input": true,
+    "audio_input": true,
+    "batch_api": true
+  },
+  "description": {
+    "zh-CN": "d1.3 是 Liquid AI 推出的 d1 决策模型家族高吞吐托管版本，与 d1.3-ultra 共享完整的 TypeSafe System One 问题原语并在单次前向计算内直接返回校准概率与结构化字段。该模型支持文本、图像与音频输入及纯结构化数据输出，上下文窗口为 65,536 令牌，单请求支持最多 128 个并行问题，覆盖多选分类、实体跨度、图像目标框、排序选择、逐位数字抽取与音频时间戳检测，适用于大规模在线流量路由、内容风控与批量标注，作为闭源云端服务部署于 Liquid API。",
+    "en": "d1.3 is Liquid AI's high-throughput hosted decision model in the d1 family, sharing the full TypeSafe System One schema primitives of d1.3-ultra while returning calibrated probabilities and structured answers in a single forward pass with zero generated prose tokens. It accepts text, image, and audio inputs across a 65,536-token context window and processes up to 128 batched questions per request, covering classification, text spans, image boxes, ranked choices, digit-level numeric parts, and audio timestamps. Tailored for high-volume traffic routing, content moderation, and automated labeling, it is delivered solely via Liquid API."
+  },
+  "docsUrl": "https://docs.liquid.ai/lfm/models/d1",
+  "tags": [
+    "decision",
+    "typesafe",
+    "fast",
+    "classification",
+    "moderation"
+  ],
+  "sources": [
+    "source:liquid/pr-d1-3",
+    "source:liquid/docs-d1",
+    "source:liquid/api-decisions"
+  ],
+  "notes": "Published to Liquid Hosted API and official Liquid4All/docs repository on 2026-12-11. Proprietary hosted high-throughput TypeSafe System One single-pass omnimodal decision model paired with d1.3-ultra. Published limits: 65,536 context window; up to 128 questions per request; 250 KB text per question; 4.5 MB request limit",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:c807ccf3802e7c52555314f1f2210731d4bf518c5fa2104a4191638202b7b5e0",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:c807ccf3802e7c52555314f1f2210731d4bf518c5fa2104a4191638202b7b5e0",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

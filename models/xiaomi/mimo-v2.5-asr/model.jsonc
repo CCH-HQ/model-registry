@@ -1,0 +1,106 @@
+{
+  "name": "MiMo-V2.5-ASR",
+  "family": "family:xiaomi/mimo-v2-5",
+  "publisher": "org:xiaomi/xiaomi",
+  "revision": "1",
+  "tasks": [
+    "asr",
+    "audio-understanding"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-06-02",
+    "dateStatus": "confirmed",
+    "source": "source:xiaomi/updates-model",
+    "sourceKind": "api_changelog",
+    "earlierSignals": [
+      {
+        "date": "2026-04-23",
+        "source": "source:xiaomi/updates-model",
+        "sourceKind": "api_changelog",
+        "note": "Initial announcement date preceding general API release."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-ASR",
+    "parameters": {
+      "total": {
+        "raw": "7622619136"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 8192,
+    "maxOutputTokens": 2048
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "streaming": true,
+    "audio_input": true
+  },
+  "description": {
+    "zh-CN": "MiMo-V2.5-ASR 是小米 MiMo-V2.5 系列的专用自动语音识别模型，参数规模约 7.6B，基于音频编码器与大语言模型主干构建。该模型接收音频与提示文本输入并输出带原生标点的转录文本，提供 8K 上下文窗口与 2K 最大输出长度，支持中英文及中英混合语音、吴语、粤语、闽南语与四川话等多种方言、歌曲歌词以及多说话人场景识别，适用于会议转写、媒体字幕生成与语音交互入口，并通过小米云端接口及 MIT 开源权重双渠道分发。",
+    "en": "MiMo-V2.5-ASR is Xiaomi's dedicated automatic speech recognition model in the MiMo-V2.5 family, built on a 7.6-billion-parameter audio-language architecture pairing an audio encoder with a transformer text backbone. It accepts audio and optional prompt text to output punctuated transcripts within an 8K-token context window and 2K-token maximum output length. Supported capabilities span Mandarin Chinese, English, code-switching, regional Chinese dialects including Wu, Cantonese, Minnan, and Sichuanese, singing lyrics, and multi-speaker transcription. Tailored for meeting capture, media subtitling, and voice interfaces, it is offered both via Xiaomi MiMo API and as MIT-licensed open weights."
+  },
+  "docsUrl": "https://mimo.xiaomi.com/mimo-v2-5-asr",
+  "tags": [
+    "asr",
+    "speech-to-text",
+    "dialects",
+    "open-weights",
+    "mit"
+  ],
+  "sources": [
+    "source:xiaomi/blog-v2-5-asr",
+    "source:xiaomi/updates-model",
+    "source:xiaomi/hf-v2-5-asr"
+  ],
+  "notes": "Open weights published on Hugging Face on 2026-04-23; commercial Xiaomi MiMo API release recorded on 2026-06-02. 7.6B-parameter audio-language ASR architecture combining an audio encoder with a 36-layer Qwen2-based text backbone. Published limits: 8K context window, 2K max output tokens",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:b6a81586ab938b3ed6673723bda76356509dc73b1ee2a870eeacf4d0a31c38f2",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:b6a81586ab938b3ed6673723bda76356509dc73b1ee2a870eeacf4d0a31c38f2",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

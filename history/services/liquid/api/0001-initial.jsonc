@@ -1,0 +1,119 @@
+{
+  "changeId": "liquid-service-0001",
+  "subject": "service:liquid/liquid-api/api",
+  "subjectPath": "providers/liquid/liquid-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Liquid Hosted API service for Q-053.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Liquid Hosted API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:liquid/liquid-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:liquid/liquid"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:liquid/liquid"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:liquid/liquid"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-compatible",
+        "typesafe"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.liquid.ai/openai/v1",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "openai-compatible",
+          "notes": "OpenAI-compatible Chat Completions and Batch API (/openai/v1/batches) endpoint serving LFM3 and LFM2.5-24B-A2B models."
+        },
+        {
+          "url": "https://api.liquid.ai/decisions/v1/systemone",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "typesafe",
+          "notes": "TypeSafe System One single-pass structured decision endpoint serving d1.3-ultra, d1.3, d1.2-ultra, and d1.2 (up to 128 questions per call, 4.5 MB max payload)."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "global"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:liquid/api-overview",
+        "source:liquid/api-models",
+        "source:liquid/api-decisions"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Each API response includes list-price USD usage.cost alongside token counts."
+    }
+  ],
+  "sources": [
+    "source:liquid/api-overview",
+    "source:liquid/api-decisions"
+  ]
+}

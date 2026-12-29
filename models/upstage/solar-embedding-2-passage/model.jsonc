@@ -1,0 +1,89 @@
+{
+  "name": "Solar Embedding 2 Passage",
+  "family": "family:upstage/solar-embedding",
+  "publisher": "org:upstage/upstage",
+  "revision": "1",
+  "tasks": [
+    "embedding"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-06-30",
+    "dateStatus": "confirmed",
+    "source": "source:upstage/models-history",
+    "sourceKind": "api_changelog"
+  },
+  "architecture": {
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 8000,
+    "embeddingDimensions": [
+      1024
+    ],
+    "defaultEmbeddingDimension": 1024
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "features": {
+    "embeddings": true
+  },
+  "description": {
+    "zh-CN": "Solar Embedding 2 Passage 是 Upstage 推出的第二代非对称检索文档端文本嵌入模型，基于 microsoft/harrier-oss-v1-0.6b 微调并专用于待检索文档与语料段落向量化。该模型支持 8,000 令牌上下文长度并输出 1024 维归一化稠密嵌入，单批可处理至多 100 段文本或 204,800 令牌，与查询端 Solar Embedding 2 Query 协同构成完整双塔检索体系，适用于长文档知识库索引、企业搜索后台及检索增强生成向量库构建，以闭源云端接口形式提供。",
+    "en": "Solar Embedding 2 Passage is Upstage's second-generation asymmetric passage-side text embedding model, fine-tuned from microsoft/harrier-oss-v1-0.6b specifically for indexing documents and reference passages. Processing text inputs up to 8,000 tokens and generating 1,024-dimensional normalized dense vectors via the OpenAI-compatible embeddings endpoint (supporting batches of up to 100 texts or 204,800 tokens), it pairs with Solar Embedding 2 Query for high-recall asymmetric retrieval. Engineered for enterprise vector databases, multilingual document search, and retrieval-augmented generation backends, it is served as a proprietary hosted model on Upstage Console API."
+  },
+  "docsUrl": "https://console.upstage.ai/docs/capabilities/embed",
+  "tags": [
+    "embedding",
+    "passage-encoder",
+    "asymmetric",
+    "retrieval"
+  ],
+  "sources": [
+    "source:upstage/docs-embed",
+    "source:upstage/models-history",
+    "source:upstage/changelog"
+  ],
+  "notes": "Released on 2026-06-30; fine-tuned from microsoft/harrier-oss-v1-0.6b. Proprietary passage-specialized dense text embedding model fine-tuned from microsoft/harrier-oss-v1-0.6b outputting 1024-dim normalized vectors. Published limits: 8,000 token context window, 1,024-dimensional normalized vectors; up to 100 texts / 204,800 tokens per batch",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:55afe09e68ee39fb3415dba07ed616875551b064e82ba45972a46e3cedc43b9a",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:55afe09e68ee39fb3415dba07ed616875551b064e82ba45972a46e3cedc43b9a",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

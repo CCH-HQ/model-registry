@@ -1,0 +1,105 @@
+{
+  "name": "LFM2.5-24B-A2B",
+  "family": "family:liquid/lfm2-5",
+  "publisher": "org:liquid/liquid",
+  "revision": "1",
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "code"
+  ],
+  "positioning": [
+    "workhorse"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-10-13",
+    "dateStatus": "confirmed",
+    "source": "source:liquid/blog-lfm25-24b",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "hybrid",
+    "openWeights": true,
+    "license": "LFM Open License v1.0",
+    "weightsUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
+    "parameters": {
+      "total": {
+        "raw": "24000000000"
+      },
+      "activePerToken": {
+        "raw": "2000000000"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 131072
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ]
+  },
+  "features": {
+    "streaming": true,
+    "function_calling": true,
+    "structured_outputs": true,
+    "reasoning": true,
+    "prompt_caching": true,
+    "batch_api": true
+  },
+  "description": {
+    "zh-CN": "LFM2.5-24B-A2B 是 Liquid AI 推出的 LFM2.5 家族稀疏混合专家推理语言模型，总参数 24B、单令牌激活约 2B，采用 40 层混合架构（30 层门控卷积与 10 层分组查询注意力，64 专家选 4 路由）。该模型接收文本输入并输出带推理过程的文本与工具调用，提供 131,072 令牌上下文窗口与 16 种语言支持，支持函数调用、结构化输出、上下文缓存与批处理，兼顾推理深度与低延迟部署需求，按 LFM Open License v1.0 开源并托管于 Liquid API。",
+    "en": "LFM2.5-24B-A2B is Liquid AI's sparse Mixture-of-Experts hybrid reasoning model in the LFM2.5 family, combining 24 billion total parameters with approximately 2 billion active parameters per token across 40 layers (30 gated convolution and 10 grouped-query attention layers with 64 experts, top-4 routing). It accepts text prompts to produce reasoned text and tool calls over a 131,072-token context window covering 16 languages, supporting function calling, structured outputs, prompt caching, and asynchronous batching. Built for high-efficiency reasoning and coding tasks, it ships under LFM Open License v1.0 and on Liquid API."
+  },
+  "docsUrl": "https://docs.liquid.ai/lfm/models/lfm25-24b-a2b",
+  "tags": [
+    "moe",
+    "hybrid",
+    "reasoning",
+    "open-weights"
+  ],
+  "sources": [
+    "source:liquid/blog-lfm25-24b",
+    "source:liquid/docs-lfm25-24b",
+    "source:liquid/api-models",
+    "source:liquid/lfm-license"
+  ],
+  "notes": "Announced and released on 2026-10-13 as Liquid AI's sparse MoE hybrid reasoning model. 40-layer hybrid MoE (30 gated convolution + 10 GQA layers, 64 experts with top-4 routing) activating ~2B parameters per token. Published limits: 128K (131,072) token context window",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:a7681fca3e62cec267ceb23cbf19c6b504b91ddebdeb228d7af53b46bf0c98c5",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:a7681fca3e62cec267ceb23cbf19c6b504b91ddebdeb228d7af53b46bf0c98c5",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

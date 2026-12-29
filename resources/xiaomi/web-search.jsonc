@@ -1,0 +1,54 @@
+{
+  "name": "Xiaomi MiMo Web Search Plugin",
+  "owner": "org:xiaomi/xiaomi",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "小米 MiMo 开放平台内置的服务端联网搜索插件，供 MiMo-V2.6 系列模型在推理与工具调用过程中实时检索互联网公开信息并按每千次调用独立计费。",
+    "en": "Built-in server-side Web Search plugin on the Xiaomi MiMo Open Platform enabling MiMo-V2.6 models to retrieve live web information during reasoning and tool calling, metered independently per 1,000 search calls."
+  },
+  "meter": "1000_calls",
+  "invocationModes": [
+    "server_tool"
+  ],
+  "applicableModels": [
+    "model:xiaomi/mimo-v2.6-pro",
+    "model:xiaomi/mimo-v2.6-flash"
+  ],
+  "applicableServices": [
+    "service:xiaomi/mimo-api/api"
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:xiaomi/pricing-zh",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "16",
+          "unit": "per_k_calls",
+          "meter": "1000_calls",
+          "note": "Domestic China mainland rate: CNY 16 per 1,000 web search plugin calls."
+        }
+      }
+    },
+    "USD": {
+      "source": "source:xiaomi/pricing-en",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "5",
+          "unit": "per_k_calls",
+          "meter": "1000_calls",
+          "note": "Overseas international rate: USD 5 per 1,000 web search plugin calls."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:xiaomi/guide-web-search",
+    "source:xiaomi/pricing-en",
+    "source:xiaomi/pricing-zh"
+  ],
+  "notes": "Billed independently on top of model token usage in native CNY (domestic) or USD (overseas)."
+}

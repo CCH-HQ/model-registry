@@ -1,0 +1,55 @@
+{
+  "offer": "information-extract",
+  "service": "service:upstage/upstage-api/api",
+  "target": "model:upstage/information-extract",
+  "seller": "org:upstage/upstage",
+  "billingEntity": "org:upstage/upstage",
+  "callIds": [
+    "information-extract",
+    "information-extract-261113",
+    "information-extract-kr-261113"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_k_calls",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:upstage/pricing",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "40.00",
+          "unit": "per_k_calls",
+          "meter": "1000_pages",
+          "note": "Standard mode billed at $0.04 per page ($40.00 per 1,000 pages)."
+        }
+      },
+      "notes": "Published USD rates exclude 10% VAT. Billed per page: Standard $0.04/page, Enhanced mode $0.06/page ($60.00/1,000 pages).",
+      "rules": {
+        "enhanced-mode": {
+          "kind": "service_tier",
+          "tier": "enhanced",
+          "effect": "absolute_replace",
+          "affects": [
+            "input"
+          ],
+          "charges": {
+            "input": "60.00"
+          },
+          "source": "source:upstage/pricing",
+          "note": "Enhanced visual extraction mode billed at $0.06 per page ($60.00 per 1,000 pages)."
+        }
+      }
+    }
+  }
+}

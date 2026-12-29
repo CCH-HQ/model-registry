@@ -1,0 +1,81 @@
+{
+  "offer": "document-parse",
+  "service": "service:upstage/upstage-api/api",
+  "target": "model:upstage/document-parse",
+  "seller": "org:upstage/upstage",
+  "billingEntity": "org:upstage/upstage",
+  "callIds": [
+    "document-parse",
+    "document-parse-260930"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_k_calls",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:upstage/pricing",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "10.00",
+          "unit": "per_k_calls",
+          "meter": "1000_pages",
+          "note": "Standard mode list rate: $0.01 per page ($10.00 per 1,000 pages); 50% promo $0.005/page active 2026-11-16 to 2027-02-16."
+        }
+      },
+      "notes": "Published USD rates exclude 10% VAT. Billed per page: Standard $0.01/page ($0.005/page promo), Enhanced VLM mode $0.03/page ($30.00/1,000 pages).",
+      "rules": {
+        "standard-promo": {
+          "kind": "promotion",
+          "name": "Document Parse Standard 50% Promo",
+          "effect": "absolute_replace",
+          "affects": [
+            "input"
+          ],
+          "charges": {
+            "input": "5.00"
+          },
+          "term": {
+            "kind": "effective",
+            "effectiveFrom": "2026-11-16T00:00:00Z",
+            "effectiveUntil": "2027-02-16T00:00:00Z"
+          },
+          "source": "source:upstage/pricing",
+          "note": "50% promotional rate on Standard mode ($0.005/page = $5.00 per 1,000 pages) from 2026-11-16T00:00:00Z through 2027-02-16T00:00:00Z."
+        },
+        "enhanced-mode": {
+          "kind": "service_tier",
+          "tier": "enhanced",
+          "effect": "absolute_replace",
+          "affects": [
+            "input"
+          ],
+          "charges": {
+            "input": "30.00"
+          },
+          "source": "source:upstage/pricing",
+          "note": "Enhanced VLM parsing mode billed at $0.03 per page ($30.00 per 1,000 pages); Auto mode bills Standard or Enhanced per page depending on page complexity."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "standard-promo",
+            "enhanced-mode"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "name": "d1-omni-600M",
+  "family": "family:liquid/d1",
+  "publisher": "org:liquid/liquid",
+  "revision": "1",
+  "tasks": [
+    "decision",
+    "classification",
+    "moderation",
+    "image-understanding",
+    "audio-understanding"
+  ],
+  "positioning": [
+    "lightweight"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-10-07",
+    "dateStatus": "confirmed",
+    "source": "source:liquid/blog-d1-open",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "hybrid",
+    "openWeights": true,
+    "license": "LFM Open License v1.0",
+    "weightsUrl": "https://huggingface.co/LiquidAI/d1-omni-600M",
+    "parameters": {
+      "total": {
+        "raw": "587000000"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 16384
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "audio"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "features": {
+    "structured_outputs": true,
+    "image_input": true,
+    "audio_input": true
+  },
+  "description": {
+    "zh-CN": "d1-omni-600M 是 Liquid AI 推出的超轻量级 587M 参数开源多模态决策模型，由 381M 混合主干、94M SigLIP2 视觉编码器与 112M FastConformer 音频编码器构成。该模型接受文本配合图像或 30 秒内音频输入并输出 TypeSafe System One 结构化决策与校准置信度，提供 16K 上下文窗口，面向移动端、物联网终端及受限算力节点上的实时分类、指令路由与内容初筛任务，依据 LFM Open License v1.0 仅以开放权重形式分发。",
+    "en": "d1-omni-600M is Liquid AI's ultra-compact 587-million-parameter open-weight multimodal decision model, combining a 381M hybrid trunk, a 94M SigLIP2 vision encoder, and a 112M FastConformer audio encoder. Processing text paired with images or audio clips up to 30 seconds across a 16K-token context window, it produces calibrated TypeSafe System One structured decisions without unstructured text decoding. Purpose-built for mobile devices, IoT endpoints, and resource-constrained inference servers handling real-time classification, intent routing, and content pre-screening, it is released solely as open weights under LFM Open License v1.0."
+  },
+  "docsUrl": "https://docs.liquid.ai/lfm/models/d1-omni-600m",
+  "tags": [
+    "decision",
+    "edge",
+    "lightweight",
+    "open-weights"
+  ],
+  "sources": [
+    "source:liquid/blog-d1-open",
+    "source:liquid/docs-d1-omni-600m",
+    "source:liquid/lfm-license"
+  ],
+  "notes": "Released on 2026-10-07 as a compact 587M edge-ready omnimodal decision checkpoint. 587M total parameters: 381M LFM trunk + 94M SigLIP2 vision encoder + 112M FastConformer audio encoder. Published limits: 16K context window; audio clips up to 30 seconds",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:4e6037ad5d505162f2cf0bd2ad8d2a8674ebaf2dd438164db556a44cce625f88",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:4e6037ad5d505162f2cf0bd2ad8d2a8674ebaf2dd438164db556a44cce625f88",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

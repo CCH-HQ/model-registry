@@ -1,0 +1,62 @@
+{
+  "name": "Xiaomi MiMo Open Platform API",
+  "provider": "provider:xiaomi/mimo-api",
+  "seller": "org:xiaomi/xiaomi",
+  "operator": "org:xiaomi/xiaomi",
+  "billingEntity": "org:xiaomi/xiaomi",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-compatible",
+    "openai-responses",
+    "anthropic-messages"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.xiaomimimo.com/v1",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "openai-compatible",
+      "notes": "Primary OpenAI-compatible Chat Completions and audio endpoint for MiMo-V2.6, MiMo-V2.5-ASR, and MiMo-V2.5-TTS models."
+    },
+    {
+      "url": "https://api.xiaomimimo.com/v1/responses",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "openai-responses",
+      "notes": "OpenAI Responses API endpoint supporting built-in tools and multi-turn reasoning."
+    },
+    {
+      "url": "https://api.xiaomimimo.com/anthropic",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "anthropic-messages",
+      "notes": "Anthropic Messages API compatible endpoint for MiMo-V2.6 models."
+    },
+    {
+      "url": "https://batch-api-cn.xiaomimimo.com/v1",
+      "accessRegion": "cn-mainland",
+      "processingScope": "cn-mainland",
+      "protocol": "openai-compatible",
+      "notes": "Asynchronous Batch API endpoint offering 50% discount for supported MiMo-V2.6 models (excluding mimo-v2.6-pro-ultraspeed)."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "CN",
+    "global"
+  ],
+  "sources": [
+    "source:xiaomi/first-api-call",
+    "source:xiaomi/updates-model",
+    "source:xiaomi/pricing-en",
+    "source:xiaomi/pricing-zh"
+  ],
+  "notes": "Supports independent China mainland (CNY) and international (USD) billing accounts plus Token Plan endpoints for subscription usage."
+}

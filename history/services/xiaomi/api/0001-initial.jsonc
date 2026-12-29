@@ -1,0 +1,136 @@
+{
+  "changeId": "xiaomi-service-0001",
+  "subject": "service:xiaomi/mimo-api/api",
+  "subjectPath": "providers/xiaomi/mimo-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Xiaomi MiMo Open Platform API service for Q-030.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Xiaomi MiMo Open Platform API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:xiaomi/mimo-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:xiaomi/xiaomi"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:xiaomi/xiaomi"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:xiaomi/xiaomi"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-compatible",
+        "openai-responses",
+        "anthropic-messages"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.xiaomimimo.com/v1",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "openai-compatible",
+          "notes": "Primary OpenAI-compatible Chat Completions and audio endpoint for MiMo-V2.6, MiMo-V2.5-ASR, and MiMo-V2.5-TTS models."
+        },
+        {
+          "url": "https://api.xiaomimimo.com/v1/responses",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "openai-responses",
+          "notes": "OpenAI Responses API endpoint supporting built-in tools and multi-turn reasoning."
+        },
+        {
+          "url": "https://api.xiaomimimo.com/anthropic",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "anthropic-messages",
+          "notes": "Anthropic Messages API compatible endpoint for MiMo-V2.6 models."
+        },
+        {
+          "url": "https://batch-api-cn.xiaomimimo.com/v1",
+          "accessRegion": "cn-mainland",
+          "processingScope": "cn-mainland",
+          "protocol": "openai-compatible",
+          "notes": "Asynchronous Batch API endpoint offering 50% discount for supported MiMo-V2.6 models (excluding mimo-v2.6-pro-ultraspeed)."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "CN",
+        "global"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:xiaomi/first-api-call",
+        "source:xiaomi/updates-model",
+        "source:xiaomi/pricing-en",
+        "source:xiaomi/pricing-zh"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Supports independent China mainland (CNY) and international (USD) billing accounts plus Token Plan endpoints for subscription usage."
+    }
+  ],
+  "sources": [
+    "source:xiaomi/first-api-call",
+    "source:xiaomi/updates-model"
+  ]
+}
