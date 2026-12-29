@@ -1,0 +1,202 @@
+{
+  "changeId": "models-voyageai-voyage-4-large-0001-initial",
+  "subject": "model:voyageai/voyage-4-large",
+  "subjectPath": "models/voyageai/voyage-4-large/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T18:45:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial primary-source model record for model:voyageai/voyage-4-large verified against official Voyage AI release blogs and docs on 2026-12-29.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Voyage 4 Large"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:voyageai/voyage"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:voyageai/voyageai"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-01-15"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-15",
+        "dateStatus": "confirmed",
+        "source": "source:voyageai/blog-voyage-4",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "search",
+        "classification"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32000,
+        "embeddingDimensions": [
+          256,
+          512,
+          1024,
+          2048
+        ],
+        "defaultEmbeddingDimension": 1024,
+        "supportsTruncation": true,
+        "maxDocumentsPerRequest": 1000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "batch_api": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Voyage 4 Large 是 Voyage AI 推出的 Voyage 4 旗舰通用文本向量嵌入模型，首次在生产级文本嵌入中引入混合专家（MoE）骨干。它支持 32K 上下文多语言文本输入、256 至 2048 套娃维度与多精度量化输出，并与同系列型号共享同一向量空间，可实现大模型建库、小模型查询的非对称检索。模型面向企业 RAG 与大规模语义搜索，支持 12 小时异步批处理，仅输出向量而不执行文本生成，单次同步请求总上限为 120K token。",
+        "en": "Voyage 4 Large is Voyage AI's flagship general-purpose text embedding model in the Voyage family and its first production Mixture-of-Experts (MoE) embedding architecture. Accepting multilingual text up to a 32K-token context window, it outputs Matryoshka vectors at 256, 512, 1024, or 2048 dimensions across float, int8, uint8, binary, and ubinary data types. All Voyage 4 models share a unified embedding space, enabling asymmetric retrieval that indexes documents with Voyage 4 Large while querying with smaller siblings. It supports 12-hour asynchronous batch processing for large-scale enterprise RAG and semantic search, handles vectorization only rather than text generation, and caps synchronous requests at 120K total tokens."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.voyageai.com/docs/embeddings"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "embedding",
+        "moe",
+        "shared-embedding-space",
+        "matryoshka",
+        "voyage-4"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:voyageai/blog-voyage-4",
+        "source:voyageai/docs-embeddings",
+        "source:voyageai/docs-pricing",
+        "source:voyageai/docs-batch-inference"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "First production Mixture-of-Experts (MoE) embedding model from Voyage AI. Shares a compatible embedding space with voyage-4, voyage-4-lite, and voyage-4-nano for asymmetric retrieval. Max 120,000 total tokens per synchronous /v1/embeddings request."
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture/kind",
+            "/architecture/openWeights",
+            "/family",
+            "/features/batch_api",
+            "/limits/contextWindow",
+            "/limits/embeddingDimensions",
+            "/modalities/input",
+            "/modalities/output",
+            "/name",
+            "/positioning",
+            "/tasks"
+          ],
+          "revision": "2026-01-15",
+          "factFingerprint": "sha256:4a9824fb46cf7149120379720b7708e51fce429ef85fc420359287de8ac2392e",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture/kind",
+            "/architecture/openWeights",
+            "/family",
+            "/features/batch_api",
+            "/limits/contextWindow",
+            "/limits/embeddingDimensions",
+            "/modalities/input",
+            "/modalities/output",
+            "/name",
+            "/positioning",
+            "/tasks"
+          ],
+          "revision": "2026-01-15",
+          "factFingerprint": "sha256:4a9824fb46cf7149120379720b7708e51fce429ef85fc420359287de8ac2392e",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    }
+  ],
+  "sources": [
+    "source:voyageai/blog-voyage-4",
+    "source:voyageai/docs-embeddings",
+    "source:voyageai/docs-pricing",
+    "source:voyageai/docs-batch-inference"
+  ]
+}

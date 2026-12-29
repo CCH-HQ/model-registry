@@ -1,0 +1,187 @@
+{
+  "changeId": "models-voyageai-voyage-context-3-0001-initial",
+  "subject": "model:voyageai/voyage-context-3",
+  "subjectPath": "models/voyageai/voyage-context-3/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T18:45:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial primary-source model record for model:voyageai/voyage-context-3 verified against official Voyage AI release blogs and docs on 2026-12-29.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Voyage Context 3"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:voyageai/voyage-context"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:voyageai/voyageai"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2025-07-23"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-07-23",
+        "dateStatus": "confirmed",
+        "source": "source:voyageai/blog-voyage-context-3",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "search"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32000,
+        "maxInputTokens": 120000,
+        "embeddingDimensions": [
+          256,
+          512,
+          1024,
+          2048
+        ],
+        "defaultEmbeddingDimension": 1024,
+        "supportsTruncation": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Voyage Context 3 是 Voyage AI 在 Voyage Context 家族中推出的初代上下文分块向量嵌入模型，在单次前向计算中联合编码整篇文档与全部分块。模型支持 32K 文档上下文（单请求上限 120K token）、256 至 2048 套娃维度与多精度量化输出，使分块向量兼顾局部细节与全局语境而无需 LLM 摘要增强。该型号现归入官方旧版目录以维护存量分块索引稳定运行，新建长文档 RAG 管道已由 voyage-context-4 承接。",
+        "en": "Voyage Context 3 is Voyage AI's first-generation contextualized chunk embedding model in the Voyage Context family, introducing single-pass joint encoding of document chunks alongside full-document context. Supporting a 32K-token document context window (120K total tokens per request), Matryoshka output dimensions of 256, 512, 1024, and 2048, and quantization-aware vector formats, it encodes local passage detail together with global document semantics without LLM-generated chunk summaries. Maintained under Voyage AI's older-models catalog to preserve existing production indexes, it lacks the built-in auto-chunking and MoE upgrades later introduced in its successor voyage-context-4."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.voyageai.com/docs/contextualized-chunk-embeddings"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "embedding",
+        "contextualized-chunks",
+        "legacy-maintained",
+        "matryoshka"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:voyageai/blog-voyage-context-3",
+        "source:voyageai/docs-contextualized-embeddings",
+        "source:voyageai/docs-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "First-generation contextualized chunk embedding model maintained in Voyage AI's Older Models catalog for backward compatibility; superseded by voyage-context-4. No introductory free token allowance on legacy models."
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture/openWeights",
+            "/family",
+            "/limits/contextWindow",
+            "/limits/embeddingDimensions",
+            "/limits/maxInputTokens",
+            "/modalities/input",
+            "/modalities/output",
+            "/name",
+            "/positioning",
+            "/tasks"
+          ],
+          "revision": "2025-07-23",
+          "factFingerprint": "sha256:25974534c43ca23599df7266c25e1b22a10a667e9281648f210949ddccc6f1ee",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture/openWeights",
+            "/family",
+            "/limits/contextWindow",
+            "/limits/embeddingDimensions",
+            "/limits/maxInputTokens",
+            "/modalities/input",
+            "/modalities/output",
+            "/name",
+            "/positioning",
+            "/tasks"
+          ],
+          "revision": "2025-07-23",
+          "factFingerprint": "sha256:25974534c43ca23599df7266c25e1b22a10a667e9281648f210949ddccc6f1ee",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    }
+  ],
+  "sources": [
+    "source:voyageai/blog-voyage-context-3",
+    "source:voyageai/docs-contextualized-embeddings",
+    "source:voyageai/docs-pricing"
+  ]
+}

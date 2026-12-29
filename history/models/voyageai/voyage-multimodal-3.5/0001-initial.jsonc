@@ -1,0 +1,221 @@
+{
+  "changeId": "models-voyageai-voyage-multimodal-3-5-0001-initial",
+  "subject": "model:voyageai/voyage-multimodal-3.5",
+  "subjectPath": "models/voyageai/voyage-multimodal-3.5/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T18:45:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial primary-source model record for model:voyageai/voyage-multimodal-3.5 verified against official Voyage AI release blogs and docs on 2026-12-29.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Voyage Multimodal 3.5"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:voyageai/voyage-multimodal"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:voyageai/voyageai"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-01-15"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-15",
+        "dateStatus": "confirmed",
+        "source": "source:voyageai/blog-voyage-multimodal-3-5",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "search",
+        "image-understanding",
+        "video-understanding"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32000,
+        "maxInputTokens": 320000,
+        "embeddingDimensions": [
+          256,
+          512,
+          1024,
+          2048
+        ],
+        "defaultEmbeddingDimension": 1024,
+        "supportsTruncation": true,
+        "maxFileSizeBytes": 20971520,
+        "maxDocumentsPerRequest": 1000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "embedding"
+        ],
+        "inputFormats": [
+          "png",
+          "jpeg",
+          "webp",
+          "mp4"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "vision": true,
+        "video_input": true,
+        "batch_api": {
+          "state": "unsupported",
+          "source": "source:voyageai/docs-batch-inference"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Voyage Multimodal 3.5 是 Voyage AI 在 Voyage Multimodal 家族中推出的统一编码器多模态向量嵌入模型，在 voyage-multimodal-3 基础上新增视频帧编码与套娃维度控制。它采用单一 Transformer 骨干联合处理交错文本、图像与有序视频帧以缓解模态鸿沟，支持单输入 32K 上下文（单请求总上限 320K 词元、单媒体上限 20 MB）及 256 至 2048 维量化向量。主要面向文档截图、图表与视频片段检索，当前仅提供同步调用且不支持批处理接口。",
+        "en": "Voyage Multimodal 3.5 is Voyage AI's unified multimodal embedding model in the Voyage Multimodal family, extending voyage-multimodal-3 with explicit video frame support and Matryoshka output dimensionality. Processing interleaved text, images, and ordered video frames through a single transformer encoder rather than separate CLIP towers, it mitigates modality gaps across document screenshots, PDFs, tables, slides, and video scenes. It supports 32K tokens per input and 320K total tokens per request (560 pixels per token for images, 1,120 for video), up to 20 MB per media asset, and 256 to 2048 quantized dimensions, running synchronously on the multimodal endpoint without asynchronous Batch API support."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.voyageai.com/docs/multimodal-embeddings"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "embedding",
+        "multimodal",
+        "vision",
+        "video",
+        "matryoshka"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:voyageai/blog-voyage-multimodal-3-5",
+        "source:voyageai/docs-multimodal-embeddings",
+        "source:voyageai/docs-pricing",
+        "source:voyageai/docs-batch-inference"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Unified single-transformer multimodal encoder supporting interleaved text, images (560 px/token, max 16M px and 20 MB per image), and video frames (1,120 px/token, max 20 MB per video) on POST /v1/multimodalembeddings. Synchronous endpoint only; not available on Batch API."
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture/openWeights",
+            "/family",
+            "/features/batch_api",
+            "/features/video_input",
+            "/features/vision",
+            "/limits/contextWindow",
+            "/limits/embeddingDimensions",
+            "/limits/maxInputTokens",
+            "/modalities/input",
+            "/modalities/output",
+            "/name",
+            "/positioning",
+            "/tasks"
+          ],
+          "revision": "2026-01-15",
+          "factFingerprint": "sha256:c53a7885c2e54c650ef58badc160201b739b5f97d3ad0705b2752f602ba559bf",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture/openWeights",
+            "/family",
+            "/features/batch_api",
+            "/features/video_input",
+            "/features/vision",
+            "/limits/contextWindow",
+            "/limits/embeddingDimensions",
+            "/limits/maxInputTokens",
+            "/modalities/input",
+            "/modalities/output",
+            "/name",
+            "/positioning",
+            "/tasks"
+          ],
+          "revision": "2026-01-15",
+          "factFingerprint": "sha256:c53a7885c2e54c650ef58badc160201b739b5f97d3ad0705b2752f602ba559bf",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    }
+  ],
+  "sources": [
+    "source:voyageai/blog-voyage-multimodal-3-5",
+    "source:voyageai/docs-multimodal-embeddings",
+    "source:voyageai/docs-pricing",
+    "source:voyageai/docs-batch-inference"
+  ]
+}

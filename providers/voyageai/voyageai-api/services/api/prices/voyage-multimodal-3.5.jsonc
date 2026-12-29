@@ -1,0 +1,63 @@
+{
+  "offer": "voyage-multimodal-3.5",
+  "service": "service:voyageai/voyageai-api/api",
+  "target": "model:voyageai/voyage-multimodal-3.5",
+  "seller": "org:voyageai/voyageai",
+  "billingEntity": "org:voyageai/voyageai",
+  "callIds": [
+    "voyage-multimodal-3.5"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "standard",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:voyageai/docs-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "embedding": {
+          "price": "0.12",
+          "unit": "per_M_tokens",
+          "freeAllowance": {
+            "quantity": 200000000,
+            "unit": "tokens",
+            "resetPeriod": "lifetime",
+            "scope": "account"
+          },
+          "source": "source:voyageai/docs-pricing",
+          "note": "Text token portion of multimodal inputs; first 200M text tokens per account are free."
+        },
+        "image_input": {
+          "price": "0.0006",
+          "unit": "per_M_pixels",
+          "minimumQuantity": 50000,
+          "freeAllowance": {
+            "quantity": 150000000000,
+            "unit": "pixels",
+            "resetPeriod": "lifetime",
+            "scope": "account"
+          },
+          "source": "source:voyageai/docs-pricing",
+          "note": "Published as $0.60 per billion pixels ($0.0006 per million pixels). Images under 50,000 pixels are upscaled and billed as 50,000 pixels ($0.00003 min); images above 2,000,000 pixels are downsampled and billed as 2,000,000 pixels ($0.0012 max). First 150B pixels per account are free (shared with video frames)."
+        },
+        "video_input": {
+          "price": "0.0006",
+          "unit": "per_M_pixels",
+          "minimumQuantity": 50000,
+          "source": "source:voyageai/docs-pricing",
+          "note": "Published as $0.60 per billion pixels ($0.0006 per million pixels). Each video frame is billed identically to an image (50,000-pixel floor $0.00003 min, 2,000,000-pixel cap $0.0012 max per frame) and shares the 150B-pixel lifetime account free allowance with image_input."
+        }
+      }
+    }
+  }
+}

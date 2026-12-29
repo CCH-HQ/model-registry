@@ -1,0 +1,110 @@
+{
+  "name": "Voyage 4 Lite",
+  "family": "family:voyageai/voyage",
+  "publisher": "org:voyageai/voyageai",
+  "revision": "2026-01-15",
+  "release": {
+    "date": "2026-01-15",
+    "dateStatus": "confirmed",
+    "source": "source:voyageai/blog-voyage-4",
+    "sourceKind": "official_blog"
+  },
+  "tasks": [
+    "embedding",
+    "search",
+    "classification"
+  ],
+  "positioning": [
+    "fast",
+    "lightweight",
+    "specialized"
+  ],
+  "stage": "ga",
+  "inherits": {
+    "from": "model:voyageai/voyage-3.5-lite",
+    "revision": "2025-05-20"
+  },
+  "architecture": {
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 32000,
+    "embeddingDimensions": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "defaultEmbeddingDimension": 1024,
+    "supportsTruncation": true,
+    "maxDocumentsPerRequest": 1000
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "features": {
+    "batch_api": true
+  },
+  "description": {
+    "zh-CN": "Voyage 4 Lite 是 Voyage AI 在 Voyage 家族中承接 voyage-3.5-lite 的高吞吐轻量文本向量嵌入模型，专为低延迟查询编码与海量文本实时检索打造。模型支持 32K 上下文、256 至 2048 套娃维度与多精度量化输出，单次同步请求最高容纳 100 万 token。依托 Voyage 4 共享向量空间，它可在在线高频查询侧与 voyage-4-large 文档库协同完成非对称检索，并支持异步批处理，仅输出文本向量且容量小于旗舰型号。",
+    "en": "Voyage 4 Lite is Voyage AI's high-throughput, latency-optimized text embedding model in the Voyage family, succeeding voyage-3.5-lite for large-scale online query serving and agent memory reads. Supporting a 32K-token context window, Matryoshka dimensions of 256, 512, 1024, and 2048, and float, int8, uint8, binary, and ubinary quantized outputs, it permits up to 1,000,000 total tokens per synchronous request. Within the shared Voyage 4 embedding space, it pairs directly with voyage-4-large document indexes for asymmetric retrieval and supports asynchronous batch jobs, while handling pure text vectorization with smaller capacity than flagship siblings."
+  },
+  "docsUrl": "https://docs.voyageai.com/docs/embeddings",
+  "tags": [
+    "embedding",
+    "lightweight",
+    "shared-embedding-space",
+    "matryoshka",
+    "voyage-4"
+  ],
+  "sources": [
+    "source:voyageai/blog-voyage-4",
+    "source:voyageai/docs-embeddings",
+    "source:voyageai/docs-pricing",
+    "source:voyageai/docs-batch-inference"
+  ],
+  "notes": "High-throughput lightweight Voyage 4 model sharing a compatible embedding space with voyage-4-large, voyage-4, and voyage-4-nano. Max 1,000,000 total tokens per synchronous /v1/embeddings request.",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture/openWeights",
+        "/family",
+        "/features/batch_api",
+        "/inherits/from",
+        "/limits/contextWindow",
+        "/limits/embeddingDimensions",
+        "/modalities/input",
+        "/modalities/output",
+        "/name",
+        "/positioning",
+        "/tasks"
+      ],
+      "revision": "2026-01-15",
+      "factFingerprint": "sha256:be2966c460f80ef4ffb4d0a4f173b2fac4e266df17fad704408427c20463742e",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture/openWeights",
+        "/family",
+        "/features/batch_api",
+        "/inherits/from",
+        "/limits/contextWindow",
+        "/limits/embeddingDimensions",
+        "/modalities/input",
+        "/modalities/output",
+        "/name",
+        "/positioning",
+        "/tasks"
+      ],
+      "revision": "2026-01-15",
+      "factFingerprint": "sha256:be2966c460f80ef4ffb4d0a4f173b2fac4e266df17fad704408427c20463742e",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}
