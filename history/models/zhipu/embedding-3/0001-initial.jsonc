@@ -1,0 +1,172 @@
+{
+  "changeId": "zhipu-embedding-3-model-0001",
+  "subject": "model:zhipu/embedding-3",
+  "subjectPath": "models/zhipu/embedding-3/model.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-12-29"
+  },
+  "recordedAt": "2026-12-30T03:50:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "agent:cch-hq-registry-bot",
+    "role": "trusted_agent",
+    "identity": "bot@cch-hq.org"
+  },
+  "reason": "Initial verified catalog record for Embedding-3.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense-encoder",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Embedding-3 是智谱推出的第三代通用文本向量化模型，隶属智谱嵌入与重排系列，面向多语言语义检索与知识库构建场景。该模型采用闭源稠密编码器架构，提供 8K token 总上下文窗口，单条文本最高输入 3072 tokens 且单次请求支持最多 64 条批量输入。在输出配置上，模型原生支持 256、512、1024 与 2048 维自定义向量长度（默认 2048 维），并兼容平台 Batch 异步批处理工作流，适用于企业知识检索、文档去重与跨语种语义召回流水线。",
+        "en": "Embedding-3 is Zhipu AI's third-generation text embedding model in the Embedding and Rerank family, designed for multilingual semantic search and retrieval-augmented generation. Built on a proprietary dense encoder architecture, it offers an 8K token context capacity with up to 3,072 tokens per individual input item and up to 64 items per request. It supports configurable output embedding dimensions of 256, 512, 1024, or 2048 (defaulting to 2048) and integrates with BigModel's asynchronous Batch API workflow for large-scale document indexing, clustering, and enterprise knowledge retrieval."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:fb53a8f48534b63a35b80c5d0e10ebc5315af7b9a673765808af304e6b50acaf",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:fb53a8f48534b63a35b80c5d0e10ebc5315af7b9a673765808af304e6b50acaf",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.bigmodel.cn/cn/guide/models/embedding/embedding-3"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:zhipu/glm-embedding"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "batch_api": true,
+        "variable_dimensions": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": {
+          "raw": "8K",
+          "exact": 8192,
+          "unit": "tokens"
+        },
+        "maxInputTokens": 3072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Embedding-3"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:zhipu/zhipu"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:zhipu/embedding-3-doc-zh",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-29.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:zhipu/embedding-3-doc-zh",
+        "source:zhipu/pricing-zh",
+        "source:zhipu/batch-docs-zh"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    }
+  ],
+  "sources": [
+    "source:zhipu/embedding-3-doc-zh",
+    "source:zhipu/pricing-zh",
+    "source:zhipu/batch-docs-zh"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "name": "DeepSeek Standalone ASR API",
+  "owner": "org:deepseek/deepseek",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "深度求索独立语音转写接口（POST /v1/tools/asr），支持 22 种语言自动检测与 16-bit PCM WAV、Ogg Opus 音频输入，单次上限 8 MiB 与 120 秒，按秒向上取整并折算为小时费率计费。",
+    "en": "DeepSeek's standalone automatic speech recognition endpoint (POST /v1/tools/asr) supporting automatic detection across 22 languages for 16-bit PCM WAV and Ogg Opus audio up to 8 MiB and 120 seconds, billed per second rounded up at hourly rates."
+  },
+  "meter": "per_hour",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableServices": [
+    "service:deepseek/api/platform"
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:deepseek/pricing-zh",
+      "unit": "per_hour",
+      "charges": {
+        "transcription": {
+          "price": "0.78",
+          "unit": "per_hour",
+          "requestScope": "successful_only",
+          "roundingIncrement": 1,
+          "note": "List price 0.78 CNY per audio hour, billed per second rounded up."
+        }
+      },
+      "rules": {
+        "launch_50pct_discount": {
+          "kind": "promotion",
+          "name": "launch_50pct_discount",
+          "effect": "multiplier",
+          "affects": [
+            "transcription"
+          ],
+          "multiplier": "0.5",
+          "source": "source:deepseek/pricing-zh",
+          "note": "Published promotional 50% discount: 0.39 CNY per audio hour."
+        }
+      }
+    },
+    "USD": {
+      "source": "source:deepseek/pricing-en",
+      "unit": "per_hour",
+      "charges": {
+        "transcription": {
+          "price": "0.116",
+          "unit": "per_hour",
+          "requestScope": "successful_only",
+          "roundingIncrement": 1,
+          "note": "List price 0.116 USD per audio hour, billed per second rounded up."
+        }
+      },
+      "rules": {
+        "launch_50pct_discount": {
+          "kind": "promotion",
+          "name": "launch_50pct_discount",
+          "effect": "multiplier",
+          "affects": [
+            "transcription"
+          ],
+          "multiplier": "0.5",
+          "source": "source:deepseek/pricing-en",
+          "note": "Published promotional 50% discount: 0.058 USD per audio hour."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:deepseek/pricing-zh",
+    "source:deepseek/pricing-en",
+    "source:deepseek/asr-guide-zh",
+    "source:deepseek/asr-guide-en",
+    "source:deepseek/updates-zh",
+    "source:deepseek/updates-en"
+  ],
+  "notes": "Launched 2026-11-13 as a standalone tool endpoint without a model callId parameter. Non-streaming HTTP upload up to 8 MiB / 120 seconds, 50 concurrent requests per account."
+}

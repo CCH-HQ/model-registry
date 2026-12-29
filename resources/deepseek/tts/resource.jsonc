@@ -1,0 +1,78 @@
+{
+  "name": "DeepSeek Standalone TTS API",
+  "owner": "org:deepseek/deepseek",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "深度求索独立语音合成接口（POST /v1/tools/tts 与 WebSocket 流式协议），支持 stella 与 tide 双音色及 10 种语言，按计费字符规模计费（汉字按 2 字符计费，其余字符按 1 字符计费）。",
+    "en": "DeepSeek's standalone text-to-speech API over HTTP (POST /v1/tools/tts) and WebSocket streaming, supporting stella and tide voices across 10 languages with character-based billing where each CJK character counts as two billed characters."
+  },
+  "meter": "per_M_characters",
+  "invocationModes": [
+    "standalone_api",
+    "websocket_streaming"
+  ],
+  "applicableServices": [
+    "service:deepseek/api/platform"
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:deepseek/pricing-zh",
+      "unit": "per_M_characters",
+      "charges": {
+        "tts": {
+          "price": "300",
+          "unit": "per_M_characters",
+          "requestScope": "successful_only",
+          "note": "List price 3.00 CNY per 10,000 billed characters (= 300 CNY per 1M billed characters); 1 CJK character = 2 billed characters, all other characters = 1 billed character."
+        }
+      },
+      "rules": {
+        "launch_50pct_discount": {
+          "kind": "promotion",
+          "name": "launch_50pct_discount",
+          "effect": "multiplier",
+          "affects": [
+            "tts"
+          ],
+          "multiplier": "0.5",
+          "source": "source:deepseek/pricing-zh",
+          "note": "Published promotional 50% discount: 1.50 CNY per 10,000 billed characters (= 150 CNY per 1M billed characters)."
+        }
+      }
+    },
+    "USD": {
+      "source": "source:deepseek/pricing-en",
+      "unit": "per_M_characters",
+      "charges": {
+        "tts": {
+          "price": "45",
+          "unit": "per_M_characters",
+          "requestScope": "successful_only",
+          "note": "List price 0.45 USD per 10,000 billed characters (= 45 USD per 1M billed characters); 1 CJK character = 2 billed characters, all other characters = 1 billed character."
+        }
+      },
+      "rules": {
+        "launch_50pct_discount": {
+          "kind": "promotion",
+          "name": "launch_50pct_discount",
+          "effect": "multiplier",
+          "affects": [
+            "tts"
+          ],
+          "multiplier": "0.5",
+          "source": "source:deepseek/pricing-en",
+          "note": "Published promotional 50% discount: 0.225 USD per 10,000 billed characters (= 22.5 USD per 1M billed characters)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:deepseek/pricing-zh",
+    "source:deepseek/pricing-en",
+    "source:deepseek/tts-guide-zh",
+    "source:deepseek/tts-guide-en",
+    "source:deepseek/updates-zh",
+    "source:deepseek/updates-en"
+  ],
+  "notes": "Launched 2026-11-13 as a standalone tool endpoint without a model callId parameter. Limits: up to 10,000 billed characters / 64 KiB / 30 min per session, 50 concurrent requests per account."
+}

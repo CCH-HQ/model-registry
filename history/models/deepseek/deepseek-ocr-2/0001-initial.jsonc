@@ -1,0 +1,185 @@
+{
+  "changeId": "deepseek-deepseek-ocr-2-model-0001",
+  "subject": "model:deepseek/deepseek-ocr-2",
+  "subjectPath": "models/deepseek/deepseek-ocr-2/model.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-01-27"
+  },
+  "recordedAt": "2026-12-30T03:50:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "agent:cch-hq-registry-bot",
+    "role": "trusted_agent",
+    "identity": "bot@cch-hq.org"
+  },
+  "reason": "Initial verified catalog record for DeepSeek-OCR-2.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe-vlm",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2",
+        "modelCardUrl": "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2",
+        "parameters": {
+          "total": {
+            "raw": "3B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "DeepSeek-OCR-2 是深度求索于 2026 年 1 月 27 日以 Apache-2.0 协议开源的文档解析与光学字符识别模型，属于 DeepSeek-OCR 系列，采用约 3B 参数的混合专家视觉语言架构。模型引入 DeepEncoder V2 视觉因果流编码器以按阅读语义重排视觉标记，结合 64 路路由专家与 2 路共享专家（单步激活 6 路）解码器及 8K 上下文窗口。它原生接收图像与提示文本并输出结构化文本，仅以开放权重发布，适用于多栏文档、表格、公式与扫描件的离线批量解析。",
+        "en": "DeepSeek-OCR-2 is an open-weight document parsing and optical character recognition model in the DeepSeek-OCR family released by DeepSeek on January 27, 2026 under the Apache-2.0 license. Built on an approximately 3B-parameter Mixture-of-Experts vision-language architecture, it combines the DeepEncoder V2 visual causal flow encoder with a DeepSeek-V2 MoE decoder featuring 64 routed and 2 shared experts (6 active per token) over an 8K token context window. Distributed strictly as open weights rather than a hosted callId, it takes native image and text prompt inputs to emit structured text for multi-column pages, tables, formulas, and scanned document pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:fa890add8bada85df8a49d988f53cc4b33c0a3a940acdd2c8ca2341acbeda52d",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:fa890add8bada85df8a49d988f53cc4b33c0a3a940acdd2c8ca2341acbeda52d",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/deepseek-ai/DeepSeek-OCR-2"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:deepseek/deepseek-ocr"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "vision": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": {
+          "raw": "8K",
+          "exact": 8192,
+          "unit": "tokens"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ],
+        "ingestionPaths": {
+          "image": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "DeepSeek-OCR-2"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:deepseek/deepseek"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-27",
+        "dateStatus": "confirmed",
+        "source": "source:deepseek/deepseek-ocr-2-hf",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-29.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:deepseek/deepseek-ocr-2-hf",
+        "source:deepseek/deepseek-ocr-2-paper"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "ocr",
+        "image-understanding"
+      ]
+    }
+  ],
+  "sources": [
+    "source:deepseek/deepseek-ocr-2-hf",
+    "source:deepseek/deepseek-ocr-2-paper"
+  ]
+}

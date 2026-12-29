@@ -1,0 +1,39 @@
+{
+  "name": "GLM-TTS-Clone Voice Cloning API",
+  "owner": "org:zhipu/zhipu",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "智谱 GLM-TTS-Clone 音色克隆服务，基于约 3 秒参考音频生成专属音色 ID，配合 GLM-TTS 进行个性化批量语音合成，按成功克隆次数计费。",
+    "en": "Zhipu AI's GLM-TTS-Clone voice cloning service that creates a reusable custom voice ID from roughly 3 seconds of reference speech for use with GLM-TTS synthesis, billed per clone request."
+  },
+  "meter": "per_request",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableModels": [
+    "model:zhipu/glm-tts"
+  ],
+  "applicableServices": [
+    "service:zhipu/bigmodel/api"
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:zhipu/pricing-zh",
+      "unit": "per_request",
+      "charges": {
+        "tts": {
+          "price": "6",
+          "unit": "per_request",
+          "requestScope": "successful_only",
+          "note": "6 CNY per voice clone creation call."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:zhipu/pricing-zh",
+    "source:zhipu/glm-tts-clone-doc-zh",
+    "source:zhipu/new-releases-zh"
+  ],
+  "notes": "Launched 2025-12-11 alongside GLM-TTS."
+}

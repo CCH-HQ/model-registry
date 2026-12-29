@@ -1,0 +1,159 @@
+{
+  "changeId": "zhipu-rerank-model-0001",
+  "subject": "model:zhipu/rerank",
+  "subjectPath": "models/zhipu/rerank/model.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-12-29"
+  },
+  "recordedAt": "2026-12-30T03:50:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "agent:cch-hq-registry-bot",
+    "role": "trusted_agent",
+    "identity": "bot@cch-hq.org"
+  },
+  "reason": "Initial verified catalog record for Rerank.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "cross-encoder",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Rerank 是智谱开放平台提供的专用文本相关性重排序模型，属于智谱嵌入与重排系列，通过独立重排序接口接收查询语句与候选文档列表并输出精排得分。该模型采用闭源交叉编码器架构并具备 4K token 上下文处理窗口，支持按 top_n 截断返回结果、选择性回传原文片段以及输出原始相关性分数。作为向量粗排之后的二阶段精排组件，它适用于企业智能问答、垂直知识库检索优化以及多路召回结果融合排序。",
+        "en": "Rerank is Zhipu AI's dedicated text reranking model in the Embedding and Rerank family, invoked via the BigModel rerank endpoint to score candidate passages against a user query. Built on a proprietary cross-encoder architecture with a 4K token context window, it accepts a query alongside candidate document lists and supports top_n truncation, optional document passthrough, and raw relevance score output. Positioned as a second-stage precision ranker after initial vector retrieval, it fits enterprise question answering, multi-channel recall fusion, and retrieval-augmented generation pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:8c78fb2ba4cca0e680fea3ef2df3247175047c7510ec9ebc7122c6fdf8bdb6a0",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:8c78fb2ba4cca0e680fea3ef2df3247175047c7510ec9ebc7122c6fdf8bdb6a0",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.bigmodel.cn/api-reference/%E6%A8%A1%E5%9E%8B-api/%E6%96%87%E6%9C%AC%E9%87%8D%E6%8E%92%E5%BA%8F"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:zhipu/glm-embedding"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": {
+          "raw": "4K",
+          "exact": 4096,
+          "unit": "tokens"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Rerank"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:zhipu/zhipu"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:zhipu/rerank-doc-zh",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-29.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:zhipu/rerank-doc-zh",
+        "source:zhipu/pricing-zh"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "rerank"
+      ]
+    }
+  ],
+  "sources": [
+    "source:zhipu/rerank-doc-zh",
+    "source:zhipu/pricing-zh"
+  ]
+}

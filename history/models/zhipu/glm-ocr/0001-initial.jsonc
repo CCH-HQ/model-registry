@@ -1,0 +1,206 @@
+{
+  "changeId": "zhipu-glm-ocr-model-0001",
+  "subject": "model:zhipu/glm-ocr",
+  "subjectPath": "models/zhipu/glm-ocr/model.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-02-03"
+  },
+  "recordedAt": "2026-12-30T03:50:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "agent:cch-hq-registry-bot",
+    "role": "trusted_agent",
+    "identity": "bot@cch-hq.org"
+  },
+  "reason": "Initial verified catalog record for GLM-OCR.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder-decoder-vlm",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/zai-org/GLM-OCR",
+        "modelCardUrl": "https://huggingface.co/zai-org/GLM-OCR",
+        "parameters": {
+          "total": {
+            "raw": "0.9B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GLM-OCR 是智谱于 2026 年 2 月 3 日在开放平台上线并以 MIT 协议同步开源的轻量级多模态文档解析模型，隶属 GLM-V 视觉系列。模型总参数规模 0.9B，采用自研 CogViT 视觉编码器与 GLM-0.5B 解码器结构，具备 32K token 上下文窗口，可直接解析单文件最高 50MB 或 100 页的 PDF 文档以及 10MB 以内的图片。模型支持输出 Markdown 与结构化 JSON，面向复杂表格、数学公式、手写体、印章与竖排文本识别，兼顾云端托管与本地私有化部署。",
+        "en": "GLM-OCR is Zhipu AI's lightweight multimodal document parsing model in the GLM-V family, launched on BigModel API on February 3, 2026 alongside an MIT-licensed open-weight release. Combining a CogViT visual encoder with a GLM-0.5B language decoder at 0.9B total parameters, it supports a 32K token context window and natively ingests PDF files up to 50 MB or 100 pages as well as images up to 10 MB. It outputs structured Markdown and JSON for complex tables, formulas, handwriting, stamps, and vertical text in both managed API and self-hosted OCR pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:04021d03d27c07919fa484fc6a7f60af9468f671177985371e1f6f1c6bcad1a1",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:04021d03d27c07919fa484fc6a7f60af9468f671177985371e1f6f1c6bcad1a1",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-ocr"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:zhipu/glm-v"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "vision": true,
+        "pdf_input": true,
+        "structured_output": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": {
+          "raw": "32K",
+          "exact": 32768,
+          "unit": "tokens"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "document",
+          "text"
+        ],
+        "output": [
+          "text"
+        ],
+        "ingestionPaths": {
+          "image": "native",
+          "document": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "GLM-OCR"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:zhipu/zhipu"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-02-03",
+        "dateStatus": "confirmed",
+        "source": "source:zhipu/new-releases-zh",
+        "sourceKind": "api_changelog",
+        "earlierSignals": [
+          {
+            "date": "2026-01-30",
+            "source": "source:zhipu/glm-ocr-hf",
+            "sourceKind": "model_card",
+            "note": "Open-weight repository zai-org/GLM-OCR created on Hugging Face prior to BigModel API launch."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-29.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:zhipu/glm-ocr-doc-zh",
+        "source:zhipu/glm-ocr-doc-en",
+        "source:zhipu/glm-ocr-hf",
+        "source:zhipu/glm-ocr-paper",
+        "source:zhipu/new-releases-zh",
+        "source:zhipu/pricing-zh",
+        "source:zhipu/pricing-en"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "ocr",
+        "image-understanding"
+      ]
+    }
+  ],
+  "sources": [
+    "source:zhipu/glm-ocr-doc-zh",
+    "source:zhipu/glm-ocr-doc-en",
+    "source:zhipu/glm-ocr-hf",
+    "source:zhipu/glm-ocr-paper",
+    "source:zhipu/new-releases-zh",
+    "source:zhipu/pricing-zh",
+    "source:zhipu/pricing-en"
+  ]
+}

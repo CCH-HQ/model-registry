@@ -1,0 +1,189 @@
+{
+  "changeId": "zhipu-glm-realtime-air-model-0001",
+  "subject": "model:zhipu/glm-realtime-air",
+  "subjectPath": "models/zhipu/glm-realtime-air/model.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-12-29"
+  },
+  "recordedAt": "2026-12-30T03:50:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "agent:cch-hq-registry-bot",
+    "role": "trusted_agent",
+    "identity": "bot@cch-hq.org"
+  },
+  "reason": "Initial verified catalog record for GLM-Realtime-Air.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "realtime-omni",
+        "openWeights": false,
+        "parameters": {
+          "total": {
+            "raw": "32B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GLM-Realtime-Air 是智谱推出的 32B 参数高阶实时音视频通话模型，隶属 GLM Audio 与实时交互系列，相较 9B 轻量版 GLM-Realtime-Flash 提供更深入的跨模态理解与工具协同能力。模型通过 WebSocket 接口运行，具备 8K 音频与 32K 视频上下文窗口、1K 最大输出长度以及 2 分钟连续对话记忆，原生支持实时音频打断、摄像头视频流感知、屏幕共享阅读与函数调用，适用于复杂场景视觉问答、专业实时客服指导与多模态交互助手。",
+        "en": "GLM-Realtime-Air is Zhipu AI's 32B-parameter higher-capacity real-time audio-and-video call model in the GLM Audio and Realtime family, expanding on the 9B GLM-Realtime-Flash tier for deeper multimodal comprehension and tool orchestration. Served over WebSocket with an 8K audio context, 32K video context, 1K output limit, and two-minute continuous call memory, it natively handles live voice barge-in, camera video feeds, screen-sharing inspection, and external function calling for complex visual assistance, interactive tutoring, and live customer-support workflows."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:7985fe3457478c5db65f329b299c3e0e5dba80b7bbc14aa75f671a716cf4c325",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:7985fe3457478c5db65f329b299c3e0e5dba80b7bbc14aa75f671a716cf4c325",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.bigmodel.cn/cn/guide/models/sound-and-video/glm-realtime"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:zhipu/glm-audio"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "stream": true,
+        "realtime_audio": true,
+        "audio_input": true,
+        "audio_output": true,
+        "video_input": true,
+        "function_calling": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": {
+          "raw": "32K",
+          "exact": 32768,
+          "unit": "tokens"
+        },
+        "maxOutputTokens": 1024
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "text",
+          "audio",
+          "tool-call"
+        ],
+        "ingestionPaths": {
+          "audio": "native",
+          "video": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "GLM-Realtime-Air"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:zhipu/zhipu"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:zhipu/glm-realtime-doc-zh",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-29.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:zhipu/glm-realtime-doc-zh",
+        "source:zhipu/pricing-zh"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-understanding",
+        "video-understanding",
+        "text-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:zhipu/glm-realtime-doc-zh",
+    "source:zhipu/pricing-zh"
+  ]
+}

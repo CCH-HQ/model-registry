@@ -10,7 +10,7 @@
       "cn",
       "global"
     ],
-    "notes": "Covers all active commercial API chat/reasoning models plus major open-weight models (DeepSeek-V3.2, DeepSeek-R1) and standalone API resources."
+    "notes": "Covers all active commercial API chat/reasoning models, major open-weight releases (DeepSeek-V3.2, DeepSeek-R1, DeepSeek-OCR-2), and all five standalone tool APIs (Web Search, Web Fetch, File Parse/OCR, TTS, and ASR)."
   },
   "officialCatalogs": [
     {
@@ -23,6 +23,18 @@
       "url": "https://api-docs.deepseek.com/quick_start/pricing/",
       "kind": "pricing_page",
       "label": "DeepSeek API Models & Pricing (USD)",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/updates/",
+      "kind": "release_notes",
+      "label": "DeepSeek API Change Log & Updates",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "url": "https://huggingface.co/deepseek-ai",
+      "kind": "model_hub",
+      "label": "DeepSeek Official Hugging Face Organization",
       "checkedAt": "2026-12-29"
     }
   ],
@@ -66,14 +78,20 @@
       "reason": "Open-weights reasoning release (including 0528 snapshot)."
     },
     {
+      "officialName": "DeepSeek-OCR-2",
+      "modelRef": "model:deepseek/deepseek-ocr-2",
+      "status": "covered",
+      "reason": "Open-weights Apache-2.0 3B MoE OCR model published on Hugging Face (2026-01-27)."
+    },
+    {
       "officialName": "DeepSeek Standalone TTS API",
-      "status": "pending",
-      "reason": "Standalone speech synthesis utility (CNY 3 / 1.5 promo per 10k chars); queued for audio expansion."
+      "status": "excluded",
+      "reason": "Modeled as independently metered standalone platform tool resource (resource:deepseek/tts, POST /v1/tools/tts & wss://api.deepseek.com/v1/tools/tts; no model callId parameter). Pricing 100% covered in pricingUnits."
     },
     {
       "officialName": "DeepSeek Standalone ASR API",
-      "status": "pending",
-      "reason": "Standalone speech recognition utility (CNY 0.78 / 0.39 promo per hour); queued for audio expansion."
+      "status": "excluded",
+      "reason": "Modeled as independently metered standalone platform tool resource (resource:deepseek/asr, POST /v1/tools/asr; no model callId parameter). Pricing 100% covered in pricingUnits."
     }
   ],
   "pricingUnits": [
@@ -90,7 +108,12 @@
       "status": "covered"
     },
     {
-      "unit": "Standalone Search / Fetch / File Parse APIs",
+      "unit": "Standalone Search / Fetch / File Parse APIs (CNY + USD)",
+      "serviceRef": "service:deepseek/api/platform",
+      "status": "covered"
+    },
+    {
+      "unit": "Standalone TTS & ASR APIs (CNY + USD list + 50% promo)",
       "serviceRef": "service:deepseek/api/platform",
       "status": "covered"
     }

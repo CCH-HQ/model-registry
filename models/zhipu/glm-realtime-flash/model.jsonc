@@ -1,0 +1,103 @@
+{
+  "name": "GLM-Realtime-Flash",
+  "family": "family:zhipu/glm-audio",
+  "publisher": "org:zhipu/zhipu",
+  "revision": "2026-12-29.1",
+  "tasks": [
+    "audio-understanding",
+    "video-understanding",
+    "text-generation"
+  ],
+  "positioning": [
+    "fast",
+    "specialized"
+  ],
+  "stage": "ga",
+  "release": {
+    "dateStatus": "pending",
+    "source": "source:zhipu/glm-realtime-doc-zh",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "realtime-omni",
+    "openWeights": false,
+    "parameters": {
+      "total": {
+        "raw": "9B"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": {
+      "raw": "32K",
+      "exact": 32768,
+      "unit": "tokens"
+    },
+    "maxOutputTokens": 1024
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "audio",
+      "video"
+    ],
+    "output": [
+      "text",
+      "audio",
+      "tool-call"
+    ],
+    "ingestionPaths": {
+      "audio": "native",
+      "video": "native"
+    }
+  },
+  "features": {
+    "stream": true,
+    "realtime_audio": true,
+    "audio_input": true,
+    "audio_output": true,
+    "video_input": true,
+    "function_calling": true
+  },
+  "docsUrl": "https://docs.bigmodel.cn/cn/guide/models/sound-and-video/glm-realtime",
+  "sources": [
+    "source:zhipu/glm-realtime-doc-zh",
+    "source:zhipu/pricing-zh"
+  ],
+  "description": {
+    "zh-CN": "GLM-Realtime-Flash 是智谱推出的 9B 参数轻量级实时音视频通话模型，隶属 GLM Audio 与实时交互系列，通过 WebSocket 协议提供低延迟全双工语音及视频对话能力。模型支持音频通话 8K 与视频通话 32K 上下文窗口、最大 1K 输出长度以及长达 2 分钟的连续通话记忆，并内置服务端或客户端语音活动检测（VAD）以支持自然打断。它同时兼容外部函数调用，适用于智能眼镜、语音陪伴硬件、移动端视频助手与高并发实时交互场景。",
+    "en": "GLM-Realtime-Flash is Zhipu AI's 9B-parameter lightweight real-time audio-and-video call model in the GLM Audio and Realtime family, served over WebSocket for low-latency full-duplex multimodal conversation. It provides an 8K audio context and 32K video context window with a 1K token output limit and up to two minutes of continuous call memory, alongside server- or client-side voice activity detection for natural barge-in interruptions. Supporting native audio and video input, audio output, and function calling, it targets smart glasses, companion hardware, and high-concurrency live voice assistants."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:f7c3be4b53f01a7ce9699bb1ce974c170cbeeef814dd25863dec812f721b0906",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:f7c3be4b53f01a7ce9699bb1ce974c170cbeeef814dd25863dec812f721b0906",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

@@ -10,19 +10,31 @@
       "cn",
       "global"
     ],
-    "notes": "Covers active GLM-5.4/5.3/5/4.7 language & reasoning, GLM-4.6V vision, GLM-Image/CogView-4 image, CogVideoX-3 video, and web search resource across BigModel (CNY) and Z.AI (USD)."
+    "notes": "Covers active Zhipu BigModel (CNY) and Z.AI (USD) flagship language/multimodal, vision/OCR, image, video, embedding, rerank, speech (ASR/TTS), and realtime audio-video models plus web search and voice cloning resources."
   },
   "officialCatalogs": [
     {
       "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
       "kind": "pricing_page",
-      "label": "智谱 BigModel 价格文档 (CNY)",
+      "label": "智谱 BigModel 开放平台计费标准 (CNY)",
       "checkedAt": "2026-12-29"
     },
     {
       "url": "https://docs.z.ai/guides/overview/pricing",
       "kind": "pricing_page",
-      "label": "Z.AI Pricing Docs (USD)",
+      "label": "Z.AI Developer Platform Pricing (USD)",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "url": "https://docs.bigmodel.cn/cn/update/new-releases",
+      "kind": "release_notes",
+      "label": "智谱 BigModel 模型与产品发布记录",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "url": "https://huggingface.co/zai-org",
+      "kind": "model_hub",
+      "label": "Zhipu AI (zai-org) Official Hugging Face Organization",
       "checkedAt": "2026-12-29"
     }
   ],
@@ -71,6 +83,12 @@
       "status": "covered"
     },
     {
+      "officialName": "GLM-OCR",
+      "callId": "glm-ocr",
+      "modelRef": "model:zhipu/glm-ocr",
+      "status": "covered"
+    },
+    {
       "officialName": "GLM-Image",
       "callId": "glm-image",
       "modelRef": "model:zhipu/glm-image",
@@ -89,9 +107,46 @@
       "status": "covered"
     },
     {
-      "officialName": "Embedding-3 / GLM-ASR / GLM-Realtime",
-      "status": "pending",
-      "reason": "Embedding and speech/realtime utilities queued for phase-2 Zhipu catalog expansion."
+      "officialName": "Embedding-3",
+      "callId": "embedding-3",
+      "modelRef": "model:zhipu/embedding-3",
+      "status": "covered"
+    },
+    {
+      "officialName": "Rerank",
+      "callId": "rerank",
+      "modelRef": "model:zhipu/rerank",
+      "status": "covered"
+    },
+    {
+      "officialName": "GLM-ASR-2512",
+      "callId": "glm-asr-2512",
+      "modelRef": "model:zhipu/glm-asr-2512",
+      "status": "covered"
+    },
+    {
+      "officialName": "GLM-ASR-Nano-2512",
+      "modelRef": "model:zhipu/glm-asr-nano-2512",
+      "status": "covered",
+      "reason": "MIT open-weight 1.5B speech recognition sibling published on Hugging Face."
+    },
+    {
+      "officialName": "GLM-TTS",
+      "callId": "glm-tts",
+      "modelRef": "model:zhipu/glm-tts",
+      "status": "covered"
+    },
+    {
+      "officialName": "GLM-Realtime-Flash",
+      "callId": "glm-realtime-flash",
+      "modelRef": "model:zhipu/glm-realtime-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "GLM-Realtime-Air",
+      "callId": "glm-realtime-air",
+      "modelRef": "model:zhipu/glm-realtime-air",
+      "status": "covered"
     }
   ],
   "pricingUnits": [
@@ -101,7 +156,17 @@
       "status": "covered"
     },
     {
-      "unit": "GLM-Image / CogView-4 / CogVideoX-3 / Web Search (CNY + USD)",
+      "unit": "GLM-OCR / GLM-Image / CogView-4 / CogVideoX-3 / Web Search (CNY + USD)",
+      "serviceRef": "service:zhipu/bigmodel/api",
+      "status": "covered"
+    },
+    {
+      "unit": "Embedding-3 (CNY + 50% Batch) / Rerank (CNY)",
+      "serviceRef": "service:zhipu/bigmodel/api",
+      "status": "covered"
+    },
+    {
+      "unit": "GLM-ASR-2512 (CNY + USD) / GLM-TTS & GLM-TTS-Clone (CNY) / GLM-Realtime Flash & Air (CNY audio/video per_minute)",
       "serviceRef": "service:zhipu/bigmodel/api",
       "status": "covered"
     }

@@ -1,0 +1,213 @@
+{
+  "changeId": "zhipu-glm-5.3-flash-model-0001",
+  "subject": "model:zhipu/glm-5.3-flash",
+  "subjectPath": "models/zhipu/glm-5.3-flash/model.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-08-26"
+  },
+  "recordedAt": "2026-12-30T03:50:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "agent:cch-hq-registry-bot",
+    "role": "trusted_agent",
+    "identity": "bot@cch-hq.org"
+  },
+  "reason": "Initial verified catalog record for GLM-5.3-Flash.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "hybrid",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/zai-org",
+        "parameters": {
+          "total": {
+            "raw": "320B"
+          },
+          "activePerToken": {
+            "raw": "18B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GLM-5.3-Flash 是智谱推出的稀疏与线性注意力混合专家开源多模态高效模型，总参数规模 320B、单 token 激活 18B，与 GLM-5.3 同代并支持 1M token 上下文窗口及 128K 输出长度。该模型原生支持文本与图像理解、可切换思维链推理及上下文缓存，并在开放平台同步提供面向高吞吐实时场景的 GLM-5.3-FlashX 加速版（约 200 tokens/s），适合大规模信息抽取、实时多模态对话与高频子代理调度。",
+        "en": "GLM-5.3-Flash is Zhipu AI's open-weight sparse-and-linear hybrid Mixture-of-Experts multimodal model with 320B total parameters and 18B active parameters per token, offering a 1M-token context window and 128K output limit alongside the GLM-5.3 generation. It supports native text and image comprehension, toggleable thinking, structured outputs, and context caching, while also being served in an accelerated GLM-5.3-FlashX tier targeting roughly 200 tokens per second for high-throughput extraction, real-time assistants, and parallel agent routing."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:959dc79a03dd3fa862c73ac492ffdbe47d8ca3a375951919cb1dab856f231bfa",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:959dc79a03dd3fa862c73ac492ffdbe47d8ca3a375951919cb1dab856f231bfa",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:zhipu/glm"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "stream": true,
+        "function_calling": true,
+        "structured_output": true,
+        "json_schema": true,
+        "vision": true,
+        "reasoning": true,
+        "fast_mode": true,
+        "context_caching_implicit": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": {
+          "raw": "1M",
+          "exact": 1000000,
+          "unit": "tokens"
+        },
+        "maxOutputTokens": 131072,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text",
+          "tool-call"
+        ],
+        "ingestionPaths": {
+          "image": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "GLM-5.3-Flash"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "fast"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:zhipu/zhipu"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": true,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-08-26",
+        "dateStatus": "confirmed",
+        "source": "source:zhipu/glm-5-3-flash-doc",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-29.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:zhipu/glm-5-3-flash-doc",
+        "source:zhipu/pricing-zh",
+        "source:zhipu/pricing-en",
+        "source:zhipu/glm-5-3-flash-doc-en",
+        "source:zhipu/new-releases-zh"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "code",
+        "image-understanding"
+      ]
+    }
+  ],
+  "sources": [
+    "source:zhipu/glm-5-3-flash-doc",
+    "source:zhipu/pricing-zh",
+    "source:zhipu/pricing-en",
+    "source:zhipu/glm-5-3-flash-doc-en",
+    "source:zhipu/new-releases-zh"
+  ]
+}

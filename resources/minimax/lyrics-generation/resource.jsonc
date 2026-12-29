@@ -1,0 +1,52 @@
+{
+  "name": "MiniMax Lyrics Generation API",
+  "owner": "org:minimax/minimax",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "MiniMax 独立歌词生成接口（POST /v1/lyrics_generation），支持按主题提示词或续写要求生成结构化歌曲歌词，按每首成功生成计费（2026-08-20 调整后仅面向存量付费用户）。",
+    "en": "MiniMax's standalone song lyrics generation endpoint (POST /v1/lyrics_generation) producing structured song lyrics from prompts or continuations, billed per generated song (existing paying users only since 2026-08-20)."
+  },
+  "meter": "per_song",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableModels": [
+    "model:minimax/music-3.0",
+    "model:minimax/music-2.6"
+  ],
+  "applicableServices": [
+    "service:minimax/platform/api"
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:minimax/pricing-zh",
+      "unit": "per_song",
+      "charges": {
+        "output": {
+          "price": "0.05",
+          "unit": "per_song",
+          "requestScope": "successful_only",
+          "note": "0.05 CNY per generated song lyric."
+        }
+      }
+    },
+    "USD": {
+      "source": "source:minimax/pricing-en",
+      "unit": "per_song",
+      "charges": {
+        "output": {
+          "price": "0.01",
+          "unit": "per_song",
+          "requestScope": "successful_only",
+          "note": "0.01 USD per generated song lyric."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:minimax/pricing-zh",
+    "source:minimax/pricing-en",
+    "source:minimax/lyrics-api-en"
+  ],
+  "notes": "Part of the Music API suite; restricted to existing paying users following the 2026-08-20 Music API adjustment."
+}
