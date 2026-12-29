@@ -5,6 +5,8 @@
   "seller": "org:mistral/mistral",
   "billingEntity": "org:mistral/mistral",
   "callIds": [
+    "codestral-embed-2505",
+    "codestral-embed",
     "codestral-embed-25-05"
   ],
   "observedOn": "2026-12-29",
@@ -12,7 +14,7 @@
   "coverage": "complete",
   "quotes": {
     "USD": {
-      "source": "source:mistral/pricing",
+      "source": "source:mistral/platform-pricing-docs",
       "term": {
         "kind": "observed_snapshot",
         "observedOn": "2026-12-29",
@@ -22,7 +24,47 @@
       "pricingStatus": "public",
       "charges": {
         "embedding": "0.15"
+      },
+      "rules": {
+        "batch_api": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "multiplier": "0.5",
+          "affects": [
+            "embedding"
+          ],
+          "source": "source:mistral/batch-processing-docs",
+          "note": "Asynchronous Mistral Batch Inference offers a 50% discount on supported batch endpoints."
+        }
+      }
+    },
+    "EUR": {
+      "source": "source:mistral/platform-pricing-docs",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "embedding": "0.1275"
+      },
+      "rules": {
+        "batch_api": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "multiplier": "0.5",
+          "affects": [
+            "embedding"
+          ],
+          "source": "source:mistral/batch-processing-docs",
+          "note": "Asynchronous Mistral Batch Inference offers a 50% discount on supported batch endpoints."
+        }
       }
     }
-  }
+  },
+  "notes": "Exact USD ($0.15) and EUR (0.1275 EUR) per 1M tokens from docs.mistral.ai/inference/pricing.md."
 }

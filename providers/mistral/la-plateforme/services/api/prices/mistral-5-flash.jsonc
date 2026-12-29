@@ -1,0 +1,77 @@
+{
+  "offer": "mistral-5-flash-standard",
+  "service": "service:mistral/la-plateforme/api",
+  "target": "model:mistral/mistral-5-flash",
+  "seller": "org:mistral/mistral",
+  "billingEntity": "org:mistral/mistral",
+  "callIds": [
+    "mistral-5-flash",
+    "mistral-5-0-flash"
+  ],
+  "observedOn": "2026-12-29",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:mistral/platform-pricing-docs",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.21",
+        "cache_read": "0.025",
+        "output": "0.60"
+      },
+      "rules": {
+        "batch_api": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "multiplier": "0.5",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:mistral/batch-processing-docs",
+          "note": "Asynchronous Mistral Batch Inference offers a 50% discount on supported batch endpoints."
+        }
+      }
+    },
+    "EUR": {
+      "source": "source:mistral/platform-pricing-docs",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.1785",
+        "cache_read": "0.0213",
+        "output": "0.51"
+      },
+      "rules": {
+        "batch_api": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "multiplier": "0.5",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:mistral/batch-processing-docs",
+          "note": "Asynchronous Mistral Batch Inference offers a 50% discount on supported batch endpoints."
+        }
+      }
+    }
+  },
+  "notes": "Exact USD ($0.21/$0.025/$0.60) and EUR (0.1785/0.0213/0.51 EUR) per 1M tokens from docs.mistral.ai/inference/pricing.md, with 50% Batch discount."
+}

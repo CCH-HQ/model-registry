@@ -1,0 +1,153 @@
+{
+  "changeId": "chg-mistral-tariff-mistral-ocr-4-1-2026-12-29-001",
+  "subject": "service:mistral/la-plateforme/api#prices/mistral-ocr-4-1",
+  "subjectPath": "providers/mistral/la-plateforme/services/api/prices/mistral-ocr-4-1.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T19:20:00Z",
+  "observedAt": "2026-12-29T19:20:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial history snapshot for mistral tariff mistral-ocr-4-1-standard (Dec-2026 verification).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "mistral-ocr-4-1-standard"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:mistral/la-plateforme/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:mistral/mistral-ocr-4-1"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:mistral/mistral"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:mistral/mistral"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "mistral-ocr-4-1",
+        "mistral-ocr-4",
+        "mistral-ocr-latest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_k_calls"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:mistral/platform-pricing-docs",
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-29",
+            "checkedAt": "2026-12-29"
+          },
+          "unit": "per_k_calls",
+          "pricingStatus": "public",
+          "charges": {
+            "input": {
+              "price": "4",
+              "meter": "1000_pages",
+              "note": "$4 per 1,000 standard OCR pages on /v1/ocr."
+            }
+          },
+          "rateTables": {
+            "annotated_pages": {
+              "input": "5"
+            }
+          },
+          "rules": {
+            "batch_api": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "multiplier": "0.5",
+              "affects": [
+                "input"
+              ],
+              "source": "source:mistral/batch-processing-docs",
+              "note": "Asynchronous Mistral Batch Inference offers a 50% discount on supported batch endpoints."
+            }
+          }
+        },
+        "EUR": {
+          "source": "source:mistral/platform-pricing-docs",
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-29",
+            "checkedAt": "2026-12-29"
+          },
+          "unit": "per_k_calls",
+          "pricingStatus": "public",
+          "charges": {
+            "input": {
+              "price": "3.4",
+              "meter": "1000_pages",
+              "note": "3.4 EUR per 1,000 standard OCR pages on /v1/ocr."
+            }
+          },
+          "rateTables": {
+            "annotated_pages": {
+              "input": "4.25"
+            }
+          },
+          "rules": {
+            "batch_api": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "multiplier": "0.5",
+              "affects": [
+                "input"
+              ],
+              "source": "source:mistral/batch-processing-docs",
+              "note": "Asynchronous Mistral Batch Inference offers a 50% discount on supported batch endpoints."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Dual USD ($4/$5 annotated) and EUR (3.4/4.25 EUR annotated) per 1,000 pages from docs.mistral.ai/inference/pricing.md; 50% Batch discount applies."
+    }
+  ],
+  "sources": [
+    "source:mistral/platform-pricing-docs"
+  ]
+}

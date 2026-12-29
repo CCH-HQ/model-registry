@@ -5,14 +5,16 @@
   "seller": "org:mistral/mistral",
   "billingEntity": "org:mistral/mistral",
   "callIds": [
-    "mistral-small-latest"
+    "mistral-small-2603",
+    "mistral-small-latest",
+    "mistral-small-4"
   ],
   "observedOn": "2026-12-29",
   "unit": "per_M_tokens",
   "coverage": "complete",
   "quotes": {
     "USD": {
-      "source": "source:mistral/pricing",
+      "source": "source:mistral/platform-pricing-docs",
       "term": {
         "kind": "observed_snapshot",
         "observedOn": "2026-12-29",
@@ -23,10 +25,24 @@
       "charges": {
         "input": "0.15",
         "output": "0.60"
+      },
+      "rules": {
+        "batch_api": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "multiplier": "0.5",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "source": "source:mistral/batch-processing-docs",
+          "note": "Asynchronous Mistral Batch Inference offers a 50% discount on supported batch endpoints."
+        }
       }
     },
     "EUR": {
-      "source": "source:mistral/pricing",
+      "source": "source:mistral/platform-pricing-docs",
       "term": {
         "kind": "observed_snapshot",
         "observedOn": "2026-12-29",
@@ -35,10 +51,24 @@
       "unit": "per_M_tokens",
       "pricingStatus": "public",
       "charges": {
-        "input": "0.15",
-        "output": "0.60"
+        "input": "0.1275",
+        "output": "0.51"
       },
-      "notes": "Native EUR pricing toggle published on mistral.ai/pricing."
+      "rules": {
+        "batch_api": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "multiplier": "0.5",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "source": "source:mistral/batch-processing-docs",
+          "note": "Asynchronous Mistral Batch Inference offers a 50% discount on supported batch endpoints."
+        }
+      }
     }
-  }
+  },
+  "notes": "Exact USD ($0.15/$0.60) and EUR (0.1275/0.51 EUR) rates per 1M tokens from docs.mistral.ai/inference/pricing.md, with 50% Batch Inference discount."
 }

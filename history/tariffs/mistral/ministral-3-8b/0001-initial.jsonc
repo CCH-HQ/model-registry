@@ -1,0 +1,138 @@
+{
+  "changeId": "chg-mistral-tariff-ministral-3-8b-2026-12-29-001",
+  "subject": "service:mistral/la-plateforme/api#prices/ministral-3-8b",
+  "subjectPath": "providers/mistral/la-plateforme/services/api/prices/ministral-3-8b.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T19:20:00Z",
+  "observedAt": "2026-12-29T19:20:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial history snapshot for mistral tariff ministral-3-8b-standard (Dec-2026 verification).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "ministral-3-8b-standard"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:mistral/la-plateforme/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:mistral/ministral-3-8b"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:mistral/mistral"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:mistral/mistral"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "ministral-8b-2512",
+        "ministral-8b-latest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:mistral/platform-pricing-docs",
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-29",
+            "checkedAt": "2026-12-29"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.15",
+            "output": "0.15"
+          },
+          "rules": {
+            "batch_api": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "multiplier": "0.5",
+              "affects": [
+                "input",
+                "output"
+              ],
+              "source": "source:mistral/batch-processing-docs",
+              "note": "Asynchronous Mistral Batch Inference offers a 50% discount on supported batch endpoints."
+            }
+          }
+        },
+        "EUR": {
+          "source": "source:mistral/platform-pricing-docs",
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-29",
+            "checkedAt": "2026-12-29"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.1275",
+            "output": "0.1275"
+          },
+          "rules": {
+            "batch_api": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "multiplier": "0.5",
+              "affects": [
+                "input",
+                "output"
+              ],
+              "source": "source:mistral/batch-processing-docs",
+              "note": "Asynchronous Mistral Batch Inference offers a 50% discount on supported batch endpoints."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Exact USD ($0.15/$0.15) and EUR (0.1275/0.1275 EUR) per 1M tokens from docs.mistral.ai/inference/pricing.md, with 50% Batch discount."
+    }
+  ],
+  "sources": [
+    "source:mistral/platform-pricing-docs"
+  ]
+}
