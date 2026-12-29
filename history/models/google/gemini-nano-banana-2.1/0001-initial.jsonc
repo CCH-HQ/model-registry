@@ -1,0 +1,223 @@
+{
+  "changeId": "gemini-nano-banana-2.1-0001-initial",
+  "subject": "model:google/gemini-nano-banana-2.1",
+  "subjectPath": "models/google/gemini-nano-banana-2.1/model.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T18:15:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "agent:cch-hq-registry-bot",
+    "role": "trusted_agent",
+    "identity": "bot@cch-hq.org"
+  },
+  "reason": "Initial verified Google DeepMind model record for Nano Banana 2.1 (Q-001 Batch 1).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Nano Banana 2.1 是 Google DeepMind 于 2026 年 10 月发布的图像生成与编辑正式版模型，归属 Gemini Flash 家族，承接 Nano Banana 2 并早于支持 8K 的 Nano Banana 3。接受文本、图像、视频与 PDF，输出图像与文本，支持 1K、2K、4K 分辨率、全景画幅（1:4、4:1、1:8、8:1）无伪影渲染与最多 14 张参考图融合。输入 131,072 Token，含思考输出 32,768 Token，支持可调思考、搜索、流式与 Batch，不支持函数调用与缓存。",
+        "en": "Nano Banana 2.1 is Google DeepMind's general-availability image generation and conversational editing model in the Gemini Flash family, released on October 6, 2026 as an update to Nano Banana 2 preceding alpha-channel and 8K-capable Nano Banana 3. Taking text, image, video, and PDF inputs to generate images and text, it supports 1K, 2K, and 4K outputs, eliminates tiling artifacts on panoramic ratios (1:4, 4:1, 1:8, 8:1), and fuses up to 14 reference images. Within a 131,072-token input window and 32,768-token output ceiling including thoughts, it provides configurable thinking, Google Web and Image Search grounding, streaming, and Batch API execution, omitting function calling, caching, and Live API sessions."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-29",
+          "factFingerprint": "sha256:bd45109d4699d29d8b094e8784fb4abf3298809537a15c1d1e2dc0dea5c070ae",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-29",
+          "factFingerprint": "sha256:bd45109d4699d29d8b094e8784fb4abf3298809537a15c1d1e2dc0dea5c070ae",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://aistudio.google.com/docs/models/gemini-nano-banana-2.1"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:google/gemini-flash"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "image_output": true,
+        "vision": true,
+        "video_input": true,
+        "pdf_input": true,
+        "web_search": true,
+        "reasoning": true,
+        "batch_api": true,
+        "stream": true,
+        "function_calling": false,
+        "context_caching_implicit": false,
+        "context_caching_explicit": false,
+        "structured_output": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 131072,
+        "maxInputTokens": 131072,
+        "maxOutputTokens": 32768,
+        "thinkingIncludedInOutput": true,
+        "resolutions": [
+          "1K",
+          "2K",
+          "4K"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "document"
+        ],
+        "output": [
+          "image",
+          "text"
+        ],
+        "inputFormats": [
+          "pdf"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Nano Banana 2.1"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Output token limit (32,768) includes thinking tokens. Fixes tiling artifacts on wide and panoramic aspect ratios (1:4, 4:1, 1:8, 8:1) at 2K and 4K, and supports multi-image fusion with up to 14 reference images (4 characters and 10 objects)."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "fast"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": true,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-06",
+        "dateStatus": "confirmed",
+        "source": "source:google/gemini-api-changelog",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:google/docs-gemini-nano-banana-2-1",
+        "source:google/gemini-api-changelog",
+        "source:google/gemini-api-models",
+        "source:google/gemini-api-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "image-generation",
+        "nano-banana",
+        "ga"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-generation",
+        "image-understanding",
+        "video-understanding",
+        "reasoning"
+      ]
+    }
+  ],
+  "sources": [
+    "source:google/docs-gemini-nano-banana-2-1",
+    "source:google/gemini-api-changelog",
+    "source:google/gemini-api-models",
+    "source:google/gemini-api-pricing"
+  ]
+}

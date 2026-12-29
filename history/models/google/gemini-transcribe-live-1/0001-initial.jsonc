@@ -1,0 +1,202 @@
+{
+  "changeId": "gemini-transcribe-live-1-0001-initial",
+  "subject": "model:google/gemini-transcribe-live-1",
+  "subjectPath": "models/google/gemini-transcribe-live-1/model.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T18:15:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "agent:cch-hq-registry-bot",
+    "role": "trusted_agent",
+    "identity": "bot@cch-hq.org"
+  },
+  "reason": "Initial verified Google DeepMind model record for Gemini Transcribe Live 1 (Q-001 Batch 1).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Gemini Transcribe Live 1 是 Google DeepMind 于 2026 年 12 月发布的实时流式语音转写正式版模型，归属 Gemini Flash 家族，与预录版 Gemini Transcribe 1 互补。经 Live API 接收 8kHz 或 16kHz 16 位 PCM 音频流，支持 88 种语言的低延迟临时与最终字幕、千词自定义词表、降噪及语音编辑。输入 32,768 Token，输出 8,192 Token，单会话最长 10 分钟，适合直播字幕与实时听写，不支持时间戳、说话人分离与缓存。",
+        "en": "Gemini Transcribe Live 1 is Google DeepMind's general-availability streaming speech-to-text model in the Gemini Flash family, released on December 10, 2026 alongside its batch counterpart Gemini Transcribe 1. Operating over Live API WebSockets, it ingests 8 kHz or 16 kHz raw 16-bit PCM audio across 88 languages and emits low-latency interim and finalized text transcripts, featuring a 1,000-term custom vocabulary, background noise filtering, Smart transcription, and voice editing. With a 32,768-token input window, 8,192-token output ceiling, and 10-minute session limit for live captioning and dictation, it omits word-level timestamps, speaker diarization, function calling, thinking, and context caching."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2026-12-29",
+          "factFingerprint": "sha256:254d652ac563b17539b9f484c74f310d08338c171730f430b609e3f02edb28ed",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2026-12-29",
+          "factFingerprint": "sha256:254d652ac563b17539b9f484c74f310d08338c171730f430b609e3f02edb28ed",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:google/gemini-flash"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "audio_input": true,
+        "stream": true,
+        "function_calling": false,
+        "web_search": false,
+        "reasoning": false,
+        "context_caching_implicit": false,
+        "context_caching_explicit": false,
+        "structured_output": false,
+        "batch_api": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768,
+        "maxInputTokens": 32768,
+        "maxOutputTokens": 8192,
+        "maxDurationSeconds": "600",
+        "sampleRatesHz": [
+          8000,
+          16000
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Gemini Transcribe Live 1"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Streams 8 kHz or 16 kHz raw 16-bit PCM audio over Live API WebSockets across 88 languages with interim/final transcripts, 1,000-term custom vocabulary, Smart transcription, voice editing, and noise filtering. Maximum session duration is 10 minutes (600 seconds); word-level timestamps and speaker diarization are not supported."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "fast"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-10",
+        "dateStatus": "confirmed",
+        "source": "source:google/gemini-api-changelog",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:google/docs-gemini-transcribe-live-1",
+        "source:google/gemini-api-changelog",
+        "source:google/gemini-api-models",
+        "source:google/gemini-api-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "asr",
+        "transcription",
+        "live-api",
+        "realtime",
+        "ga"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "asr",
+        "realtime",
+        "audio-understanding"
+      ]
+    }
+  ],
+  "sources": [
+    "source:google/docs-gemini-transcribe-live-1",
+    "source:google/gemini-api-changelog",
+    "source:google/gemini-api-models",
+    "source:google/gemini-api-pricing"
+  ]
+}

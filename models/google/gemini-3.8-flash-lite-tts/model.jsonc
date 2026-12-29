@@ -1,0 +1,102 @@
+{
+  "name": "Gemini 3.8 Flash-Lite TTS",
+  "family": "family:google/gemini-flash",
+  "publisher": "org:google/deepmind",
+  "revision": "2026-12-29",
+  "tasks": [
+    "tts",
+    "audio-generation"
+  ],
+  "positioning": [
+    "specialized",
+    "lightweight",
+    "fast"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-09-22",
+    "dateStatus": "confirmed",
+    "source": "source:google/gemini-api-changelog",
+    "sourceKind": "api_changelog"
+  },
+  "architecture": {
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 8192,
+    "maxInputTokens": 8192,
+    "maxOutputTokens": 16384
+  },
+  "notes": "Text input is capped at 8,192 tokens while generated speech uses audio tokens with a 16,384-token output ceiling, so maxOutputTokens intentionally exceeds contextWindow. Defaults to audio/wav on unary requests; spans 101 languages with prebuilt voices, Extended Voice Library, voice design, replication, and remixing.",
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "audio"
+    ],
+    "outputFormats": [
+      "wav"
+    ]
+  },
+  "features": {
+    "audio_output": true,
+    "stream": true,
+    "batch_api": true,
+    "function_calling": false,
+    "web_search": false,
+    "reasoning": false,
+    "context_caching_implicit": false,
+    "context_caching_explicit": false,
+    "structured_output": false
+  },
+  "description": {
+    "zh-CN": "Gemini 3.8 Flash-Lite TTS 是 Google DeepMind 于 2026 年 9 月推出的轻量化文本转语音正式版模型，归属 Gemini Flash 家族，替代 Gemini 3.1 Flash TTS 预览版并与 3.8 Flash TTS 构成高低配。接受文本并默认输出 WAV 音频，支持 101 种语言、扩展声线库、声音设计与复刻。输入 8,192 Token，音频输出上限 16,384 Token，支持流式与 Batch、Flex、Priority 层级，适合高吞吐配音，不支持工具调用与思考。",
+    "en": "Gemini 3.8 Flash-Lite TTS is Google DeepMind's general-availability lightweight text-to-speech model in the Gemini Flash family, released on September 22, 2026 to replace Gemini 3.1 Flash TTS Preview as the faster sibling to Gemini 3.8 Flash TTS. Accepting text inputs and defaulting to WAV audio on unary requests, it spans 101 languages with prebuilt voices, the Extended Voice Library, voice design, replication, and remixing via the shared speech_metadata schema. Offering an 8,192-token text input window and 16,384-token audio output ceiling with streaming plus Batch, Flex, and Priority tiers for high-throughput narration, it omits function calling, thinking, context caching, search grounding, and Live API streaming."
+  },
+  "docsUrl": "https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts",
+  "tags": [
+    "tts",
+    "speech-generation",
+    "gemini-3",
+    "ga"
+  ],
+  "sources": [
+    "source:google/docs-gemini-3-8-flash-lite-tts",
+    "source:google/gemini-api-changelog",
+    "source:google/gemini-api-models",
+    "source:google/gemini-api-pricing"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2026-12-29",
+      "factFingerprint": "sha256:39c71b9370def05536c8e2868ad71d3dedd27d1cf5256533ea31f2dc8e479e1f",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2026-12-29",
+      "factFingerprint": "sha256:39c71b9370def05536c8e2868ad71d3dedd27d1cf5256533ea31f2dc8e479e1f",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

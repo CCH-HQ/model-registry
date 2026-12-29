@@ -1,0 +1,200 @@
+{
+  "changeId": "gemini-4-live-translate-0001-initial",
+  "subject": "model:google/gemini-4-live-translate",
+  "subjectPath": "models/google/gemini-4-live-translate/model.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T18:15:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "agent:cch-hq-registry-bot",
+    "role": "trusted_agent",
+    "identity": "bot@cch-hq.org"
+  },
+  "reason": "Initial verified Google DeepMind model record for Gemini 4 Live Translate (Q-001 Batch 1).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Gemini 4 Live Translate 是 Google DeepMind 于 2026 年 12 月发布的实时语音同传正式版模型，归属 Gemini Flash 家族，直接升级自 Gemini 3.5 Live Translate 预览版。经 Live API 接收音频，覆盖 70 余种语言与 4,900 余语言对，输出译文语音与转写，默认保留即时声线复刻并兼容两千余预设声线与回声抑制。输入 16,384 Token，音频输出 32,768 Token，单会话最长 60 分钟，适合实时口译，不支持工具调用与批处理。",
+        "en": "Gemini 4 Live Translate is Google DeepMind's general-availability real-time speech-to-speech translation model in the Gemini Flash family, released on December 2, 2026 as a drop-in upgrade over Gemini 3.5 Live Translate Preview. Operating exclusively over Live API WebSockets, it ingests spoken audio across more than 70 languages and 4,900 language pairs and emits translated speech alongside text transcripts, defaulting to instant speaker voice replication with over 2,000 preset voices and improved speaker echo handling. It provides a 16,384-token input window, a 32,768-token audio output ceiling, a 60-minute session limit, and a 120-second idle timeout for live interpretation, omitting function calling, thinking, search grounding, caching, and batch APIs."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2026-12-29",
+          "factFingerprint": "sha256:45e8b370724bc42a160737b3304547e6b0b36dd949a2cb9d095c37f9f7cd96fd",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2026-12-29",
+          "factFingerprint": "sha256:45e8b370724bc42a160737b3304547e6b0b36dd949a2cb9d095c37f9f7cd96fd",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://aistudio.google.com/docs/models/gemini-4-live-translate"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:google/gemini-flash"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "audio_input": true,
+        "audio_output": true,
+        "stream": true,
+        "function_calling": false,
+        "web_search": false,
+        "reasoning": false,
+        "context_caching_implicit": false,
+        "context_caching_explicit": false,
+        "structured_output": false,
+        "batch_api": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 16384,
+        "maxInputTokens": 16384,
+        "maxOutputTokens": 32768,
+        "maxDurationSeconds": "3600"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "audio",
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Gemini 4 Live Translate"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Audio output token ceiling (32,768) intentionally exceeds the 16,384-token input window because translated speech emits 25 audio tokens per second. Maximum Live API WebSocket session duration is 60 minutes (3,600 seconds) with a 120-second inactivity timeout; defaults to instant speaker voice replication across 70+ languages (4,900+ pairs)."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "fast"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-02",
+        "dateStatus": "confirmed",
+        "source": "source:google/gemini-api-changelog",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:google/docs-gemini-4-live-translate",
+        "source:google/gemini-api-changelog",
+        "source:google/gemini-api-models",
+        "source:google/gemini-api-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "live-api",
+        "translation",
+        "realtime",
+        "gemini-4",
+        "ga"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "realtime",
+        "audio-understanding",
+        "audio-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:google/docs-gemini-4-live-translate",
+    "source:google/gemini-api-changelog",
+    "source:google/gemini-api-models",
+    "source:google/gemini-api-pricing"
+  ]
+}
