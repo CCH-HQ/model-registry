@@ -1,0 +1,227 @@
+{
+  "changeId": "gemini-live-duplex-1-0001-initial",
+  "subject": "model:google/gemini-live-duplex-1",
+  "subjectPath": "models/google/gemini-live-duplex-1/model.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T18:15:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "agent:cch-hq-registry-bot",
+    "role": "trusted_agent",
+    "identity": "bot@cch-hq.org"
+  },
+  "reason": "Initial verified Google DeepMind model record for Gemini Live Duplex 1 (Q-001 Batch 1).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Gemini Live Duplex 1 是 Google DeepMind 于 2026 年 12 月发布的全双工音视频正式版模型，归属 Gemini Flash 家族，与轮次式 Gemini Live 1 互补。经 WebRTC 与 WebSocket 通道同步聆听、观看、思考与发声，输入 16kHz 音频、1 FPS 视频与静默初始文本，输出 24kHz SynthID 语音及转写，服务端压缩支持最长 24 小时连接，具备异步工具调用、搜索、思考与隐式缓存，面向英语场景，不支持会话文本轮次与批处理。",
+        "en": "Gemini Live Duplex 1 is Google DeepMind's general-availability full-duplex audio-visual model in the Gemini Flash family, released on December 16, 2026 to complement turn-based Gemini Live 1. Running over Live Interactions API WebRTC and WebSocket sessions, it listens, sees, thinks asynchronously, and speaks along one continuous timeline for natural backchanneling and interruptions. It ingests 16 kHz PCM or Opus audio, 1 FPS JPEG or WebRTC video, and create-time silent text history, emitting 24 kHz SynthID-watermarked speech and live transcripts. Server-side compaction supports up to 24 hours of connected state alongside async function calling, Google Search grounding, configurable thinking, and implicit caching. Optimized for English preset voices, it omits mid-session text turns, voice replication, and batch APIs."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-29",
+          "factFingerprint": "sha256:030733b52aea4f1e44a2d8c2c268d1c6e0eb24eb2e3b220455f5e5c94f9d918b",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-29",
+          "factFingerprint": "sha256:030733b52aea4f1e44a2d8c2c268d1c6e0eb24eb2e3b220455f5e5c94f9d918b",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://aistudio.google.com/docs/models/gemini-live-duplex-1"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:google/gemini-flash"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "audio_input": true,
+        "audio_output": true,
+        "video_input": true,
+        "vision": true,
+        "stream": true,
+        "function_calling": true,
+        "web_search": true,
+        "reasoning": true,
+        "context_caching_implicit": true,
+        "context_caching_explicit": false,
+        "structured_output": false,
+        "code_execution": false,
+        "batch_api": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "sampleRatesHz": [
+          16000,
+          24000
+        ],
+        "frameRates": [
+          "1"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio",
+          "video",
+          "text"
+        ],
+        "output": [
+          "audio",
+          "text",
+          "tool-call"
+        ],
+        "inputFormats": [
+          "jpeg"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Gemini Live Duplex 1"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Context is managed automatically via server-side compaction supporting up to 24 hours of in-memory connected state with a 60-second default idle timeout. Accepts streaming 16 kHz PCM or WebRTC Opus audio, 1 FPS JPEG or WebRTC video, and optional create-time silent text history seeding (mid-session discrete text turns unsupported); emits 24 kHz PCM or WebRTC Opus speech watermarked with SynthID plus live transcripts."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "fast"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": true,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-16",
+        "dateStatus": "confirmed",
+        "source": "source:google/gemini-api-changelog",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:google/docs-gemini-live-duplex-1",
+        "source:google/model-card-gemini-live-duplex-1",
+        "source:google/gemini-api-changelog",
+        "source:google/gemini-api-models",
+        "source:google/gemini-api-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "live-api",
+        "full-duplex",
+        "webrtc",
+        "realtime",
+        "ga"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "realtime",
+        "audio-understanding",
+        "audio-generation",
+        "video-understanding",
+        "reasoning"
+      ]
+    }
+  ],
+  "sources": [
+    "source:google/docs-gemini-live-duplex-1",
+    "source:google/model-card-gemini-live-duplex-1",
+    "source:google/gemini-api-changelog",
+    "source:google/gemini-api-models",
+    "source:google/gemini-api-pricing"
+  ]
+}

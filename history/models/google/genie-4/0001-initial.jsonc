@@ -1,0 +1,212 @@
+{
+  "changeId": "genie-4-0001-initial",
+  "subject": "model:google/genie-4",
+  "subjectPath": "models/google/genie-4/model.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T18:15:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "agent:cch-hq-registry-bot",
+    "role": "trusted_agent",
+    "identity": "bot@cch-hq.org"
+  },
+  "reason": "Initial verified Google DeepMind model record for Genie 4 (Q-001 Batch 1).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Genie 4 是 Google DeepMind 于 2026 年 11 月发布的实时交互式世界生成正式版模型，归属 Genie 家族。经 WebRTC 与 WebSocket 通道，以文本与可选 16:9 参考图构建动态环境，并响应实时键盘移动、镜头操控与会话文本引导。输出 720p、16:9、24 帧每秒视频流与随视频计量的 48kHz 立体声音效及语音，每帧 240 视频输出 Token，单会话最长 120 秒，适合交互仿真与场景原型，不面向离线剪辑，不支持函数调用、缓存与批处理。",
+        "en": "Genie 4 is Google DeepMind's general-availability real-time interactive world-generation model in the Genie family, released on November 19, 2026. Running on the Interactions API over WebRTC and WebSocket, it seeds dynamic environments from a text prompt and optional single 16:9 reference image, responding continuously to keyboard movement, camera controls, and mid-session text steering. It outputs 1280x720 (720p, 16:9, 24 fps) video at 240 video output tokens per frame alongside synchronized 48 kHz stereo Foley and speech audio bundled into video tokens for sessions up to 120 seconds. Built for interactive simulation and world prototyping rather than offline clip editing, it omits function calling, caching, search grounding, thinking, and batch APIs."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2026-12-29",
+          "factFingerprint": "sha256:3137f7d38f5627a1761917685f3dc4d11fbf4ad24c69d46b8e5c2f10d70e7c86",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2026-12-29",
+          "factFingerprint": "sha256:3137f7d38f5627a1761917685f3dc4d11fbf4ad24c69d46b8e5c2f10d70e7c86",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://aistudio.google.com/docs/models/genie-4"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:google/genie"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "vision": true,
+        "audio_output": true,
+        "stream": true,
+        "function_calling": false,
+        "web_search": false,
+        "reasoning": false,
+        "context_caching_implicit": false,
+        "context_caching_explicit": false,
+        "structured_output": false,
+        "batch_api": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "resolutions": [
+          "720p"
+        ],
+        "aspectRatios": [
+          "16:9"
+        ],
+        "frameRates": [
+          "24"
+        ],
+        "maxDurationSeconds": "120",
+        "sampleRatesHz": [
+          48000
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "video",
+          "audio"
+        ],
+        "inputFormats": [
+          "jpeg"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Genie 4"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Streams 1280x720 (720p, 16:9, 24 fps) interactive world video at 240 video output tokens per frame (5,760 tokens/sec) with bundled 48 kHz stereo Foley and speech audio over Interactions API WebRTC and WebSocket. Maximum session duration is 120 seconds; keep optional 16:9 reference JPEG seeds under 48 KB on WebRTC."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-19",
+        "dateStatus": "confirmed",
+        "source": "source:google/gemini-api-changelog",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:google/docs-genie-4",
+        "source:google/gemini-api-changelog",
+        "source:google/gemini-api-models",
+        "source:google/gemini-api-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "world-simulation",
+        "interactive-video",
+        "webrtc",
+        "realtime",
+        "ga"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "world-simulation",
+        "realtime",
+        "audio-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:google/docs-genie-4",
+    "source:google/gemini-api-changelog",
+    "source:google/gemini-api-models",
+    "source:google/gemini-api-pricing"
+  ]
+}
