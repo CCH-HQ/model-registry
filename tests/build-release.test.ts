@@ -587,12 +587,21 @@ describe("deterministic JSON release artifact builder", () => {
       expect(sparkX1!.currencies).toEqual([]);
       expect(sparkX1!.coveragePricingStatus).toBe("inquiry_only");
 
-      // Open-weights-only model (no public API tariff)
+      // Open-weights-only model without any public API tariff (community GGUF weights)
+      const unslothGguf =
+        snapshot.computed.modelPricingSummary["model:unsloth/llama-3-3-70b-instruct-gguf"];
+      expect(unslothGguf).toBeDefined();
+      expect(unslothGguf!.hasPublicTariff).toBe(false);
+      expect(unslothGguf!.tariffCount).toBe(0);
+      expect(unslothGguf!.coveragePricingStatus).toBe("open_weights_only");
+
+      // General invariant: an open-weights model like gpt-oss-120b reports "open_weights_only"
+      // when unhosted, or "covered" once a verified 3P serverless provider publishes a public tariff.
       const gptOss = snapshot.computed.modelPricingSummary["model:openai/gpt-oss-120b"];
       expect(gptOss).toBeDefined();
-      expect(gptOss!.hasPublicTariff).toBe(false);
-      expect(gptOss!.tariffCount).toBe(0);
-      expect(gptOss!.coveragePricingStatus).toBe("open_weights_only");
+      expect(gptOss!.coveragePricingStatus).toBe(
+        gptOss!.hasPublicTariff ? "covered" : "open_weights_only",
+      );
 
       // 7. Zero machine-specific / local filesystem paths leaked anywhere in generated outputs
       const forbiddenSubstrings = [

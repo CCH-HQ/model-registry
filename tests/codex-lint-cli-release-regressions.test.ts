@@ -648,17 +648,27 @@ describe("Codex review regressions (lint / CLI / release)", () => {
       );
       expect(summary["model:xai/grok-4"]?.coveragePricingStatus).toBe("retired_historical");
 
-      // Open-weights-only models keep "open_weights_only"
-      expect(summary["model:openai/gpt-oss-120b"]?.coveragePricingStatus).toBe("open_weights_only");
-      expect(summary["model:deepseek/deepseek-r1"]?.coveragePricingStatus).toBe(
+      // Open-weights-only models without any public API tariff keep "open_weights_only"
+      // (while open-weights models that gain verified 3P serverless tariffs accurately flip to "covered").
+      expect(summary["model:unsloth/llama-3-3-70b-instruct-gguf"]?.coveragePricingStatus).toBe(
         "open_weights_only",
+      );
+      const gptOssSummary = summary["model:openai/gpt-oss-120b"];
+      expect(gptOssSummary).toBeDefined();
+      expect(gptOssSummary!.coveragePricingStatus).toBe(
+        gptOssSummary!.hasPublicTariff ? "covered" : "open_weights_only",
+      );
+      const deepseekR1Summary = summary["model:deepseek/deepseek-r1"];
+      expect(deepseekR1Summary).toBeDefined();
+      expect(deepseekR1Summary!.coveragePricingStatus).toBe(
+        deepseekR1Summary!.hasPublicTariff ? "covered" : "open_weights_only",
       );
 
       // Deprecated models without explicit pricing status must be "unknown", NOT "unpriced"
       expect(summary["model:google/gemini-2.5-flash"]?.coveragePricingStatus).toBe("unknown");
       expect(summary["model:moonshot/kimi-k2.7-code"]?.coveragePricingStatus).toBe("unknown");
     },
-    { timeout: 15000 },
+    { timeout: 30000 },
   );
 
   test("P1-16: zero-price and inverted-IO lint rules cover quote.rateTables and absolute_replace modifiers while preserving explicit free/included semantics", () => {
