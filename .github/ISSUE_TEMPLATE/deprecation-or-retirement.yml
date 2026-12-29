@@ -1,0 +1,113 @@
+name: "Deprecation / Retirement / Lifecycle Event | 废弃 / 退役 / 生命周期事件"
+description: "Report an official deprecation, hard or tentative retirement schedule, postponement, withdrawal, or restoration with verbatim official wording. | 提交官方废弃、确切/暂定退役计划、延期、撤回或恢复事件（须附官方原句摘录）。"
+title: "[Lifecycle]: "
+labels:
+  - "lifecycle"
+  - "needs-verification"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Evidence-Gated Lifecycle & Non-Deletion Policy | 证据驱动生命周期与永不删除原则
+
+        - **NEVER Delete Retired Entities (绝对禁止删除已退役记录):** Retired models, snapshots, families, providers, tariffs, and `history/**` are **NEVER** deleted from this repository. Every lifecycle change is recorded additively as an event under `<entity>/events/<key>.jsonc` so bitemporal `asOf`/`knownAt` replay and historical billing audits remain intact.
+        - **NO Rumor / 404 / Successor Retirements (严禁凭 404、传闻或新品推定退役):** Do **NOT** report a deprecation or retirement based on a newer model launch, a `"legacy"` badge, docs page removal, HTTP 404/5xx errors, or third-party aggregator flags.
+        - **Strict Scope Isolation (严格作用域隔离):** A single cloud/provider, region, or call-ID shutdown (`service`, `call_id`, `region`) does **NOT** equal `model_global` retirement.
+        - **Hard vs Soft Deadlines (`retirement.retirementKind`):** Only `hard` (explicit official shutdown date/timestamp) triggers automatic retirement when `asOf >= deadline`. `not_before` ("no earlier than"), `tentative`, and `pending` ("TBD") **never** auto-retire.
+
+  - type: dropdown
+    id: event_kind
+    attributes:
+      label: "Lifecycle Event Kind | 生命周期事件类型 (`event.kind`)"
+      options:
+        - "deprecation — Official deprecation notice | 官方废弃通知"
+        - "retirement_notice — Official future retirement schedule | 官方退役预告"
+        - "retirement_confirmed — Confirmed completed shutdown | 官方确认已关停退役"
+        - "stage_change — Lifecycle stage change (e.g. preview -> ga, open_weights_only) | 生命周期阶段变更"
+        - "migration_update — Official recommended migration target update | 官方替代迁移指引更新"
+        - "lifecycle_correction — Postponement, withdrawal, restoration, or errata (`supersedes` / `retracts`) | 延期 / 撤回 / 恢复 / 勘误"
+    validations:
+      required: true
+
+  - type: input
+    id: subject_ref
+    attributes:
+      label: "Affected Subject Typed Ref | 受影响主实体规范引用 (`subject`)"
+      description: "Provide the canonical `model:`, `service:`, `provider:`, or `family:` ref (and snapshot fragment if snapshot-specific). | 填写受影响的规范实体引用。"
+      placeholder: "e.g., model:openai/o3, model:xai/grok-4, service:aws/bedrock/us-east-1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope_level
+    attributes:
+      label: "Exact Scope Level | 精确生效范围 (`scope.level`)"
+      description: "Match the exact boundary announced by the authorized publisher. | 严格匹配官方公告实际适用的边界。"
+      options:
+        - "model_global — Entire model across official lab | 模型全局"
+        - "snapshot — Specific dated/pinned snapshot only | 仅特定快照"
+        - "service — Specific provider service/deployment only | 仅特定服务商/部署"
+        - "call_id — Specific API call ID / alias only | 仅特定调用 ID"
+        - "region — Specific region / processing scope only | 仅特定区域"
+        - "account_tier — Specific account tier only | 仅特定账户等级"
+        - "market — Specific regional market only | 仅特定市场"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: retirement_kind
+    attributes:
+      label: "Retirement Date Firmness | 退役日期性质 (`retirement.retirementKind`)"
+      description: "Match the exact commitment strength in the official wording. | 如实对应官方英文/中文措辞的承诺强度。"
+      options:
+        - "hard — Explicit fixed shutdown date/timestamp (eligible for automatic retirement) | 硬下线日（到期自动退役）"
+        - "not_before — 'No earlier than' date (NEVER auto-retires) | 不早于某日（绝不自动退役）"
+        - "tentative — Estimated / target date (NEVER auto-retires) | 暂定预计日期（绝不自动退役）"
+        - "pending — Announced without a date yet (omit retirement.date) | 待定无具体日期（禁止填 date）"
+        - "Not a retirement event (deprecation / stage_change / restoration) | 非退役事件（废弃 / 阶段变更 / 恢复）"
+    validations:
+      required: true
+
+  - type: input
+    id: dates_and_scope
+    attributes:
+      label: "Announced Date, Effective/Shutdown Date (with Timezone) & Scope Details | 公告日期、关停时间（含时区）与范围细节"
+      description: "Preserve original vendor precision and timezone; never fabricate `T00:00:00Z`. Include specific `callId`, `service`, or `accessRegion` if scoped. | 保留官方原始时间精度与时区，严禁编造午夜时刻。"
+      placeholder: "e.g., announcedAt: 2026-04-01 | retirement.date: 2026-05-15T12:00:00-07:00 | callId: grok-4"
+    validations:
+      required: true
+
+  - type: textarea
+    id: primary_source
+    attributes:
+      label: "Authorized Official Notice URL & Locator | 授权方一手公告链接与定位"
+      description: "Must be published by the entity authorized to alter this model/service (`vendor_official` or `provider_official`). Provide exact URL, table/section locator, and `checkedAt` (`YYYY-MM-DD`). | 须为有权变更该模型/服务的官方主体公告，附准确链接、章节/表格行定位及核验日期。"
+      placeholder: |
+        - URL: https://...
+        - Authority: vendor_official | provider_official
+        - Locator: "Model deprecations table -> <model-id>"
+        - Checked / Observed: YYYY-MM-DD
+    validations:
+      required: true
+
+  - type: textarea
+    id: raw_status_text
+    attributes:
+      label: "Verbatim Official Wording (`rawStatusText`) & Migration / Correction Details | 官方原文摘录与迁移/更正信息"
+      description: "Paste the verbatim sentence describing the status and date (critical for verifying `hard` vs `not_before`/`tentative`). Include official `recommendedTarget`, `callIdReplacement`, or `supersedes`/`retracts` event ID if applicable. | 请逐字粘贴官方状态与日期原句，并附官方建议替代模型或被取代/撤回的旧事件标识。"
+      placeholder: |
+        - Verbatim quote (`rawStatusText`): "..."
+        - Official migration target (`recommendedTarget` / `callIdReplacement`):
+        - Supersedes / Retracts earlier event (if postponement/withdrawal/restoration):
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: lifecycle_checks
+    attributes:
+      label: "Policy & Evidence Confirmation | 政策与证据确认"
+      options:
+        - label: "This notice comes from an explicit official announcement by the authorized lab or service operator — NOT from a 404/API error, docs removal, rumor, newer model launch, or aggregator flag. | 本事件基于授权厂商/服务商的明确官方公告，非 404 报错、页面消失、传闻、新品发布或聚合站标记。"
+          required: true
+        - label: "I understand retired entities, snapshots, and historical tariffs are NEVER deleted from this repository (recorded via additive lifecycle events instead). | 我了解已退役实体、快照与历史费率绝不从仓库删除，仅通过追加生命周期事件记录。"
+          required: true

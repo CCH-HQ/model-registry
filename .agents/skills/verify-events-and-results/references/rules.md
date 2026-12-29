@@ -1,40 +1,25 @@
-# Rules Reference: `verify-events-and-results`
+# Verify Events and Results — Rule & Error Code Reference (规则与错误码参考)
 
-## 1. Lifecycle Event Decision Matrix (Spec §5.3)
+Normative error-code catalog for `event`, `benchmark`, and `result` validation rules.
 
-| Evidence / Temporal Condition | Effective Status at `asOf` | Rule Notes |
-|---|---|---|
-| Successor launched, `"legacy"` badge, webpage removed, HTTP 404/500, or aggregator flag | **No change** | Never infer deprecation or retirement without explicit official announcement (`T13`). |
-| Explicit deprecation notice, no shutdown date | `deprecated` (`retirement.kind: "pending"`) | Record independently; never triggers auto-retirement. |
-| Tentative date or `"not before YYYY-MM-DD"` lower bound | Scheduled review (`tentative` / `not_before`) | Never triggers automatic retirement (`T13`). |
-| Official `hard` deadline with timestamp, `asOf < deadline` | `scheduled` | Displays planned retirement deadline. |
-| Official `hard` deadline reached (`asOf >= deadline`), not postponed/withdrawn | `retired` (`reason: "deadlineElapsed"`) | Automatic evaluation — requires no manual confirmation commit (`T12`). |
-| Official `hard` date-only deadline with known timezone | Local date preserved; conservative boundary at end of local day | Never write the derived end-of-day instant back as an official vendor timestamp. |
-| Timezone or date semantics ambiguous | Pending review | Never fabricate `T00:00:00Z`. |
-| Postponed, withdrawn, or restored | Apply scope-matching amendment first, then re-evaluate | Restoration preserves the earlier retired interval in history (`T12`, `T28`). |
-| Vendor later confirms shutdown occurred | Add `confirmed` evidence | Keep original `deadlineElapsed` evaluation and full history. |
+## Lifecycle & Authority Codes (`rules/lifecycle.ts`, `rules/authority.ts`)
 
-### Scope Isolation
-- Every event specifies exact scope: `target` (model or `#snapshots/<key>`), optional `provider`, `deployment`, `region`, `processingScope`.
-- Retiring `model:acme/m1#snapshots/0601` does **not** retire `model:acme/m1#snapshots/1201` or a rolling alias rebound to `1201`.
-- Retiring a model on Cloud Provider A does **not** retire the same model on Provider B or self-hosted weights.
+| Code | Trigger | WHY It Exists | How to Fix |
+| --- | --- | --- | --- |
+| `AUTH_THIRD_PARTY_LIFECYCLE` | `deprecation`, `retirement_notice`, or `retirement_confirmed` has `authority: "third_party_report"` | Third-party rumors or scraped blogs cannot authoritatively retire a model. | Cite an official vendor/provider deprecation doc (`vendor_official` / `provider_official` / `upstream_notice` / `official_social`). |
+| `LIFE_HARD_RETIREMENT_MISSING_TIMEZONE` | `retirementKind: "hard"` lacks an ISO-8601 offset (`-07:00`, `+08:00`, `Z`) AND lacks a valid IANA `timezoneNote` | Bare calendar dates are ambiguous across up to 26 hours of global timezones; never synthesize UTC midnight. | Add the vendor's published offset/IANA `timezoneNote`, or downgrade `retirementKind` to `tentative` / `not_before`. |
+| `LIFE_UNRESOLVED_SUPERSEDES` | `supersedes` or `retracts` points to a nonexistent event ref | Broken correction chains prevent accurate timeline reconstruction. | Reference the exact existing event ref (`model:<ns>/<id>#events/<slug>`). |
+| `LIFE_SUPERSESSION_CYCLE` | `supersedes` chain forms a cycle | Event chains must be strict DAGs. | Remove circular `supersedes` pointers. |
+| `EVENT_INFERRED_RETIREMENT_FORBIDDEN` | Lifecycle event `rawStatusText`/`notes` relies on HTTP 404, legacy UI badge, or successor launch | API errors, UI redesigns, and new launches are NOT official shutdown notices. | Wait for and cite an explicit official deprecation/shutdown notice. |
+| `LINT_RETIRED_MODEL_ACTIVE_COVERAGE` | Model has a confirmed retirement event, yet `coverage` still lists `status: "covered"` | Active catalog coverage must stay synchronized with lifecycle state. | Update `coverage/<ns>/*.jsonc` model entry to `status: "retired_historical"`. |
 
-## 2. Three-Tier Benchmark & Leaderboard Separation (Spec §7.1)
+## Benchmark & Result Codes (`rules/authority.ts`, `rules/lifecycle.ts`)
 
-| Tier (`reporterRelation`) | Meaning | Guardrails |
-|---|---|---|
-| `first_party` | Executed and reported by the model's publishing lab | Do not treat a lab quoting an external leaderboard as an independent run. |
-| `independent` | Executed by an independent evaluation organization or researcher | Record exact runner, prompt/scaffold, tool access, and target service/snapshot. |
-| `leaderboard` | Public multi-model ranking or preference voting arena (e.g., Arena Text) | Record arena org, track/category, filter criteria, snapshot date, method revision, display name, score, rank, and published CI. |
-
-### Methodology & Non-Conflation Rules
-- **Never swap `sampleCount` and `trials`**:
-  - Example (Spec §7.1): SWE-bench Verified `73.3%` across `500` problems (`sampleCount: 500`), averaged over `50` trials (`trials: 50`), at `128K` thinking budget, with documented tool set and prompt.
-- **Never collapse distinct reasoning budgets or scaffolds (`T20`)**:
-  - Example (Spec §7.1): Terminal-Bench `40.21%` (thinking off, 6 runs) vs `41.75%` (32K thinking budget, 5 runs) MUST be stored as two separate records — never pick the max or average them into an unofficial headline score.
-- **Never mix metric scales**: Preserve raw values and units (`percentage` `73.3` vs `ratio` `0.733`, Elo rating vs accuracy). Generate a comparability key covering benchmark version, subset, metric, tools, and budget; flag missing key conditions as non-comparable.
-- **Dynamic leaderboards**:
-  - If an arena exposes only current standings, record a snapshot stamped with `observedAt` — never backfill historical dates.
-  - Never record total arena-wide vote count as a single model's vote count.
-  - Preserve anonymous codenames verbatim; add an evidenced link only after public reveal.
-  - Check whether candidate pool or scoring methodology changed before cross-date comparisons.
+| Code | Trigger | WHY It Exists | How to Fix |
+| --- | --- | --- | --- |
+| `RESULT_INDEPENDENCE_VIOLATION` | `reporterRelation: "third_party_independent"` while `reporter` or `executor` matches target model's lab org | Prevents self-published evaluations from masquerading as independent audits. | Change `reporterRelation` to `"self_reported"` (or cite a genuinely independent evaluator). |
+| `RESULT_MAINTAINER_MISMATCH` | `reporterRelation: "benchmark_maintainer"` while `reporter !== benchmark.maintainer` | Maintainer-endorsed status is reserved for the benchmark's canonical maintainer org. | Match `reporter` to `benchmark.maintainer` or use `"third_party_independent"` / `"self_reported"`. |
+| `RESULT_SELF_REPORTED_UNAUTHORIZED` | `self_reported` result cites a source not authorized for the target lab | Self-reported scores must come from the lab's own verified domains or official channels. | Cite the lab's official model card, blog post, or technical report. |
+| `RESULT_KIND_BENCHMARK_MISMATCH` | `resultKind` incompatible with `benchmark.kind` (e.g., `benchmark_score` on `kind: "arena"`) | Prevents mixing ELO preference ratings with accuracy percentages. | Use `human_preference_rating` + `method: "arena_voting"` for `arena` benchmarks. |
+| `LINT_BENCHMARK_EXECUTOR_UNIT_MISMATCH` | Arena `executor` set to model lab (`org:xai/xai`), or `score.unit` (`"index"`) mismatches `benchmark.unit` (`"elo"`) | **Real `results/xai/chatbot-arena-text/grok-3.jsonc` audit bug**: Arena votes are executed by `org:lmarena/lmarena` and measured in `elo`. | Set `executor: "org:lmarena/lmarena"` and align `score.unit` with `benchmark.unit`. |
+| `LIFE_RESULT_MISSING_SNAPSHOT` | `result.target.snapshot` references a snapshot ref not present in the registry | Results pinned to a snapshot must resolve cleanly. | Add the snapshot under `models/<ns>/<id>/snapshots/` or fix the snapshot ref. |

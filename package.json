@@ -17,11 +17,12 @@
     "fields:check": "bun run tools/fields-gen.ts --check",
     "icons:build": "bun run tools/icons/cli.ts build",
     "icons:check": "bun run tools/icons/cli.ts check",
+    "build:json": "bun run tools/build-release.ts",
     "registry": "bun run tools/registry.ts",
     "compat:cchp": "bun run compat/cchp/verify.ts",
-    "lint": "bunx biome check schemas rules tools compat tests",
+    "lint": "bunx biome check schemas rules tools compat tests .agents/skills",
     "test": "bun test",
-    "check": "bun run typecheck && bun run schema:check && bun run fields:check && bun run icons:check && bun run registry check && bun run compat:cchp && bun test"
+    "check": "bun run typecheck && bun run schema:check && bun run fields:check && bun run icons:check && bun run registry check && bun run registry lint && bun run compat:cchp && bun test"
   },
   "dependencies": {
     "decimal.js": "10.6.0",

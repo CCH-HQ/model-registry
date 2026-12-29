@@ -1,50 +1,34 @@
-# Rules Reference: `manage-entities`
+# Manage Entities — Rule & Error Code Reference (规则与错误码参考)
 
-## 1. Identity & Path Discovery
+Normative reference for `org`, `family`, `provider`, `service`, `resource`, `source`, `vocab`, `calendar`, and `coverage` validation rules.
 
-- File path defines canonical identity:
-  - `org/<ns>/<id>/org.jsonc` -> `org:<ns>/<id>`
-  - `providers/<ns>/<id>/provider.jsonc` -> `provider:<ns>/<id>`
-  - `families/<ns>/<id>/family.jsonc` -> `family:<ns>/<id>`
-  - `benchmarks/<ns>/<id>/benchmark.jsonc` -> `benchmark:<ns>/<id>`
-  - `vocab/<domain>/<ns>/<key>.jsonc` -> `vocab:<domain>/<ns>/<key>`
-- Sharding directories that do not alter identity are permitted only if they never map two files to the same typed reference.
-- Never rename `<ns>/<id>` solely because an organization rebrands or transfers product ownership; update display names and historical metadata instead.
+## Strict JSONC & Loader Codes
 
-## 2. Developer vs. Provider vs. Operator
+| Code | Trigger | WHY It Exists | How to Fix |
+| --- | --- | --- | --- |
+| `JSONC_TRAILING_COMMA` | Trailing comma in object or array | Guarantees deterministic formatting and lossless strict JSON compatibility. | Remove the trailing comma or run `scripts/format-and-check.ts <file> --write`. |
+| `JSONC_DUPLICATE_KEY` | Same key declared twice in one object | Silent key overwrites corrupt pricing, features, and pointers. | Merge or delete the duplicate key. |
+| `JSONC_UNSAFE_NUMBER` | Raw float (non-icon) or integer outside IEEE-754 safe range | Prevents floating-point rounding drift in prices and token limits. | Use exact decimal strings (`"0.03"`) for prices/decimals and safe integers for counts. |
+| `LOAD_DUPLICATE_ID` | Two files resolve to the same canonical ref | Canonical IDs must map 1:1 to a single authoritative file. | Run `bun run registry find` and remove or merge the duplicate. |
+| `LOAD_ID_PATH_MISMATCH` | Explicit `id` inside file disagrees with file path | Prevents broken reverse lookups across `sources/`, `calendars/`, `benchmarks/`. | Align `id` field with `<dir>/<ns>/<key>.jsonc`. |
+| `LOAD_INLINE_SIDECAR_CONFLICT` | Same `binding`/`offer`/`snapshot` defined both inline and as sidecar | Ambiguous source of truth during merge and history replay. | Keep only the canonical sidecar file or inline block, never both. |
+| `REF_MISSING_PARENT` / `REF_UNRESOLVED` | Reference (`org:`, `family:`, `service:`, `source:`, `calendar:`) does not exist | Dangling references break downstream joins and SDK bundles. | Add the target entity first or correct the ref typo. |
+| `VOCAB_CYCLE` | `vocab.parent` points back to itself or forms a loop | Taxonomy walks must terminate deterministically. | Break the cycle so every `parent` strictly ascends. |
 
-- **`org`**: A legal/research entity (AI lab, cloud vendor, university group, benchmark maintainer, or independent community author). Can play multiple roles (`lab`, `operator`, `benchmarkMaintainer`, `communityAuthor`).
-- **`provider`**: An API product brand / storefront through which services are sold or accessed. References its operating organization (`operator: "org:<ns>/<id>"`).
-- A single platform may sell direct first-party models, self-host open weights, and resell third-party APIs simultaneously. Never hardcode a company-wide channel label on `provider.jsonc`; classify the 5 channel axes per `service.jsonc`.
+## Family, Description, Coverage & Governance Lint Codes
 
-## 3. Arbitrary-Depth Family Trees (Spec §3.2)
+| Code | Trigger | WHY It Exists | How to Fix |
+| --- | --- | --- | --- |
+| `FAM_SELF_PARENT` / `FAM_CYCLE` | Family `parent` forms a self-loop or cycle | Lineage resolution requires a strict DAG. | Point `parent` strictly to the broader ancestor family. |
+| `FAM_SELF_RELATED` / `FAM_ORDERING_CYCLE` | `relatedFamilies` self-ref or cyclic `orderingOverrides` | Prevents contradictory generation ordering. | Remove self-references and verify chronological order with primary sources. |
+| `DESC_BANNED_PRICE` | Live currency or per-unit price (`0.03 元/次`, `CNY (0.03)`, `$0.01`) in `description` | Real audit defect in `resources/minimax/web-search` & `resources/zhipu/web-search`: price text in copy drifts immediately when rates change. | Strip all numbers/currencies from `description`; place native prices strictly in `quotes`. |
+| `DESC_BANNED_SUPERLATIVE` / `DESC_BANNED_AVAILABILITY` | `最新`, `SOTA`, `现已上线`, `now available` in `description` | Marketing claims decay immediately and violate neutral catalog tone. | Rewrite in timeless, factual bilingual prose. |
+| `LINT_DUPLICATE_SOURCE_URL` | Multiple `sources/**` or `officialCatalogs` entries share one generic landing URL (e.g., `https://openai.com/news/`) | Real OpenAI audit defect: generic index pages do not prove individual claims. | Replace with the specific article, docs section, or pricing page URL. |
+| `LINT_RETIRED_MODEL_ACTIVE_COVERAGE` | Retired model (e.g., `claude-sonnet-4-5`) still listed as `status: "covered"` in `coverage` | Consumers rely on `coverage` to audit active catalog completeness. | Change `models[].status` to `"retired_historical"` and add a concise `reason`. |
+| `LINT_NO_HARDCODED_LOCAL_LINKS` | Any `file://` URI in JSONC, Markdown, or scripts | Local absolute paths break for every other contributor and CI runner. | Replace with repo-relative paths or official `https://` URLs. |
+| `TRUST_AGENT_GOVERNANCE_FORBIDDEN` / `TRUST_PROTECTED_PATH_FORBIDDEN` | Automated principal editing `trust-policy.jsonc`, `schemas/`, `rules/`, or `.github/` | Enforces human review over governance and schema boundaries. | Keep data PRs strictly within entity data paths. |
 
-- Every model belongs to **exactly one** primary family (`model.family`).
-- Every family may specify an optional primary `parent: "family:<ns>/<id>"` with no business depth cap.
-- Validation strictly rejects:
-  - Self-references (`family:acme/a` -> `parent: "family:acme/a"`).
-  - Indirect cycles (`A -> B -> C -> A`).
-- Cross-cutting groupings (e.g., `"multimodal"`, `"open-weights"`, `"reasoning"`) MUST use tags or lateral relations, never multiple primary parents.
-- Family pointers are computed by tooling, never hand-edited:
-  - `latestAnnounced` (default): newest officially announced model (including public previews), ordered by initial release date.
-  - `latestStable`: newest GA/stable model ordered by original release date.
-  - `latestAvailable(scope)`: filtered by provider/market/service/account/operator with active evidence and non-elapsed retirement.
+## Deletion Policy Quick Reference
 
-## 4. Open Vocabulary Contracts (Spec §8.3)
-
-Locked schema for `vocab/<domain>/<ns>/<key>.jsonc`:
-- `domain` (string): Must match `<domain>` directory (e.g., `price-units`, `tasks`, `modalities`, `formats`, `features`, `protocols`, `triggers`, `charge-keys`, `channels`, `positioning`, `derivation-methods`, `metrics`).
-- `key` (string): Lowercase kebab-case filename stem (`[a-z0-9-]+`).
-- `code` (string): Exact canonical literal used in records (e.g., `per_M_tokens`, `per_GB_day`, `function_calling`).
-- `name`: Bilingual `{ "zh-CN": "...", "en": "..." }`.
-- `definition`: Bilingual `{ "zh-CN": "...", "en": "..." }`.
-- `examples`: Non-empty array of concrete usage examples.
-- Optional: `parent` (`vocab:<domain>/<ns>/<key>`, acyclic), `applicableDomains`, `dimension` (e.g., `tokens`, `storage_time`, `calls`), `denominator` (decimal string, e.g., `"1000000"`), `deprecated` (boolean), `sources` (URLs or `source:` refs).
-- **CCHP Compatibility Note (T24)**: Adding a valid new unit or charge key to `vocab/` is always allowed in the public registry even if CCHP CPT v1 does not map it yet. `bun run compat:cchp` reports unmapped terms as non-blocking deltas.
-
-## 5. Benchmark Definition Contract (Spec §7.1)
-
-Locked schema for `benchmarks/<ns>/<id>/benchmark.jsonc`:
-- `id`: `"benchmark:<ns>/<id>"`
-- `name`, `maintainer` (`org:<ns>/<id>`), `version`, `task`, optional `subsets[]` (`{ key, name, sampleCount }`), `metric`, `unit`, optional `range` (`{ min?, max? }` as decimal strings), `direction` (`"higher_is_better"` | `"lower_is_better"`), bilingual `description` (`zh-CN` + `en`), and `sources[]`.
-- Keep benchmark definitions strictly separate from evaluation runs (`results/`). Never put scores, leaderboards, or model rankings inside `benchmark.jsonc`.
+- **MAY DELETE**: exact duplicates, unverified rumor entries, pre-merge typo files with zero inbound refs (`bun run registry impact`), resolved `coverage.pendingItems[]`.
+- **NEVER DELETE**: retired entities, `history/**`, referenced `sources/**`, or published canonical IDs.

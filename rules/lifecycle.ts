@@ -7,6 +7,7 @@ import {
   parseFlexibleTimestamp,
   type RegistryCatalog,
   type RuleDiagnostic,
+  resolveTimestampBoundaryMs,
   zonedLocalDateTimeToEpochMs,
 } from "./types.ts";
 
@@ -84,48 +85,19 @@ function normalizeServiceId(
 }
 
 function parseAsOfMs(raw: string): number {
-  const parsed = parseFlexibleTimestamp(raw);
-  if (!parsed) {
+  const ms = resolveTimestampBoundaryMs(raw, "end");
+  if (ms === undefined) {
     throw new Error(`Invalid timestamp '${raw}'`);
   }
-  if (parsed.precision === "datetime" && parsed.instantMs !== undefined) {
-    return parsed.instantMs;
-  }
-  if (parsed.precision === "date") {
-    return Date.UTC(parsed.year, (parsed.month ?? 1) - 1, parsed.day ?? 1, 23, 59, 59, 999);
-  }
-  return parsed.latestPossibleMs;
+  return ms;
 }
 
 function eventAnnouncedMs(ev: Event): number {
-  const parsed = parseFlexibleTimestamp(ev.announcedAt);
-  if (!parsed) {
-    return 0;
-  }
-  if (parsed.precision === "datetime" && parsed.instantMs !== undefined) {
-    return parsed.instantMs;
-  }
-  if (parsed.precision === "date") {
-    return Date.UTC(parsed.year, (parsed.month ?? 1) - 1, parsed.day ?? 1, 0, 0, 0, 0);
-  }
-  return parsed.earliestPossibleMs;
+  return resolveTimestampBoundaryMs(ev.announcedAt, "start") ?? 0;
 }
 
 function eventEffectiveMs(ev: Event): number | undefined {
-  if (!ev.effectiveFrom) {
-    return undefined;
-  }
-  const parsed = parseFlexibleTimestamp(ev.effectiveFrom);
-  if (!parsed) {
-    return undefined;
-  }
-  if (parsed.precision === "datetime" && parsed.instantMs !== undefined) {
-    return parsed.instantMs;
-  }
-  if (parsed.precision === "date") {
-    return Date.UTC(parsed.year, (parsed.month ?? 1) - 1, parsed.day ?? 1, 0, 0, 0, 0);
-  }
-  return parsed.earliestPossibleMs;
+  return resolveTimestampBoundaryMs(ev.effectiveFrom, "start");
 }
 
 /**
@@ -269,6 +241,7 @@ export function resolveHardRetirementDeadline(retirement: NonNullable<Event["ret
       59,
       59,
       tz,
+      999,
     );
     return { ok: true, deadlineMs: endOfDayMs, timezone: tz };
   }
@@ -526,24 +499,33 @@ export interface BindingSwitchEvaluation {
 
 function bindingAnchorStartMs(b: Binding): number | undefined {
   const raw = b.effective?.from ?? b.observedAt;
-  if (!raw) {
-    return undefined;
-  }
-  const p = parseFlexibleTimestamp(raw);
-  return p?.instantMs ?? p?.earliestPossibleMs;
+  return resolveTimestampBoundaryMs(raw, "start");
 }
 
 function bindingAnchorEndMs(b: Binding): number | undefined {
-  const raw = b.effective?.until ?? b.observedAt;
-  if (!raw) {
-    return undefined;
+  if (b.effective?.until) {
+    return resolveTimestampBoundaryMs(b.effective.until, "start");
   }
-  const p = parseFlexibleTimestamp(raw);
-  return p?.instantMs ?? p?.latestPossibleMs;
+  return resolveTimestampBoundaryMs(b.observedAt, "end");
+}
+
+function getBindingExplicitWindow(b: Binding): {
+  hasExplicit: boolean;
+  fromMs: number;
+  untilMs: number;
+} {
+  const fromRaw = b.effective?.from;
+  const untilRaw = b.effective?.until;
+  const hasExplicit = Boolean(fromRaw || untilRaw);
+  const fromMs = fromRaw ? (resolveTimestampBoundaryMs(fromRaw, "start") ?? -Infinity) : -Infinity;
+  const untilMs = untilRaw ? (resolveTimestampBoundaryMs(untilRaw, "start") ?? Infinity) : Infinity;
+  return { hasExplicit, fromMs, untilMs };
 }
 
 /**
  * Resolve a service's `callId` binding at `asOf`, supporting rolling alias switches (Spec §3.4 & T14):
+ * - Uses one unified half-open `[from, until)` temporal-selection algorithm for both 1 and N bindings.
+ * - Evaluates service/call_id AND target model/snapshot lifecycle at the binding's scope.
  * - A still-usable older `callId` is NOT invalidated when a newer snapshot/callId is released.
  * - When a rolling alias switches targets between `oldBinding.observedAt` and `newBinding.observedAt`
  *   without an explicit switch timestamp (`effective.until`/`effective.from`), queries strictly inside
@@ -554,6 +536,7 @@ export function evaluateBindingAt(
   serviceRef: string,
   callId: string,
   asOf: string,
+  scope?: Partial<LifecycleScope>,
 ): BindingSwitchEvaluation {
   const normSvc = normalizeServiceId(catalog, serviceRef) ?? serviceRef;
   const asOfMs = parseAsOfMs(asOf);
@@ -570,142 +553,241 @@ export function evaluateBindingAt(
     return { status: "not_found", callId, service: normSvc, asOf };
   }
 
-  // Check call_id-scoped lifecycle retirement first
-  const life = evaluateLifecycle(catalog, normSvc, {
+  // Check service / call_id-scoped lifecycle retirement first
+  const callIdLife = evaluateLifecycle(catalog, normSvc, {
     asOf,
-    scope: { level: "call_id", service: normSvc, callId },
+    scope: {
+      level: "call_id",
+      service: normSvc,
+      callId,
+      accessRegion: scope?.accessRegion,
+      processingScope: scope?.processingScope,
+      accountTier: scope?.accountTier,
+      market: scope?.market,
+    },
     inheritGlobalForScoped: false,
   });
-  if (life.status === "retired") {
+  if (callIdLife.status === "retired") {
     return {
       status: "retired",
       callId,
       service: normSvc,
       asOf,
-      reason: life.reason ?? "call_id_retired",
+      reason: callIdLife.reason ?? "call_id_retired",
     };
   }
 
-  if (matching.length === 1) {
-    const single = matching[0]!;
-    if (single.data.status === "retired") {
-      return {
-        status: "retired",
-        callId,
-        service: normSvc,
-        asOf,
-        binding: single,
-        target: single.data.target,
-        reason: "binding_status_retired",
-      };
-    }
-    return {
-      status: "resolved",
-      callId,
-      service: normSvc,
-      asOf,
-      binding: single,
-      target: single.data.target,
-    };
-  }
-
-  // Multiple historical/transition bindings for the same callId (rolling alias switch)
+  // Unified temporal selection across 1 or N bindings
   const ordered = [...matching].sort((a, b) => {
-    const aMs = bindingAnchorStartMs(a.data) ?? 0;
-    const bMs = bindingAnchorStartMs(b.data) ?? 0;
+    const aMs = bindingAnchorStartMs(a.data) ?? Number.NEGATIVE_INFINITY;
+    const bMs = bindingAnchorStartMs(b.data) ?? Number.NEGATIVE_INFINITY;
     return aMs !== bMs ? aMs - bMs : a.id.localeCompare(b.id);
   });
 
-  // 1. Exact explicit effective window match first
-  for (const bRec of ordered) {
-    const fromRaw = bRec.data.effective?.from;
-    const untilRaw = bRec.data.effective?.until;
-    if (fromRaw || untilRaw) {
-      const fromMs = fromRaw
-        ? (parseFlexibleTimestamp(fromRaw)?.instantMs ??
-          parseFlexibleTimestamp(fromRaw)?.earliestPossibleMs ??
-          -Infinity)
-        : -Infinity;
-      const untilMs = untilRaw
-        ? (parseFlexibleTimestamp(untilRaw)?.instantMs ??
-          parseFlexibleTimestamp(untilRaw)?.latestPossibleMs ??
-          Infinity)
-        : Infinity;
-      if (asOfMs >= fromMs && asOfMs < untilMs) {
-        return {
-          status: "resolved",
-          callId,
-          service: normSvc,
-          asOf,
-          binding: bRec,
-          target: bRec.data.target,
-        };
-      }
-    }
-  }
+  let chosen: LoadedRecord<Binding> | undefined;
 
-  // 2. Check undisclosed switch windows between consecutive bindings with different targets
-  for (let i = 0; i < ordered.length - 1; i++) {
-    const prev = ordered[i]!;
-    const next = ordered[i + 1]!;
-    if (prev.data.target === next.data.target) {
-      continue;
-    }
-    const prevEndMs = bindingAnchorEndMs(prev.data);
-    const nextStartMs = bindingAnchorStartMs(next.data);
-    const hasExactSwitchBoundary =
-      Boolean(prev.data.effective?.until) &&
-      Boolean(next.data.effective?.from) &&
-      prevEndMs !== undefined &&
-      nextStartMs !== undefined &&
-      prevEndMs === nextStartMs;
+  // 1. Exact explicit half-open `[from, until)` effective window match
+  const explicitEntries = ordered.map((rec) => ({
+    rec,
+    win: getBindingExplicitWindow(rec.data),
+  }));
+  const activeExplicit = explicitEntries.filter(
+    ({ win }) => win.hasExplicit && asOfMs >= win.fromMs && asOfMs < win.untilMs,
+  );
 
-    if (
-      !hasExactSwitchBoundary &&
-      prevEndMs !== undefined &&
-      nextStartMs !== undefined &&
-      asOfMs > prevEndMs &&
-      asOfMs < nextStartMs
-    ) {
+  if (activeExplicit.length > 0) {
+    const distinctTargets = new Set(activeExplicit.map(({ rec }) => rec.data.target));
+    if (distinctTargets.size > 1) {
       return {
         status: "undecided",
         callId,
         service: normSvc,
         asOf,
-        reason: "undisclosed_switch_window",
-        window: {
-          from:
-            prev.data.effective?.until ?? prev.data.observedAt ?? new Date(prevEndMs).toISOString(),
-          until:
-            next.data.effective?.from ??
-            next.data.observedAt ??
-            new Date(nextStartMs).toISOString(),
-        },
-        candidates: [prev, next],
+        reason: "overlapping_effective_windows",
+        candidates: activeExplicit.map(({ rec }) => rec),
       };
     }
-  }
-
-  // 3. Pick latest binding whose anchor start <= asOfMs (or earliest if before all)
-  let chosen: LoadedRecord<Binding> | undefined;
-  for (const bRec of ordered) {
-    const startMs = bindingAnchorStartMs(bRec.data);
-    if (startMs === undefined || startMs <= asOfMs) {
-      chosen = bRec;
+    chosen = activeExplicit[activeExplicit.length - 1]!.rec;
+  } else if (explicitEntries.every(({ win }) => win.hasExplicit)) {
+    // All candidate bindings declare explicit `[from, until)` windows, and none covers `asOfMs`
+    for (let i = 0; i < explicitEntries.length - 1; i++) {
+      const prev = explicitEntries[i]!;
+      const next = explicitEntries[i + 1]!;
+      if (asOfMs >= prev.win.untilMs && asOfMs < next.win.fromMs) {
+        return {
+          status: "undecided",
+          callId,
+          service: normSvc,
+          asOf,
+          reason: "undisclosed_switch_window",
+          window: {
+            from: prev.rec.data.effective?.until ?? new Date(prev.win.untilMs).toISOString(),
+            until: next.rec.data.effective?.from ?? new Date(next.win.fromMs).toISOString(),
+          },
+          candidates: [prev.rec, next.rec],
+        };
+      }
     }
-  }
-  if (!chosen) {
+
+    const expired = explicitEntries.filter(({ win }) => asOfMs >= win.untilMs);
+    if (expired.length > 0) {
+      const lastExpired = expired[expired.length - 1]!.rec;
+      return {
+        status: "retired",
+        callId,
+        service: normSvc,
+        asOf,
+        binding: lastExpired,
+        target: lastExpired.data.target,
+        reason: "binding_effective_ended",
+      };
+    }
+
     return {
-      status: "undecided",
+      status: "not_found",
       callId,
       service: normSvc,
       asOf,
-      reason: "before_first_observation",
+      reason: "before_effective_from",
       candidates: ordered,
     };
+  } else {
+    // 2. Check undisclosed switch windows between consecutive bindings with different targets
+    for (let i = 0; i < ordered.length - 1; i++) {
+      const prev = ordered[i]!;
+      const next = ordered[i + 1]!;
+      if (prev.data.target === next.data.target) {
+        continue;
+      }
+      const prevEndMs = bindingAnchorEndMs(prev.data);
+      const nextStartMs = bindingAnchorStartMs(next.data);
+      const hasExactSwitchBoundary =
+        Boolean(prev.data.effective?.until) &&
+        Boolean(next.data.effective?.from) &&
+        prevEndMs !== undefined &&
+        nextStartMs !== undefined &&
+        prevEndMs === nextStartMs;
+
+      if (
+        !hasExactSwitchBoundary &&
+        prevEndMs !== undefined &&
+        nextStartMs !== undefined &&
+        asOfMs > prevEndMs &&
+        asOfMs < nextStartMs
+      ) {
+        return {
+          status: "undecided",
+          callId,
+          service: normSvc,
+          asOf,
+          reason: "undisclosed_switch_window",
+          window: {
+            from:
+              prev.data.effective?.until ??
+              prev.data.observedAt ??
+              new Date(prevEndMs).toISOString(),
+            until:
+              next.data.effective?.from ??
+              next.data.observedAt ??
+              new Date(nextStartMs).toISOString(),
+          },
+          candidates: [prev, next],
+        };
+      }
+    }
+
+    // 3. Select from bindings without explicit effective windows
+    const openWindowBindings = explicitEntries
+      .filter(({ win }) => !win.hasExplicit)
+      .map(({ rec }) => rec);
+
+    if (ordered.length === 1 && openWindowBindings.length === 1) {
+      chosen = openWindowBindings[0]!;
+    } else {
+      for (const bRec of openWindowBindings) {
+        const startMs = bindingAnchorStartMs(bRec.data);
+        if (startMs === undefined || startMs <= asOfMs) {
+          chosen = bRec;
+        }
+      }
+      if (!chosen) {
+        return {
+          status: "undecided",
+          callId,
+          service: normSvc,
+          asOf,
+          reason: "before_first_observation",
+          candidates: ordered,
+        };
+      }
+    }
   }
+
+  // Binding explicitly marked retired with no effective.until boundary
+  if (chosen.data.status === "retired" && !chosen.data.effective?.until) {
+    return {
+      status: "retired",
+      callId,
+      service: normSvc,
+      asOf,
+      binding: chosen,
+      target: chosen.data.target,
+      reason: "binding_status_retired",
+    };
+  }
+
+  // Evaluate resolved target (snapshot and/or base model) lifecycle at this binding's scope
+  if (chosen.data.target) {
+    const targetScope: LifecycleScope = {
+      level: "call_id",
+      service: normSvc,
+      callId: chosen.data.callId,
+      accessRegion: scope?.accessRegion ?? chosen.data.accessRegion,
+      processingScope: scope?.processingScope ?? chosen.data.processingScope,
+      accountTier: scope?.accountTier,
+      market: scope?.market,
+    };
+
+    const targetLife = evaluateLifecycle(catalog, chosen.data.target, {
+      asOf,
+      scope: targetScope,
+      inheritGlobalForScoped: true,
+    });
+    if (targetLife.status === "retired") {
+      return {
+        status: "retired",
+        callId,
+        service: normSvc,
+        asOf,
+        binding: chosen,
+        target: chosen.data.target,
+        reason: targetLife.reason ?? "target_retired",
+      };
+    }
+
+    if (chosen.data.target.includes("#snapshots/")) {
+      const baseModelRef = chosen.data.target.slice(0, chosen.data.target.indexOf("#snapshots/"));
+      const modelLife = evaluateLifecycle(catalog, baseModelRef, {
+        asOf,
+        scope: targetScope,
+        inheritGlobalForScoped: true,
+      });
+      if (modelLife.status === "retired") {
+        return {
+          status: "retired",
+          callId,
+          service: normSvc,
+          asOf,
+          binding: chosen,
+          target: chosen.data.target,
+          reason: modelLife.reason ?? "target_model_retired",
+        };
+      }
+    }
+  }
+
   return {
-    status: chosen.data.status === "retired" ? "retired" : "resolved",
+    status: "resolved",
     callId,
     service: normSvc,
     asOf,

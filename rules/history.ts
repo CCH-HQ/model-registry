@@ -5,9 +5,9 @@ import {
   deleteByJsonPointer,
   encodeJsonPointer,
   makeDiagnostic,
-  parseFlexibleTimestamp,
   type RegistryCatalog,
   type RuleDiagnostic,
+  resolveTimestampBoundaryMs,
   setByJsonPointer,
 } from "./types.ts";
 
@@ -30,30 +30,7 @@ export interface ReplayResult {
 }
 
 function toBoundaryMs(raw: string | undefined, kind: "start" | "end"): number | undefined {
-  if (!raw) {
-    return undefined;
-  }
-  const parsed = parseFlexibleTimestamp(raw);
-  if (!parsed) {
-    return undefined;
-  }
-  if (parsed.precision === "datetime" && parsed.instantMs !== undefined) {
-    return parsed.instantMs;
-  }
-  if (parsed.precision === "date") {
-    return kind === "start"
-      ? Date.UTC(parsed.year, (parsed.month ?? 1) - 1, parsed.day ?? 1, 0, 0, 0, 0)
-      : Date.UTC(parsed.year, (parsed.month ?? 1) - 1, parsed.day ?? 1, 23, 59, 59, 999);
-  }
-  if (parsed.precision === "year_month") {
-    const m = parsed.month ?? 1;
-    return kind === "start"
-      ? Date.UTC(parsed.year, m - 1, 1, 0, 0, 0, 0)
-      : Date.UTC(parsed.year, m, 0, 23, 59, 59, 999);
-  }
-  return kind === "start"
-    ? Date.UTC(parsed.year, 0, 1, 0, 0, 0, 0)
-    : Date.UTC(parsed.year, 11, 31, 23, 59, 59, 999);
+  return resolveTimestampBoundaryMs(raw, kind);
 }
 
 function getEffectiveStartMs(entry: History): number {
@@ -268,15 +245,27 @@ export function diffJsonPatches(
   oldValue?: unknown;
   newValue?: unknown;
 }> {
+  const isPlainObj = (v: unknown): v is Record<string, unknown> =>
+    v !== null && typeof v === "object" && !Array.isArray(v);
+
   if (before === undefined) {
+    if (basePath.length === 0 && isPlainObj(after)) {
+      const sortedKeys = Object.keys(after)
+        .filter((k) => after[k] !== undefined)
+        .sort();
+      if (sortedKeys.length > 0) {
+        return sortedKeys.map((key) => ({
+          op: "add" as const,
+          path: encodeJsonPointer([key]),
+          newValue: deepCloneJson(after[key]),
+        }));
+      }
+    }
     return [{ op: "add", path: encodeJsonPointer(basePath), newValue: deepCloneJson(after) }];
   }
   if (deepJsonEqual(before, after)) {
     return [];
   }
-
-  const isPlainObj = (v: unknown): v is Record<string, unknown> =>
-    v !== null && typeof v === "object" && !Array.isArray(v);
 
   if (isPlainObj(before) && isPlainObj(after)) {
     const patches: Array<{
@@ -386,7 +375,11 @@ export function generateHistoryEntry(params: GenerateHistoryEntryParams): Histor
  * - Valid & acyclic `supersedes` / `retracts` references
  * - `replay(history) === currentSource` consistency verification (T28)
  */
-export function validateHistory(catalog: RegistryCatalog, asOf?: string): RuleDiagnostic[] {
+export function validateHistory(
+  catalog: RegistryCatalog,
+  asOf?: string,
+  knownAt?: string,
+): RuleDiagnostic[] {
   const diagnostics: RuleDiagnostic[] = [];
   const bySubject = new Map<string, Array<{ file: string; raw: string; data: History }>>();
 
@@ -459,16 +452,18 @@ export function validateHistory(catalog: RegistryCatalog, asOf?: string): RuleDi
       }
     }
 
-    // Verify replay(history) === currentSource when an initial_record exists
     const entries = records.map((r) => r.data);
     const hasInitial = entries.some((e) => e.changeKind === "initial_record");
     const currentRecord = catalog.allRecords.get(subject);
+
+    // 1. Latest-source parity check (ALWAYS compares unbounded latest replay against current source)
     if (hasInitial && currentRecord) {
-      const effectiveAsOf = asOf ?? "9999-12-31T23:59:59Z";
       try {
-        const replayed = replayHistory(entries, { asOf: effectiveAsOf });
-        if (!deepJsonEqual(replayed.state, currentRecord.data)) {
-          const diffs = diffJsonPatches(replayed.state, currentRecord.data);
+        const replayedLatest = replayHistory(entries, {
+          asOf: "9999-12-31T23:59:59.999Z",
+        });
+        if (!deepJsonEqual(replayedLatest.state, currentRecord.data)) {
+          const diffs = diffJsonPatches(replayedLatest.state, currentRecord.data);
           const samplePaths = diffs
             .slice(0, 5)
             .map((d) => `${d.op} ${d.path}`)
@@ -479,7 +474,7 @@ export function validateHistory(catalog: RegistryCatalog, asOf?: string): RuleDi
               severity: "error",
               file: currentRecord.file,
               raw: currentRecord.raw,
-              message: `Replaying history for '${subject}' does not match current source (${diffs.length} difference(s): ${samplePaths}).`,
+              message: `Replaying latest history for '${subject}' does not match current source (${diffs.length} difference(s): ${samplePaths}).`,
               fix: "Append a history entry recording the latest changes or fix divergent patches.",
             }),
           );
@@ -493,6 +488,26 @@ export function validateHistory(catalog: RegistryCatalog, asOf?: string): RuleDi
             file: lastRec.file,
             raw: lastRec.raw,
             message: `Failed to replay history for '${subject}': ${err instanceof Error ? err.message : String(err)}`,
+          }),
+        );
+      }
+    }
+
+    // 2. Historical replay validation (when asOf / knownAt is supplied, validate replay mechanics
+    //    without comparing historical state or historical absence against current source!)
+    if (asOf !== undefined || knownAt !== undefined) {
+      const historicalAsOf = asOf ?? "9999-12-31T23:59:59.999Z";
+      try {
+        replayHistory(entries, { asOf: historicalAsOf, knownAt });
+      } catch (err) {
+        const lastRec = records[records.length - 1]!;
+        diagnostics.push(
+          makeDiagnostic({
+            ruleId: "HIST_REPLAY_ERROR",
+            severity: "error",
+            file: lastRec.file,
+            raw: lastRec.raw,
+            message: `Failed to replay historical state for '${subject}' (asOf=${historicalAsOf}${knownAt ? `, knownAt=${knownAt}` : ""}): ${err instanceof Error ? err.message : String(err)}`,
           }),
         );
       }

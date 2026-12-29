@@ -1,0 +1,136 @@
+name: "New Model / Lab / Entity | 新增模型 / 厂商 / 实体"
+description: "Request adding a new AI model (priced or unpriced/preview), snapshot, lab/org, API provider, family, resource, benchmark, or open-vocab term with primary-source proof. | 提交新增 AI 模型（含公开定价或未定价预览模型）、快照、机构/厂商、API 服务商、家族、资源、基准或开放词表项（须附一手官方来源）。"
+title: "[New Entity]: "
+labels:
+  - "new-entity"
+  - "needs-verification"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Inclusion vs Exclusion Policy | 收录范围与排除标准
+
+        **Included (收录):**
+        - All AI model types (LLM, multimodal, image, video, audio, embedding, rerank, OCR, realtime, world models, 3D, etc.).
+        - Commercial, open-weights, and verified community derivative models (independent `author`, `modelCard`, traceable `baseModel`).
+        - **Publicly announced / invite-only / research preview models without public pricing yet** (e.g., `GPT-Ada`, `SeedWorld 1.0 Preview`) — recorded with explicit unpriced/inquiry-only status; **NEVER fabricate `$0` / `"0"` prices**.
+        - Public API platforms & resellers (distinguished via 5-axis channel metadata), standalone billable resources, 3-tier benchmarks/arenas, and open vocabularies (`vocab/`).
+
+        **Excluded (不收录):**
+        - NDA / private custom enterprise contracts, unverified leaks or rumors.
+        - Third-party aggregator or reseller pages used as official lab truth.
+        - FX-converted prices, fabricated `"0"` dummy prices for unpriced/inquiry-only models, verbatim copied marketing prose, or unauthorized third-party brand SVGs.
+
+        **5-Level Release-Date Evidence Hierarchy (五级发布时间权威体系):**
+        `1. press_release` > `2. official_blog` > `3. api_changelog` > `4. model_card` > `5. official_social`.
+        Preserve exact announced date/timestamp precision — never fabricate `T00:00:00Z` or infer release dates from snapshot suffixes or third-party listings.
+
+        See [CONTRIBUTING.md](https://github.com/CCH-HQ/model-registry/blob/main/CONTRIBUTING.md) / [CONTRIBUTING.zh-CN.md](https://github.com/CCH-HQ/model-registry/blob/main/CONTRIBUTING.zh-CN.md).
+
+  - type: dropdown
+    id: entity_type
+    attributes:
+      label: "Entity Type | 新增实体类型"
+      description: "Select the canonical registry entity kind to add. | 选择拟新增的标准实体类型。"
+      options:
+        - "Public Model — Priced Commercial / Open-Weights | 公开模型（含定价商用 / 开源权重）"
+        - "Public Model — Unpriced / Announced Preview / Invite-Only (e.g. GPT-Ada, SeedWorld 1.0 Preview) | 公开未定价 / 预览 / 邀测模型"
+        - "Community Derivative Model (independent author + traceable baseModel) | 社区衍生模型（独立作者 + 基座可追溯）"
+        - "Model Snapshot | 模型快照 (snapshot)"
+        - "Organization / Lab / Benchmark Org / Community Author | 组织 / 模型厂商 / 社区作者 (org)"
+        - "API Provider / Service / Reseller | API 服务商 / 服务接入 / 渠道平台 (provider / service)"
+        - "Product Family | 产品家族 (family)"
+        - "Standalone Billable Resource | 独立计费资源 (resource)"
+        - "Benchmark / Leaderboard | 评测基准 / 榜单 (benchmark)"
+        - "Open Vocabulary Term | 开放词表项 (vocab)"
+    validations:
+      required: true
+
+  - type: input
+    id: entity_name
+    attributes:
+      label: "Official Name & Proposed Typed Ref | 官方名称与建议规范引用 ID"
+      description: "Provide the exact official public name and suggested typed ref (`model:<ns>/<id>`, `org:<ns>/<id>`, `provider:<ns>/<id>`, etc.). | 填写官方公开名称及建议的规范引用格式。"
+      placeholder: "e.g., SeedWorld 1.0 Preview (model:bytedance/seedworld-1-0-preview) or GPT-Ada (model:openai/gpt-ada)"
+    validations:
+      required: true
+
+  - type: input
+    id: publisher_and_family
+    attributes:
+      label: "Publishing Lab / Author & Parent Family | 发布机构（或独立作者）与所属家族"
+      description: "Specify `org:<ns>/<id>` and `family:<ns>/<id>` if applicable. For community derivatives, list the independent author (never impersonate the upstream base lab). | 若适用请填写所属机构与家族引用；社区衍生模型请填写独立作者，不得冒充上游基座厂商。"
+      placeholder: "e.g., org:openai/openai | family:openai/gpt"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: pricing_status
+    attributes:
+      label: "Pricing Availability | 官方定价公开状态"
+      description: "Unpriced, preview, and inquiry-only models are welcome — NEVER fabricate $0 / \"0\" placeholder prices. | 欢迎收录尚未公布价格或仅商务询价的公开预览模型，但严禁编造 0 元假价格。"
+      options:
+        - "Public official pricing available (native settlement currency) | 已公布官方原生币种定价"
+        - "Unpriced / Announced Preview / Research Access (NO fake $0 price) | 尚未公开定价 / 预览邀测（严禁填 0）"
+        - "Inquiry-only / Enterprise Contact-Sales (NO fake $0 price) | 仅商务询价（严禁填 0）"
+        - "Open-weights only (no hosted API tariff) | 仅开源权重（无官方托管费率）"
+        - "Not applicable (Org / Family / Benchmark / Vocab) | 不适用（机构 / 家族 / 基准 / 词表）"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: release_source_tier
+    attributes:
+      label: "Highest Available Primary Source Tier | 最高级别一手官方来源类型"
+      description: "Choose the highest-authority primary source verifying this entity or release date. | 选择可验证该实体或发布时间的最高权威等级来源。"
+      options:
+        - "1. press_release — Official lab press release | 官方新闻稿"
+        - "2. official_blog — Official lab release blog | 官方发布博客"
+        - "3. api_changelog — Official API changelog | 官方 API 变更日志"
+        - "4. model_card — Official model card / weights repository | 官方模型卡 / 权重仓库"
+        - "5. official_social — Verified official social account | 已认证官方社媒账号"
+        - "api_docs / pricing_page — Official API docs or pricing page | 官方 API 文档 / 定价页"
+        - "benchmark_paper — Official benchmark paper or arena docs | 官方基准论文 / 榜单文档"
+    validations:
+      required: true
+
+  - type: textarea
+    id: primary_sources
+    attributes:
+      label: "Primary Official Source URLs & Dates | 一手官方来源链接与日期"
+      description: "Provide direct `https://` official URLs (no aggregators/resellers as lab truth), exact announced date/timestamp in original precision, and retrieval date (`YYYY-MM-DD`). | 请提供一手官方 `https://` 直链、官方原始精度发布日期，以及核验日期（YYYY-MM-DD）。"
+      placeholder: |
+        - URL: https://...
+        - Kind / Tier: official_blog
+        - Published / Announced (original precision): YYYY-MM-DD
+        - Retrieved / Observed: YYYY-MM-DD
+        - Locator / Excerpt: "..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: verified_facts
+    attributes:
+      label: "Verified Specs, Capabilities & Additional Context | 已核验规格、能力与补充信息"
+      description: "Include modalities/tasks, predecessor model (`inherits`), verified context/output limits (leave undisclosed specs blank — never guess), call IDs, native-currency rates (if published), or `derivedFrom` (`baseModel`, `author`, `modelCard`) for derivatives. | 填写已确认的模态/任务、前代模型、官方参数限制（未披露请留空勿猜测）、调用 ID、原生币种价格或社区衍生溯源信息。"
+      placeholder: |
+        - Modalities / Tasks:
+        - Predecessor (`inherits`):
+        - Verified limits (contextWindow / maxInputTokens / maxOutputTokens):
+        - Native-currency pricing (if public; NEVER write $0 for unpriced):
+        - Call IDs / Services (if public):
+        - Community derivative `derivedFrom` (if applicable):
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: submission_checks
+    attributes:
+      label: "Pre-Submission Verification | 提交前核验清单"
+      options:
+        - label: "I searched the repository (`bun run registry find` or GitHub search) and confirmed this entity does not already exist under another alias. | 我已检索仓库，确认该实体未以其他别名收录。"
+          required: true
+        - label: "All facts are backed by direct primary official sources — not rumors, model memory, or reseller pages treated as official lab truth. | 所有事实均有直接一手官方来源支撑（非传闻、非模型记忆、非渠道页冒充官方）。"
+          required: true
+        - label: "If unpriced, preview, or inquiry-only, I did NOT fabricate a $0 / \"0\" price or apply FX conversion. | 若为未定价、预览或询价模型，我未编造 0 元假价格，也未做汇率换算。"
+          required: true

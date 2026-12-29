@@ -19,7 +19,7 @@
 | [`scope`](#scope) | `COV-005` | ✅ 必填 / Yes | `object{includeRetired, includeOpenWeightsOnly, includePreview, regions, …}` | — | 本次对账声明的覆盖口径（是否包含历史退役模型、纯开源权重模型、预览模型及适用区域）。<br>Declared scope boundaries for this lab audit (retired, open-weights-only, preview, regions). |
 | [`officialCatalogs`](#officialcatalogs) | `COV-006` | ✅ 必填 / Yes | `array<object{url, kind, label, checkedAt}> (min 1)` | — | 用作对账真值基准的官方模型目录页与定价页清单（至少 1 项）。<br>Non-empty list of official catalog/pricing pages audited as the baseline. |
 | [`models`](#models) | `COV-007` | ✅ 必填 / Yes | `array<object{officialName, callId, modelRef, status, …}>` | — | 官方目录中每个公开模型的覆盖台账条目（`covered` 须附 `modelRef`，`excluded` 须附 `reason`）。<br>Per-model reconciliation list (`covered` requires `modelRef`; `excluded` requires `reason`). |
-| [`pricingUnits`](#pricingunits) | `COV-008` | ✅ 必填 / Yes | `array<object{unit, serviceRef, tariffOffer, status, …}>` | — | 官方定价页中每个计费单元（模型/模式/工具）的覆盖台账条目。<br>Per-pricing-unit reconciliation list tracking tariff coverage across official pricing tables. |
+| [`pricingUnits`](#pricingunits) | `COV-008` | ✅ 必填 / Yes | `array<object{unit, serviceRef, tariffOffer, status, …}>` | — | 官方定价页或公开发布目录中每个计费单元（模型/模式/工具）的覆盖台账条目。<br>Per-pricing-unit reconciliation list tracking tariff coverage across official pricing tables and publicly announced unpriced previews. |
 | [`pendingItems`](#pendingitems) | `COV-009` | 可选 / No | `array<object{kind, subject, reason, source}>` | — | 显式登记的已知待补缺口（模型、定价、评测、图标、退役信息等）及原因。<br>Explicit backlog of known pending gaps (model, pricing, benchmark, icon, retirement) with reasons. |
 | [`evidence`](#evidence) | `COV-010.evidence` | 可选 / No | `record<string, string (pattern) \| string (uri) \| object{source, locator, publisher, publishedAt, …} \| array<string (pattern) \| string (uri) \| object{source, locator, publisher, publishedAt, …}> (min 1)>` | — | 按 JSON Pointer 映射的字段级证据列表，用于标明事实出处、权威等级与原文定位。<br>Field-level evidence map keyed by JSON Pointer linking specific fields to primary sources and locators. |
 | [`notes`](#notes) | `COV-011.notes` | 可选 / No | `string (pattern)` | — | 维护者备注信息，不得替代结构化事实字段。<br>Editorial maintainer note; must not replace structured fact fields. |
@@ -131,12 +131,13 @@
 - **规则编号 / Rule ID**: `COV-008`
 - **是否必填 / Required**: 必填 / Required
 - **输入类型 / Input Type**: `array<object{unit, serviceRef, tariffOffer, status, …}>`
-- **中文定义**: 官方定价页中每个计费单元（模型/模式/工具）的覆盖台账条目。
-- **English Definition**: Per-pricing-unit reconciliation list tracking tariff coverage across official pricing tables.
-- **证据与约束 / Evidence Rule**: 每个定价表单元必须明确是已覆盖、询价、待补或显式排除（带理由）。
-- **修复提示 / Fix Hint**: `excluded` 条目必须填写 `reason`。
+- **中文定义**: 官方定价页或公开发布目录中每个计费单元（模型/模式/工具）的覆盖台账条目。
+- **English Definition**: Per-pricing-unit reconciliation list tracking tariff coverage across official pricing tables and publicly announced unpriced previews.
+- **证据与约束 / Evidence Rule**: 每个定价表单元必须明确是已覆盖（`covered`）、暂未公布定价（`unpriced`）、商务询价（`inquiry_only`）、待补（`pending`）或显式排除（`excluded`，带理由）。
+- **修复提示 / Fix Hint**: `excluded` 条目必须填写 `reason`；未公布定价的公开预览模型使用 `unpriced`。
 - **正确示例 / Good Examples**:
   - `[{ "unit": "deepseek-chat standard USD", "tariffOffer": "deepseek-chat-paygo", "status": "covered" }]`
+  - `[{ "unit": "seedworld-1-0-preview", "status": "unpriced", "reason": "Invite-only preview; official pricing not yet published" }]`
 - **错误示例 / Bad Examples**:
   - `[{ "unit": "batch", "status": "excluded" }]`
 
@@ -203,12 +204,13 @@
 
 - **规则编号 / Rule ID**: `COV-008a`
 - **是否必填 / Required**: 必填 / Required
-- **中文定义**: 定价单元覆盖状态：`covered`、`excluded`、`pending`、`inquiry_only`。
-- **English Definition**: Coverage status of a pricing unit entry.
-- **证据与约束 / Evidence Rule**: 仅需商务报价且无公开价格的条目使用 `inquiry_only`。
-- **修复提示 / Fix Hint**: 选择 4 个允许枚举值之一。
+- **中文定义**: 定价单元覆盖状态：`covered`、`excluded`、`pending`、`inquiry_only`、`unpriced`（公开发布/邀测/研究预览但官方暂未公布定价）。
+- **English Definition**: Coverage status of a pricing unit entry: `covered`, `excluded`, `pending`, `inquiry_only`, or `unpriced` (publicly announced, invite-only, or research preview model whose official pricing has not been published yet).
+- **证据与约束 / Evidence Rule**: 仅需商务报价且无公开价格的条目使用 `inquiry_only`；公开发布但暂未公布定价的预览模型使用 `unpriced`（两者均单独统计、不计入公开定价覆盖率分母，严禁虚构 `0` 价格）。
+- **修复提示 / Fix Hint**: 选择 5 个允许枚举值之一：`covered`、`excluded`、`pending`、`inquiry_only`、`unpriced`。
 - **正确示例 / Good Examples**:
   - `"covered"`
   - `"inquiry_only"`
+  - `"unpriced"`
 - **错误示例 / Bad Examples**:
   - `"na"`

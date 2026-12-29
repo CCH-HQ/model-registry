@@ -1,94 +1,125 @@
 ---
 name: maintain-offers
-description: Maintain API provider services, 5-axis channel classifications, verbatim call-ID bindings, rolling aliases, native multi-currency tariffs (zero FX), volume bands, holiday peak/off-peak schedules, and discount combination policies in CCH-HQ/model-registry.
+description: End-to-end maintainer playbook for recording and auditing service bindings, multi-currency tariffs, volume tiers, peak/off-peak holiday schedules, combination rules, and unpriced preview bindings.
 ---
 
-# Maintain Offers (`maintain-offers`)
+# Maintain Offers / 维护绑定、价目表与计费规则
 
-Use this skill to record or update API services, call-ID bindings, native-currency price tables (`tariff`), standalone billable resources (`resource`), and statutory holiday calendars (`calendar`).
+Canonical maintainer playbook for `providers/<ns>/<id>/services/<svc>/bindings/<key>.jsonc` and `providers/<ns>/<id>/services/<svc>/prices/<offer>.jsonc`.
 
-## Trigger Conditions
+## Scope — What We Include vs Exclude (收录范围与排除边界)
 
-Activate this skill whenever you need to:
-- Add a new hosted/direct/resale/aggregate API service for a model or snapshot (`providers/<ns>/<id>/services/<key>/service.jsonc`).
-- Add or update a `callId` binding or rolling alias redirect (`.../bindings/<key>.jsonc`).
-- Add or update official pricing in one or more settlement currencies (`.../prices/<key>.jsonc`).
-- Configure `whole_request` vs `graduated` volume tiers, peak/off-peak time windows, statutory holiday calendars, or promotion/discount `combination` rules (`stack`, `exclusive`, `replace`, `unconfirmed`).
-- Add or update a standalone billable resource (web search, code container, file/vector storage, fine-tuning, cache storage) under `resources/<ns>/<id>/resource.jsonc`.
+| Included (收录) | Excluded (不收录) | WHY (原因) |
+| --- | --- | --- |
+| Official API / platform `binding` records (`callId`, `target`, `targetState`, `protocol`) and commercial `tariff` records (`quotes` per native billing currency) | FX-converted synthetic currencies (e.g., multiplying CNY by 0.14 to invent USD) | Pricing engine enforces zero-FX isolation; only vendor-published native billing currencies are factual. |
+| Unpriced / invite-only preview bindings (`doubao-seed-world-1-0-preview-261215`) with `pricingStatus: "unpriced"` and `offers` omitted | Fake `"0"` input/output tariffs created for unpriced models (`LINT_FAKE_ZERO_PRICE_FOR_UNPRICED`) | `"0"` means explicitly free (`pricingStatus: "free"`), never "price not published yet". |
+| Exact decimal string rates (`"1.25"`), explicit `coverage` (`complete` / `partial`), `whole_request` vs `graduated` volume bands, holiday-aware peak/off-peak schedules (`calendar:cn/statutory-2026`), and explicit `combinations` | Unconfirmed discount stacking, missing `coverage`, inverted `output < input` column-swap typos, or `< 1` `context_cache` multipliers accidentally discounting `cache_write` | Prevents silent 10× billing errors and false discount stacking caught in real repo audits. |
 
-## Pre-Flight Checklist
+---
 
-1. **Locate existing service & quotes**: Run `bun run registry find <provider-or-callId>` so you edit only the affected currency, binding, or rule instead of creating duplicate services.
-2. **Verify seller & billing authority**: Confirm the price page belongs to the exact named `seller` / `billingEntity` for this offer. A reseller's quote can **never** prove a lab's direct price (and vice versa).
-3. **Classify all 5 channel axes independently**: Determine `origin`, `sale`, `operation`, `routing`, and `authorization` for **this specific service** — never copy a company-wide label.
-4. **Check all official settlement currencies**: If the vendor publishes separate `CNY` and `USD` official pages, record each as an independent quote under `quotes.<CURRENCY>` with its own source and effective term. **NEVER** apply FX conversion.
-5. **Prepare boundary verification cases**: For tiered pricing (`whole_request` vs `graduated`), cache-inclusive thresholds, or peak/off-peak schedules, verify exact boundary inputs (e.g., `32000` vs `32001`, `08:59` vs `09:00`, statutory holiday, makeup Saturday, expired calendar).
+## Step 1: Primary Source Web Verification (从来源网页核实开始)
 
-## Step-by-Step Commands
+1. **Inspect the vendor's official pricing table AND API models list side by side**:
+   - Confirm exact `callId` strings (`binding`), billing currency (`CNY`, `USD`, `EUR`, etc.), unit (`per_M_tokens`, `per_image`, `per_request`, `per_second`), and `taxBehavior` (`tax_exclusive` / `tax_inclusive` / `unknown`).
+   - Record separate primary sources in `sources/<ns>/<key>.jsonc` when domestic (`CNY`) and international (`USD`) sites publish distinct rate cards (e.g., Alibaba Bailian vs Model Studio International; Volcengine Ark vs BytePlus ModelArk).
+2. **Verify high-risk rate invariants directly against the table**:
+   - **Cache Write vs Cache Read**: verify whether `cache_write` is **1.0×–1.25×** base `input` while `cache_read` is **0.1×–0.5×**! Never apply a single `multiplier: "0.1"` to `["cache_read", "cache_write"]` (real Alibaba Bailian `qwen4-max` audit catch!).
+   - **Output vs Input column order**: double-check `output >= input` for standard LLM tariffs to catch column swaps (real BytePlus `seed-2-0-mini` `0.422 < 0.75` audit catch!).
+   - **Volume mode**: check whether crossing a threshold (e.g., `> 128K` tokens) reprices the **entire request** (`mode: "whole_request"`) or only tokens above the threshold (`mode: "graduated"`), and whether `includesCacheRead` / `includesCacheWrite` count toward the threshold!
+   - **Peak/off-peak timezone & holidays**: record exact IANA timezone (e.g., `Asia/Shanghai`), `timeBasis` (`request_start` | `request_end` | `usage_occurred` | `billing_recorded` | `unknown`), `calendar` ref (`calendar:cn/statutory-2026`), `exclude: ["statutoryHoliday"]`, and `makeupWorkdaysAsWorkdays`.
+3. **Unpriced / invite-only preview bindings** (e.g., ByteDance `doubao-seed-world-1-0-preview-261215`):
+   - Record the `binding` with `callId`, `target`, `targetState: "verified"`, `status: "active"`, `pricingStatus: "unpriced"`, and **omit `offers`**.
+   - **NEVER** attach a tariff with `"0"` rates; create `prices/<offer>.jsonc` (with `term.effectiveFrom`), update the binding to `pricingStatus: "published"` (exact enum: `"published" | "unpriced" | "inquiry_only" | "free_preview"`), and link `binding.offers` additively in a later PR once rates publish.
 
-```sh
-# 1. Search existing providers, services, call IDs, and tariffs
-bun run registry find "<provider-or-call-id>"
+---
 
-# 2. Scaffold new service, binding, tariff, resource, or calendar as needed
-bun run registry new service --provider provider:<ns>/<id> --key <service-key>
-# or: bun run registry new tariff --service service:<ns>/<id>/<service-key> --key <tariff-key>
-# or: bun run registry new binding --service service:<ns>/<id>/<service-key> --key <binding-key>
-# or: bun run registry new resource --ns <ns> --id <id>
-# or: bun run registry new calendar --ns <ns> --id <calendar-id>
+## Step 2: Query Existing Registry & Decide ADD vs UPDATE vs DELETE (查询现有条目并决策增/改/删)
 
-# 3. Perform a minimal, comment-preserving edit:
-#    - Keep verbatim `callId` casing/slashes/colons/dots
-#    - Write ALL prices & multipliers as non-negative decimal strings (no floats, no scientific notation)
-#    - When only one currency changes, leave sibling currency quotes and comments untouched
-
-# 4. Preview affected offers, binding transitions, and structured history diff
-bun run registry impact --base origin/main
-
-# 5. Validate changed files, pricing coverage, schedules, and combinations
-bun run registry check --changed
-
-# 6. Run full repository verification (including pricing & schedule tests)
-bun run check
+```bash
+bun run registry find "<callId-or-offer>"
+bun run registry new binding providers/<ns>/<prov>/services/<svc>/bindings/<key>.jsonc
+bun run registry new tariff providers/<ns>/<prov>/services/<svc>/prices/<offer>.jsonc
 ```
 
-## Field References
+| Action | When to Choose | Concrete Rule & WHY |
+| --- | --- | --- |
+| **ADD (新增)** | New `callId` binding, new commercial offer, new `processingScope` (`global` vs `eu` vs `us`), or a new price cut with a distinct effective date window (`term.effectiveFrom`). | Keep distinct `processingScope` tariffs separate (`T16`) and never overwrite an earlier effective window when a scheduled price cut takes effect. |
+| **UPDATE (更新)** | Adding a newly published currency quote, fixing a documented typo/audit bug (e.g., Bailian `cache_write` or BytePlus column swap), updating `checkedAt`, or attaching a newly published tariff to a previously unpriced binding. | Re-run `scripts/simulate-tariff.ts` after every edit to verify exact arithmetic across bands and schedules. |
+| **MAY-DELETE (允许删除)** | Duplicate tariff/binding files, erroneous fake `"0"` tariffs created for unpriced models, or unverified rumor drafts. | Check `bun run registry impact` first to confirm zero bindings/coverage entries reference the deleted offer. |
+| **NEVER-DELETE (严禁删除)** | Retired tariffs, historical effective-term tariffs, retired bindings, `history/**`, or referenced `sources/**`. | Mark retired bindings `status: "retired"` (with an official lifecycle event) and close old tariffs via `term.effectiveUntil` so historical cost replay remains intact. |
 
-- [docs/fields/service.md](file:///home/ding/github/model-registry/docs/fields/service.md) — Deployments, protocols, 5-axis `channel`, offers
-- [docs/fields/binding.md](file:///home/ding/github/model-registry/docs/fields/binding.md) — Verbatim `callId`, `target`, rolling alias history, `targetState`
-- [docs/fields/tariff.md](file:///home/ding/github/model-registry/docs/fields/tariff.md) — Native multi-currency `quotes`, `volume`, `schedule`, `combination`, `coverage`
-- [docs/fields/resource.md](file:///home/ding/github/model-registry/docs/fields/resource.md) — Standalone billable resources & metering units
-- [docs/fields/calendar.md](file:///home/ding/github/model-registry/docs/fields/calendar.md) — Statutory holidays, makeup workdays, coverage window
-- [docs/fields/README.md](file:///home/ding/github/model-registry/docs/fields/README.md) — Full field index
+---
 
-## MUST / SHOULD / MUST NOT
+## Step 3: Field-by-Field Matrix (`MUST` / `SHOULD & MAY` / `MUST NOT`)
 
-| Level | Rule |
-|---|---|
-| **MUST** | Record every official settlement currency (`CNY`, `USD`, etc.) independently with its own source, effective term, and rules. |
-| **MUST** | Preserve exact verbatim `callId` strings (casing, `/`, `:`, `.`) and separate rolling aliases from fixed snapshot bindings. |
-| **MUST** | Classify every service across all 5 channel axes (`origin`, `sale`, `operation`, `routing`, `authorization`) using `"unknown"` where unverified. |
-| **MUST** | Encode all prices and multipliers as non-negative decimal strings (`"0.006"`, `"1.5"`), never floats or scientific notation. |
-| **MUST** | Explicitly distinguish `whole_request` (entire request reprices at threshold) from `graduated` (marginal per-band pricing) and record whether cache tokens count toward the threshold. |
-| **MUST** | Reference an explicit `calendar:<ns>/<id>`, `timezone`, `makeupWorkdaysAsWorkdays`, and `timeBasis` for holiday-aware peak/off-peak schedules. |
-| **MUST** | Encode discount interactions explicitly using `stack`, `exclusive`, `replace`, or `unconfirmed` — never assume undocumented stacking. |
-| **SHOULD** | Keep edits strictly local: changing a `CNY` rate should leave `USD` values, timestamps, and comments byte-for-byte unchanged (T02 / T15). |
-| **SHOULD** | Document exact boundary expectations (threshold ± 1 token, window edges, makeup Saturdays, deployment scope) in tests or PR notes. |
-| **MUST NOT** | Apply FX conversion, copy another seller's price, or fall back to another currency column when a currency is unquoted. |
-| **MUST NOT** | Record contact-sales or undisclosed fees as `"0"`, confuse `included`/`free`/`not_applicable`/`unknown`, or treat `checkedAt`/`observedOn` as `effective.from`. |
-| **MUST NOT** | Share discount stacking conclusions across different vendors (e.g., applying Anthropic's cache+batch stacking rule to Alibaba DashScope). |
+### `tariff` (`prices/<offer>.jsonc`)
+- **MUST**: `offer` (slug), `coverage` (`"complete" | "partial"` at root or on every quote), `quotes` (min 1 ISO 4217 currency key; each quote MUST have `source` and price rates via `charges`, `peak`/`offPeak`, `rateTables`, or `rules`, with exact decimal strings like `"1.5"`). **WHY**: prevents silent partial-coverage extrapolation and IEEE-754 float drift.
+- **SHOULD & MAY**: `service`, `target`, `seller`, `billingEntity`, `callIds`, `accessRegion`, `processingScope`, `market`, `accountTier`, `serviceMode`, `taxBehavior`, `unit` (`per_M_tokens`, `per_image`, etc.), `term` (`kind: effective | observed_snapshot`, `effectiveFrom`, `effectiveUntil`, `observedOn`, `checkedAt`), `quote.pricingStatus` (`public | inquiry_only | free | not_applicable | unknown`), `rules` (`volume`, `schedule`, `service_tier`, `promotion`, `region_adjustment`, `surcharge`), `combinations` (`stack`, `exclusive`, `replace`, `unconfirmed`), `resourceRefs`, `notes`.
+- **MUST NOT**:
+  - Omit `coverage` (`LINT_TARIFF_MISSING_COVERAGE`).
+  - Use raw JS numbers for prices (`JSONC_UNSAFE_NUMBER`) — ALWAYS use exact decimal strings!
+  - Put `multiplier: "0.1"` on a `context_cache` rule covering `cache_write` without explicit `charges.cache_write` (`LINT_CACHE_WRITE_MISPRICED_AS_READ`).
+  - Swap `input` and `output` columns (`output < input`, `LINT_INVERTED_OUTPUT_BELOW_INPUT`).
+  - Fake `"0"` prices for unpriced models without `pricingStatus: "free"` (`LINT_FAKE_ZERO_PRICE_FOR_UNPRICED`).
+  - FX-convert currencies or assume undocumented rule stacking (declare `kind: "unconfirmed"` when stacking is ambiguous!).
 
-## References & Examples
+### `binding` (`bindings/<key>.jsonc`)
+- **MUST**: `callId`, `targetState` (`verified | model_only | undisclosed | unverified | disputed`), plus `target` (`model:<ns>/<slug>` or `model:<ns>/<slug>#snapshots/<key>`) whenever `targetState` is `verified` or `model_only`. **WHY**: separates confirmed call-ID-to-model routing from opaque/disputed aliases.
+- **SHOULD & MAY**: `service`, `aliasKind` (`canonical | rolling | pinned | legacy | service_tier | opaque`), `protocol`, `endpoint`, `accessRegion`, `processingScope`, `serviceTier`, `requestConditions`, `effective` (`from`, `until`, `transitionNote`), `observedAt`, `checkedAt`, `status` (`active | deprecated | retired | unknown`), `pricingStatus` (`published` | `unpriced` | `inquiry_only` | `free_preview`), `offers` (omit when unpriced!), `sources`, `notes`.
+- **MUST NOT**: attach `offers` to an unpriced / `inquiry_only` binding (`LINT_UNPRICED_BINDING_WITH_OFFERS`); guess a pinned snapshot target without official proof (`use model_only` instead).
 
-- Detailed rules, 5-axis taxonomy, pricing & schedule mechanics: [references/rules.md](file:///home/ding/github/model-registry/.agents/skills/maintain-offers/references/rules.md)
-- Valid JSONC example: [examples/good.jsonc](file:///home/ding/github/model-registry/.agents/skills/maintain-offers/examples/good.jsonc)
-- Anti-pattern example (annotated failures): [examples/bad.jsonc](file:///home/ding/github/model-registry/.agents/skills/maintain-offers/examples/bad.jsonc)
+---
 
-## Missing-Evidence Exit Protocol
+## Step 4: Real-Repo Good vs Bad Examples (+ WHY)
 
-When pricing, routing, or schedule details are incomplete or ambiguous:
-1. **Undisclosed or contact-sales price**: Record the offer/model and mark the price undisclosed — **NEVER** write `"0"` or convert from another currency.
-2. **Unconfirmed discount stacking**: Record `combination` with `kind: "unconfirmed"` and a pending reason — **NEVER** multiply discounts or pick the cheaper rate by assumption.
-3. **Opaque custom reseller model name**: Record the service, verbatim `callId`, and seller's own quote with `targetState: "undisclosed"` or `"unverified"` — **NEVER** guess the underlying model from string similarity.
-4. **Undisclosed schedule `timeBasis` or expired holiday calendar**: Record `timeBasis: "unknown"` and do not fabricate future holiday dates; boundary-crossing requests or out-of-range dates evaluate to `unknown` until official data is published.
-5. **Undated price change conflicting with active tariff**: Preserve both observations, narrow the uncertain interval (`T19`), and **STOP** rather than rewriting historical validity.
+| Example File | Kind & Scenario | Verdict & Real-Repo Lesson (WHY) |
+| --- | --- | --- |
+| [examples/good.jsonc](examples/good.jsonc) | Multi-currency tiered `tariff` | **PASS** — modeled on [qwen4-max.jsonc](../../../providers/alibaba/bailian/services/dashscope/prices/qwen4-max.jsonc) & [claude-haiku-5-5.jsonc](../../../providers/anthropic/anthropic/services/messages-api/prices/claude-haiku-5-5.jsonc): native `CNY`/`USD`, `whole_request` volume bands, `context_cache` with `multiplier: "1"` + explicit `cache_read` (0.1×) and `cache_write` (1.25×), explicit `exclusive` combination. |
+| [examples/good-unpriced-binding.jsonc](examples/good-unpriced-binding.jsonc) | Unpriced preview `binding` | **PASS** — modeled on ByteDance `doubao-seed-world-1-0-preview-261215`: verified `callId` + `target`, `offers` omitted, zero fake `"0"` tariff. |
+| [examples/good-holiday-schedule.jsonc](examples/good-holiday-schedule.jsonc) | Peak/off-peak + holiday `tariff` | **PASS** — modeled on [deepseek-flash.jsonc](../../../providers/deepseek/api/services/platform/prices/deepseek-flash.jsonc): `Asia/Shanghai`, `calendar:cn/statutory-2026`, `exclude: ["statutoryHoliday"]`, `makeupWorkdaysAsWorkdays: false`. |
+| [examples/bad.jsonc](examples/bad.jsonc) | 4 real tariff audit bugs | **FAIL** — reproduces real Alibaba Bailian `context_cache` 0.1× `cache_write` bug, real BytePlus `seed-2-0-mini` `output < input` (`0.422 < 0.75`) bug, fake `"0"` unpriced quote, and missing `coverage`! |
+
+---
+
+## Step 5: Runnable Tariff Audit & Simulation Script (`scripts/simulate-tariff.ts`)
+
+Validate any `tariff` or `binding` file and simulate live quotes through `rules/pricing.ts` (`evaluateTariff`):
+
+```bash
+# Audit + simulate across all currencies, volume tiers, and peak/off-peak/holiday timestamps
+bun run .agents/skills/maintain-offers/scripts/simulate-tariff.ts <path/to/tariff-or-binding.jsonc>
+
+# Simulate a specific currency, token size, and ISO-8601 timestamp
+bun run .agents/skills/maintain-offers/scripts/simulate-tariff.ts <tariff.jsonc> --currency CNY --tokens 250000 --at 2026-10-01T14:00:00+08:00
+```
+
+What it verifies: strict JSONC + Zod schema, `coverage` presence, `validateVolumeBands`, `validateCombinations`, IANA timezone validity, `LINT_CACHE_WRITE_MISPRICED_AS_READ`, `LINT_INVERTED_OUTPUT_BELOW_INPUT`, `LINT_FAKE_ZERO_PRICE_FOR_UNPRICED`, `LINT_UNPRICED_BINDING_WITH_OFFERS`, and real `evaluateTariff` outputs using repo `calendars/`.
+
+---
+
+## Step 6: Local Self-Check & Self-Audit Checklist
+
+```bash
+bun run .agents/skills/maintain-offers/scripts/simulate-tariff.ts <changed-tariff-or-binding.jsonc>
+bun run registry impact
+bun run registry check --changed
+bun run check
+bun run lint
+```
+
+Manual diff self-audit:
+- [ ] Every currency quote is backed by a native vendor pricing page (zero FX conversions).
+- [ ] Simulated `SIM` totals from `simulate-tariff.ts` match manual calculator spot-checks for base, high-volume band, off-peak night, and statutory holiday timestamps.
+- [ ] `cache_write >= input` and `output >= input` (or explicitly documented in `notes` if the vendor genuinely prices output below input).
+- [ ] Unpriced previews omit `offers` and have zero `"0"` placeholder tariffs.
+- [ ] Multi-discount tariffs declare explicit `combinations` (`stack` / `exclusive` / `replace` / `unconfirmed`).
+
+---
+
+## Step 7: Writing & Submitting the PR (提交 PR 规范)
+
+1. **Title & commit convention**: `feat(pricing): add <provider>/<offer> tariff` or `fix(pricing): correct <provider>/<offer> cache_write rate`.
+2. **Fill [.github/PULL_REQUEST_TEMPLATE.md](../../../.github/PULL_REQUEST_TEMPLATE.md)**: link official pricing pages, paste sample `simulate-tariff.ts` output plus `bun run registry impact` and `bun run registry check --changed`.
+3. **CI & Trusted-Agent Boundaries**: keep changes scoped to `providers/`, `sources/`, `calendars/`, and `coverage/`; automated agents never alter `schemas/`, `rules/`, or `trust-policy.jsonc`.
+
+See [references/rules.md](references/rules.md) for the complete `PRICE_*` and pricing lint error-code catalog.

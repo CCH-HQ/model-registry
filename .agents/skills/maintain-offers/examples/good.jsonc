@@ -1,127 +1,138 @@
+// Good multi-currency & tiered tariff example: modeled on Alibaba Bailian (`qwen4-max.jsonc`)
+// and Anthropic (`claude-haiku-5-5.jsonc`).
+// - Native `CNY` and `USD` quotes separated by billing currency (ZERO FX conversion!).
+// - `context_cache` uses `multiplier: "1"` with explicit `cache_read` (0.1x) and `cache_write` (1.25x)
+//   so `cache_write` is NEVER accidentally discounted to 0.1x!
+// - Explicit `coverage: "complete"`, `whole_request` volume bands, and explicit `combinations`.
 {
-  // Good example: native multi-currency tariff with independent CNY & USD quotes,
-  // decimal string prices, statutory holiday peak/off-peak schedule, and explicit
-  // discount combination rules.
-  // File path: providers/example/api/services/chat/prices/flash.jsonc
-  "offer": "example-flash",
-  "seller": "org:example/lab",
-  "billingEntity": "org:example/lab",
-  "processingScope": "global",
-  "observedOn": "2026-12-29",
+  "offer": "qwen4-max-standard",
+  "service": "service:alibaba/bailian/dashscope",
+  "target": "model:alibaba/qwen4-max",
+  "seller": "org:alibaba/alibaba-cloud",
+  "billingEntity": "org:alibaba/alibaba-cloud",
+  "callIds": [
+    "qwen4-max"
+  ],
   "unit": "per_M_tokens",
-  "coverage": "partial",
+  "coverage": "complete",
   "quotes": {
-    // CNY and USD are completely independent official quotes (zero FX coupling).
     "CNY": {
-      "source": "https://example.com/zh-cn/docs/pricing/",
-      "checkedAt": "2026-12-29",
-      "rates": {
-        "peak": {
-          "cacheRead": "0.04",
-          "freshInput": "2",
-          "output": "8"
+      "source": "source:alibaba/bailian-pricing",
+      "unit": "per_M_tokens",
+      "coverage": "complete",
+      "charges": {
+        "input": "10",
+        "output": "30"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "includesCacheRead": true,
+          "includesCacheWrite": true,
+          "bands": {
+            "0-128k": {
+              "lte": 128000,
+              "charges": {
+                "input": "10",
+                "output": "30"
+              }
+            },
+            "gt-128k": {
+              "gt": 128000,
+              "charges": {
+                "input": "20",
+                "output": "60"
+              }
+            }
+          }
         },
-        "offPeak": {
-          "cacheRead": "0.02",
-          "freshInput": "1",
-          "output": "4"
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "note": "Official 50% asynchronous batch API discount."
+        },
+        "context_cache": {
+          "kind": "service_tier",
+          "tier": "context_cache",
+          "effect": "multiplier",
+          "affects": [
+            "cache_read",
+            "cache_write"
+          ],
+          "multiplier": "1",
+          "charges": {
+            "cache_read": "1",
+            "cache_write": "12.5"
+          },
+          "note": "Explicit cache_read (0.1x) and cache_write (1.25x); multiplier stays \"1\" to prevent cache_write undercharge."
         }
-      }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch",
+            "context_cache"
+          ],
+          "note": "Batch discount and context cache rates do not stack."
+        }
+      ]
     },
     "USD": {
-      "source": "https://example.com/en/docs/pricing/",
-      "checkedAt": "2026-12-29",
-      "rates": {
-        "peak": {
-          "cacheRead": "0.006",
-          "freshInput": "0.3",
-          "output": "1.2"
+      "source": "source:alibaba/bailian-intl-pricing",
+      "unit": "per_M_tokens",
+      "coverage": "complete",
+      "charges": {
+        "input": "1.5",
+        "output": "4.5"
+      },
+      "rules": {
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "multiplier": "0.5"
         },
-        "offPeak": {
-          "cacheRead": "0.003",
-          "freshInput": "0.15",
-          "output": "0.6"
+        "context_cache": {
+          "kind": "service_tier",
+          "tier": "context_cache",
+          "effect": "multiplier",
+          "affects": [
+            "cache_read",
+            "cache_write"
+          ],
+          "multiplier": "1",
+          "charges": {
+            "cache_read": "0.15",
+            "cache_write": "1.875"
+          }
         }
-      }
-    }
-  },
-  "rules": {
-    "peak-schedule": {
-      "kind": "schedule",
-      "timezone": "Asia/Shanghai",
-      "calendar": "calendar:cn/statutory-2026",
-      "weekdays": [1, 2, 3, 4, 5],
-      "exclude": [
-        "statutoryHoliday"
-      ],
-      "makeupWorkdaysAsWorkdays": false,
-      "windows": [
+      },
+      "combinations": [
         {
-          "start": "09:00",
-          "end": "12:00",
-          "rate": "peak"
-        },
-        {
-          "start": "14:00",
-          "end": "18:00",
-          "rate": "peak"
+          "kind": "exclusive",
+          "members": [
+            "batch",
+            "context_cache"
+          ]
         }
-      ],
-      "defaultRate": "offPeak",
-      "timeBasis": "unknown"
-    },
-    "volume-tier": {
-      "kind": "volume",
-      "mode": "whole_request",
-      "basis": "request.input_tokens",
-      "includesCacheTokens": false,
-      "affects": [
-        "freshInput",
-        "output"
-      ],
-      "bands": {
-        "standard": {
-          "gt": 0,
-          "lte": 128000,
-          "multiplier": "1"
-        },
-        "long": {
-          "gt": 128000,
-          "lte": 256000,
-          "multiplier": "2"
-        }
-      }
-    },
-    "batch-discount": {
-      "kind": "serviceTier",
-      "tier": "batch",
-      "multiplier": "0.5"
-    },
-    "priority-tier": {
-      "kind": "serviceTier",
-      "tier": "priority",
-      "multiplier": "1.8"
-    }
-  },
-  "combination": [
-    {
-      "kind": "stack",
-      "order": [
-        "volume-tier",
-        "batch-discount"
-      ],
-      "basis": "previous_result",
-      "charges": [
-        "freshInput",
-        "output"
-      ]
-    },
-    {
-      "kind": "exclusive",
-      "members": [
-        "batch-discount",
-        "priority-tier"
       ]
     }
-  ]
+  }
 }

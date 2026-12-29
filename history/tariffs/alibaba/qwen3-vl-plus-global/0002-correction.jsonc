@@ -1,0 +1,198 @@
+{
+  "changeId": "alibaba-qwen3-vl-plus-global-0002",
+  "subject": "service:alibaba/bailian/dashscope#prices/qwen3-vl-plus-global",
+  "subjectPath": "providers/alibaba/bailian/services/dashscope/prices/qwen3-vl-plus-global.jsonc",
+  "revision": "2026-12-29.2",
+  "previousRevision": "2026-12-29.1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T16:54:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "agent:cch-hq-registry-bot",
+    "role": "trusted_agent",
+    "identity": "bot@cch-hq.org"
+  },
+  "reason": "Correct context_cache rule in CNY and USD quotes: set multiplier to 1 and encode explicit per-band input, output, cache_read, and cache_write charges so cache_write is not mispriced with the 0.1x read discount.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/quotes/CNY/rules/context_cache/multiplier",
+      "oldValue": "0.1",
+      "newValue": "1"
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/CNY/rules/context_cache/note",
+      "oldValue": "Context caching bills cache_read hits at 10% of input token price; explicit cache creation bills cache_write at 125% of input token price.",
+      "newValue": "Explicit cache_read (0.1x input) and cache_write (1.25x input) rates are encoded directly in each band; multiplier=1 avoids double-discounting while enforcing batch vs context_cache mutual exclusivity."
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/CNY/rules/volume/affects",
+      "oldValue": [
+        "input",
+        "output"
+      ],
+      "newValue": [
+        "input",
+        "output",
+        "cache_read",
+        "cache_write"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/quotes/CNY/rules/volume/bands/0_to_32k/charges",
+      "newValue": {
+        "input": "1",
+        "output": "10",
+        "cache_read": "0.1",
+        "cache_write": "1.25"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/CNY/rules/volume/bands/0_to_32k/input",
+      "oldValue": "1"
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/CNY/rules/volume/bands/0_to_32k/output",
+      "oldValue": "10"
+    },
+    {
+      "op": "add",
+      "path": "/quotes/CNY/rules/volume/bands/128k_to_256k/charges",
+      "newValue": {
+        "input": "3",
+        "output": "30",
+        "cache_read": "0.3",
+        "cache_write": "3.75"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/CNY/rules/volume/bands/128k_to_256k/input",
+      "oldValue": "3"
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/CNY/rules/volume/bands/128k_to_256k/output",
+      "oldValue": "30"
+    },
+    {
+      "op": "add",
+      "path": "/quotes/CNY/rules/volume/bands/32k_to_128k/charges",
+      "newValue": {
+        "input": "1.5",
+        "output": "15",
+        "cache_read": "0.15",
+        "cache_write": "1.875"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/CNY/rules/volume/bands/32k_to_128k/input",
+      "oldValue": "1.5"
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/CNY/rules/volume/bands/32k_to_128k/output",
+      "oldValue": "15"
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/rules/context_cache/multiplier",
+      "oldValue": "0.1",
+      "newValue": "1"
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/rules/context_cache/note",
+      "oldValue": "Context caching bills cache_read hits at 10% of input token price; explicit cache creation bills cache_write at 125% of input token price.",
+      "newValue": "Explicit cache_read (0.1x input) and cache_write (1.25x input) rates are encoded directly in each band; multiplier=1 avoids double-discounting while enforcing batch vs context_cache mutual exclusivity."
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/rules/volume/affects",
+      "oldValue": [
+        "input",
+        "output"
+      ],
+      "newValue": [
+        "input",
+        "output",
+        "cache_read",
+        "cache_write"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/rules/volume/bands/0_to_32k/charges",
+      "newValue": {
+        "input": "0.2",
+        "output": "1.6",
+        "cache_read": "0.02",
+        "cache_write": "0.25"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/USD/rules/volume/bands/0_to_32k/input",
+      "oldValue": "0.2"
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/USD/rules/volume/bands/0_to_32k/output",
+      "oldValue": "1.6"
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/rules/volume/bands/128k_to_256k/charges",
+      "newValue": {
+        "input": "0.6",
+        "output": "4.8",
+        "cache_read": "0.06",
+        "cache_write": "0.75"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/USD/rules/volume/bands/128k_to_256k/input",
+      "oldValue": "0.6"
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/USD/rules/volume/bands/128k_to_256k/output",
+      "oldValue": "4.8"
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/rules/volume/bands/32k_to_128k/charges",
+      "newValue": {
+        "input": "0.3",
+        "output": "2.4",
+        "cache_read": "0.03",
+        "cache_write": "0.375"
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/USD/rules/volume/bands/32k_to_128k/input",
+      "oldValue": "0.3"
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/USD/rules/volume/bands/32k_to_128k/output",
+      "oldValue": "2.4"
+    }
+  ],
+  "sources": [
+    "source:alibaba/pricing-zh",
+    "source:alibaba/pricing-en"
+  ]
+}

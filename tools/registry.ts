@@ -3,11 +3,14 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
+  classifyRegistryFile,
   computeCoverageReport,
   computeFactFingerprint,
+  computeImpactClosure,
   evaluateLifecycle,
   findServiceRecord,
-  getTransitiveDependents,
+  formatCoverageReport,
+  lintMarkdownLinks,
   loadRegistry,
   normalizeInherits,
   type RegistryCatalog,
@@ -16,7 +19,9 @@ import {
   resolveFamilyPointers,
   resolveInheritance,
   validateCatalog,
+  validateDataLint,
 } from "../rules/index.ts";
+import { ENTITY_SCHEMAS, parseEntityJsonc, parseJsonc, type SchemaName } from "../schemas/index.ts";
 
 export interface CliResult {
   exitCode: number;
@@ -76,49 +81,305 @@ function getBoolFlag(flags: Record<string, string | boolean>, name: string): boo
   return flags[name] === true || flags[name] === "true";
 }
 
-function getChangedFilesFromGit(rootDir: string, baseRef?: string): string[] {
-  const changed = new Set<string>();
-  const runGit = (args: string[]): string | undefined => {
-    try {
-      return execFileSync("git", args, {
-        cwd: rootDir,
-        encoding: "utf8",
-        stdio: ["ignore", "pipe", "pipe"],
-      });
-    } catch {
-      return undefined;
-    }
-  };
+export type GitChangeStatus = "A" | "M" | "D" | "R" | "C" | "T" | "U";
 
-  if (baseRef) {
-    const diffOut =
-      runGit(["diff", "--name-only", `${baseRef}...HEAD`]) ??
-      runGit(["diff", "--name-only", baseRef]);
-    if (diffOut) {
-      for (const line of diffOut.split(/\r?\n/)) {
-        const trimmed = line.trim();
-        if (trimmed) changed.add(trimmed);
+export interface GitChangeEntry {
+  status: GitChangeStatus;
+  /** Repo-relative POSIX path in current tree (or deleted path for status `D`). */
+  path: string;
+  /** Previous repo-relative POSIX path for renames (`R`) or copies (`C`). */
+  previousPath?: string;
+  /** True when the file existed in the compared base commit (false for newly added / untracked files). */
+  existedInBase: boolean;
+}
+
+export interface GitDiffSummary {
+  /** Resolved Git commit/tree ref compared against the working tree (when available). */
+  compareBase?: string;
+  /** Repo-root prefix when `rootDir` is a subdirectory of a Git repository. */
+  repoPrefix: string;
+  /** Structured change entries from `git diff --name-status` + untracked files. */
+  entries: GitChangeEntry[];
+  /** Deduplicated sorted list of all changed/added/deleted/renamed current paths. */
+  changedFiles: string[];
+  /** Deduplicated sorted list of deleted paths and rename source paths no longer at their old path. */
+  removedFiles: string[];
+}
+
+function formatExecError(err: unknown): string {
+  if (err && typeof err === "object") {
+    const stderr = (err as { stderr?: unknown }).stderr;
+    if (typeof stderr === "string" && stderr.trim().length > 0) {
+      return stderr.trim();
+    }
+    if (Buffer.isBuffer(stderr) && stderr.toString("utf8").trim().length > 0) {
+      return stderr.toString("utf8").trim();
+    }
+  }
+  return err instanceof Error ? err.message : String(err);
+}
+
+function execGitStrict(rootDir: string, args: string[]): string {
+  return execFileSync("git", args, {
+    cwd: rootDir,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+}
+
+function execGitOptional(rootDir: string, args: string[]): string | undefined {
+  try {
+    return execGitStrict(rootDir, args);
+  } catch {
+    return undefined;
+  }
+}
+
+function normalizeGitPath(p: string): string {
+  return p.replace(/\\/g, "/").replace(/^\.\//, "");
+}
+
+function parseNameStatusZ(raw: string): GitChangeEntry[] {
+  const entries: GitChangeEntry[] = [];
+  if (!raw) {
+    return entries;
+  }
+  const tokens = raw.split("\0");
+  let i = 0;
+  while (i < tokens.length) {
+    const statusToken = tokens[i++];
+    if (!statusToken) {
+      break;
+    }
+    const code = statusToken[0] as GitChangeStatus;
+    if (code === "R" || code === "C") {
+      const oldPath = tokens[i++];
+      const newPath = tokens[i++];
+      if (oldPath !== undefined && newPath !== undefined) {
+        entries.push({
+          status: code,
+          path: normalizeGitPath(newPath),
+          previousPath: normalizeGitPath(oldPath),
+          existedInBase: code === "R",
+        });
+      }
+    } else {
+      const filePath = tokens[i++];
+      if (filePath !== undefined) {
+        entries.push({
+          status: code,
+          path: normalizeGitPath(filePath),
+          existedInBase: code !== "A",
+        });
+      }
+    }
+  }
+  return entries;
+}
+
+/**
+ * Inspect Git status/diff with `-z --name-status -M` so deleted, renamed, modified, and added
+ * files are tracked accurately. When `baseRef` is explicitly provided, invalid/missing refs
+ * or Git execution failures ALWAYS throw an actionable error instead of returning an empty diff.
+ */
+export function getGitDiff(rootDir: string, baseRef?: string): GitDiffSummary {
+  let compareBase: string | undefined;
+  let repoPrefix = "";
+
+  if (baseRef !== undefined) {
+    const trimmedBase = baseRef.trim();
+    if (!trimmedBase) {
+      throw new Error("Flag '--base' requires a non-empty Git ref (commit, branch, or tag).");
+    }
+    try {
+      execGitStrict(rootDir, ["rev-parse", "--verify", "--quiet", `${trimmedBase}^{object}`]);
+    } catch (err) {
+      throw new Error(
+        `Failed to resolve Git base ref '${trimmedBase}': ${formatExecError(err)}. Fetch the ref (e.g. 'git fetch origin main') or pass a valid commit/branch ref to '--base'.`,
+      );
+    }
+
+    const prefixOut = execGitOptional(rootDir, ["rev-parse", "--show-prefix"]);
+    repoPrefix = prefixOut ? prefixOut.trim() : "";
+
+    const mergeBaseOut = execGitOptional(rootDir, ["merge-base", trimmedBase, "HEAD"]);
+    compareBase =
+      mergeBaseOut && mergeBaseOut.trim().length > 0 ? mergeBaseOut.trim() : trimmedBase;
+  } else {
+    const insideWt = execGitOptional(rootDir, ["rev-parse", "--is-inside-work-tree"]);
+    if (!insideWt || insideWt.trim() !== "true") {
+      return { repoPrefix: "", entries: [], changedFiles: [], removedFiles: [] };
+    }
+    const prefixOut = execGitOptional(rootDir, ["rev-parse", "--show-prefix"]);
+    repoPrefix = prefixOut ? prefixOut.trim() : "";
+    const headVerify = execGitOptional(rootDir, ["rev-parse", "--verify", "--quiet", "HEAD"]);
+    if (headVerify && headVerify.trim().length > 0) {
+      compareBase = "HEAD";
+    }
+  }
+
+  const entries: GitChangeEntry[] = [];
+  const seenPaths = new Set<string>();
+
+  if (compareBase) {
+    let diffRaw: string;
+    try {
+      diffRaw = execGitStrict(rootDir, [
+        "diff",
+        "-z",
+        "--name-status",
+        "-M",
+        "--relative",
+        compareBase,
+      ]);
+    } catch (err) {
+      if (baseRef !== undefined) {
+        throw new Error(
+          `Failed to compute Git diff against base ref '${baseRef}': ${formatExecError(err)}`,
+        );
+      }
+      diffRaw = "";
+    }
+    for (const entry of parseNameStatusZ(diffRaw)) {
+      entries.push(entry);
+      seenPaths.add(entry.path);
+    }
+  } else {
+    // Unborn repository with no HEAD commit yet: combine staged + unstaged diffs.
+    for (const diffArgs of [
+      ["diff", "-z", "--name-status", "-M", "--relative", "--cached"],
+      ["diff", "-z", "--name-status", "-M", "--relative"],
+    ]) {
+      const raw = execGitOptional(rootDir, diffArgs);
+      if (raw) {
+        for (const entry of parseNameStatusZ(raw)) {
+          if (!seenPaths.has(entry.path)) {
+            entries.push(entry);
+            seenPaths.add(entry.path);
+          }
+        }
       }
     }
   }
 
-  // Always include unstaged + staged + untracked working tree files
-  const wtDiff = runGit(["diff", "--name-only", "HEAD"]) ?? runGit(["diff", "--name-only"]);
-  if (wtDiff) {
-    for (const line of wtDiff.split(/\r?\n/)) {
-      const trimmed = line.trim();
-      if (trimmed) changed.add(trimmed);
+  // Always include untracked files as newly added (`status: "A"`, `existedInBase: false`).
+  let untrackedRaw: string | undefined;
+  try {
+    untrackedRaw = execGitStrict(rootDir, ["ls-files", "-z", "--others", "--exclude-standard"]);
+  } catch (err) {
+    if (baseRef !== undefined) {
+      throw new Error(`Failed to list untracked Git files: ${formatExecError(err)}`);
     }
   }
-  const untracked = runGit(["ls-files", "--others", "--exclude-standard"]);
-  if (untracked) {
-    for (const line of untracked.split(/\r?\n/)) {
-      const trimmed = line.trim();
-      if (trimmed) changed.add(trimmed);
+  if (untrackedRaw) {
+    for (const token of untrackedRaw.split("\0")) {
+      if (!token) continue;
+      const norm = normalizeGitPath(token);
+      if (!seenPaths.has(norm)) {
+        seenPaths.add(norm);
+        entries.push({
+          status: "A",
+          path: norm,
+          existedInBase: false,
+        });
+      }
     }
   }
 
-  return [...changed].sort();
+  const changedSet = new Set<string>();
+  const removedSet = new Set<string>();
+  for (const entry of entries) {
+    changedSet.add(entry.path);
+    if (entry.status === "D") {
+      removedSet.add(entry.path);
+    } else if (entry.status === "R" && entry.previousPath) {
+      removedSet.add(entry.previousPath);
+    }
+  }
+
+  return {
+    compareBase,
+    repoPrefix,
+    entries,
+    changedFiles: [...changedSet].sort(),
+    removedFiles: [...removedSet].sort(),
+  };
+}
+
+interface BaseRemovedMetadata {
+  removedIds: string[];
+  deletedModelFamilies: string[];
+  deletedEventSubjects: string[];
+}
+
+/**
+ * Inspect deleted or renamed-from registry files at `compareBase` to recover inline child entity IDs
+ * (`#snapshots/*`, `#bindings/*`, `#offers/*`) and parent/subject metadata for impact reporting.
+ */
+function inspectBaseRemovedFiles(
+  rootDir: string,
+  compareBase: string | undefined,
+  repoPrefix: string,
+  removedFiles: readonly string[],
+): BaseRemovedMetadata {
+  const removedIds = new Set<string>();
+  const deletedModelFamilies = new Set<string>();
+  const deletedEventSubjects = new Set<string>();
+
+  for (const oldPath of removedFiles) {
+    const classified = classifyRegistryFile(oldPath);
+    if (classified) {
+      removedIds.add(classified.id);
+    }
+    if (!compareBase) {
+      continue;
+    }
+    const raw = execGitOptional(rootDir, ["show", `${compareBase}:${repoPrefix}${oldPath}`]);
+    if (!raw) {
+      continue;
+    }
+    let parsedValue: unknown;
+    try {
+      parsedValue = parseJsonc(raw, { file: oldPath, allowFiniteFloats: true });
+    } catch {
+      continue;
+    }
+    if (!parsedValue || typeof parsedValue !== "object" || Array.isArray(parsedValue)) {
+      continue;
+    }
+    const obj = parsedValue as Record<string, unknown>;
+    if (classified?.kind === "model") {
+      if (typeof obj.family === "string") {
+        deletedModelFamilies.add(obj.family);
+      }
+      if (obj.snapshots && typeof obj.snapshots === "object" && !Array.isArray(obj.snapshots)) {
+        for (const sKey of Object.keys(obj.snapshots as Record<string, unknown>)) {
+          removedIds.add(`${classified.id}#snapshots/${sKey}`);
+        }
+      }
+    } else if (classified?.kind === "service") {
+      if (obj.bindings && typeof obj.bindings === "object" && !Array.isArray(obj.bindings)) {
+        for (const bKey of Object.keys(obj.bindings as Record<string, unknown>)) {
+          removedIds.add(`${classified.id}#bindings/${bKey}`);
+        }
+      }
+      if (obj.offers && typeof obj.offers === "object" && !Array.isArray(obj.offers)) {
+        for (const oKey of Object.keys(obj.offers as Record<string, unknown>)) {
+          removedIds.add(`${classified.id}#offers/${oKey}`);
+        }
+      }
+    } else if (classified?.kind === "event") {
+      if (typeof obj.subject === "string") {
+        deletedEventSubjects.add(obj.subject);
+      }
+    }
+  }
+
+  return {
+    removedIds: [...removedIds].sort(),
+    deletedModelFamilies: [...deletedModelFamilies].sort(),
+    deletedEventSubjects: [...deletedEventSubjects].sort(),
+  };
 }
 
 export interface FindMatch {
@@ -283,11 +544,24 @@ function resolveScaffoldTarget(
   kind: string,
   pathOrId: string,
 ): { relPath: string; canonicalId: string; localKey: string } {
-  // If user passed an explicit `.jsonc` relative path
+  // If user passed an explicit `.jsonc` relative path, derive canonical identity via `classifyRegistryFile()`
   if (pathOrId.endsWith(".jsonc")) {
     const clean = pathOrId.replace(/\\/g, "/").replace(/^\.\//, "");
-    const base = path.basename(clean, ".jsonc");
-    return { relPath: clean, canonicalId: `${kind}:${base}`, localKey: base };
+    const classified = classifyRegistryFile(clean);
+    if (!classified) {
+      throw new Error(
+        `Path '${clean}' does not match any canonical registry file layout for kind '${kind}'.`,
+      );
+    }
+    if (classified.kind !== kind) {
+      throw new Error(
+        `Path '${clean}' classifies as kind '${classified.kind}', which does not match requested kind '${kind}'.`,
+      );
+    }
+    const localKey =
+      classified.localKey ??
+      classified.id.slice(Math.max(classified.id.lastIndexOf("/"), classified.id.indexOf(":")) + 1);
+    return { relPath: clean, canonicalId: classified.id, localKey };
   }
 
   const stripped = pathOrId.includes(":") ? pathOrId.slice(pathOrId.indexOf(":") + 1) : pathOrId;
@@ -527,7 +801,7 @@ function buildScaffoldTemplate(kind: string, canonicalId: string, localKey: stri
     "routing": "native",
     "authorization": "confirmed"
   },
-  "protocols": ["openai-chat-completions"]
+  "protocols": ["openai-compatible"]
 }
 `;
     case "binding":
@@ -563,7 +837,7 @@ function buildScaffoldTemplate(kind: string, canonicalId: string, localKey: stri
   // Metered companion resource (${canonicalId})
   "name": "${localKey}",
   "owner": "org:example/example",
-  "category": "tool",
+  "category": "builtin_tool",
   "description": {
     "zh-CN": "请填写该计费资源的原创简体中文说明。",
     "en": "Write an original English description of this metered resource."
@@ -576,7 +850,10 @@ function buildScaffoldTemplate(kind: string, canonicalId: string, localKey: stri
       return `{
   // Statutory holiday calendar (${canonicalId})
   "id": "${canonicalId}",
-  "name": "${localKey}",
+  "name": {
+    "zh-CN": "${localKey}",
+    "en": "${localKey}"
+  },
   "timezone": "UTC",
   "coveredFrom": "${today.slice(0, 4)}-01-01",
   "coveredThrough": "${today.slice(0, 4)}-12-31",
@@ -697,9 +974,21 @@ function buildScaffoldTemplate(kind: string, canonicalId: string, localKey: stri
   }
 }
 
+export interface HistoryDiffReport {
+  /** Subjects modified in non-history entity paths that have history logs or are history-tracked kinds. */
+  changedSubjects: string[];
+  /** Newly added `history/**` files in the diff. */
+  addedHistoryFiles: string[];
+  /** Existing `history/**` files that were modified, renamed, or deleted (append-only policy violation). */
+  modifiedExistingHistoryFiles: string[];
+  /** Subjects in `changedSubjects` whose `history/` had no newly added revision in the diff. */
+  missingHistoryUpdates: string[];
+}
+
 export interface ImpactReport {
   baseRef?: string;
   changedFiles: string[];
+  removedFiles: string[];
   changedIds: string[];
   transitiveDependents: string[];
   inheritedModels: Array<{
@@ -721,38 +1010,217 @@ export interface ImpactReport {
     latestStable: string | string[] | null;
   }>;
   retirementImpacts: Array<{ subject: string; status: string; scheduledDate?: string }>;
+  historyDiff: HistoryDiffReport;
 }
 
-/** Compute cross-file impact analysis for a set of changed files (Spec §9.4). */
-export function analyzeImpact(
+const HISTORY_TRACKED_KINDS = new Set(["model", "tariff"]);
+
+function inferSubjectFromHistoryPath(histPath: string): string | undefined {
+  const parts = normalizeGitPath(histPath).split("/");
+  if (parts[0] !== "history" || parts.length < 5) {
+    return undefined;
+  }
+  const category = parts[1];
+  if (category === "models" && parts.length === 5) {
+    return `model:${parts[2]}/${parts[3]}`;
+  }
+  if (category === "families" && parts.length === 5) {
+    return `family:${parts[2]}/${parts[3]}`;
+  }
+  if (category === "orgs" && parts.length === 5) {
+    return `org:${parts[2]}/${parts[3]}`;
+  }
+  return undefined;
+}
+
+function computeHistoryDiff(
   catalog: RegistryCatalog,
-  changedFiles: string[],
-  options: { baseRef?: string; asOf?: string } = {},
-): ImpactReport {
-  const normFiles = changedFiles.map((f) => f.replace(/\\/g, "/").replace(/^\.\//, ""));
-  const changedIds = new Set<string>();
-  for (const f of normFiles) {
-    for (const id of catalog.fileToIds.get(f) ?? []) {
-      changedIds.add(id);
+  normFiles: readonly string[],
+  normRemovedFiles: readonly string[],
+  gitEntries?: readonly GitChangeEntry[],
+): HistoryDiffReport {
+  const existingHistorySubjects = new Set<string>();
+  const existingHistorySubjectPaths = new Set<string>();
+  const subjectByPath = new Map<string, string>();
+  for (const histRec of catalog.histories.values()) {
+    existingHistorySubjects.add(histRec.data.subject);
+    const normSubjPath = normalizeGitPath(histRec.data.subjectPath);
+    existingHistorySubjectPaths.add(normSubjPath);
+    subjectByPath.set(normSubjPath, histRec.data.subject);
+  }
+
+  const addedHistorySet = new Set<string>();
+  const modifiedExistingHistorySet = new Set<string>();
+
+  if (gitEntries && gitEntries.length > 0) {
+    for (const entry of gitEntries) {
+      const isHistPath = entry.path.startsWith("history/");
+      const isPrevHistPath = Boolean(entry.previousPath?.startsWith("history/"));
+      if (isHistPath) {
+        if ((entry.status === "A" || entry.status === "C") && !entry.existedInBase) {
+          addedHistorySet.add(entry.path);
+        } else {
+          modifiedExistingHistorySet.add(entry.path);
+          if (isPrevHistPath && entry.previousPath) {
+            modifiedExistingHistorySet.add(entry.previousPath);
+          }
+        }
+      } else if (isPrevHistPath && entry.previousPath) {
+        modifiedExistingHistorySet.add(entry.previousPath);
+      }
+    }
+  } else {
+    const removedSet = new Set(normRemovedFiles);
+    for (const f of normFiles) {
+      if (!f.startsWith("history/")) continue;
+      if (removedSet.has(f) || !catalog.fileToIds.has(f)) {
+        modifiedExistingHistorySet.add(f);
+      } else {
+        addedHistorySet.add(f);
+      }
+    }
+    for (const f of normRemovedFiles) {
+      if (f.startsWith("history/")) {
+        modifiedExistingHistorySet.add(f);
+      }
     }
   }
 
-  const transitiveSet = getTransitiveDependents(catalog, changedIds);
-  for (const id of changedIds) {
-    transitiveSet.delete(id);
+  // Collect modified non-history subjects that are history-tracked or already have history logs
+  const changedSubjectsSet = new Set<string>();
+  const nonHistoryPaths = new Set<string>([...normFiles, ...normRemovedFiles]);
+  for (const f of nonHistoryPaths) {
+    if (f.startsWith("history/")) continue;
+    const currentIds = catalog.fileToIds.get(f);
+    if (currentIds && currentIds.length > 0) {
+      for (const id of currentIds) {
+        const rec = catalog.allRecords.get(id);
+        if (!rec) continue;
+        // Skip inline children (e.g. #snapshots/* inside model.jsonc) unless explicitly history-tracked
+        if (rec.inline && !existingHistorySubjects.has(rec.id)) {
+          continue;
+        }
+        if (
+          HISTORY_TRACKED_KINDS.has(rec.kind) ||
+          existingHistorySubjects.has(rec.id) ||
+          existingHistorySubjectPaths.has(f)
+        ) {
+          changedSubjectsSet.add(rec.id);
+        }
+      }
+    } else {
+      const classified = classifyRegistryFile(f);
+      if (
+        classified &&
+        (HISTORY_TRACKED_KINDS.has(classified.kind) ||
+          existingHistorySubjects.has(classified.id) ||
+          existingHistorySubjectPaths.has(f))
+      ) {
+        changedSubjectsSet.add(classified.id);
+      } else if (existingHistorySubjectPaths.has(f)) {
+        const knownSubj = subjectByPath.get(f);
+        if (knownSubj) {
+          changedSubjectsSet.add(knownSubj);
+        }
+      }
+    }
   }
-  const transitiveDependents = [...transitiveSet].sort();
-  const impactedUnion = new Set<string>([...changedIds, ...transitiveDependents]);
+
+  // Determine which subjects received a newly appended history file in this diff
+  const subjectsWithAddedHistory = new Set<string>();
+  for (const histFile of addedHistorySet) {
+    const histIds = catalog.fileToIds.get(histFile) ?? [];
+    let matched = false;
+    for (const hid of histIds) {
+      const hRec = catalog.histories.get(hid);
+      if (!hRec) continue;
+      matched = true;
+      subjectsWithAddedHistory.add(hRec.data.subject);
+      const normSubjPath = normalizeGitPath(hRec.data.subjectPath);
+      for (const id of catalog.fileToIds.get(normSubjPath) ?? []) {
+        const subjRec = catalog.allRecords.get(id);
+        if (subjRec && !subjRec.inline) {
+          subjectsWithAddedHistory.add(id);
+        }
+      }
+      const classifiedSubj = classifyRegistryFile(normSubjPath);
+      if (classifiedSubj) {
+        subjectsWithAddedHistory.add(classifiedSubj.id);
+      }
+    }
+    if (!matched) {
+      const inferred = inferSubjectFromHistoryPath(histFile);
+      if (inferred) {
+        subjectsWithAddedHistory.add(inferred);
+      }
+    }
+  }
+
+  const changedSubjects = [...changedSubjectsSet].sort();
+  const missingHistoryUpdates = changedSubjects.filter(
+    (subj) => !subjectsWithAddedHistory.has(subj),
+  );
+
+  return {
+    changedSubjects,
+    addedHistoryFiles: [...addedHistorySet].sort(),
+    modifiedExistingHistoryFiles: [...modifiedExistingHistorySet].sort(),
+    missingHistoryUpdates,
+  };
+}
+
+export interface AnalyzeImpactOptions {
+  baseRef?: string;
+  asOf?: string;
+  removedFiles?: readonly string[];
+  removedIds?: readonly string[];
+  baseReverseDeps?: ReadonlyMap<string, ReadonlySet<string>>;
+  deletedModelFamilies?: readonly string[];
+  deletedEventSubjects?: readonly string[];
+  gitEntries?: readonly GitChangeEntry[];
+}
+
+/** Compute cross-file impact analysis for a set of changed/removed files (Spec §9.4). */
+export function analyzeImpact(
+  catalog: RegistryCatalog,
+  changedFiles: string[],
+  options: AnalyzeImpactOptions = {},
+): ImpactReport {
+  const closure = computeImpactClosure(catalog, {
+    changedFiles,
+    removedFiles: options.removedFiles,
+    removedIds: options.removedIds,
+    baseReverseDeps: options.baseReverseDeps,
+  });
+
+  const normFiles = closure.normalizedChangedFiles;
+  const normRemovedFiles = closure.normalizedRemovedFiles;
+  const changedIds = closure.seedIds;
+  const transitiveDependents = [...closure.transitiveDependents].sort();
+  const impactedUnion = closure.impactedIds;
 
   // 1. Inherited models whose predecessor changed or drifted
   const inheritedModels: ImpactReport["inheritedModels"] = [];
   for (const [mId, mRec] of catalog.models.entries()) {
     const norm = normalizeInherits(mRec.data.inherits);
     if (!norm) continue;
-    const resolved = resolveInheritance(catalog, mId);
+    let driftSet: Set<string> | undefined;
+    try {
+      const resolved = resolveInheritance(catalog, mId);
+      driftSet = new Set(resolved.driftWarnings.map((d) => d.predecessorId));
+    } catch {
+      // History replay for a pinned revision can fail when a PR deletes/corrupts history files;
+      // fall back to direct revision comparison so `impact` still reports the full impact & violation.
+      driftSet = undefined;
+    }
     for (const pred of norm.predecessors) {
       if (changedIds.has(pred.from) || impactedUnion.has(mId)) {
-        const drifted = resolved.driftWarnings.some((d) => d.predecessorId === pred.from);
+        const predCurrentRev = catalog.models.get(pred.from)?.data.revision;
+        const drifted = driftSet
+          ? driftSet.has(pred.from)
+          : predCurrentRev !== undefined
+            ? predCurrentRev !== pred.revision
+            : true;
         if (changedIds.has(pred.from) || drifted) {
           inheritedModels.push({
             modelId: mId,
@@ -788,8 +1256,13 @@ export function analyzeImpact(
     .filter((id) => catalog.bindings.has(id) || catalog.tariffs.has(id))
     .sort();
 
-  // 4. Family pointer impacts
+  // 4. Family pointer impacts (including families of deleted models recovered from baseRef)
   const affectedFamilies = new Set<string>();
+  for (const famId of options.deletedModelFamilies ?? []) {
+    if (catalog.families.has(famId)) {
+      affectedFamilies.add(famId);
+    }
+  }
   for (const id of impactedUnion) {
     if (catalog.families.has(id)) {
       affectedFamilies.add(id);
@@ -821,9 +1294,9 @@ export function analyzeImpact(
     });
   }
 
-  // 5. Retirement impacts on impacted models/services/events
+  // 5. Retirement impacts on impacted models/services/events (including deleted events' subjects)
   const retirementImpacts: ImpactReport["retirementImpacts"] = [];
-  const retirementSubjects = new Set<string>();
+  const retirementSubjects = new Set<string>(options.deletedEventSubjects ?? []);
   for (const id of impactedUnion) {
     if (catalog.models.has(id) || catalog.services.has(id)) {
       retirementSubjects.add(id);
@@ -842,9 +1315,13 @@ export function analyzeImpact(
     }
   }
 
+  // 6. Structured history diff audit (P2-12)
+  const historyDiff = computeHistoryDiff(catalog, normFiles, normRemovedFiles, options.gitEntries);
+
   return {
     baseRef: options.baseRef,
     changedFiles: normFiles,
+    removedFiles: normRemovedFiles,
     changedIds: [...changedIds].sort(),
     transitiveDependents,
     inheritedModels,
@@ -852,6 +1329,7 @@ export function analyzeImpact(
     affectedOffersAndBindings,
     familyPointerImpacts,
     retirementImpacts,
+    historyDiff,
   };
 }
 
@@ -881,7 +1359,10 @@ Commands:
       family pointer, and retirement impacts for changed files.
 
   check [--changed] [--base <ref>] [--as-of <iso>] [--known-at <iso>] [--root <dir>] [--json]
-      Run full or incremental (--changed) L1+L2+L3 validation.
+      Run full or incremental (--changed) L1+L2+L3 + data-lint validation.
+
+  lint [--as-of <iso>] [--root <dir>] [--json]
+      Run automated real-world data-lint rules and repository markdown local-link checks.
 
   history replay <entityRef> [--as-of <iso>] [--known-at <iso>] [--root <dir>] [--json]
       Reconstruct bitemporal state at (asOf, knownAt) from structured history logs.
@@ -947,6 +1428,18 @@ export function runCli(argv: readonly string[]): CliResult {
           };
         }
         const content = buildScaffoldTemplate(kind, canonicalId, localKey);
+        if (Object.hasOwn(ENTITY_SCHEMAS, kind)) {
+          try {
+            parseEntityJsonc(kind as SchemaName, content, { file: relPath });
+          } catch (err) {
+            const detail = err instanceof Error ? err.message : String(err);
+            return {
+              exitCode: 1,
+              stdout: "",
+              stderr: `Error: Generated scaffold for '${relPath}' (${canonicalId}) failed schema validation: ${detail}\n`,
+            };
+          }
+        }
         mkdirSync(path.dirname(absPath), { recursive: true });
         writeFileSync(absPath, content, "utf8");
         const msg = asJson
@@ -956,17 +1449,44 @@ export function runCli(argv: readonly string[]): CliResult {
       }
 
       case "impact": {
+        if (flags.base === true) {
+          return {
+            exitCode: 1,
+            stdout: "",
+            stderr: "Error: Flag '--base' requires a Git ref argument.\n",
+          };
+        }
         const baseRef = getStringFlag(flags, "base");
         const asOf = getStringFlag(flags, "as-of");
+        const gitDiff = getGitDiff(rootDir, baseRef);
+        const baseMeta = inspectBaseRemovedFiles(
+          rootDir,
+          gitDiff.compareBase,
+          gitDiff.repoPrefix,
+          gitDiff.removedFiles,
+        );
         const catalog = loadRegistry(rootDir);
-        const changedFiles = getChangedFilesFromGit(rootDir, baseRef);
-        const report = analyzeImpact(catalog, changedFiles, { baseRef, asOf });
+        const report = analyzeImpact(catalog, gitDiff.changedFiles, {
+          baseRef,
+          asOf,
+          removedFiles: gitDiff.removedFiles,
+          removedIds: baseMeta.removedIds,
+          deletedModelFamilies: baseMeta.deletedModelFamilies,
+          deletedEventSubjects: baseMeta.deletedEventSubjects,
+          gitEntries: gitDiff.entries,
+        });
         if (asJson) {
           return { exitCode: 0, stdout: `${JSON.stringify(report, null, 2)}\n`, stderr: "" };
         }
+        const hd = report.historyDiff;
         const lines: string[] = [
           `Impact Report (${baseRef ? `base=${baseRef}` : "working tree"}):`,
           `  Changed files (${report.changedFiles.length}): ${report.changedFiles.join(", ") || "none"}`,
+          ...(report.removedFiles.length > 0
+            ? [
+                `  Removed/renamed-from files (${report.removedFiles.length}): ${report.removedFiles.join(", ")}`,
+              ]
+            : []),
           `  Changed entities (${report.changedIds.length}): ${report.changedIds.join(", ") || "none"}`,
           `  Transitive dependents (${report.transitiveDependents.length}): ${report.transitiveDependents.join(", ") || "none"}`,
           `  Inherited models affected (${report.inheritedModels.length}): ${
@@ -999,20 +1519,36 @@ export function runCli(argv: readonly string[]): CliResult {
               )
               .join(", ") || "none"
           }`,
+          "  History diff:",
+          `    Changed subjects (${hd.changedSubjects.length}): ${hd.changedSubjects.join(", ") || "none"}`,
+          `    Added history files (${hd.addedHistoryFiles.length}): ${hd.addedHistoryFiles.join(", ") || "none"}`,
+          `    Modified/deleted existing history files (${hd.modifiedExistingHistoryFiles.length})${hd.modifiedExistingHistoryFiles.length > 0 ? " [VIOLATION]" : ""}: ${hd.modifiedExistingHistoryFiles.join(", ") || "none"}`,
+          `    Missing history updates (${hd.missingHistoryUpdates.length}): ${hd.missingHistoryUpdates.join(", ") || "none"}`,
         ];
         return { exitCode: 0, stdout: `${lines.join("\n")}\n`, stderr: "" };
       }
 
       case "check": {
         const changedOnly = getBoolFlag(flags, "changed");
+        if (flags.base === true) {
+          return {
+            exitCode: 1,
+            stdout: "",
+            stderr: "Error: Flag '--base' requires a Git ref argument.\n",
+          };
+        }
         const baseRef = getStringFlag(flags, "base");
         const asOf = getStringFlag(flags, "as-of");
-        const catalog = loadRegistry(rootDir);
+        const knownAt = getStringFlag(flags, "known-at");
 
         let changedFiles: string[] | undefined;
+        let removedFiles: string[] | undefined;
+        let removedIds: string[] | undefined;
         if (changedOnly) {
-          changedFiles = getChangedFilesFromGit(rootDir, baseRef);
-          if (changedFiles.length === 0) {
+          const gitDiff = getGitDiff(rootDir, baseRef);
+          changedFiles = gitDiff.changedFiles;
+          removedFiles = gitDiff.removedFiles;
+          if (changedFiles.length === 0 && removedFiles.length === 0) {
             const payload = {
               passed: true,
               errorCount: 0,
@@ -1028,9 +1564,23 @@ export function runCli(argv: readonly string[]): CliResult {
               stderr: "",
             };
           }
+          const baseMeta = inspectBaseRemovedFiles(
+            rootDir,
+            gitDiff.compareBase,
+            gitDiff.repoPrefix,
+            removedFiles,
+          );
+          removedIds = baseMeta.removedIds;
         }
 
-        const report = validateCatalog(catalog, { asOf, changedFiles });
+        const catalog = loadRegistry(rootDir);
+        const report = validateCatalog(catalog, {
+          asOf,
+          knownAt,
+          changedFiles,
+          removedFiles,
+          removedIds,
+        });
         if (asJson) {
           const payload = {
             passed: report.passed,
@@ -1051,6 +1601,48 @@ export function runCli(argv: readonly string[]): CliResult {
         lines.push(summary);
         return {
           exitCode: report.passed ? 0 : 1,
+          stdout: `${lines.join("\n")}\n`,
+          stderr: "",
+        };
+      }
+
+      case "lint": {
+        const asOf = getStringFlag(flags, "as-of");
+        const catalog = loadRegistry(rootDir, { includeCoverage: true });
+        const diagnostics = [...validateDataLint(catalog, { asOf }), ...lintMarkdownLinks(rootDir)];
+        diagnostics.sort((a, b) => {
+          const fCmp = a.file.localeCompare(b.file);
+          if (fCmp !== 0) return fCmp;
+          const lCmp = (a.line ?? 0) - (b.line ?? 0);
+          if (lCmp !== 0) return lCmp;
+          const cCmp = (a.column ?? 0) - (b.column ?? 0);
+          if (cCmp !== 0) return cCmp;
+          return a.ruleId.localeCompare(b.ruleId);
+        });
+        const errorCount = diagnostics.filter((d) => d.severity === "error").length;
+        const warningCount = diagnostics.filter((d) => d.severity === "warning").length;
+        const passed = errorCount === 0;
+
+        if (asJson) {
+          const payload = {
+            passed,
+            errorCount,
+            warningCount,
+            diagnostics,
+          };
+          return {
+            exitCode: passed ? 0 : 1,
+            stdout: `${JSON.stringify(payload, null, 2)}\n`,
+            stderr: "",
+          };
+        }
+
+        const lines = diagnostics.map(formatDiagnostic);
+        lines.push(
+          `${passed ? "PASS" : "FAIL"}: data-lint checked ${catalog.allRecords.size} record(s) + repo markdown links, ${errorCount} error(s), ${warningCount} warning(s).`,
+        );
+        return {
+          exitCode: passed ? 0 : 1,
           stdout: `${lines.join("\n")}\n`,
           stderr: "",
         };
@@ -1112,28 +1704,11 @@ export function runCli(argv: readonly string[]): CliResult {
         if (asJson) {
           return { exitCode: 0, stdout: `${JSON.stringify(report, null, 2)}\n`, stderr: "" };
         }
-        if (report.labs.length === 0) {
-          return {
-            exitCode: 0,
-            stdout: `Coverage Report: 0 lab manifest(s) found.\nSummary: models=${report.summary.models.percentage} (${report.summary.models.numerator}/${report.summary.models.denominator}), pricing=${report.summary.pricing.percentage} (${report.summary.pricing.numerator}/${report.summary.pricing.denominator}), icons=${report.summary.icons.percentage}\n`,
-            stderr: "",
-          };
-        }
-        const lines: string[] = ["Lab Coverage Report", "-------------------"];
-        for (const lab of report.labs) {
-          lines.push(
-            `${lab.lab} [${lab.group}] (baseline ${lab.baselineDate}):`,
-            `  Models : ${lab.models.numerator}/${lab.models.denominator} (${lab.models.percentage}) | pending=${lab.models.pending} | excluded=${lab.models.excluded} | bilingualVerified=${lab.models.bilingualVerified}`,
-            `  Pricing: ${lab.pricing.numerator}/${lab.pricing.denominator} (${lab.pricing.percentage}) | pending=${lab.pricing.pending} | inquiry_only=${lab.pricing.inquiryOnly}`,
-            `  Release: >=date ${lab.releasePrecision.atLeastDate.numerator}/${lab.releasePrecision.atLeastDate.denominator} (${lab.releasePrecision.atLeastDate.percentage}) | Bindings verified: ${lab.callBindings.verifiedCoverage.percentage} | Icons: ${lab.icons.coverage.percentage} (official=${lab.icons.official}, derived=${lab.icons.derived}, fallback=${lab.icons.fallback}, restricted=${lab.icons.restricted}, missing=${lab.icons.missing})`,
-            `  Catalogs: ${lab.officialCatalogUrls.join(", ")}`,
-          );
-        }
-        lines.push(
-          "-------------------",
-          `Total (${report.summary.labCount} labs): Models ${report.summary.models.numerator}/${report.summary.models.denominator} (${report.summary.models.percentage}) | Pricing ${report.summary.pricing.numerator}/${report.summary.pricing.denominator} (${report.summary.pricing.percentage}, inquiry_only=${report.summary.pricingInquiryOnly}) | Icons ${report.summary.icons.numerator}/${report.summary.icons.denominator} (${report.summary.icons.percentage})`,
-        );
-        return { exitCode: 0, stdout: `${lines.join("\n")}\n`, stderr: "" };
+        return {
+          exitCode: 0,
+          stdout: formatCoverageReport(report),
+          stderr: "",
+        };
       }
 
       default:

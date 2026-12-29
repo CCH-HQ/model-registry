@@ -27,15 +27,25 @@ import {
   resolveInheritance,
   resolveLongestPointerEvidence,
   resolveReleaseEvidence,
+  validateAuthority,
+  validateBenchmarkResults,
   validateCatalog,
   validateCombinations,
   validateDescriptions,
   validateHistory,
   validatePointerAuthority,
+  validatePricing,
   validateRegistry,
   validateVolumeBands,
 } from "../rules/index.ts";
-import type { Calendar, History, Model, Tariff } from "../schemas/index.ts";
+import {
+  type Calendar,
+  type ENTITY_SCHEMAS,
+  type History,
+  type Model,
+  parseEntityJsonc,
+  type Tariff,
+} from "../schemas/index.ts";
 import { runCli } from "../tools/registry.ts";
 
 const tempDirs: string[] = [];
@@ -677,16 +687,16 @@ describe("5. Scoped lifecycle, hard retirement, rolling aliases & snapshot pinni
     });
     expect(julyGlobal.status).toBe("deprecated");
 
-    // 1 second before 2026-09-01T23:59:59+08:00 (= 2026-09-01T15:59:58Z) -> still deprecated
+    // 999ms before 2026-09-01T23:59:59.999+08:00 (= 2026-09-01T15:59:59.000Z) -> still deprecated
     const beforeCutoff = evaluateLifecycle(catalog, "model:acme/m1", {
-      asOf: "2026-09-01T15:59:58Z",
+      asOf: "2026-09-01T15:59:59.000Z",
       scope: { level: "service", service: "service:acme/api/global" },
     });
     expect(beforeCutoff.status).toBe("deprecated");
 
-    // At 2026-09-01T23:59:59+08:00 (= 2026-09-01T15:59:59Z) -> auto-retired on global!
+    // At 2026-09-01T23:59:59.999+08:00 (= 2026-09-01T15:59:59.999Z) -> auto-retired on global!
     const atCutoff = evaluateLifecycle(catalog, "model:acme/m1", {
-      asOf: "2026-09-01T15:59:59Z",
+      asOf: "2026-09-01T15:59:59.999Z",
       scope: { level: "service", service: "service:acme/api/global" },
     });
     expect(atCutoff.status).toBe("retired");
@@ -1648,5 +1658,472 @@ describe("11. CLI subcommands: find, new, impact, check, history replay, coverag
     ]);
     expect(checkChangedClean.exitCode).toBe(0);
     expect(checkChanged.exitCode).toBe(1);
+
+    // 7. check --known-at forwards bitemporal knowledge cutoff cleanly
+    const checkKnownAt = runCli([
+      "check",
+      "--as-of",
+      "2026-06-01T00:00:00Z",
+      "--known-at",
+      "2026-02-01T00:00:00Z",
+      "--root",
+      dir,
+      "--json",
+    ]);
+    expect(checkKnownAt.exitCode).toBe(0);
+    expect(JSON.parse(checkKnownAt.stdout).passed).toBe(true);
+  });
+
+  test("all 16 `registry new` entity scaffolds parse cleanly via parseEntityJsonc", () => {
+    const dir = createTempRegistry({});
+    const scaffolds: Array<[string, string, keyof typeof ENTITY_SCHEMAS]> = [
+      ["org", "org:demo/lab", "org"],
+      ["family", "family:demo/alpha", "family"],
+      ["model", "model:demo/alpha-1", "model"],
+      ["snapshot", "demo/alpha-1/2026-01", "snapshot"],
+      ["provider", "provider:demo/cloud", "provider"],
+      ["service", "service:demo/cloud/api", "service"],
+      ["binding", "demo/cloud/api/alpha-1", "binding"],
+      ["tariff", "demo/cloud/api/alpha-1", "tariff"],
+      ["resource", "resource:demo/search", "resource"],
+      ["calendar", "calendar:demo/holidays-2026", "calendar"],
+      ["benchmark", "benchmark:demo/eval", "benchmark"],
+      ["result", "result:demo/eval-alpha-1", "result"],
+      ["source", "source:demo/docs", "source"],
+      ["event", "event:demo/alpha-1-launch", "event"],
+      ["vocab", "vocab:demo/tasks", "vocab"],
+      ["coverage", "coverage:demo/lab", "coverage"],
+    ];
+
+    expect(scaffolds.length).toBe(16);
+    for (const [kind, id, schemaName] of scaffolds) {
+      const res = runCli(["new", kind, id, "--root", dir, "--json"]);
+      expect(res.exitCode).toBe(0);
+      const parsedOut = JSON.parse(res.stdout) as { created: string };
+      expect(existsSync(path.join(dir, parsedOut.created))).toBe(true);
+      const raw = readFileSync(path.join(dir, parsedOut.created), "utf8");
+      expect(() => parseEntityJsonc(schemaName, raw, { file: parsedOut.created })).not.toThrow();
+    }
+  });
+});
+
+describe("12. Wave 3 audit regression fixes (pricing, authority, descriptions, coverage)", () => {
+  test("T16: snake_case & camelCase cache meters compute volume basis and total without double counting", () => {
+    const tariff: Tariff = {
+      offer: "anthropic:haiku-5-5-snake",
+      unit: "per_1m_tokens",
+      coverage: "complete",
+      quotes: {
+        USD: {
+          source: "https://docs.anthropic.com/pricing",
+          charges: {
+            input: "0.25",
+            output: "1.25",
+            cache_read: "0.025",
+            cache_write_5m: "0.3125",
+            cache_write_1h: "0.5",
+          },
+          rules: {
+            ctx: {
+              kind: "volume",
+              mode: "whole_request",
+              basis: "input_tokens",
+              includesCacheRead: true,
+              includesCacheWrite: true,
+              affects: ["input", "output", "cache_read", "cache_write_5m", "cache_write_1h"],
+              bands: {
+                standard: {
+                  lte: 100000,
+                  charges: {
+                    input: "0.25",
+                    output: "1.25",
+                    cache_read: "0.025",
+                    cache_write_5m: "0.3125",
+                    cache_write_1h: "0.5",
+                  },
+                },
+                extended: {
+                  gt: 100000,
+                  charges: {
+                    input: "0.5",
+                    output: "2.5",
+                    cache_read: "0.05",
+                    cache_write_5m: "0.625",
+                    cache_write_1h: "1",
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    };
+
+    // 60k input + 50k meters.cache_read = 110k -> extended band, total = 0.03 + 0.0025 + 0.0025 = 0.035
+    const r1 = evaluateTariff(tariff, {
+      currency: "USD",
+      usage: { input: 60_000, output: 1_000, meters: { cache_read: 50_000 } },
+    });
+    expect(r1.status).toBe("priced");
+    expect(r1.matchedBand).toBe("extended");
+    expect(r1.total).toBe("0.035");
+
+    // Cache write 5m + 1h included in threshold (50k + 30k + 30k = 110k -> extended)
+    const r2 = evaluateTariff(tariff, {
+      currency: "USD",
+      usage: {
+        input: 50_000,
+        output: 0,
+        meters: { cache_write_5m: 30_000, cache_write_1h: 30_000 },
+      },
+    });
+    expect(r2.status).toBe("priced");
+    expect(r2.matchedBand).toBe("extended");
+    // 50k*0.5/1M + 30k*0.625/1M + 30k*1/1M = 0.025 + 0.01875 + 0.03 = 0.07375
+    expect(r2.total).toBe("0.07375");
+
+    // Both camelCase cacheRead and meters.cache_read must NOT double-count
+    const r3 = evaluateTariff(tariff, {
+      currency: "USD",
+      usage: { input: 50_000, output: 0, cacheRead: 40_000, meters: { cache_read: 40_000 } },
+    });
+    expect(r3.status).toBe("priced");
+    expect(r3.matchedBand).toBe("standard");
+    // 50k*0.25/1M + 40k*0.025/1M = 0.0125 + 0.001 = 0.0135
+    expect(r3.total).toBe("0.0135");
+  });
+
+  test("P1 #1: makeupWorkdaysAsWorkdays:true respects restricted weekday sets (Mon–Thu vs Mon–Fri)", () => {
+    const cnCal: Calendar = {
+      id: "calendar:cn/statutory-2026",
+      name: { "zh-CN": "2026中国法定节假日", en: "2026 CN Holidays" },
+      timezone: "Asia/Shanghai",
+      coveredFrom: "2026-01-01",
+      coveredThrough: "2026-12-31",
+      statutoryHolidays: [{ date: "2026-02-15", name: "Spring Festival" }],
+      makeupWorkdays: [{ date: "2026-02-14", name: "Spring Festival Makeup" }], // Saturday makeup workday
+      sources: ["https://www.gov.cn/zhengce/2026-holidays"],
+    };
+
+    // Standard Mon–Fri [1,2,3,4,5]: Saturday makeup workday IS treated as a workday
+    const standardMonFri = evaluateSchedule(
+      {
+        kind: "schedule",
+        timezone: "Asia/Shanghai",
+        calendar: "calendar:cn/statutory-2026",
+        weekdays: [1, 2, 3, 4, 5],
+        exclude: ["statutoryHoliday"],
+        makeupWorkdaysAsWorkdays: true,
+        windows: [{ start: "09:00", end: "18:00", rate: "peak" }],
+        defaultRate: "offPeak",
+        timeBasis: "request_start",
+      },
+      cnCal,
+      "2026-02-14T10:00:00+08:00",
+    );
+    expect(standardMonFri.status).toBe("matched");
+    expect(standardMonFri.rate).toBe("peak");
+
+    // Restricted Mon–Thu [1,2,3,4]: Saturday makeup workday MUST NOT bypass restricted weekday list
+    const restrictedMonThu = evaluateSchedule(
+      {
+        kind: "schedule",
+        timezone: "Asia/Shanghai",
+        calendar: "calendar:cn/statutory-2026",
+        weekdays: [1, 2, 3, 4],
+        exclude: ["statutoryHoliday"],
+        makeupWorkdaysAsWorkdays: true,
+        windows: [{ start: "09:00", end: "18:00", rate: "peak" }],
+        defaultRate: "offPeak",
+        timeBasis: "request_start",
+      },
+      cnCal,
+      "2026-02-14T10:00:00+08:00",
+    );
+    expect(restrictedMonThu.status).toBe("matched");
+    expect(restrictedMonThu.rate).toBe("offPeak");
+  });
+
+  test("P1 #2 & P2 #8: validatePricing checks both quote.combinations & tariff.combinations; graduated gt:0 rejects qty=0", () => {
+    const dir = createTempRegistry({
+      ...makeBaseFixtures(),
+      "providers/acme/api/services/global/tariffs/combo-check.jsonc": {
+        offer: "acme:combo-check",
+        service: "service:acme/api/global",
+        unit: "per_1m_tokens",
+        coverage: "complete",
+        quotes: {
+          USD: {
+            source: "https://acme.ai/pricing",
+            charges: { input: "1", output: "2" },
+            rules: {
+              r1: {
+                kind: "service_tier",
+                tier: "priority",
+                effect: "multiplier",
+                multiplier: "2",
+                affects: ["input"],
+              },
+              r2: {
+                kind: "promotion",
+                name: "promo",
+                effect: "multiplier",
+                multiplier: "0.5",
+                affects: ["input"],
+              },
+            },
+            combinations: [{ kind: "exclusive", members: ["r1", "r2"] }],
+          },
+        },
+        combinations: [
+          { kind: "stack", order: ["r1", "r2"], basis: "previous_result", charges: ["input"] },
+          { kind: "exclusive", members: ["r1", "nonexistent_rule"] },
+        ],
+      },
+    });
+    const catalog = loadRegistry(dir);
+    const diags = validatePricing(catalog);
+    expect(diags.some((d) => d.ruleId === "PRICE_COMBINATION_UNKNOWN_RULE")).toBe(true);
+    expect(diags.some((d) => d.ruleId === "PRICE_COMBINATION_CONTRADICTION")).toBe(true);
+
+    // Graduated mode with gt:0 must return undecided on qty === 0
+    const gradTariff: Tariff = {
+      offer: "acme:grad-gt0",
+      unit: "per_1m_tokens",
+      coverage: "complete",
+      quotes: {
+        USD: {
+          source: "https://acme.ai/pricing",
+          rules: {
+            grad: {
+              kind: "volume",
+              mode: "graduated",
+              basis: "input_tokens",
+              affects: ["input"],
+              bands: {
+                b1: { gt: 0, lte: 1000, charges: { input: "1" } },
+                b2: { gt: 1000, charges: { input: "0.5" } },
+              },
+            },
+          },
+        },
+      },
+    };
+    const zeroRes = evaluateTariff(gradTariff, { currency: "USD", usage: { input: 0 } });
+    expect(zeroRes.status).toBe("undecided");
+  });
+
+  test("T20 & T25: benchmark result independence/kind validation & community derivative impersonation isolation", () => {
+    const dir = createTempRegistry({
+      ...makeBaseFixtures(),
+      "org/community/quant/org.jsonc": {
+        name: "Community Quant",
+        roles: ["community_author"],
+        homepage: "https://huggingface.co/community",
+        description: GOOD_DESC,
+      },
+      "org/arena/lmsys/org.jsonc": {
+        name: "Arena Org",
+        roles: ["benchmark_org"],
+        homepage: "https://arena.example.org",
+        description: GOOD_DESC,
+      },
+      "models/acme/base-1/model.jsonc": {
+        name: "Acme Base 1",
+        family: "family:acme/alpha",
+        publisher: "org:acme/acme",
+        stage: "ga",
+        release: { date: "2026-01-01", source: "https://acme.ai/base1" },
+        description: GOOD_DESC,
+      },
+      // Impersonation: derivedFrom.author is community, but publisher & family belong to org:acme/acme
+      "models/community/impostor/model.jsonc": {
+        name: "Acme Impostor GGUF",
+        family: "family:acme/alpha",
+        publisher: "org:acme/acme",
+        stage: "ga",
+        release: { date: "2026-02-01", source: "https://huggingface.co/community/impostor" },
+        derivedFrom: [
+          {
+            baseModel: "model:acme/base-1",
+            method: "quantized",
+            author: "org:community/quant",
+            modelCard: "https://huggingface.co/community/impostor",
+            license: "Apache-2.0",
+            quantization: "Q4_K_M",
+          },
+        ],
+        description: GOOD_DESC,
+      },
+      "benchmarks/arena/elo/benchmark.jsonc": {
+        id: "benchmark:arena/elo",
+        name: "Arena Elo",
+        kind: "arena",
+        version: "2026",
+        task: "chat",
+        metric: "elo",
+        unit: "points",
+        direction: "higher_is_better",
+        maintainer: "org:arena/lmsys",
+        sources: ["https://arena.example.org"],
+        description: GOOD_DESC,
+      },
+      "benchmarks/static/math/benchmark.jsonc": {
+        id: "benchmark:static/math",
+        name: "Static Math",
+        kind: "static_dataset",
+        version: "1.0",
+        task: "math",
+        metric: "accuracy",
+        unit: "percent",
+        direction: "higher_is_better",
+        maintainer: "org:arena/lmsys",
+        sources: ["https://arena.example.org/math"],
+        description: GOOD_DESC,
+      },
+      // Violation 1: benchmark_score on arena + third_party_independent with publisher as reporter/executor
+      "benchmarks/arena/elo/results/bad-conflated.jsonc": {
+        benchmark: "benchmark:arena/elo",
+        target: { model: "model:acme/base-1" },
+        resultKind: "benchmark_score",
+        reporter: "org:acme/acme",
+        reporterRelation: "third_party_independent",
+        executor: "org:acme/acme",
+        method: "vendor_eval",
+        observedAt: "2026-02-01",
+        config: { temperature: "0" },
+        score: { value: "95.2", unit: "percent" },
+        source: "https://acme.ai/blog",
+      },
+      // Violation 2: human_preference_rating on static_dataset + benchmark_maintainer mismatch
+      "benchmarks/static/math/results/bad-maintainer.jsonc": {
+        benchmark: "benchmark:static/math",
+        target: { model: "model:acme/base-1" },
+        resultKind: "human_preference_rating",
+        reporter: "org:community/quant",
+        reporterRelation: "benchmark_maintainer",
+        executor: "org:community/quant",
+        method: "arena_voting",
+        observedAt: "2026-02-01",
+        config: { temperature: "0" },
+        score: { value: "1300", unit: "elo" },
+        source: "https://example.org/math",
+      },
+      // Violation 3: self_reported by unauthorized org
+      "benchmarks/static/math/results/bad-self.jsonc": {
+        benchmark: "benchmark:static/math",
+        target: { model: "model:acme/base-1" },
+        resultKind: "benchmark_score",
+        reporter: "org:community/quant",
+        reporterRelation: "self_reported",
+        executor: "org:community/quant",
+        method: "vendor_eval",
+        observedAt: "2026-02-01",
+        config: { temperature: "0" },
+        score: { value: "80", unit: "percent" },
+        source: "https://example.org/self",
+      },
+    });
+
+    const catalog = loadRegistry(dir);
+    expect(catalog.diagnostics.filter((d) => d.ruleId.startsWith("SCHEMA_"))).toEqual([]);
+    const authDiags = validateAuthority(catalog);
+    expect(authDiags.some((d) => d.ruleId === "AUTH_DERIVATIVE_LAB_IMPERSONATION")).toBe(true);
+
+    const benchDiags = validateBenchmarkResults(catalog);
+    expect(benchDiags.some((d) => d.ruleId === "RESULT_INDEPENDENCE_VIOLATION")).toBe(true);
+    expect(benchDiags.some((d) => d.ruleId === "RESULT_KIND_BENCHMARK_MISMATCH")).toBe(true);
+    expect(benchDiags.some((d) => d.ruleId === "RESULT_MAINTAINER_MISMATCH")).toBe(true);
+    expect(benchDiags.some((d) => d.ruleId === "RESULT_SELF_REPORTED_UNAUTHORIZED")).toBe(true);
+  });
+
+  test("P0 #2, P1 #6 & P1 #5: widened DESC_BANNED_PRICE, non-model descriptionBasis drift, and honest linkOnly icon coverage", () => {
+    const dir = createTempRegistry({
+      ...makeBaseFixtures(),
+      "org/acme/sub-lab/org.jsonc": {
+        name: "Acme Sub-Lab",
+        roles: ["lab"],
+        parentOrg: "org:acme/acme",
+        homepage: "https://sub.acme.ai",
+        description: {
+          "zh-CN": "Acme 子实验室，专注 220B 参数与 4K 3D 多模态基础研究。",
+          en: "Acme sub-lab focused on 220B parameter and 4K 3D multimodal research with 128K context.",
+        },
+      },
+      "org/acme/acme/icons/color.jsonc": {
+        variant: "color",
+        source: "https://acme.ai/brand",
+        rightsUrl: "https://acme.ai/brand",
+        redistribution: "linkOnly",
+        modification: "prohibited",
+        origin: "official",
+        themes: ["light", "dark"],
+      },
+      "providers/acme/api/provider.jsonc": {
+        name: "Acme API",
+        operator: "org:acme/acme",
+        homepage: "https://api.acme.ai",
+        iconFallbackOrg: "org:acme/acme",
+        description: GOOD_DESC,
+      },
+      "resources/acme/search/resource.jsonc": {
+        name: "Search Tool",
+        category: "search_grounding",
+        owner: "org:acme/acme",
+        meter: "search_calls",
+        sources: ["https://api.acme.ai/search"],
+        description: {
+          "zh-CN": "支持实时联网检索，标准版按 0.03 元/次计费，128K 上下文兼容。",
+          en: "Provides live web search billed at CNY (0.03) per call with 1M Token context support.",
+        },
+      },
+      "coverage/acme/sub-lab.jsonc": {
+        lab: "org:acme/sub-lab",
+        group: "intl_frontier",
+        baselineDate: "2026-12-29",
+        scope: { includeRetired: false, includeOpenWeightsOnly: true, includePreview: true },
+        officialCatalogs: [
+          { url: "https://acme.ai/models", kind: "models_docs", checkedAt: "2026-12-29" },
+        ],
+        models: [],
+        pricingUnits: [],
+      },
+    });
+
+    const catalog = loadRegistry(dir);
+    expect(catalog.diagnostics.filter((d) => d.ruleId.startsWith("SCHEMA_"))).toEqual([]);
+
+    // Attach in-memory descriptionBasis on org & resource to verify validateDescriptions wires descriptionBasis for non-model entities
+    const resRec = catalog.resources.get("resource:acme/search")!;
+    (resRec.data as Record<string, unknown>).descriptionBasis = {
+      "zh-CN": {
+        factPaths: ["/name", "/category"],
+        factFingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      },
+      en: {
+        factPaths: ["/name", "/category"],
+        factFingerprint: "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      },
+    };
+
+    const descDiags = validateDescriptions(catalog);
+    // Catches both Chinese 0.03 元/次 and English CNY (0.03) on resource, plus stale descriptionBasis
+    const resErrors = descDiags.filter((d) => d.file === "resources/acme/search/resource.jsonc");
+    expect(resErrors.filter((d) => d.ruleId === "DESC_BANNED_PRICE").length).toBe(2);
+    expect(resErrors.filter((d) => d.ruleId === "DESC_BASIS_DRIFT").length).toBe(2);
+    // Innocent technical tokens (220B, 4K, 3D, 128K) on sub-lab org must have ZERO DESC_BANNED_PRICE errors
+    const orgPriceErrors = descDiags.filter(
+      (d) => d.file === "org/acme/sub-lab/org.jsonc" && d.ruleId === "DESC_BANNED_PRICE",
+    );
+    expect(orgPriceErrors).toEqual([]);
+
+    // Coverage: sub-lab matches parentOrg provider `provider:acme/api` whose iconFallbackOrg has ONLY linkOnly icon -> restricted (0%, NOT fallback/covered)
+    const cov = computeCoverageReport(catalog);
+    const subLab = cov.labs.find((l) => l.lab === "org:acme/sub-lab")!;
+    expect(subLab.icons.coverage.numerator).toBe(0);
+    expect(subLab.icons.coverage.denominator).toBe(2); // org:acme/sub-lab + provider:acme/api
+    expect(subLab.icons.coverage.percentage).toBe("0%");
+    expect(subLab.icons.restricted).toBe(1);
+    expect(subLab.icons.fallback).toBe(0);
   });
 });

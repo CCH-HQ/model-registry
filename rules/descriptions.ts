@@ -43,7 +43,7 @@ const BANNED_PATTERNS: BannedPatternRule[] = [
     ruleId: "DESC_BANNED_PRICE",
     category: "price",
     regex:
-      /(?:[$¥￥€£]\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*(?:美元|元|CNY|USD|EUR)\s*\/\s*(?:百万|千|1M|M|1K|K)|\/\s*(?:1?M|1?K)\s*tokens|\bper\s+million\s+tokens\b|限时折扣|半价优惠|\d+折优惠)/i,
+      /(?:[$¥￥€£]\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*(?:美元|元|人民币)(?!\s*(?:素|件|组|年|月|日|代|宇宙|数据|信息|认知|学习|编程|语言|模型|架构|层|节点|特征))|\d+(?:\.\d+)?\s*(?:CNY|USD|EUR|GBP|JPY)\b|\b(?:CNY|USD|EUR|GBP|JPY)\s*(?:\(\s*\d+(?:\.\d+)?\s*\)|\d+(?:\.\d+)?)|\d+(?:\.\d+)?\s*(?:美元|元|人民币|CNY|USD|EUR|GBP|JPY)?\s*\/\s*(?:百万|千|1M|M|1K|K)\s*(?:tokens|Token)?|\d+(?:\.\d+)?\s*(?:美元|元|人民币|CNY|USD|EUR|GBP|JPY)\s*\/\s*(?:次|页|分钟|小时|张|首|秒|条)|\d+\.\d+\s*\/\s*(?:次|页|分钟|小时|张|首)|\/\s*(?:1?M|1?K)\s*tokens|\bper\s+million\s+tokens\b|限时折扣|半价优惠|\d+折优惠)/i,
     label: "live pricing or discount amount",
   },
   // Benchmark scores / leaderboard rankings
@@ -371,6 +371,8 @@ export function validateDescriptions(catalog: RegistryCatalog): RuleDiagnostic[]
         raw: rec.raw,
         entityData: rec.data,
         description: rec.data.description,
+        descriptionBasis: (rec.data as { descriptionBasis?: Record<string, DescriptionBasisLike> })
+          .descriptionBasis,
         isFormalModel: false,
       }),
     );
@@ -384,6 +386,8 @@ export function validateDescriptions(catalog: RegistryCatalog): RuleDiagnostic[]
         raw: rec.raw,
         entityData: rec.data,
         description: rec.data.description,
+        descriptionBasis: (rec.data as { descriptionBasis?: Record<string, DescriptionBasisLike> })
+          .descriptionBasis,
         isFormalModel: false,
       }),
     );
@@ -397,6 +401,8 @@ export function validateDescriptions(catalog: RegistryCatalog): RuleDiagnostic[]
         raw: rec.raw,
         entityData: rec.data,
         description: rec.data.description,
+        descriptionBasis: (rec.data as { descriptionBasis?: Record<string, DescriptionBasisLike> })
+          .descriptionBasis,
         isFormalModel: false,
       }),
     );
@@ -410,6 +416,8 @@ export function validateDescriptions(catalog: RegistryCatalog): RuleDiagnostic[]
         raw: rec.raw,
         entityData: rec.data,
         description: rec.data.description,
+        descriptionBasis: (rec.data as { descriptionBasis?: Record<string, DescriptionBasisLike> })
+          .descriptionBasis,
         isFormalModel: false,
       }),
     );
@@ -423,6 +431,8 @@ export function validateDescriptions(catalog: RegistryCatalog): RuleDiagnostic[]
         raw: rec.raw,
         entityData: rec.data,
         description: rec.data.description,
+        descriptionBasis: (rec.data as { descriptionBasis?: Record<string, DescriptionBasisLike> })
+          .descriptionBasis,
         isFormalModel: false,
       }),
     );

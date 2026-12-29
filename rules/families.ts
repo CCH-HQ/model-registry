@@ -2,7 +2,7 @@ import type { Model, Source } from "../schemas/index.ts";
 
 type SourceKind = Source["kind"];
 
-import { evaluateLifecycle } from "./lifecycle.ts";
+import { evaluateBindingAt, evaluateLifecycle } from "./lifecycle.ts";
 import { findServiceRecord } from "./loader.ts";
 import { type ChannelFilter, matchesChannel } from "./pricing.ts";
 import {
@@ -11,6 +11,7 @@ import {
   parseFlexibleTimestamp,
   type RegistryCatalog,
   type RuleDiagnostic,
+  resolveTimestampBoundaryMs,
 } from "./types.ts";
 
 /**
@@ -259,21 +260,11 @@ export interface ResolvedFamilyPointers {
 }
 
 function isReleasedAsOf(releaseDate: string | undefined, asOfMs: number): boolean {
-  if (!releaseDate) {
+  const startMs = resolveTimestampBoundaryMs(releaseDate, "start");
+  if (startMs === undefined) {
     return false;
   }
-  const parsed = parseFlexibleTimestamp(releaseDate);
-  if (!parsed) {
-    return false;
-  }
-  if (parsed.precision === "datetime" && parsed.instantMs !== undefined) {
-    return parsed.instantMs <= asOfMs;
-  }
-  if (parsed.precision === "date") {
-    const startUtc = Date.UTC(parsed.year, (parsed.month ?? 1) - 1, parsed.day ?? 1, 0, 0, 0, 0);
-    return startUtc <= asOfMs;
-  }
-  return parsed.earliestPossibleMs <= asOfMs;
+  return startMs <= asOfMs;
 }
 
 function collectOrderingOverrides(
@@ -391,7 +382,6 @@ function modelHasActiveScopeBinding(
       ? target.slice(0, target.indexOf("#snapshots/"))
       : target;
     if (baseTarget !== modelId) continue;
-    if (bRec.data.status === "retired") continue;
 
     const svcId = bRec.data.service
       ? (findServiceRecord(catalog, bRec.data.service)?.id ?? bRec.data.service)
@@ -419,12 +409,30 @@ function modelHasActiveScopeBinding(
       if (!matchesChannel(svcRec.data.channel, scope.channelFilter)) continue;
     }
 
-    // Check lifecycle status for this model + service/callId scope at asOf
+    if (svcId) {
+      const bindingEval = evaluateBindingAt(catalog, svcId, bRec.data.callId, asOf, {
+        accessRegion: scope?.accessRegion ?? bRec.data.accessRegion,
+        processingScope: scope?.processingScope ?? bRec.data.processingScope,
+        accountTier: scope?.accountTier,
+        market: scope?.market,
+      });
+      if (bindingEval.status !== "resolved" || !bindingEval.target) {
+        continue;
+      }
+      const resolvedBase = bindingEval.target.includes("#snapshots/")
+        ? bindingEval.target.slice(0, bindingEval.target.indexOf("#snapshots/"))
+        : bindingEval.target;
+      if (resolvedBase !== modelId) {
+        continue;
+      }
+      return true;
+    }
+
+    if (bRec.data.status === "retired") continue;
     const life = evaluateLifecycle(catalog, modelId, {
       asOf,
       scope: {
-        level: svcId ? "service" : "model_global",
-        service: svcId,
+        level: "model_global",
         callId: bRec.data.callId,
         accessRegion: scope?.accessRegion ?? bRec.data.accessRegion,
         processingScope: scope?.processingScope ?? bRec.data.processingScope,
@@ -455,8 +463,10 @@ export function resolveFamilyPointers(
   options: FamilyPointersOptions = {},
 ): ResolvedFamilyPointers {
   const asOf = options.asOf ?? new Date().toISOString();
-  const parsedAsOf = parseFlexibleTimestamp(asOf);
-  const asOfMs = parsedAsOf?.instantMs ?? parsedAsOf?.latestPossibleMs ?? Date.now();
+  const asOfMs = resolveTimestampBoundaryMs(asOf, "end");
+  if (asOfMs === undefined) {
+    throw new Error(`Invalid asOf timestamp '${asOf}'`);
+  }
 
   const familyRec = catalog.families.get(familyId);
   const allModels = collectFamilyModels(catalog, familyId);

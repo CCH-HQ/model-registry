@@ -353,7 +353,7 @@ export function parseJsonc(raw: string, options: ParseJsoncOptions = {}): unknow
   return parseJsoncTree(raw, options).value;
 }
 
-/** Alias matching Model-Registry-v3 reference examples. */
+/** Convenience alias for `parseEntityJsonc`. */
 export const readJsonc = parseJsonc;
 
 /**

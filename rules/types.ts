@@ -22,6 +22,13 @@ import type {
   Vocab,
 } from "../schemas/index.ts";
 import { findPointerLocation } from "../schemas/jsonc.ts";
+import {
+  daysInMonth,
+  parseValidatedTimestampParts,
+  type TimestampPrecision,
+} from "../schemas/primitives.ts";
+
+export type { TimestampPrecision };
 
 export type RuleSeverity = "error" | "warning";
 
@@ -95,19 +102,27 @@ export interface LoadRegistryOptions {
   includeCoverage?: boolean;
 }
 
-/** Decode an RFC 6901 JSON Pointer into unescaped path segments. */
+/**
+ * Decode an RFC 6901 JSON Pointer into unescaped path segments.
+ * Per RFC 6901 §5:
+ * - `""` refers to the whole document (`[]`).
+ * - `"/"` refers to the member whose key is the empty string `""` (`[""]`).
+ */
 export function splitJsonPointer(pointer: string): string[] {
-  if (pointer === "" || pointer === "/") {
+  if (pointer === "") {
     return [];
   }
   const normalized = pointer.startsWith("/") ? pointer.slice(1) : pointer;
   return normalized.split("/").map((seg) => seg.replace(/~1/g, "/").replace(/~0/g, "~"));
 }
 
-/** Encode path segments into an RFC 6901 JSON Pointer. */
+/**
+ * Encode path segments into an RFC 6901 JSON Pointer.
+ * `[]` encodes to `""` (document root); `[""]` encodes to `"/"` (empty-string member key).
+ */
 export function encodeJsonPointer(segments: readonly (string | number)[]): string {
   if (segments.length === 0) {
-    return "/";
+    return "";
   }
   return `/${segments
     .map((seg) => String(seg).replace(/~/g, "~0").replace(/\//g, "~1"))
@@ -121,7 +136,7 @@ export interface PointerLookupResult {
 
 /** Resolve an RFC 6901 JSON Pointer against an arbitrary JSON value. */
 export function getByJsonPointer(root: unknown, pointer: string): PointerLookupResult {
-  if (pointer === "" || pointer === "/") {
+  if (pointer === "") {
     return { found: true, value: root };
   }
   const segments = splitJsonPointer(pointer);
@@ -162,7 +177,7 @@ export function setByJsonPointer(
   newValue: unknown,
   op: "add" | "replace",
 ): unknown {
-  if (pointer === "" || pointer === "/") {
+  if (pointer === "") {
     return deepCloneJson(newValue);
   }
   const cloned = root === undefined ? {} : deepCloneJson(root);
@@ -230,7 +245,7 @@ export function setByJsonPointer(
 
 /** Delete the target of an RFC 6901 JSON Pointer on a cloned copy of `root`. */
 export function deleteByJsonPointer(root: unknown, pointer: string): unknown {
-  if (pointer === "" || pointer === "/") {
+  if (pointer === "") {
     return undefined;
   }
   const cloned = deepCloneJson(root);
@@ -300,8 +315,6 @@ export function deepJsonEqual(a: unknown, b: unknown): boolean {
   return canonicalizeJson(a) === canonicalizeJson(b);
 }
 
-export type TimestampPrecision = "year" | "year_month" | "date" | "datetime";
-
 export interface ParsedTimestamp {
   raw: string;
   precision: TimestampPrecision;
@@ -317,44 +330,54 @@ export interface ParsedTimestamp {
   latestPossibleMs: number;
 }
 
-const YEAR_RE = /^(\d{4})$/;
-const YEAR_MONTH_RE = /^(\d{4})-(\d{2})$/;
-const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const DATETIME_OFFSET_RE =
-  /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,9}))?(Z|[+-]\d{2}:\d{2})$/;
+function utcEpochMs(
+  year: number,
+  month: number,
+  day: number,
+  hour = 0,
+  minute = 0,
+  second = 0,
+  millisecond = 0,
+): number {
+  const d = new Date(0);
+  d.setUTCFullYear(year, month - 1, day);
+  d.setUTCHours(hour, minute, second, millisecond);
+  return d.getTime();
+}
 
-/** Parse a `flexibleTimestamp` preserving its original precision without fabricating clock time. */
+/**
+ * Parse a `flexibleTimestamp` preserving its original precision without fabricating clock time.
+ * Uses the shared calendar-valid parser from `schemas/primitives.ts` so schema & runtime parsing agree.
+ */
 export function parseFlexibleTimestamp(raw: string): ParsedTimestamp | undefined {
-  const dt = DATETIME_OFFSET_RE.exec(raw);
-  if (dt) {
-    const ms = Date.parse(raw);
-    if (Number.isNaN(ms)) {
-      return undefined;
-    }
+  const parts = parseValidatedTimestampParts(raw);
+  if (!parts) {
+    return undefined;
+  }
+
+  if (parts.precision === "datetime" && parts.instantMs !== undefined) {
     return {
       raw,
       precision: "datetime",
-      instantMs: ms,
-      year: Number(dt[1]),
-      month: Number(dt[2]),
-      day: Number(dt[3]),
-      earliestPossibleMs: ms,
-      latestPossibleMs: ms,
+      instantMs: parts.instantMs,
+      year: parts.year,
+      month: parts.month,
+      day: parts.day,
+      earliestPossibleMs: parts.instantMs,
+      latestPossibleMs: parts.instantMs,
     };
   }
 
-  const d = DATE_RE.exec(raw);
-  if (d) {
-    const year = Number(d[1]);
-    const month = Number(d[2]);
-    const day = Number(d[3]);
-    const utcStart = Date.UTC(year, month - 1, day, 0, 0, 0, 0);
-    const utcEnd = Date.UTC(year, month - 1, day, 23, 59, 59, 999);
+  if (parts.precision === "date") {
+    const month = parts.month!;
+    const day = parts.day!;
+    const utcStart = utcEpochMs(parts.year, month, day, 0, 0, 0, 0);
+    const utcEnd = utcEpochMs(parts.year, month, day, 23, 59, 59, 999);
     // Across Earth timezones: UTC+14 starts 14h before UTC midnight; UTC-12 ends 12h after UTC end-of-day.
     return {
       raw,
       precision: "date",
-      year,
+      year: parts.year,
       month,
       day,
       earliestPossibleMs: utcStart - 14 * 3_600_000,
@@ -362,37 +385,71 @@ export function parseFlexibleTimestamp(raw: string): ParsedTimestamp | undefined
     };
   }
 
-  const ym = YEAR_MONTH_RE.exec(raw);
-  if (ym) {
-    const year = Number(ym[1]);
-    const month = Number(ym[2]);
-    const utcStart = Date.UTC(year, month - 1, 1, 0, 0, 0, 0);
-    const utcEnd = Date.UTC(year, month, 0, 23, 59, 59, 999);
+  if (parts.precision === "year_month") {
+    const month = parts.month!;
+    const lastDay = daysInMonth(parts.year, month);
+    const utcStart = utcEpochMs(parts.year, month, 1, 0, 0, 0, 0);
+    const utcEnd = utcEpochMs(parts.year, month, lastDay, 23, 59, 59, 999);
     return {
       raw,
       precision: "year_month",
-      year,
+      year: parts.year,
       month,
       earliestPossibleMs: utcStart - 14 * 3_600_000,
       latestPossibleMs: utcEnd + 12 * 3_600_000,
     };
   }
 
-  const y = YEAR_RE.exec(raw);
-  if (y) {
-    const year = Number(y[1]);
-    const utcStart = Date.UTC(year, 0, 1, 0, 0, 0, 0);
-    const utcEnd = Date.UTC(year, 11, 31, 23, 59, 59, 999);
-    return {
-      raw,
-      precision: "year",
-      year,
-      earliestPossibleMs: utcStart - 14 * 3_600_000,
-      latestPossibleMs: utcEnd + 12 * 3_600_000,
-    };
-  }
+  const utcStart = utcEpochMs(parts.year, 1, 1, 0, 0, 0, 0);
+  const utcEnd = utcEpochMs(parts.year, 12, 31, 23, 59, 59, 999);
+  return {
+    raw,
+    precision: "year",
+    year: parts.year,
+    earliestPossibleMs: utcStart - 14 * 3_600_000,
+    latestPossibleMs: utcEnd + 12 * 3_600_000,
+  };
+}
 
-  return undefined;
+/**
+ * Resolve a `flexibleTimestamp` to a deterministic UTC boundary timestamp (ms) using one shared
+ * convention across lifecycle, history, and family queries:
+ * - `datetime` -> exact UTC instant.
+ * - `date` -> `00:00:00.000Z` (`"start"`) or `23:59:59.999Z` (`"end"`).
+ * - `year_month` -> first day `00:00:00.000Z` (`"start"`) or last day `23:59:59.999Z` (`"end"`).
+ * - `year` -> Jan 1 `00:00:00.000Z` (`"start"`) or Dec 31 `23:59:59.999Z` (`"end"`).
+ */
+export function resolveTimestampBoundaryMs(
+  raw: string | undefined,
+  bound: "start" | "end",
+): number | undefined {
+  if (!raw) {
+    return undefined;
+  }
+  const parsed = parseFlexibleTimestamp(raw);
+  if (!parsed) {
+    return undefined;
+  }
+  if (parsed.precision === "datetime" && parsed.instantMs !== undefined) {
+    return parsed.instantMs;
+  }
+  if (parsed.precision === "date") {
+    const m = parsed.month ?? 1;
+    const d = parsed.day ?? 1;
+    return bound === "start"
+      ? utcEpochMs(parsed.year, m, d, 0, 0, 0, 0)
+      : utcEpochMs(parsed.year, m, d, 23, 59, 59, 999);
+  }
+  if (parsed.precision === "year_month") {
+    const m = parsed.month ?? 1;
+    const lastDay = daysInMonth(parsed.year, m);
+    return bound === "start"
+      ? utcEpochMs(parsed.year, m, 1, 0, 0, 0, 0)
+      : utcEpochMs(parsed.year, m, lastDay, 23, 59, 59, 999);
+  }
+  return bound === "start"
+    ? utcEpochMs(parsed.year, 1, 1, 0, 0, 0, 0)
+    : utcEpochMs(parsed.year, 12, 31, 23, 59, 59, 999);
 }
 
 /** Check whether a string is a valid IANA timezone recognized by the runtime `Intl` database. */
@@ -488,8 +545,8 @@ export function getZonedDateTimeParts(epochMs: number, timeZone: string): ZonedD
 }
 
 /**
- * Convert a local wall-clock datetime (`year, month, day, hour, minute, second`) in an IANA timezone
- * into its UTC epoch milliseconds using iterative `Intl.DateTimeFormat` refinement.
+ * Convert a local wall-clock datetime (`year, month, day, hour, minute, second[, millisecond]`)
+ * in an IANA timezone into its UTC epoch milliseconds using iterative `Intl.DateTimeFormat` refinement.
  */
 export function zonedLocalDateTimeToEpochMs(
   year: number,
@@ -499,14 +556,15 @@ export function zonedLocalDateTimeToEpochMs(
   minute: number,
   second: number,
   timeZone: string,
+  millisecond = 0,
 ): number {
-  const desiredUtcWall = Date.UTC(year, month - 1, day, hour, minute, second, 0);
+  const desiredUtcWall = utcEpochMs(year, month, day, hour, minute, second, 0);
   let guess = desiredUtcWall;
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 6; i++) {
     const actual = getZonedDateTimeParts(guess, timeZone);
-    const actualUtcWall = Date.UTC(
+    const actualUtcWall = utcEpochMs(
       actual.year,
-      actual.month - 1,
+      actual.month,
       actual.day,
       actual.hour,
       actual.minute,
@@ -519,7 +577,7 @@ export function zonedLocalDateTimeToEpochMs(
     }
     guess += diff;
   }
-  return guess;
+  return guess + millisecond;
 }
 
 /** Helper to construct a `RuleDiagnostic` with accurate line/column derived from raw JSONC and pointer. */
@@ -536,7 +594,7 @@ export function makeDiagnostic(params: {
 }): RuleDiagnostic {
   let line = params.line;
   let column = params.column;
-  if ((line === undefined || column === undefined) && params.raw && params.pointer) {
+  if ((line === undefined || column === undefined) && params.raw && params.pointer !== undefined) {
     const segments = splitJsonPointer(params.pointer);
     const loc = findPointerLocation(params.raw, segments);
     if (loc) {

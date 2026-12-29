@@ -1,26 +1,17 @@
+// Bad resource example: reproduces real repo audit defects caught in MiniMax/Zhipu web-search + skill links:
+// 1. Leaking live price amounts (`0.03 元/次` and `CNY (0.03)`) inside `description` -> DESC_BANNED_PRICE.
+// 2. Hardcoded local `file:///` URI in `notes` -> LINT_NO_HARDCODED_LOCAL_LINKS.
 {
-  // BAD EXAMPLE — DO NOT COPY!
-  // Annotated list of rule violations that cause `bun run registry check` to fail:
-  //
-  // 1. `key` does not use lowercase kebab-case matching the filename (`per_k_pages` instead of `per-k-pages`).
-  // 2. `name` is missing mandatory `zh-CN` bilingual text.
-  // 3. `definition` uses placeholder text ("TBD") instead of a real bilingual definition.
-  // 4. `denominator` is a numeric float/number instead of a decimal string (`1000.0` violates no-float & decimal-string rule).
-  // 5. `parent` self-references the same vocab term, creating a cycle (`vocab:price-units/example/per-k-pages`).
-  // 6. Undeclared consumer-specific key `cchpUnitMapping` is forbidden by strict Zod schemas (Decision 01A).
-  "domain": "price-units",
-  "key": "per_k_pages",
-  "code": "per_k_pages",
-  "name": {
-    "en": "Per 1,000 pages"
+  "name": "Example Web Search",
+  "owner": "org:minimax/minimax",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "内置联网搜索工具，每次调用收费 0.03 元/次，现已上线供全部模型使用。",
+    "en": "Built-in web search tool priced at CNY (0.03) per call and now available for all models."
   },
-  "definition": {
-    "zh-CN": "TBD",
-    "en": "TODO"
-  },
-  "examples": [],
-  "parent": "vocab:price-units/example/per-k-pages",
-  "dimension": "pages",
-  "denominator": 1000.0,
-  "cchpUnitMapping": "per_request"
+  "meter": "per_request",
+  "sources": [
+    "source:minimax/pricing"
+  ],
+  "notes": "See local draft at file:///home/user/model-registry/resources/minimax/web-search/resource.jsonc"
 }

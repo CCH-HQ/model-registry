@@ -3,7 +3,8 @@ name: Scheduled Temporal Check
 on:
   schedule:
     # Run daily at 01:00 UTC to detect elapsed hard retirement deadlines
-    # (asOf >= deadline) and expiring holiday calendars even with zero file edits.
+    # (asOf >= deadline), upcoming retirements, and expiring holiday calendars
+    # even with zero file edits.
     - cron: "0 1 * * *"
   workflow_dispatch:
     inputs:
@@ -21,11 +22,11 @@ concurrency:
 
 jobs:
   temporal-and-coverage:
-    name: Daily Temporal Deadlines & Coverage Audit
+    name: Daily Temporal Deadlines, Calendar Expiry & Coverage Audit
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -37,46 +38,69 @@ jobs:
       - name: Install locked dependencies
         run: bun install --frozen-lockfile --ignore-scripts
 
-      - name: Run temporal registry check and coverage report
+      - name: Run temporal registry check, temporal lint, and coverage report
+        id: temporal_audit
         env:
           AS_OF_INPUT: ${{ inputs.as_of }}
         shell: bash
         run: |
-          set -uo pipefail
+          set -euo pipefail
 
           EVAL_TIME="${AS_OF_INPUT:-$(date -u +"%Y-%m-%dT%H:%M:%SZ")}"
-          CHECK_LOG="$(mktemp)"
-          COVERAGE_LOG="$(mktemp)"
+          REPORT_DIR="/tmp/temporal-audit-report"
+          rm -rf "$REPORT_DIR"
+          mkdir -p "$REPORT_DIR"
 
-          bun run registry check >"$CHECK_LOG" 2>&1
-          CHECK_RC=$?
+          CHECK_LOG="${REPORT_DIR}/registry-check.txt"
+          LINT_LOG="${REPORT_DIR}/registry-lint.txt"
+          COVERAGE_LOG="${REPORT_DIR}/coverage-report.txt"
+          SUMMARY_MD="${REPORT_DIR}/audit-summary.md"
 
-          bun run registry coverage >"$COVERAGE_LOG" 2>&1
-          COVERAGE_RC=$?
+          CHECK_RC=0
+          bun run registry check --as-of "$EVAL_TIME" >"$CHECK_LOG" 2>&1 || CHECK_RC=$?
+
+          LINT_RC=0
+          bun run registry lint --as-of "$EVAL_TIME" >"$LINT_LOG" 2>&1 || LINT_RC=$?
+
+          COVERAGE_RC=0
+          bun run registry coverage >"$COVERAGE_LOG" 2>&1 || COVERAGE_RC=$?
 
           {
-            echo "## Daily Temporal & Coverage Audit"
+            echo "## Daily Temporal, Calendar Expiry & Coverage Audit"
             echo ""
             echo "- **Evaluation timestamp (UTC)**: \`${EVAL_TIME}\`"
-            echo "- **Purpose**: Detect newly elapsed \`hard\` retirement deadlines (\`asOf >= deadline\`), expiring statutory holiday calendars, and pending lab coverage gaps without requiring source file changes."
+            echo "- **Calendar expiry & schedule coverage**: Verified via \`bun run registry check --as-of ${EVAL_TIME}\` (detects expired or soon-expiring statutory holiday calendars and scheduled-tariff window gaps for active tariffs)."
+            echo "- **Elapsed & upcoming retirements**: Verified via \`bun run registry check --as-of ${EVAL_TIME}\` and \`bun run registry lint --as-of ${EVAL_TIME}\` (detects elapsed \`hard\` retirement deadlines \`asOf >= deadline\` and retired models still marked active in coverage)."
+            echo "- **Coverage audit**: Verified via \`bun run registry coverage\` (tracks pending, unpriced, and inquiry-only models and pricing units)."
             echo ""
-            echo "| Audit Step | Status |"
-            echo "|---|---|"
+            echo "| Audit Step | Scope | Status |"
+            echo "|---|---|---|"
             if [ "$CHECK_RC" -eq 0 ]; then
-              echo "| \`bun run registry check\` | PASS |"
+              echo "| \`bun run registry check --as-of ${EVAL_TIME}\` | Calendar expiry, scheduled tariffs, hard retirements & full validation | PASS |"
             else
-              echo "| \`bun run registry check\` | FAIL (exit ${CHECK_RC}) |"
+              echo "| \`bun run registry check --as-of ${EVAL_TIME}\` | Calendar expiry, scheduled tariffs, hard retirements & full validation | FAIL (exit ${CHECK_RC}) |"
+            fi
+            if [ "$LINT_RC" -eq 0 ]; then
+              echo "| \`bun run registry lint --as-of ${EVAL_TIME}\` | Retired-model active coverage, pricing/data lint & markdown links | PASS |"
+            else
+              echo "| \`bun run registry lint --as-of ${EVAL_TIME}\` | Retired-model active coverage, pricing/data lint & markdown links | FAIL (exit ${LINT_RC}) |"
             fi
             if [ "$COVERAGE_RC" -eq 0 ]; then
-              echo "| \`bun run registry coverage\` | PASS |"
+              echo "| \`bun run registry coverage\` | Lab model & pricing coverage completeness | PASS |"
             else
-              echo "| \`bun run registry coverage\` | FAIL (exit ${COVERAGE_RC}) |"
+              echo "| \`bun run registry coverage\` | Lab model & pricing coverage completeness | FAIL (exit ${COVERAGE_RC}) |"
             fi
             echo ""
-            echo "### Registry Check Output"
+            echo "### Registry Check Output (Calendar Expiry & Retirements)"
             echo ""
             echo '```text'
             cat "$CHECK_LOG"
+            echo '```'
+            echo ""
+            echo "### Registry Lint Output (Temporal Coverage & Data Lint)"
+            echo ""
+            echo '```text'
+            cat "$LINT_LOG"
             echo '```'
             echo ""
             echo "### Coverage Report"
@@ -84,11 +108,38 @@ jobs:
             echo '```text'
             cat "$COVERAGE_LOG"
             echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+          } > "$SUMMARY_MD"
 
+          cat "$SUMMARY_MD" >> "$GITHUB_STEP_SUMMARY"
           cat "$CHECK_LOG"
+          cat "$LINT_LOG"
           cat "$COVERAGE_LOG"
 
-          if [ "$CHECK_RC" -ne 0 ] || [ "$COVERAGE_RC" -ne 0 ]; then
+          {
+            echo "check_rc=${CHECK_RC}"
+            echo "lint_rc=${LINT_RC}"
+            echo "coverage_rc=${COVERAGE_RC}"
+            echo "report_dir=${REPORT_DIR}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Upload temporal and coverage audit report artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: temporal-coverage-audit-${{ github.run_id }}
+          path: /tmp/temporal-audit-report/
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Enforce temporal, lint, and coverage audit result
+        env:
+          CHECK_RC: ${{ steps.temporal_audit.outputs.check_rc }}
+          LINT_RC: ${{ steps.temporal_audit.outputs.lint_rc }}
+          COVERAGE_RC: ${{ steps.temporal_audit.outputs.coverage_rc }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${CHECK_RC:-1}" -ne 0 ] || [ "${LINT_RC:-1}" -ne 0 ] || [ "${COVERAGE_RC:-1}" -ne 0 ]; then
+            echo "Temporal, lint, or coverage audit failed (check_rc=${CHECK_RC:-1}, lint_rc=${LINT_RC:-1}, coverage_rc=${COVERAGE_RC:-1})."
             exit 1
           fi

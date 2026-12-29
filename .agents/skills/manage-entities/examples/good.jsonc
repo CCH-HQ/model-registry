@@ -1,27 +1,27 @@
+// Good vocab example: open-vocabulary feature entry (`vocab/features/context_caching_implicit.jsonc`).
+// - `key` is kebab-case or canonical snake_case matching `code`, `definition` is bilingual and price-free,
+//   and `sources` cites an authoritative official documentation source.
 {
-  // Good example: open vocabulary term registered without editing any central enum.
-  // File path: vocab/price-units/example/per-k-pages.jsonc
-  "domain": "price-units",
-  "key": "per-k-pages",
-  "code": "per_k_pages",
+  "domain": "features",
+  "key": "context-caching-implicit",
+  "code": "context_caching_implicit",
   "name": {
-    "zh-CN": "每千页",
-    "en": "Per 1,000 pages"
+    "zh-CN": "隐式上下文缓存",
+    "en": "Implicit Context Caching"
   },
   "definition": {
-    "zh-CN": "按文档处理页数计费，每 1,000 页为一个计价单位。仅用于官方明确以页数结算的 OCR 或文档解析服务。",
-    "en": "Billing unit priced per 1,000 processed document pages. Use only for OCR or document-parsing services officially metered by page count."
+    "zh-CN": "服务端自动检测重复的提示词前缀并复用缓存计算，调用方无需预先显式创建或管理缓存句柄。",
+    "en": "Server-side automatic prefix cache reuse without requiring callers to explicitly create or manage cache handles ahead of requests."
   },
   "examples": [
-    "1.50 USD per_k_pages for standard PDF layout extraction"
+    "models/deepseek/deepseek-v4.1-flash/model.jsonc",
+    "models/tencent/hunyuan-flash/model.jsonc"
   ],
   "applicableDomains": [
-    "tariff",
-    "resource"
+    "model",
+    "service"
   ],
-  "dimension": "pages",
-  "denominator": "1000",
   "sources": [
-    "https://example.com/docs/pricing/document-parsing"
+    "source:deepseek/api-docs"
   ]
 }

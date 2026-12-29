@@ -16,7 +16,7 @@ This directory is auto-generated from the strict Zod 4 input schemas in `schemas
 | [`snapshot`](./snapshot.md) | 模型快照（Snapshot） / Model Snapshot | `models/<ns>/<id>/snapshots/<key>.jsonc` | 18 | 3 | 0 | [`snapshot.schema.json`](../../editor/snapshot.schema.json) |
 | [`provider`](./provider.md) | API 提供商 / 平台品牌（Provider） / API Provider | `providers/<ns>/<id>/provider.jsonc` | 15 | 4 | 0 | [`provider.schema.json`](../../editor/provider.schema.json) |
 | [`service`](./service.md) | 提供商服务（Service） / Provider Service | `providers/<ns>/<id>/services/<key>/service.jsonc` | 20 | 6 | 2 | [`service.schema.json`](../../editor/service.schema.json) |
-| [`binding`](./binding.md) | 调用 ID 绑定（Binding） / Call-ID Binding | `providers/<ns>/<id>/services/<key>/bindings/<key>.jsonc` | 19 | 2 | 0 | [`binding.schema.json`](../../editor/binding.schema.json) |
+| [`binding`](./binding.md) | 调用 ID 绑定（Binding） / Call-ID Binding | `providers/<ns>/<id>/services/<key>/bindings/<key>.jsonc` | 20 | 2 | 0 | [`binding.schema.json`](../../editor/binding.schema.json) |
 | [`tariff`](./tariff.md) | 价目表（Tariff） / Pricing Tariff | `providers/<ns>/<id>/tariffs/<offer>.jsonc` | 21 | 2 | 4 | [`tariff.schema.json`](../../editor/tariff.schema.json) |
 | [`resource`](./resource.md) | 独立计量资源（Resource） / Metered Platform Resource | `resources/<ns>/<id>.jsonc` | 12 | 6 | 0 | [`resource.schema.json`](../../editor/resource.schema.json) |
 | [`calendar`](./calendar.md) | 日历与节假日（Calendar） / Work & Holiday Calendar | `calendars/<ns>/<id>.jsonc` | 11 | 8 | 0 | [`calendar.schema.json`](../../editor/calendar.schema.json) |
@@ -30,7 +30,7 @@ This directory is auto-generated from the strict Zod 4 input schemas in `schemas
 | [`coverage`](./coverage.md) | 厂商覆盖清单（Coverage） / Lab Coverage Manifest | `coverage/<ns>/<lab>.jsonc` | 11 | 7 | 2 | [`coverage.schema.json`](../../editor/coverage.schema.json) |
 | [`trust-policy`](./trust-policy.md) | 仓库治理信任策略（Trust Policy） / Repository Governance Trust Policy | `governance/trust-policy.jsonc` | 5 | 3 | 3 | [`trust-policy.schema.json`](../../editor/trust-policy.schema.json) |
 
-> 共计 / Total: **19** schemas, **306** documented top-level fields, **26** documented nested fields.
+> 共计 / Total: **19** schemas, **307** documented top-level fields, **26** documented nested fields.
 
 ## 全局输入与格式规范 / Global Input Invariants
 

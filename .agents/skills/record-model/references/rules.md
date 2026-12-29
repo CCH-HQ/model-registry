@@ -1,49 +1,36 @@
-# Rules Reference: `record-model`
+# Record Model — Rule & Error Code Reference (规则与错误码参考)
 
-## 1. Public Model vs. Internal Snapshot vs. Derivative (Spec §3.1)
+Normative error-code catalog for `model` and `snapshot` records.
 
-| Real-World Fact | Required Object | Boundary |
-|---|---|---|
-| Lab announces a new product with distinct name & positioning | `models/<ns>/<id>/model.jsonc` | Judge by version/name, positioning, and release notice — never by date suffix alone. |
-| Same model receives updated weights or a dated revision | `models/<ns>/<id>/snapshots/<key>.jsonc` | Referenced as `model:<ns>/<id>#snapshots/<key>`. May have its own capability delta, release date, icon, or retirement event, but never inflates public model count. |
-| Community quantization, fine-tune, merge, or distillation | Derivative `model.jsonc` with `derivedFrom[]` | Requires independent publisher, model card URL, weights link, license, and traceable base model/snapshot. Identical weight quant artifacts without independent identity are variants, not separate models. |
+## Inheritance & Lineage Codes
 
-## 2. Release-Date 5-Level Evidence Hierarchy (Spec §4.1)
+| Code | Trigger | WHY It Exists | How to Fix |
+| --- | --- | --- | --- |
+| `INH_MODEL_NOT_FOUND` / `INH_MISSING_PREDECESSOR` | `inherits.from` points to a nonexistent model ref | Resolved specs cannot be computed without the predecessor. | Create the predecessor model first or fix the ref typo. |
+| `INH_CYCLE` | Model inheritance graph contains a cycle (`A -> B -> A`) | Inheritance resolution must be a finite DAG. | Remove the circular `inherits` pointer. |
+| `INH_PREDECESSOR_DRIFT` | `inherits.revision` differs from the predecessor's current `revision` | Prevents silent inheritance of upstream spec changes without review. | Inspect predecessor changes, verify overrides still hold, then bump `inherits.revision`. |
+| `INH_EMPTY_ARRAY_OVERRIDE` | Inheriting model explicitly sets an array (`tasks: []`, `modalities.input: []`) to empty | Bare `[]` is ambiguous between accidental overwrite and intentional clearing. | Omit the field to inherit, or use `setPatches` (`{ remove: [...] }`) / `{ replace: [...] }`. |
 
-Select the highest-priority primary source announcing the specific model launch (exclude teasers, reposts, and generic page edit timestamps):
-1. `press_release`
-2. `official_blog`
-3. `api_changelog`
-4. `model_card` (including official weights or repository release)
-5. `official_social` (verified institutional account, e.g., X)
+## Community Derivative & Authority Codes
 
-Rules:
-- `official_social` alone is sufficient to record an official release date and enter family ordering.
-- When a higher-tier source appears later, preserve the earliest public clue alongside the new authoritative source, update the official date, and recompute family ordering (T07).
-- Never splice a clock time from a social post onto a date-only press release unless both prove the exact same event timestamp.
-- Never fabricate `T00:00:00Z` when only `YYYY-MM-DD` or `YYYY-MM` is published.
+| Code | Trigger | WHY It Exists | How to Fix |
+| --- | --- | --- | --- |
+| `AUTH_DERIVATIVE_MISSING_AUTHOR` | `derivedFrom[]` entry omits `author` | Every community repackage/quantization must clearly attribute its publisher. | Add `author: "org:<community>/<author>"`. |
+| `AUTH_DERIVATIVE_UNTRACEABLE_BASE` | `derivedFrom[].baseModel` does not resolve to a registered base model | Lineage graphs require an existing upstream base model. | Add the upstream base model or correct `baseModel`. |
+| `AUTH_DERIVATIVE_LAB_IMPERSONATION` | Community derivative sets `publisher` to the upstream lab org (e.g., `org:meta/meta` on an Unsloth GGUF) | Prevents unofficial community weights from appearing as official first-party releases. | Set `publisher` and `derivedFrom[].author` to the community org (e.g., `org:unsloth/unsloth`). |
+| `AUTH_DERIVATIVE_INVALID_MODEL_CARD` | `derivedFrom[].modelCard` is missing or not `https://` | Reviewers must be able to verify weights and license directly. | Link the official Hugging Face / ModelScope / GitHub HTTPS model card URL. |
 
-## 3. Default Capability Inheritance & Pinned Revisions (Spec §5.1)
+## Release, Feature & Description Hygiene Codes
 
-| Feature | Predecessor | Child Record | Effective Result |
-|---|---|---|---|
-| `textOutput` | `true` | *(omitted)* | `true` (`provenance: "inherited"`, opens API-doc review task) |
-| `toolCalls` | `true` | `false` | `false` (`provenance: "direct"`, requires explicit removal evidence) |
-| `imageInput` | `false` | `true` | `true` (`provenance: "direct"`, requires launch/API evidence) |
-| `videoInput` | `true` | `"unknown"` | `"unknown"` (pauses inheritance; records conflict/pending reason) |
-| `thinkingLevels` | `["low", "high"]` | `{ "add": ["max"] }` | `["low", "high", "max"]` (set patch preserves per-item provenance) |
+| Code | Trigger | WHY It Exists | How to Fix |
+| --- | --- | --- | --- |
+| `RELEASE_FABRICATED_MIDNIGHT` | `release.date` ends in `T00:00:00Z` without `timezoneNote` | Inventing UTC midnight falsifies release timing across timezones. | Use date-only `YYYY-MM-DD` unless the source publishes an exact clock timestamp with timezone. |
+| `FEATURE_UNVERIFIED_FALSE` | Bare `false` in `features` without an `evidence` pointer | Unverified silence is NOT proof of non-support; false negatives break capability routing. | Omit unknown features, or use `{ "state": "unsupported", "source": "source:..." }` with official proof. |
+| `DESC_MISSING_LOCALE` / `DESC_BANNED_*` / `DESC_BASIS_DRIFT` | Missing `zh-CN`/`en`, banned price/score/superlative/availability text, or stale `factFingerprint` | Keeps bilingual catalog copy accurate, neutral, and synced to structural facts. | Edit descriptions per `write-descriptions` and recompute fingerprints via `check-description.ts --compute-basis`. |
 
-Rules:
-- Always pin `inherits: { from: "model:<ns>/<id>", revision: "<rev>" }`. If the predecessor later changes in a newer revision, historical children stay frozen and `bun run registry impact` flags them for review (T09).
-- Set-valued fields MUST use `{ add, remove, replace }` patches — never pass an empty array `[]` to imply removing all inherited values.
-- Never inherit cross-platform prices, rate limits, model names, parameter counts, benchmark scores, release dates, lifecycle events, or licenses.
-- Keep model-native capabilities separate from provider-level hiding or restrictions.
+## Unpriced / Invite-Only Preview Checklist
 
-## 4. Specs, Parameter Behavior & Non-Text Models (Spec §5.2 & §8.3)
-
-- **Capacities**: Record `contextWindow`, `maxInputTokens`, `maxOutputTokens`, and `thinkingBudget` separately. Keep raw notation (e.g., `"1M"`) and only add exact integers when the vendor defines the conversion factor (`1,000,000` vs `1,048,576`). Explicitly note whether thinking tokens count toward output limits.
-- **Input/Output vs. Parsing Path**: Distinguish native vision from server-side OCR, file extraction, or client conversion. Accepting PNG uploads does not automatically prove native vision.
-- **Parameter Behavior**: Classify each parameter as `effective`, `ignored`, `rejected`, `remapped`, or `unknown`.
-  - Example: If `xhigh` is silently mapped to `high`, record `remapped` (do not add `xhigh` as an independent native thinking level).
-  - Example: If `temperature` is accepted in thinking mode without affecting sampling, record `ignored` (never `rejected`).
-- **Non-Text Models (T03)**: Embedding models record vector dimensions and truncation behavior; media models record resolution, duration, and frame rate. Never fabricate text token limits to satisfy unused fields.
+- Set `stage: "preview"` (or `"experimental"` / `"research"`).
+- Record confirmed facts (`release`, `modalities`, `reasoning`, `safetyEvaluations`) and omit unconfirmed `limits`.
+- Use the exact 5-level release evidence hierarchy from `rules/families.ts`: `press_release > official_blog > api_changelog > model_card > official_social` (valid `sourceKind` values in `schemas/primitives.ts`: `press_release | official_blog | api_changelog | api_docs | pricing_page | model_card | official_social | benchmark_paper | brand_guide | government_notice | third_party`).
+- Do NOT create a tariff with `"0"` rates; track the preview as unpriced in `coverage` (`models[].status: "covered"` + `pricingUnits[].status: "unpriced"`) and `binding` (`pricingStatus: "unpriced"`, omit `offers`) until commercial pricing is published.

@@ -2,6 +2,7 @@ import Decimal from "decimal.js";
 import type { Calendar, Service, Tariff } from "../schemas/index.ts";
 import { findServiceRecord } from "./loader.ts";
 import {
+  canonicalizeJson,
   encodeJsonPointer,
   getZonedDateTimeParts,
   isValidIanaTimeZone,
@@ -150,8 +151,13 @@ function evaluateSingleInstantSchedule(
           return { ok: false };
         }
         if (rule.makeupWorkdaysAsWorkdays === true) {
-          // Treated as a workday even though it falls on Sat/Sun
-          return { ok: true };
+          // Treat a Saturday/Sunday makeup workday as a workday ONLY if `allowedDays` covers
+          // all 5 standard weekdays [1,2,3,4,5] (generic "workdays" schedule) or explicitly includes `isoWeekday`.
+          const coversAllStandardWorkdays = [1, 2, 3, 4, 5].every((d) => allowedDays.includes(d));
+          if (coversAllStandardWorkdays || allowedDays.includes(isoWeekday)) {
+            return { ok: true };
+          }
+          return { ok: false };
         }
         // `makeupWorkdaysAsWorkdays: false` (or omitted): keeps weekend status!
       }
@@ -308,55 +314,138 @@ export function evaluateSchedule(
   return evaluateSingleInstantSchedule(rule, calendar, startMs);
 }
 
-/** Parse standard pricing unit strings (`per_M_tokens`, `1M_tokens`, `1K_tokens`, etc.) to exact Decimal denominator. */
-export function getUnitDenominator(unit: string | undefined): InstanceType<typeof Dec> {
+/**
+ * Explicit billing unit denominator table covering EVERY registered code in `vocab/price-units/core/*`
+ * plus standard aliases used in resources and pricing specs. Unknown units MUST NEVER silently fall back
+ * to `1_000_000` (P0-01).
+ */
+export const UNIT_DENOMINATORS: Readonly<Record<string, string>> = {
+  // All 20 registered vocab/price-units/core/* codes (lowercased)
+  per_credit: "1",
+  per_embedding: "1",
+  per_gb_day: "1",
+  per_gb_hour: "1",
+  per_hour: "1",
+  per_image: "1",
+  per_k_calls: "1000",
+  per_k_search_units: "1000",
+  per_k_tokens: "1000",
+  per_m_characters: "1000000",
+  per_m_pixels: "1000000",
+  per_m_tokens: "1000000",
+  per_m_tokens_per_hour: "1000000",
+  per_megapixel: "1000000",
+  per_minute: "1",
+  per_month: "1",
+  per_request: "1",
+  per_second: "1",
+  per_session: "1",
+  per_song: "1",
+  // Common canonical aliases & resource billing units
+  per_token: "1",
+  "1_token": "1",
+  token: "1",
+  "1k_tokens": "1000",
+  per_1k_tokens: "1000",
+  "1k": "1000",
+  thousand_tokens: "1000",
+  per_thousand_tokens: "1000",
+  "1m_tokens": "1000000",
+  per_1m_tokens: "1000000",
+  "1m": "1000000",
+  million_tokens: "1000000",
+  per_million_tokens: "1000000",
+  per_1m_tokens_per_hour: "1000000",
+  per_char: "1",
+  per_character: "1",
+  per_k_chars: "1000",
+  per_1k_chars: "1000",
+  per_k_characters: "1000",
+  per_1k_characters: "1000",
+  per_m_chars: "1000000",
+  per_1m_chars: "1000000",
+  per_1m_characters: "1000000",
+  per_1m_pixels: "1000000",
+  per_call: "1",
+  "1_call": "1",
+  call: "1",
+  per_1k_calls: "1000",
+  "1k_calls": "1000",
+  "1_request": "1",
+  request: "1",
+  per_k_requests: "1000",
+  per_1k_requests: "1000",
+  "1k_requests": "1000",
+  per_search: "1",
+  per_search_unit: "1",
+  per_1k_search_units: "1000",
+  per_k_searches: "1000",
+  per_1k_searches: "1000",
+  per_page: "1",
+  "1_page": "1",
+  per_k_pages: "1000",
+  per_1k_pages: "1000",
+  "1k_pages": "1000",
+  "1_image": "1",
+  "1_second": "1",
+  "1_minute": "1",
+  "1_hour": "1",
+  "1_month": "1",
+  "1_song": "1",
+  "1_credit": "1",
+  "1_embedding": "1",
+  "1_gb_day": "1",
+  "1_gb_hour": "1",
+  "1_session": "1",
+  per_container_session: "1",
+  per_container: "1",
+};
+
+function parsePositiveDecimal(raw: string): InstanceType<typeof Dec> | undefined {
+  try {
+    const d = new Dec(raw);
+    if (!d.isFinite() || !d.gt(0)) {
+      return undefined;
+    }
+    return d;
+  } catch {
+    return undefined;
+  }
+}
+
+function parseNonNegativeDecimal(raw: string): InstanceType<typeof Dec> | undefined {
+  try {
+    const d = new Dec(raw);
+    if (!d.isFinite() || d.lt(0)) {
+      return undefined;
+    }
+    return d;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Resolve a pricing unit string to its exact positive Decimal denominator.
+ * Returns `undefined` when the unit is absent or unknown/unsupported (never falls back to `1_000_000`).
+ */
+export function getUnitDenominator(unit: string | undefined): InstanceType<typeof Dec> | undefined {
   if (!unit) {
-    return new Dec(1_000_000);
+    return undefined;
   }
   const u = unit.trim().toLowerCase();
-  if (
-    u === "per_m_tokens" ||
-    u === "1m_tokens" ||
-    u === "per_1m_tokens" ||
-    u === "1m" ||
-    u === "million_tokens" ||
-    u === "per_million_tokens"
-  ) {
-    return new Dec(1_000_000);
+  if (!u) {
+    return undefined;
   }
-  if (
-    u === "per_k_tokens" ||
-    u === "1k_tokens" ||
-    u === "per_1k_tokens" ||
-    u === "1k" ||
-    u === "thousand_tokens" ||
-    u === "per_thousand_tokens"
-  ) {
-    return new Dec(1_000);
+  const mapped = UNIT_DENOMINATORS[u];
+  if (mapped !== undefined) {
+    return new Dec(mapped);
   }
-  if (
-    u === "1_token" ||
-    u === "per_token" ||
-    u === "token" ||
-    u === "1_call" ||
-    u === "per_call" ||
-    u === "call" ||
-    u === "1_image" ||
-    u === "per_image" ||
-    u === "1_second" ||
-    u === "per_second" ||
-    u === "1_minute" ||
-    u === "per_minute" ||
-    u === "1_request" ||
-    u === "per_request"
-  ) {
-    return new Dec(1);
-  }
-  const numericMatch = /^(?:per_)?(\d+)_/.exec(u);
+  const numericMatch = /^(?:per_)?([1-9]\d*)_[a-z][a-z0-9_]*$/.exec(u);
   if (numericMatch) {
-    return new Dec(numericMatch[1]!);
+    return parsePositiveDecimal(numericMatch[1]!);
   }
-  return new Dec(1_000_000);
+  return undefined;
 }
 
 interface NormalizedBand {
@@ -478,12 +567,12 @@ export function validateVolumeBands(
     }
   }
 
-  // When coverage === "complete", require contiguous coverage starting from 0 (gt: 0 or gte: 0) with NO gaps (T18)!
+  // When coverage === "complete", require contiguous coverage starting from 0 (gte: 0 covers 0+;
+  // gt: 0 covers positive integer counts 1+ as in vendor tables like Bailian 0 < x <= 32K,
+  // with qty === 0 explicitly returning `undecided` in evaluateTariff) with NO gaps (T18)!
   if (coverage === "complete") {
     const first = intervals[0]!;
-    const startsAtZero =
-      (first.band.lower === 0 && first.band.lowerInclusive) ||
-      (first.band.lower === 0 && !first.band.lowerInclusive);
+    const startsAtZero = first.band.lower === 0;
     if (!startsAtZero) {
       diagnostics.push(
         makeDiagnostic({
@@ -634,19 +723,30 @@ export interface PriceEvaluationRequest {
   /** Required ISO 4217 currency code. Zero FX conversion is ever performed (T15). */
   currency: string;
   usage: UsageInput;
-  /** ISO-8601 timestamp with offset for schedule rules (optional if no schedule rule applies). */
+  /** ISO-8601 timestamp with offset for schedule rules and candidate effective-window selection. */
   timestamp?: string;
+  /** Optional explicit evaluation date/timestamp for effective-window filtering (overrides `timestamp` for window checks). */
+  asOf?: string;
   /** Optional request end timestamp for `timeBasis` boundary verification. */
   requestEnd?: string;
   /** Required when multiple deployment/processing scopes exist for an offer (e.g. `global` vs `eu`, T16). */
   processingScope?: string;
+  /** Alias for `processingScope`. */
+  processingRegion?: string;
   accessRegion?: string;
   market?: string;
+  billingEntity?: string;
+  accountTier?: string;
+  serviceMode?: string;
+  /** Optional 5-axis channel filter (requires `services` map to resolve candidate `tariff.service`). */
+  channel?: ChannelFilter;
   serviceTier?: string;
   /** Explicitly activated rule IDs (e.g. promotions, tiers, surcharges) for combination testing (T18). */
   activeRules?: string[];
   /** Optional calendars map (defaults to `catalog.calendars` when evaluating via catalog). */
   calendars?: Map<string, Calendar>;
+  /** Optional services map used when filtering candidate tariffs by `channel`. */
+  services?: Map<string, Service>;
 }
 
 export interface PriceEvaluationResult {
@@ -666,20 +766,59 @@ export interface PriceEvaluationResult {
 function getUsageQuantityForCharge(usage: UsageInput, chargeKey: string): number {
   switch (chargeKey) {
     case "input":
-      return usage.input ?? usage.freshInput ?? 0;
+      return usage.input ?? usage.freshInput ?? usage.meters?.input ?? 0;
     case "freshInput":
-      return usage.freshInput ?? usage.input ?? 0;
+      return (
+        usage.freshInput ??
+        usage.input ??
+        usage.meters?.freshInput ??
+        usage.meters?.fresh_input ??
+        0
+      );
+    case "fresh_input":
+      return usage.meters?.fresh_input ?? usage.freshInput ?? usage.input ?? 0;
     case "output":
-      return usage.output ?? 0;
+      return usage.output ?? usage.meters?.output ?? 0;
     case "cacheRead":
-      return usage.cacheRead ?? 0;
+      return usage.cacheRead ?? usage.meters?.cacheRead ?? usage.meters?.cache_read ?? 0;
+    case "cache_read":
+      return usage.meters?.cache_read ?? usage.cacheRead ?? usage.meters?.cacheRead ?? 0;
     case "cacheWrite":
-      return usage.cacheWrite ?? 0;
+      return usage.cacheWrite ?? usage.meters?.cacheWrite ?? usage.meters?.cache_write ?? 0;
+    case "cache_write":
+      return usage.meters?.cache_write ?? usage.cacheWrite ?? usage.meters?.cacheWrite ?? 0;
     case "reasoning":
-      return usage.reasoning ?? 0;
+      return usage.reasoning ?? usage.meters?.reasoning ?? 0;
     default:
       return usage.meters?.[chargeKey] ?? 0;
   }
+}
+
+function getTotalCacheReadUsage(usage: UsageInput): number {
+  // Avoid double-counting when both `usage.cacheRead` and `usage.meters.cache_read` / `cacheRead` are supplied
+  let total = usage.cacheRead ?? usage.meters?.cache_read ?? usage.meters?.cacheRead ?? 0;
+  if (usage.meters) {
+    for (const [k, v] of Object.entries(usage.meters)) {
+      if (k.startsWith("cache_read_") && typeof v === "number") {
+        total += v;
+      }
+    }
+  }
+  return total;
+}
+
+function getTotalCacheWriteUsage(usage: UsageInput): number {
+  // Avoid double-counting `usage.cacheWrite` and `usage.meters.cache_write` / `cacheWrite`,
+  // while summing distinct TTL meters (`cache_write_5m`, `cache_write_1h`, etc.).
+  let total = usage.cacheWrite ?? usage.meters?.cache_write ?? usage.meters?.cacheWrite ?? 0;
+  if (usage.meters) {
+    for (const [k, v] of Object.entries(usage.meters)) {
+      if (k.startsWith("cache_write_") && typeof v === "number") {
+        total += v;
+      }
+    }
+  }
+  return total;
 }
 
 function computeVolumeBasisQuantity(rule: VolumeRule, usage: UsageInput): number {
@@ -689,7 +828,9 @@ function computeVolumeBasisQuantity(rule: VolumeRule, usage: UsageInput): number
   let addedCacheWrite = false;
   if (b.includes("input_plus_cache")) {
     base =
-      (usage.freshInput ?? usage.input ?? 0) + (usage.cacheRead ?? 0) + (usage.cacheWrite ?? 0);
+      (usage.freshInput ?? usage.input ?? usage.meters?.fresh_input ?? usage.meters?.input ?? 0) +
+      getTotalCacheReadUsage(usage) +
+      getTotalCacheWriteUsage(usage);
     addedCacheRead = true;
     addedCacheWrite = true;
   } else if (
@@ -700,31 +841,196 @@ function computeVolumeBasisQuantity(rule: VolumeRule, usage: UsageInput): number
     b === "freshinput" ||
     b === "fresh_input"
   ) {
-    base = usage.freshInput ?? usage.input ?? 0;
+    base = usage.freshInput ?? usage.input ?? usage.meters?.fresh_input ?? usage.meters?.input ?? 0;
   } else if (b === "output" || b === "output_tokens" || b === "request.output_tokens") {
-    base = usage.output ?? 0;
+    base = usage.output ?? usage.meters?.output ?? 0;
   } else if (b === "total_tokens" || b === "request.total_tokens") {
-    base = (usage.input ?? usage.freshInput ?? 0) + (usage.output ?? 0);
+    base =
+      (usage.input ?? usage.freshInput ?? usage.meters?.input ?? 0) +
+      (usage.output ?? usage.meters?.output ?? 0);
   } else {
     base = usage.meters?.[rule.basis] ?? usage.input ?? usage.freshInput ?? 0;
   }
 
   // Cache-inclusive threshold (Spec §6.5, e.g. Anthropic Haiku 5.5 100k threshold)
   if (rule.includesCacheRead && !addedCacheRead) {
-    base += usage.cacheRead ?? 0;
+    base += getTotalCacheReadUsage(usage);
   }
   if (rule.includesCacheWrite && !addedCacheWrite) {
-    base += usage.cacheWrite ?? 0;
+    base += getTotalCacheWriteUsage(usage);
   }
   return base;
 }
 
+function isCacheMeterKey(key: string): boolean {
+  const k = key.trim().toLowerCase();
+  return (
+    k === "cache_read" ||
+    k === "cacheread" ||
+    k === "cache_write" ||
+    k === "cachewrite" ||
+    k === "cache_storage" ||
+    k === "cachestorage" ||
+    k.startsWith("cache_read_") ||
+    k.startsWith("cacheread_") ||
+    k.startsWith("cache_write_") ||
+    k.startsWith("cachewrite_")
+  );
+}
+
+function hasPositiveCacheUsage(usage: UsageInput): boolean {
+  if ((usage.cacheRead ?? 0) > 0 || (usage.cacheWrite ?? 0) > 0) {
+    return true;
+  }
+  if (usage.meters) {
+    for (const [k, v] of Object.entries(usage.meters)) {
+      if (isCacheMeterKey(k) && typeof v === "number" && v > 0) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function isCacheDiscountRule(ruleId: string, rule: PricingRule): boolean {
+  if (rule.kind !== "service_tier" && rule.kind !== "promotion") {
+    return false;
+  }
+  const idLower = ruleId.toLowerCase();
+  if (idLower === "context_cache" || idLower.includes("cache")) {
+    return true;
+  }
+  if (rule.kind === "service_tier" && rule.tier.toLowerCase().includes("cache")) {
+    return true;
+  }
+  if (
+    "affects" in rule &&
+    rule.affects.length > 0 &&
+    rule.affects.every((ck) => isCacheMeterKey(ck))
+  ) {
+    return true;
+  }
+  return false;
+}
+
+function parseEffectiveBoundaryMs(raw: string): number | undefined {
+  const p = parseFlexibleTimestamp(raw);
+  if (!p) {
+    return undefined;
+  }
+  return p.instantMs ?? Date.UTC(p.year, (p.month ?? 1) - 1, p.day ?? 1, 0, 0, 0, 0);
+}
+
+function getEvalTimestampRangeMs(raw: string): { startMs: number; endMs: number } | undefined {
+  const p = parseFlexibleTimestamp(raw);
+  if (!p) {
+    return undefined;
+  }
+  if (p.precision === "datetime" && p.instantMs !== undefined) {
+    return { startMs: p.instantMs, endMs: p.instantMs };
+  }
+  if (p.precision === "date" && p.month !== undefined && p.day !== undefined) {
+    return {
+      startMs: Date.UTC(p.year, p.month - 1, p.day, 0, 0, 0, 0),
+      endMs: Date.UTC(p.year, p.month - 1, p.day, 23, 59, 59, 999),
+    };
+  }
+  if (p.precision === "year_month" && p.month !== undefined) {
+    const startMs = Date.UTC(p.year, p.month - 1, 1, 0, 0, 0, 0);
+    const nextMonthStart = Date.UTC(p.year, p.month, 1, 0, 0, 0, 0);
+    return { startMs, endMs: nextMonthStart - 1 };
+  }
+  const startMs = Date.UTC(p.year, 0, 1, 0, 0, 0, 0);
+  const nextYearStart = Date.UTC(p.year + 1, 0, 1, 0, 0, 0, 0);
+  return { startMs, endMs: nextYearStart - 1 };
+}
+
+function checkTariffEffectiveWindow(
+  tariff: Tariff,
+  currency: string,
+  evalRange: { startMs: number; endMs: number },
+): "applicable" | "outside" | "indeterminate" {
+  const term = tariff.quotes[currency]?.term ?? tariff.term;
+  if (!term || (term.effectiveFrom === undefined && term.effectiveUntil === undefined)) {
+    return "applicable";
+  }
+
+  let fromMs = Number.NEGATIVE_INFINITY;
+  if (term.effectiveFrom !== undefined) {
+    const parsed = parseEffectiveBoundaryMs(term.effectiveFrom);
+    if (parsed === undefined) {
+      return "indeterminate";
+    }
+    fromMs = parsed;
+  }
+
+  let untilMs = Number.POSITIVE_INFINITY;
+  if (term.effectiveUntil !== undefined) {
+    const parsed = parseEffectiveBoundaryMs(term.effectiveUntil);
+    if (parsed === undefined) {
+      return "indeterminate";
+    }
+    untilMs = parsed;
+  }
+
+  // Half-open [fromMs, untilMs)
+  if (evalRange.endMs < fromMs || evalRange.startMs >= untilMs) {
+    return "outside";
+  }
+  if (evalRange.startMs >= fromMs && evalRange.endMs < untilMs) {
+    return "applicable";
+  }
+  return "indeterminate";
+}
+
+function resolveDenominatorFromChain(
+  chargeKey: string,
+  explicitDenom: string | undefined,
+  unitChain: ReadonlyArray<string | undefined>,
+): { denominator?: InstanceType<typeof Dec>; error?: string } {
+  if (explicitDenom !== undefined) {
+    const d = parsePositiveDecimal(explicitDenom);
+    if (!d) {
+      return { error: `invalid_denominator:${chargeKey}:${explicitDenom}` };
+    }
+    return { denominator: d };
+  }
+  const unit = unitChain.find((u) => u !== undefined && u.trim().length > 0);
+  if (!unit) {
+    return { error: `missing_unit_for_charge:${chargeKey}` };
+  }
+  const d = getUnitDenominator(unit);
+  if (!d) {
+    return { error: `unsupported_unit:${unit}` };
+  }
+  return { denominator: d };
+}
+
+interface ExtractedBaseCharge {
+  price?: InstanceType<typeof Dec>;
+  denominator?: InstanceType<typeof Dec>;
+  status?: string;
+  error?: string;
+  explicitInvalidDenominator?: boolean;
+}
+
 function extractBaseChargePrice(
+  tariff: Tariff,
   quote: Quote,
   chargeKey: string,
   rateTableName?: string,
-): { price?: InstanceType<typeof Dec>; denominator: InstanceType<typeof Dec>; status?: string } {
-  const defaultDenom = getUnitDenominator(quote.unit);
+): ExtractedBaseCharge {
+  const spec = quote.charges?.[chargeKey];
+  const specObj = typeof spec === "object" && spec !== null ? spec : undefined;
+
+  // Exact precedence: charge.denominator → charge.unit → quote.unit → tariff.unit (P0-01)
+  const denomRes = resolveDenominatorFromChain(chargeKey, specObj?.denominator, [
+    specObj?.unit,
+    quote.unit,
+    tariff.unit,
+  ]);
+  const explicitInvalidDenominator =
+    specObj?.denominator !== undefined && denomRes.denominator === undefined;
 
   if (rateTableName) {
     const tbl =
@@ -734,55 +1040,362 @@ function extractBaseChargePrice(
           ? quote.offPeak
           : quote.rateTables?.[rateTableName];
     if (tbl && Object.hasOwn(tbl, chargeKey)) {
-      return { price: new Dec(tbl[chargeKey]!), denominator: defaultDenom };
+      const priceDec = parseNonNegativeDecimal(tbl[chargeKey]!);
+      if (!priceDec) {
+        return { error: `invalid_price:${chargeKey}`, explicitInvalidDenominator };
+      }
+      return {
+        price: priceDec,
+        denominator: denomRes.denominator,
+        error: denomRes.error,
+        explicitInvalidDenominator,
+      };
     }
   }
 
-  const spec = quote.charges?.[chargeKey];
   if (spec === undefined) {
-    return { denominator: defaultDenom };
+    return { denominator: denomRes.denominator, error: denomRes.error };
   }
   if (typeof spec === "string") {
-    return { price: new Dec(spec), denominator: defaultDenom };
+    const priceDec = parseNonNegativeDecimal(spec);
+    if (!priceDec) {
+      return { error: `invalid_price:${chargeKey}` };
+    }
+    return {
+      price: priceDec,
+      denominator: denomRes.denominator,
+      error: denomRes.error,
+    };
   }
-  const denom = spec.denominator
-    ? new Dec(spec.denominator)
-    : spec.unit
-      ? getUnitDenominator(spec.unit)
-      : defaultDenom;
+
   if (spec.status === "free" || spec.status === "included") {
-    return { price: new Dec(0), denominator: denom, status: spec.status };
+    return {
+      price: new Dec(0),
+      denominator: denomRes.denominator ?? new Dec(1),
+      status: spec.status,
+      error: explicitInvalidDenominator ? denomRes.error : undefined,
+      explicitInvalidDenominator,
+    };
   }
   if (spec.price !== undefined) {
-    return { price: new Dec(spec.price), denominator: denom, status: spec.status };
+    const priceDec = parseNonNegativeDecimal(spec.price);
+    if (!priceDec) {
+      return {
+        error: `invalid_price:${chargeKey}`,
+        status: spec.status,
+        explicitInvalidDenominator,
+      };
+    }
+    return {
+      price: priceDec,
+      denominator: denomRes.denominator,
+      status: spec.status,
+      error: denomRes.error,
+      explicitInvalidDenominator,
+    };
   }
-  return { denominator: denom, status: spec.status };
+  return {
+    denominator: denomRes.denominator,
+    status: spec.status,
+    error: explicitInvalidDenominator ? denomRes.error : undefined,
+    explicitInvalidDenominator,
+  };
+}
+
+function resolveBandDenominator(
+  tariff: Tariff,
+  quote: Quote,
+  rule: VolumeRule,
+  band: NormalizedBand,
+  chargeKey: string,
+): { denominator?: InstanceType<typeof Dec>; error?: string } {
+  // Band/rule unit override -> charge.denominator -> charge.unit -> quote.unit -> tariff.unit
+  if (band.unit) {
+    const d = getUnitDenominator(band.unit);
+    return d ? { denominator: d } : { error: `unsupported_unit:${band.unit}` };
+  }
+  if (rule.unit) {
+    const d = getUnitDenominator(rule.unit);
+    return d ? { denominator: d } : { error: `unsupported_unit:${rule.unit}` };
+  }
+  const spec = quote.charges?.[chargeKey];
+  const specObj = typeof spec === "object" && spec !== null ? spec : undefined;
+  return resolveDenominatorFromChain(chargeKey, specObj?.denominator, [
+    specObj?.unit,
+    quote.unit,
+    tariff.unit,
+  ]);
+}
+
+interface GraduatedSlice {
+  count: number;
+  rate: InstanceType<typeof Dec>;
+  denominator: InstanceType<typeof Dec>;
+}
+
+function applyModifierPipeline(
+  basePrice: InstanceType<typeof Dec> | undefined,
+  baseDenom: InstanceType<typeof Dec> | undefined,
+  orderedIds: ReadonlyArray<string>,
+  stackBasis: "previous_result" | "base_price",
+  chargeKey: string,
+  tariff: Tariff,
+  quote: Quote,
+  rules: Record<string, PricingRule>,
+): {
+  price?: InstanceType<typeof Dec>;
+  denominator?: InstanceType<typeof Dec>;
+  appliedIds: string[];
+  error?: string;
+} {
+  const originalPrice = basePrice;
+  let currentPrice = basePrice;
+  let currentDenom = baseDenom;
+  const appliedIds: string[] = [];
+
+  for (const rId of orderedIds) {
+    const rule = rules[rId]!;
+    if (rule.kind === "volume" || rule.kind === "schedule") {
+      continue;
+    }
+    if (rule.effect === "unknown") {
+      return { appliedIds, error: `rule_unknown:${rId}` };
+    }
+    if (rule.effect === "free" || rule.effect === "included") {
+      currentPrice = new Dec(0);
+      currentDenom = currentDenom ?? new Dec(1);
+    } else if (rule.effect === "select_table" && rule.rateTable) {
+      const tbl = quote.rateTables?.[rule.rateTable];
+      if (tbl && Object.hasOwn(tbl, chargeKey)) {
+        const nextPrice = parseNonNegativeDecimal(tbl[chargeKey]!);
+        if (!nextPrice) {
+          return { appliedIds, error: `invalid_price:${chargeKey}` };
+        }
+        currentPrice = nextPrice;
+      }
+    } else if (rule.effect === "absolute_replace" && rule.charges?.[chargeKey] !== undefined) {
+      const nextPrice = parseNonNegativeDecimal(rule.charges[chargeKey]!);
+      if (!nextPrice) {
+        return { appliedIds, error: `invalid_price:${chargeKey}` };
+      }
+      currentPrice = nextPrice;
+      if (rule.unit) {
+        const ruleDenom = getUnitDenominator(rule.unit);
+        if (!ruleDenom) {
+          return { appliedIds, error: `unsupported_unit:${rule.unit}` };
+        }
+        currentDenom = ruleDenom;
+      } else if (!currentDenom) {
+        const fallback = resolveDenominatorFromChain(chargeKey, undefined, [
+          quote.unit,
+          tariff.unit,
+        ]);
+        if (fallback.error) {
+          return { appliedIds, error: fallback.error };
+        }
+        currentDenom = fallback.denominator;
+      }
+    } else if (rule.effect === "multiplier" && rule.multiplier !== undefined) {
+      const mult = parseNonNegativeDecimal(rule.multiplier);
+      if (!mult) {
+        return { appliedIds, error: `invalid_multiplier:${rId}` };
+      }
+      if (
+        stackBasis === "base_price" &&
+        originalPrice !== undefined &&
+        currentPrice !== undefined
+      ) {
+        // Additive delta relative to base price: current + base * (mult - 1)
+        currentPrice = currentPrice.plus(originalPrice.times(mult.minus(1)));
+      } else if (currentPrice !== undefined) {
+        currentPrice = currentPrice.times(mult);
+      }
+    } else if (rule.effect === "surcharge" && rule.charges?.[chargeKey] !== undefined) {
+      const addend = parseNonNegativeDecimal(rule.charges[chargeKey]!);
+      if (!addend) {
+        return { appliedIds, error: `invalid_surcharge:${rId}` };
+      }
+      if (rule.unit) {
+        const ruleDenom = getUnitDenominator(rule.unit);
+        if (!ruleDenom) {
+          return { appliedIds, error: `unsupported_unit:${rule.unit}` };
+        }
+        if (currentDenom && !currentDenom.eq(ruleDenom)) {
+          currentPrice = (currentPrice ?? new Dec(0)).plus(
+            addend.times(currentDenom).div(ruleDenom),
+          );
+        } else {
+          currentDenom = currentDenom ?? ruleDenom;
+          currentPrice = (currentPrice ?? new Dec(0)).plus(addend);
+        }
+      } else {
+        currentPrice = (currentPrice ?? new Dec(0)).plus(addend);
+      }
+    }
+    appliedIds.push(rId);
+  }
+
+  return { price: currentPrice, denominator: currentDenom, appliedIds };
+}
+
+function filterByOptionalScope(
+  candidates: Tariff[],
+  requestedValue: string | undefined,
+  getter: (t: Tariff) => string | undefined,
+  caseInsensitive = false,
+): Tariff[] | null {
+  if (requestedValue === undefined) {
+    return candidates;
+  }
+  const needle = caseInsensitive ? requestedValue.toLowerCase() : requestedValue;
+  const exact = candidates.filter((t) => {
+    const val = getter(t);
+    if (val === undefined) {
+      return false;
+    }
+    return (caseInsensitive ? val.toLowerCase() : val) === needle;
+  });
+  if (exact.length > 0) {
+    return exact;
+  }
+  const unscoped = candidates.filter((t) => getter(t) === undefined);
+  if (unscoped.length > 0) {
+    return unscoped;
+  }
+  return null;
 }
 
 /**
- * Evaluate a single `Tariff` (or select from candidate `Tariff[]` across processing scopes)
+ * Evaluate a single `Tariff` (or select from candidate `Tariff[]` across commercial scopes & effective windows)
  * using exact `Decimal.js` arithmetic with ZERO FX conversion (Spec §6.1–§6.5, T15–T18).
  */
 export function evaluateTariff(
   tariffOrList: Tariff | readonly Tariff[],
   request: PriceEvaluationRequest,
 ): PriceEvaluationResult {
-  const candidates = Array.isArray(tariffOrList) ? [...tariffOrList] : [tariffOrList];
-
-  // Filter by accessRegion / market if provided
-  let filtered = candidates;
-  if (request.accessRegion) {
-    const regionMatched = filtered.filter(
-      (t) => !t.accessRegion || t.accessRegion === request.accessRegion,
-    );
-    if (regionMatched.length > 0) {
-      filtered = regionMatched;
-    }
+  const isCandidateList = Array.isArray(tariffOrList);
+  const candidates = isCandidateList ? [...tariffOrList] : [tariffOrList];
+  if (candidates.length === 0) {
+    return { status: "unknown", currency: request.currency, reason: "no_matching_tariff" };
   }
-  if (request.market) {
-    const marketMatched = filtered.filter((t) => !t.market || t.market === request.market);
-    if (marketMatched.length > 0) {
-      filtered = marketMatched;
+
+  if (
+    request.processingScope !== undefined &&
+    request.processingRegion !== undefined &&
+    request.processingScope !== request.processingRegion
+  ) {
+    return {
+      status: "error",
+      currency: request.currency,
+      reason: `conflicting_processing_scope:${request.processingScope}!=${request.processingRegion}`,
+    };
+  }
+  const requestedProcessingScope = request.processingScope ?? request.processingRegion;
+
+  // Step 0a: Strict native-currency isolation FIRST: ZERO FX conversion (T15)!
+  let filtered = candidates.filter((t) => Object.hasOwn(t.quotes, request.currency));
+  if (filtered.length === 0) {
+    return {
+      status: "unknown",
+      currency: request.currency,
+      reason: `currency_not_quoted:${request.currency}`,
+    };
+  }
+
+  // Step 0b: Strict commercial scope filtering — NEVER fall back to unfiltered candidates when empty (P1-08)!
+  const marketFiltered = filterByOptionalScope(filtered, request.market, (t) => t.market, true);
+  if (marketFiltered === null) {
+    return {
+      status: "unknown",
+      currency: request.currency,
+      reason: `market_mismatch:${request.market}`,
+    };
+  }
+  filtered = marketFiltered;
+
+  const regionFiltered = filterByOptionalScope(
+    filtered,
+    request.accessRegion,
+    (t) => t.accessRegion,
+  );
+  if (regionFiltered === null) {
+    return {
+      status: "unknown",
+      currency: request.currency,
+      reason: `access_region_mismatch:${request.accessRegion}`,
+    };
+  }
+  filtered = regionFiltered;
+
+  const billingFiltered = filterByOptionalScope(
+    filtered,
+    request.billingEntity,
+    (t) => t.billingEntity,
+  );
+  if (billingFiltered === null) {
+    return {
+      status: "unknown",
+      currency: request.currency,
+      reason: `billing_entity_mismatch:${request.billingEntity}`,
+    };
+  }
+  filtered = billingFiltered;
+
+  const accountTierFiltered = filterByOptionalScope(
+    filtered,
+    request.accountTier,
+    (t) => t.accountTier,
+  );
+  if (accountTierFiltered === null) {
+    return {
+      status: "unknown",
+      currency: request.currency,
+      reason: `account_tier_mismatch:${request.accountTier}`,
+    };
+  }
+  filtered = accountTierFiltered;
+
+  const serviceModeFiltered = filterByOptionalScope(
+    filtered,
+    request.serviceMode,
+    (t) => t.serviceMode,
+  );
+  if (serviceModeFiltered === null) {
+    return {
+      status: "unknown",
+      currency: request.currency,
+      reason: `service_mode_mismatch:${request.serviceMode}`,
+    };
+  }
+  filtered = serviceModeFiltered;
+
+  if (request.channel !== undefined) {
+    const channelMatched: Tariff[] = [];
+    let indeterminateChannelCount = 0;
+    for (const t of filtered) {
+      const svc = t.service ? request.services?.get(t.service) : undefined;
+      if (!svc) {
+        indeterminateChannelCount++;
+        continue;
+      }
+      if (matchesChannel(svc.channel, request.channel)) {
+        channelMatched.push(t);
+      }
+    }
+    if (channelMatched.length > 0) {
+      filtered = channelMatched;
+    } else if (indeterminateChannelCount > 0) {
+      return {
+        status: "undecided",
+        currency: request.currency,
+        reason: "missing_service_for_channel_filter",
+      };
+    } else {
+      return {
+        status: "unknown",
+        currency: request.currency,
+        reason: "channel_mismatch",
+      };
     }
   }
 
@@ -791,20 +1404,84 @@ export function evaluateTariff(
     filtered.map((t) => t.processingScope).filter((s): s is string => Boolean(s)),
   );
   if (distinctScopes.size > 0) {
-    if (!request.processingScope) {
+    if (!requestedProcessingScope) {
       return {
         status: "undecided",
         currency: request.currency,
         reason: `missing_processing_scope: available scopes [${[...distinctScopes].join(", ")}]`,
       };
     }
-    filtered = filtered.filter((t) => t.processingScope === request.processingScope);
+    filtered = filtered.filter((t) => t.processingScope === requestedProcessingScope);
     if (filtered.length === 0) {
       return {
         status: "unknown",
         currency: request.currency,
-        reason: `processing_scope_not_found:${request.processingScope}`,
+        reason: `processing_scope_not_found:${requestedProcessingScope}`,
       };
+    }
+  }
+
+  // Step 0c: Effective term window `[effectiveFrom, effectiveUntil)` filtering (P1-08)
+  // Applied whenever selecting among a candidate array OR when an explicit `asOf` date/timestamp is provided.
+  if (isCandidateList || request.asOf !== undefined) {
+    const hasWindowedCandidate = filtered.some((t) => {
+      const term = t.quotes[request.currency]?.term ?? t.term;
+      return term?.effectiveFrom !== undefined || term?.effectiveUntil !== undefined;
+    });
+    if (hasWindowedCandidate) {
+      const evalTs = request.asOf ?? request.timestamp;
+      if (!evalTs) {
+        return {
+          status: "undecided",
+          currency: request.currency,
+          reason: "missing_timestamp_for_effective_window",
+        };
+      }
+      const evalRange = getEvalTimestampRangeMs(evalTs);
+      if (!evalRange) {
+        return {
+          status: "undecided",
+          currency: request.currency,
+          reason: `invalid_timestamp:${evalTs}`,
+        };
+      }
+      const applicable: Tariff[] = [];
+      const indeterminate: Tariff[] = [];
+      for (const t of filtered) {
+        const res = checkTariffEffectiveWindow(t, request.currency, evalRange);
+        if (res === "applicable") {
+          applicable.push(t);
+        } else if (res === "indeterminate") {
+          indeterminate.push(t);
+        }
+      }
+      if (indeterminate.length > 0) {
+        return {
+          status: "undecided",
+          currency: request.currency,
+          reason: `indeterminate_effective_window:${evalTs}`,
+        };
+      }
+      if (applicable.length === 0) {
+        return {
+          status: "unknown",
+          currency: request.currency,
+          reason: `outside_effective_window:${evalTs}`,
+        };
+      }
+      filtered = applicable;
+    }
+  }
+
+  // Narrow by serviceTier support if multiple candidates remain and serviceTier differentiates them
+  if (filtered.length > 1 && request.serviceTier) {
+    const tierMatched = filtered.filter((t) =>
+      (Object.values(t.quotes[request.currency]?.rules ?? {}) as PricingRule[]).some(
+        (r) => r.kind === "service_tier" && r.tier === request.serviceTier,
+      ),
+    );
+    if (tierMatched.length > 0 && tierMatched.length < filtered.length) {
+      filtered = tierMatched;
     }
   }
 
@@ -812,6 +1489,48 @@ export function evaluateTariff(
     return { status: "unknown", currency: request.currency, reason: "no_matching_tariff" };
   }
   if (filtered.length > 1) {
+    const missingScopeChecks: Array<{
+      name: string;
+      requested: string | undefined;
+      values: Set<string>;
+    }> = [
+      {
+        name: "market",
+        requested: request.market,
+        values: new Set(filtered.map((t) => t.market).filter((v): v is string => Boolean(v))),
+      },
+      {
+        name: "access_region",
+        requested: request.accessRegion,
+        values: new Set(filtered.map((t) => t.accessRegion).filter((v): v is string => Boolean(v))),
+      },
+      {
+        name: "billing_entity",
+        requested: request.billingEntity,
+        values: new Set(
+          filtered.map((t) => t.billingEntity).filter((v): v is string => Boolean(v)),
+        ),
+      },
+      {
+        name: "account_tier",
+        requested: request.accountTier,
+        values: new Set(filtered.map((t) => t.accountTier).filter((v): v is string => Boolean(v))),
+      },
+      {
+        name: "service_mode",
+        requested: request.serviceMode,
+        values: new Set(filtered.map((t) => t.serviceMode).filter((v): v is string => Boolean(v))),
+      },
+    ];
+    for (const check of missingScopeChecks) {
+      if (check.requested === undefined && check.values.size > 1) {
+        return {
+          status: "undecided",
+          currency: request.currency,
+          reason: `missing_${check.name}: available values [${[...check.values].join(", ")}]`,
+        };
+      }
+    }
     return {
       status: "undecided",
       currency: request.currency,
@@ -820,15 +1539,7 @@ export function evaluateTariff(
   }
 
   const tariff = filtered[0]!;
-  // Strict native-currency isolation: ZERO FX conversion (T15)!
-  const quote = tariff.quotes[request.currency];
-  if (!quote) {
-    return {
-      status: "unknown",
-      currency: request.currency,
-      reason: `currency_not_quoted:${request.currency}`,
-    };
-  }
+  const quote = tariff.quotes[request.currency]!;
 
   if (quote.pricingStatus === "inquiry_only") {
     return { status: "undecided", currency: request.currency, reason: "inquiry_only" };
@@ -843,6 +1554,7 @@ export function evaluateTariff(
     ...(quote.combinations ?? []),
   ];
   const calendars = request.calendars ?? new Map<string, Calendar>();
+  const requestUsesCache = hasPositiveCacheUsage(request.usage);
 
   // Step 1: Identify active rules
   const activeRuleIds = new Set<string>();
@@ -852,7 +1564,8 @@ export function evaluateTariff(
       activeRuleIds.add(rId);
     }
   }
-  // Automatically activate volume and schedule rules (and matching service_tier / region_adjustment rules)
+  // Automatically activate volume, schedule, matching service_tier / region_adjustment,
+  // and cache-discount rules when request usage carries positive cache meters (P1-11).
   for (const [rId, rule] of Object.entries(rules)) {
     if (rule.kind === "volume" || rule.kind === "schedule") {
       activeRuleIds.add(rId);
@@ -864,8 +1577,10 @@ export function evaluateTariff(
       activeRuleIds.add(rId);
     } else if (
       rule.kind === "region_adjustment" &&
-      (request.processingScope === rule.region || request.accessRegion === rule.region)
+      (requestedProcessingScope === rule.region || request.accessRegion === rule.region)
     ) {
+      activeRuleIds.add(rId);
+    } else if (requestUsesCache && isCacheDiscountRule(rId, rule)) {
       activeRuleIds.add(rId);
     }
   }
@@ -932,12 +1647,13 @@ export function evaluateTariff(
     appliedRules.push(rId);
   }
 
-  // Step 4: Determine base charge costs & evaluate volume rules (`whole_request` vs `graduated`)
-  const breakdownDec = new Map<string, InstanceType<typeof Dec>>();
+  // Step 4: Determine base charge rates & evaluate volume rules (`whole_request` vs `graduated`)
+  const graduatedSlices = new Map<string, GraduatedSlice[]>();
   const chargeUnitPrices = new Map<
     string,
     { price: InstanceType<typeof Dec>; denominator: InstanceType<typeof Dec> }
   >();
+  const chargeErrors = new Map<string, string>();
   let matchedBandName: string | undefined;
 
   // Populate base rates for all standard charges present in usage or rate table
@@ -956,9 +1672,18 @@ export function evaluateTariff(
   ]);
 
   for (const ck of candidateChargeKeys) {
-    const base = extractBaseChargePrice(quote, ck, selectedRateTable);
+    const base = extractBaseChargePrice(tariff, quote, ck, selectedRateTable);
+    if (base.explicitInvalidDenominator && base.error) {
+      return { status: "undecided", currency: request.currency, reason: base.error };
+    }
     if (base.price !== undefined) {
-      chargeUnitPrices.set(ck, { price: base.price, denominator: base.denominator });
+      if (base.denominator !== undefined) {
+        chargeUnitPrices.set(ck, { price: base.price, denominator: base.denominator });
+      } else if (base.error) {
+        chargeErrors.set(ck, base.error);
+      }
+    } else if (base.error && !base.status) {
+      chargeErrors.set(ck, base.error);
     }
   }
 
@@ -969,10 +1694,33 @@ export function evaluateTariff(
       continue;
     }
     const basisQty = computeVolumeBasisQuantity(rule, request.usage);
+    if (!Number.isFinite(basisQty) || basisQty < 0) {
+      return {
+        status: "undecided",
+        currency: request.currency,
+        reason: `invalid_basis:${basisQty}`,
+      };
+    }
     const normBands = (Object.entries(rule.bands) as Array<[string, VolumeBand]>)
       .map(([k, b]) => normalizeBand(k, b))
-      .sort((a, b) => a.lower - b.lower);
-    const ruleDenom = getUnitDenominator(rule.unit ?? quote.unit ?? tariff.unit);
+      .sort((a, b) => {
+        const aMin = a.lowerInclusive ? a.lower : a.lower + 1;
+        const bMin = b.lowerInclusive ? b.lower : b.lower + 1;
+        if (aMin !== bMin) {
+          return aMin - bMin;
+        }
+        const aMax = Number.isFinite(a.upper)
+          ? a.upperInclusive
+            ? a.upper
+            : a.upper - 1
+          : Number.POSITIVE_INFINITY;
+        const bMax = Number.isFinite(b.upper)
+          ? b.upperInclusive
+            ? b.upper
+            : b.upper - 1
+          : Number.POSITIVE_INFINITY;
+        return aMax - bMax;
+      });
 
     if (rule.mode === "whole_request") {
       const matched = normBands.find((b) => matchesBand(basisQty, b));
@@ -984,27 +1732,33 @@ export function evaluateTariff(
         };
       }
       matchedBandName = matched.key;
-      const bandDenom = matched.unit ? getUnitDenominator(matched.unit) : ruleDenom;
       for (const ck of rule.affects) {
         const rateStr = matched.rates[ck];
         if (rateStr !== undefined) {
-          chargeUnitPrices.set(ck, { price: new Dec(rateStr), denominator: bandDenom });
+          const priceDec = parseNonNegativeDecimal(rateStr);
+          if (!priceDec) {
+            return {
+              status: "undecided",
+              currency: request.currency,
+              reason: `invalid_band_rate:${ck}:${matched.key}`,
+            };
+          }
+          const bandDenomRes = resolveBandDenominator(tariff, quote, rule, matched, ck);
+          if (bandDenomRes.error || !bandDenomRes.denominator) {
+            return {
+              status: "undecided",
+              currency: request.currency,
+              reason: bandDenomRes.error ?? `missing_unit_for_charge:${ck}`,
+            };
+          }
+          chargeUnitPrices.set(ck, { price: priceDec, denominator: bandDenomRes.denominator });
+          chargeErrors.delete(ck);
         }
       }
       appliedRules.push(rId);
     } else {
-      // Graduated (marginal) tier slicing across bands!
-      // Verify basisQty falls within at least the max covered upper bound
-      const maxUpper = normBands.reduce(
-        (acc, b) => Math.max(acc, b.upper),
-        Number.NEGATIVE_INFINITY,
-      );
-      const minBand = normBands[0];
-      if (
-        !minBand ||
-        basisQty > maxUpper ||
-        (!matchesBand(basisQty, minBand) && basisQty < minBand.lower)
-      ) {
+      // Graduated (marginal) tier slicing across bands with strict completeness verification (P1-09)!
+      if (normBands.length === 0 || !normBands.some((b) => matchesBand(basisQty, b))) {
         return {
           status: "undecided",
           currency: request.currency,
@@ -1013,11 +1767,19 @@ export function evaluateTariff(
       }
       for (const ck of rule.affects) {
         const qty = getUsageQuantityForCharge(request.usage, ck);
+        if (!Number.isFinite(qty) || qty < 0) {
+          return {
+            status: "undecided",
+            currency: request.currency,
+            reason: `invalid_usage:${ck}:${qty}`,
+          };
+        }
         if (qty <= 0) {
-          breakdownDec.set(ck, new Dec(0));
+          graduatedSlices.set(ck, []);
           continue;
         }
-        let cost = new Dec(0);
+        let nextUnit = 1;
+        const slices: GraduatedSlice[] = [];
         for (const band of normBands) {
           const minInt = band.lowerInclusive ? band.lower : band.lower + 1;
           const maxInt = Number.isFinite(band.upper)
@@ -1025,19 +1787,72 @@ export function evaluateTariff(
               ? band.upper
               : band.upper - 1
             : Number.POSITIVE_INFINITY;
-          if (qty < minInt) {
+          if (maxInt < minInt || maxInt < 1) {
+            continue;
+          }
+          if (minInt > qty) {
             break;
           }
           const sliceStart = Math.max(minInt, 1);
           const sliceEnd = Math.min(qty, maxInt);
-          const sliceCount = Math.max(0, sliceEnd - sliceStart + 1);
-          if (sliceCount > 0 && band.rates[ck] !== undefined) {
-            const bandDenom = band.unit ? getUnitDenominator(band.unit) : ruleDenom;
-            cost = cost.plus(new Dec(sliceCount).times(new Dec(band.rates[ck]!)).div(bandDenom));
+          if (sliceStart > nextUnit) {
+            return {
+              status: "undecided",
+              currency: request.currency,
+              reason: `graduated_band_gap:${ck}:${nextUnit}..${sliceStart - 1}`,
+            };
+          }
+          if (sliceStart < nextUnit) {
+            return {
+              status: "undecided",
+              currency: request.currency,
+              reason: `graduated_band_overlap:${ck}:${sliceStart}..${Math.min(sliceEnd, nextUnit - 1)}`,
+            };
+          }
+          const sliceCount = sliceEnd - sliceStart + 1;
+          if (sliceCount > 0) {
+            const rateStr = band.rates[ck];
+            if (rateStr === undefined) {
+              return {
+                status: "undecided",
+                currency: request.currency,
+                reason: `missing_graduated_rate:${ck}:${band.key}`,
+              };
+            }
+            const rateDec = parseNonNegativeDecimal(rateStr);
+            if (!rateDec) {
+              return {
+                status: "undecided",
+                currency: request.currency,
+                reason: `invalid_graduated_rate:${ck}:${band.key}`,
+              };
+            }
+            const bandDenomRes = resolveBandDenominator(tariff, quote, rule, band, ck);
+            if (bandDenomRes.error || !bandDenomRes.denominator) {
+              return {
+                status: "undecided",
+                currency: request.currency,
+                reason: bandDenomRes.error ?? `missing_unit_for_charge:${ck}`,
+              };
+            }
+            slices.push({
+              count: sliceCount,
+              rate: rateDec,
+              denominator: bandDenomRes.denominator,
+            });
             matchedBandName = band.key;
+            nextUnit = sliceEnd + 1;
           }
         }
-        breakdownDec.set(ck, cost);
+        if (nextUnit <= qty) {
+          return {
+            status: "undecided",
+            currency: request.currency,
+            reason: `graduated_band_gap:${ck}:${nextUnit}..${qty}`,
+          };
+        }
+        graduatedSlices.set(ck, slices);
+        chargeErrors.delete(ck);
       }
       appliedRules.push(rId);
     }
@@ -1081,9 +1896,8 @@ export function evaluateTariff(
     }
   }
 
-  // Apply single or stacked modifiers to unit prices
+  // Apply single or stacked modifiers to BOTH graduated marginal slices AND flat/whole-request unit prices (P1-09)
   for (const [ck, rIds] of modifierRulesByCharge.entries()) {
-    const baseEntry = chargeUnitPrices.get(ck);
     const stackPolicy =
       rIds.length >= 2
         ? combinations.find(
@@ -1096,86 +1910,167 @@ export function evaluateTariff(
 
     const orderedIds = stackPolicy ? stackPolicy.order.filter((id) => rIds.includes(id)) : rIds;
     const stackBasis = stackPolicy?.basis ?? "previous_result";
-    const originalPrice = baseEntry?.price;
-    let currentPrice = baseEntry?.price;
-    let currentDenom = baseEntry?.denominator ?? getUnitDenominator(quote.unit ?? tariff.unit);
 
-    for (const rId of orderedIds) {
-      const rule = rules[rId]!;
-      if (rule.kind === "volume" || rule.kind === "schedule") {
-        continue;
-      }
-      if (rule.effect === "unknown") {
-        return { status: "undecided", currency: request.currency, reason: `rule_unknown:${rId}` };
-      }
-      if (rule.effect === "free" || rule.effect === "included") {
-        currentPrice = new Dec(0);
-      } else if (rule.effect === "select_table" && rule.rateTable) {
-        const tbl = quote.rateTables?.[rule.rateTable];
-        if (tbl && Object.hasOwn(tbl, ck)) {
-          currentPrice = new Dec(tbl[ck]!);
+    const slices = graduatedSlices.get(ck);
+    if (slices !== undefined) {
+      const modifiedSlices: GraduatedSlice[] = [];
+      for (const slice of slices) {
+        const mod = applyModifierPipeline(
+          slice.rate,
+          slice.denominator,
+          orderedIds,
+          stackBasis,
+          ck,
+          tariff,
+          quote,
+          rules,
+        );
+        if (mod.error) {
+          return { status: "undecided", currency: request.currency, reason: mod.error };
         }
-      } else if (rule.effect === "absolute_replace" && rule.charges?.[ck] !== undefined) {
-        currentPrice = new Dec(rule.charges[ck]!);
-        if (rule.unit) {
-          currentDenom = getUnitDenominator(rule.unit);
+        if (mod.price === undefined || mod.denominator === undefined) {
+          return {
+            status: "undecided",
+            currency: request.currency,
+            reason: `missing_rate_for_charge:${ck}`,
+          };
         }
-      } else if (rule.effect === "multiplier" && rule.multiplier !== undefined) {
-        const mult = new Dec(rule.multiplier);
-        if (
-          stackBasis === "base_price" &&
-          originalPrice !== undefined &&
-          currentPrice !== undefined
-        ) {
-          // Additive delta relative to base price: current + base * (mult - 1)
-          currentPrice = currentPrice.plus(originalPrice.times(mult.minus(1)));
-        } else if (currentPrice !== undefined) {
-          currentPrice = currentPrice.times(mult);
-        }
-      } else if (rule.effect === "surcharge" && rule.charges?.[ck] !== undefined) {
-        const addend = new Dec(rule.charges[ck]!);
-        currentPrice = (currentPrice ?? new Dec(0)).plus(addend);
+        modifiedSlices.push({
+          count: slice.count,
+          rate: mod.price,
+          denominator: mod.denominator,
+        });
+        appliedRules.push(...mod.appliedIds);
       }
-      appliedRules.push(rId);
+      graduatedSlices.set(ck, modifiedSlices);
+      continue;
     }
 
-    if (currentPrice !== undefined) {
-      chargeUnitPrices.set(ck, { price: currentPrice, denominator: currentDenom });
+    const baseEntry = chargeUnitPrices.get(ck);
+    const mod = applyModifierPipeline(
+      baseEntry?.price,
+      baseEntry?.denominator,
+      orderedIds,
+      stackBasis,
+      ck,
+      tariff,
+      quote,
+      rules,
+    );
+    if (mod.error) {
+      return { status: "undecided", currency: request.currency, reason: mod.error };
+    }
+    appliedRules.push(...mod.appliedIds);
+    if (mod.price !== undefined) {
+      if (mod.denominator !== undefined) {
+        chargeUnitPrices.set(ck, { price: mod.price, denominator: mod.denominator });
+        chargeErrors.delete(ck);
+      } else {
+        const fallback = resolveDenominatorFromChain(ck, undefined, [quote.unit, tariff.unit]);
+        if (fallback.denominator) {
+          chargeUnitPrices.set(ck, { price: mod.price, denominator: fallback.denominator });
+          chargeErrors.delete(ck);
+        } else if (fallback.error) {
+          chargeErrors.set(ck, fallback.error);
+        }
+      }
     }
   }
 
-  // Step 6: Compute final per-charge and total costs in exact Decimal!
-  // Avoid double-charging alias keys `input` and `freshInput` when only one is priced.
+  // Step 6: Compute final per-charge and total costs in exact Decimal with strict finite guards (P1-10)!
+  // Avoid double-charging alias keys (`input`/`freshInput`, `cacheRead`/`cache_read`, `cacheWrite`/`cache_write`)
+  // when only one spelling is priced on the tariff.
   const hasExplicitFreshInputPrice =
-    chargeUnitPrices.has("freshInput") || breakdownDec.has("freshInput");
-  const hasExplicitInputPrice = chargeUnitPrices.has("input") || breakdownDec.has("input");
+    chargeUnitPrices.has("freshInput") || graduatedSlices.has("freshInput");
+  const hasExplicitInputPrice = chargeUnitPrices.has("input") || graduatedSlices.has("input");
+  const hasExplicitCacheReadPrice =
+    chargeUnitPrices.has("cacheRead") || graduatedSlices.has("cacheRead");
+  const hasExplicitCacheReadSnakePrice =
+    chargeUnitPrices.has("cache_read") || graduatedSlices.has("cache_read");
+  const hasExplicitCacheWritePrice =
+    chargeUnitPrices.has("cacheWrite") || graduatedSlices.has("cacheWrite");
+  const hasExplicitCacheWriteSnakePrice =
+    chargeUnitPrices.has("cache_write") || graduatedSlices.has("cache_write");
+
   const effectiveChargeKeys = new Set<string>([
     ...candidateChargeKeys,
     ...chargeUnitPrices.keys(),
-    ...breakdownDec.keys(),
+    ...graduatedSlices.keys(),
   ]);
   if (hasExplicitInputPrice && !hasExplicitFreshInputPrice) {
     effectiveChargeKeys.delete("freshInput");
   } else if (hasExplicitFreshInputPrice && !hasExplicitInputPrice) {
     effectiveChargeKeys.delete("input");
   }
+  if (hasExplicitCacheReadPrice && !hasExplicitCacheReadSnakePrice) {
+    effectiveChargeKeys.delete("cache_read");
+  } else if (hasExplicitCacheReadSnakePrice && !hasExplicitCacheReadPrice) {
+    effectiveChargeKeys.delete("cacheRead");
+  }
+  if (hasExplicitCacheWritePrice && !hasExplicitCacheWriteSnakePrice) {
+    effectiveChargeKeys.delete("cache_write");
+  } else if (hasExplicitCacheWriteSnakePrice && !hasExplicitCacheWritePrice) {
+    effectiveChargeKeys.delete("cacheWrite");
+  }
 
   let totalDec = new Dec(0);
   const breakdown: Record<string, string> = {};
 
   for (const ck of effectiveChargeKeys) {
-    if (breakdownDec.has(ck)) {
-      const c = breakdownDec.get(ck)!;
-      if (!c.isZero() || getUsageQuantityForCharge(request.usage, ck) > 0) {
+    const qty = getUsageQuantityForCharge(request.usage, ck);
+    if (!Number.isFinite(qty) || qty < 0) {
+      return {
+        status: "undecided",
+        currency: request.currency,
+        reason: `invalid_usage:${ck}:${qty}`,
+      };
+    }
+
+    const slices = graduatedSlices.get(ck);
+    if (slices !== undefined) {
+      let c = new Dec(0);
+      for (const slice of slices) {
+        if (!slice.denominator.isFinite() || !slice.denominator.gt(0)) {
+          return {
+            status: "undecided",
+            currency: request.currency,
+            reason: `invalid_denominator:${ck}:${slice.denominator.toString()}`,
+          };
+        }
+        const sliceCost = new Dec(slice.count).times(slice.rate).div(slice.denominator);
+        if (!sliceCost.isFinite()) {
+          return {
+            status: "undecided",
+            currency: request.currency,
+            reason: `non_finite_charge_cost:${ck}`,
+          };
+        }
+        c = c.plus(sliceCost);
+      }
+      if (!c.isFinite()) {
+        return {
+          status: "undecided",
+          currency: request.currency,
+          reason: `non_finite_charge_cost:${ck}`,
+        };
+      }
+      if (!c.isZero() || qty > 0) {
         breakdown[ck] = c.toFixed();
         totalDec = totalDec.plus(c);
       }
       continue;
     }
 
-    const qty = getUsageQuantityForCharge(request.usage, ck);
     if (qty <= 0) {
       continue;
+    }
+    const err = chargeErrors.get(ck);
+    if (err) {
+      return {
+        status: "undecided",
+        currency: request.currency,
+        reason: err,
+      };
     }
     const unitInfo = chargeUnitPrices.get(ck);
     if (!unitInfo) {
@@ -1185,9 +2080,31 @@ export function evaluateTariff(
         reason: `missing_rate_for_charge:${ck}`,
       };
     }
+    if (!unitInfo.denominator.isFinite() || !unitInfo.denominator.gt(0)) {
+      return {
+        status: "undecided",
+        currency: request.currency,
+        reason: `invalid_denominator:${ck}:${unitInfo.denominator.toString()}`,
+      };
+    }
     const cost = new Dec(qty).times(unitInfo.price).div(unitInfo.denominator);
+    if (!cost.isFinite()) {
+      return {
+        status: "undecided",
+        currency: request.currency,
+        reason: `non_finite_charge_cost:${ck}`,
+      };
+    }
     breakdown[ck] = cost.toFixed();
     totalDec = totalDec.plus(cost);
+  }
+
+  if (!totalDec.isFinite()) {
+    return {
+      status: "undecided",
+      currency: request.currency,
+      reason: "non_finite_total",
+    };
   }
 
   return {
@@ -1246,17 +2163,92 @@ function getTariffEndMs(t: Tariff, currency: string): { ms: number; raw: string 
   return { ms, raw };
 }
 
-function quotesHaveDifferentPrices(a: Quote, b: Quote): boolean {
-  const fingerprint = (q: Quote): string =>
-    JSON.stringify({
-      charges: q.charges,
-      peak: q.peak,
-      offPeak: q.offPeak,
-      rateTables: q.rateTables,
-      rules: q.rules,
-      pricingStatus: q.pricingStatus,
-    });
-  return fingerprint(a) !== fingerprint(b);
+function canonicalQuoteFingerprint(tariff: Tariff, quote: Quote): string {
+  const effectiveUnit = quote.unit ?? tariff.unit;
+  const effectiveUnitDenom = getUnitDenominator(effectiveUnit)?.toFixed();
+
+  const normalizedCharges: Record<string, unknown> = {};
+  if (quote.charges) {
+    for (const [ck, spec] of Object.entries(quote.charges)) {
+      if (typeof spec === "string") {
+        normalizedCharges[ck] = {
+          price: spec,
+          unit: effectiveUnit,
+          denominator: effectiveUnitDenom,
+        };
+      } else {
+        const { source: _s, note: _n, ...commercial } = spec;
+        const resolvedUnit = spec.unit ?? effectiveUnit;
+        const resolvedDenom = spec.denominator ?? getUnitDenominator(resolvedUnit)?.toFixed();
+        normalizedCharges[ck] = {
+          ...commercial,
+          unit: resolvedUnit,
+          denominator: resolvedDenom,
+        };
+      }
+    }
+  }
+
+  const normalizedRules: Record<string, unknown> = {};
+  if (quote.rules) {
+    for (const [rk, rule] of Object.entries(quote.rules)) {
+      const { source: _s, note: _n, ...rest } = rule as Record<string, unknown>;
+      const ruleUnit = typeof rest.unit === "string" ? rest.unit : effectiveUnit;
+      const ruleUnitDenom = getUnitDenominator(ruleUnit)?.toFixed();
+      if (rule.kind === "volume") {
+        const normalizedBands: Record<string, unknown> = {};
+        for (const [bk, band] of Object.entries(rule.bands)) {
+          const { note: _bn, ...bandRest } = band as Record<string, unknown>;
+          const bandUnit = typeof bandRest.unit === "string" ? bandRest.unit : ruleUnit;
+          normalizedBands[bk] = {
+            ...bandRest,
+            unit: bandUnit,
+            denominator: getUnitDenominator(bandUnit)?.toFixed(),
+          };
+        }
+        normalizedRules[rk] = {
+          ...rest,
+          unit: ruleUnit,
+          denominator: ruleUnitDenom,
+          bands: normalizedBands,
+        };
+      } else {
+        normalizedRules[rk] = {
+          ...rest,
+          ...(rest.unit !== undefined ? { unit: ruleUnit, denominator: ruleUnitDenom } : {}),
+        };
+      }
+    }
+  }
+
+  const combinedCombinations = [...(tariff.combinations ?? []), ...(quote.combinations ?? [])].map(
+    (c) => {
+      const { source: _s, note: _n, ...rest } = c as Record<string, unknown>;
+      return rest;
+    },
+  );
+
+  return canonicalizeJson({
+    unit: effectiveUnit,
+    unitDenominator: effectiveUnitDenom,
+    coverage: quote.coverage ?? tariff.coverage,
+    pricingStatus: quote.pricingStatus ?? "public",
+    charges: normalizedCharges,
+    peak: quote.peak,
+    offPeak: quote.offPeak,
+    rateTables: quote.rateTables,
+    rules: normalizedRules,
+    combinations: combinedCombinations,
+  });
+}
+
+function quotesHaveDifferentPrices(
+  tariffA: Tariff,
+  quoteA: Quote,
+  tariffB: Tariff,
+  quoteB: Quote,
+): boolean {
+  return canonicalQuoteFingerprint(tariffA, quoteA) !== canonicalQuoteFingerprint(tariffB, quoteB);
 }
 
 /**
@@ -1290,7 +2282,7 @@ export function detectPriceConflicts(
 
       const qa = a.data.quotes[currency]!;
       const qb = b.data.quotes[currency]!;
-      if (!quotesHaveDifferentPrices(qa, qb)) {
+      if (!quotesHaveDifferentPrices(a.data, qa, b.data, qb)) {
         continue;
       }
 
@@ -1350,15 +2342,203 @@ export function detectPriceConflicts(
   return conflicts;
 }
 
-/** Static validation across all tariffs and schedules in the catalog. */
-export function validatePricing(catalog: RegistryCatalog): RuleDiagnostic[] {
+const CALENDAR_EXPIRING_SOON_DAYS = 30;
+const MS_PER_DAY = 86_400_000;
+
+function parseIsoDateUtcMs(dateStr: string): number | undefined {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
+  if (!m) {
+    return undefined;
+  }
+  return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 0, 0, 0, 0);
+}
+
+function formatUtcIsoDate(utcMs: number): string {
+  const d = new Date(utcMs);
+  const y = String(d.getUTCFullYear()).padStart(4, "0");
+  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(d.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function diffIsoDays(fromDate: string, toDate: string): number | undefined {
+  const a = parseIsoDateUtcMs(fromDate);
+  const b = parseIsoDateUtcMs(toDate);
+  if (a === undefined || b === undefined) {
+    return undefined;
+  }
+  return Math.round((b - a) / MS_PER_DAY);
+}
+
+function addIsoDays(dateStr: string, days: number): string | undefined {
+  const base = parseIsoDateUtcMs(dateStr);
+  if (base === undefined) {
+    return undefined;
+  }
+  return formatUtcIsoDate(base + days * MS_PER_DAY);
+}
+
+function resolveAsOfLocalDate(asOfRaw: string, timeZone: string): string | undefined {
+  const parsed = parseFlexibleTimestamp(asOfRaw);
+  if (!parsed) {
+    return undefined;
+  }
+  if (parsed.precision === "datetime" && parsed.instantMs !== undefined) {
+    return getZonedDateTimeParts(parsed.instantMs, timeZone).localDate;
+  }
+  const y = String(parsed.year).padStart(4, "0");
+  const m = String(parsed.month ?? 1).padStart(2, "0");
+  const d = String(parsed.day ?? 1).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function getEffectiveTermBoundsMs(
+  tariff: Tariff,
+  currency: string,
+): { fromMs: number; untilMs: number; effectiveFromRaw?: string; effectiveUntilRaw?: string } {
+  const term = tariff.quotes[currency]?.term ?? tariff.term;
+  const fromMs =
+    term?.effectiveFrom !== undefined
+      ? (parseEffectiveBoundaryMs(term.effectiveFrom) ?? Number.NEGATIVE_INFINITY)
+      : Number.NEGATIVE_INFINITY;
+  const untilMs =
+    term?.effectiveUntil !== undefined
+      ? (parseEffectiveBoundaryMs(term.effectiveUntil) ?? Number.POSITIVE_INFINITY)
+      : Number.POSITIVE_INFINITY;
+  return {
+    fromMs,
+    untilMs,
+    effectiveFromRaw: term?.effectiveFrom,
+    effectiveUntilRaw: term?.effectiveUntil,
+  };
+}
+
+function hasActiveOfferBinding(catalog: RegistryCatalog, tariff: Tariff): boolean {
+  const svcId = tariff.service ? findServiceRecord(catalog, tariff.service)?.id : undefined;
+  const callIdSet = new Set(tariff.callIds ?? []);
+  for (const bRec of catalog.bindings.values()) {
+    const b = bRec.data;
+    if (b.status !== "active") {
+      continue;
+    }
+    const bSvcId = b.service ? findServiceRecord(catalog, b.service)?.id : bRec.parentId;
+    if (svcId && bSvcId && bSvcId !== svcId) {
+      continue;
+    }
+    if (callIdSet.has(b.callId)) {
+      return true;
+    }
+    if (b.offers?.some((o) => o === tariff.offer)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+interface ScheduledStreamEntry {
+  tariffId: string;
+  file: string;
+  raw: string;
+  tariff: Tariff;
+  currency: string;
+  quote: Quote;
+  bounds: {
+    fromMs: number;
+    untilMs: number;
+    effectiveFromRaw?: string;
+    effectiveUntilRaw?: string;
+  };
+  scheduleRules: Array<{ ruleKey: string; rule: ScheduleRule }>;
+}
+
+function streamCoversCalendarThrough(
+  streamEntries: ReadonlyArray<ScheduledStreamEntry>,
+  current: ScheduledStreamEntry,
+  ruleKey: string,
+  targetDate: string,
+  catalog: RegistryCatalog,
+): boolean {
+  // Walk contiguous successor tariffs in the same commercial stream starting at/before current.bounds.untilMs
+  let cursor = current;
+  const visited = new Set<string>([current.tariffId]);
+  while (Number.isFinite(cursor.bounds.untilMs)) {
+    const next = streamEntries.find(
+      (candidate) =>
+        !visited.has(candidate.tariffId) &&
+        candidate.bounds.fromMs <= cursor.bounds.untilMs &&
+        candidate.bounds.untilMs > cursor.bounds.untilMs,
+    );
+    if (!next) {
+      return false;
+    }
+    visited.add(next.tariffId);
+    const matchingSchedule =
+      next.scheduleRules.find((s) => s.ruleKey === ruleKey) ?? next.scheduleRules[0];
+    if (!matchingSchedule?.rule.calendar) {
+      return true;
+    }
+    const nextCal = catalog.calendars.get(matchingSchedule.rule.calendar)?.data;
+    if (!nextCal) {
+      return false;
+    }
+    if (nextCal.coveredThrough >= targetDate) {
+      return true;
+    }
+    // Check if the next tariff itself terminates inside its calendar and chains further
+    if (!Number.isFinite(next.bounds.untilMs)) {
+      return false;
+    }
+    const nextLastLocalDate = getZonedDateTimeParts(
+      next.bounds.untilMs - 1,
+      nextCal.timezone,
+    ).localDate;
+    if (nextLastLocalDate > nextCal.coveredThrough) {
+      return false;
+    }
+    cursor = next;
+  }
+  return false;
+}
+
+/** Static validation across all tariffs and schedules in the catalog (with optional `asOf` calendar-expiry checks, P1-05). */
+export function validatePricing(
+  catalog: RegistryCatalog,
+  options?: { asOf?: string },
+): RuleDiagnostic[] {
   const diagnostics: RuleDiagnostic[] = [];
+  const scheduledStreams = new Map<string, ScheduledStreamEntry[]>();
 
   for (const tariffRec of catalog.tariffs.values()) {
     const tariff = tariffRec.data;
+    const svcKey =
+      (tariff.service ? findServiceRecord(catalog, tariff.service)?.id : undefined) ??
+      tariffRec.parentId ??
+      "__global__";
 
     for (const [ccy, quote] of Object.entries(tariff.quotes)) {
       const effectiveCoverage = quote.coverage ?? tariff.coverage;
+
+      // Runtime defense-in-depth for strictly positive denominators (P1-10)
+      if (quote.charges) {
+        for (const [ck, spec] of Object.entries(quote.charges)) {
+          if (typeof spec === "object" && spec.denominator !== undefined) {
+            if (!parsePositiveDecimal(spec.denominator)) {
+              diagnostics.push(
+                makeDiagnostic({
+                  ruleId: "PRICE_INVALID_DENOMINATOR",
+                  severity: "error",
+                  file: tariffRec.file,
+                  raw: tariffRec.raw,
+                  pointer: encodeJsonPointer(["quotes", ccy, "charges", ck, "denominator"]),
+                  message: `Charge '${ck}' specifies non-positive or invalid denominator '${spec.denominator}'; denominator must be strictly > 0.`,
+                }),
+              );
+            }
+          }
+        }
+      }
+
+      const scheduleRules: Array<{ ruleKey: string; rule: ScheduleRule }> = [];
 
       if (quote.rules) {
         for (const [ruleKey, rule] of Object.entries(quote.rules)) {
@@ -1376,6 +2556,7 @@ export function validatePricing(catalog: RegistryCatalog): RuleDiagnostic[] {
               ),
             );
           } else if (rule.kind === "schedule") {
+            scheduleRules.push({ ruleKey, rule });
             if (!isValidIanaTimeZone(rule.timezone)) {
               diagnostics.push(
                 makeDiagnostic({
@@ -1404,7 +2585,32 @@ export function validatePricing(catalog: RegistryCatalog): RuleDiagnostic[] {
         }
       }
 
-      const combinedPolicies = [...(tariff.combinations ?? []), ...(quote.combinations ?? [])];
+      if (scheduleRules.some((s) => Boolean(s.rule.calendar))) {
+        const streamKey = [
+          svcKey,
+          tariff.offer,
+          tariff.target ?? "",
+          tariff.accessRegion ?? "",
+          tariff.processingScope ?? "",
+          tariff.market ?? "",
+          tariff.accountTier ?? "",
+          tariff.serviceMode ?? "",
+          ccy,
+        ].join("|");
+        const list = scheduledStreams.get(streamKey) ?? [];
+        list.push({
+          tariffId: tariffRec.id,
+          file: tariffRec.file,
+          raw: tariffRec.raw,
+          tariff,
+          currency: ccy,
+          quote,
+          bounds: getEffectiveTermBoundsMs(tariff, ccy),
+          scheduleRules,
+        });
+        scheduledStreams.set(streamKey, list);
+      }
+
       if (quote.combinations) {
         diagnostics.push(
           ...validateCombinations(
@@ -1415,7 +2621,8 @@ export function validatePricing(catalog: RegistryCatalog): RuleDiagnostic[] {
             encodeJsonPointer(["quotes", ccy, "combinations"]),
           ),
         );
-      } else if (combinedPolicies.length > 0 && tariff.combinations) {
+      }
+      if (tariff.combinations) {
         diagnostics.push(
           ...validateCombinations(
             quote.rules,
@@ -1425,6 +2632,153 @@ export function validatePricing(catalog: RegistryCatalog): RuleDiagnostic[] {
             "/combinations",
           ),
         );
+      }
+      if (quote.combinations && tariff.combinations) {
+        // Also catch cross-level exclusive vs stack contradictions between tariff and quote combinations
+        const combined = [...tariff.combinations, ...quote.combinations];
+        const singleLevelContradictions = new Set(
+          diagnostics
+            .filter((d) => d.ruleId === "PRICE_COMBINATION_CONTRADICTION")
+            .map((d) => d.message),
+        );
+        const crossDiagnostics = validateCombinations(
+          quote.rules,
+          combined,
+          tariffRec.file,
+          tariffRec.raw,
+          encodeJsonPointer(["quotes", ccy, "combinations"]),
+        ).filter(
+          (d) =>
+            d.ruleId === "PRICE_COMBINATION_CONTRADICTION" &&
+            !singleLevelContradictions.has(d.message),
+        );
+        diagnostics.push(...crossDiagnostics);
+      }
+    }
+  }
+
+  // P1-05: Calendar expiry & impending expiry audit when `options?.asOf` is provided
+  if (options?.asOf) {
+    const asOfRange = getEvalTimestampRangeMs(options.asOf);
+    if (asOfRange) {
+      for (const streamEntries of scheduledStreams.values()) {
+        const sorted = [...streamEntries].sort((a, b) => a.bounds.fromMs - b.bounds.fromMs);
+        const activeEntries = sorted.filter(
+          (e) => e.bounds.fromMs <= asOfRange.endMs && asOfRange.startMs < e.bounds.untilMs,
+        );
+
+        if (activeEntries.length > 0) {
+          for (const entry of activeEntries) {
+            for (const { ruleKey, rule } of entry.scheduleRules) {
+              if (!rule.calendar) {
+                continue;
+              }
+              const cal = catalog.calendars.get(rule.calendar)?.data;
+              if (!cal) {
+                continue; // Already reported as PRICE_MISSING_CALENDAR
+              }
+              const asOfLocalDate = resolveAsOfLocalDate(options.asOf, cal.timezone);
+              if (!asOfLocalDate) {
+                continue;
+              }
+              const rulePtr = encodeJsonPointer([
+                "quotes",
+                entry.currency,
+                "rules",
+                ruleKey,
+                "calendar",
+              ]);
+
+              if (asOfLocalDate < cal.coveredFrom || asOfLocalDate > cal.coveredThrough) {
+                diagnostics.push(
+                  makeDiagnostic({
+                    ruleId: "PRICING_CALENDAR_EXPIRED",
+                    severity: "error",
+                    file: entry.file,
+                    raw: entry.raw,
+                    pointer: rulePtr,
+                    message: `Schedule rule '${ruleKey}' references calendar '${rule.calendar}' (${cal.coveredFrom}..${cal.coveredThrough}), which does not cover ${asOfLocalDate}.`,
+                  }),
+                );
+                continue;
+              }
+
+              const daysRemaining = diffIsoDays(asOfLocalDate, cal.coveredThrough);
+              if (daysRemaining !== undefined && daysRemaining <= CALENDAR_EXPIRING_SOON_DAYS) {
+                const lookaheadDate = addIsoDays(asOfLocalDate, CALENDAR_EXPIRING_SOON_DAYS);
+                const tariffEndsWithinCalendar =
+                  Number.isFinite(entry.bounds.untilMs) &&
+                  getZonedDateTimeParts(entry.bounds.untilMs - 1, cal.timezone).localDate <=
+                    cal.coveredThrough;
+                const coveredBySuccessor =
+                  tariffEndsWithinCalendar &&
+                  lookaheadDate !== undefined &&
+                  streamCoversCalendarThrough(sorted, entry, ruleKey, lookaheadDate, catalog);
+
+                if (!coveredBySuccessor) {
+                  diagnostics.push(
+                    makeDiagnostic({
+                      ruleId: "PRICING_CALENDAR_EXPIRING_SOON",
+                      severity: "warning",
+                      file: entry.file,
+                      raw: entry.raw,
+                      pointer: rulePtr,
+                      message: `Schedule rule '${ruleKey}' references calendar '${rule.calendar}' expiring on ${cal.coveredThrough} (${daysRemaining} day(s) remaining from ${asOfLocalDate}) with no successor calendar covering through ${lookaheadDate ?? cal.coveredThrough}.`,
+                    }),
+                  );
+                }
+              }
+            }
+          }
+          continue;
+        }
+
+        // No active scheduled tariff covers `asOf` in this commercial stream:
+        // Check whether a lapsed scheduled tariff leaves an active offer (or inter-window gap) without calendar coverage.
+        const endedBeforeAsOf = sorted.filter((e) => e.bounds.untilMs <= asOfRange.startMs);
+        if (endedBeforeAsOf.length === 0) {
+          continue; // All scheduled tariffs are future-dated
+        }
+        const latestEnded = endedBeforeAsOf[endedBeforeAsOf.length - 1]!;
+        const hasFutureSuccessor = sorted.some((e) => e.bounds.fromMs > asOfRange.endMs);
+        const offerStillActive =
+          hasFutureSuccessor || hasActiveOfferBinding(catalog, latestEnded.tariff);
+        if (!offerStillActive) {
+          continue; // Historical / retired tariff with no active offer — ignore!
+        }
+
+        for (const { ruleKey, rule } of latestEnded.scheduleRules) {
+          if (!rule.calendar) {
+            continue;
+          }
+          const cal = catalog.calendars.get(rule.calendar)?.data;
+          if (!cal) {
+            continue;
+          }
+          const asOfLocalDate = resolveAsOfLocalDate(options.asOf, cal.timezone);
+          if (!asOfLocalDate) {
+            continue;
+          }
+          if (asOfLocalDate > cal.coveredThrough || hasFutureSuccessor) {
+            const rulePtr = encodeJsonPointer([
+              "quotes",
+              latestEnded.currency,
+              "rules",
+              ruleKey,
+              "calendar",
+            ]);
+            diagnostics.push(
+              makeDiagnostic({
+                ruleId: "PRICING_CALENDAR_EXPIRED",
+                severity: "error",
+                file: latestEnded.file,
+                raw: latestEnded.raw,
+                pointer: rulePtr,
+                message: `Active offer '${latestEnded.tariff.offer}' has no scheduled tariff or calendar covering ${asOfLocalDate}: latest window ended at ${latestEnded.bounds.effectiveUntilRaw ?? cal.coveredThrough} with calendar '${rule.calendar}' (${cal.coveredFrom}..${cal.coveredThrough}).`,
+              }),
+            );
+          }
+        }
       }
     }
   }

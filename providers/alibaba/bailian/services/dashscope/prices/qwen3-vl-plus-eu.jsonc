@@ -41,27 +41,41 @@
           "basis": "input_tokens",
           "affects": [
             "input",
-            "output"
+            "output",
+            "cache_read",
+            "cache_write"
           ],
           "unit": "per_M_tokens",
           "bands": {
             "0_to_32k": {
               "gt": 0,
               "lte": 32000,
-              "input": "1.499",
-              "output": "11.991"
+              "charges": {
+                "input": "1.499",
+                "output": "11.991",
+                "cache_read": "0.1499",
+                "cache_write": "1.87375"
+              }
             },
             "32k_to_128k": {
               "gt": 32000,
               "lte": 128000,
-              "input": "2.248",
-              "output": "17.986"
+              "charges": {
+                "input": "2.248",
+                "output": "17.986",
+                "cache_read": "0.2248",
+                "cache_write": "2.81"
+              }
             },
             "128k_to_256k": {
               "gt": 128000,
               "lte": 256000,
-              "input": "4.497",
-              "output": "35.972"
+              "charges": {
+                "input": "4.497",
+                "output": "35.972",
+                "cache_read": "0.4497",
+                "cache_write": "5.62125"
+              }
             }
           },
           "note": "EU (Frankfurt / eu-central-1) processing scope rates published in Bailian official CNY pricing table."
@@ -86,8 +100,8 @@
             "cache_read",
             "cache_write"
           ],
-          "multiplier": "0.1",
-          "note": "Context caching bills cache_read hits at 10% of input token price; explicit cache creation bills cache_write at 125% of input token price.",
+          "multiplier": "1",
+          "note": "Explicit cache_read (0.1x input) and cache_write (1.25x input) rates are encoded directly in each band; multiplier=1 avoids double-discounting while enforcing batch vs context_cache mutual exclusivity.",
           "source": "source:alibaba/pricing-zh"
         }
       },

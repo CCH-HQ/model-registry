@@ -18,18 +18,59 @@
     "checkedAt": "2026-12-29"
   },
   "unit": "per_M_tokens",
-  "coverage": "partial",
+  "coverage": "complete",
   "quotes": {
     "USD": {
       "source": "source:bytedance/byteplus-modelark-pricing",
       "unit": "per_M_tokens",
       "pricingStatus": "public",
-      "charges": {
-        "input": "1.875",
-        "cache_read": "0.75",
-        "output": "2.11"
+      "rules": {
+        "volume": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "0_to_128k": {
+              "gt": 0,
+              "lte": 128000,
+              "charges": {
+                "input": "0.25",
+                "cache_read": "0.05",
+                "output": "2"
+              }
+            },
+            "128k_to_256k": {
+              "gt": 128000,
+              "lte": 256000,
+              "charges": {
+                "input": "0.5",
+                "cache_read": "0.1",
+                "output": "4"
+              }
+            }
+          },
+          "note": "Official BytePlus ModelArk whole-request input-token bands for seed-2-0-lite-260428."
+        },
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "note": "BytePlus ModelArk Flex / Batch inference bills input and output tokens at 50% of real-time list price; cached input rates remain unchanged.",
+          "source": "source:bytedance/byteplus-modelark-pricing"
+        }
       },
-      "notes": "Published BytePlus ModelArk USD rate for [0, 128k] input tier."
+      "notes": "Verified against BytePlus ModelArk official Model Pricing table for seed-2-0-lite-260428 across [0, 128k] and (128k, 256k] bands; context cache storage is separately billed at $0.0083/1M tokens/hour."
     }
   }
 }

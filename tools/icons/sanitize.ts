@@ -40,6 +40,69 @@ const FORBIDDEN_ELEMENTS = new Set([
   "frameset",
   "handler",
   "listener",
+  "feimage",
+]);
+
+/** Explicit safe static SVG element allowlist (Spec §9 / README strict XML allowlisting). */
+const ALLOWED_SVG_ELEMENTS = new Set([
+  // Structural & container elements
+  "svg",
+  "g",
+  "defs",
+  "symbol",
+  "use",
+  "switch",
+  // Basic shapes & vector geometry
+  "path",
+  "circle",
+  "ellipse",
+  "rect",
+  "line",
+  "polyline",
+  "polygon",
+  // Paint servers, clipping, masking & markers
+  "lineargradient",
+  "radialgradient",
+  "stop",
+  "clippath",
+  "mask",
+  "pattern",
+  "marker",
+  // Descriptive & embedded style metadata
+  "title",
+  "desc",
+  "metadata",
+  "style",
+  // Static vector text wordmarks
+  "text",
+  "tspan",
+  "textpath",
+  // Safe self-contained filter primitives (excluding feImage)
+  "filter",
+  "feblend",
+  "fecolormatrix",
+  "fecomponenttransfer",
+  "fecomposite",
+  "feconvolvematrix",
+  "fediffuselighting",
+  "fedisplacementmap",
+  "fedistantlight",
+  "fedropshadow",
+  "feflood",
+  "fefunca",
+  "fefuncb",
+  "fefuncg",
+  "fefuncr",
+  "fegaussianblur",
+  "femerge",
+  "femergenode",
+  "femorphology",
+  "feoffset",
+  "fepointlight",
+  "fespecularlighting",
+  "fespotlight",
+  "fetile",
+  "feturbulence",
 ]);
 
 const REF_ONLY_ATTRS = new Set([
@@ -58,6 +121,7 @@ const URL_PRESENTATION_ATTRS = new Set([
   "clip-path",
   "mask",
   "filter",
+  "marker",
   "marker-start",
   "marker-mid",
   "marker-end",
@@ -272,9 +336,13 @@ function inspectCssContent(
   violations: IconViolation[],
 ): void {
   const strippedComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
-  const unescaped = strippedComments.replace(/\\([0-9a-fA-F]{1,6})\s?/g, (_, h: string) =>
-    String.fromCodePoint(Number.parseInt(h, 16)),
-  );
+  const unescaped = strippedComments.replace(/\\([0-9a-fA-F]{1,6})\s?/g, (_, h: string) => {
+    const cp = Number.parseInt(h, 16);
+    if (!Number.isFinite(cp) || cp <= 0 || cp > 0x10ffff || (cp >= 0xd800 && cp <= 0xdfff)) {
+      return "\uFFFD";
+    }
+    return String.fromCodePoint(cp);
+  });
   const lower = unescaped.toLowerCase();
 
   if (/@import\b/.test(lower)) {
@@ -405,6 +473,16 @@ function inspectNodeSecurity(
       file: context.file,
       message: `Forbidden SVG/HTML element <${tagName}> is not allowed.`,
       fix: `Remove <${tagName}> from the SVG.`,
+    });
+  } else if (!ALLOWED_SVG_ELEMENTS.has(localTag)) {
+    violations.push({
+      code: "DISALLOWED_ELEMENT",
+      severity: "error",
+      entityId: context.entityId,
+      variant: context.variant,
+      file: context.file,
+      message: `Element <${tagName}> is not in the safe SVG element allowlist.`,
+      fix: `Replace or remove non-allowlisted element <${tagName}> using standard static SVG elements.`,
     });
   }
 
@@ -540,8 +618,8 @@ function rewriteCssTextIds(css: string, idMap: Map<string, string>, prefix: stri
   for (const [oldId, newId] of idMap.entries()) {
     if (oldId === newId) continue;
     const escaped = oldId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    // Rewrite CSS ID selectors (#oldId followed by delimiter/combinator) without touching hex colors
-    const selectorRe = new RegExp(`#${escaped}(?=[\\s,{.:\\[>+~)])`, "g");
+    // Rewrite CSS ID selectors (#oldId followed by delimiter/combinator or end-of-string) without touching hex colors
+    const selectorRe = new RegExp(`#${escaped}(?=[\\s,{.:\\[>+~)]|$)`, "g");
     out = out.replace(selectorRe, `#${newId}`);
   }
   return out;

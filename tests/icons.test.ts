@@ -467,4 +467,87 @@ describe("Phase-1 SVG Icon Pipeline", () => {
       await rm(cliOut, { recursive: true, force: true });
     }
   });
+
+  test("9. Security regressions: out-of-range CSS escapes, marker shorthand URL, trailing CSS ID selector, and strict SVG element allowlist", () => {
+    // 1. Out-of-range CSS hex escape (\ffffff) and UTF-16 surrogate (\d800) must not throw RangeError
+    const cssEscapeSvg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>.a{content:"\\ffffff \\d800";fill:#111;}</style><rect class="a" x="8" y="8" width="48" height="48"/></svg>';
+    expect(() =>
+      inspectAndSanitizeSvg(cssEscapeSvg, {
+        entityId: "org:test/escape",
+        variant: "color",
+        file: "escape.svg",
+      }),
+    ).not.toThrow();
+    const cssEscapeRes = inspectAndSanitizeSvg(cssEscapeSvg, {
+      entityId: "org:test/escape",
+      variant: "color",
+      file: "escape.svg",
+    });
+    expect(cssEscapeRes.violations).toEqual([]);
+
+    // Obfuscated external URL with out-of-range escape still caught cleanly without crashing
+    const obfuscatedExternalCss =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>.a{content:"\\ffffff";background:\\75\\72\\6c(https://evil.example/x.png);}</style><rect x="8" y="8" width="48" height="48"/></svg>';
+    const obfuscatedRes = inspectAndSanitizeSvg(obfuscatedExternalCss, {
+      entityId: "org:test/obf",
+      variant: "color",
+      file: "obf.svg",
+    });
+    expect(obfuscatedRes.violations.some((v) => v.code === "FORBIDDEN_CSS_EXTERNAL_URL")).toBe(
+      true,
+    );
+
+    // 2. `marker` shorthand presentation attribute with external url(...) is rejected
+    const markerUrlSvg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M8 8 L56 56" stroke="#111" marker="url(https://evil.example/m.svg#dot)"/></svg>';
+    const markerRes = inspectAndSanitizeSvg(markerUrlSvg, {
+      entityId: "org:test/marker",
+      variant: "color",
+      file: "marker.svg",
+    });
+    expect(markerRes.violations.some((v) => v.code === "FORBIDDEN_EXTERNAL_REF")).toBe(true);
+
+    // 3. Trailing CSS ID selector `#foo` at end of string is prefixed cleanly
+    const trailingIdSvg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>#foo{fill:#111} #foo</style><rect id="foo" x="8" y="8" width="48" height="48"/></svg>';
+    const trailingRes = inspectAndSanitizeSvg(trailingIdSvg, {
+      entityId: "org:test/trailing",
+      variant: "color",
+      file: "trailing.svg",
+    });
+    const prefix = computeAssetIdPrefix("org:test/trailing", "color");
+    expect(trailingRes.violations).toEqual([]);
+    expect(trailingRes.sanitizedSvg).toContain(`#${prefix}foo{fill:#111}`);
+    expect(trailingRes.sanitizedSvg).toContain(` #${prefix}foo</style>`);
+    expect(trailingRes.sanitizedSvg).not.toMatch(/#foo(?![a-zA-Z0-9_-])/);
+
+    // 4. Non-allowlisted elements (unknown custom elements, SMIL <animate>, <feImage>) are rejected
+    const customTagSvg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><custom-widget><rect x="8" y="8" width="48" height="48" fill="#111"/></custom-widget></svg>';
+    const customRes = inspectAndSanitizeSvg(customTagSvg, {
+      entityId: "org:test/custom",
+      variant: "color",
+      file: "custom.svg",
+    });
+    expect(customRes.violations.some((v) => v.code === "DISALLOWED_ELEMENT")).toBe(true);
+
+    const animateSvg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" fill="#111"><animate attributeName="x" from="0" to="10" dur="1s"/></rect></svg>';
+    const animateRes = inspectAndSanitizeSvg(animateSvg, {
+      entityId: "org:test/animate",
+      variant: "color",
+      file: "animate.svg",
+    });
+    expect(animateRes.violations.some((v) => v.code === "DISALLOWED_ELEMENT")).toBe(true);
+
+    const feImageSvg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><filter id="f1"><feImage href="https://evil.example/track.png"/></filter></defs><rect x="8" y="8" width="48" height="48" filter="url(#f1)"/></svg>';
+    const feImageRes = inspectAndSanitizeSvg(feImageSvg, {
+      entityId: "org:test/feimage",
+      variant: "color",
+      file: "feimage.svg",
+    });
+    expect(feImageRes.violations.some((v) => v.code === "FORBIDDEN_ELEMENT")).toBe(true);
+  });
 });

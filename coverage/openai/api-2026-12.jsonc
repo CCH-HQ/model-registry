@@ -6,7 +6,7 @@
     "includeRetired": true,
     "includeOpenWeightsOnly": true,
     "includePreview": true,
-    "notes": "Audits OpenAI active commercial API models (GPT-6, GPT-5, GPT-4.1, GPT Image, Realtime/Audio, Text Embedding), retired milestone models with documented shutdown events (o3, o4-mini, Sora 2), and Apache-2.0 open-weight gpt-oss-120b."
+    "notes": "Audits OpenAI active commercial API models (GPT-6, GPT-5, GPT-4.1, GPT Image, Realtime/Audio, Text Embedding), Voyager preview model (GPT-Ada), retired milestone models with documented shutdown events (o3, o4-mini, Sora 2), and Apache-2.0 open-weight gpt-oss-120b."
   },
   "officialCatalogs": [
     {
@@ -32,9 +32,21 @@
       "kind": "release_notes",
       "label": "OpenAI API Deprecations",
       "checkedAt": "2026-12-29"
+    },
+    {
+      "url": "https://openai.com/index/voyager/",
+      "kind": "release_notes",
+      "label": "OpenAI Voyager Announcement (GPT-Ada)",
+      "checkedAt": "2026-12-29"
     }
   ],
   "models": [
+    {
+      "officialName": "GPT-Ada",
+      "modelRef": "model:openai/gpt-ada",
+      "status": "covered",
+      "ownerNote": "Voyager program invitation-only preview model; public API call ID and commercial pricing not yet published."
+    },
     {
       "officialName": "GPT-6.3 Astra",
       "callId": "gpt-6.3-astra",
@@ -290,6 +302,12 @@
       "tariffOffer": "sora-2",
       "status": "covered",
       "reason": "Historical Sora 2 API per-second video rate."
+    },
+    {
+      "unit": "gpt-ada",
+      "serviceRef": "service:openai/openai-api/api",
+      "status": "unpriced",
+      "reason": "GPT-Ada (model:openai/gpt-ada) is an invitation-only Voyager preview model with no published public API pricing as of 2026-12-29."
     }
   ]
 }

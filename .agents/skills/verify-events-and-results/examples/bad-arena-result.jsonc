@@ -1,0 +1,28 @@
+// Bad Arena result example: reproduces the REAL `results/xai/chatbot-arena-text/grok-3.jsonc` audit defects:
+// 1. `resultKind: "benchmark_score"` on an `arena` benchmark -> RESULT_KIND_BENCHMARK_MISMATCH.
+// 2. `method: "vendor_eval"` instead of `"arena_voting"` -> RESULT_METHOD_ARENA_MISMATCH.
+// 3. `executor: "org:xai/xai"` (lab) instead of `org:lmarena/lmarena` -> LINT_BENCHMARK_EXECUTOR_UNIT_MISMATCH.
+// 4. `score.unit: "index"` instead of `"elo"` -> LINT_BENCHMARK_EXECUTOR_UNIT_MISMATCH.
+// 5. `reporterRelation: "third_party_independent"` while `reporter` is `org:xai/xai` -> RESULT_INDEPENDENCE_VIOLATION.
+{
+  "benchmark": "benchmark:lmarena/chatbot-arena-text",
+  "resultKind": "benchmark_score",
+  "reporterRelation": "third_party_independent",
+  "executor": "org:xai/xai",
+  "reporter": "org:xai/xai",
+  "method": "vendor_eval",
+  "target": {
+    "model": "model:xai/grok-3"
+  },
+  "observedAt": "2026-12-29",
+  "config": {
+    "extra": {
+      "category": "overall"
+    }
+  },
+  "score": {
+    "value": "1402",
+    "unit": "index"
+  },
+  "source": "source:xai/grok-3-announcement"
+}

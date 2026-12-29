@@ -1,0 +1,136 @@
+{
+  "offer": "deepseek-flash-standard",
+  "service": "service:deepseek/api/platform",
+  "target": "model:deepseek/deepseek-v4.1-flash",
+  "seller": "org:deepseek/deepseek",
+  "billingEntity": "org:deepseek/deepseek",
+  "callIds": [
+    "deepseek-flash",
+    "deepseek-v4-flash",
+    "deepseek-v4-flash-vision-exp"
+  ],
+  "accessRegion": "global",
+  "processingScope": "cn",
+  "serviceMode": "realtime",
+  "taxBehavior": "unknown",
+  "observedOn": "2026-12-29",
+  "term": {
+    "kind": "effective",
+    "effectiveFrom": "2027-01-01T00:00:00+08:00",
+    "effectiveUntil": "2028-01-01T00:00:00+08:00",
+    "observedOn": "2026-12-29",
+    "checkedAt": "2026-12-29"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:deepseek/pricing-zh",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "peak": {
+        "cache_read": "0.04",
+        "input": "2",
+        "output": "8"
+      },
+      "offPeak": {
+        "cache_read": "0.02",
+        "input": "1",
+        "output": "4"
+      },
+      "rules": {
+        "peak_offpeak": {
+          "kind": "schedule",
+          "timezone": "Asia/Shanghai",
+          "calendar": "calendar:cn/statutory-2027",
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "exclude": [
+            "statutoryHoliday"
+          ],
+          "makeupWorkdaysAsWorkdays": false,
+          "windows": [
+            {
+              "start": "09:00",
+              "end": "12:00",
+              "rate": "peak",
+              "label": "Morning peak (09:00-12:00 UTC+8)"
+            },
+            {
+              "start": "14:00",
+              "end": "18:00",
+              "rate": "peak",
+              "label": "Afternoon peak (14:00-18:00 UTC+8)"
+            }
+          ],
+          "defaultRate": "offPeak",
+          "timeBasis": "request_start",
+          "note": "Official peak hours apply Monday–Friday excluding Chinese statutory public holidays (09:00–12:00 & 14:00–18:00 Asia/Shanghai; UTC 01:00–04:00 & 06:00–10:00). Uses calendar:cn/statutory-2027 for 2027 holiday coverage.",
+          "source": "source:deepseek/pricing-zh"
+        }
+      }
+    },
+    "USD": {
+      "source": "source:deepseek/pricing-en",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "peak": {
+        "cache_read": "0.006",
+        "input": "0.3",
+        "output": "1.2"
+      },
+      "offPeak": {
+        "cache_read": "0.003",
+        "input": "0.15",
+        "output": "0.6"
+      },
+      "rules": {
+        "peak_offpeak": {
+          "kind": "schedule",
+          "timezone": "Asia/Shanghai",
+          "calendar": "calendar:cn/statutory-2027",
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "exclude": [
+            "statutoryHoliday"
+          ],
+          "makeupWorkdaysAsWorkdays": false,
+          "windows": [
+            {
+              "start": "09:00",
+              "end": "12:00",
+              "rate": "peak",
+              "label": "Morning peak (09:00-12:00 UTC+8)"
+            },
+            {
+              "start": "14:00",
+              "end": "18:00",
+              "rate": "peak",
+              "label": "Afternoon peak (14:00-18:00 UTC+8)"
+            }
+          ],
+          "defaultRate": "offPeak",
+          "timeBasis": "request_start",
+          "note": "Official peak hours apply Monday–Friday excluding Chinese statutory public holidays (09:00–12:00 & 14:00–18:00 Asia/Shanghai; UTC 01:00–04:00 & 06:00–10:00). Uses calendar:cn/statutory-2027 for 2027 holiday coverage.",
+          "source": "source:deepseek/pricing-en"
+        }
+      }
+    }
+  },
+  "resourceRefs": [
+    "resource:deepseek/web-search",
+    "resource:deepseek/web-fetch",
+    "resource:deepseek/file-parse"
+  ],
+  "notes": "2027 calendar window for DeepSeek-V4.1-Flash native dual-currency CNY and USD quotes using calendar:cn/statutory-2027. Reasoning tokens are included in output tokens."
+}

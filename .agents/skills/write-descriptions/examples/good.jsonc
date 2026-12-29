@@ -1,53 +1,94 @@
+// Good model description example: modeled on `models/deepseek/deepseek-v4.1-flash/model.jsonc`.
+// - Independently authored idiomatic `zh-CN` (120–240 CJK chars) and `en` (70–140 words).
+// - Zero prices, zero benchmark scores, zero live availability claims, zero time-decaying superlatives.
+// - `descriptionBasis` pins exact SHA-256 fact fingerprints computed from the referenced `factPaths`.
 {
-  // Good example: canonical bilingual style reference from Model-Registry-v3.md §7.2
-  // (DeepSeek-V4.1-Flash) with complete zh-CN + en copy and descriptionBasis fact tracking.
-  // Note: the 1214 parallel-tool-call upgrade is attributed specifically to snapshot 1214.
-  "description": {
-    "zh-CN": "DeepSeek-V4.1-Flash 是深度求索发布的 Flash 系列多模态模型，支持图像理解、1M token 上下文和思考模式切换。它面向代码编写和需要多步操作的任务。接替 1017 快照的 1214 版本加强了并行工具调用，减少等待工具返回的次数。配合智能体框架，模型可以读取屏幕，并按指令连续操作电脑。",
-    "en": "DeepSeek-V4.1-Flash is a multimodal model in DeepSeek’s Flash family for coding and tasks that require multiple steps. It supports image understanding, a 1M-token context window and a choice of thinking modes. The 1214 revision succeeds the 1017 snapshot and makes greater use of parallel tool calls to reduce the number of times the model waits for results. With an agent framework, it can read the screen and carry out a sequence of computer actions in response to instructions."
+  "name": "DeepSeek-V4.1-Flash",
+  "family": "family:deepseek/deepseek-v4",
+  "publisher": "org:deepseek/deepseek",
+  "revision": "r1",
+  "tasks": [
+    "text-generation",
+    "code",
+    "reasoning",
+    "agentic-coding"
+  ],
+  "positioning": [
+    "fast",
+    "open-weights",
+    "long-context"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-09-10",
+    "dateStatus": "confirmed",
+    "source": "source:deepseek/api-docs",
+    "sourceKind": "api_changelog"
   },
+  "architecture": {
+    "kind": "MoE",
+    "openWeights": true,
+    "license": "MIT"
+  },
+  "limits": {
+    "contextWindow": 1000000,
+    "maxOutputTokens": 384000
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true
+  },
+  "features": {
+    "stream": true,
+    "function_calling": true,
+    "structured_output": true,
+    "context_caching_implicit": true
+  },
+  "description": {
+    "zh-CN": "DeepSeek-V4.1-Flash 是 DeepSeek 推出的高速长上下文混合专家开源权重模型，采用 MIT 许可协议，提供高达 1M 上下文窗口与 384K 最大输出上限。模型以纯文本输入输出为核心，内置可开关推理能力，支持流式输出、函数调用、结构化输出与隐式上下文缓存。它面向大代码库检索与重构、长文档批量分析及高并发智能体流水线，适合需要开放权重与超长生成吞吐的工程场景，但不直接处理原生图像或音频输入。",
+    "en": "DeepSeek-V4.1-Flash is an open-weights Mixture-of-Experts model from DeepSeek released under the MIT license, pairing a 1M-token context window with up to 384K output tokens for high-throughput workloads. Focused on text input and output, it offers toggleable reasoning alongside streaming, function calling, structured outputs, and implicit context caching. Engineering teams apply it to repository-scale coding, long-document synthesis, and concurrent agent pipelines where permissive weights and extended output capacity matter, though native image or audio inputs require separate multimodal models."
+  },
+  "sources": [
+    "source:deepseek/api-docs"
+  ],
   "descriptionBasis": {
     "zh-CN": {
-      "paths": [
+      "factPaths": [
         "/name",
         "/publisher",
-        "/family",
-        "/specs/contextWindowRaw",
-        "/features/imageInput",
-        "/features/reasoning",
-        "/features/parallelToolCalls",
-        "/features/computerUse"
+        "/positioning",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
       ],
-      "revision": "r2",
-      "valueHash": "sha256:example-reviewed-facts-1214",
-      "reviewedAt": "2026-12-29",
-      "omittedChecklistItems": [
-        {
-          "item": "parameters",
-          "reason": "Parameter count not disclosed in official release notes or API specs."
-        }
-      ]
+      "revision": "r1",
+      "factFingerprint": "sha256:4101091965a6919bf20c6787c1be4bc76dff566422623c42d63e6cd355fd054d",
+      "reviewedAt": "2026-12-29"
     },
     "en": {
-      "paths": [
+      "factPaths": [
         "/name",
         "/publisher",
-        "/family",
-        "/specs/contextWindowRaw",
-        "/features/imageInput",
-        "/features/reasoning",
-        "/features/parallelToolCalls",
-        "/features/computerUse"
+        "/positioning",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
       ],
-      "revision": "r2",
-      "valueHash": "sha256:example-reviewed-facts-1214",
-      "reviewedAt": "2026-12-29",
-      "omittedChecklistItems": [
-        {
-          "item": "parameters",
-          "reason": "Parameter count not disclosed in official release notes or API specs."
-        }
-      ]
+      "revision": "r1",
+      "factFingerprint": "sha256:4101091965a6919bf20c6787c1be4bc76dff566422623c42d63e6cd355fd054d",
+      "reviewedAt": "2026-12-29"
     }
   }
 }

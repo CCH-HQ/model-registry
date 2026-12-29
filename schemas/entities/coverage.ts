@@ -40,7 +40,7 @@ const coveragePricingEntrySchema = z
     unit: nonEmptyString,
     serviceRef: refSchema("service").optional(),
     tariffOffer: nonEmptyString.optional(),
-    status: z.enum(["covered", "excluded", "pending", "inquiry_only"]),
+    status: z.enum(["covered", "excluded", "pending", "inquiry_only", "unpriced"]),
     reason: nonEmptyString.optional(),
   })
   .refine((v) => !(v.status === "excluded" && v.reason === undefined), {

@@ -1,88 +1,116 @@
 ---
 name: manage-icons
-description: Manage brand-compliant SVG icon assets, rights verification (redistribution and modification permissions), manual originals, deterministic synthesis recipes, light/dark visibility checks, and icons:build/check pipelines in CCH-HQ/model-registry.
+description: End-to-end maintainer playbook for rights-first brand icon metadata, safe static SVG sanitization, deterministic recipe derivation, explicit fallback declarations, and unauthorized-SVG cleanup.
 ---
 
-# Manage Icons (`manage-icons`)
+# Manage Icons / 品牌图标版权、安全清洗与派生规范
 
-Use this skill to register, verify, and deterministically build SVG icon variants (`mono.svg`, `color.svg`, `square-bg.svg`, and arbitrary custom variants) under `<entity>/icons/<variant>.jsonc` while strictly respecting brand trademark rights and SVG security rules.
+Canonical maintainer playbook for `<entity>/icons/<variant>.jsonc` and `<entity>/icons/<variant>.svg` across `org`, `families`, `models`, `providers`, and `resources`.
 
-## Trigger Conditions
+## Scope — What We Include vs Exclude (收录范围与排除边界)
 
-Activate this skill whenever you need to:
-- Add an official SVG brand mark for an org, family, model, provider, benchmark, or resource (`<entity>/icons/<variant>.jsonc` + optional `.svg`).
-- Add a deterministic synthesis recipe (`mono`, `square-bg`, or custom variant) when brand rights permit modification.
-- Register a new custom variant (e.g., `dark`, `wordmark`, `high-contrast`) — discovered automatically by filename without changing code.
-- Record a brand asset whose redistribution is `linkOnly` or `pending` (metadata only, **no `.svg` committed**).
-- Configure or audit per-variant fallback chains (`model -> family -> org`, or `provider -> authorized brand org`).
+| Included (收录) | Excluded (不收录) | WHY (原因) |
+| --- | --- | --- |
+| Rights-first metadata manifests (`icons/<variant>.jsonc`) for **every** brand, including `linkOnly` / `pending` records with ZERO `.svg` committed (e.g., `org/openai/openai/icons/color.jsonc`) | Committing any `.svg` file (or declaring `file`) when `redistribution` is `"linkOnly"` or `"pending"` (`RIGHTS_REDISTRIBUTION_FORBIDDEN_FILE`) | Trademark and brand license compliance comes first; metadata records the official rights page without infringing redistribution limits. |
+| Official sanitized static SVGs when `redistribution` is `"allowed"` or `"originalOnly"` | Unsafe SVG constructs (`<script>`, `<foreignObject>`, `<iframe>`, `on*` handlers, `javascript:` URIs, external `http(s)://` refs, `<feImage>`, `<!DOCTYPE>`/`<!ENTITY>`) | Prevents XSS, SSRF, and external tracking leaks when downstream apps inline SVGs. |
+| Deterministic derived variants (`origin: "derived"` + `recipe`) ONLY when `redistribution === "allowed"` AND `modification` permits the transformation (`allowed`, `layoutOnly`, or `colorOnly`) | Declaring `recipe` or synthesizing derivatives when `modification` is `"prohibited"` / `"pending"`, or `redistribution === "originalOnly"` (`RIGHTS_RECIPE_FORBIDDEN`) | Respects brand guidelines that permit verbatim redistribution but forbid recoloring or badge framing. |
+| Explicit brand-authorized `fallback` / `provider.iconFallbackOrg` references | Unverified fan-redrawn SVGs, orphan `.svg` files without `<variant>.jsonc`, or invisible low-contrast marks (`LOW_CONTRAST_*`) | Guarantees every shipped icon is legally traceable and visually legible on light and dark themes. |
 
-## Pre-Flight Checklist
+---
 
-1. **Read [TRADEMARKS.md](file:///home/ding/github/model-registry/TRADEMARKS.md)**: Third-party logos are **excluded** from MIT and CC0. Downloadable artwork does **NOT** imply permission to redistribute, recolor, or redraw.
-2. **Verify primary brand guidelines**: Locate the official brand kit URL (`source`) and brand license/guidelines URL (`rightsUrl`), then classify:
-   - `redistribution`: `allowed` | `originalOnly` | `linkOnly` | `pending`
-   - `modification`: `allowed` | `colorOnly` | `layoutOnly` | `prohibited` | `pending`
-3. **Check file commitment legality**:
-   - If `redistribution` is `linkOnly` or `pending`, **DO NOT** commit any `.svg` file — commit only `<variant>.jsonc`.
-   - If `modification` is `prohibited` or `pending`, **DO NOT** add a synthesis recipe or recolor/redraw the brand mark.
-4. **Never overwrite manual originals**: A manually committed official `.svg` file always takes precedence over any generated recipe output.
-5. **Verify fallback rules**: Models fall back `model -> family -> org`. Providers may fall back **only** to an explicitly authorized brand org — **NEVER** borrow a hosted model lab's logo.
+## Step 1: Primary Source Web Verification (从来源网页核实开始)
 
-## Step-by-Step Commands
+1. **Verify official brand guidelines BEFORE downloading any `.svg`**:
+   - Find the official press kit, brand guidelines, or legal trademark terms page (`rightsUrl`) and the exact official asset page/URL (`source`).
+   - Classify **`redistribution`** conservatively:
+     - `allowed`: explicit open license (MIT / Apache-2.0 / CC0 / permissive press-kit redistribution + derivation).
+     - `originalOnly`: permits redistributing the official file verbatim, **forbids** derived variants (`mono` / `square-bg` synthesis).
+     - `linkOnly`: brand terms restrict third-party redistribution (e.g., OpenAI, ByteDance/Volcengine) — commit **ONLY** `<variant>.jsonc` with **NO `file` field and NO `.svg`**!
+     - `pending`: rights terms have not yet been verified — commit **ONLY** `<variant>.jsonc` with **NO `file` and NO `.svg`** until reviewed.
+   - Classify **`modification`**: `allowed` | `colorOnly` | `layoutOnly` | `prohibited` | `pending`.
+2. **Never commit an SVG "temporarily" while checking rights**:
+   - Default to `redistribution: "linkOnly"` (or `"pending"`) with zero SVG on disk. You can upgrade to `allowed` and add the sanitized `.svg` in a later PR once written/published permission is verified.
 
-```sh
-# 1. Inspect existing entity and icon assets
-bun run registry find "<entity-name>"
+---
 
-# 2. Scaffold icon metadata (or create <entity>/icons/<variant>.jsonc)
-bun run registry new icon --target <entity-ref> --variant <color|mono|square-bg|custom>
+## Step 2: Query Existing Registry & Decide ADD vs UPDATE vs DELETE (查询现有条目并决策增/改/删)
 
-# 3. Edit <entity>/icons/<variant>.jsonc with verified source, rightsUrl,
-#    redistribution, modification, origin, viewBox, themes, and optional recipe.
-#    Commit sibling <variant>.svg ONLY if redistribution is "allowed" or "originalOnly".
-
-# 4. Build deterministic derived SVG variants into generated/icons/
-bun run icons:build
-
-# 5. Verify determinism (double temp-dir rebuild), XML sanitization, asset-prefixed IDs,
-#    rights compliance, fallback provenance, and light/dark visibility
+```bash
+bun run registry find "<org-or-brand>"
 bun run icons:check
-
-# 6. Validate cross-file references and full suite
-bun run registry check --changed && bun run check
 ```
 
-## Field References
+| Action | When to Choose | Concrete Rule & WHY |
+| --- | --- | --- |
+| **ADD (新增)** | New brand/provider/model icon metadata (`color.jsonc`), newly authorized static `.svg`, or permitted derived recipe (`square-bg.jsonc`, `mono.jsonc`). | Always pair every `.svg` with a `<variant>.jsonc` manifest (`ORPHAN_SVG_WITHOUT_METADATA`); NEVER commit an SVG without its rights manifest. |
+| **UPDATE (更新)** | Official brand kit publishes a rebrand or updated license terms (`rightsUrl`), or contrast/viewBox fixes are needed on an `allowed` SVG. | Re-run `scripts/check-icon.ts` and `bun run icons:build && bun run icons:check` after every change; manually committed `.svg` files are never overwritten by synthesis. |
+| **MAY-DELETE (允许删除)** | **IMMEDIATELY DELETE** any unauthorized `.svg` committed under `linkOnly`/`pending`, any infringing third-party SVG, or orphan `.svg` files with no manifest. | Copyright/trademark takedown compliance is a hard requirement — delete the `.svg` immediately while keeping the `<variant>.jsonc` manifest updated to `redistribution: "linkOnly"` (and remove `file`). |
+| **NEVER-DELETE (严禁删除)** | Valid `linkOnly` / `prohibited` metadata manifests documenting brand restrictions, `history/**`, or referenced `sources/**`. | Keeping `linkOnly` manifests prevents future contributors from mistakenly re-uploading restricted brand logos! |
 
-- [docs/fields/icon.md](file:///home/ding/github/model-registry/docs/fields/icon.md) — `variant`, `source`, `rightsUrl`, `redistribution`, `modification`, `origin`, `file`, `digest`, `viewBox`, `themes`, `fallback`, `recipe`
-- [docs/fields/README.md](file:///home/ding/github/model-registry/docs/fields/README.md) — Full field index
-- [TRADEMARKS.md](file:///home/ding/github/model-registry/TRADEMARKS.md) — Legal separation & takedown policy
+---
 
-## MUST / SHOULD / MUST NOT
+## Step 3: Field-by-Field Matrix (`MUST` / `SHOULD & MAY` / `MUST NOT`)
 
-| Level | Rule |
-|---|---|
-| **MUST** | Record `source`, `rightsUrl`, `redistribution`, `modification`, `origin`, and `themes` on every `<entity>/icons/<variant>.jsonc`. |
-| **MUST** | Run `bun run icons:build && bun run icons:check` after any icon or recipe change to guarantee deterministic output, XML safety, asset-prefixed IDs, and light/dark contrast checks. |
-| **MUST** | Keep `generated/icons/` outputs separate from committed source/manual SVGs; never overwrite a manual `.svg` original. |
-| **MUST** | Preserve exact provenance (`sourceEntity`, `sourceVariant`, `resolution`) on fallback assets — never claim a fallback icon as an entity's dedicated official icon. |
-| **MUST** | Respect brand clear-space rules in `square-bg` recipes (`scale`, `offsetX`, `offsetY`, `paddingRatio`) rather than forcing one universal scale across all brands. |
-| **SHOULD** | Prefer an official monochrome SVG over derived `mono` conversion, and add new custom variants (`dark.svg`, `wordmark.svg`) simply by dropping `<variant>.jsonc`. |
-| **SHOULD** | Inspect both light (`#FFFFFF`) and dark (`#0B0F17`) visibility and edge clipping for every committed or derived SVG. |
-| **MUST NOT** | Commit any `.svg` file when `redistribution` is `linkOnly` or `pending`. |
-| **MUST NOT** | Recolor, redraw, or synthesize derived variants when `modification` is `prohibited` or `pending` (e.g., restricted brand marks like OpenAI). |
-| **MUST NOT** | Flatten a complex multi-color gradient logo into monochrome `currentColor` unconditionally, or commit SVGs containing `<script>`, `<foreignObject>`, `on*` handlers, or external `href` links. |
-| **MUST NOT** | Borrow a hosted model lab's icon as a provider's fallback, or create circular fallback chains (`T22`). |
+| Category | Fields & Types | Example | WHY |
+| --- | --- | --- | --- |
+| **MUST** | `variant` (`color\|mono\|square-bg\|wordmark`), `source` (`https://`), `rightsUrl` (`https://`), `redistribution` (`allowed\|originalOnly\|linkOnly\|pending`), `modification` (`allowed\|colorOnly\|layoutOnly\|prohibited\|pending`), `origin` (`official\|authorized_redrawn\|derived`), `themes` (min 1 of `light\|dark\|any`) | `"variant": "color", "redistribution": "linkOnly", "modification": "prohibited", "origin": "official", "themes": ["light", "dark"]` | Enforces rights-first governance and theme contrast auditing for every icon slot. |
+| **SHOULD & MAY** | `file` (relative SVG filename — ONLY when `redistribution` is `allowed` or `originalOnly`), `digest` (`sha256:...`), `viewBox` (`"0 0 24 24"`), `fallback` (explicit authorized fallback ref), `recipe` (`{ sourceVariant, recipeVersion, canvas, scale, background?, offsetX?, offsetY?, cornerRadius?, monoColor?, paddingRatio? }` — REQUIRED when `origin: "derived"`), `license`, `evidence`, `notes` | `"recipe": { "sourceVariant": "color", "recipeVersion": "1.0.0", "canvas": 64, "background": "#0B0F17", "scale": 0.68, "cornerRadius": 12, "paddingRatio": 0.16 }` | Supports deterministic reproducible icon synthesis and verifiable integrity digests. |
+| **MUST NOT** | Declare `file` or commit `.svg` when `redistribution` is `linkOnly` or `pending`; omit `recipe` when `origin === "derived"`; declare `recipe` when `modification` is `prohibited` / `pending` or `redistribution === "originalOnly"`; commit SVGs with `<script>`, `<foreignObject>`, `on*`, `javascript:`, external URLs, unprefixed colliding IDs, or `< 3.0` contrast | **BAD**: `redistribution: "linkOnly"` + `"file": "color.svg"`; `modification: "prohibited"` + `"recipe": {...}`; `<script>` inside `.svg` | Blocks trademark violations, XSS injection vectors, and invisible icons in dark/light themes. |
 
-## References & Examples
+---
 
-- Detailed rights matrix, sanitization, ID prefixing & fallback rules: [references/rules.md](file:///home/ding/github/model-registry/.agents/skills/manage-icons/references/rules.md)
-- Valid JSONC example: [examples/good.jsonc](file:///home/ding/github/model-registry/.agents/skills/manage-icons/examples/good.jsonc)
-- Anti-pattern example (annotated rights & security violations): [examples/bad.jsonc](file:///home/ding/github/model-registry/.agents/skills/manage-icons/examples/bad.jsonc)
+## Step 4: Real-Repo Good vs Bad Examples (+ WHY)
 
-## Missing-Evidence Exit Protocol
+| Example File | Scenario | Verdict & Real-Repo Lesson (WHY) |
+| --- | --- | --- |
+| [examples/good.jsonc](examples/good.jsonc) | `linkOnly` rights metadata | **PASS** — modeled on [org/openai/openai/icons/color.jsonc](../../../org/openai/openai/icons/color.jsonc): `redistribution: "linkOnly"`, `modification: "prohibited"`, ZERO `file` and ZERO `.svg`. |
+| [examples/good-recipe.jsonc](examples/good-recipe.jsonc) | Permitted derived recipe | **PASS** — `redistribution: "allowed"`, `modification: "allowed"`, `origin: "derived"`, deterministic `recipe` with `canvas: 64`, `scale: 0.68`, `background: "#0B0F17"`. |
+| [examples/bad.jsonc](examples/bad.jsonc) | `linkOnly` + committed `file` | **FAIL** — violates `iconSchema` refinement & `RIGHTS_REDISTRIBUTION_FORBIDDEN_FILE_FIELD`. |
+| [examples/bad-recipe-prohibited.jsonc](examples/bad-recipe-prohibited.jsonc) | `modification: "prohibited"` + `recipe` | **FAIL** — caught by `scripts/check-icon.ts` via `evaluateDeclaredVariantRights` (`RIGHTS_RECIPE_FORBIDDEN`). |
+| [examples/bad-unsafe.svg](examples/bad-unsafe.svg) | Malicious SVG (`<script>`, `<foreignObject>`, `javascript:`, `onclick`) | **FAIL** — caught in dry-run by `scripts/check-icon.ts --svg` via `tools/icons/sanitize.ts` (`FORBIDDEN_ELEMENT`, `FORBIDDEN_URI_SCHEME`, `FORBIDDEN_EVENT_HANDLER`). |
 
-When brand redistribution or modification terms cannot be verified from official guidelines:
-1. **Unclear redistribution terms**: Commit `<variant>.jsonc` with `redistribution: "pending"`, `modification: "pending"`, and **NO `.svg` file** (`file` omitted). Never upload the SVG "just in case".
-2. **Downloadable official logo without explicit modification permission**: Set `redistribution: "originalOnly"` (if public distribution of untouched originals is permitted) and `modification: "prohibited"` (or `"pending"`). Do **NOT** synthesize `mono.svg` or `square-bg.svg`.
-3. **Missing icon**: Missing icons never block model, pricing, or benchmark facts from landing — record the gap honestly so `bun run registry coverage` reports it accurately.
+---
+
+## Step 5: Runnable Icon Rights & SVG Dry-Run Script (`scripts/check-icon.ts`)
+
+Validate any icon manifest AND dry-run SVG sanitization + WCAG contrast checks without writing files:
+
+```bash
+# Validate icon metadata and rights boundaries (and sibling .svg if present)
+bun run .agents/skills/manage-icons/scripts/check-icon.ts <entity/icons/variant.jsonc>
+
+# Dry-run SVG security & visibility sanitization against a candidate SVG file
+bun run .agents/skills/manage-icons/scripts/check-icon.ts <icon.jsonc> --svg <candidate.svg>
+```
+
+What it verifies: strict JSONC (with recipe floats allowed) + `iconSchema`, `evaluateDeclaredVariantRights` + `evaluateSynthesisRights` (`RIGHTS_*`), dry-run `inspectAndSanitizeSvg` (XML allowlist, forbidden elements/handlers/URIs, viewBox, SHA-256 digest), and `evaluateVisibility` (`>= 3.0` graphical contrast on light `#FFFFFF` and dark `#0B0F17`).
+
+---
+
+## Step 6: Local Self-Check & Self-Audit Checklist
+
+```bash
+bun run .agents/skills/manage-icons/scripts/check-icon.ts <changed-icon.jsonc>
+bun run icons:build
+bun run icons:check
+bun run registry check --changed
+bun run check
+bun run lint
+```
+
+Manual diff self-audit:
+- [ ] `rightsUrl` points directly to the official brand guideline or license page (not a generic homepage).
+- [ ] Zero `.svg` files exist for any `linkOnly` or `pending` manifest.
+- [ ] `modification` mode (`layoutOnly` vs `colorOnly` vs `prohibited`) is strictly respected by any `recipe`.
+- [ ] Every committed `.svg` passes `icons:check` with zero security or low-contrast violations.
+- [ ] `generated/` artifacts (if regenerated) remain untracked or clean per repo rules.
+
+---
+
+## Step 7: Writing & Submitting the PR (提交 PR 规范)
+
+1. **Title & commit convention**: `feat(icons): add <org> linkOnly brand metadata` or `fix(icons): remove unauthorized svg and switch <org> to linkOnly`.
+2. **Fill [.github/PULL_REQUEST_TEMPLATE.md](../../../.github/PULL_REQUEST_TEMPLATE.md)**: cite official `rightsUrl` & `source`, state exact `redistribution` / `modification` classification, and paste `check-icon.ts` + `bun run icons:check` output.
+3. **CI & Trusted-Agent Boundaries**: scope edits to `<entity>/icons/**` and `sources/**`; never weaken `tools/icons/sanitize.ts` or `tools/icons/rights.ts` to bypass a security or rights violation.
+
+See [references/rules.md](references/rules.md) for the complete `RIGHTS_*` and SVG sanitizer error-code catalog.

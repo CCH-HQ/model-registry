@@ -1,10 +1,8 @@
 name: CI
 
 on:
-  pull_request:
-    branches:
-      - main
   push:
+  pull_request:
     branches:
       - main
   workflow_dispatch:
@@ -17,12 +15,63 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  validate:
-    name: Validate, Lint & Trust Policy
+  actionlint:
+    name: Workflow Lint (actionlint)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+
+      - name: Lint GitHub Actions workflows with official actionlint
+        env:
+          ACTIONLINT_VERSION: "1.7.12"
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="$(mktemp)"
+          TMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$ARCHIVE" "$TMP_DIR"' EXIT
+          curl -fsSL "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" -o "$ARCHIVE"
+          tar -xzf "$ARCHIVE" -C "$TMP_DIR" actionlint
+          "$TMP_DIR/actionlint" -version
+          "$TMP_DIR/actionlint" -color
+
+  lint:
+    name: Lint, Typecheck & Generated Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      - name: Run Biome lint check
+        run: bun run lint
+
+      - name: Run TypeScript typecheck
+        run: bun run typecheck
+
+      - name: Check generated JSON Schemas
+        run: bun run schema:check
+
+      - name: Check generated field dictionaries
+        run: bun run fields:check
+
+      - name: Check SVG icons and sanitization
+        run: bun run icons:check
+
+  test-and-accept:
+    name: History Immutability, Trust Policy, Validation & Packager Dry-Run
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -34,100 +83,43 @@ jobs:
       - name: Install locked dependencies
         run: bun install --frozen-lockfile --ignore-scripts
 
-      - name: Enforce trust-policy diff scope
+      - name: Enforce history immutability & trust-policy diff scope
         env:
           EVENT_NAME: ${{ github.event_name }}
+          EVENT_REF: ${{ github.ref }}
           BASE_REF: ${{ github.base_ref }}
           ACTOR: ${{ github.actor }}
           BEFORE_SHA: ${{ github.event.before }}
+        shell: bash
         run: |
-          bun -e '
-          import { readFileSync } from "node:fs";
-          import { execSync } from "node:child_process";
-          import { parse, printParseErrorCode } from "jsonc-parser";
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "pull_request" ] && [ -n "$BASE_REF" ]; then
+            git fetch --no-tags --quiet origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+          fi
+          bun run tools/check-ci-invariants.ts
 
-          const raw = readFileSync("governance/trust-policy.jsonc", "utf8");
-          const errors = [];
-          const policy = parse(raw, errors, { allowTrailingComma: false, disallowComments: false });
-          if (errors.length > 0) {
-            console.error("Failed to parse governance/trust-policy.jsonc:", errors.map((e) => printParseErrorCode(e.error)));
-            process.exit(1);
-          }
+      - name: Run full registry validation
+        run: bun run registry check
 
-          const eventName = process.env.EVENT_NAME || "";
-          const baseRef = process.env.BASE_REF || "main";
-          const actor = process.env.ACTOR || "";
-          const beforeSha = process.env.BEFORE_SHA || "";
+      - name: Run registry data & markdown lint
+        run: bun run registry lint
 
-          let diffCmd = "";
-          if (eventName === "pull_request") {
-            diffCmd = `git diff --name-only origin/${baseRef}...HEAD`;
-          } else if (eventName === "push" && beforeSha && !/^0+$/.test(beforeSha)) {
-            diffCmd = `git diff --name-only ${beforeSha}..HEAD`;
-          } else {
-            try {
-              execSync("git rev-parse --verify HEAD~1", { stdio: "ignore" });
-              diffCmd = "git diff --name-only HEAD~1..HEAD";
-            } catch {
-              diffCmd = "";
-            }
-          }
+      - name: Run CCHP compatibility verification
+        run: bun run compat:cchp
 
-          const changedFiles = diffCmd
-            ? execSync(diffCmd, { encoding: "utf8" }).split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
-            : [];
+      - name: Run unit and acceptance test suites (T01-T28)
+        run: bun test
 
-          const globToRegExp = (pattern) => {
-            const escaped = pattern
-              .replace(/[.+^${}()|[\]\\]/g, "\\$&")
-              .replace(/\*\*\//g, "(?:.+/)?")
-              .replace(/\*\*/g, ".*")
-              .replace(/\*/g, "[^/]*");
-            return new RegExp(`^${escaped}$`);
-          };
-
-          const matchesAny = (file, patterns) => patterns.some((p) => globToRegExp(p).test(file));
-
-          const activePrincipals = (policy.principals || []).filter((p) => p.status === "active");
-          const principal =
-            activePrincipals.find((p) => (p.identities || []).includes(actor)) ||
-            activePrincipals.find((p) => (p.identities || []).includes("*"));
-
-          if (!principal) {
-            console.error(`No active trust-policy principal matched actor: ${actor}`);
-            process.exit(1);
-          }
-
-          const protectedPaths = policy.protectedPaths || [];
-          const violations = [];
-
-          if (eventName === "push" && principal.writeMode !== "direct") {
-            violations.push(`Direct push to main is forbidden for principal ${principal.id} (role=${principal.role}, actor=${actor}).`);
-          }
-
-          for (const file of changedFiles) {
-            if (matchesAny(file, principal.deniedPaths || [])) {
-              violations.push(`Denied path for ${principal.id} (${principal.role}): ${file}`);
-            }
-            if (!matchesAny(file, principal.allowedPaths || [])) {
-              violations.push(`Outside allowedPaths for ${principal.id} (${principal.role}): ${file}`);
-            }
-            if (principal.role === "trusted_agent" && matchesAny(file, protectedPaths)) {
-              violations.push(`Protected path modified by data-only trusted_agent (${principal.id}): ${file}`);
-            }
-          }
-
-          console.log(`Trust-policy actor=${actor} principal=${principal.id} role=${principal.role} changedFiles=${changedFiles.length}`);
-          if (violations.length > 0) {
-            console.error("Trust-policy scope violations:");
-            for (const v of violations) console.error(`  - ${v}`);
-            process.exit(1);
-          }
-          console.log("Trust-policy diff scope check PASSED.");
-          '
-
-      - name: Run full verification suite
-        run: bun run check
-
-      - name: Run Biome lint check
-        run: bun run lint
+      - name: Dry-run deterministic JSON release packager
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          COMMIT_EPOCH="$(git show -s --format=%ct "$COMMIT_SHA")"
+          COMMIT_UTC="$(TZ=UTC0 git show -s --date=format-local:'%Y-%m-%dT%H:%M:%SZ' --format='%cd' "$COMMIT_SHA")"
+          rm -rf /tmp/ci-dist
+          SOURCE_DATE_EPOCH="$COMMIT_EPOCH" \
+            bun run build:json --out /tmp/ci-dist --commit "$COMMIT_SHA" --as-of "$COMMIT_UTC"
+          (cd /tmp/ci-dist && sha256sum -c SHA256SUMS.txt)
+          rm -rf /tmp/ci-dist

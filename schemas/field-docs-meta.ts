@@ -1532,25 +1532,29 @@ export const META_FIELD_DOCS: Pick<
       },
       pricingUnits: {
         ruleId: "COV-008",
-        zh: "官方定价页中每个计费单元（模型/模式/工具）的覆盖台账条目。",
-        en: "Per-pricing-unit reconciliation list tracking tariff coverage across official pricing tables.",
+        zh: "官方定价页或公开发布目录中每个计费单元（模型/模式/工具）的覆盖台账条目。",
+        en: "Per-pricing-unit reconciliation list tracking tariff coverage across official pricing tables and publicly announced unpriced previews.",
         required: true,
         goodExamples: [
           '[{ "unit": "deepseek-chat standard USD", "tariffOffer": "deepseek-chat-paygo", "status": "covered" }]',
+          '[{ "unit": "seedworld-1-0-preview", "status": "unpriced", "reason": "Invite-only preview; official pricing not yet published" }]',
         ],
         badExamples: ['[{ "unit": "batch", "status": "excluded" }]'],
-        evidenceRule: "每个定价表单元必须明确是已覆盖、询价、待补或显式排除（带理由）。",
-        fixHint: "`excluded` 条目必须填写 `reason`。",
+        evidenceRule:
+          "每个定价表单元必须明确是已覆盖（`covered`）、暂未公布定价（`unpriced`）、商务询价（`inquiry_only`）、待补（`pending`）或显式排除（`excluded`，带理由）。",
+        fixHint: "`excluded` 条目必须填写 `reason`；未公布定价的公开预览模型使用 `unpriced`。",
       },
       "pricingUnits[].status": {
         ruleId: "COV-008a",
-        zh: "定价单元覆盖状态：`covered`、`excluded`、`pending`、`inquiry_only`。",
-        en: "Coverage status of a pricing unit entry.",
+        zh: "定价单元覆盖状态：`covered`、`excluded`、`pending`、`inquiry_only`、`unpriced`（公开发布/邀测/研究预览但官方暂未公布定价）。",
+        en: "Coverage status of a pricing unit entry: `covered`, `excluded`, `pending`, `inquiry_only`, or `unpriced` (publicly announced, invite-only, or research preview model whose official pricing has not been published yet).",
         required: true,
-        goodExamples: ['"covered"', '"inquiry_only"'],
+        goodExamples: ['"covered"', '"inquiry_only"', '"unpriced"'],
         badExamples: ['"na"'],
-        evidenceRule: "仅需商务报价且无公开价格的条目使用 `inquiry_only`。",
-        fixHint: "选择 4 个允许枚举值之一。",
+        evidenceRule:
+          "仅需商务报价且无公开价格的条目使用 `inquiry_only`；公开发布但暂未公布定价的预览模型使用 `unpriced`（两者均单独统计、不计入公开定价覆盖率分母，严禁虚构 `0` 价格）。",
+        fixHint:
+          "选择 5 个允许枚举值之一：`covered`、`excluded`、`pending`、`inquiry_only`、`unpriced`。",
       },
       pendingItems: {
         ruleId: "COV-009",

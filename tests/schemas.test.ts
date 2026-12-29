@@ -1086,6 +1086,27 @@ describe("live repository corpus validation (vocab, calendars, benchmarks, sourc
     }
     expect(totalChecked).toBeGreaterThan(0);
   });
+
+  test("all 6 .agents/skills/*/examples/good.jsonc files pass strict parseEntityJsonc with zero errors", () => {
+    const skillExamples: Record<string, keyof typeof ENTITY_SCHEMAS> = {
+      ".agents/skills/maintain-offers/examples/good.jsonc": "tariff",
+      ".agents/skills/manage-entities/examples/good.jsonc": "vocab",
+      ".agents/skills/manage-icons/examples/good.jsonc": "icon",
+      ".agents/skills/record-model/examples/good.jsonc": "model",
+      ".agents/skills/verify-events-and-results/examples/good.jsonc": "event",
+      ".agents/skills/write-descriptions/examples/good.jsonc": "model",
+    };
+
+    const discovered = [
+      ...new Glob(".agents/skills/*/examples/good.jsonc").scanSync(REPO_ROOT),
+    ].sort();
+    expect(discovered).toEqual(Object.keys(skillExamples).sort());
+
+    for (const [relPath, schemaName] of Object.entries(skillExamples)) {
+      const raw = readFileSync(path.join(REPO_ROOT, relPath), "utf8");
+      expect(() => parseEntityJsonc(schemaName, raw, { file: relPath })).not.toThrow();
+    }
+  });
 });
 
 describe("JSON Schema Draft 2020-12 export & bilingual field dictionary invariants", () => {

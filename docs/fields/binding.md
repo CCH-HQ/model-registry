@@ -27,6 +27,7 @@
 | [`observedAt`](#observedat) | `BND-013` | 可选 / No | `string (pattern) \| string (pattern) \| string (date) \| string (date-time)` | — | 首次观测到该调用 ID 指向的时间。<br>Timestamp when this binding was first observed. |
 | [`checkedAt`](#checkedat) | `BND-014` | 可选 / No | `string (pattern) \| string (pattern) \| string (date) \| string (date-time)` | — | 最近一次核验该绑定仍然有效的时间。<br>Timestamp when this binding was last verified. |
 | [`status`](#status) | `BND-015` | 可选 / No | `enum("active" \| "deprecated" \| "retired" \| "unknown")` | — | 绑定当前可用状态：`active`、`deprecated`、`retired`、`unknown`。<br>Current lifecycle state of this call-ID binding. |
+| [`pricingStatus`](#pricingstatus) | `BND-020` | 可选 / No | `enum("published" \| "unpriced" \| "inquiry_only" \| "free_preview")` | — | 绑定当前的定价公开状态：`published`（已公布正式报价）、`unpriced`（公开发布但暂未公布定价，如研究预览/邀测模型）、`inquiry_only`（需商务询价）、`free_preview`（官方明确免费预览）。<br>Current pricing publication status for this call-ID binding: `published` (official pricing published), `unpriced` (publicly announced or invite-only preview without published pricing yet), `inquiry_only` (enterprise sales-quoted), or `free_preview` (officially free preview). |
 | [`offers`](#offers) | `BND-016` | 可选 / No | `array<string (pattern)>` | — | 关联的报价档位键名列表（对应 `tariff.offer`）。<br>List of associated commercial offer keys matching `tariff.offer`. |
 | [`sources`](#sources) | `BND-017.sources` | 可选 / No | `array<string (pattern) \| string (uri)>` | — | 支撑本实体记录的一手来源列表（推荐引用 `source:<ns>/<key>`，也可填完整 HTTPS URL）。<br>Primary source references supporting this record (`source:<ns>/<key>` preferred, or direct HTTPS URLs). |
 | [`evidence`](#evidence) | `BND-018.evidence` | 可选 / No | `record<string, string (pattern) \| string (uri) \| object{source, locator, publisher, publishedAt, …} \| array<string (pattern) \| string (uri) \| object{source, locator, publisher, publishedAt, …}> (min 1)>` | — | 按 JSON Pointer 映射的字段级证据列表，用于标明事实出处、权威等级、原文摘录或定位器。<br>Field-level evidence map keyed by JSON Pointer, linking individual facts to sources, authority levels, and locators. |
@@ -254,6 +255,24 @@
   - `"deprecated"`
 - **错误示例 / Bad Examples**:
   - `"enabled"`
+
+### `pricingStatus`
+
+- **规则编号 / Rule ID**: `BND-020`
+- **是否必填 / Required**: 可选 / Optional
+- **输入类型 / Input Type**: `enum("published" | "unpriced" | "inquiry_only" | "free_preview")`
+- **中文定义**: 绑定当前的定价公开状态：`published`（已公布正式报价）、`unpriced`（公开发布但暂未公布定价，如研究预览/邀测模型）、`inquiry_only`（需商务询价）、`free_preview`（官方明确免费预览）。
+- **English Definition**: Current pricing publication status for this call-ID binding: `published` (official pricing published), `unpriced` (publicly announced or invite-only preview without published pricing yet), `inquiry_only` (enterprise sales-quoted), or `free_preview` (officially free preview).
+- **证据与约束 / Evidence Rule**: 当模型公开调用 ID 但官方暂未公布定价时显式标记 `unpriced` 且不填 `offers`（严禁虚构 `0` 价格）；官方公布定价后再切换为 `published` 并补充 `offers`。
+- **修复提示 / Fix Hint**: 使用 `published`, `unpriced`, `inquiry_only`, 或 `free_preview`；标记为 `unpriced` 或 `inquiry_only` 时不得同时填写非空 `offers`。
+- **正确示例 / Good Examples**:
+  - `"unpriced"`
+  - `"published"`
+  - `"inquiry_only"`
+  - `"free_preview"`
+- **错误示例 / Bad Examples**:
+  - `"tbd"`
+  - `"zero"`
 
 ### `offers`
 

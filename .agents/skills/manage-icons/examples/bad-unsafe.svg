@@ -1,0 +1,6 @@
+<!-- Bad SVG security fixture: deliberately contains <script>, <foreignObject>, and javascript: href -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <script>alert("xss")</script>
+  <foreignObject width="24" height="24"><div>unsafe</div></foreignObject>
+  <a href="javascript:alert(1)"><circle cx="12" cy="12" r="8" fill="#111827" onclick="alert(1)" /></a>
+</svg>

@@ -1,48 +1,93 @@
-# Contributing to CCH-HQ Model Registry / 贡献指南
+[English](CONTRIBUTING.md) | [简体中文](CONTRIBUTING.zh-CN.md)
 
-Welcome! `CCH-HQ/model-registry` is an open-source, community-maintained registry of AI model metadata, capabilities, native-currency pricing, benchmarks, lifecycle events, and brand-compliant SVG icons. Both human contributors and authorized AI Agents follow the **same** quality gates and evidence standards.
+# Contributing to CCH-HQ Model Registry
 
-欢迎参与 `CCH-HQ/model-registry`！本仓库面向社区开放维护 AI 模型事实、能力、官方原币定价、评测、生命周期与合规 SVG 图标。人类贡献者与受信 Agent 遵循**完全一致**的质量门禁与证据标准。
+Welcome! `CCH-HQ/model-registry` is an open-source, community-maintained, source-backed registry of AI model metadata, capabilities, native-currency pricing, benchmarks, lifecycle events, and brand-compliant SVG icons. Both human contributors and authorized AI Agents follow the **exact same** evidence standards and automated quality gates.
 
-For concise normative rules and the task-skill index, also read [AGENTS.md](file:///home/ding/github/model-registry/AGENTS.md).
+For the concise RFC 2119 normative specification for Agents and maintainers, also read [AGENTS.md](AGENTS.md). For a project overview, see [README.md](README.md).
 
 ---
 
-## 1. Licensing & Legal Separation / 许可与版权边界
+## 1. Licensing & Legal Separation
 
-This repository strictly separates code, self-authored data, and third-party brand assets:
+This repository strictly separates tooling code, self-authored factual metadata/prose, and third-party brand assets:
 
 | Asset Category | License | Applies To |
 |---|---|---|
-| **Tooling, schemas, rules & tests** | [MIT License](file:///home/ding/github/model-registry/LICENSE) | `schemas/`, `rules/`, `tools/`, `compat/`, `tests/` |
-| **Self-authored structured facts & original descriptions** | [CC0 1.0 Universal](file:///home/ding/github/model-registry/LICENSE-DATA) | Original JSONC metadata and original `zh-CN`/`en` copy written by contributors |
-| **Third-party logos, trademarks, weights, external cards & quotes** | **Excluded from MIT & CC0** | See [TRADEMARKS.md](file:///home/ding/github/model-registry/TRADEMARKS.md) and per-asset rights metadata |
+| **Tooling, schemas, rules, tests & CI** | [MIT License](LICENSE) | `schemas/`, `rules/`, `tools/`, `compat/`, `tests/`, `.github/` |
+| **Self-authored structured facts & original descriptions** | [CC0 1.0 Universal](LICENSE-DATA) | Original JSONC metadata and original `zh-CN` / `en` prose written by contributors |
+| **Third-party logos, trademarks, weights, external cards & quotes** | **Excluded from MIT & CC0** | See [TRADEMARKS.md](TRADEMARKS.md) and per-asset rights metadata (`*/icons/*.jsonc`) |
 
-**Contributor declaration:**
-- Only submit descriptions you wrote originally from verified public facts (do not copy-paste marketing paragraphs or copyrighted model cards verbatim as your description).
-- Clearly distinguish primary-source URLs and brief factual citations from self-authored prose.
-- Never commit third-party SVG files unless their redistribution rights are explicitly verified (`allowed` or `originalOnly`). When rights are `linkOnly` or `pending`, commit metadata only — never the `.svg` file.
+**Contributor Declaration:**
+- Only submit descriptions you wrote originally from verified public facts — never copy-paste vendor marketing blurbs or copyrighted model cards verbatim as your description.
+- Clearly separate primary-source URLs and brief factual citations (`rawStatusText`, `locator`) from self-authored CC0 prose.
+- Never commit third-party `.svg` files unless their redistribution rights are explicitly verified (`allowed` or `originalOnly`). When `redistribution` is `linkOnly` or `pending`, commit `<variant>.jsonc` metadata only — **never** the `.svg` file.
 
 ---
 
-## 2. Two Write Paths, One Quality Standard / 两种写入路径，一套质量标准
+## 2. What We Include vs. Do NOT Include
 
-Access control is declared in [governance/trust-policy.jsonc](file:///home/ding/github/model-registry/governance/trust-policy.jsonc):
+| Category | What We Include | What We Do NOT Include | Why |
+|---|---|---|---|
+| **AI Models** | All AI model types and modalities (LLM, multimodal, reasoning, image, video, audio, realtime, ASR, TTS, embedding, rerank, OCR, world models, 3D, etc.); commercial GA models, open-weights models, verified community derivatives (independent author, model card URL, license, traceable base model), and **publicly announced / invite-only / research preview models without public pricing yet** (e.g., `GPT-Ada`, `SeedWorld 1.0 Preview`). | NDA or private custom enterprise contracts; unverified leaks, rumors, or anonymous screenshots; community re-uploads lacking a model card or traceable base model. | Recording announced preview models early preserves verified technical, release, and safety facts without waiting for billing GA, while excluding leaks and NDA terms keeps every record publicly auditable. |
+| **API Platforms & Channels** | All public API platforms — first-party labs, managed clouds, open-weights hosts, resellers, relays, and aggregators — classified independently per service across 5 channel axes (`origin`, `sale`, `operation`, `routing`, `authorization`). | Third-party reseller or aggregator pages cited as official lab release dates, native specs, or retirement proof; blanket company-wide "official/reseller" labels. | One platform often operates direct, self-hosted, and resold offerings simultaneously; per-service authority isolation prevents cross-vendor factual contamination. |
+| **Pricing & Resources** | Independent native-currency tariffs (`CNY`, `USD`, `EUR`, etc.), standalone billable resources (web search, containers, file/vector storage, fine-tuning), `whole_request` vs. `graduated` volume bands, holiday-aware peak/off-peak schedules, and explicit combination rules. | FX-converted prices; fabricated `"0"` / `$0` dummy prices for unpriced, waitlist, or inquiry-only models; copied competitor or reseller pricing. | Silent FX conversions and fake `"0"` tariffs break downstream cost calculators and misrepresent commercial terms. |
+| **Descriptions** | Original, fact-backed bilingual descriptions in both `zh-CN` and `en` tracked by `descriptionBasis` value fingerprints. | Verbatim copied marketing prose; current prices, discounts, benchmark scores/rankings, live availability/rollout claims, or time-decaying superlatives (`最新`, `最先进`, `最强`, `SOTA`, `latest`, `state-of-the-art`). | Keeps descriptions CC0-clean, evergreen, and strictly consistent with structured specs. |
+| **Benchmarks & Lifecycle** | 3-tier separated evaluations (`self_reported`, `third_party_independent`, `benchmark_maintainer`), dated leaderboard snapshots, and explicit scoped lifecycle events. | Blended averages across disparate thinking budgets or scaffolds; arena ratings mislabeled as static dataset scores; inferred retirements from successor releases, `"legacy"` labels, HTTP 404s, or aggregator flags. | Protects benchmark comparability and prevents false outage or shutdown records. |
+| **Icons, Vocab & Build Outputs** | Brand-rights-verified SVG assets, open vocabularies (`vocab/`), and permanent bitemporal `history/`. | Unauthorized `.svg` files (`linkOnly`/`pending`); downstream CPT exporters, frontend UI apps, web crawlers, or committed `dist/` / `generated/` bundles. | Enforces legal boundaries and keeps git diffs clean and conflict-free. |
+
+---
+
+## 3. What CAN Be Updated vs. What CAN / CANNOT Be Deleted
+
+| Operation | Allowed / Forbidden Scope | Why |
+|---|---|---|
+| **CAN Update** | Adding native-currency tariffs when an unpriced preview model publishes public rates; updating tariffs, volume tiers, and schedules while preserving prior terms via tariff `term.effectiveFrom`/`term.effectiveUntil` (and binding `effective.from`/`effective.until`) and `history/`; upgrading a release date to a higher-tier official source (preserving `earlierSignals`); filling verified API-doc specs to replace `inherited`/`unknown` and refreshing `descriptionBasis` + both `zh-CN` and `en` descriptions; retargeting rolling `callId` bindings; appending lifecycle events (deprecation, postponement, withdrawal, restoration); adding new benchmark runs or dated leaderboard snapshots; adding verified icon variants; updating `coverage/` statuses. | Additive and time-scoped updates keep current facts accurate without losing historical provenance. |
+| **NEVER Delete** | Published or retired models, snapshots, families, organizations, providers, services, benchmarks, historical tariffs, permanent `history/**` logs, or referenced `sources/**` records. Never rename or delete stable `<ns>/<id>` identifiers when a lab rebrands or transfers ownership. | Bitemporal `(asOf, knownAt)` replay, historical billing verification, and downstream stable references depend on historical records remaining intact. Retired entities receive a verified `retired` event, tariff `term.effectiveUntil`, or binding `effective.until` — never `git rm`. |
+| **MAY Delete** *(with explicit PR justification)* | Accidental duplicate entries (only after merging verified facts into the canonical record); demonstrably fabricated, rumor-based, or erroneously merged records; unauthorized `.svg` files committed in violation of brand rights (keep the `.jsonc` metadata with `linkOnly` or `pending`); resolved `pendingItems` entries in `coverage/`; unreferenced temporary scratch fixtures. | Removes genuine mistakes or legal violations while preserving transparent review justification in git and PR history. |
+
+---
+
+## 4. Dual Write Paths, One Quality Standard
+
+Write authorization is governed exclusively by [governance/trust-policy.jsonc](governance/trust-policy.jsonc) and mirrored by [.github/CODEOWNERS](.github/CODEOWNERS):
 
 1. **Community Pull Requests (`role: "community"`)**
-   - Fork or branch, make focused JSONC edits, run `bun run check && bun run lint`, and open a Pull Request using the PR template.
-   - CI validates schemas, cross-file rules, bilingual copy, icon rights, CCHP compatibility baseline, and posts an impact report in the PR summary.
+   - Fork or create a branch, make focused JSONC edits, pass all local checks, and open a Pull Request using [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md).
+   - CI enforces trust-policy diff scope, runs `bun run check`, `bun run lint`, `actionlint` (on workflow edits), and posts an automated PR Impact summary (`bun run registry impact --base origin/main` + `bun run registry check --changed --base origin/main`).
    - Maintainers verify primary sources and merge.
-2. **Maintainer & Scoped Trusted-Agent Direct Writes (`role: "maintainer"` / `role: "trusted_agent"`)**
-   - Trusted Agents are explicitly listed in `governance/trust-policy.jsonc` and restricted to **data paths only** (`org/`, `families/`, `models/`, `providers/`, `resources/`, `calendars/`, `benchmarks/`, `results/`, `sources/`, `vocab/`, `history/`, `coverage/`).
-   - Trusted Agents are strictly blocked by CI and `CODEOWNERS` from modifying `schemas/`, `rules/`, `tools/`, `compat/`, `governance/`, `.github/`, `package.json`, `bun.lock`, `tsconfig.json`, or license files.
-   - Direct writes must run the exact same `impact`, `check`, and `lint` checks against the current `main` head; if `main` moved, recompute impact before landing.
+2. **Maintainers & Scoped Trusted Agents (`role: "maintainer"` / `role: "trusted_agent"`)**
+   - Trusted Agents explicitly listed in [governance/trust-policy.jsonc](governance/trust-policy.jsonc) may write directly **only** within data paths (`org/**`, `families/**`, `models/**`, `providers/**`, `resources/**`, `calendars/**`, `benchmarks/**`, `results/**`, `sources/**`, `vocab/**`, `history/**`, `coverage/**`).
+   - Trusted Agents are strictly blocked from modifying protected paths (`schemas/**`, `rules/**`, `tools/**`, `compat/**`, `governance/**`, `.github/**`, `package.json`, `bun.lock`, `tsconfig.json`, `LICENSE`, `LICENSE-DATA`, `TRADEMARKS.md`).
+   - Direct writes must pass the **exact same** `impact`, `check`, and `lint` gates against the current `main` head; if `main` advances before landing, recompute impact and re-verify before pushing.
 
 ---
 
-## 3. Quick Setup & Quality Gates / 环境准备与质量门禁
+## 5. End-to-End Contributor & Maintainer Workflow
 
-Prerequisites: [Bun](https://bun.sh/) (v1.3+ / latest).
+Every change follows the same 6-stage workflow:
+
+1. **Verify Primary Web Sources**: Read official primary documentation directly (lab press release, official blog, API changelog, model card, verified official social post, official pricing page, or official brand guidelines). Never rely on model memory or reseller pages for lab facts.
+2. **Query the Registry**: Run `bun run registry find "<name-or-call-id>"` to check for existing entities, aliases, snapshots, or bindings before creating anything new.
+3. **Decide `ADD` vs. `UPDATE` vs. `DELETE`**: Apply Sections 2 and 3. When filing a request or discussing uncertain evidence first, open a structured GitHub Issue using one of the bilingual forms under `.github/ISSUE_TEMPLATE/`:
+   - [New Model or Lab (Priced or Unpriced Preview)](.github/ISSUE_TEMPLATE/new-model-or-lab.yml)
+   - [Price, Spec, or Description Update](.github/ISSUE_TEMPLATE/price-or-spec-update.yml)
+   - [Deprecation or Retirement Notice](.github/ISSUE_TEMPLATE/deprecation-or-retirement.yml)
+   - [Brand Icon or Rights Request](.github/ISSUE_TEMPLATE/icon-or-rights.yml)
+   - [Data Error or Duplicate Cleanup](.github/ISSUE_TEMPLATE/data-error-or-duplicate.yml)
+   - [Issue Template Config](.github/ISSUE_TEMPLATE/config.yml)
+4. **Edit Under MUST / MAY / MUST NOT Rules**:
+   - UTF-8, 2-space indent, trailing newline, **no trailing commas**, **no duplicate keys**, **decimal strings** for prices/multipliers (`"0.3"`, `"1.25"`, never floats or `1e-3`).
+   - Make minimal, comment-preserving edits: updating a `CNY` rate must leave `USD` quotes, neighboring comments, and unrelated timestamps untouched.
+   - Never hand-edit generated files (`editor/*.schema.json`, `docs/fields/*.md`, `generated/icons/**`, `dist/**`).
+5. **Run Local Self-Checks**: Run `impact`, `icons:check` (if icons changed), `registry check --changed --base origin/main`, `check`, `lint`, `build:json`, and `actionlint` (if workflows changed).
+6. **Open Pull Request**: Complete [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) with your operation decision (`ADD`/`UPDATE`/`DELETE`), affected typed references, primary-source evidence table, and `bun run registry impact` output.
+
+---
+
+## 6. Prerequisites, Setup & Verification Commands
+
+- **Prerequisites**: [Bun](https://bun.sh/) `1.5+` (CI pins `1.5.0`), Git, and optional [`actionlint`](https://github.com/rhysd/actionlint) when editing `.github/workflows/*.yml`.
 
 ```sh
 # Install locked dependencies without running untrusted postinstall scripts
@@ -51,72 +96,228 @@ bun install --frozen-lockfile --ignore-scripts
 # Full verification suite (must pass before PR or direct write)
 bun run check
 
-# Code formatting & lint check (required when touching TS code)
+# Biome formatting & lint check (required when touching TypeScript files)
 bun run lint
+
+# Verify deterministic compiled JSON distribution output (local dist/, never commit dist/)
+bun run build:json
 ```
 
-What `bun run check` verifies:
-1. `bun run typecheck` — Strict TypeScript checking (`tsc --noEmit`).
-2. `bun run schema:check` — Generated `editor/*.schema.json` matches Zod 4 schemas (`io: "input"`).
-3. `bun run fields:check` — Generated `docs/fields/*.md` matches Zod field metadata with complete ZH+EN docs and examples.
-4. `bun run icons:check` — Deterministic SVG build, XML security sanitization, asset-prefixed IDs, brand rights, and light/dark visibility.
-5. `bun run registry check` — Strict JSONC syntax (no trailing commas, no duplicate keys, no unsafe integers/floats), cross-file references, JSON Pointer source authority, inheritance consistency, native-currency pricing & holiday schedules, bilingual `zh-CN`+`en` completeness, bitemporal history replay, and trust-policy scope.
-6. `bun run compat:cchp` — Independent CCHP CPT compatibility audit (reports downstream gaps without blocking valid new public source concepts).
-7. `bun test` — Unit and T01–T28 acceptance test suites.
+| Command | What It Checks / Generates |
+|---|---|
+| `bun run check` | Complete gate: `typecheck` + `schema:check` + `fields:check` + `icons:check` + `registry check` + `compat:cchp` + `bun test` (incl. T01–T28 acceptance suite). |
+| `bun run lint` | Biome lint & formatting check across `schemas/`, `rules/`, `tools/`, `compat/`, and `tests/`. |
+| `bun run build:json` | Builds deterministic compiled JSON artifacts into ignored `dist/` (matches automated `main` release bundle). |
+| `bun run typecheck` | Strict TypeScript type checking (`tsc --noEmit`). |
+| `bun run schema` / `bun run schema:check` | Regenerates or verifies `editor/*.schema.json` (JSON Schema Draft 2020-12, `io: "input"`). |
+| `bun run fields:gen` / `bun run fields:check` | Regenerates or verifies `docs/fields/*.md` from Zod 4 field metadata. |
+| `bun run icons:build` / `bun run icons:check` | Builds derived SVGs into `generated/icons/` or verifies determinism, XML allowlist safety, asset-prefixed IDs, brand rights, and light/dark contrast. |
+| `bun run registry find <query>` | Searches entities, aliases, verbatim `callId`s, providers, and families to prevent duplicates. |
+| `bun run registry new <kind> <path-or-id>` | Scaffolds a minimal valid JSONC template with field hints. |
+| `bun run registry impact --base origin/main` | Reports transitive dependents, inheritance drift, `descriptionBasis` drift, affected offers/bindings, family pointer shifts, and retirement impacts. |
+| `bun run registry check --changed --base origin/main` | Runs incremental L1/L2/L3 validation across changed files and their reverse dependents (supports `--as-of` and `--known-at`). |
+| `bun run registry history replay <entityRef>` | Reconstructs bitemporal state at `(--as-of, --known-at)` from `history/`. |
+| `bun run registry coverage` | Prints per-lab model, pricing (`covered`/`unpriced`/`inquiry_only`/`pending`), release precision, binding, and icon coverage reports. |
+| `bun run compat:cchp` | Runs the independent CCHP CPT compatibility audit (logs downstream gaps without blocking valid new public vocab terms). |
+| `bun test` | Runs unit tests (`schemas`, `rules`, `icons`, `compat-cchp`) and the T01–T28 acceptance test suite. |
+| `actionlint` *(optional)* | Static linter for GitHub Actions workflows — run whenever modifying `.github/workflows/*.yml`. |
 
 ---
 
-## 4. Extending the Registry Without Editing Central Enums / 零枚举修改扩展
+## 7. Zero-Enum-Edit Extensions & 6 Contribution Scenarios
 
-You **do not** need to edit TypeScript code, schemas, or central lists to add new entities, vocab terms, or icon variants:
+You **do not** need to modify TypeScript schemas, rules, or central enums to add new labs, providers, families, models, benchmarks, open vocabulary terms, or icon variants — tooling discovers them automatically by directory path and typed reference.
 
-- **New Lab / Org / Provider / Family / Model / Benchmark:**
-  1. Run `bun run registry find <name>` to confirm it does not already exist under an alias or different namespace.
-  2. Run `bun run registry new <kind>` to generate a minimal valid JSONC file in the right directory (`org/<ns>/<id>/org.jsonc`, `families/<ns>/<id>/family.jsonc`, `models/<ns>/<id>/model.jsonc`, etc.).
-  3. Fill verified primary sources and bilingual `zh-CN` + `en` fields.
-  4. Tooling discovers the new file automatically by path.
-- **New Open Vocabulary Term (unit, modality, task, format, feature, protocol, trigger, charge key, metric):**
-  - Add a single file under `vocab/<domain>/<ns>/<key>.jsonc` with `domain`, `key`, exact canonical `code`, bilingual `name` & `definition`, `examples`, and optional `parent`/`dimension`/`denominator`/`sources`.
-  - No static enum edit is required. (If CCHP CPT v1 does not yet map the new unit/key, `bun run compat:cchp` logs a non-blocking delta rather than rejecting your contribution.)
-- **New Icon Variant (e.g., `dark`, `wordmark`, `high-contrast`):**
-  - Add `<entity>/icons/<variant>.jsonc` (and the `.svg` if redistribution allows, or a `recipe` if modification allows).
-  - Run `bun run icons:build && bun run icons:check`. The pipeline discovers any variant filename automatically.
+> Only open a code PR modifying `schemas/` or `rules/` when introducing a **brand-new schema field** or **new calculation/rule operator**. In that case, run `bun run schema && bun run fields:gen`, add unit/regression tests, run `bun run check && bun run lint`, and request maintainer review.
 
-> Only when introducing a **brand-new schema field** or **new pricing/rule operator** should you open a code PR modifying `schemas/` and `rules/`, run `bun run schema && bun run fields:gen`, add positive/negative tests, and request maintainer review.
+### Scenario 1: New Organization, Provider, Family, Open Vocab, or Benchmark
+
+Follow [`.agents/skills/manage-entities/SKILL.md`](.agents/skills/manage-entities/SKILL.md):
+
+1. Deduplicate first: `bun run registry find "<name-or-code>"`.
+2. Scaffold the target file:
+   ```sh
+   bun run registry new org org:<ns>/<id>
+   bun run registry new provider provider:<ns>/<id>
+   bun run registry new family family:<ns>/<id>
+   bun run registry new benchmark benchmark:<ns>/<id>
+   bun run registry new vocab vocab:<domain>/<ns>/<key>
+   ```
+3. Fill verified primary sources (`sources/<ns>/<key>.jsonc`) and bilingual `zh-CN` + `en` fields:
+   - Keep `org` (lab/company/maintainer/community author) distinct from `provider` (API storefront) and `operator`.
+   - Keep `family.parent` strictly single-parent and acyclic (arbitrary depth allowed; use `tags` for cross-cutting themes).
+   - For open `vocab/<domain>/<ns>/<key>.jsonc`, use lowercase kebab-case filename `key` while preserving the exact canonical `code` literal (e.g., `key: "per-m-tokens"`, `code: "per_M_tokens"`, `denominator: "1000000"`).
+4. Validate: `bun run registry impact --base origin/main && bun run registry check --changed --base origin/main`.
+
+### Scenario 2: New Model — Priced Commercial Models & Unpriced / Announced Preview Models
+
+Follow [`.agents/skills/record-model/SKILL.md`](.agents/skills/record-model/SKILL.md):
+
+#### A. Standard Priced / GA, Open-Weights, and Community Derivative Models
+1. Deduplicate via `bun run registry find "<model-name>"`. If the vendor only shipped updated weights or a dated revision of an existing product (e.g., `1214` succeeding `1017`), create a **snapshot** (`models/<ns>/<id>/snapshots/<key>.jsonc`), never a duplicate public model.
+2. Scaffold: `bun run registry new model model:<ns>/<id>` (or `snapshot`).
+3. Record release evidence using the 5-level hierarchy (`press_release > official_blog > api_changelog > model_card > official_social`), preserving original date precision (never fabricate `T00:00:00Z`).
+4. Pin predecessor capability inheritance (`inherits: { from: "model:<ns>/<id>", revision: "<rev>" }`): omit unmentioned inherited features, use `false` **only** with explicit removal proof, use `"unknown"` when contradictory, and use `{ add, remove, replace }` patches for set-valued fields. Never derive `contextWindow`, `maxInputTokens`, and `maxOutputTokens` from one another.
+5. For community derivatives (quantizations, fine-tunes, merges, distillations), populate `derivedFrom[]` with an independent `author` (never impersonating the upstream lab's `publisher` or `family`), `modelCard` URL, `weightsUrl`, `license`, and traceable `baseModel`.
+6. Write original `description["zh-CN"]`, `description.en`, and `descriptionBasis` (Scenario 5).
+
+#### B. Unpriced / Invite-Only / Announced Preview Models (e.g., `GPT-Ada`, `SeedWorld 1.0 Preview`)
+Publicly announced, waitlist/invite-only, or research preview models often publish official technical, release, or safety facts weeks or months before public pricing exists. Record them honestly without fabricating dummy tariffs:
+
+1. **Create `models/<ns>/<id>/model.jsonc`**:
+   - Set `stage: "preview"` (or `"research"` / `"experimental"` per official notice).
+   - Record verified `release` evidence, disclosed `architecture`, `modalities`, `limits`, `features`, `safetyEvaluations`, and original bilingual `zh-CN` + `en` descriptions (remember: no live availability or pricing statements inside `description`).
+2. **Optional Call-ID Binding (only if an API/preview call ID is publicly documented)**:
+   - Under `providers/<ns>/<id>/services/<key>/bindings/<key>.jsonc`, record the verbatim `callId`, `target: "model:<ns>/<id>"`, `targetState`, omit `offers`, and explicitly set `pricingStatus: "unpriced"` (valid `binding.pricingStatus` enum: `"published" | "unpriced" | "inquiry_only" | "free_preview"`).
+   - **NEVER** create a dummy tariff file or enter `"0"` / `$0` rates!
+3. **Update Lab Coverage Manifest (`coverage/<ns>/<key>.jsonc`)**:
+   - Record the model under `models[]` with `status: "covered"` and `modelRef: "model:<ns>/<id>"`, and pair it with a `pricingUnits[]` entry using `status: "unpriced"` and a clear `reason` (e.g., `"Publicly announced preview; API pricing not yet published"`). **NEVER** set `status: "unpriced"` on a `models[]` entry (`models[].status` only accepts `"covered" | "excluded" | "pending" | "alias_of_covered" | "retired_historical"`).
+4. **Update Additively Later When Public Pricing Launches**:
+   - Create the native-currency tariff under `providers/<ns>/<id>/services/<key>/prices/<key>.jsonc` citing the official pricing launch source and `term.effectiveFrom` (using `term.effectiveUntil` to close any superseded tariff).
+   - Update the binding's `pricingStatus` from `"unpriced"` to `"published"` (never `"priced"`) and link `offers`, update the `coverage/` `pricingUnits[]` entry from `"unpriced"` to `"covered"` (with `tariffOffer`), and append structured `history/` entries so pre-pricing history remains intact.
+
+**Schema-accurate `preview (unpriced) -> published pricing` transition:**
+
+```jsonc
+// 1. BEFORE (unpriced preview)
+// providers/<ns>/<prov>/services/<svc>/bindings/<key>.jsonc
+{
+  "callId": "example-preview-261215",
+  "target": "model:<ns>/<id>",
+  "targetState": "verified",
+  "status": "active",
+  "pricingStatus": "unpriced", // valid: "published" | "unpriced" | "inquiry_only" | "free_preview"
+  "sources": ["source:<ns>/preview-docs"]
+  // Omit `offers` — never fabricate a "0" tariff
+}
+
+// coverage/<ns>/<slug>.jsonc (relevant entries)
+// models[]:       { "officialName": "Example Preview", "callId": "example-preview-261215", "modelRef": "model:<ns>/<id>", "status": "covered" }
+// pricingUnits[]: { "unit": "example-preview-261215", "serviceRef": "service:<ns>/<prov>/<svc>", "status": "unpriced", "reason": "Public preview; commercial rates not yet published." }
+
+// 2. AFTER (additive update when public rates publish)
+// providers/<ns>/<prov>/services/<svc>/prices/example-standard.jsonc
+{
+  "offer": "example-standard",
+  "service": "service:<ns>/<prov>/<svc>",
+  "target": "model:<ns>/<id>",
+  "coverage": "complete",
+  "term": { "kind": "effective", "effectiveFrom": "2027-02-01T00:00:00Z" },
+  "quotes": {
+    "USD": { "source": "source:<ns>/pricing-launch", "unit": "per_M_tokens", "charges": { "input": "1.5", "output": "6" } }
+  }
+}
+
+// Update binding:  "pricingStatus": "published", "offers": ["example-standard"]
+// Update coverage pricingUnits[]: { "unit": "per_M_tokens", "serviceRef": "service:<ns>/<prov>/<svc>", "tariffOffer": "example-standard", "status": "covered" }
+```
+
+### Scenario 3: Provider Call-ID Bindings & Native-Currency Tariffs
+
+Follow [`.agents/skills/maintain-offers/SKILL.md`](.agents/skills/maintain-offers/SKILL.md):
+
+1. Check existing services and call IDs: `bun run registry find "<provider-or-call-id>"`.
+2. Classify each `service.jsonc` independently across all 5 channel axes (`origin`, `sale`, `operation`, `routing`, `authorization`), naming exact `seller`, `operator`, and `billingEntity`.
+3. Preserve verbatim `callId` strings (exact casing, `/`, `:`, `.`). When a rolling alias retargets to a new snapshot, append a new time-bounded binding (`effective.from` / `effective.until`) and preserve the old target in history.
+4. Record each official settlement currency (`CNY`, `USD`, `EUR`, etc.) independently under `quotes.<CURRENCY>` with its own primary source and `term` (`term.effectiveFrom` / `term.effectiveUntil`) window — **zero FX conversion**, **zero cross-currency fallback**, and **minimal diffs** (changing `CNY` leaves `USD` and comments untouched).
+5. Encode complex billing rules accurately:
+   - **Volume tiers**: Explicitly specify `whole_request` (entire request reprices at threshold) vs. `graduated` (marginal per-band metering), `coverage` (`"complete"` vs. `"partial"`), and whether `cache_read` / `cache_write` tokens count toward the threshold (`includesCacheRead`, `includesCacheWrite`).
+   - **Holiday-aware peak/off-peak schedules**: Reference an explicit calendar (`calendar:cn/statutory-2026`, `calendar:cn/statutory-2027`), `timezone` (e.g., `"Asia/Shanghai"`), `weekdays`, `exclude`, `makeupWorkdaysAsWorkdays`, half-open `[start, end)` `windows`, and `timeBasis`.
+   - **Discount combinations**: Explicitly encode `combinations` using `stack`, `exclusive`, `replace`, or `unconfirmed` — never assume undocumented stacking or copy rules across vendors.
+6. Record standalone billable tools/services (web search, code containers, storage) under `resources/<ns>/<id>/resource.jsonc`.
+
+### Scenario 4: Lifecycle Events & 3-Tier Benchmark Results
+
+Follow [`.agents/skills/verify-events-and-results/SKILL.md`](.agents/skills/verify-events-and-results/SKILL.md):
+
+- **Lifecycle Events (`<entity>/events/<key>.jsonc`)**:
+  - Cite the authorized publisher (`vendor_official`, `provider_official`, etc.), exact `scope.level` (`model_global`, `snapshot`, `service`, `call_id`, `region`, `account_tier`, `market`), `locator`, and verbatim `rawStatusText`.
+  - Classify `retirement.retirementKind` accurately: `hard` (explicit official shutdown date → auto-evaluates to `retired` when `asOf >= deadline`) vs. `tentative`, `not_before`, and `pending` (review-only; never auto-retire).
+  - Model postponements, withdrawals, and restorations as new linked events using `supersedes` or `retracts` — never delete prior events.
+  - Never infer deprecation or retirement from a successor release, `"legacy"` badge, removed docs page, HTTP 404/500, or aggregator status.
+- **3-Tier Benchmark Results (`results/<ns>/<benchmark>/<key>.jsonc`)**:
+  - Strictly separate `reporterRelation`: `self_reported` (publishing lab), `third_party_independent` (independent evaluator), and `benchmark_maintainer` (benchmark/arena maintainer).
+  - Match `resultKind` to `benchmark.kind` (never label an `arena` `human_preference_rating` as `benchmark_score` or vice versa).
+  - Pin exact snapshots (`target.snapshot`), separate distinct thinking budgets / reasoning efforts / scaffolds / prompts into separate result files, distinguish `score.sampleSize` from `config.runs`, and record dynamic leaderboards as dated snapshots (`snapshotDate` / `observedAt`) without overwriting earlier dates.
+
+### Scenario 5: Original Bilingual `zh-CN` + `en` Descriptions
+
+Follow [`.agents/skills/write-descriptions/SKILL.md`](.agents/skills/write-descriptions/SKILL.md):
+
+1. Every formal model (and major org, family, provider, resource, and benchmark record) **MUST** ship with both `description["zh-CN"]` and `description.en` simultaneously.
+2. Cover the **7-item editorial checklist** naturally as one cohesive paragraph in each language: (1) official public name, (2) publishing lab, (3) evidence-backed product positioning, (4) predecessor/snapshot relationship when applicable, (5) verified parameters & capabilities, (6) primary strengths & target tasks, and (7) generation-specific highlights.
+3. **Target lengths (non-blocking guidance)**: `120–240` CJK characters (`zh-CN`) and `70–140` English words (`en`). Write idiomatic prose independently in each language from the same facts (original CC0-1.0 text; never paste vendor marketing blurbs or unreviewed machine translations).
+4. **Hard banned content**: ZERO current prices (`$`/`¥`/`元`/`CNY`/`USD`), ZERO discounts, ZERO benchmark scores or rankings, ZERO live availability/rollout claims, and ZERO hype/time-decaying superlatives (`最新`, `最先进`, `最强`, `SOTA`, `latest`, `most advanced`, `state-of-the-art`, `best-in-class`). Evidence-backed product tiers (`旗舰`/`flagship`, `主力`/`workhorse`, `快速`/`fast`, `轻量`/`lightweight`) are allowed.
+5. Maintain `descriptionBasis` (fact paths, revision, value fingerprint). Whenever `bun run registry impact` flags `descriptionBasis` drift, re-read and update **both** languages before refreshing the fingerprint.
+
+### Scenario 6: Brand-Rights-Verified SVG Icons & Multi-Variant Generation
+
+Follow [`.agents/skills/manage-icons/SKILL.md`](.agents/skills/manage-icons/SKILL.md) and [TRADEMARKS.md](TRADEMARKS.md):
+
+1. Verify official brand guidelines (`source` + `rightsUrl`) and set `redistribution` (`allowed` | `originalOnly` | `linkOnly` | `pending`) and `modification` (`allowed` | `colorOnly` | `layoutOnly` | `prohibited` | `pending`) in `<entity>/icons/<variant>.jsonc`.
+2. **Never commit `.svg` files** when `redistribution` is `linkOnly` or `pending`.
+3. **Never recolor, redraw, or add synthesis recipes** when `modification` is `prohibited` or `pending`.
+4. Drop any custom variant filename (`mono.jsonc`, `color.jsonc`, `square-bg.jsonc`, `dark.jsonc`, `wordmark.jsonc`, etc.) for automatic discovery. Manual official `.svg` files always override recipes and are never overwritten.
+5. Run `bun run icons:build && bun run icons:check` to verify deterministic double-builds, strict XML allowlist sanitization, `mr-<8hex>-` asset-scoped ID prefixing, brand-rights enforcement, non-cyclic fallbacks, and light (`#FFFFFF`) / dark (`#0B0F17`) contrast.
 
 ---
 
-## 5. Minimal-Diff & Bilingual Checklist / 最小改动与双语要求
+## 8. Missing or Conflicting Evidence Decision Table
 
-- **Touch only what changed:** Updating a CNY price must leave USD quotes, unrelated keys, and existing comments byte-for-byte intact.
-- **Decimal strings only for money & multipliers:** Write `"0.3"` or `"1.25"`, never `0.3` or `1e-3`.
-- **Both `zh-CN` and `en` are mandatory** for formal model descriptions (120–240 CJK chars / 70–140 EN words recommended). Follow the 7-item checklist in [.agents/skills/write-descriptions/SKILL.md](file:///home/ding/github/model-registry/.agents/skills/write-descriptions/SKILL.md). No prices, scores, availability, or hype words (`最新`/`SOTA`).
-- **Never edit generated files by hand:** Do not manually edit `editor/*.schema.json`, `docs/fields/*.md`, or `generated/icons/**`.
-
----
-
-## 6. Handling Missing or Conflicting Evidence / 缺失或冲突证据处理
-
-**Never guess, extrapolate, or fill placeholders to make a check pass.**
+**Never guess, extrapolate, or invent placeholder values to satisfy validation.**
 
 | Situation | Required Action |
 |---|---|
-| Official release date not yet in press release/blog | Use the highest available primary source down to verified `official_social`; if none exists, mark pending / stop. Never guess from snapshot dates or third-party listings. |
-| Feature not mentioned in new launch post | Omit the key so predecessor inheritance applies (or set `"unknown"` if contradictory). Never write `false` without explicit removal evidence. |
-| Currency or regional tier has no public price (contact-sales only) | Record the model/offer and mark price undisclosed/contact-sales; **never** enter `"0"` or convert from another currency using FX rates. |
-| Two primary sources conflict (e.g., old tariff vs new undated observation) | Scope the conflict narrowly, preserve both sources, mark the affected field disputed/pending, and open an issue or PR for maintainer adjudication. |
-| Brand logo permissions are unclear | Record `redistribution: "pending"` and `modification: "pending"` in `<variant>.jsonc` **without** committing any `.svg` file. |
-| Requested change crosses your authorization boundary | Do not direct-write; submit a Pull Request with full source citations and `bun run registry impact` output. |
+| Publicly announced / invite-only / preview model has no published pricing yet (e.g., `GPT-Ada`, `SeedWorld 1.0 Preview`) | Record `model.jsonc` with verified technical/safety/release facts, optional binding with `pricingStatus: "unpriced"` (omitting `offers`), and in `coverage/` record `models[].status: "covered"` paired with `pricingUnits[].status: "unpriced"`. **Never** create a fake `"0"` tariff. Add pricing additively once published (setting `term.effectiveFrom` and binding `pricingStatus: "published"`). |
+| Official release date not yet in press release/blog | Use the highest available primary tier down to verified `official_social`; if none exists, mark `release.dateStatus: "pending"` or stop. Never guess from snapshot suffixes or reseller listing dates. |
+| Feature not mentioned in a new launch post | Omit the key so pinned predecessor inheritance (`inherits`) applies; set `"unknown"` if sources conflict. Never write `false` without explicit removal proof. |
+| Currency or regional tier is contact-sales / inquiry-only | Record the model/offer and mark coverage `inquiry_only` (or pricing undisclosed). **Never** write `"0"` or convert from another currency using FX rates. |
+| Discount stacking behavior is not documented | Record `combinations` with `kind: "unconfirmed"` and a reason. Never silently stack discounts or copy another vendor's stacking rule. |
+| Two primary sources conflict (e.g., active tariff vs. undated observation) | Scope the conflict narrowly, preserve both sources, record the conflict/pending state, and open an issue or PR for maintainer adjudication. |
+| Shutdown date lacks timezone or exact wording | Preserve `rawDateText` and mark timezone/boundary pending (`retirementKind: "pending"` or `"tentative"`). Never fabricate `T00:00:00Z`. |
+| Brand logo redistribution or modification rights are unclear | Commit `<variant>.jsonc` with `redistribution: "pending"` and `modification: "pending"` **without** committing any `.svg` file. |
+| Requested change touches protected paths outside your authorization | Do not direct-write; submit a Pull Request with full source citations and `bun run registry impact` output for maintainer review. |
 
 ---
 
-## 7. Task-Specific Guides / 分任务指南
+## 9. Pre-PR / Pre-Landing Verification Checklist
 
-For step-by-step workflows, exact field pointers, and good/bad JSONC examples, use the 6 Agent Skills under `.agents/skills/`:
+Before opening a Pull Request or landing an authorized direct write, confirm every applicable item:
 
-1. [manage-entities](file:///home/ding/github/model-registry/.agents/skills/manage-entities/SKILL.md) — Orgs, labs, providers, families, benchmarks, open vocabularies
-2. [record-model](file:///home/ding/github/model-registry/.agents/skills/record-model/SKILL.md) — Models, snapshots, inheritance, capabilities, community derivatives
-3. [maintain-offers](file:///home/ding/github/model-registry/.agents/skills/maintain-offers/SKILL.md) — Services, 5-axis channels, call-ID bindings, native multi-currency tariffs, schedules
-4. [verify-events-and-results](file:///home/ding/github/model-registry/.agents/skills/verify-events-and-results/SKILL.md) — Lifecycle events & 3-tier benchmarks/leaderboards
-5. [write-descriptions](file:///home/ding/github/model-registry/.agents/skills/write-descriptions/SKILL.md) — Original bilingual `zh-CN` + `en` descriptions & `descriptionBasis`
-6. [manage-icons](file:///home/ding/github/model-registry/.agents/skills/manage-icons/SKILL.md) — SVG rights verification, manual originals, recipes, deterministic builds
+- [ ] **Deduplicated**: Ran `bun run registry find` and confirmed no duplicate entity/alias exists.
+- [ ] **Scope & Operation Valid**: Confirmed inclusion/exclusion criteria (Section 2) and `ADD` / `UPDATE` / `DELETE` policy (Section 3) — zero retired entities or `history/**` files deleted.
+- [ ] **Primary Sources Cited**: Every new or updated fact links to an authoritative primary URL with accurate date precision (no reseller-as-lab-truth, no fake `T00:00:00Z`).
+- [ ] **Honest Pricing**: Native currencies only, zero FX conversion, zero fake `"0"` prices for unpriced/preview or inquiry-only models.
+- [ ] **JSONC Discipline**: UTF-8, 2-space indent, trailing newline, no trailing commas, no duplicate keys, decimal strings for prices/ratios, untouched comments preserved, minimal diff.
+- [ ] **Bilingual Descriptions**: Both `zh-CN` and `en` are original CC0-1.0 prose passing the 7-item checklist with zero prices/scores/availability/hype words and synced `descriptionBasis`.
+- [ ] **SVG Rights & Safety** *(if touching icons)*: `redistribution` & `modification` verified, zero unauthorized `.svg` committed, `bun run icons:build && bun run icons:check` passed.
+- [ ] **No Generated/Build Artifacts Committed**: No manual edits to `editor/*.schema.json` or `docs/fields/*.md`, and `dist/` / `generated/` remain untracked.
+- [ ] **All Local Checks Green**:
+  - `bun run registry impact --base origin/main` reviewed
+  - `bun run registry check --changed --base origin/main` passed
+  - `bun run check && bun run lint && bun run build:json` passed
+  - `actionlint` passed *(if `.github/workflows/*.yml` changed)*
+
+---
+
+## 10. Agent Skills, Helper Scripts & Reference Index
+
+Each task-scoped skill under `.agents/skills/` bundles normative workflows (`SKILL.md`), detailed rule matrices (`references/rules.md`), validated positive/negative JSONC examples (`examples/good.jsonc`, `examples/bad.jsonc`), and — where provided for specialized tasks — companion helper/formatter scripts under `.agents/skills/<skill>/scripts/` alongside the repository's core CLI & formatting scripts in `tools/`.
+
+| Skill | Workflow Guide | Rules & Examples | Related CLI / Helper Tools |
+|---|---|---|---|
+| **Manage Entities** | [`SKILL.md`](.agents/skills/manage-entities/SKILL.md) | [`rules.md`](.agents/skills/manage-entities/references/rules.md) · [`good`](.agents/skills/manage-entities/examples/good.jsonc) · [`bad`](.agents/skills/manage-entities/examples/bad.jsonc) | `bun run registry {find,new,impact,check}`, [`docs/fields/org.md`](docs/fields/org.md), [`family.md`](docs/fields/family.md), [`vocab.md`](docs/fields/vocab.md) |
+| **Record Model** | [`SKILL.md`](.agents/skills/record-model/SKILL.md) | [`rules.md`](.agents/skills/record-model/references/rules.md) · [`good`](.agents/skills/record-model/examples/good.jsonc) · [`bad`](.agents/skills/record-model/examples/bad.jsonc) | `bun run registry {find,new,impact,check,coverage}`, [`docs/fields/model.md`](docs/fields/model.md), [`snapshot.md`](docs/fields/snapshot.md) |
+| **Maintain Offers** | [`SKILL.md`](.agents/skills/maintain-offers/SKILL.md) | [`rules.md`](.agents/skills/maintain-offers/references/rules.md) · [`good`](.agents/skills/maintain-offers/examples/good.jsonc) · [`bad`](.agents/skills/maintain-offers/examples/bad.jsonc) | `bun run registry {find,new,impact,check}`, [`docs/fields/service.md`](docs/fields/service.md), [`binding.md`](docs/fields/binding.md), [`tariff.md`](docs/fields/tariff.md), [`calendar.md`](docs/fields/calendar.md) |
+| **Verify Events & Results** | [`SKILL.md`](.agents/skills/verify-events-and-results/SKILL.md) | [`rules.md`](.agents/skills/verify-events-and-results/references/rules.md) · [`good`](.agents/skills/verify-events-and-results/examples/good.jsonc) · [`bad`](.agents/skills/verify-events-and-results/examples/bad.jsonc) | `bun run registry {new,impact,check,history replay}`, [`docs/fields/event.md`](docs/fields/event.md), [`result.md`](docs/fields/result.md) |
+| **Write Descriptions** | [`SKILL.md`](.agents/skills/write-descriptions/SKILL.md) | [`rules.md`](.agents/skills/write-descriptions/references/rules.md) · [`good`](.agents/skills/write-descriptions/examples/good.jsonc) · [`bad`](.agents/skills/write-descriptions/examples/bad.jsonc) | `bun run registry {find,impact,check}`, [`docs/fields/model.md`](docs/fields/model.md) |
+| **Manage Icons** | [`SKILL.md`](.agents/skills/manage-icons/SKILL.md) | [`rules.md`](.agents/skills/manage-icons/references/rules.md) · [`good`](.agents/skills/manage-icons/examples/good.jsonc) · [`bad`](.agents/skills/manage-icons/examples/bad.jsonc) | `bun run icons:build`, `bun run icons:check`, [`docs/fields/icon.md`](docs/fields/icon.md), [`TRADEMARKS.md`](TRADEMARKS.md) |
+
+**Repository Tooling & Generation Scripts (`package.json` / `tools/`):**
+- [`tools/registry.ts`](tools/registry.ts) — `find`, `new`, `impact`, `check`, `history replay`, `coverage`
+- [`tools/schema-gen.ts`](tools/schema-gen.ts) — `bun run schema` / `bun run schema:check`
+- [`tools/fields-gen.ts`](tools/fields-gen.ts) — `bun run fields:gen` / `bun run fields:check`
+- [`tools/icons/cli.ts`](tools/icons/cli.ts) — `bun run icons:build` / `bun run icons:check`
+- [`compat/cchp/verify.ts`](compat/cchp/verify.ts) — `bun run compat:cchp`
+- Biome linter/formatter — `bun run lint` (configured via [`biome.jsonc`](biome.jsonc))
+- Full bilingual field dictionary — [`docs/fields/README.md`](docs/fields/README.md)

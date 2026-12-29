@@ -1,0 +1,108 @@
+name: "Icon Asset / Trademark & Brand Rights | 图标资产 / 商标与品牌版权"
+description: "Submit a rights-verified SVG icon, update brand-rights metadata, report an unauthorized SVG, or file a priority trademark/copyright takedown request. | 提交合规 SVG 图标、更新品牌版权元数据、举报未授权 SVG，或发起商标/版权权利人优先下架请求。"
+title: "[Icon / Rights]: "
+labels:
+  - "icons"
+  - "trademark-request"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Third-Party Brand Rights & Legal Separation | 第三方商标版权边界与权利人通道
+
+        - **Excluded from MIT & CC0 (排除于 MIT 与 CC0 之外):** All third-party company names, model names, trademarks, and brand logos belong to their respective owners. See [TRADEMARKS.md](https://github.com/CCH-HQ/model-registry/blob/main/TRADEMARKS.md).
+        - **Strict Rights Rules (硬性版权门禁):**
+          - Every `<entity>/icons/<variant>.jsonc` MUST declare `source`, `rightsUrl`, `redistribution`, and `modification`.
+          - **NEVER commit `.svg` files** when `redistribution` is `linkOnly` or `pending` (downloadable != redistributable).
+          - **NEVER recolor, redraw, or synthesize** derived variants when `modification` is `prohibited` or `pending`.
+          - Unauthorized `.svg` files committed in violation of brand rights **MAY and WILL be deleted** promptly (preserving `.jsonc` metadata with `redistribution: "linkOnly"` or `"pending"`).
+        - **Brand Owner Takedowns (权利人优先响应):** Valid trademark/copyright takedown or update requests are prioritized and resolved promptly.
+
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: "Request Type | 请求类型"
+      options:
+        - "Trademark / Copyright Owner Takedown or Immediate Removal (Priority) | 商标/版权权利人下架或移除请求（优先处理）"
+        - "Brand Guidelines / Attribution / Rights Metadata Update | 品牌规范 / 归属声明 / 版权元数据更新"
+        - "Add Official SVG Icon (Verified Redistribution Allowed) | 新增官方 SVG 图标（已核验允许再分发）"
+        - "Add Metadata-Only Icon Entry (linkOnly / pending — NO .svg committed) | 新增仅元数据图标条目（linkOnly/pending，不含 SVG）"
+        - "Add Deterministic Synthesis Recipe (Verified Modification Allowed) | 新增确定性派生变体配方（已核验允许修改）"
+        - "Report Unauthorized SVG Committed in Repository | 举报仓库中未经授权的 SVG 文件"
+    validations:
+      required: true
+
+  - type: input
+    id: target_entity
+    attributes:
+      label: "Target Entity Typed Ref & Icon Variant | 目标实体引用与图标变体"
+      description: "Provide the entity ref and variant (`color`, `mono`, `wordmark`, `square-bg`, `dark`, etc.) or existing repository file path. | 填写实体引用与图标变体名，或仓库中受影响文件路径。"
+      placeholder: "e.g., org:openai/openai#icons/color (org/openai/openai/icons/color.jsonc)"
+    validations:
+      required: true
+
+  - type: input
+    id: source_url
+    attributes:
+      label: "Official Brand Asset Source URL (`source`) | 官方图标资源页链接"
+      description: "Official brand kit, media center, or official repo HTTPS URL (never third-party scraped icon mirrors). For takedowns, link to the official brand page. | 官方品牌资源包或官方仓库 HTTPS 链接（禁止第三方搬运图标站）。"
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: input
+    id: rights_url
+    attributes:
+      label: "Official Brand Guidelines / License URL (`rightsUrl`) | 官方品牌使用条款或开源许可链接"
+      description: "Direct HTTPS URL to the trademark guidelines, brand usage policy, or open license governing redistribution and modification. | 指向商标条款、品牌使用规范或开源协议的直链。"
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: redistribution
+    attributes:
+      label: "Verified Redistribution Permission (`redistribution`) | 再分发许可状态"
+      options:
+        - "allowed — Redistribution & packaged variants explicitly allowed | 明确允许再分发"
+        - "originalOnly — Official unaltered original SVG only | 仅允许分发官方未修改原稿"
+        - "linkOnly — Metadata/link only; NO .svg file committed | 仅外链元数据（严禁提交 SVG）"
+        - "pending — Unclear/unverified rights; NO .svg file committed | 权限待确认（严禁提交 SVG）"
+        - "Takedown / Remove existing asset immediately | 权利人要求立即移除"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: modification
+    attributes:
+      label: "Verified Modification Permission (`modification`) | 修改与派生许可状态"
+      options:
+        - "allowed — Recolor & layout derivation explicitly permitted | 允许改色与版式派生"
+        - "colorOnly — Single-color / monochrome adaptation only | 仅允许单色/改色适配"
+        - "layoutOnly — Canvas framing / padding only (no redraw/recolor) | 仅允许画布缩放留白（禁止改色重绘）"
+        - "prohibited — No recolor, redraw, or auto-synthesis | 禁止任何修改与派生"
+        - "pending — Unclear/unverified; no auto-synthesis | 权限待确认（禁止派生）"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: "Rights Clause Excerpt, Details, or Takedown Instructions | 条款摘录、详细说明或权利人联系信息"
+      description: "Quote the relevant brand-guide/license clause, note light/dark visibility (`themes`), or provide brand-owner contact/remediation instructions. | 摘录相关品牌条款或开源协议说明、明暗主题适配情况，或权利人处理要求。"
+      placeholder: |
+        - Relevant brand guideline / license excerpt:
+        - Theme visibility (`light` / `dark` / `any`):
+        - Requested action or brand owner contact details:
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: rights_checks
+    attributes:
+      label: "Compliance Confirmation | 合规确认"
+      options:
+        - label: "I understand third-party logos are excluded from MIT & CC0 (`TRADEMARKS.md`), and a publicly downloadable file does NOT imply redistribution or modification rights. | 我了解第三方图标不受 MIT 与 CC0 覆盖（见 TRADEMARKS.md），公开可下载不等于获得再分发或修改授权。"
+          required: true
+        - label: "If proposing a committed `.svg` file, I confirm it comes from an official authorized source, complies with XML security sanitization (no `<script>`, event handlers, or external URLs), and matches `redistribution` & `modification` above. | 若提议提交 `.svg` 文件，我确认其来自官方授权渠道、符合安全净化要求，且与上述权限声明一致。"
+          required: false

@@ -1,87 +1,132 @@
 ---
 name: write-descriptions
-description: Author and maintain mandatory original bilingual (zh-CN and en) descriptions for models, families, orgs, providers, and benchmarks following the 7-item editorial checklist and descriptionBasis fingerprint tracking in CCH-HQ/model-registry.
+description: End-to-end maintainer playbook for authoring and auditing timeless, neutral, independently written bilingual (zh-CN + en) descriptions and syncing SHA-256 descriptionBasis fact fingerprints.
 ---
 
-# Write Descriptions (`write-descriptions`)
+# Write Descriptions / 撰写双语说明与事实指纹同步
 
-Use this skill to draft, update, or re-review original Simplified Chinese (`zh-CN`) and English (`en`) descriptions backed strictly by structured fields and primary sources.
+Canonical maintainer playbook for `description` (`zh-CN` + `en`) across `model`, `family`, `org`, `provider`, `resource`, and `benchmark` entities, plus `model.descriptionBasis` SHA-256 fact fingerprints.
 
-## Trigger Conditions
+## Scope — What We Include vs Exclude (收录范围与排除边界)
 
-Activate this skill whenever you need to:
-- Write initial `description["zh-CN"]` and `description.en` for a new formal model, family, org, provider, or benchmark.
-- Re-review and update descriptions after `bun run registry impact` reports `descriptionBasis` drift (e.g., `contextWindow`, `maxOutputTokens`, `features`, or `inherits` changed value).
-- Add a new optional locale alongside existing `zh-CN` and `en` copy.
-- Edit prose for clarity, accuracy, or removal of banned terms.
+| Included (收录) | Excluded (不收录) | WHY (原因) |
+| --- | --- | --- |
+| Neutral, timeless, independently authored `zh-CN` and `en` descriptions grounded strictly in structured entity facts (`limits`, `modalities`, `reasoning`, `architecture`, `features`, `safetyEvaluations`) | Literal word-for-word machine translation or identical strings in both locales (`DESC_IDENTICAL_BILINGUAL`) | Both Chinese and English readers need natural, idiomatic technical prose rather than translationese. |
+| Concrete positioning, family lineage, verified technical boundaries, and real engineering use cases (`120–240` CJK chars in `zh-CN`; `70–140` words in `en` for formal models) | Live prices (`CNY (0.03)`, `0.03 元/次`, `$2/M`), benchmark scores (`SWE-bench 92.4%`, `Elo 1402`), live availability (`现已上线`, `now available`), and time-decaying superlatives (`最新`, `SOTA`, `world's best`) | Prices, leaderboard ranks, rollout status, and "latest" claims live in structured entities (`tariff`, `result`, `event`) and decay immediately inside prose. |
+| `descriptionBasis` with sorted `factPaths` and exact `sha256:...` `factFingerprint` on every `model.jsonc` | Stale fingerprints (`DESC_BASIS_DRIFT`), missing locales, or dropping `descriptionBasis` to bypass drift checks | Guarantees that any edit to `limits`, `features`, or `stage` automatically alerts reviewers to re-verify the prose. |
 
-## Pre-Flight Checklist
+---
 
-1. **Gather structured facts first**: Read the target record's verified `name`, `publisher`, `family`, `positioning`, `inherits`, `specs`, `features`, and primary source links. Never write from memory.
-2. **Verify all 7 checklist items**:
-   1. Official public name
-   2. Publishing lab
-   3. Product tier positioning (evidence-backed only: `旗舰`/`flagship`, `主力`/`workhorse`, `快速`/`fast`, `轻量`/`lightweight`)
-   4. Predecessor relationship (when one exists; attribute snapshot-specific upgrades to the exact snapshot)
-   5. Verified parameters & capabilities (modalities, context window, tools, thinking modes)
-   6. Primary strengths & target tasks
-   7. Generation-specific highlights
-3. **Audit against forbidden content**: Confirm ZERO current prices, discounts, benchmark scores/rankings, current availability/rollout status, marketing hype, or time-sensitive superlatives (`最新`, `最先进`, `最强`, `SOTA`, `latest`, `state-of-the-art`).
-4. **Check length targets**: Aim for **120–240 CJK characters** (`zh-CN`) and **70–140 English words** (`en`). Write idiomatic prose independently in each language from the same fact set — never commit unreviewed machine translations.
-5. **Confirm CC0 originality**: Descriptions are dedicated under [CC0 1.0](file:///home/ding/github/model-registry/LICENSE-DATA). Write original text; do not copy-paste vendor marketing copy verbatim.
+## Step 1: Primary Source Web Verification (从来源网页核实开始)
 
-## Step-by-Step Commands
+1. **Read the entity's own verified fields AND primary official docs first**:
+   - Inspect `model.jsonc` (or `resource.jsonc` / `org.jsonc`) alongside the linked `sources/<ns>/<key>.jsonc` official model card or docs page.
+   - **Never invent capabilities** not present in the entity's verified fields (e.g., do not claim image input when `modalities.input` is `["text"]`).
+2. **Unpriced / invite-only announced previews** (e.g., `GPT-Ada`, `SeedWorld 1.0 Preview`):
+   - Describe only officially published facts (preview stage, target domain, `safetyEvaluations`, core modalities) and explicitly note that commercial API pricing or full quota specs have not yet been published — **never** speculate on price tiers or GA timelines!
+3. **Billable `resource` descriptions** (e.g., `resources/minimax/web-search/resource.jsonc`):
+   - Describe what the resource does and how it is metered (`per_request`, `per_hour`), but put **ZERO currency symbols or numeric prices** in `description` — all rates belong strictly in `quotes`!
 
-```sh
-# 1. Inspect the target entity and check whether structured facts changed
-bun run registry find "<model-or-entity-name>"
+---
 
-# 2. Edit description["zh-CN"], description.en, and descriptionBasis in the target JSONC file
-#    (keep both languages side-by-side inside the same object; preserve comments & untouched lines)
+## Step 2: Query Existing Registry & Decide ADD vs UPDATE vs DELETE (查询现有条目并决策增/改/删)
 
-# 3. Verify descriptionBasis fingerprints and check for spec-value drift
-bun run registry impact --base origin/main
-
-# 4. Run bilingual completeness, banned-term, and fact-consistency checks
-bun run registry check --changed
-
-# 5. Run full repository verification before opening PR or direct write
-bun run check
+```bash
+bun run registry find "<entity-name>"
+bun run .agents/skills/write-descriptions/scripts/check-description.ts <entity.jsonc> --compute-basis
 ```
 
-## Field References
+| Action | When to Choose | Concrete Rule & WHY |
+| --- | --- | --- |
+| **ADD (新增)** | Every new `model`, `family`, `org`, `provider`, `resource`, or `benchmark` entity. | Author both `zh-CN` and `en` simultaneously plus `descriptionBasis` for models; never commit placeholders (`TBD`, `待补充`, `coming soon` -> `DESC_PLACEHOLDER`). |
+| **UPDATE (更新)** | Whenever `bun run registry impact` or `check-description.ts` flags `DESC_BASIS_DRIFT` after structural fields change, or when auditing away leaked prices/scores/superlatives. | Re-read the prose to ensure it reflects the updated facts, edit BOTH `zh-CN` and `en` cleanly, then recompute `factFingerprint` and bump `reviewedAt`. |
+| **MAY-DELETE (允许删除)** | Removing stale `warningOverrides` entries that are no longer triggered, or removing leaked price/hype clauses from prose. | Keep `warningOverrides` strictly minimal and justified. |
+| **NEVER-DELETE (严禁删除)** | Deleting one locale (`zh-CN` or `en`), or deleting `descriptionBasis` to silence `DESC_BASIS_DRIFT`. | Both locales are mandatory (`DESC_MISSING_LOCALE`), and `descriptionBasis` is the drift safety net. |
 
-- [docs/fields/model.md](file:///home/ding/github/model-registry/docs/fields/model.md) — `description` (`zh-CN` + `en` + optional locales) and `descriptionBasis`
-- [docs/fields/family.md](file:///home/ding/github/model-registry/docs/fields/family.md) — Family bilingual summaries
-- [docs/fields/org.md](file:///home/ding/github/model-registry/docs/fields/org.md) — Organization bilingual introductions
-- [docs/fields/benchmark.md](file:///home/ding/github/model-registry/docs/fields/benchmark.md) — Benchmark bilingual descriptions
-- [docs/fields/README.md](file:///home/ding/github/model-registry/docs/fields/README.md) — Full field index
+---
 
-## MUST / SHOULD / MUST NOT
+## Step 3: Field-by-Field Matrix (`MUST` / `SHOULD & MAY` / `MUST NOT`) & 7-Point Checklist
 
-| Level | Rule |
-|---|---|
-| **MUST** | Submit both `description["zh-CN"]` and `description.en` simultaneously for every formal model entry (hard-fail gate for both PRs and trusted-Agent direct writes). |
-| **MUST** | Ground every technical claim in structured fields and primary sources, attributing subjective task positioning to the publishing lab. |
-| **MUST** | Maintain `descriptionBasis` (fact paths, revision, and reviewed value fingerprints) and re-review **both** languages whenever a referenced value changes (`T21`). |
-| **MUST** | Distinguish `parameters.total`, `parameters.activePerToken`, `contextWindow`, and `thinkingBudget` accurately without conflating them. |
-| **MUST** | Attribute snapshot-specific upgrades (e.g., `1214` succeeding `1017`) strictly to that snapshot rather than generalizing to all earlier snapshots. |
-| **SHOULD** | Keep `zh-CN` within **120–240 CJK characters** and `en` within **70–140 English words** (non-blocking editorial guidance). |
-| **SHOULD** | Adjust narrative order naturally for first-generation models or undisclosed specs, recording the editorial reason in metadata rather than padding prose with `"unknown"`. |
-| **SHOULD** | Leave model descriptions untouched when making price-only updates. |
-| **MUST NOT** | Include prices, discounts, benchmark scores, rankings, availability/rollout status, marketing slogans, or time-sensitive superlatives (`最新`, `最先进`, `最强`, `SOTA`). |
-| **MUST NOT** | Leave either `zh-CN` or `en` missing, blank, copied as placeholder text, or filled with an unreviewed machine translation. |
-| **MUST NOT** | Copy copyrighted vendor blurbs verbatim or translate official product names, API IDs, or exact citations unnecessarily. |
+### Required & Optional Fields
+- **MUST**: `description["zh-CN"]` (non-empty idiomatic Chinese), `description.en` (non-empty idiomatic English). **WHY**: bilingual catalog parity is enforced across all descriptive schemas (`DESC_MISSING_LOCALE`).
+- **SHOULD & MAY** (on `model`): `descriptionBasis["zh-CN"]` and `descriptionBasis.en`, each with `factPaths` (JSON Pointers like `"/name"`, `"/limits"`, `"/features"`), `revision`, `factFingerprint` (`sha256:...` from `computeFactFingerprint`), `reviewedAt` (`YYYY-MM-DD`), optional `omittedChecklistItems` (explaining intentionally omitted checklist dimensions, e.g., when a model inherits or omits unconfirmed specs), and optional `warningOverrides` (`[{ term, context }]` ONLY for legitimate proper nouns that overlap a pattern).
+- **MUST NOT**: include prices (`CNY (0.03)`, `0.03 元/次`, `$2/M`, `per million tokens`, `限时折扣`), benchmark scores (`SWE-bench 92.4%`, `Elo 1402`, `排名第一`), availability (`现已上线`, `now available`, `coming soon`), superlatives (`最新`, `最强`, `SOTA`, `latest`, `world's best`, `#1`), placeholders (`TBD`, `待补充`), or stale `factFingerprint`.
 
-## References & Examples
+### 7-Point Editorial Checklist for Formal Models (`120–240` CJK chars / `70–140` EN words)
+1. **Identity & Positioning**: model name, publisher, tier (`flagship`, `fast`, `open-weights`, `preview`).
+2. **Lineage / Family**: family placement and key evolution from predecessor (when relevant).
+3. **Core Technical Specs**: verified `architecture` (MoE / open weights + license), `limits` (`1M` context / `384K` output), `modalities`.
+4. **Key Capabilities**: verified `reasoning` (toggleable / effort levels / always-on), `features` (tool calling, structured output, caching, batch).
+5. **Typical Use Cases**: concrete engineering workloads (long-repo coding, batch extraction, multimodal document synthesis).
+6. **Practical Boundaries / Trade-offs**: honest caveats (text-only input, fast-mode cost overhead, gated preview without public API tariff, always-on thinking latency).
+7. **Independent Bilingual Craft**: write `zh-CN` and `en` naturally in each language's technical register; verify lengths fall cleanly inside `120–240` CJK chars and `70–140` English words.
 
-- Detailed checklist, `DeepSeek-V4.1-Flash` §7.2 style reference, warning vs hard-fail matrix: [references/rules.md](file:///home/ding/github/model-registry/.agents/skills/write-descriptions/references/rules.md)
-- Valid JSONC example (featuring §7.2 `DeepSeek-V4.1-Flash` bilingual style reference): [examples/good.jsonc](file:///home/ding/github/model-registry/.agents/skills/write-descriptions/examples/good.jsonc)
-- Anti-pattern example (annotated hard-fail & warning violations): [examples/bad.jsonc](file:///home/ding/github/model-registry/.agents/skills/write-descriptions/examples/bad.jsonc)
+---
 
-## Missing-Evidence Exit Protocol
+## Step 4: Worked Real-Repo Comparisons & Good vs Bad Examples (+ WHY)
 
-When specs or lineage are undisclosed or unverified:
-1. **Undisclosed parameters or first-generation model**: Omit the undisclosed detail cleanly from prose (never fill prose with `"未知"` / `"unknown"`) and record why the checklist item does not apply in editorial metadata.
-2. **Spec value changed in structured fields (`T21`)**: Do **NOT** bump `descriptionBasis` blindly; re-read both `zh-CN` and `en`, update any stale number/capability, or explicitly confirm unchanged prose only if the change truly does not affect the copy.
-3. **Insufficient primary evidence to describe the model accurately**: **STOP** — wait for primary release documentation rather than guessing capabilities from model names or training memory.
+### Real-Repo Reference Patterns
+
+| Model / Reference | Key Fact Anchors to Highlight | Editorial Boundary / Caveat to State |
+| --- | --- | --- |
+| **DeepSeek-V4.1-Flash** ([model.jsonc](../../../models/deepseek/deepseek-v4.1-flash/model.jsonc)) | Open-weights MIT MoE, `1M` context / `384K` output, toggleable reasoning, implicit caching | Text-only input/output; native image/audio requires multimodal models. |
+| **GPT-Ada** ([good-unpriced-preview.jsonc](../record-model/examples/good-unpriced-preview.jsonc)) | Preview frontier reasoning model, published Preparedness Framework `safetyEvaluations` | Invite-only preview with no published public API tariff or finalized limits; zero price speculation. |
+| **Claude Opus 5.6** ([model.jsonc](../../../models/anthropic/claude-opus-5-6/model.jsonc)) | Inherits `claude-opus-5-5`, `1M` / `128K`, text+image+PDF native, 4-level extended thinking, conditional `fast_mode` | Fast-mode service tier incurs higher per-token overhead; records `omittedChecklistItems` where appropriate. |
+| **Gemini Helium** ([model.jsonc](../../../models/google/gemini-helium/model.jsonc)) | Google DeepMind workhorse reasoning, `1,048,576` context / `65,536` output, 5 effort levels (`minimal`..`xhigh`) | State effort-level latency/cost trade-off neutrally without quoting prices. |
+| **Kimi K3.2 Flash** ([model.jsonc](../../../models/moonshot/kimi-k3.2-flash/model.jsonc)) | Always-on thinking (`thinking` param rejected; `reasoning_effort` default `max`), fast reasoning | Explicitly note reasoning cannot be toggled off, affecting minimal-latency non-thinking tasks. |
+| **Hunyuan-Flash / Hy4.1 flash** ([model.jsonc](../../../models/tencent/hunyuan-flash/model.jsonc)) | High-throughput fast lineage, `128K` context, implicit context caching, function calling & structured output | Tuned for high-frequency classification/extraction/chat rather than deep frontier reasoning. |
+
+### Worked Good vs Bad Fixtures
+
+| Example File | Verdict & WHY |
+| --- | --- |
+| [examples/good.jsonc](examples/good.jsonc) | **PASS** — `DeepSeek-V4.1-Flash` with idiomatic `zh-CN` (~190 CJK chars) + `en` (~85 words), zero banned terms, and exact matching `descriptionBasis` SHA-256 fingerprint (`0` errors, `0` warnings). |
+| [examples/bad.jsonc](examples/bad.jsonc) | **FAIL** — intentionally triggers `DESC_BANNED_PRICE` (`0.03 元/次`, `CNY (0.03)`, `$2 per million tokens`), `DESC_BANNED_BENCHMARK` (`SWE-bench 92.4%`), `DESC_BANNED_AVAILABILITY` (`现已上线`, `now available`), `DESC_BANNED_SUPERLATIVE` (`最新`, `SOTA`, `world's best`), `DESC_LENGTH_ADVISORY`, and `DESC_BASIS_DRIFT`. |
+
+---
+
+## Step 5: Runnable Description Audit & Fingerprint Script (`scripts/check-description.ts`)
+
+Check lengths, banned patterns, and compute exact copy-pasteable `descriptionBasis` SHA-256 fingerprints:
+
+```bash
+# Audit description copy, lengths, and descriptionBasis drift
+bun run .agents/skills/write-descriptions/scripts/check-description.ts <entity.jsonc>
+
+# Print ready-to-paste descriptionBasis JSON computed from the model's live fields
+bun run .agents/skills/write-descriptions/scripts/check-description.ts <model.jsonc> --compute-basis
+
+# Strict mode (also fails on length advisory warnings)
+bun run .agents/skills/write-descriptions/scripts/check-description.ts <model.jsonc> --strict
+```
+
+What it verifies: strict JSONC + Zod schema, `validateEntityDescription` (all `DESC_*` rules), exact `countZhChars` (target `120–240`) and `countEnWords` (target `70–140`), and deterministic `computeFactFingerprint` hashes matching `rules/descriptions.ts`.
+
+---
+
+## Step 6: Local Self-Check & Self-Audit Checklist
+
+```bash
+bun run .agents/skills/write-descriptions/scripts/check-description.ts <changed-entity.jsonc> --strict
+bun run registry impact
+bun run registry check --changed
+bun run check
+bun run lint
+```
+
+Manual diff self-audit:
+- [ ] `zh-CN` is 120–240 CJK chars and `en` is 70–140 words (for formal models).
+- [ ] Zero currency symbols, numeric prices, `/次`, benchmark percentages, Elo scores, `现已上线`/`now available`, or `最新`/`SOTA`.
+- [ ] Both locales read naturally on their own (not stiff word-for-word translations).
+- [ ] Every capability mentioned in prose exists in the entity's structured JSONC fields.
+- [ ] `descriptionBasis` `factFingerprint` matches `--compute-basis` output with zero drift.
+
+---
+
+## Step 7: Writing & Submitting the PR (提交 PR 规范)
+
+1. **Title & commit convention**: `docs(models): write bilingual description and basis for <ns>/<slug>` or `fix(descriptions): remove price leak in <entity>`.
+2. **Fill [.github/PULL_REQUEST_TEMPLATE.md](../../../.github/PULL_REQUEST_TEMPLATE.md)**: paste `check-description.ts --strict` output (showing char/word counts and fingerprint sync), `bun run registry impact`, and `bun run registry check --changed`.
+3. **CI & Trusted-Agent Boundaries**: scope edits to entity `description` / `descriptionBasis` fields; never edit `rules/descriptions.ts` or `schemas/` to weaken validation rules in a copy PR.
+
+See [references/rules.md](references/rules.md) for the complete `DESC_*` error-code catalog and exact banned pattern details.

@@ -1,35 +1,41 @@
+// Bad model example: deliberately combines 5 real anti-patterns caught by `scripts/check-model.ts`:
+// 1. Fabricated UTC midnight `release.date` (`T00:00:00Z`) without `timezoneNote` -> RELEASE_FABRICATED_MIDNIGHT.
+// 2. Lab impersonation in `derivedFrom` (`publisher: "org:meta/meta"` for an Unsloth community GGUF) -> AUTH_DERIVATIVE_LAB_IMPERSONATION.
+// 3. Unverified bare `false` feature (`json_mode: false`) with no `evidence` -> FEATURE_UNVERIFIED_FALSE.
+// 4. Empty array override (`tasks: []`) while inheriting -> INH_EMPTY_ARRAY_OVERRIDE.
+// 5. Price (`$0.5/M`) + superlative (`最新` / `SOTA`) leaks in `description` -> DESC_BANNED_PRICE & DESC_BANNED_SUPERLATIVE.
 {
-  // BAD EXAMPLE — DO NOT COPY!
-  // Annotated list of rule violations that cause `bun run registry check` to fail:
-  //
-  // 1. `name` copies a reseller's routing slug instead of the official public product name.
-  // 2. `release.date` fabricates a UTC midnight timestamp from a snapshot suffix and cites a reseller catalog.
-  // 3. `inherits` omits immutable `revision`, illegally tracking a moving upstream target.
-  // 4. `specs.maxInputTokens` is fabricated by subtracting maxOutputTokens from contextWindow without vendor proof.
-  // 5. `features.structuredOutput` is set to `false` solely because the launch press release did not mention it (MUST omit to inherit!).
-  // 6. `features.thinkingLevels` uses an empty array `[]` to imply deletion instead of an explicit set patch `{ "replace": [] }` with evidence.
-  // 7. `description.en` is missing (mandatory bilingual violation) and `description.zh-CN` uses banned word "最强" and current pricing.
-  "name": "openrouter/example-flash-2-20260601",
-  "family": "family:example/flash",
-  "publisher": "org:example/lab",
-  "release": {
-    "date": "2026-06-01T00:00:00Z",
-    "evidenceKind": "third_party",
-    "source": "https://reseller.example.org/models/example-flash-2"
-  },
+  "name": "Bad Community GGUF Example",
+  "family": "family:meta/llama-4",
+  "publisher": "org:meta/meta",
   "inherits": {
-    "from": "model:example/flash-1"
+    "from": "model:meta/llama-4-scout",
+    "revision": "r1"
   },
-  "specs": {
-    "contextWindow": 262144,
-    "maxInputTokens": 245760,
-    "maxOutputTokens": 16384
+  "tasks": [
+    "text-generation"
+  ],
+  "tags": [],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-04-06T00:00:00Z",
+    "dateStatus": "confirmed",
+    "source": "source:unsloth/llama-4-scout-gguf-hf"
   },
+  "derivedFrom": [
+    {
+      "baseModel": "model:meta/llama-4-scout",
+      "method": "quantize",
+      "author": "org:unsloth/unsloth",
+      "modelCard": "https://huggingface.co/unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF",
+      "license": "Llama-4-Community"
+    }
+  ],
   "features": {
-    "structuredOutput": false,
-    "thinkingLevels": []
+    "json_mode": false
   },
   "description": {
-    "zh-CN": "Example Flash 2 是目前最强的最新模型，每百万 token 仅需 1 元。"
+    "zh-CN": "这是最新的 SOTA 开源量化模型，API 仅需 0.5 美元/百万 tokens，现已上线。",
+    "en": "The latest SOTA quantized model priced at $0.5 per million tokens and now available."
   }
 }

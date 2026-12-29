@@ -1,0 +1,89 @@
+name: "Data Error / Duplicate / Disputed Fact | 数据纠错 / 重复条目 / 事实争议"
+description: "Report a factual error, duplicate entity, fabricated price, wrong/broken source, or request an eligible deletion (duplicates, fabricated records, or unauthorized SVGs only). | 报告事实错误、重复条目、虚假价格、错误/失效来源，或申请符合条件的删除/合并。"
+title: "[Data Error]: "
+labels:
+  - "data-error"
+  - "needs-triage"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Deletion vs Preservation Policy | 哪些可以删除 vs 哪些绝对不能删除
+
+        **MAY Delete (允许删除 — 须附明确理由与证据):**
+        - **Accidental duplicate entries (重复条目)** — after merging valid aliases, bindings, and sources into the canonical entry.
+        - **Demonstrably fabricated / rumor / erroneously merged records (确凿虚构/传闻/误并记录)** — entries never officially published or proven invalid.
+        - **Unauthorized `.svg` files (未经授权的 SVG 文件)** — delete the `.svg` file while keeping `.jsonc` metadata with `redistribution: "linkOnly"` or `"pending"`.
+        - **Resolved `pendingItems`** inside `coverage/` or unreferenced temporary scratch fixtures.
+
+        **NEVER Delete (绝对禁止删除):**
+        - Published or retired models, snapshots, families, organizations, providers, benchmarks, historical tariffs, permanent `history/**`, or referenced `sources/**`.
+        - Retired items stay in the registry with a verified `retired` event or `effective.until` so bitemporal `asOf`/`knownAt` replay and historical billing audits remain intact. **Never rename or delete stable IDs on rebranding.**
+
+  - type: dropdown
+    id: issue_category
+    attributes:
+      label: "Issue Category | 问题类型"
+      options:
+        - "Duplicate Entity (merge facts & delete duplicate) | 重复条目（合并后删除重复项）"
+        - "Demonstrably Erroneous / Rumor / Fabricated Record (eligible for deletion or retraction) | 确凿错误 / 传闻 / 虚构记录"
+        - "Factual Error vs Primary Official Source (correction / errata) | 与官方一手来源不符的事实错误"
+        - "Fabricated $0 Price or FX-Converted Rate | 编造 0 元假价格或汇率换算价格"
+        - "Unauthorized / Misattributed Source (e.g. reseller used as official lab truth) | 越权或错配来源（如用渠道页冒充官方）"
+        - "Bilingual Description Violation (prices / scores / hype words / copied prose) | 双语描述违规（含价格/分数/营销词/照搬原文）"
+        - "Conflicting Primary Sources (needs maintainer adjudication) | 多份一手来源冲突（需维护者裁定）"
+        - "Broken / Silently Modified Official Source URL | 官方来源失效或内容静默变更"
+    validations:
+      required: true
+
+  - type: input
+    id: affected_refs
+    attributes:
+      label: "Affected File Path(s) or Typed Ref(s) | 受影响文件路径或规范引用 ID"
+      description: "Provide exact repo paths or typed refs (`model:...`, `provider:...#prices/...`, `source:...`, etc.). | 填写准确的仓库文件路径或规范引用 ID。"
+      placeholder: "e.g., models/acme/foo/model.jsonc (model:acme/foo)"
+    validations:
+      required: true
+
+  - type: input
+    id: canonical_ref
+    attributes:
+      label: "Canonical Target Ref (for Duplicates Only) | 规范主条目引用（仅重复条目时填写）"
+      description: "If reporting a duplicate, specify which canonical record should be kept. | 若报告重复条目，请指明应保留的规范主条目。"
+      placeholder: "e.g., model:acme/foo-canonical"
+    validations:
+      required: false
+
+  - type: textarea
+    id: problem_details
+    attributes:
+      label: "What Is Wrong & Proposed Resolution (UPDATE vs DELETE) | 问题描述与建议处理方式（更新 vs 删除）"
+      description: "Quote the exact JSON path/field that is wrong, explain why, and state whether this requires a factual correction/errata (`UPDATE`) or an eligible deletion (`DELETE`). | 指明出错的精确字段路径与原因，并明确建议修正（UPDATE）还是合规删除（DELETE）。"
+      placeholder: |
+        - Exact JSON path / value in repo:
+        - Why it is wrong or duplicated:
+        - Recommended action (`UPDATE` correction/errata vs `DELETE` duplicate/erroneous/unauthorized SVG):
+    validations:
+      required: true
+
+  - type: textarea
+    id: primary_evidence
+    attributes:
+      label: "Primary Official Proof | 一手官方证明"
+      description: "Provide direct `https://` official URL(s) and retrieval date (`YYYY-MM-DD`) verifying the correction, conflict, or erroneous status. | 提供直接的一手官方链接与核验日期以证明该错误、冲突或重复关系。"
+      placeholder: |
+        - URL: https://...
+        - Retrieved / Observed: YYYY-MM-DD
+        - Supporting quote / locator: "..."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: deletion_guard
+    attributes:
+      label: "Preservation & Evidence Confirmation | 历史保护与证据确认"
+      options:
+        - label: "If requesting a deletion, I confirm the target is ONLY an accidental duplicate, demonstrably erroneous/rumor record, unauthorized `.svg`, or resolved pending item — and NOT a retired model, snapshot, historical tariff, or `history/**` record. | 若申请删除，我确认目标仅属重复条目、确凿错误/传闻记录、未授权 SVG 或已解决待办项，而非已退役实体、历史费率或 `history/**` 记录。"
+          required: true
+        - label: "I have provided verifiable primary-source URLs (or exact repository paths for duplicates / policy violations). | 我已附上可核验的一手来源链接（或重复/违规条目的准确仓库路径）。"
+          required: true

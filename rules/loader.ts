@@ -522,26 +522,85 @@ export function resolveEntityRef(
       }
       return { resolved: catalog.models.has(baseId), canonicalTargetId: baseId };
     }
-    case "provider":
+    case "provider": {
+      if (fragment?.startsWith("#tariffs/")) {
+        const tariffId = `${baseId}${fragment}`;
+        if (!catalog.providers.has(baseId)) {
+          return {
+            resolved: false,
+            canonicalTargetId: tariffId,
+            missingDetail: `provider '${baseId}'`,
+          };
+        }
+        const hasTariff = catalog.tariffs.has(tariffId);
+        return {
+          resolved: hasTariff,
+          canonicalTargetId: tariffId,
+          missingDetail: hasTariff ? undefined : `tariff '${tariffId}'`,
+        };
+      }
       return { resolved: catalog.providers.has(baseId), canonicalTargetId: baseId };
+    }
     case "service": {
       const svc = findServiceRecord(catalog, baseId);
       if (!svc) {
-        return { resolved: false, canonicalTargetId: baseId };
+        const canonicalTargetId = fragment ? `${baseId}${fragment}` : baseId;
+        return {
+          resolved: false,
+          canonicalTargetId,
+          missingDetail: fragment ? `service '${baseId}'` : undefined,
+        };
       }
       if (fragment?.startsWith("#bindings/")) {
         const bId = `${svc.id}${fragment}`;
-        return { resolved: catalog.bindings.has(bId), canonicalTargetId: bId };
+        const hasBinding = catalog.bindings.has(bId);
+        return {
+          resolved: hasBinding,
+          canonicalTargetId: bId,
+          missingDetail: hasBinding ? undefined : `binding '${bId}'`,
+        };
+      }
+      if (fragment?.startsWith("#prices/")) {
+        const tariffId = `${svc.id}${fragment}`;
+        const hasTariff = catalog.tariffs.has(tariffId);
+        return {
+          resolved: hasTariff,
+          canonicalTargetId: tariffId,
+          missingDetail: hasTariff ? undefined : `tariff '${tariffId}'`,
+        };
+      }
+      if (fragment?.startsWith("#tariffs/")) {
+        const tariffKey = fragment.slice("#tariffs/".length);
+        const exactTariffId = `${svc.id}${fragment}`;
+        const priceTariffId = `${svc.id}#prices/${tariffKey}`;
+        if (catalog.tariffs.has(exactTariffId)) {
+          return { resolved: true, canonicalTargetId: exactTariffId };
+        }
+        if (catalog.tariffs.has(priceTariffId)) {
+          return { resolved: true, canonicalTargetId: priceTariffId };
+        }
+        return {
+          resolved: false,
+          canonicalTargetId: exactTariffId,
+          missingDetail: `tariff '${exactTariffId}'`,
+        };
       }
       if (fragment?.startsWith("#offers/")) {
         const offerKey = fragment.slice("#offers/".length);
         const hasInline = Boolean(svc.data.offers && Object.hasOwn(svc.data.offers, offerKey));
-        const hasTariff = Array.from(catalog.tariffs.values()).some(
-          (t) =>
-            (t.parentId === svc.id || t.data.service === svc.id) &&
-            (t.localKey === offerKey || t.data.offer === offerKey),
-        );
-        return { resolved: hasInline || hasTariff, canonicalTargetId: `${svc.id}${fragment}` };
+        const exactOfferId = `${svc.id}${fragment}`;
+        const matchingTariff =
+          catalog.tariffs.get(exactOfferId) ??
+          Array.from(catalog.tariffs.values()).find(
+            (t) =>
+              (t.parentId === svc.id || t.data.service === svc.id) &&
+              (t.localKey === offerKey || t.data.offer === offerKey),
+          );
+        return {
+          resolved: hasInline || Boolean(matchingTariff),
+          canonicalTargetId: matchingTariff?.id ?? exactOfferId,
+          missingDetail: hasInline || matchingTariff ? undefined : `offer '${exactOfferId}'`,
+        };
       }
       return { resolved: true, canonicalTargetId: svc.id };
     }

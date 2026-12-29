@@ -1,30 +1,33 @@
+// Good hard-deadline retirement event example:
+// modeled on `models/xai/grok-3/events/2026-05-15-retirement.jsonc`.
+// - Official authority (`vendor_official`), explicit ISO-8601 offset (`-07:00`) AND IANA `timezoneNote`,
+//   verbatim `rawStatusText`, and concrete `migration` target.
 {
-  // Good example: scoped hard-deadline retirement event for a specific snapshot on one provider.
-  // File path: models/example/flash-1/events/retire-0601-api.jsonc
-  "kind": "retirement",
-  "target": "model:example/flash-1#snapshots/0601",
+  "kind": "retirement_confirmed",
+  "subject": "model:xai/grok-3",
   "scope": {
-    "provider": "provider:example/api",
-    "region": "global"
+    "level": "model_global"
   },
-  "authority": "org:example/lab",
-  "announcedAt": "2026-09-01",
-  "statusText": "Deprecated on 2026-09-01; API access to snapshot 0601 shuts down at 2026-12-01T00:00:00Z.",
-  "lifecycleState": "deprecated",
+  "authority": "vendor_official",
+  "announcedAt": "2026-02-20",
+  "checkedAt": "2026-12-29",
+  "source": "source:xai/docs-deprecations",
+  "locator": "Grok 3 Deprecation and Shutdown Schedule",
+  "rawStatusText": "Grok 3 API access will shut down on May 15, 2026 at 12:00 PM PT (America/Los_Angeles). Migrate to grok-4.3.",
+  "newStage": "retired",
   "retirement": {
-    "kind": "hard",
-    "deadline": "2026-12-01T00:00:00Z",
-    "timezone": "UTC"
+    "date": "2026-05-15T12:00:00-07:00",
+    "retirementKind": "hard",
+    "rawDateText": "May 15, 2026 at 12:00 PM PT",
+    "timezoneNote": "America/Los_Angeles"
   },
   "migration": {
-    "recommendedTarget": "model:example/flash-2",
-    "note": "Official deprecation notice recommends migrating to Example Flash 2."
-  },
-  "source": {
-    "url": "https://example.com/docs/deprecations#flash-1-0601",
-    "kind": "api_changelog",
-    "locator": "deprecations-table-row-flash-1-0601",
-    "publishedAt": "2026-09-01",
-    "checkedAt": "2026-12-29"
+    "recommendedTarget": "model:xai/grok-4.3",
+    "callIdReplacement": "grok-4.3",
+    "compatible": true,
+    "notes": {
+      "zh-CN": "官方下线通知建议将 grok-3 调用迁移至 grok-4.3。",
+      "en": "Official deprecation notice recommends migrating grok-3 workloads to grok-4.3."
+    }
   }
 }

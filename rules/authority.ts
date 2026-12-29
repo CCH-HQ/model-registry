@@ -323,17 +323,44 @@ export function validatePointerAuthority(
   };
 }
 
+function getBaseModelPublisher(catalog: RegistryCatalog, baseModelRef: string): string | undefined {
+  const baseModelId = stripFragment(baseModelRef);
+  const baseModel = catalog.models.get(baseModelId)?.data;
+  if (!baseModel) {
+    return undefined;
+  }
+  return baseModel.publisher ?? catalog.families.get(baseModel.family)?.data.publisher;
+}
+
+function getImpersonatedBasePublishers(
+  catalog: RegistryCatalog,
+  model: { derivedFrom?: Array<{ baseModel: string; author?: string }> },
+): Set<string> {
+  const excluded = new Set<string>();
+  if (!model.derivedFrom) {
+    return excluded;
+  }
+  for (const d of model.derivedFrom) {
+    const basePub = getBaseModelPublisher(catalog, d.baseModel);
+    if (d.author && basePub && d.author !== basePub) {
+      excluded.add(basePub);
+    }
+  }
+  return excluded;
+}
+
 function getModelAuthorizedOrgs(catalog: RegistryCatalog, modelId: string): Set<string> {
   const orgs = new Set<string>();
   const model = catalog.models.get(modelId)?.data;
   if (!model) {
     return orgs;
   }
-  if (model.publisher) {
+  const excludedBasePubs = getImpersonatedBasePublishers(catalog, model);
+  if (model.publisher && !excludedBasePubs.has(model.publisher)) {
     orgs.add(model.publisher);
   }
   const fam = catalog.families.get(model.family)?.data;
-  if (fam?.publisher) {
+  if (fam?.publisher && !excludedBasePubs.has(fam.publisher)) {
     orgs.add(fam.publisher);
   }
   if (model.derivedFrom) {
@@ -508,6 +535,50 @@ export function validateAuthority(catalog: RegistryCatalog): RuleDiagnostic[] {
           );
         }
 
+        // Community derivative isolation: third-party derivatives must not impersonate the base model's lab (T25)
+        const basePub = getBaseModelPublisher(catalog, entry.baseModel);
+        if (entry.author && basePub && entry.author !== basePub) {
+          const fam = catalog.families.get(model.family)?.data;
+          if (model.publisher === basePub) {
+            diagnostics.push(
+              makeDiagnostic({
+                ruleId: "AUTH_DERIVATIVE_LAB_IMPERSONATION",
+                severity: "error",
+                file: modelRec.file,
+                raw: modelRec.raw,
+                pointer: "/publisher",
+                message: `Community derivative '${modelRec.id}' (derivedFrom[${i}].author='${entry.author}') must not impersonate base model lab '${basePub}' as model.publisher.`,
+                fix: `Set 'publisher' to '${entry.author}' and use a community-owned family.`,
+              }),
+            );
+          } else if (model.publisher !== entry.author) {
+            diagnostics.push(
+              makeDiagnostic({
+                ruleId: "AUTH_DERIVATIVE_LAB_IMPERSONATION",
+                severity: "error",
+                file: modelRec.file,
+                raw: modelRec.raw,
+                pointer: "/publisher",
+                message: `Community derivative '${modelRec.id}' has model.publisher='${model.publisher ?? "(omitted)"}' which does not match derivedFrom[${i}].author='${entry.author}'.`,
+                fix: `Set 'publisher' to '${entry.author}'.`,
+              }),
+            );
+          }
+          if (fam?.publisher === basePub) {
+            diagnostics.push(
+              makeDiagnostic({
+                ruleId: "AUTH_DERIVATIVE_LAB_IMPERSONATION",
+                severity: "error",
+                file: modelRec.file,
+                raw: modelRec.raw,
+                pointer: "/family",
+                message: `Community derivative '${modelRec.id}' (derivedFrom[${i}].author='${entry.author}') must not attach to base model lab family '${model.family}' owned by '${basePub}'.`,
+                fix: `Create or reference a family owned by '${entry.author}' instead of '${basePub}'.`,
+              }),
+            );
+          }
+        }
+
         const cardUrl = entry.modelCard.trim();
         if (
           !cardUrl.startsWith("https://") ||
@@ -650,6 +721,134 @@ export function validateAuthority(catalog: RegistryCatalog): RuleDiagnostic[] {
             raw: eventRec.raw,
             pointer: "/source",
             message: `Lifecycle event '${eventRec.id}' source failed authority check: ${evCheck.reason}`,
+          }),
+        );
+      }
+    }
+  }
+
+  return diagnostics;
+}
+
+/**
+ * Validate benchmark result independence, reporter relation, maintainer alignment,
+ * and `resultKind` vs `benchmark.kind` compatibility (Spec §4.1 / §8, T20).
+ */
+export function validateBenchmarkResults(catalog: RegistryCatalog): RuleDiagnostic[] {
+  const diagnostics: RuleDiagnostic[] = [];
+
+  for (const resRec of catalog.results.values()) {
+    const res = resRec.data;
+    const baseModelId = stripFragment(res.target.model);
+    const benchRec = catalog.benchmarks.get(res.benchmark);
+    const modelOwnerOrgs = expandOrgLineage(catalog, getModelAuthorizedOrgs(catalog, baseModelId));
+
+    const isModelOwnerOrg = (orgId: string): boolean => {
+      if (modelOwnerOrgs.size === 0) {
+        return false;
+      }
+      const expanded = expandOrgLineage(catalog, [orgId]);
+      for (const o of expanded) {
+        if (modelOwnerOrgs.has(o)) {
+          return true;
+        }
+      }
+      return false;
+    };
+
+    if (
+      res.reporterRelation === "third_party_independent" ||
+      res.reporterRelation === "benchmark_maintainer"
+    ) {
+      if (isModelOwnerOrg(res.reporter)) {
+        diagnostics.push(
+          makeDiagnostic({
+            ruleId: "RESULT_INDEPENDENCE_VIOLATION",
+            severity: "error",
+            file: resRec.file,
+            raw: resRec.raw,
+            pointer: "/reporter",
+            message: `Result '${resRec.id}' declares reporterRelation='${res.reporterRelation}', but reporter '${res.reporter}' is authorized for target model '${res.target.model}'.`,
+            fix: "Use reporterRelation='self_reported' for vendor-reported results, or record an independent third-party reporter.",
+          }),
+        );
+      }
+      if (isModelOwnerOrg(res.executor)) {
+        diagnostics.push(
+          makeDiagnostic({
+            ruleId: "RESULT_INDEPENDENCE_VIOLATION",
+            severity: "error",
+            file: resRec.file,
+            raw: resRec.raw,
+            pointer: "/executor",
+            message: `Result '${resRec.id}' declares reporterRelation='${res.reporterRelation}', but executor '${res.executor}' is authorized for target model '${res.target.model}'.`,
+            fix: "Use reporterRelation='self_reported' when the model publisher executes the evaluation.",
+          }),
+        );
+      }
+      if (
+        res.reporterRelation === "benchmark_maintainer" &&
+        benchRec?.data.maintainer &&
+        res.reporter !== benchRec.data.maintainer
+      ) {
+        diagnostics.push(
+          makeDiagnostic({
+            ruleId: "RESULT_MAINTAINER_MISMATCH",
+            severity: "error",
+            file: resRec.file,
+            raw: resRec.raw,
+            pointer: "/reporter",
+            message: `Result '${resRec.id}' declares reporterRelation='benchmark_maintainer', but reporter '${res.reporter}' does not match benchmark '${res.benchmark}' maintainer '${benchRec.data.maintainer}'.`,
+            fix: `Set 'reporter' to '${benchRec.data.maintainer}' or use 'third_party_independent'.`,
+          }),
+        );
+      }
+    } else if (res.reporterRelation === "self_reported") {
+      if (modelOwnerOrgs.size > 0 && !isModelOwnerOrg(res.reporter)) {
+        diagnostics.push(
+          makeDiagnostic({
+            ruleId: "RESULT_SELF_REPORTED_UNAUTHORIZED",
+            severity: "error",
+            file: resRec.file,
+            raw: resRec.raw,
+            pointer: "/reporter",
+            message: `Result '${resRec.id}' declares reporterRelation='self_reported', but reporter '${res.reporter}' is not an authorized publisher/author of target model '${res.target.model}'.`,
+            fix: "Set 'reporter' to the model's publisher/author org or change 'reporterRelation' to 'third_party_independent' / 'benchmark_maintainer'.",
+          }),
+        );
+      }
+    }
+
+    const benchKind = benchRec?.data.kind as string | undefined;
+    if (benchKind) {
+      if (
+        res.resultKind === "benchmark_score" &&
+        (benchKind === "arena" || benchKind === "human_preference")
+      ) {
+        diagnostics.push(
+          makeDiagnostic({
+            ruleId: "RESULT_KIND_BENCHMARK_MISMATCH",
+            severity: "error",
+            file: resRec.file,
+            raw: resRec.raw,
+            pointer: "/resultKind",
+            message: `Result '${resRec.id}' uses resultKind='benchmark_score' on '${benchKind}' benchmark '${res.benchmark}'. Arena/human-preference benchmarks must not be recorded as static benchmark scores.`,
+            fix: "Use resultKind='human_preference_rating' or 'leaderboard_rank' for arena benchmarks.",
+          }),
+        );
+      } else if (
+        res.resultKind === "human_preference_rating" &&
+        (benchKind === "static_dataset" || benchKind === "live_benchmark")
+      ) {
+        diagnostics.push(
+          makeDiagnostic({
+            ruleId: "RESULT_KIND_BENCHMARK_MISMATCH",
+            severity: "error",
+            file: resRec.file,
+            raw: resRec.raw,
+            pointer: "/resultKind",
+            message: `Result '${resRec.id}' uses resultKind='human_preference_rating' on '${benchKind}' benchmark '${res.benchmark}'.`,
+            fix: "Use resultKind='benchmark_score' or 'leaderboard_rank' for dataset/live benchmarks.",
           }),
         );
       }

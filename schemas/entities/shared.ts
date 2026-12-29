@@ -201,6 +201,17 @@ export const triggerExprSchema: z.ZodType<TriggerExpr> = z.lazy(() =>
   }),
 );
 
+/**
+ * Strictly positive canonical base-10 decimal string (> 0; rejects "0", "0.0", "-1", leading zeros, exponents).
+ * Represented purely as a regex so JSON Schema Draft 2020-12 exports an exact `pattern`.
+ */
+export const positiveDecimalString = z
+  .string()
+  .regex(
+    /^(?:[1-9]\d*(?:\.\d+)?|0\.\d*[1-9]\d*)$/,
+    "Must be a strictly positive canonical base-10 decimal string (> 0, e.g. '1', '1000', '0.5')",
+  );
+
 /** Charge item: concise decimal string or full metered specification (Spec §6.2). */
 export const chargeSpecSchema = z.union([
   nonNegativeDecimalString,
@@ -208,7 +219,7 @@ export const chargeSpecSchema = z.union([
     price: nonNegativeDecimalString.optional(),
     status: z.enum(["priced", "included", "free", "not_applicable", "unknown"]).optional(),
     unit: nonEmptyString.optional(),
-    denominator: nonNegativeDecimalString.optional(),
+    denominator: positiveDecimalString.optional(),
     meter: nonEmptyString.optional(),
     includesMeters: z.array(nonEmptyString).optional(),
     requestScope: z.enum(["successful_only", "all_requests", "unknown"]).optional(),

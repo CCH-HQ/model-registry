@@ -1404,6 +1404,18 @@ export const CORE_FIELD_DOCS: Pick<
         evidenceRule: "废弃或下线变更应配合对应 `event` 记录。",
         fixHint: "使用 `active`, `deprecated`, `retired`, 或 `unknown`。",
       },
+      pricingStatus: {
+        ruleId: "BND-020",
+        zh: "绑定当前的定价公开状态：`published`（已公布正式报价）、`unpriced`（公开发布但暂未公布定价，如研究预览/邀测模型）、`inquiry_only`（需商务询价）、`free_preview`（官方明确免费预览）。",
+        en: "Current pricing publication status for this call-ID binding: `published` (official pricing published), `unpriced` (publicly announced or invite-only preview without published pricing yet), `inquiry_only` (enterprise sales-quoted), or `free_preview` (officially free preview).",
+        required: false,
+        goodExamples: ['"unpriced"', '"published"', '"inquiry_only"', '"free_preview"'],
+        badExamples: ['"tbd"', '"zero"'],
+        evidenceRule:
+          "当模型公开调用 ID 但官方暂未公布定价时显式标记 `unpriced` 且不填 `offers`（严禁虚构 `0` 价格）；官方公布定价后再切换为 `published` 并补充 `offers`。",
+        fixHint:
+          "使用 `published`, `unpriced`, `inquiry_only`, 或 `free_preview`；标记为 `unpriced` 或 `inquiry_only` 时不得同时填写非空 `offers`。",
+      },
       offers: {
         ruleId: "BND-016",
         zh: "关联的报价档位键名列表（对应 `tariff.offer`）。",

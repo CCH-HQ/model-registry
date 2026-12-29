@@ -1,0 +1,67 @@
+// Good coverage example: modeled on `coverage/openai/api-2026-12.jsonc`.
+// - Retired models (`claude-sonnet-4-5` / `gpt-4.5-preview`) are marked `retired_historical`, NEVER left `covered`.
+// - Announced unpriced/invite-only previews (e.g. GPT-Ada) are recorded in `models` (`status: "covered"`)
+//   and tracked in `pricingUnits` with `status: "unpriced"` — NEVER fabricating `"0"` tariffs.
+{
+  "lab": "org:openai/openai",
+  "group": "intl_frontier",
+  "baselineDate": "2026-12-29",
+  "scope": {
+    "includeRetired": true,
+    "includeOpenWeightsOnly": true,
+    "includePreview": true,
+    "regions": [
+      "GLOBAL"
+    ],
+    "notes": "Tracks active commercial API models, retired historical entries, and announced invite-only previews without fabricating unpriced tariffs."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://platform.openai.com/docs/models",
+      "kind": "models_docs",
+      "label": "OpenAI Models Documentation",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "url": "https://openai.com/api/pricing/",
+      "kind": "pricing_page",
+      "label": "OpenAI API Pricing",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "GPT-5.4",
+      "callId": "gpt-5.4",
+      "modelRef": "model:openai/gpt-5.4",
+      "status": "covered"
+    },
+    {
+      "officialName": "GPT-Ada",
+      "modelRef": "model:openai/gpt-ada",
+      "status": "covered",
+      "reason": "Announced invite-only preview model recorded with verified safetyEvaluations; no public API tariff yet."
+    },
+    {
+      "officialName": "GPT-4.5 Preview",
+      "callId": "gpt-4.5-preview",
+      "status": "retired_historical",
+      "reason": "Retired per official OpenAI deprecation notice; retained for historical replay only."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:openai/openai/api",
+      "tariffOffer": "gpt-5.4",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:openai/openai/api",
+      "tariffOffer": "gpt-ada",
+      "status": "unpriced",
+      "reason": "Announced unpriced invite-only preview; never substitute \"0\" rates — add tariff additively once published."
+    }
+  ]
+}

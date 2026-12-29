@@ -1,0 +1,97 @@
+// Good unpriced/invite-only preview model example: modeled on `GPT-Ada`.
+// - Uses `stage: "preview"`, records published `safetyEvaluations` from the official system card,
+//   and omits unconfirmed context limits instead of guessing.
+// - Never create a fake `"0"` tariff for this model; record pricing additively once announced!
+{
+  "name": "GPT-Ada",
+  "family": "family:openai/gpt",
+  "publisher": "org:openai/openai",
+  "revision": "r1",
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "code"
+  ],
+  "positioning": [
+    "frontier",
+    "reasoning"
+  ],
+  "stage": "preview",
+  "release": {
+    "date": "2026-12-10",
+    "dateStatus": "confirmed",
+    "source": "source:openai/gpt-ada-system-card",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "Transformer",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true
+  },
+  "safetyEvaluations": [
+    {
+      "framework": "OpenAI Preparedness Framework",
+      "version": "2026",
+      "domain": "cybersecurity",
+      "rating": "High",
+      "evaluator": "org:openai/openai",
+      "source": "source:openai/gpt-ada-system-card"
+    },
+    {
+      "framework": "OpenAI Preparedness Framework",
+      "version": "2026",
+      "domain": "cbrn",
+      "rating": "Medium",
+      "evaluator": "org:openai/openai",
+      "source": "source:openai/gpt-ada-system-card"
+    }
+  ],
+  "description": {
+    "zh-CN": "GPT-Ada 是 OpenAI 公布的预览阶段前沿推理模型，聚焦高复杂度科学推理、代码分析与安全评测验证。模型以文本输入与输出为核心，官方系统卡已公开其在 OpenAI Preparedness Framework 下的网络安全与生物化学风险等级评估。由于该型号处于受邀预览阶段，官方尚未发布公开 API 定价、速率配额或最终上下文窗口规格，适合关注前沿安全治理与早期能力演进的研究与评估团队参考，暂不宜直接规划常规生产部署。",
+    "en": "GPT-Ada is an announced preview-stage frontier reasoning model from OpenAI focused on complex analytical reasoning, software engineering tasks, and structured safety evaluation. Centered on text input and output, its published system card documents Preparedness Framework assessments across cybersecurity and CBRN risk domains. Because this preview release remains gated without published public API pricing, rate quotas, or finalized context window limits, it serves primarily for capability and governance tracking rather than routine production capacity planning."
+  },
+  "sources": [
+    "source:openai/gpt-ada-system-card"
+  ],
+  "notes": "Invite-only preview with no published commercial API tariff; track binding as unpriced until OpenAI publishes pricing.",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/modalities",
+        "/reasoning",
+        "/safetyEvaluations"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:fbd691166f8d843849889e969d44c47ed904b67b82e65bd0b654647034816321",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/modalities",
+        "/reasoning",
+        "/safetyEvaluations"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:fbd691166f8d843849889e969d44c47ed904b67b82e65bd0b654647034816321",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

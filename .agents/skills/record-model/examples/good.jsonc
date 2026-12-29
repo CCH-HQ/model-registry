@@ -1,78 +1,123 @@
+// Good priced model example: modeled on `models/anthropic/claude-opus-5-6/model.jsonc`.
+// - Pins `inherits` predecessor with explicit `revision: "r1"`.
+// - Records only officially verified capabilities (omits unverified features instead of writing `false`).
+// - Uses conditional feature object for `fast_mode` and matches `descriptionBasis` SHA-256 fingerprints.
 {
-  // Good example: synthetic public model with pinned predecessor inheritance,
-  // explicit capability removal, omitted inherited features, and complete bilingual copy.
-  // File path: models/example/flash-2/model.jsonc
-  "name": "Example Flash 2",
-  "family": "family:example/flash",
-  "publisher": "org:example/lab",
+  "name": "Claude Opus 5.6",
+  "family": "family:anthropic/claude-opus",
+  "publisher": "org:anthropic/anthropic",
+  "revision": "r1",
+  "inherits": {
+    "from": "model:anthropic/claude-opus-5-5",
+    "revision": "r1"
+  },
   "tasks": [
     "text-generation",
-    "image-understanding"
+    "code",
+    "reasoning",
+    "agentic-coding",
+    "vision-understanding"
   ],
   "positioning": [
-    "lightweight"
+    "flagship",
+    "reasoning",
+    "coding"
   ],
+  "stage": "ga",
   "release": {
-    "date": "2026-06-01",
-    "evidenceKind": "press_release",
-    "source": "https://example.com/releases/flash-2",
-    "retrievedAt": "2026-12-29"
+    "date": "2026-06-15",
+    "dateStatus": "confirmed",
+    "source": "source:anthropic/models-overview",
+    "sourceKind": "api_docs"
   },
-  "inherits": {
-    "from": "model:example/flash-1",
-    "revision": "r3"
+  "architecture": {
+    "kind": "Transformer",
+    "openWeights": false
   },
-  "specs": {
-    "contextWindowRaw": "256K",
-    "contextWindow": 262144,
-    "maxOutputTokens": 16384
+  "limits": {
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000
   },
-  "features": {
-    // Omitted `textOutput` and `stream` continue to inherit from model:example/flash-1@r3.
-    "toolCalls": false, // Explicitly removed in official release notes & API docs
-    "imageInput": true,
-    "videoInput": "unknown" // Conflicting mentions between blog and docs; paused pending confirmation
-  },
-  "description": {
-    "zh-CN": "Example Flash 2 是 Example 实验室面向交互式文档处理推出的轻量多模态模型，接替 Example Flash 1。模型支持文本和图像输入，具备 256K 上下文窗口和最高 16,384 token 输出能力，适合提取表格内容、识别跨页标题和整理图表说明。本代新增对图像输入的支持，可以同时读取页面截图与文字批注，并按指定顺序组织摘要，同时移除了前代的工具调用接口。",
-    "en": "Example Flash 2 is a lightweight multimodal model from Example Lab for interactive document processing, succeeding Example Flash 1. It accepts text and image inputs with a 256K context window and up to 16,384 output tokens, making it suited for extracting tables, identifying cross-page headings, and organizing chart notes. This generation adds native image input so it can read screenshots alongside written annotations in a requested order, while removing the tool-calling interface present in its predecessor."
-  },
-  "descriptionBasis": {
-    "zh-CN": {
-      "paths": [
-        "/name",
-        "/family",
-        "/inherits/from",
-        "/specs/contextWindowRaw",
-        "/specs/maxOutputTokens",
-        "/features/imageInput",
-        "/features/toolCalls"
-      ],
-      "revision": "r1"
-    },
-    "en": {
-      "paths": [
-        "/name",
-        "/family",
-        "/inherits/from",
-        "/specs/contextWindowRaw",
-        "/specs/maxOutputTokens",
-        "/features/imageInput",
-        "/features/toolCalls"
-      ],
-      "revision": "r1"
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "pdf"
+    ],
+    "output": [
+      "text"
+    ],
+    "ingestionPaths": {
+      "pdf": "native"
     }
   },
-  "evidence": {
-    "/release": {
-      "source": "https://example.com/releases/flash-2",
-      "locator": "announcement-header",
-      "checkedAt": "2026-12-29"
+  "reasoning": {
+    "supported": true,
+    "toggleable": true,
+    "effortLevels": [
+      "low",
+      "medium",
+      "high",
+      "max"
+    ]
+  },
+  "features": {
+    "stream": true,
+    "function_calling": true,
+    "structured_output": true,
+    "extended_thinking": true,
+    "context_caching": true,
+    "batch_api": true,
+    "fast_mode": {
+      "state": "conditional",
+      "conditions": [
+        "service_tier=fast"
+      ],
+      "note": "Available as a speed-optimized service tier with higher per-token pricing."
+    }
+  },
+  "description": {
+    "zh-CN": "Claude Opus 5.6 是 Anthropic 推出的旗舰级多模态推理与代码模型，承袭 Claude Opus 5.5 路线并原生支持 1M 上下文窗口与 128K 输出上限。模型可同时处理文本、图像与 PDF 文档，提供多档可调扩展思考、工具调用、结构化输出、提示词缓存、批处理接口及可选的高速模式。它面向长程自主编程、跨仓库架构重构、复杂文档综合分析与高可靠企业级智能体协作，适合在任务复杂度极高且容错率低的场景中使用，但高速档位伴随更高的推理成本开销。",
+    "en": "Claude Opus 5.6 is Anthropic's flagship multimodal reasoning and coding model, building on Claude Opus 5.5 with a native 1M-token context window and up to 128K output tokens. It processes text, images, and PDFs natively while supporting configurable extended thinking, tool calling, structured outputs, prompt caching, batch APIs, and an optional fast mode. Teams deploy it for sustained agentic coding, multi-repository refactoring, deep document synthesis, and high-reliability enterprise workflows, while accounting for higher token overhead when fast mode is enabled."
+  },
+  "docsUrl": "https://docs.anthropic.com/en/docs/about-claude/models/overview",
+  "tags": [
+    "flagship",
+    "1m-context",
+    "agentic-coding"
+  ],
+  "sources": [
+    "source:anthropic/models-overview",
+    "source:anthropic/pricing"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:354ddf6a3dc07421038bcdda312bf1006c1bad761fc3244dc1b27a64e6f16029",
+      "reviewedAt": "2026-12-29"
     },
-    "/features/toolCalls": {
-      "source": "https://example.com/docs/models/flash-2#breaking-changes",
-      "locator": "removed-tool-calls-note",
-      "checkedAt": "2026-12-29"
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:354ddf6a3dc07421038bcdda312bf1006c1bad761fc3244dc1b27a64e6f16029",
+      "reviewedAt": "2026-12-29"
     }
   }
 }

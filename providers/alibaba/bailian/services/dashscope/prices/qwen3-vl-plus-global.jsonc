@@ -41,27 +41,41 @@
           "basis": "input_tokens",
           "affects": [
             "input",
-            "output"
+            "output",
+            "cache_read",
+            "cache_write"
           ],
           "unit": "per_M_tokens",
           "bands": {
             "0_to_32k": {
               "gt": 0,
               "lte": 32000,
-              "input": "1",
-              "output": "10"
+              "charges": {
+                "input": "1",
+                "output": "10",
+                "cache_read": "0.1",
+                "cache_write": "1.25"
+              }
             },
             "32k_to_128k": {
               "gt": 32000,
               "lte": 128000,
-              "input": "1.5",
-              "output": "15"
+              "charges": {
+                "input": "1.5",
+                "output": "15",
+                "cache_read": "0.15",
+                "cache_write": "1.875"
+              }
             },
             "128k_to_256k": {
               "gt": 128000,
               "lte": 256000,
-              "input": "3",
-              "output": "30"
+              "charges": {
+                "input": "3",
+                "output": "30",
+                "cache_read": "0.3",
+                "cache_write": "3.75"
+              }
             }
           },
           "note": "China Mainland & Global deployment scope; K=1,000, M=1,000,000. All tokens in the request settle at the matched band rate."
@@ -86,8 +100,8 @@
             "cache_read",
             "cache_write"
           ],
-          "multiplier": "0.1",
-          "note": "Context caching bills cache_read hits at 10% of input token price; explicit cache creation bills cache_write at 125% of input token price.",
+          "multiplier": "1",
+          "note": "Explicit cache_read (0.1x input) and cache_write (1.25x input) rates are encoded directly in each band; multiplier=1 avoids double-discounting while enforcing batch vs context_cache mutual exclusivity.",
           "source": "source:alibaba/pricing-zh"
         }
       },
@@ -118,27 +132,41 @@
           "basis": "input_tokens",
           "affects": [
             "input",
-            "output"
+            "output",
+            "cache_read",
+            "cache_write"
           ],
           "unit": "per_M_tokens",
           "bands": {
             "0_to_32k": {
               "gt": 0,
               "lte": 32000,
-              "input": "0.2",
-              "output": "1.6"
+              "charges": {
+                "input": "0.2",
+                "output": "1.6",
+                "cache_read": "0.02",
+                "cache_write": "0.25"
+              }
             },
             "32k_to_128k": {
               "gt": 32000,
               "lte": 128000,
-              "input": "0.3",
-              "output": "2.4"
+              "charges": {
+                "input": "0.3",
+                "output": "2.4",
+                "cache_read": "0.03",
+                "cache_write": "0.375"
+              }
             },
             "128k_to_256k": {
               "gt": 128000,
               "lte": 256000,
-              "input": "0.6",
-              "output": "4.8"
+              "charges": {
+                "input": "0.6",
+                "output": "4.8",
+                "cache_read": "0.06",
+                "cache_write": "0.75"
+              }
             }
           },
           "note": "Alibaba Cloud Model Studio International native USD whole-request bands."
@@ -163,8 +191,8 @@
             "cache_read",
             "cache_write"
           ],
-          "multiplier": "0.1",
-          "note": "Context caching bills cache_read hits at 10% of input token price; explicit cache creation bills cache_write at 125% of input token price.",
+          "multiplier": "1",
+          "note": "Explicit cache_read (0.1x input) and cache_write (1.25x input) rates are encoded directly in each band; multiplier=1 avoids double-discounting while enforcing batch vs context_cache mutual exclusivity.",
           "source": "source:alibaba/pricing-en"
         }
       },

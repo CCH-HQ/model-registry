@@ -1,0 +1,99 @@
+// Good community derivative example: modeled on `models/unsloth/llama-4-scout-17b-16e-instruct-gguf/model.jsonc`.
+// - Sets `publisher` and `derivedFrom[0].author` to the community packager (`org:unsloth/unsloth`),
+//   NEVER impersonating the upstream lab (`org:meta/meta`).
+// - Links `derivedFrom[0].baseModel`, `modelCard`, `weightsUrl`, `license`, and `quantization`.
+{
+  "name": "Llama 4 Scout 17B-16E Instruct (Unsloth Dynamic 2.0 GGUF)",
+  "family": "family:unsloth/llama-4-gguf",
+  "publisher": "org:unsloth/unsloth",
+  "revision": "r1",
+  "tasks": [
+    "text-generation",
+    "code",
+    "vision-understanding"
+  ],
+  "positioning": [
+    "open-weights",
+    "quantized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-04-06",
+    "dateStatus": "confirmed",
+    "source": "source:unsloth/llama-4-scout-gguf-hf",
+    "sourceKind": "model_card"
+  },
+  "derivedFrom": [
+    {
+      "baseModel": "model:meta/llama-4-scout",
+      "method": "quantize",
+      "author": "org:unsloth/unsloth",
+      "modelCard": "https://huggingface.co/unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF",
+      "weightsUrl": "https://huggingface.co/unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF",
+      "license": "Llama-4-Community",
+      "quantization": "Unsloth Dynamic 2.0 GGUF (Q2_K_XL / Q4_K_XL / Q8_0)",
+      "note": "Community GGUF quantization preserving upstream Llama 4 Scout architecture and license."
+    }
+  ],
+  "architecture": {
+    "kind": "MoE",
+    "openWeights": true,
+    "license": "Llama-4-Community",
+    "parameters": {
+      "total": {
+        "raw": "109B",
+        "approximate": true,
+        "unit": "B"
+      },
+      "activePerToken": {
+        "raw": "17B",
+        "approximate": true,
+        "unit": "B"
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "Llama 4 Scout 17B-16E Instruct (Unsloth Dynamic 2.0 GGUF) 是 Unsloth 基于 Meta Llama 4 Scout 混合专家基座发布的动态量化权重版，总参数 109B、激活 17B，支持文本与图像输入。提供 Q2_K_XL、Q4_K_XL 与 Q8_0 等 GGUF 权重并沿用原许可，适配 llama.cpp 与显存受限的本地离线推理，低比特量化可能影响复杂推理精度。",
+    "en": "Llama 4 Scout 17B-16E Instruct (Unsloth Dynamic 2.0 GGUF) is a community-quantized weight distribution published by Unsloth and derived from Meta's Llama 4 Scout MoE base model, retaining 109B total parameters, 17B active parameters, and text-plus-image inputs. Distributed under the Llama-4-Community license across Q2_K_XL, Q4_K_XL, and Q8_0 GGUF formats, it targets local llama.cpp and edge inference deployments under tight memory budgets, while lower-bit quantizations may trade off accuracy on demanding reasoning tasks."
+  },
+  "sources": [
+    "source:unsloth/llama-4-scout-gguf-hf"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:0450aea2d8426dc7388d60d5aa9ca650598e9e5938fdb41bdee7bacaadbbd71a",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:0450aea2d8426dc7388d60d5aa9ca650598e9e5938fdb41bdee7bacaadbbd71a",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

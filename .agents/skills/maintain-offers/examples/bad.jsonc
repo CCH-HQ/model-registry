@@ -1,79 +1,61 @@
+// Bad tariff example: reproduces 4 REAL audit defects caught by `scripts/simulate-tariff.ts`:
+// 1. Missing `coverage` (`complete` / `partial`) -> LINT_TARIFF_MISSING_COVERAGE.
+// 2. Real Alibaba Bailian bug: `context_cache` sets `multiplier: "0.1"` across `["cache_read", "cache_write"]`
+//    with NO explicit `cache_write` charge (10x undercharge!) -> LINT_CACHE_WRITE_MISPRICED_AS_READ.
+// 3. Real BytePlus `seed-2-0-mini` bug: inverted `output < input` (`0.422 < 0.75`) -> LINT_INVERTED_OUTPUT_BELOW_INPUT.
+// 4. Fake `"0"` price for an unpriced preview (`EUR` quote `input: "0", output: "0"` without `pricingStatus: "free"`)
+//    -> LINT_FAKE_ZERO_PRICE_FOR_UNPRICED.
 {
-  // BAD EXAMPLE — DO NOT COPY!
-  // Annotated list of rule violations that cause `bun run registry check` to fail:
-  //
-  // 1. `quotes.USD` is fabricated via FX conversion from CNY instead of citing an official USD price page (Decision 19A / T15).
-  // 2. Prices use numeric floats (`0.006`, `2.0`, `1e-2`) instead of non-negative decimal strings.
-  // 3. `quotes.EUR` fills `"0"` for an unquoted currency instead of omitting it (`unknown` != free!).
-  // 4. Child source on `quotes.CNY` cites a third-party reseller instead of the named seller (T11 authority violation).
-  // 5. `coverage: "complete"` claims full coverage while `bands` leaves a gap between `0` and `32000` (starts at `gt: 32000`) (T18).
-  // 6. `combination` lists `batch-discount` and `priority-tier` as BOTH `stack` and `exclusive` (contradiction, T18).
-  // 7. `effective.from` reuses `observedOn` as if verification date were the official price effective date.
-  "offer": "example-flash",
-  "seller": "org:example/lab",
-  "billingEntity": "org:example/lab",
-  "observedOn": "2026-12-29",
-  "effective": {
-    "from": "2026-12-29"
-  },
+  "offer": "bad-tariff-audit-repro",
+  "service": "service:alibaba/bailian/dashscope",
+  "target": "model:alibaba/qwen4-max",
   "unit": "per_M_tokens",
-  "coverage": "complete",
   "quotes": {
     "CNY": {
-      "source": "https://third-party-reseller.example.org/prices",
-      "rates": {
-        "freshInput": 2.0,
-        "output": 8.0
+      "source": "source:alibaba/bailian-pricing",
+      "unit": "per_M_tokens",
+      "charges": {
+        "input": "10",
+        "output": "30"
+      },
+      "rules": {
+        "context_cache": {
+          "kind": "service_tier",
+          "tier": "context_cache",
+          "effect": "multiplier",
+          "affects": [
+            "cache_read",
+            "cache_write"
+          ],
+          "multiplier": "0.1"
+        },
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "multiplier": "0.5"
+        }
       }
     },
     "USD": {
-      "source": "https://example.com/zh-cn/docs/pricing/",
-      "note": "Converted from CNY at 7.2 FX rate",
-      "rates": {
-        "freshInput": 0.2778,
-        "output": 1.1111
+      "source": "source:bytedance/byteplus-pricing",
+      "unit": "per_M_tokens",
+      "charges": {
+        "input": "0.75",
+        "output": "0.422"
       }
     },
     "EUR": {
-      "rates": {
-        "freshInput": "0",
+      "source": "source:openai/gpt-ada-system-card",
+      "unit": "per_M_tokens",
+      "charges": {
+        "input": "0",
         "output": "0"
       }
     }
-  },
-  "rules": {
-    "volume-tier": {
-      "kind": "volume",
-      "mode": "whole_request",
-      "basis": "request.input_tokens",
-      "bands": {
-        "long": {
-          "gt": 32000,
-          "lte": 128000,
-          "multiplier": 1.5
-        }
-      }
-    }
-  },
-  "combination": [
-    {
-      "kind": "stack",
-      "order": [
-        "batch-discount",
-        "priority-tier"
-      ],
-      "basis": "previous_result",
-      "charges": [
-        "freshInput",
-        "output"
-      ]
-    },
-    {
-      "kind": "exclusive",
-      "members": [
-        "batch-discount",
-        "priority-tier"
-      ]
-    }
-  ]
+  }
 }

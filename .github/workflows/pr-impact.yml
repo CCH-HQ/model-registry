@@ -16,9 +16,12 @@ jobs:
   impact:
     name: Compute Registry Impact & Changed Checks
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -32,37 +35,54 @@ jobs:
 
       - name: Run impact analysis and changed-only check
         id: registry_impact
+        env:
+          BASE_REF: ${{ github.base_ref }}
         shell: bash
         run: |
-          set -uo pipefail
-          git fetch origin main --no-tags --quiet || true
+          set -euo pipefail
+
+          if [ -z "${BASE_REF:-}" ]; then
+            echo "ERROR: github.base_ref is empty; cannot resolve PR base ref." >&2
+            exit 1
+          fi
+
+          git fetch --no-tags --quiet origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+          BASE_TARGET="origin/${BASE_REF}"
+          git rev-parse --verify "${BASE_TARGET}^{commit}" >/dev/null
 
           IMPACT_LOG="$(mktemp)"
           CHECK_LOG="$(mktemp)"
+          SUMMARY_FILE="$(mktemp)"
+          trap 'rm -f "$IMPACT_LOG" "$CHECK_LOG"' EXIT
 
-          bun run registry impact --base origin/main >"$IMPACT_LOG" 2>&1
-          IMPACT_RC=$?
+          IMPACT_RC=0
+          bun run registry impact --base "$BASE_TARGET" >"$IMPACT_LOG" 2>&1 || IMPACT_RC=$?
 
-          bun run registry check --changed >"$CHECK_LOG" 2>&1
-          CHECK_RC=$?
+          CHECK_RC=0
+          bun run registry check --changed --base "$BASE_TARGET" >"$CHECK_LOG" 2>&1 || CHECK_RC=$?
 
-          CHANGED_FILES="$(git diff --name-only origin/main...HEAD)"
-          TOTAL_FILES="$(printf '%s\n' "$CHANGED_FILES" | grep -c . || true)"
+          CHANGED_FILES="$(git diff --name-only "${BASE_TARGET}...HEAD")"
+          if [ -n "$CHANGED_FILES" ]; then
+            TOTAL_FILES="$(printf '%s\n' "$CHANGED_FILES" | wc -l | tr -d '[:space:]')"
+          else
+            TOTAL_FILES=0
+          fi
 
           {
+            echo "<!-- model-registry-pr-impact -->"
             echo "## Registry PR Impact Summary"
             echo ""
             echo "| Check | Status | Details |"
             echo "|---|---|---|"
             if [ "$IMPACT_RC" -eq 0 ]; then
-              echo "| \`bun run registry impact --base origin/main\` | PASS | ${TOTAL_FILES} changed file(s) analyzed |"
+              echo "| \`bun run registry impact --base ${BASE_TARGET}\` | PASS | ${TOTAL_FILES} changed file(s) analyzed |"
             else
-              echo "| \`bun run registry impact --base origin/main\` | FAIL (exit ${IMPACT_RC}) | Review impact errors below |"
+              echo "| \`bun run registry impact --base ${BASE_TARGET}\` | FAIL (exit ${IMPACT_RC}) | Review impact errors below |"
             fi
             if [ "$CHECK_RC" -eq 0 ]; then
-              echo "| \`bun run registry check --changed\` | PASS | Incremental reverse-dependency validation passed |"
+              echo "| \`bun run registry check --changed --base ${BASE_TARGET}\` | PASS | Incremental reverse-dependency validation passed |"
             else
-              echo "| \`bun run registry check --changed\` | FAIL (exit ${CHECK_RC}) | Fix diagnostics below |"
+              echo "| \`bun run registry check --changed --base ${BASE_TARGET}\` | FAIL (exit ${CHECK_RC}) | Fix diagnostics below |"
             fi
             echo ""
             echo "### Changed Files by Top-Level Scope"
@@ -90,11 +110,79 @@ jobs:
             echo '```text'
             cat "$CHECK_LOG"
             echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+          } > "$SUMMARY_FILE"
 
+          cat "$SUMMARY_FILE" >> "$GITHUB_STEP_SUMMARY"
           cat "$IMPACT_LOG"
           cat "$CHECK_LOG"
 
-          if [ "$IMPACT_RC" -ne 0 ] || [ "$CHECK_RC" -ne 0 ]; then
+          {
+            echo "impact_rc=${IMPACT_RC}"
+            echo "check_rc=${CHECK_RC}"
+            echo "summary_file=${SUMMARY_FILE}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Upsert PR impact summary comment
+        if: always() && steps.registry_impact.outputs.summary_file != ''
+        uses: actions/github-script@v9
+        env:
+          SUMMARY_FILE: ${{ steps.registry_impact.outputs.summary_file }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        with:
+          script: |
+            const fs = require("node:fs");
+            const summaryPath = process.env.SUMMARY_FILE;
+            const issueNumber = Number(process.env.PR_NUMBER);
+            if (!summaryPath || !Number.isInteger(issueNumber) || !fs.existsSync(summaryPath)) {
+              core.notice("No PR impact summary file available; skipping comment upsert.");
+              return;
+            }
+            const rawBody = fs.readFileSync(summaryPath, "utf8");
+            const body =
+              rawBody.length > 60000
+                ? `${rawBody.slice(0, 60000)}\n\n_(Truncated — inspect full output in the workflow Job Summary.)_\n`
+                : rawBody;
+            const marker = "<!-- model-registry-pr-impact -->";
+
+            try {
+              const comments = await github.paginate(github.rest.issues.listComments, {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issueNumber,
+                per_page: 100,
+              });
+              const existing = comments.find(
+                (c) => typeof c.body === "string" && c.body.includes(marker),
+              );
+              if (existing) {
+                await github.rest.issues.updateComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  comment_id: existing.id,
+                  body,
+                });
+              } else {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issueNumber,
+                  body,
+                });
+              }
+            } catch (err) {
+              core.notice(
+                `Skipping PR comment upsert (expected for read-only fork PR tokens): ${err instanceof Error ? err.message : String(err)}`,
+              );
+            }
+
+      - name: Enforce impact and changed-check result
+        env:
+          IMPACT_RC: ${{ steps.registry_impact.outputs.impact_rc }}
+          CHECK_RC: ${{ steps.registry_impact.outputs.check_rc }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${IMPACT_RC:-1}" -ne 0 ] || [ "${CHECK_RC:-1}" -ne 0 ]; then
+            echo "Registry PR impact or changed-only check failed (impact_rc=${IMPACT_RC:-1}, check_rc=${CHECK_RC:-1})."
             exit 1
           fi

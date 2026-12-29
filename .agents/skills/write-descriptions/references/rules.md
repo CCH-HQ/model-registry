@@ -1,43 +1,24 @@
-# Rules Reference: `write-descriptions`
+# Write Descriptions — Rule & Error Code Reference (规则与错误码参考)
 
-## 1. Seven-Item Editorial Checklist (Spec §7.2)
+Normative error-code catalog enforced by `rules/descriptions.ts` and `scripts/check-description.ts`.
 
-Each language is written as a single cohesive, idiomatic paragraph (sentence order is flexible). Check coverage across all 7 items:
+## Description Validation Codes (`rules/descriptions.ts`)
 
-1. **Official public name** — Exact official casing/punctuation (do not translate product names or API IDs).
-2. **Publishing lab** — Official lab name (`深度求索` / `DeepSeek`, etc.).
-3. **Product positioning** — Evidence-backed tier (`旗舰`/`flagship`, `主力`/`workhorse`, `快速`/`fast`, `轻量`/`lightweight`).
-4. **Predecessor relationship** — State explicitly when a verified predecessor or prior snapshot exists; skip cleanly for first-generation or parallel lines and log the reason in editorial metadata.
-5. **Verified parameters & capabilities** — Concrete modalities, context window, thinking modes, tool use, or architectural details confirmed by primary sources.
-6. **Primary strengths & target tasks** — Coding, multi-step agentic workflows, document analysis, etc., attributed to the lab's positioning where evaluative.
-7. **Generation-specific highlights** — Concrete upgrades introduced by this generation or named snapshot (never attribute a newer snapshot's feature to earlier snapshots).
+| Code | Severity | Trigger | WHY It Exists | How to Fix |
+| --- | --- | --- | --- | --- |
+| `DESC_MISSING_LOCALE` | Error | `description` omits `zh-CN` or `en` | Registry is strictly bilingual; missing locales break UI/SDK consumers. | Author both `zh-CN` and `en` independently. |
+| `DESC_EMPTY_LOCALE` | Error | Locale value is empty or whitespace | Empty descriptions defeat catalog discoverability. | Provide factual, complete prose in both locales. |
+| `DESC_IDENTICAL_BILINGUAL` | Error | `zh-CN` and `en` strings are identical | Catches copy-pasting English into `zh-CN` (or vice versa). | Write natural Chinese in `zh-CN` and natural English in `en`. |
+| `DESC_PLACEHOLDER` | Error | Contains `TBD`, `TODO`, `TBA`, `coming soon`, `待补充`, `暂无`, `占位` | Prevents unfinished stub copy from landing in production. | Replace with verified entity facts before opening a PR. |
+| `DESC_BANNED_SUPERLATIVE` | Error | Matches `最新`, `最先进`, `最强`, `全球第一`, `SOTA`, `state-of-the-art`, `latest`, `most advanced`, `best-in-class`, `world's best`, `#1` | Time-decaying hype becomes false upon the next release and breaks neutral tone. | Describe architectural role (`flagship`, `fast`, `reasoning`) instead of ranking hype. |
+| `DESC_BANNED_PRICE` | Error | Matches `$`, `¥`, `€`, `£`, `元/次`, `CNY (0.03)`, `USD 1.5`, `/M tokens`, `per million tokens`, `限时折扣`, `半价优惠` | **Real MiniMax/Zhipu web-search audit bug**: live prices rot immediately inside text; tariffs belong strictly in `prices/*.jsonc` or `resource.quotes`. | Remove all currency amounts and discount phrases from `description`. |
+| `DESC_BANNED_BENCHMARK` | Error | Matches `SWE-bench 92.4%`, `GPQA ...%`, `Elo 1402`, `scored 88%`, `ranked #1`, `排名第一`, `得分 90` | Scores belong in structured `results/**` with harness configs and snapshots. | Describe qualitative domain strengths (`coding`, `math`, `document analysis`) without quoting scores. |
+| `DESC_BANNED_AVAILABILITY` | Error | Matches `现已上线`, `目前可用`, `即将上线`, `公测中`, `now available`, `available today`, `rolling out now`, `in open beta` | Rollout status changes continuously and is tracked by `stage` and `events/**`. | Use timeless framing (e.g., `预览阶段模型` / `preview-stage model`) tied to `stage`. |
+| `DESC_LENGTH_ADVISORY` | Warning | Formal model `zh-CN` outside `120–240` non-whitespace chars, or `en` outside `70–140` words | Keeps catalog cards dense, scannable, and consistent across all models. | Tighten verbose copy or expand thin copy to hit the 7-point checklist within target bounds. |
+| `DESC_BASIS_INCOMPLETE_LOCALES` | Error | `descriptionBasis` provided for only one of `zh-CN` / `en` | Drift detection must protect both locales equally. | Include matching `zh-CN` and `en` entries inside `descriptionBasis`. |
+| `DESC_BASIS_PATH_MISSING` | Error | A JSON Pointer in `descriptionBasis.<locale>.factPaths` does not exist on the entity | Stale/typo pointers silently compute `__MISSING__` instead of pinning real specs. | Point every path in `factPaths` to an existing JSON Pointer on the model. |
+| `DESC_BASIS_DRIFT` | Error | Stored `factFingerprint` disagrees with `computeFactFingerprint(model, factPaths)` | Alerts reviewers whenever `limits`, `features`, `stage`, or `architecture` changed without updating the prose. | Review and update `description` for the changed facts, then recompute via `scripts/check-description.ts <model.jsonc> --compute-basis`. |
 
-## 2. Canonical Bilingual Style Reference (`DeepSeek-V4.1-Flash`, Spec §7.2)
+## Fingerprint Computation Note
 
-Reference copy authored from DeepSeek's release notes and official API specifications (notice how the `1214` snapshot upgrade is scoped explicitly to `1214` rather than all snapshots, contains zero prices/scores/hype, and reads idiomatically in both languages):
-
-**简体中文** (~136 CJK chars — within 120–240 CJK guidance):
-> DeepSeek-V4.1-Flash 是深度求索发布的 Flash 系列多模态模型，支持图像理解、1M token 上下文和思考模式切换。它面向代码编写和需要多步操作的任务。接替 1017 快照的 1214 版本加强了并行工具调用，减少等待工具返回的次数。配合智能体框架，模型可以读取屏幕，并按指令连续操作电脑。
-
-**English** (~83 words — within 70–140 word guidance):
-> DeepSeek-V4.1-Flash is a multimodal model in DeepSeek’s Flash family for coding and tasks that require multiple steps. It supports image understanding, a 1M-token context window and a choice of thinking modes. The 1214 revision succeeds the 1017 snapshot and makes greater use of parallel tool calls to reduce the number of times the model waits for results. With an agent framework, it can read the screen and carry out a sequence of computer actions in response to instructions.
-
-## 3. Hard-Fail vs. Non-Blocking Warning Rules
-
-| Check | Severity | Trigger & Resolution |
-|---|---|---|
-| Missing `zh-CN` or `en` on formal model | **HARD FAIL** | Blocks both community PRs and trusted-Agent direct writes. Both languages must ship together. |
-| Empty, whitespace-only, or placeholder (`TBD`, `TODO`, duplicated text across locales) | **HARD FAIL** | Replace with original idiomatic copy in both languages. |
-| Contradicts structured fields (e.g., prose says `128K` while `specs.contextWindowRaw` is `1M`) | **HARD FAIL** | Reconcile prose with verified structured specs and refresh `descriptionBasis`. |
-| `descriptionBasis` value fingerprint drift (`T21`) | **HARD FAIL** (until re-reviewed) | Triggered whenever a referenced field's value changes, even if its JSON Pointer path did not change. Review both `zh-CN` and `en`. |
-| Contains prices, discounts, scores, rankings, or live availability | **HARD FAIL** | Remove ephemeral commercial/benchmark details; keep them in `tariff` and `results`. |
-| Length outside 120–240 CJK chars (`zh-CN`) or 70–140 words (`en`) | **WARNING** (non-blocking) | Advisory readability check; concise first-gen or specialized models may remain outside the band when justified. |
-| Banned-word heuristic match (`最新`, `最先进`, `最强`, `SOTA`, `latest`, `state-of-the-art`) | **WARNING / REVIEW** | Replace hype words with concrete facts or permitted tier labels (`旗舰`/`主力`/`快速`/`轻量`). True false positives may record contextual justification. |
-
-## 4. `descriptionBasis` Fingerprint Tracking
-
-- Store `descriptionBasis` per language referencing exact JSON Pointers (`paths[]`), source revision (`revision`), and reviewed value digest (`fingerprint` / `valueHash`).
-- Keep `parameters.total`, `parameters.activePerToken`, `contextWindow`, and `thinkingBudget` strictly separate in both prose and basis paths.
-- Pure wording polish in one language re-checks only that language; any structured fact change triggers review across **both** `zh-CN` and `en`.
-- Price-only edits do **not** require rewriting model descriptions.
-- Internal snapshots reuse the parent model's description unless they have independent public change notes, in which case snapshot notes are also maintained bilingually.
+`computeFactFingerprint(entityData, factPaths)` sorts unique pointers lexicographically, canonicalizes keys recursively, serializes to compact JSON, and hashes with SHA-256 (`sha256:<64-hex>`). Always generate it with `scripts/check-description.ts --compute-basis` instead of hashing by hand.

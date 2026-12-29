@@ -1,56 +1,34 @@
-# Rules Reference: `maintain-offers`
+# Maintain Offers — Rule & Error Code Reference (规则与错误码参考)
 
-## 1. Five-Axis Channel Taxonomy (Spec §3.3)
+Normative error-code catalog for `tariff` (`prices/*.jsonc`) and `binding` (`bindings/*.jsonc`) records.
 
-Classify **each service** independently — never assign one permanent label to an entire provider organization:
+## Pricing Engine Codes (`rules/pricing.ts`)
 
-| Axis | Starter Vocab Values | Evidence Basis |
-|---|---|---|
-| `origin` | `own`, `partner`, `external`, `unknown` | Relationship between the selling entity and the model's publishing lab |
-| `sale` | `direct`, `resale`, `marketplace`, `unknown` | Who sets price and contracts with the customer; whether reselling another party's service |
-| `operation` | `selfHosted`, `managedPartner`, `upstream`, `mixed`, `unknown` | Who physically runs inference (self-hosting open weights != reselling upstream API) |
-| `routing` | `native`, `relay`, `aggregate`, `unknown` | Native single backend, single-hop relay, or multi-upstream aggregator |
-| `authorization` | `confirmed`, `unverified`, `notApplicable` | Publicly selling a model does NOT prove official authorization; require verifiable proof for `confirmed` |
+| Code | Trigger | WHY It Exists | How to Fix |
+| --- | --- | --- | --- |
+| `PRICE_EMPTY_BANDS` | Volume rule defines zero bands | A volume rule without bands cannot price any request. | Add contiguous bands covering `[0, ∞)` (or mark `coverage: "partial"`). |
+| `PRICE_INVALID_BAND` | Lower bound > upper bound, or negative threshold | Impossible interval produces undefined pricing. | Fix `gte`/`gt`/`lte`/`lt` bounds so `lower <= upper`. |
+| `PRICE_OVERLAPPING_BANDS` | Two bands cover the same token count | Ambiguous billing rate at boundary tokens. | Use non-overlapping half-open/closed pairs (e.g., `lte: 128000` followed by `gt: 128000`). |
+| `PRICE_MISSING_FIRST_TIER` | `coverage: "complete"` volume rule does not start at `0` | Leaves small requests unpriced despite claiming complete coverage. | Start the first band at `0` (e.g., `lte: 128000` or `gte: 0, lte: ...`) or set `coverage: "partial"`. |
+| `PRICE_BAND_GAP` | Gap between consecutive bands under `coverage: "complete"` | Requests inside the gap return `undecided`. | Close the gap with matching boundaries (`lte: X` then `gt: X`). |
+| `PRICE_COMBINATION_UNKNOWN_RULE` | `combinations[]` references a rule key absent from `quote.rules` | Typos silently disable exclusivity/stacking guards. | Match every referenced rule name to a key in `quote.rules`. |
+| `PRICE_COMBINATION_CYCLE` / `PRICE_COMBINATION_SELF_REPLACE` | Cyclic `replace` graph or rule replacing itself | Infinite replacement loop during evaluation. | Express precedence as a strict acyclic chain. |
+| `PRICE_COMBINATION_CONTRADICTION` | Same rule pair marked both `stack` and `exclusive` | Mutually contradictory pricing semantics. | Keep only the verified vendor policy (`stack`, `exclusive`, `replace`, or `unconfirmed`). |
+| `PRICE_INVALID_TIMEZONE` | Schedule `timezone` is not a valid IANA zone (e.g., `"UTC+8"` or `"CST"`) | Ambiguous abbreviations break DST and local date lookups. | Use canonical IANA zones (`Asia/Shanghai`, `America/Los_Angeles`, `UTC`). |
+| `PRICE_MISSING_CALENDAR` | Schedule references a `calendar:<ns>/<id>` not present in `calendars/` | Holiday exclusion cannot be evaluated without the calendar file. | Add `calendars/<ns>/<id>.jsonc` or fix the calendar ref. |
 
-Rules:
-- Using an OpenAI-compatible relay protocol does not by itself prove `resale`.
-- If a single offer routes across multiple backends, record the routing pool and known members rather than attributing all traffic to one upstream.
-- If distinct routing paths carry different prices (e.g., global vs EU processing scope in Frankfurt), split them into distinct service scopes (`T16`).
+## Real-World Data Lint Codes (Audit Guardrails)
 
-## 2. Verbatim Call-ID Bindings & Rolling Aliases (Spec §3.4)
+| Code | Trigger | WHY It Exists | How to Fix |
+| --- | --- | --- | --- |
+| `LINT_CACHE_WRITE_MISPRICED_AS_READ` | `context_cache` rule sets `multiplier < 1` across `cache_write` without explicit `charges.cache_write`, or `cache_write < input` | **Real Alibaba Bailian bug (7 tariffs)**: `multiplier: "0.1"` undercharged `cache_write` by 10× instead of 1.25×. | Set `multiplier: "1"` and declare explicit `charges.cache_read` and `charges.cache_write`. |
+| `LINT_INVERTED_OUTPUT_BELOW_INPUT` | Standard token tariff has `output < input` (`0 < output < input`) | **Real BytePlus `seed-2-0-mini` bug**: swapped input (`0.75`) and output (`0.422`) columns. | Re-verify vendor pricing table columns; swap back if inverted (or document explicitly in `notes` if truly vendor-confirmed). |
+| `LINT_FAKE_ZERO_PRICE_FOR_UNPRICED` | `input: "0"` / `output: "0"` without `pricingStatus: "free"` | **Unpriced-model trap**: fabricating `"0"` for previews misleads cost routers into treating paid previews as free. | Delete the fake tariff; omit `binding.offers` and mark unpriced until rates publish. |
+| `LINT_UNPRICED_BINDING_WITH_OFFERS` | Unpriced / `inquiry_only` binding still lists `offers[]` | Contradictory state between binding pricing status and attached tariffs. | Omit `offers` until commercial tariffs are published. |
+| `LINT_TARIFF_MISSING_COVERAGE` | Neither tariff root nor quote specifies `coverage` (`complete` / `partial`) | Reviewers cannot tell if unmodeled tiers are omitted intentionally or accidentally. | Add `"coverage": "complete"` or `"coverage": "partial"` explicitly. |
 
-- Bindings are scoped by provider, endpoint, protocol, access region, processing scope, `callId`, request conditions, and effective time.
-- Preserve `callId` verbatim (exact case, `/`, `:`, `.`).
-- Maintain fixed snapshot names, rolling aliases, and service-tier aliases separately.
-- When a rolling alias switches target:
-  - Append a new binding record with official source & effective window.
-  - Keep the old binding in history (`T14`); never overwrite historical evaluation results or prices that belonged to the prior target.
-  - If the exact switchover instant was not disclosed, preserve the uncertain transition window rather than fabricating a timestamp.
-- Conflicting deterministic targets for the same `callId` in the same scope and time window MUST fail validation.
+## Quick Calculation Pitfalls
 
-## 3. Native Multi-Currency Isolation (Spec §6.1)
-
-- Store each official settlement currency (`CNY`, `USD`, `EUR`, etc.) independently under `quotes.<CURRENCY>` with its own `source`, `effective`/observation metadata, and rules.
-- Website language indicates document edition only — a `zh-CN` page does not automatically mean Mainland-China-only billing, and a `$` symbol does not prove USD settlement is open to all accounts.
-- Never check FX ratios between `CNY` and `USD`, never derive missing currencies via exchange rates, and never fall back across currency columns (`T15`).
-- Separate `observedOn`/`checkedAt` (when verified) from `effective.from`/`effective.until` (when the price took effect).
-
-## 4. Volume Bands, Schedules & Combinations (Spec §6.2–§6.5)
-
-### Volume Modes (`volume`)
-- **`whole_request`**: Single band selected by total request volume reprices **all** affected items (`affects: ["input", "output"]`) for the entire request. Example: DashScope `qwen3-vl-plus` (Frankfurt, global scope): 32,000 input tokens = `1 CNY/M` input + `10 CNY/M` output; 32,001 input tokens reprices the entire request to `1.5 CNY/M` + `15 CNY/M` (`T16`).
-- **`graduated`**: Marginal per-band metering where each slice pays its own band rate.
-- **Threshold Basis**: Explicitly state whether cache read/write tokens count toward the tier threshold (e.g., Anthropic >100K threshold includes cache read/write: 99,000 fresh + 1,001 cache read crosses into the higher band).
-- **`coverage: "complete"` vs `"partial"`**: `complete` requires provable gap-free, non-overlapping coverage across the declared domain (`T18`). `partial` leaves uncovered regions `unknown` — never free or fallback-low.
-
-### Peak/Off-Peak Schedules (`schedule`)
-- Always declare `timezone` (e.g., `"Asia/Shanghai"`), `calendar` (`calendar:cn/statutory-2026`), `weekdays` (`1` = Monday .. `7` = Sunday), `exclude` (e.g., `["statutoryHoliday"]`), `makeupWorkdaysAsWorkdays` (`false` when weekends remain off-peak even on official makeup Saturdays, `T17`), half-open `[start, end)` `windows`, `defaultRate`, and `timeBasis` (`"request_start"` | `"request_end"` | `"usage_time"` | `"unknown"`).
-- When `asOf` falls outside a calendar's `[coveredFrom, coveredThrough]` range and determining the rate depends on the calendar, evaluation MUST return `unknown` (`T17`).
-
-### Discount & Modifier Combinations (`combination`)
-- `stack`: Requires explicit `order[]`, `basis` (`"base_price"` | `"previous_result"`), and `charges[]`.
-- `exclusive`: Lists mutually incompatible rule IDs (cannot produce a combined discounted price).
-- `replace`: Declares which rule overrides another.
-- `unconfirmed`: Records pending verification; never silently stacks or picks minimum.
-- Validation rejects missing rule IDs, cyclic `stack` orders, or any pair listed as both `stack` and `exclusive` (`T18`).
-- Never copy stacking conclusions across vendors (e.g., Anthropic cache+batch stack vs DashScope Qwen Max batch+cache mutually exclusive).
+- **Zero FX conversion**: never derive `USD` from `CNY` or vice versa.
+- **`processingScope` isolation**: separate regional scopes (`global`, `us`, `eu`, `cn`) into distinct tariff files so `evaluateTariff` refuses silent cross-region mixing (`undecided`).
+- **Peak/off-peak calendars**: remember `calendar:cn/statutory-2026` covers `2026-01-01..2026-12-31`; dates outside that span return `undecided` until the next year's calendar is added.

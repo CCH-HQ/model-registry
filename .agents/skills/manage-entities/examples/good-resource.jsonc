@@ -1,0 +1,37 @@
+// Good resource example: modeled on `resources/minimax/web-search/resource.jsonc`.
+// - Bilingual `description` states capability and billing scope ONLY — zero live price numbers!
+// - Native currency prices (`CNY` and `USD`) live strictly inside `quotes`, never converted via FX.
+{
+  "name": "MiniMax Web Search",
+  "owner": "org:minimax/minimax",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "MiniMax 官方提供的内置网络搜索资源，用于在推理阶段检索公开网页信息并注入上下文；按请求次数独立计费，与基础模型 token 费用分开核算。",
+    "en": "MiniMax's built-in web search resource that retrieves live public web results during model inference. Metered separately per search request alongside base token consumption."
+  },
+  "meter": "per_request",
+  "invocationModes": [
+    "builtin_tool"
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:minimax/pricing",
+      "unit": "per_request",
+      "coverage": "complete",
+      "charges": {
+        "search_call": "0.03"
+      }
+    },
+    "USD": {
+      "source": "source:minimax/intl-pricing",
+      "unit": "per_request",
+      "coverage": "complete",
+      "charges": {
+        "search_call": "0.01"
+      }
+    }
+  },
+  "sources": [
+    "source:minimax/pricing"
+  ]
+}

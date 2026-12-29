@@ -1,3 +1,4 @@
+import type { Tariff } from "../schemas/index.ts";
 import { resolveInheritance } from "./inheritance.ts";
 import { findServiceRecord } from "./loader.ts";
 import { parseFlexibleTimestamp, type RegistryCatalog } from "./types.ts";
@@ -25,6 +26,7 @@ export interface LabCoverageReport {
   };
   pricing: CoverageFraction & {
     inquiryOnly: number;
+    unpriced: number;
     excluded: number;
     missingQuoteGaps: string[];
   };
@@ -76,6 +78,7 @@ export interface RegistryCoverageReport {
     models: CoverageFraction;
     pricing: CoverageFraction;
     pricingInquiryOnly: number;
+    pricingUnpriced: number;
     icons: CoverageFraction;
   };
 }
@@ -108,12 +111,42 @@ function hasValidBilingualDescription(desc: Record<string, string> | undefined):
   return zh.length > 0 && en.length > 0 && zh !== en;
 }
 
+const ISO_CURRENCY_RE = /\b(USD|CNY|EUR|GBP|JPY|SGD|HKD|KRW|INR|AUD|CAD)\b/g;
+
 /**
- * Extract explicit ISO 4217 currency token if a coverage pricing unit mentions one (e.g. "USD", "CNY", "EUR").
+ * Extract all distinct explicit ISO 4217 currency tokens mentioned in a coverage pricing unit label
+ * (e.g. "Qwen3-VL-Plus Global (CNY + USD whole_request)" -> ["CNY", "USD"]).
  */
-function extractMentionedCurrency(unitLabel: string): string | undefined {
-  const m = /\b(USD|CNY|EUR|GBP|JPY|SGD|HKD|KRW|INR|AUD|CAD)\b/.exec(unitLabel);
-  return m?.[1];
+export function extractMentionedCurrencies(unitLabel: string): string[] {
+  const seen = new Set<string>();
+  const currencies: string[] = [];
+  for (const m of unitLabel.matchAll(ISO_CURRENCY_RE)) {
+    const ccy = m[1]!;
+    if (!seen.has(ccy)) {
+      seen.add(ccy);
+      currencies.push(ccy);
+    }
+  }
+  return currencies;
+}
+
+function isApplicablePublicQuote(quote: Tariff["quotes"][string] | undefined): boolean {
+  if (!quote) {
+    return false;
+  }
+  const status = quote.pricingStatus;
+  if (status === "inquiry_only" || status === "not_applicable" || status === "unknown") {
+    return false;
+  }
+  if (status === "free") {
+    return true;
+  }
+  const hasCharges = quote.charges !== undefined && Object.keys(quote.charges).length > 0;
+  const hasPeak = quote.peak !== undefined && Object.keys(quote.peak).length > 0;
+  const hasOffPeak = quote.offPeak !== undefined && Object.keys(quote.offPeak).length > 0;
+  const hasTables = quote.rateTables !== undefined && Object.keys(quote.rateTables).length > 0;
+  const hasRules = quote.rules !== undefined && Object.keys(quote.rules).length > 0;
+  return hasCharges || hasPeak || hasOffPeak || hasTables || hasRules;
 }
 
 /**
@@ -133,6 +166,7 @@ export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverag
   let totalPriceDen = 0;
   let totalPricePend = 0;
   let totalPriceInquiry = 0;
+  let totalPriceUnpriced = 0;
   let totalIconNum = 0;
   let totalIconDen = 0;
 
@@ -197,10 +231,11 @@ export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverag
     const modelDen = modelCovered + modelPending;
     const modelsFrac = formatCoverageFraction(modelCovered, modelDen, modelPending);
 
-    // --- 2. Pricing coverage (separating inquiry_only; verifying tariffs & currency quotes exist — T26!) ---
+    // --- 2. Pricing coverage (separating inquiry_only & unpriced; verifying tariffs & currency quotes exist — T26!) ---
     let priceCovered = 0;
     let pricePending = 0;
     let priceInquiryOnly = 0;
+    let priceUnpriced = 0;
     let priceExcluded = 0;
     const missingQuoteGaps: string[] = [];
 
@@ -211,6 +246,10 @@ export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverag
       }
       if (pu.status === "inquiry_only") {
         priceInquiryOnly += 1;
+        continue;
+      }
+      if (pu.status === "unpriced") {
+        priceUnpriced += 1;
         continue;
       }
       if (pu.status === "pending") {
@@ -240,12 +279,28 @@ export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverag
             `${pu.unit}: no matching tariff found for service=${pu.serviceRef ?? "*"} offer=${pu.tariffOffer ?? "*"}`,
           );
         } else {
-          const expectedCcy = extractMentionedCurrency(pu.unit);
-          if (expectedCcy) {
-            const hasCcy = matchingTariffs.some((t) => Object.hasOwn(t.data.quotes, expectedCcy));
-            if (!hasCcy) {
+          const explicitCurrencies = (pu as { currencies?: readonly string[] }).currencies;
+          const expectedCurrencies =
+            Array.isArray(explicitCurrencies) && explicitCurrencies.length > 0
+              ? [...new Set(explicitCurrencies)]
+              : extractMentionedCurrencies(pu.unit);
+          if (expectedCurrencies.length > 0) {
+            const missingCurrencies = expectedCurrencies.filter(
+              (ccy) => !matchingTariffs.some((t) => isApplicablePublicQuote(t.data.quotes[ccy])),
+            );
+            if (missingCurrencies.length > 0) {
               tariffVerified = false;
-              missingQuoteGaps.push(`${pu.unit}: missing ${expectedCcy} quote in tariff`);
+              missingQuoteGaps.push(
+                `${pu.unit}: missing public ${missingCurrencies.join(", ")} quote(s) in tariff`,
+              );
+            }
+          } else {
+            const hasAnyPublicQuote = matchingTariffs.some((t) =>
+              Object.values(t.data.quotes).some((q) => isApplicablePublicQuote(q)),
+            );
+            if (!hasAnyPublicQuote) {
+              tariffVerified = false;
+              missingQuoteGaps.push(`${pu.unit}: matching tariff has no applicable public quote`);
             }
           }
         }
@@ -371,8 +426,14 @@ export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverag
     if (catalog.orgs.has(labOrgId)) {
       iconTargets.add(labOrgId);
     }
+    const labParentOrgId = catalog.orgs.get(labOrgId)?.data.parentOrg;
     for (const [pId, pRec] of catalog.providers.entries()) {
-      if (pRec.data.operator === labOrgId || pRec.data.brandOwner === labOrgId) {
+      const matchesLab =
+        pRec.data.operator === labOrgId ||
+        pRec.data.brandOwner === labOrgId ||
+        (labParentOrgId !== undefined &&
+          (pRec.data.operator === labParentOrgId || pRec.data.brandOwner === labParentOrgId));
+      if (matchesLab) {
         iconTargets.add(pId);
       }
     }
@@ -393,19 +454,32 @@ export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverag
             (ic) => ic.parentId === prov.iconFallbackOrg,
           );
           if (fallbackIcons.length > 0) {
-            iconFallback += 1;
+            const hasRedistributableFallback = fallbackIcons.some(
+              (ic) => ic.data.redistribution !== "linkOnly" && ic.data.redistribution !== "pending",
+            );
+            if (hasRedistributableFallback) {
+              iconFallback += 1;
+            } else {
+              iconRestricted += 1;
+            }
             continue;
           }
         }
         iconMissing += 1;
         continue;
       }
-      const primary = targetIcons[0]!.data;
-      if (primary.redistribution === "linkOnly" || primary.redistribution === "pending") {
+      const redistributable = targetIcons.filter(
+        (ic) => ic.data.redistribution !== "linkOnly" && ic.data.redistribution !== "pending",
+      );
+      if (redistributable.length === 0) {
         iconRestricted += 1;
-      } else if (primary.origin === "official") {
+      } else if (redistributable.some((ic) => ic.data.origin === "official")) {
         iconOfficial += 1;
-      } else if (primary.origin === "derived" || primary.origin === "authorized_redrawn") {
+      } else if (
+        redistributable.some(
+          (ic) => ic.data.origin === "derived" || ic.data.origin === "authorized_redrawn",
+        )
+      ) {
         iconDerived += 1;
       } else {
         iconFallback += 1;
@@ -439,6 +513,7 @@ export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverag
       pricing: {
         ...pricingFrac,
         inquiryOnly: priceInquiryOnly,
+        unpriced: priceUnpriced,
         excluded: priceExcluded,
         missingQuoteGaps,
       },
@@ -486,6 +561,7 @@ export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverag
     totalPriceDen += pricingFrac.denominator;
     totalPricePend += pricingFrac.pending;
     totalPriceInquiry += priceInquiryOnly;
+    totalPriceUnpriced += priceUnpriced;
     totalIconNum += iconFrac.numerator;
     totalIconDen += iconFrac.denominator;
   }
@@ -497,7 +573,30 @@ export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverag
       models: formatCoverageFraction(totalModelNum, totalModelDen, totalModelPend),
       pricing: formatCoverageFraction(totalPriceNum, totalPriceDen, totalPricePend),
       pricingInquiryOnly: totalPriceInquiry,
+      pricingUnpriced: totalPriceUnpriced,
       icons: formatCoverageFraction(totalIconNum, totalIconDen, totalIconDen - totalIconNum),
     },
   };
+}
+
+/** Format a `RegistryCoverageReport` into a human-readable multi-line report. */
+export function formatCoverageReport(report: RegistryCoverageReport): string {
+  if (report.labs.length === 0) {
+    return `Coverage Report: 0 lab manifest(s) found.\nSummary: models=${report.summary.models.percentage} (${report.summary.models.numerator}/${report.summary.models.denominator}), pricing=${report.summary.pricing.percentage} (${report.summary.pricing.numerator}/${report.summary.pricing.denominator}, inquiry_only=${report.summary.pricingInquiryOnly}, unpriced=${report.summary.pricingUnpriced}), icons=${report.summary.icons.percentage}\n`;
+  }
+  const lines: string[] = ["Lab Coverage Report", "-------------------"];
+  for (const lab of report.labs) {
+    lines.push(
+      `${lab.lab} [${lab.group}] (baseline ${lab.baselineDate}):`,
+      `  Models : ${lab.models.numerator}/${lab.models.denominator} (${lab.models.percentage}) | pending=${lab.models.pending} | excluded=${lab.models.excluded} | bilingualVerified=${lab.models.bilingualVerified}`,
+      `  Pricing: ${lab.pricing.numerator}/${lab.pricing.denominator} (${lab.pricing.percentage}) | pending=${lab.pricing.pending} | inquiry_only=${lab.pricing.inquiryOnly} | unpriced=${lab.pricing.unpriced}`,
+      `  Release: >=date ${lab.releasePrecision.atLeastDate.numerator}/${lab.releasePrecision.atLeastDate.denominator} (${lab.releasePrecision.atLeastDate.percentage}) | Bindings verified: ${lab.callBindings.verifiedCoverage.percentage} | Icons: ${lab.icons.coverage.percentage} (official=${lab.icons.official}, derived=${lab.icons.derived}, fallback=${lab.icons.fallback}, restricted=${lab.icons.restricted}, missing=${lab.icons.missing})`,
+      `  Catalogs: ${lab.officialCatalogUrls.join(", ")}`,
+    );
+  }
+  lines.push(
+    "-------------------",
+    `Total (${report.summary.labCount} labs): Models ${report.summary.models.numerator}/${report.summary.models.denominator} (${report.summary.models.percentage}) | Pricing ${report.summary.pricing.numerator}/${report.summary.pricing.denominator} (${report.summary.pricing.percentage}, inquiry_only=${report.summary.pricingInquiryOnly}, unpriced=${report.summary.pricingUnpriced}) | Icons ${report.summary.icons.numerator}/${report.summary.icons.denominator} (${report.summary.icons.percentage})`,
+  );
+  return `${lines.join("\n")}\n`;
 }

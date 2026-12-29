@@ -1,15 +1,44 @@
+// Bad model description example: triggers ALL editorial policy errors in `scripts/check-description.ts`:
+// 1. Price leak (`CNY (0.03)` / `0.03 元/次` / `$2 per million tokens`) -> DESC_BANNED_PRICE.
+// 2. Benchmark score (`SWE-bench 92.4%`) -> DESC_BANNED_BENCHMARK.
+// 3. Live availability (`现已上线` / `now available`) -> DESC_BANNED_AVAILABILITY.
+// 4. Time-decaying superlatives (`最新` / `SOTA` / `world's best`) -> DESC_BANNED_SUPERLATIVE.
+// 5. Drifted `descriptionBasis.factFingerprint` -> DESC_BASIS_DRIFT.
 {
-  // BAD EXAMPLE — DO NOT COPY!
-  // Annotated list of editorial & validation violations:
-  //
-  // 1. `description.zh-CN` uses banned time-sensitive hype words ("最新", "最强", "SOTA").
-  // 2. `description.zh-CN` embeds ephemeral pricing ("仅需 2 元/百万 token"), benchmark scores ("SWE-bench 73.3%"),
-  //    and live availability ("现已全球开放使用") — all strictly prohibited in descriptions!
-  // 3. `description.zh-CN` pads prose with "参数量未知" instead of omitting undisclosed specs cleanly.
-  // 4. `description.en` is a placeholder ("TBD - translate later"), which triggers HARD FAIL on both PRs and direct writes (T21).
-  // 5. `descriptionBasis` is completely missing, so spec updates cannot trigger bilingual drift review.
+  "name": "Bad Copy Example Model",
+  "family": "family:deepseek/deepseek-v4",
+  "publisher": "org:deepseek/deepseek",
+  "stage": "ga",
+  "release": {
+    "date": "2026-09-10",
+    "dateStatus": "confirmed",
+    "source": "source:deepseek/api-docs"
+  },
+  "limits": {
+    "contextWindow": 1000000
+  },
   "description": {
-    "zh-CN": "DeepSeek-V4.1-Flash 是深度求索最新推出的最强 SOTA 模型，参数量未知。它在 SWE-bench 上取得 73.3% 的高分，现已全球开放使用，高峰输入每百万 token 仅需 2 元，性价比无敌！",
-    "en": "TBD - translate later"
+    "zh-CN": "这是最新的 SOTA 模型，SWE-bench 得分 92.4%，仅售 0.03 元/次，现已上线欢迎使用！",
+    "en": "The world's best SOTA model scored 92.4% on SWE-bench, priced at CNY (0.03) and $2 per million tokens, now available today!"
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+      "reviewedAt": "2026-12-29"
+    }
   }
 }

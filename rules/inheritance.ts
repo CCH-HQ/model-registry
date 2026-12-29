@@ -128,33 +128,40 @@ function predecessorCoversField(pred: PinnedPredecessorSpec, fieldPath: string):
   );
 }
 
+type PinnedPredecessorLoadResult =
+  | { status: "exact"; model: Model }
+  | { status: "pinned_archived"; model: Model; drift: InheritanceDriftWarning }
+  | { status: "pinned_unavailable"; drift: InheritanceDriftWarning }
+  | { status: "missing" };
+
 function loadPinnedPredecessorModel(
   catalog: RegistryCatalog,
   pred: PinnedPredecessorSpec,
   childModelId: string,
   options: ResolveInheritanceOptions,
-): {
-  model?: Model;
-  drift?: InheritanceDriftWarning;
-} {
+): PinnedPredecessorLoadResult {
   const currentRec = catalog.models.get(pred.from);
-  const currentRev = currentRec?.data.revision;
+  if (!currentRec) {
+    return { status: "missing" };
+  }
+  const currentRev = currentRec.data.revision;
 
   // Case 1: Current model revision matches pinned revision exactly
-  if (currentRec && (currentRev === undefined || currentRev === pred.revision)) {
-    return { model: currentRec.data };
+  if (currentRev === undefined || currentRev === pred.revision) {
+    return { status: "exact", model: currentRec.data };
   }
 
   // Case 2: Predecessor drifted from pinned revision -> keep pinned data AND flag review_required (T09)!
   const explicitPinned = options.pinnedRevisions?.[pred.from]?.[pred.revision];
   if (explicitPinned) {
     return {
+      status: "pinned_archived",
       model: explicitPinned,
       drift: {
         modelId: childModelId,
         predecessorId: pred.from,
         pinnedRevision: pred.revision,
-        currentRevision: currentRev ?? "unknown",
+        currentRevision: currentRev,
         usedPinnedData: true,
         reviewRequired: true,
       },
@@ -169,12 +176,13 @@ function loadPinnedPredecessorModel(
     const replayed = replayHistoryAtRevision(histEntries, pred.revision);
     if (replayed.found && replayed.state && typeof replayed.state === "object") {
       return {
+        status: "pinned_archived",
         model: replayed.state as Model,
         drift: {
           modelId: childModelId,
           predecessorId: pred.from,
           pinnedRevision: pred.revision,
-          currentRevision: currentRev ?? "unknown",
+          currentRevision: currentRev,
           usedPinnedData: true,
           reviewRequired: true,
         },
@@ -182,19 +190,17 @@ function loadPinnedPredecessorModel(
     }
   }
 
-  // Fall back to current model if pinned revision wasn't archived, STILL flagging drift & review_required
+  // Case 3: Exact pinned revision is unavailable — NEVER attribute newer live predecessor data to the old pin!
   return {
-    model: currentRec?.data,
-    drift: currentRec
-      ? {
-          modelId: childModelId,
-          predecessorId: pred.from,
-          pinnedRevision: pred.revision,
-          currentRevision: currentRev ?? "unknown",
-          usedPinnedData: false,
-          reviewRequired: true,
-        }
-      : undefined,
+    status: "pinned_unavailable",
+    drift: {
+      modelId: childModelId,
+      predecessorId: pred.from,
+      pinnedRevision: pred.revision,
+      currentRevision: currentRev,
+      usedPinnedData: false,
+      reviewRequired: true,
+    },
   };
 }
 
@@ -378,7 +384,37 @@ export function resolveInheritance(
       }
 
       const loaded = loadPinnedPredecessorModel(catalog, pred, modelId, options);
-      if (loaded.drift) {
+      if (loaded.status === "missing") {
+        empty.diagnostics.push(
+          makeDiagnostic({
+            ruleId: "INH_MISSING_PREDECESSOR",
+            severity: "error",
+            file,
+            raw,
+            pointer: "/inherits",
+            message: `Predecessor model '${pred.from}' referenced by '${modelId}' does not exist.`,
+          }),
+        );
+        continue;
+      }
+
+      if (loaded.status === "pinned_unavailable") {
+        empty.driftWarnings.push(loaded.drift);
+        empty.diagnostics.push(
+          makeDiagnostic({
+            ruleId: "INHERIT_PINNED_REVISION_UNAVAILABLE",
+            severity: "error",
+            file,
+            raw,
+            pointer: "/inherits",
+            message: `Pinned predecessor revision unavailable: '${modelId}' pins '${pred.from}' at revision '${pred.revision}', but live predecessor is at '${loaded.drift.currentRevision}' and revision '${pred.revision}' cannot be reconstructed from history. Refusing to attribute newer live predecessor data to '${pred.revision}'.`,
+            fix: `Archive revision '${pred.revision}' of '${pred.from}' in history/ before modifying the predecessor, or review changes and update inherits.revision to '${loaded.drift.currentRevision}'.`,
+          }),
+        );
+        continue;
+      }
+
+      if (loaded.status === "pinned_archived") {
         empty.driftWarnings.push(loaded.drift);
         empty.diagnostics.push(
           makeDiagnostic({
@@ -391,20 +427,6 @@ export function resolveInheritance(
             fix: `Review changes on '${pred.from}' between '${pred.revision}' and '${loaded.drift.currentRevision}' and update inherits.revision if verified.`,
           }),
         );
-      }
-
-      if (!loaded.model) {
-        empty.diagnostics.push(
-          makeDiagnostic({
-            ruleId: "INH_MISSING_PREDECESSOR",
-            severity: "error",
-            file,
-            raw,
-            pointer: "/inherits",
-            message: `Predecessor model '${pred.from}' referenced by '${modelId}' does not exist.`,
-          }),
-        );
-        continue;
       }
 
       const predCaps = resolveInheritance(catalog, pred.from, options, nextStack, loaded.model);

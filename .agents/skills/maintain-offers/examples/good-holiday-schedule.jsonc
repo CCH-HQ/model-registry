@@ -1,0 +1,103 @@
+// Good peak/off-peak + statutory holiday calendar tariff example:
+// modeled on `providers/deepseek/api/services/platform/prices/deepseek-flash.jsonc`.
+// - Explicitly names IANA timezone (`Asia/Shanghai`), `timeBasis: "request_start"`,
+//   `calendar: "calendar:cn/statutory-2026"`, `exclude: ["statutoryHoliday"]`, and
+//   `makeupWorkdaysAsWorkdays: false`.
+{
+  "offer": "deepseek-flash-standard",
+  "service": "service:deepseek/api/platform",
+  "target": "model:deepseek/deepseek-v4.1-flash",
+  "seller": "org:deepseek/deepseek",
+  "billingEntity": "org:deepseek/deepseek",
+  "callIds": [
+    "deepseek-flash"
+  ],
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:deepseek/api-pricing",
+      "unit": "per_M_tokens",
+      "coverage": "complete",
+      "peak": {
+        "input": "2",
+        "cache_read": "0.2",
+        "output": "8"
+      },
+      "offPeak": {
+        "input": "1",
+        "cache_read": "0.1",
+        "output": "4"
+      },
+      "rules": {
+        "peak_offpeak": {
+          "kind": "schedule",
+          "timezone": "Asia/Shanghai",
+          "timeBasis": "request_start",
+          "calendar": "calendar:cn/statutory-2026",
+          "exclude": [
+            "statutoryHoliday"
+          ],
+          "makeupWorkdaysAsWorkdays": false,
+          "windows": [
+            {
+              "weekdays": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "start": "08:00",
+              "end": "22:00",
+              "rate": "peak"
+            }
+          ],
+          "defaultRate": "offPeak"
+        }
+      }
+    },
+    "USD": {
+      "source": "source:deepseek/api-pricing",
+      "unit": "per_M_tokens",
+      "coverage": "complete",
+      "peak": {
+        "input": "0.3",
+        "cache_read": "0.03",
+        "output": "1.2"
+      },
+      "offPeak": {
+        "input": "0.15",
+        "cache_read": "0.015",
+        "output": "0.6"
+      },
+      "rules": {
+        "peak_offpeak": {
+          "kind": "schedule",
+          "timezone": "Asia/Shanghai",
+          "timeBasis": "request_start",
+          "calendar": "calendar:cn/statutory-2026",
+          "exclude": [
+            "statutoryHoliday"
+          ],
+          "makeupWorkdaysAsWorkdays": false,
+          "windows": [
+            {
+              "weekdays": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "start": "08:00",
+              "end": "22:00",
+              "rate": "peak"
+            }
+          ],
+          "defaultRate": "offPeak"
+        }
+      }
+    }
+  }
+}

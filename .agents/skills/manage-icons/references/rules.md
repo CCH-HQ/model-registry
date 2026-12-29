@@ -1,47 +1,27 @@
-# Rules Reference: `manage-icons`
+# Manage Icons — Rule & Error Code Reference (规则与错误码参考)
 
-## 1. Standard & Custom Variants (Spec §8.1)
+Normative error-code catalog enforced by `tools/icons/rights.ts`, `tools/icons/sanitize.ts`, and `scripts/check-icon.ts`.
 
-Any `<entity>/icons/<variant>.jsonc` under `org/`, `families/`, `models/`, `providers/`, `benchmarks/`, or `resources/` is discovered automatically with zero code edits:
+## Brand Rights & Metadata Codes (`tools/icons/rights.ts`, `schemas/entities/icon.ts`)
 
-| Variant | Visual Target | Allowed Sources & Rules |
-|---|---|---|
-| `color.svg` | Transparent background; official palette, gradients, proportions | Official color SVG preferred. Never arbitrarily colorize a monochrome mark. |
-| `mono.svg` | Transparent background; monochrome `currentColor`; derived canvas `24 x 24` | Official monochrome SVG preferred. Refuse unconditionally flattening multi-color gradients; skip if modification is not permitted. |
-| `square-bg.svg` | Square background with brand clear space; derived canvas `64 x 64` | Official square mark preferred. Synthesize via `recipe` (`background`, `scale`, `offsetX`, `offsetY`, `cornerRadius`, `paddingRatio`) only when modification permits (`allowed` or `layoutOnly`). |
-| Custom (e.g., `dark`, `wordmark`, `high-contrast`) | Brand-specific | Auto-discovered by `<variant>.jsonc` filename without touching `tools/icons/`. |
+| Code | Trigger | WHY It Exists | How to Fix |
+| --- | --- | --- | --- |
+| `RIGHTS_REDISTRIBUTION_FORBIDDEN_FILE` | Sibling `.svg` committed on disk while `redistribution` is `"linkOnly"` or `"pending"` | Committing restricted trademarks infringes brand terms. | Delete the `.svg` immediately and keep only `<variant>.jsonc`. |
+| `RIGHTS_REDISTRIBUTION_FORBIDDEN_FILE_FIELD` | Manifest declares `"file": "..."` while `redistribution` is `"linkOnly"` or `"pending"` | Metadata must not claim a local redistributed SVG exists. | Remove `"file"` from `<variant>.jsonc`. |
+| `RIGHTS_RECIPE_FORBIDDEN` | Manifest declares `recipe` while `modification` is `"prohibited"` / `"pending"`, or `redistribution` is `"originalOnly"`, or recipe violates `layoutOnly`/`colorOnly` | Respects brand alteration bans (e.g., no mono recolor on `layoutOnly`; no badge frame on `colorOnly`). | Remove `recipe` (use an official variant or `fallback`), or restrict the recipe to the permitted modification axis. |
+| `MISSING_REFERENCED_SVG` | Manifest declares `"file": "x.svg"`, but `x.svg` is missing in `icons/` | Broken asset reference fails icon builds. | Commit the sanitized `x.svg` (if permitted) or remove `"file"`. |
+| `ORPHAN_SVG_WITHOUT_METADATA` | `<variant>.svg` committed without matching `<variant>.jsonc` | Every SVG MUST carry verifiable `source`, `rightsUrl`, and rights flags. | Add `<variant>.jsonc` with verified rights or delete the orphan `.svg`. |
 
-## 2. Rights Enforcement Matrix (`redistribution` × `modification`)
+## SVG Security & Visual Contrast Codes (`tools/icons/sanitize.ts`)
 
-| `redistribution` | `.svg` Allowed in Repo? | Pipeline Behavior |
-|---|---|---|
-| `allowed` | Yes | Normal processing & permitted derivations. |
-| `originalOnly` | Yes (untouched official original only) | Preserves original; refuses derived variants if `modification` is `prohibited`/`pending`. |
-| `linkOnly` | **NO — HARD FAIL if `.svg` exists** | Metadata link only; skips derivation and records `link_only`. |
-| `pending` | **NO — HARD FAIL if `.svg` exists** | Blocks `.svg` commit until rights verified; records `pending`. |
-
-| `modification` | `mono` Derivation | `square-bg` Framing Recipe | Structural Redraw |
-|---|---|---|---|
-| `allowed` | Allowed (if single-tone / safe) | Allowed | Allowed (if authorized) |
-| `layoutOnly` | **FORBIDDEN** | Allowed (wraps untouched original with clear space) | **FORBIDDEN** |
-| `colorOnly` | Allowed (safe single-tone `currentColor` only) | **FORBIDDEN** | **FORBIDDEN** |
-| `prohibited` | **FORBIDDEN** (`restricted_modification`) | **FORBIDDEN** (`restricted_modification`) | **FORBIDDEN** |
-| `pending` | **FORBIDDEN** (`restricted_modification`) | **FORBIDDEN** (`restricted_modification`) | **FORBIDDEN** |
-
-Manual committed `.svg` files ALWAYS override recipes and MUST NEVER be overwritten by `bun run icons:build`.
-
-## 3. Security Sanitization, ID Prefixing & Determinism (Spec §8.2)
-
-- **Strict XML AST allowlist (`fast-xml-parser`)**: Rejects `<script>`, `<foreignObject>`, `<iframe>`, `<object>`, `<embed>`, `<audio>`, `<video>`, any `on*` attribute, `javascript:` / `data:text/html`, external `href`/`xlink:href`/`src` (`http:`, `https:`, `//`), and CSS `@import` / `url(http...)`.
-- **ViewBox**: Must be finite and positive (`minX minY width height` with `width > 0`, `height > 0`).
-- **Asset-Scoped ID Prefixing**: Every `id="..."` and internal reference (`url(#id)`, `href="#id"`, `xlink:href="#id"`, `aria-labelledby`, `clip-path`, `mask`, `filter`) is rewritten with deterministic prefix `mr-<8hex>-` derived from `(entity, variant)` so inlining multiple SVGs never collides (`T22`).
-- **Visibility & Clipping**: Checks contrast/visibility against light (`#FFFFFF`) and dark (`#0B0F17`) backgrounds and verifies `scale`/`offsetX`/`offsetY` stay within canvas bounds without clipping.
-- **Byte-for-Byte Determinism**: `bun run icons:check` executes two fresh builds into isolated temp directories and asserts identical SHA-256 outputs.
-
-## 4. Per-Variant Fallback Resolution
-
-- **Model**: `model -> family -> org` (per variant).
-- **Provider**: Explicitly authorized brand `org` ONLY — **REJECT** borrowing a hosted model lab's icon!
-- **Benchmark**: No automatic fallback unless explicitly declared.
-- **Cycle Protection**: Circular fallback references MUST fail validation.
-- **Honest Provenance**: Output manifest always records `{ sourceEntity, sourceVariant, resolution: "direct" | "derived" | "fallback" | "restricted" | "missing" }`.
+| Code | Trigger | WHY It Exists | How to Fix |
+| --- | --- | --- | --- |
+| `EMPTY_SVG` / `INVALID_XML` / `INVALID_SVG_ROOT` | Empty file, malformed XML, or root tag not `<svg>` | Prevents parser crashes and broken embeds. | Export valid standalone XML SVG with `<svg xmlns="http://www.w3.org/2000/svg" viewBox="...">`. |
+| `FORBIDDEN_DOCTYPE_OR_ENTITY` / `FORBIDDEN_PROCESSING_INSTRUCTION` | `<!DOCTYPE>`, `<!ENTITY>`, or `<?...?>` (other than `<?xml?>`) | Blocks XXE / billion-laughs XML entity expansion attacks. | Strip all DTD/entity declarations and processing instructions. |
+| `FORBIDDEN_ELEMENT` / `DISALLOWED_ELEMENT` | `<script>`, `<foreignObject>`, `<iframe>`, `<object>`, `<embed>`, `<feImage>`, HTML form/media tags, or non-allowlisted elements | Blocks script execution, HTML injection, and external image loading inside SVGs. | Keep strictly static vector geometry (`path`, `circle`, `rect`, `g`, `defs`, gradients, masks, clipPaths). |
+| `FORBIDDEN_EVENT_HANDLER` | Any `on*` attribute (`onclick`, `onload`, `onerror`, etc.) | Prevents inline JS XSS execution when embedded in browsers. | Remove all `on*` attributes. |
+| `FORBIDDEN_URI_SCHEME` / `FORBIDDEN_EXTERNAL_REF` | `javascript:`, `vbscript:`, `data:text/html`, or `http(s)://` / `//` inside `href` / `xlink:href` / `url(...)` | Blocks script URIs, SSRF, and runtime third-party tracking requests. | Inline vector paths; only local `#id` fragment references are allowed. |
+| `FORBIDDEN_CSS_IMPORT` / `FORBIDDEN_CSS_EXPRESSION` / `FORBIDDEN_CSS_EXTERNAL_URL` | `@import`, `expression(...)`, or external `url(...)` in `<style>` / `style=""` | Blocks CSS-based exfiltration and legacy script execution. | Convert inline CSS to explicit SVG presentation attributes (`fill`, `stroke`). |
+| `INVALID_VIEWBOX` | Missing or non-positive `viewBox` (`width <= 0` or `height <= 0`) | Required for predictable responsive scaling and recipe synthesis. | Set explicit numeric `viewBox="0 0 W H"`. |
+| `UNPREFIXED_SVG_ID` / `UNPREFIXED_SVG_ID_REF` | Colliding unprefixed `id` / `url(#...)` in built outputs | Multiple inline SVGs on one HTML page collide on `#clip0` / `#grad1`. | Run `bun run icons:build` to auto-prefix IDs deterministically. |
+| `LOW_CONTRAST_SURFACE` / `LOW_CONTRAST_LIGHT` / `LOW_CONTRAST_DARK` | Graphical contrast `< 3.0` against declared theme surface (`#FFFFFF` light / `#0B0F17` dark) | Prevents dark-on-dark or white-on-white invisible icons. | Restrict `themes` accurately (e.g., `["light"]` only), use `currentColor` for `mono`, or add an explicit `square-bg` variant if modification permits. |

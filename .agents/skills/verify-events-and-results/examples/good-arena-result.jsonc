@@ -1,0 +1,38 @@
+// Good Arena leaderboard result example:
+// modeled on `results/xai/chatbot-arena-text/grok-3.jsonc`.
+// - `resultKind: "human_preference_rating"`, `method: "arena_voting"`, `unit: "elo"` matching
+//   `benchmark:lmarena/chatbot-arena-text`.
+// - `executor` is the Arena operator (`org:lmarena/lmarena`), NEVER the model lab (`org:xai/xai`),
+//   while `reporter` is `org:xai/xai` with `reporterRelation: "self_reported"` because the figure was
+//   sourced from xAI's announcement quoting the LMSYS/LMArena leaderboard snapshot.
+{
+  "benchmark": "benchmark:lmarena/chatbot-arena-text",
+  "resultKind": "human_preference_rating",
+  "reporterRelation": "self_reported",
+  "executor": "org:lmarena/lmarena",
+  "reporter": "org:xai/xai",
+  "method": "arena_voting",
+  "target": {
+    "model": "model:xai/grok-3"
+  },
+  "snapshotDate": "2025-02-18",
+  "observedAt": "2026-12-29",
+  "config": {
+    "extra": {
+      "arenaCodename": "chocolate",
+      "category": "overall"
+    }
+  },
+  "score": {
+    "value": "1402",
+    "metric": "elo_rating",
+    "unit": "elo",
+    "rank": 1,
+    "rawDisplay": "1402 Elo"
+  },
+  "leaderboardMeta": {
+    "category": "overall"
+  },
+  "source": "source:xai/grok-3-announcement",
+  "locator": "Chatbot Arena Text Overall Leaderboard callout"
+}

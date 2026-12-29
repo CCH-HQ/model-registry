@@ -1,0 +1,88 @@
+name: "Price / Spec / Benchmark Update | 定价 / 规格 / 评测更新"
+description: "Report an official price change, newly published rates for an unpriced/preview model, spec/capability/description update, call-ID retarget, or benchmark result. | 提交官方调价、未定价模型补录费率、规格/能力/双语描述更新、滚动调用 ID 切换或评测结果。"
+title: "[Update]: "
+labels:
+  - "data-update"
+  - "needs-verification"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Update Rules & History Preservation | 更新规范与历史保留原则
+
+        **What CAN Be Updated (允许更新):**
+        - Adding native-currency tariffs when a previously unpriced/preview model publishes official rates.
+        - Updating official tariffs, volume bands (`whole_request` vs `graduated`), holiday/peak-off-peak schedules, and discount combination rules (`stack`, `exclusive`, `replace`, `unconfirmed`) — **preserving prior history via tariff `term.effectiveFrom`/`term.effectiveUntil` (or binding `effective.from`/`effective.until`) and `history/`**.
+        - Upgrading release-date evidence to a higher-tier primary source (`press_release` > `official_blog` > `api_changelog` > `model_card` > `official_social`) while retaining `earlierSignals`.
+        - Replacing `inherited` or `"unknown"` capabilities with verified API-doc facts and updating bilingual `zh-CN` + `en` descriptions + `descriptionBasis`.
+        - Updating rolling `callId` bindings, service endpoints, or adding 3-tier benchmark/arena results (`static_dataset` / `live_benchmark` / `arena` strictly separated).
+
+        **Strict Prohibitions (严禁事项):**
+        - **NEVER delete** historical tariffs, superseded sources, or `history/**` entries.
+        - **NEVER** apply FX conversion, copy a reseller price as official lab direct pricing (or vice versa), or fabricate `"0"` for unpriced/inquiry-only tiers.
+        - **NEVER** turn unmentioned features into `false` without explicit primary evidence of removal/non-support.
+
+  - type: dropdown
+    id: update_category
+    attributes:
+      label: "Update Category | 更新类型"
+      options:
+        - "Add Pricing for Previously Unpriced / Preview Model | 为未定价/预览模型补录官方定价"
+        - "Official Price / Tariff / Volume Band / Peak-Off-Peak Schedule Change | 官方调价 / 阶梯 / 峰谷日历变更"
+        - "Spec / Capability / Limit Update (replacing inherited or unknown) | 规格 / 能力 / 窗口上限更新"
+        - "Release-Date Evidence Upgrade (higher-tier primary source) | 发布时间证据升级（更高级别一手来源）"
+        - "Rolling Call-ID Retarget / Provider Service / Endpoint Update | 滚动调用 ID 重定向 / 服务与接入点变更"
+        - "Bilingual Description Review (zh-CN + en / descriptionBasis) | 双语描述修订与事实指纹更新"
+        - "Benchmark / Arena Result (3-tier separated) | 评测结果 / 榜单快照补充"
+        - "Standalone Resource or Statutory Calendar Update | 独立计费资源或法定节假日日历更新"
+    validations:
+      required: true
+
+  - type: input
+    id: target_refs
+    attributes:
+      label: "Affected Typed Ref(s) | 受影响的规范引用 ID"
+      description: "List existing canonical typed refs (`model:...`, `service:...#prices/...`, `service:...#bindings/...`, `service:...`, `benchmark:...`, `resource:...`, `calendar:...`). | 填写受影响的现有实体引用 ID。"
+      placeholder: "e.g., model:openai/gpt-ada, service:alibaba/bailian/dashscope#prices/qwen4-max"
+    validations:
+      required: true
+
+  - type: textarea
+    id: change_details
+    attributes:
+      label: "Exact Change Details (Current vs Verified New Values) | 具体变更详情（现值 vs 已核验新值）"
+      description: "Provide native currency (`CNY`, `USD`, etc.), decimal string rates, volume band mode (`whole_request` vs `graduated`) & cache inclusion, tariff `term.effectiveFrom`/`term.effectiveUntil` (or binding `effective.from`/`effective.until`), exact capability/limit changes, or benchmark score/unit/executor/`reporterRelation`. | 说明原生结算币种、精确费率、阶梯模式与缓存计入规则、生效起止时间（价目表 `term.effectiveFrom`/`term.effectiveUntil` 或绑定 `effective.from`/`effective.until`）、具体规格变更，或评测分数/单位/执行方与报告方关系。"
+      placeholder: |
+        - Field / Scope:
+        - Current recorded value:
+        - Verified new value:
+        - Effective window (tariff `term.effectiveFrom` / `term.effectiveUntil`, or binding `effective.from` / `effective.until`, original timezone):
+        - Special rules (tiers / cache inclusion / peak-off-peak / discount combination):
+    validations:
+      required: true
+
+  - type: textarea
+    id: primary_sources
+    attributes:
+      label: "Primary Official Source URL(s), Tier & Observed Date | 一手官方来源链接、级别与核验日期"
+      description: "Provide direct `https://` official URL(s), exact section/table locator, source kind (`pricing_page`, `api_docs`, `api_changelog`, `press_release`, `official_blog`, `model_card`, `benchmark_paper`, `government_notice`), `publishedAt`, and `retrievedAt` (`YYYY-MM-DD`). | 请提供直接的一手官方链接、页面定位、来源类型、发布时间及核验日期。"
+      placeholder: |
+        - URL: https://...
+        - Kind: pricing_page
+        - Locator: "Table: Flagship API Models -> Input / Output"
+        - Published: YYYY-MM-DD
+        - Observed / Retrieved: YYYY-MM-DD
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: update_checks
+    attributes:
+      label: "Verification Confirmation | 核验确认"
+      options:
+        - label: "All pricing updates use the seller's native settlement currency only (zero FX conversion; no reseller/aggregator quotes substituted for official lab rates; no fake $0 prices). | 所有定价均为该销售方原生币种（无汇率换算、未用渠道/聚合站替代官方直连价、无虚构 0 元价）。"
+          required: true
+        - label: "Prior pricing history, earlier release signals, and bitemporal `history/` records will be preserved (never deleted or silently overwritten). | 历史费率、早期来源信号与双时态 `history/` 记录将完整保留（不删除、不静默覆盖）。"
+          required: true
+        - label: "Primary official source URLs and original date/timestamp precision are provided above. | 已提供可核验的一手官方来源链接并保留原始日期/时间精度。"
+          required: true

@@ -1,0 +1,242 @@
+name: Release JSON Artifacts
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-artifacts-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify Catalog & Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      - name: Run full check and lint suite
+        run: bun run check && bun run lint
+
+  publish-json:
+    name: Build & Publish Deterministic JSON Release
+    needs:
+      - verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      - name: Build deterministic JSON release bundle
+        id: build_bundle
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          COMMIT_EPOCH="$(git show -s --format=%ct "$COMMIT_SHA")"
+          COMMIT_ISO_RAW="$(git show -s --format=%cI "$COMMIT_SHA")"
+          COMMIT_UTC="$(TZ=UTC0 git show -s --date=format-local:'%Y-%m-%dT%H:%M:%SZ' --format='%cd' "$COMMIT_SHA")"
+
+          echo "Deterministic release inputs:"
+          echo "  commit:            ${COMMIT_SHA}"
+          echo "  source_date_epoch: ${COMMIT_EPOCH}"
+          echo "  commit_date_raw:   ${COMMIT_ISO_RAW}"
+          echo "  as_of_utc:         ${COMMIT_UTC}"
+
+          rm -rf dist
+          SOURCE_DATE_EPOCH="$COMMIT_EPOCH" \
+            bun run build:json --out dist --commit "$COMMIT_SHA" --as-of "$COMMIT_UTC"
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          tar \
+            --sort=name \
+            --mtime="@${COMMIT_EPOCH}" \
+            --owner=0 \
+            --group=0 \
+            --numeric-owner \
+            --use-compress-program='gzip -n' \
+            -cf dist/registry-bundle.tar.gz \
+            -C dist registry.json manifest.json SHA256SUMS.txt by-kind schemas
+
+          {
+            echo "commit_epoch=${COMMIT_EPOCH}"
+            echo "commit_utc=${COMMIT_UTC}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Upload GitHub Actions release artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: model-registry-json-${{ github.sha }}
+          path: dist/
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Note skipped rolling release on non-main ref
+        if: ${{ github.ref != 'refs/heads/main' }}
+        env:
+          EVENT_REF: ${{ github.ref }}
+          COMMIT_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Skipping rolling 'latest-json' GitHub Release publication: ref '${EVENT_REF}' is not 'refs/heads/main'. Standalone Actions artifact 'model-registry-json-${COMMIT_SHA}' was uploaded."
+          {
+            echo "## Rolling Release Skipped (Non-Main Ref)"
+            echo ""
+            echo "- **Ref**: \`${EVENT_REF}\`"
+            echo "- **Commit**: \`${COMMIT_SHA}\`"
+            echo "- **Action**: Uploaded standalone Actions artifact \`model-registry-json-${COMMIT_SHA}\`; did not overwrite rolling \`latest-json\` release."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish rolling latest-json GitHub Release
+        if: ${{ github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+          COMMIT_EPOCH: ${{ steps.build_bundle.outputs.commit_epoch }}
+          RELEASE_TAG: latest-json
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Prevent regression: verify this commit is still the current remote main tip.
+          MAIN_TIP="$(gh api "repos/${REPO}/git/ref/heads/main" --jq '.object.sha')"
+          if [ "$COMMIT_SHA" != "$MAIN_TIP" ]; then
+            echo "Skipping rolling '${RELEASE_TAG}' GitHub Release publication: commit ${COMMIT_SHA} is superseded by newer main tip ${MAIN_TIP}."
+            {
+              echo "## Rolling Release Skipped (Superseded Commit)"
+              echo ""
+              echo "- **Built commit**: \`${COMMIT_SHA}\`"
+              echo "- **Current \`main\` tip**: \`${MAIN_TIP}\`"
+              echo "- **Action**: Preserved standalone Actions artifact \`model-registry-json-${COMMIT_SHA}\`; skipped overwriting \`${RELEASE_TAG}\`."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          NOTES_FILE="$(mktemp)"
+          trap 'rm -f "$NOTES_FILE"' EXIT
+
+          TARBALL_SHA="$(sha256sum dist/registry-bundle.tar.gz | awk '{print $1}')"
+          export TARBALL_SHA
+          export NOTES_FILE
+
+          NOTES_SCRIPT="$(cat <<'EOF'
+          import { readFileSync, writeFileSync } from "node:fs";
+
+          const manifest = JSON.parse(readFileSync("dist/manifest.json", "utf8"));
+          const sums = readFileSync("dist/SHA256SUMS.txt", "utf8").trimEnd();
+          const tarballSha = process.env.TARBALL_SHA || "";
+          const commitEpoch = process.env.COMMIT_EPOCH || "";
+          const notesFile = process.env.NOTES_FILE || "";
+
+          const countRows = Object.entries(manifest.counts)
+            .map(([k, v]) => `| \`${k}\` | ${v} |`)
+            .join("\n");
+
+          const body = [
+            "## Model Registry Deterministic JSON Snapshot (`latest-json`)",
+            "",
+            `- **Format version**: \`${manifest.formatVersion}\``,
+            `- **Commit**: \`${manifest.commit}\``,
+            `- **Evaluated as-of (UTC)**: \`${manifest.asOf}\` (deterministic committer timestamp; \`SOURCE_DATE_EPOCH=${commitEpoch}\`)`,
+            `- **Bundle archive**: \`registry-bundle.tar.gz\` (\`sha256:${tarballSha}\`, reproducible GNU tar + \`gzip -n\`)`,
+            "",
+            "### Entity Counts",
+            "",
+            "| Kind | Count |",
+            "|---|---:|",
+            countRows,
+            "",
+            "### SHA-256 Checksums (`SHA256SUMS.txt`)",
+            "",
+            "```text",
+            sums,
+            "```",
+            "",
+          ].join("\n");
+
+          writeFileSync(notesFile, body, "utf8");
+          EOF
+          )"
+          bun -e "$NOTES_SCRIPT"
+
+          # Explicitly update the Git tag ref (gh release edit --target does not move an existing tag).
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            if gh api "repos/${REPO}/git/ref/tags/${RELEASE_TAG}" >/dev/null 2>&1; then
+              gh api --method PATCH "repos/${REPO}/git/refs/tags/${RELEASE_TAG}" \
+                -f sha="$COMMIT_SHA" \
+                -F force=true >/dev/null
+            else
+              gh api --method POST "repos/${REPO}/git/refs" \
+                -f ref="refs/tags/${RELEASE_TAG}" \
+                -f sha="$COMMIT_SHA" >/dev/null
+            fi
+            gh release upload "$RELEASE_TAG" \
+              dist/registry.json \
+              dist/manifest.json \
+              dist/registry-bundle.tar.gz \
+              dist/SHA256SUMS.txt \
+              --clobber
+            gh release edit "$RELEASE_TAG" \
+              --title "Model Registry JSON Snapshot (latest-json)" \
+              --notes-file "$NOTES_FILE"
+          else
+            if gh api "repos/${REPO}/git/ref/tags/${RELEASE_TAG}" >/dev/null 2>&1; then
+              gh api --method PATCH "repos/${REPO}/git/refs/tags/${RELEASE_TAG}" \
+                -f sha="$COMMIT_SHA" \
+                -F force=true >/dev/null
+            fi
+            gh release create "$RELEASE_TAG" \
+              dist/registry.json \
+              dist/manifest.json \
+              dist/registry-bundle.tar.gz \
+              dist/SHA256SUMS.txt \
+              --target "$COMMIT_SHA" \
+              --title "Model Registry JSON Snapshot (latest-json)" \
+              --notes-file "$NOTES_FILE"
+          fi
+
+          # Verify the remote tag ref resolves to COMMIT_SHA and matches manifest.json.
+          TAG_OBJ_TYPE="$(gh api "repos/${REPO}/git/ref/tags/${RELEASE_TAG}" --jq '.object.type')"
+          TAG_OBJ_SHA="$(gh api "repos/${REPO}/git/ref/tags/${RELEASE_TAG}" --jq '.object.sha')"
+          if [ "$TAG_OBJ_TYPE" = "tag" ]; then
+            RESOLVED_TAG_COMMIT="$(gh api "repos/${REPO}/git/tags/${TAG_OBJ_SHA}" --jq '.object.sha')"
+          else
+            RESOLVED_TAG_COMMIT="$TAG_OBJ_SHA"
+          fi
+
+          MANIFEST_COMMIT="$(bun -e 'import { readFileSync } from "node:fs"; process.stdout.write(String(JSON.parse(readFileSync("dist/manifest.json", "utf8")).commit ?? ""));')"
+          echo "Verified rolling tag '${RELEASE_TAG}': resolved=${RESOLVED_TAG_COMMIT} expected=${COMMIT_SHA} manifest=${MANIFEST_COMMIT}"
+          if [ "$RESOLVED_TAG_COMMIT" != "$COMMIT_SHA" ] || [ "$RESOLVED_TAG_COMMIT" != "$MANIFEST_COMMIT" ]; then
+            echo "ERROR: Rolling tag '${RELEASE_TAG}' mismatch (resolved=${RESOLVED_TAG_COMMIT}, expected=${COMMIT_SHA}, manifest=${MANIFEST_COMMIT})." >&2
+            exit 1
+          fi

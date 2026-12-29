@@ -59,11 +59,189 @@ export const countryCode = z
 /** Strict HTTPS URL (rejects http:, javascript:, file:, relative paths). */
 export const httpsUrl = z.url({ protocol: /^https$/ });
 
-/** Strict ISO-8601 calendar date (`YYYY-MM-DD`, validates real calendar dates). */
-export const isoDate = z.iso.date();
+export type TimestampPrecision = "year" | "year_month" | "date" | "datetime";
 
-/** Strict ISO-8601 datetime requiring explicit timezone offset (`Z` or `±HH:MM`). */
-export const isoDateTimeOffset = z.iso.datetime({ offset: true });
+export interface ValidatedTimestampParts {
+  raw: string;
+  precision: TimestampPrecision;
+  year: number;
+  month?: number;
+  day?: number;
+  hour?: number;
+  minute?: number;
+  second?: number;
+  millisecond?: number;
+  /** Offset from UTC in minutes (`+08:00` -> `+480`, `-08:00` -> `-480`, `Z` -> `0`). */
+  offsetMinutes?: number;
+  /** Exact UTC epoch milliseconds when `precision === "datetime"`. */
+  instantMs?: number;
+}
+
+export const ISO_YEAR_RE = /^(\d{4})$/;
+export const ISO_YEAR_MONTH_RE = /^(\d{4})-(0[1-9]|1[0-2])$/;
+export const ISO_DATE_RE = /^(\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+export const ISO_DATETIME_OFFSET_RE =
+  /^(\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d)(?:\.(\d+))?)?(Z|([+-])([01]\d|2[0-3]):([0-5]\d))$/;
+
+/** Gregorian leap-year check. */
+export function isLeapYear(year: number): boolean {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+
+/** Exact number of calendar days in `(year, month)` where `month` is `1..12`. */
+export function daysInMonth(year: number, month: number): number {
+  switch (month) {
+    case 2:
+      return isLeapYear(year) ? 29 : 28;
+    case 4:
+    case 6:
+    case 9:
+    case 11:
+      return 30;
+    default:
+      return month >= 1 && month <= 12 ? 31 : 0;
+  }
+}
+
+/** Validate real Gregorian calendar date `(year, month, day)`. */
+export function isValidCalendarDate(year: number, month: number, day: number): boolean {
+  if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) {
+    return false;
+  }
+  if (month < 1 || month > 12) {
+    return false;
+  }
+  const maxDay = daysInMonth(year, month);
+  return day >= 1 && day <= maxDay;
+}
+
+function utcEpochMs(
+  year: number,
+  month: number,
+  day: number,
+  hour = 0,
+  minute = 0,
+  second = 0,
+  millisecond = 0,
+): number {
+  const d = new Date(0);
+  d.setUTCFullYear(year, month - 1, day);
+  d.setUTCHours(hour, minute, second, millisecond);
+  return d.getTime();
+}
+
+/**
+ * Shared calendar-valid parser for all `flexibleTimestamp` precisions:
+ * `YYYY`, `YYYY-MM`, `YYYY-MM-DD`, and `YYYY-MM-DDTHH:MM(:SS(.fraction)?)?(Z|±HH:MM)`.
+ * Rejects impossible calendar dates (e.g. `2026-02-31`, `2026-02-29`, `2026-13`).
+ */
+export function parseValidatedTimestampParts(raw: string): ValidatedTimestampParts | undefined {
+  const dt = ISO_DATETIME_OFFSET_RE.exec(raw);
+  if (dt) {
+    const year = Number(dt[1]);
+    const month = Number(dt[2]);
+    const day = Number(dt[3]);
+    if (!isValidCalendarDate(year, month, day)) {
+      return undefined;
+    }
+    const hour = Number(dt[4]);
+    const minute = Number(dt[5]);
+    const second = dt[6] !== undefined ? Number(dt[6]) : 0;
+    const frac = dt[7];
+    const millisecond = frac !== undefined ? Number(frac.slice(0, 3).padEnd(3, "0")) : 0;
+    let offsetMinutes = 0;
+    if (dt[8] !== "Z") {
+      const sign = dt[9] === "-" ? -1 : 1;
+      const offH = Number(dt[10]);
+      const offM = Number(dt[11]);
+      offsetMinutes = sign * (offH * 60 + offM);
+    }
+    const instantMs =
+      utcEpochMs(year, month, day, hour, minute, second, millisecond) - offsetMinutes * 60_000;
+    return {
+      raw,
+      precision: "datetime",
+      year,
+      month,
+      day,
+      hour,
+      minute,
+      second,
+      millisecond,
+      offsetMinutes,
+      instantMs,
+    };
+  }
+
+  const d = ISO_DATE_RE.exec(raw);
+  if (d) {
+    const year = Number(d[1]);
+    const month = Number(d[2]);
+    const day = Number(d[3]);
+    if (!isValidCalendarDate(year, month, day)) {
+      return undefined;
+    }
+    return {
+      raw,
+      precision: "date",
+      year,
+      month,
+      day,
+    };
+  }
+
+  const ym = ISO_YEAR_MONTH_RE.exec(raw);
+  if (ym) {
+    const year = Number(ym[1]);
+    const month = Number(ym[2]);
+    return {
+      raw,
+      precision: "year_month",
+      year,
+      month,
+    };
+  }
+
+  const y = ISO_YEAR_RE.exec(raw);
+  if (y) {
+    const year = Number(y[1]);
+    return {
+      raw,
+      precision: "year",
+      year,
+    };
+  }
+
+  return undefined;
+}
+
+/** Validate a strict ISO-8601 calendar date (`YYYY-MM-DD`). */
+export function isValidIsoDate(raw: string): boolean {
+  return parseValidatedTimestampParts(raw)?.precision === "date";
+}
+
+/** Validate a strict ISO-8601 datetime with explicit offset (supports minute and second precision). */
+export function isValidIsoDateTimeOffset(raw: string): boolean {
+  return parseValidatedTimestampParts(raw)?.precision === "datetime";
+}
+
+/** Validate any `flexibleTimestamp` value (`YYYY`, `YYYY-MM`, `YYYY-MM-DD`, or ISO datetime with offset). */
+export function isValidFlexibleTimestamp(raw: string): boolean {
+  return parseValidatedTimestampParts(raw) !== undefined;
+}
+
+/** Strict ISO-8601 calendar date (`YYYY-MM-DD`, validates real calendar dates). */
+export const isoDate = z.iso
+  .date()
+  .refine(isValidIsoDate, "Must be a valid ISO-8601 calendar date");
+
+/** Strict ISO-8601 datetime requiring explicit timezone offset (`Z` or `±HH:MM`), supporting minute & second precision. */
+export const isoDateTimeOffset = z.iso
+  .datetime({ offset: true })
+  .refine(
+    isValidIsoDateTimeOffset,
+    "Must be a valid ISO-8601 datetime with explicit timezone offset",
+  );
 
 /** Local wall-clock time in 24-hour `HH:MM` format (00:00–24:00 to allow end-of-day windows). */
 export const hhmmTime = z

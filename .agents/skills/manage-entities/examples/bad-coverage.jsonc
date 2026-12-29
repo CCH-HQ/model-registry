@@ -1,0 +1,37 @@
+// Bad coverage example: reproduces real repo audit defects:
+// 1. Retired model (`Claude Sonnet 4.5`) left with `status: "covered"` instead of `"retired_historical"`.
+// 2. Duplicate generic landing-page URL (`https://openai.com/news/`) repeated in `officialCatalogs`.
+{
+  "lab": "org:anthropic/anthropic",
+  "group": "intl_frontier",
+  "baselineDate": "2026-12-29",
+  "scope": {
+    "includeRetired": true,
+    "includeOpenWeightsOnly": false,
+    "includePreview": true
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://openai.com/news/",
+      "kind": "release_notes",
+      "label": "Generic news landing page #1",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "url": "https://openai.com/news/",
+      "kind": "release_notes",
+      "label": "Duplicate generic news landing page #2",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "Claude Sonnet 4.5",
+      "callId": "claude-sonnet-4-5",
+      "modelRef": "model:anthropic/claude-sonnet-4-5",
+      "status": "covered",
+      "reason": "Model retired on 2026-10-01 per official shutdown notice."
+    }
+  ],
+  "pricingUnits": []
+}
