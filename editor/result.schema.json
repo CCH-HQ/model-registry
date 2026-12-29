@@ -1,0 +1,646 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "benchmark": {
+      "type": "string",
+      "pattern": "^benchmark:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$",
+      "description": "关联的评测基准引用（`benchmark:<ns>/<id>`）。 | Referenced benchmark definition (`benchmark:<ns>/<id>`). [RST-001]"
+    },
+    "subset": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "评测具体子集键名（对应 `benchmark.subsets[].key`）。 | Benchmark subset key matching `benchmark.subsets[].key`. [RST-002]"
+    },
+    "resultKind": {
+      "type": "string",
+      "enum": [
+        "benchmark_score",
+        "leaderboard_rank",
+        "human_preference_rating",
+        "composite_index"
+      ],
+      "description": "成绩记录形态：基准分数、榜单排名、人工偏好评分或综合指数。 | Result archetype (`benchmark_score`, `leaderboard_rank`, `human_preference_rating`, `composite_index`). [RST-003]"
+    },
+    "reporterRelation": {
+      "type": "string",
+      "enum": [
+        "self_reported",
+        "third_party_independent",
+        "benchmark_maintainer"
+      ],
+      "description": "报告方与被测模型发布方的利益关系：`self_reported`（自报）、`third_party_independent`（独立第三方）、`benchmark_maintainer`（基准维护方）。 | Relationship between reporter and model publisher (`self_reported`, `third_party_independent`, `benchmark_maintainer`). [RST-004]"
+    },
+    "executor": {
+      "type": "string",
+      "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$",
+      "description": "实际运行评测代码的执行组织引用（`org:<ns>/<id>`）。 | Organization that actually ran the evaluation (`org:<ns>/<id>`). [RST-005]"
+    },
+    "reporter": {
+      "type": "string",
+      "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$",
+      "description": "公开披露该条分数的报告组织引用（`org:<ns>/<id>`）。 | Organization publishing/reporting this score (`org:<ns>/<id>`). [RST-006]"
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "official_harness",
+        "independent_reproduction",
+        "arena_voting",
+        "vendor_eval",
+        "custom_harness",
+        "unknown"
+      ],
+      "description": "评测运行方法：官方框架、独立复现、盲测投票、厂商评测、自定义脚手架或未知。 | Evaluation execution methodology (`official_harness`, `independent_reproduction`, `arena_voting`, `vendor_eval`, `custom_harness`, `unknown`). [RST-007]"
+    },
+    "batchId": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "同一次评测批次 ID，用于标识同一配置/同一天跑出的可直接横向对比结果集。 | Evaluation batch identifier grouping scores run under identical harness and settings for direct comparability. [RST-008]"
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "pattern": "^model:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+        },
+        "snapshot": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "service": {
+          "type": "string",
+          "pattern": "^service:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:\\/[a-z0-9][a-z0-9._-]*)?(?:#[A-Za-z0-9._:/-]+)?$"
+        },
+        "callId": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "provider": {
+          "type": "string",
+          "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "additionalProperties": false,
+      "description": "被测对象详情（必填 `model` 引用，推荐同时注明 `snapshot`、`service`、`callId`）。 | Evaluated model target (required `model` ref plus optional `snapshot`, `service`, `callId`, `provider`). [RST-009]"
+    },
+    "evaluatedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}$"
+        },
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        }
+      ],
+      "description": "评测实际运行日期或时间（保留原始精度）。 | Timestamp when the evaluation was executed (original precision). [RST-010]"
+    },
+    "snapshotDate": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+      "description": "动态排行榜的抓取快照日期（`YYYY-MM-DD`），对 Arena 等滚动榜单必填以防时间漂移。 | Snapshot date (`YYYY-MM-DD`) for dynamic leaderboards. [RST-011]"
+    },
+    "observedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}$"
+        },
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        }
+      ],
+      "description": "维护者核验并收录该条分数的时间。 | Timestamp when this result was observed and recorded. [RST-012]"
+    },
+    "config": {
+      "type": "object",
+      "properties": {
+        "thinking": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string",
+              "const": "unknown"
+            }
+          ]
+        },
+        "effort": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "maxTokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "promptStrategy": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "toolsEnabled": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "temperature": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+        },
+        "language": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "hardware": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "harnessVersion": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "runs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sampling": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "extra": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "评测运行配置对象（是否开启思考、effort 档位、工具、采样次数、脚手架版本等）。 | Evaluation runtime configuration (thinking toggle, effort, tools, prompt strategy, runs, harness version). [RST-013]"
+    },
+    "score": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+        },
+        "metric": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "ciLow": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+        },
+        "ciHigh": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+        },
+        "stdDev": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "totalModels": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "voteCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sampleSize": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "rawDisplay": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "additionalProperties": false,
+      "description": "评测分数对象（主值 `value` 必须为十进制字符串，可选置信区间、标准差、排名、投票数、样本数）。 | Score payload with exact decimal string `value` and optional confidence interval, rank, votes, and sample size. [RST-014]"
+    },
+    "leaderboardMeta": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "rankingMethod": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "cutDate": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "provisional": {
+          "type": "boolean"
+        },
+        "arenaId": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false,
+      "description": "动态榜单附加元数据（分类、排序算法、截断日期、是否临时分等）。 | Leaderboard-specific metadata (category, ranking method, cut date, provisional flag). [RST-015]"
+    },
+    "comparabilityNote": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "与其他结果对比时必须注意的口径差异说明（如使用了定制 Agent 脚手架或高测试时算力）。 | Explicit note highlighting methodology or harness differences affecting cross-model comparability. [RST-016]"
+    },
+    "redistribution": {
+      "type": "string",
+      "enum": [
+        "public_score_fact",
+        "link_only",
+        "restricted"
+      ],
+      "description": "成绩数据再分发边界（`public_score_fact`、`link_only`、`restricted`）。 | Redistribution permission for this score (`public_score_fact`, `link_only`, `restricted`). [RST-017]"
+    },
+    "source": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+        },
+        {
+          "type": "string",
+          "format": "uri"
+        }
+      ],
+      "description": "该条分数的一手来源引用或 HTTPS 链接。 | Primary source citation (`source:` ref or HTTPS URL) for this score. [RST-018]"
+    },
+    "locator": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "分数在来源文档中的精确位置（如表格编号、页码、章节标题）。 | Exact locator inside the source document (e.g. Table 3, Section 4.2, p.12). [RST-019]"
+    },
+    "evidence": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^\\/.*"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+              },
+              {
+                "type": "string",
+                "format": "uri"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    ]
+                  },
+                  "locator": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "publisher": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                      }
+                    ]
+                  },
+                  "publishedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      }
+                    ]
+                  },
+                  "observedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      }
+                    ]
+                  },
+                  "checkedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      }
+                    ]
+                  },
+                  "statusText": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "excerpt": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "contentHash": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "note": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                },
+                {
+                  "type": "string",
+                  "format": "uri"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      ]
+                    },
+                    "locator": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "publisher": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                        }
+                      ]
+                    },
+                    "publishedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      ]
+                    },
+                    "observedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      ]
+                    },
+                    "checkedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      ]
+                    },
+                    "statusText": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "excerpt": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "contentHash": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "note": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "source"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "description": "按 JSON Pointer 映射的字段级证据列表，用于标明事实出处、权威等级与原文定位。 | Field-level evidence map keyed by JSON Pointer linking specific fields to primary sources and locators. [RST-020.evidence]"
+    },
+    "notes": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "维护者备注信息，不得替代结构化事实字段。 | Editorial maintainer note; must not replace structured fact fields. [RST-021.notes]"
+    }
+  },
+  "required": [
+    "benchmark",
+    "resultKind",
+    "reporterRelation",
+    "executor",
+    "reporter",
+    "method",
+    "target",
+    "observedAt",
+    "config",
+    "score",
+    "source"
+  ],
+  "additionalProperties": false,
+  "title": "Model Registry Benchmark Result",
+  "description": "Evaluation score or leaderboard snapshot with explicit executor/reporter relation, test config, and comparability boundaries."
+}

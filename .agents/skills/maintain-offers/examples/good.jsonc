@@ -1,0 +1,127 @@
+{
+  // Good example: native multi-currency tariff with independent CNY & USD quotes,
+  // decimal string prices, statutory holiday peak/off-peak schedule, and explicit
+  // discount combination rules.
+  // File path: providers/example/api/services/chat/prices/flash.jsonc
+  "offer": "example-flash",
+  "seller": "org:example/lab",
+  "billingEntity": "org:example/lab",
+  "processingScope": "global",
+  "observedOn": "2026-12-29",
+  "unit": "per_M_tokens",
+  "coverage": "partial",
+  "quotes": {
+    // CNY and USD are completely independent official quotes (zero FX coupling).
+    "CNY": {
+      "source": "https://example.com/zh-cn/docs/pricing/",
+      "checkedAt": "2026-12-29",
+      "rates": {
+        "peak": {
+          "cacheRead": "0.04",
+          "freshInput": "2",
+          "output": "8"
+        },
+        "offPeak": {
+          "cacheRead": "0.02",
+          "freshInput": "1",
+          "output": "4"
+        }
+      }
+    },
+    "USD": {
+      "source": "https://example.com/en/docs/pricing/",
+      "checkedAt": "2026-12-29",
+      "rates": {
+        "peak": {
+          "cacheRead": "0.006",
+          "freshInput": "0.3",
+          "output": "1.2"
+        },
+        "offPeak": {
+          "cacheRead": "0.003",
+          "freshInput": "0.15",
+          "output": "0.6"
+        }
+      }
+    }
+  },
+  "rules": {
+    "peak-schedule": {
+      "kind": "schedule",
+      "timezone": "Asia/Shanghai",
+      "calendar": "calendar:cn/statutory-2026",
+      "weekdays": [1, 2, 3, 4, 5],
+      "exclude": [
+        "statutoryHoliday"
+      ],
+      "makeupWorkdaysAsWorkdays": false,
+      "windows": [
+        {
+          "start": "09:00",
+          "end": "12:00",
+          "rate": "peak"
+        },
+        {
+          "start": "14:00",
+          "end": "18:00",
+          "rate": "peak"
+        }
+      ],
+      "defaultRate": "offPeak",
+      "timeBasis": "unknown"
+    },
+    "volume-tier": {
+      "kind": "volume",
+      "mode": "whole_request",
+      "basis": "request.input_tokens",
+      "includesCacheTokens": false,
+      "affects": [
+        "freshInput",
+        "output"
+      ],
+      "bands": {
+        "standard": {
+          "gt": 0,
+          "lte": 128000,
+          "multiplier": "1"
+        },
+        "long": {
+          "gt": 128000,
+          "lte": 256000,
+          "multiplier": "2"
+        }
+      }
+    },
+    "batch-discount": {
+      "kind": "serviceTier",
+      "tier": "batch",
+      "multiplier": "0.5"
+    },
+    "priority-tier": {
+      "kind": "serviceTier",
+      "tier": "priority",
+      "multiplier": "1.8"
+    }
+  },
+  "combination": [
+    {
+      "kind": "stack",
+      "order": [
+        "volume-tier",
+        "batch-discount"
+      ],
+      "basis": "previous_result",
+      "charges": [
+        "freshInput",
+        "output"
+      ]
+    },
+    {
+      "kind": "exclusive",
+      "members": [
+        "batch-discount",
+        "priority-tier"
+      ]
+    }
+  ]
+}

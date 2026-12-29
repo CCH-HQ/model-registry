@@ -1,0 +1,588 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "changeId": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "历史变更记录的唯一 ID（建议采用日期加序号，如 `2026-04-01-001`）。 | Unique identifier of this history change record (e.g. `2026-04-01-001`). [HIS-001]"
+    },
+    "subject": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+        },
+        {
+          "type": "string",
+          "pattern": "^family:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+        },
+        {
+          "type": "string",
+          "pattern": "^model:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+        },
+        {
+          "type": "string",
+          "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+        },
+        {
+          "type": "string",
+          "pattern": "^service:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:\\/[a-z0-9][a-z0-9._-]*)?(?:#[A-Za-z0-9._:/-]+)?$"
+        },
+        {
+          "type": "string",
+          "pattern": "^resource:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+        },
+        {
+          "type": "string",
+          "pattern": "^calendar:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+        },
+        {
+          "type": "string",
+          "pattern": "^benchmark:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+        },
+        {
+          "type": "string",
+          "pattern": "^result:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:\\/[a-z0-9][a-z0-9._-]*)?(?:#[A-Za-z0-9._:/-]+)?$"
+        },
+        {
+          "type": "string",
+          "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+        },
+        {
+          "type": "string",
+          "pattern": "^vocab:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:\\/[a-z0-9][a-z0-9._-]*)?(?:#[A-Za-z0-9._:/-]+)?$"
+        }
+      ],
+      "description": "本次变更关联的规范实体引用。 | Canonical entity reference modified by this change. [HIS-002]"
+    },
+    "subjectPath": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "被变更目标文件相对于仓库根目录的路径。 | Repository-relative file path of the modified entity document. [HIS-003]"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "变更后目标实体的修订版本号。 | Post-change revision identifier of the target entity. [HIS-004]"
+    },
+    "previousRevision": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "变更前目标实体的上一修订号（首次创建时省略）。 | Prior revision identifier before this change (omitted for initial records). [HIS-005]"
+    },
+    "changeKind": {
+      "type": "string",
+      "enum": [
+        "initial_record",
+        "fact_update",
+        "effective_change",
+        "correction",
+        "retraction",
+        "snapshot_added",
+        "pricing_change",
+        "lifecycle_event"
+      ],
+      "description": "变更性质：首次建档、事实更新、生效变动、纠错勘误、撤回、新增快照、调价变更或生命周期事件。 | Semantic classification of the change (`initial_record`, `fact_update`, `effective_change`, `correction`, `retraction`, `snapshot_added`, `pricing_change`, `lifecycle_event`). [HIS-006]"
+    },
+    "effective": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "effective",
+            "observed_snapshot"
+          ]
+        },
+        "from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}$"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+            },
+            {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            }
+          ]
+        },
+        "until": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}$"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+            },
+            {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            }
+          ]
+        },
+        "observedOn": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "description": "事实有效时间轴元数据（区分 `effective` 官方生效时间与 `observed_snapshot` 观测快照）。 | Valid/effective timeline metadata (`effective` vs `observed_snapshot`). [HIS-007]"
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+      "description": "该条变更写入注册表的完整带时区 ISO-8601 时间戳（系统记录轴）。 | Full ISO-8601 timestamp with timezone offset recording when the entry was logged. [HIS-008]"
+    },
+    "observedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}$"
+        },
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        }
+      ],
+      "description": "观测到上游事实发生变化的时间（可选，保留原始精度）。 | Timestamp when the upstream change was observed. [HIS-009]"
+    },
+    "actor": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "maintainer",
+            "trusted_agent",
+            "community",
+            "system"
+          ]
+        },
+        "identity": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "role"
+      ],
+      "additionalProperties": false,
+      "description": "执行本次变更的主体信息（`id`, `role`, 可选 `identity`），与 `trust-policy` 对应。 | Actor who authored/applied this change (`id`, `role`, optional `identity`). [HIS-010]"
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "本次变更的简明客观原因说明。 | Concise objective rationale explaining why this change was recorded. [HIS-011]"
+    },
+    "supersedes": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "本记录取代的旧历史记录 `changeId`。 | Earlier `changeId` superseded by this record. [HIS-012]"
+    },
+    "retracts": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "本记录撤回的错误历史记录 `changeId`。 | Earlier erroneous `changeId` retracted by this record. [HIS-013]"
+    },
+    "patches": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "add",
+              "replace",
+              "remove"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^\\/.*"
+          },
+          "oldValue": {},
+          "newValue": {},
+          "source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+              },
+              {
+                "type": "string",
+                "format": "uri"
+              }
+            ]
+          },
+          "note": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "op",
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "description": "字段级变更补丁数组（含 `op`, JSON Pointer `path`, 可选 `oldValue`/`newValue`/`source`）。 | Non-empty list of JSON Pointer patch operations (`op`, `path`, optional `oldValue`, `newValue`, `source`). [HIS-014]"
+    },
+    "sources": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+          },
+          {
+            "type": "string",
+            "format": "uri"
+          }
+        ]
+      },
+      "description": "支撑本次历史变更的一手来源列表（至少 1 项）。 | Non-empty list of primary sources justifying this change. [HIS-015]"
+    },
+    "evidence": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^\\/.*"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+              },
+              {
+                "type": "string",
+                "format": "uri"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    ]
+                  },
+                  "locator": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "publisher": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                      }
+                    ]
+                  },
+                  "publishedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      }
+                    ]
+                  },
+                  "observedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      }
+                    ]
+                  },
+                  "checkedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      }
+                    ]
+                  },
+                  "statusText": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "excerpt": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "contentHash": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "note": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                },
+                {
+                  "type": "string",
+                  "format": "uri"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      ]
+                    },
+                    "locator": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "publisher": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                        }
+                      ]
+                    },
+                    "publishedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      ]
+                    },
+                    "observedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      ]
+                    },
+                    "checkedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      ]
+                    },
+                    "statusText": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "excerpt": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "contentHash": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "note": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "source"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "description": "按 JSON Pointer 映射的字段级证据列表，用于标明事实出处、权威等级与原文定位。 | Field-level evidence map keyed by JSON Pointer linking specific fields to primary sources and locators. [HIS-016.evidence]"
+    },
+    "notes": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "维护者备注信息，不得替代结构化事实字段。 | Editorial maintainer note; must not replace structured fact fields. [HIS-017.notes]"
+    }
+  },
+  "required": [
+    "changeId",
+    "subject",
+    "subjectPath",
+    "revision",
+    "changeKind",
+    "effective",
+    "recordedAt",
+    "actor",
+    "reason",
+    "patches",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "title": "Model Registry Bitemporal History Record",
+  "description": "Append-only bitemporal change record separating effective time from observation/recording time with pointer patches and supersession/retraction links."
+}

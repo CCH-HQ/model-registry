@@ -1,0 +1,2771 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "模型的官方公开名称（非特定服务商的 API 调用 ID）。 | Official public model name (distinct from provider-specific API call IDs). [MOD-001]"
+    },
+    "family": {
+      "type": "string",
+      "pattern": "^family:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$",
+      "description": "所属产品家族引用（`family:<ns>/<id>`）。 | Owning product family reference (`family:<ns>/<id>`). [MOD-002]"
+    },
+    "publisher": {
+      "type": "string",
+      "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$",
+      "description": "模型发布方组织引用（当与所属家族发布方不同或为联合发布/社区派生时显式填写）。 | Publishing organization reference (`org:<ns>/<id>`), especially when distinct from the family publisher. [MOD-003]"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "本模型记录的版本标识符，供子模型在 `inherits.revision` 中显式锁定依赖。 | Revision identifier of this model record, pinned by downstream models via `inherits.revision`. [MOD-004]"
+    },
+    "tasks": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "description": "模型任务类型列表（源自开放词表 `task` 域，支持文本生成、向量、生图、生视频、ASR、TTS、重排等）。 | Task categories from the open `task` vocabulary (chat, embedding, image-generation, video, asr, tts, rerank, etc.). [MOD-005]"
+    },
+    "positioning": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "description": "模型在家族中的定位标签（如旗舰、轻量、实时语音、代码专精）。 | Positioning tags within its family (e.g. flagship, mini, realtime, coding). [MOD-006]"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "ga",
+        "preview",
+        "experimental",
+        "research",
+        "open_weights_only"
+      ],
+      "description": "模型当前发布阶段（`ga`, `preview`, `experimental`, `research`, `open_weights_only`）。退役状态由 `event` 记录。 | Current release maturity stage (`ga`, `preview`, `experimental`, `research`, `open_weights_only`); retirements live in `event`. [MOD-007]"
+    },
+    "release": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}$"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+            },
+            {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            }
+          ]
+        },
+        "dateStatus": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "pending"
+          ]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+            },
+            {
+              "type": "string",
+              "format": "uri"
+            }
+          ]
+        },
+        "sourceKind": {
+          "type": "string",
+          "enum": [
+            "press_release",
+            "official_blog",
+            "api_changelog",
+            "api_docs",
+            "pricing_page",
+            "model_card",
+            "official_social",
+            "benchmark_paper",
+            "brand_guide",
+            "government_notice",
+            "third_party"
+          ]
+        },
+        "timezoneNote": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "earlierSignals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^\\d{4}$"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                  },
+                  {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  }
+                ]
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                  },
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                ]
+              },
+              "sourceKind": {
+                "type": "string",
+                "enum": [
+                  "press_release",
+                  "official_blog",
+                  "api_changelog",
+                  "api_docs",
+                  "pricing_page",
+                  "model_card",
+                  "official_social",
+                  "benchmark_paper",
+                  "brand_guide",
+                  "government_notice",
+                  "third_party"
+                ]
+              },
+              "note": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "date",
+              "source"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "additionalProperties": false,
+      "description": "首次公开发布信息对象，包含保留原始精度的发布时间、一手来源及可选早期预告信号。 | Initial public release metadata with original-precision timestamp, primary source, and optional earlier signals. [MOD-008]"
+    },
+    "inherits": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "string",
+              "pattern": "^model:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "fields": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "priority": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "from",
+            "revision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string",
+                "pattern": "^model:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "fields": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "priority": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "from",
+              "revision"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "predecessors": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "pattern": "^model:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                  },
+                  "revision": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "fields": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "priority": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "from",
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "fieldPriority": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^model:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+              }
+            }
+          },
+          "required": [
+            "predecessors"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "显式锁版本的前代能力继承声明（支持单前代、多前代数组或带字段优先级的对象）。 | Pinned predecessor capability inheritance declaration (single predecessor, array, or field-priority object). [MOD-009]"
+    },
+    "derivedFrom": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "baseModel": {
+            "type": "string",
+            "pattern": "^model:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+          },
+          "method": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "author": {
+            "type": "string",
+            "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+          },
+          "modelCard": {
+            "type": "string",
+            "format": "uri"
+          },
+          "weightsUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "license": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "quantization": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "note": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "baseModel",
+          "method",
+          "modelCard",
+          "license"
+        ],
+        "additionalProperties": false
+      },
+      "description": "社区微调、量化、合并或蒸馏模型的上游底座与来源声明（与官方前代 `inherits` 明确区分）。 | Community fine-tune, quantization, merge, or distillation provenance (distinct from official `inherits`). [MOD-010]"
+    },
+    "architecture": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "openWeights": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string",
+              "const": "unknown"
+            }
+          ]
+        },
+        "license": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "weightsUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "modelCardUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "object",
+              "properties": {
+                "raw": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "exact": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "approximate": {
+                  "type": "boolean"
+                },
+                "unit": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "raw"
+              ],
+              "additionalProperties": false
+            },
+            "activePerToken": {
+              "type": "object",
+              "properties": {
+                "raw": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "exact": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "approximate": {
+                  "type": "boolean"
+                },
+                "unit": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "raw"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "knowledgeCutoff": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}$"
+            },
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+            },
+            {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "模型架构与开放权重信息（架构类型、是否开源权重、许可证、参数规模、知识截止时间）。 | Model architecture, open-weights status, license, parameter counts, and knowledge cutoff. [MOD-011]"
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "contextWindow": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "object",
+              "properties": {
+                "raw": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "exact": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "unit": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "approximate": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "raw"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "maxInputTokens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "object",
+              "properties": {
+                "raw": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "exact": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "unit": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "approximate": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "raw"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "maxOutputTokens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "object",
+              "properties": {
+                "raw": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "exact": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "unit": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "approximate": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "raw"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "thinkingIncludedInOutput": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string",
+              "const": "unknown"
+            }
+          ]
+        },
+        "thinkingBudget": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "raw": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "additionalProperties": false
+        },
+        "embeddingDimensions": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "defaultEmbeddingDimension": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "supportsTruncation": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string",
+              "const": "unknown"
+            }
+          ]
+        },
+        "resolutions": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "aspectRatios": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "maxDurationSeconds": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+        },
+        "frameRates": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+          }
+        },
+        "sampleRatesHz": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "maxFileSizeBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "maxDocumentsPerRequest": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": false,
+      "description": "与任务匹配的容量与规格上限（上下文窗口、最大输出、向量维度、分辨率、时长、采样率等）。 | Task-appropriate specification limits (token windows, embedding dimensions, resolutions, durations, sample rates, etc.). [MOD-012]"
+    },
+    "modalities": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "add": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "remove": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "replace": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "output": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "add": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "remove": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "replace": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "inputFormats": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "add": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "remove": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "replace": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "outputFormats": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "add": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "remove": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "replace": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "ingestionPaths": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "enum": [
+              "native",
+              "server_ocr",
+              "file_extraction",
+              "client_conversion",
+              "unknown"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "输入/输出模态、文件格式及显式摄取路径分类（原生直读 / 服务端 OCR / 文件抽取 / 客户端转换）。 | Input/output modalities, formats, and explicit ingestion path classification (native vs OCR/extraction). [MOD-013]"
+    },
+    "reasoning": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string",
+              "const": "unknown"
+            }
+          ]
+        },
+        "toggleable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string",
+              "const": "unknown"
+            }
+          ]
+        },
+        "defaultEffort": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "effortLevels": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "add": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "remove": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "replace": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "effortAliases": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "thinkingIncludedInOutput": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string",
+              "const": "unknown"
+            }
+          ]
+        },
+        "budgetRange": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "raw": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "思考/推理能力配置，区分支持开关、默认档位、可选档位与别名映射。 | Reasoning/thinking configuration separating toggle support, effort levels, aliases, and output budget inclusion. [MOD-014]"
+    },
+    "features": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "string",
+                "const": "unknown"
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "enum": [
+                  "supported",
+                  "unsupported",
+                  "conditional",
+                  "unknown",
+                  "disputed"
+                ]
+              },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "limits": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "scope": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                  },
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                ]
+              },
+              "note": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "description": "模型能力特性映射（键源自开放词表 `feature` 域；值为布尔、`unknown` 或带说明的结构化条目）。 | Model capability map keyed by open `feature` vocabulary terms (`true`, `false`, `unknown`, or structured entry). [MOD-015]"
+    },
+    "parameters": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "behavior": {
+            "type": "string",
+            "enum": [
+              "effective",
+              "ignored",
+              "rejected",
+              "remapped",
+              "unknown"
+            ]
+          },
+          "mappedTo": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "defaultValue": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            ]
+          },
+          "when": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "note": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "behavior"
+        ],
+        "additionalProperties": false
+      },
+      "description": "API 请求参数行为矩阵（显式区分生效 `effective`、静默忽略 `ignored`、报错拒绝 `rejected`、重映射 `remapped`）。 | Parameter runtime behavior map separating `effective`, `ignored`, `rejected`, `remapped`, and `unknown`. [MOD-016]"
+    },
+    "safetyEvaluations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "framework": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "domain": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "rating": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "evaluator": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+              },
+              {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            ]
+          },
+          "modelConfig": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+              },
+              {
+                "type": "string",
+                "format": "uri"
+              }
+            ]
+          }
+        },
+        "required": [
+          "framework",
+          "version",
+          "domain",
+          "rating",
+          "evaluator",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "description": "按官方安全框架（ASL、Preparedness 等）记录的模型安全等级评估。 | Structured safety framework evaluations (e.g. ASL, Preparedness) with version, domain, rating, and source. [MOD-017]"
+    },
+    "setPatches": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "add": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "remove": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "replace": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "继承前代集合字段时的显式差量补丁（`add` / `remove` / `replace`），避免静默覆盖。 | Explicit set-level diff patches (`add`, `remove`, `replace`) applied when inheriting collection fields. [MOD-018]"
+    },
+    "snapshots": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "officialName": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "releasedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}$"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+              },
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              }
+            ]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+              },
+              {
+                "type": "string",
+                "format": "uri"
+              }
+            ]
+          },
+          "predecessorSnapshot": {
+            "type": "object",
+            "properties": {
+              "snapshot": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "snapshot"
+            ],
+            "additionalProperties": false
+          },
+          "changes": {
+            "type": "object",
+            "properties": {
+              "zh-CN": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "en": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "zh-CN",
+              "en"
+            ],
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "description": {
+            "type": "object",
+            "properties": {
+              "zh-CN": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "en": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "zh-CN",
+              "en"
+            ],
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "descriptionBasis": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "factPaths": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^\\/.*"
+                  }
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "factFingerprint": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "reviewedAt": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                },
+                "omittedChecklistItems": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "item": {
+                        "type": "string",
+                        "enum": [
+                          "public_name",
+                          "lab",
+                          "positioning",
+                          "predecessor",
+                          "specs_and_capabilities",
+                          "strengths",
+                          "generation_highlights"
+                        ]
+                      },
+                      "reason": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      }
+                    },
+                    "required": [
+                      "item",
+                      "reason"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "warningOverrides": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "term": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "context": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      }
+                    },
+                    "required": [
+                      "term",
+                      "context"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "factPaths",
+                "factFingerprint"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "features": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "string",
+                      "const": "unknown"
+                    }
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "supported",
+                        "unsupported",
+                        "conditional",
+                        "unknown",
+                        "disputed"
+                      ]
+                    },
+                    "conditions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      }
+                    },
+                    "limits": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "scope": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "source": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      ]
+                    },
+                    "note": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "limits": {
+            "type": "object",
+            "properties": {
+              "contextWindow": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "exact": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "unit": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "approximate": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "maxInputTokens": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "exact": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "unit": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "approximate": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "maxOutputTokens": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "raw": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "exact": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9007199254740991
+                      },
+                      "unit": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "approximate": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "raw"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "thinkingIncludedInOutput": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "string",
+                    "const": "unknown"
+                  }
+                ]
+              },
+              "thinkingBudget": {
+                "type": "object",
+                "properties": {
+                  "min": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "max": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "raw": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "embeddingDimensions": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "defaultEmbeddingDimension": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "supportsTruncation": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "string",
+                    "const": "unknown"
+                  }
+                ]
+              },
+              "resolutions": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "aspectRatios": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "maxDurationSeconds": {
+                "type": "string",
+                "pattern": "^(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+              },
+              "frameRates": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                }
+              },
+              "sampleRatesHz": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "maxFileSizeBytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "maxDocumentsPerRequest": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              }
+            },
+            "additionalProperties": false
+          },
+          "modalities": {
+            "type": "object",
+            "properties": {
+              "input": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "add": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "remove": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "replace": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "output": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "add": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "remove": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "replace": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "inputFormats": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "add": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "remove": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "replace": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "outputFormats": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "add": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "remove": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "replace": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "ingestionPaths": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "enum": [
+                    "native",
+                    "server_ocr",
+                    "file_extraction",
+                    "client_conversion",
+                    "unknown"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "reasoning": {
+            "type": "object",
+            "properties": {
+              "supported": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "string",
+                    "const": "unknown"
+                  }
+                ]
+              },
+              "toggleable": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "string",
+                    "const": "unknown"
+                  }
+                ]
+              },
+              "defaultEffort": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "effortLevels": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "add": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "remove": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "replace": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "effortAliases": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "thinkingIncludedInOutput": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "string",
+                    "const": "unknown"
+                  }
+                ]
+              },
+              "budgetRange": {
+                "type": "object",
+                "properties": {
+                  "min": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "max": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "raw": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "parameters": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "behavior": {
+                  "type": "string",
+                  "enum": [
+                    "effective",
+                    "ignored",
+                    "rejected",
+                    "remapped",
+                    "unknown"
+                  ]
+                },
+                "mappedTo": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "defaultValue": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  ]
+                },
+                "when": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "note": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "behavior"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "knowledgeCutoff": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}$"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+              },
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              }
+            ]
+          },
+          "evidence": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^\\/.*"
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                            },
+                            {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          ]
+                        },
+                        "locator": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "publisher": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                            }
+                          ]
+                        },
+                        "publishedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^\\d{4}$"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                            },
+                            {
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            },
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "observedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^\\d{4}$"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                            },
+                            {
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            },
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "checkedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^\\d{4}$"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                            },
+                            {
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            },
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "statusText": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "excerpt": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "contentHash": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "note": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "required": [
+                        "source"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                              },
+                              {
+                                "type": "string",
+                                "format": "uri"
+                              }
+                            ]
+                          },
+                          "locator": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          "publisher": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                              },
+                              {
+                                "type": "string",
+                                "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                              }
+                            ]
+                          },
+                          "publishedAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^\\d{4}$"
+                              },
+                              {
+                                "type": "string",
+                                "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              }
+                            ]
+                          },
+                          "observedAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^\\d{4}$"
+                              },
+                              {
+                                "type": "string",
+                                "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              }
+                            ]
+                          },
+                          "checkedAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^\\d{4}$"
+                              },
+                              {
+                                "type": "string",
+                                "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              }
+                            ]
+                          },
+                          "statusText": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          "excerpt": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          "contentHash": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          "note": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          }
+                        },
+                        "required": [
+                          "source"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "notes": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "releasedAt",
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "description": "归属于本公开模型的固定日期快照/权重小版本（内联形式），不额外虚增公开模型数量。 | Inline map of dated snapshots or weight drops owned by this public model without inflating model counts. [MOD-019]"
+    },
+    "description": {
+      "type": "object",
+      "properties": {
+        "zh-CN": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "en": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "zh-CN",
+        "en"
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "description": "面向读者的中英双语模型介绍（必须同时含 `zh-CN` 与 `en`，遵循 7 项信息清单与客观中立写法）。 | Mandatory bilingual (`zh-CN` and `en`) model summary following the 7-item editorial checklist and neutral tone. [MOD-020]"
+    },
+    "descriptionBasis": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "factPaths": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\/.*"
+            }
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "factFingerprint": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "reviewedAt": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "omittedChecklistItems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "enum": [
+                    "public_name",
+                    "lab",
+                    "positioning",
+                    "predecessor",
+                    "specs_and_capabilities",
+                    "strengths",
+                    "generation_highlights"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "item",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "warningOverrides": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "term": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "context": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "term",
+                "context"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "factPaths",
+          "factFingerprint"
+        ],
+        "additionalProperties": false
+      },
+      "description": "双语介绍的事实依赖指针与指纹清单，用于自动检测底层事实变动后介绍是否陈旧，并记录清单缺项理由。 | Fact-dependency JSON pointers, fingerprint, and editorial checklist audit metadata for `description` freshness checks. [MOD-021]"
+    },
+    "docsUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "模型官方说明页或模型卡 HTTPS URL。 | Official model documentation or model card HTTPS URL. [MOD-022]"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "description": "面向检索的开放辅助标签数组。 | Supplemental search/classification tags. [MOD-023]"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+          },
+          {
+            "type": "string",
+            "format": "uri"
+          }
+        ]
+      },
+      "description": "支撑本实体记录的一手来源列表（推荐引用 `source:<ns>/<key>`，也可填完整 HTTPS URL）。 | Primary source references supporting this record (`source:<ns>/<key>` preferred, or direct HTTPS URLs). [MOD-024.sources]"
+    },
+    "evidence": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^\\/.*"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+              },
+              {
+                "type": "string",
+                "format": "uri"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    ]
+                  },
+                  "locator": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "publisher": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                      }
+                    ]
+                  },
+                  "publishedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      }
+                    ]
+                  },
+                  "observedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      }
+                    ]
+                  },
+                  "checkedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      }
+                    ]
+                  },
+                  "statusText": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "excerpt": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "contentHash": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "note": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                },
+                {
+                  "type": "string",
+                  "format": "uri"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      ]
+                    },
+                    "locator": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "publisher": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                        }
+                      ]
+                    },
+                    "publishedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      ]
+                    },
+                    "observedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      ]
+                    },
+                    "checkedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      ]
+                    },
+                    "statusText": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "excerpt": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "contentHash": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "note": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "source"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "description": "按 JSON Pointer 映射的字段级证据列表，用于标明事实出处、权威等级、原文摘录或定位器。 | Field-level evidence map keyed by JSON Pointer, linking individual facts to sources, authority levels, and locators. [MOD-025.evidence]"
+    },
+    "notes": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "维护者补充备注，用于记录边界说明或上下文，不得替代结构化事实字段。 | Maintainer editorial note for contextual caveats; must not replace structured fact fields. [MOD-026.notes]"
+    }
+  },
+  "required": [
+    "name",
+    "family",
+    "release",
+    "description"
+  ],
+  "additionalProperties": false,
+  "title": "Model Registry Public Model",
+  "description": "Canonical public AI model record supporting all tasks, pinned predecessor inheritance, community derivation, and mandatory bilingual descriptions."
+}

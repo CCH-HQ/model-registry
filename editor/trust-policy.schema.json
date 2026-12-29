@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "信任策略文件格式语义版本号（如 `\"1.0.0\"`）。 | Semantic version of the trust-policy manifest schema. [TRP-001]"
+    },
+    "protectedPaths": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "description": "强保护路径通配符清单（如 `schemas/**`、`rules/**`、`governance/**`、`.github/**`），禁止非授权 Agent 直接绕过 PR 修改。 | Protected repository path globs requiring maintainer governance review (e.g. `schemas/**`, `rules/**`, `governance/**`). [TRP-002]"
+    },
+    "principals": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "maintainer",
+              "trusted_agent",
+              "community"
+            ]
+          },
+          "identities": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "writeMode": {
+            "type": "string",
+            "enum": [
+              "direct",
+              "pull_request"
+            ]
+          },
+          "allowedPaths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "deniedPaths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "allowedOperations": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "create",
+                "update",
+                "retract",
+                "delete",
+                "governance"
+              ]
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "suspended",
+              "revoked"
+            ]
+          },
+          "expiresAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}$"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+              },
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              }
+            ]
+          },
+          "grantedBy": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "notes": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "identities",
+          "writeMode",
+          "allowedPaths",
+          "deniedPaths",
+          "allowedOperations",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "description": "授权主体清单，定义每个维护者、高信任 Agent 或社区角色的身份、写入模式、路径边界与操作权限。 | Authorized principals defining roles, identities, write modes, path boundaries, and allowed operations. [TRP-003]"
+    },
+    "updatedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}$"
+        },
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        }
+      ],
+      "description": "信任策略最近一次修订的时间。 | Optional timestamp of the most recent policy update. [TRP-004]"
+    },
+    "notes": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "维护者备注信息，不得替代结构化事实字段。 | Editorial maintainer note; must not replace structured fact fields. [TRP-005.notes]"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "protectedPaths",
+    "principals"
+  ],
+  "additionalProperties": false,
+  "title": "Model Registry Trust Policy",
+  "description": "Authorization manifest separating protected repository paths from scoped maintainer, trusted-agent, and community write boundaries."
+}

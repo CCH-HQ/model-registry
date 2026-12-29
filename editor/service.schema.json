@@ -1,0 +1,1252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "服务部署节点的清晰名称（体现平台、区域或产品线边界）。 | Descriptive name of this provider service deployment scope. [SVC-001]"
+    },
+    "provider": {
+      "type": "string",
+      "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$",
+      "description": "所属 API 提供商引用（`provider:<ns>/<id>`）。 | Parent API provider reference (`provider:<ns>/<id>`). [SVC-002]"
+    },
+    "seller": {
+      "type": "string",
+      "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$",
+      "description": "直接向客户售卖该 API 服务的销售主体（`org:<ns>/<id>`）。 | Organization selling access to this service (`org:<ns>/<id>`). [SVC-003]"
+    },
+    "operator": {
+      "type": "string",
+      "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$",
+      "description": "实际运维推理基础设施或 API 网关的运营主体（`org:<ns>/<id>`）。 | Organization operating the serving infrastructure or gateway (`org:<ns>/<id>`). [SVC-004]"
+    },
+    "billingEntity": {
+      "type": "string",
+      "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$",
+      "description": "承担结算与账单责任的实体引用（`org:<ns>/<id>`）。 | Billing/invoicing legal entity reference (`org:<ns>/<id>`). [SVC-005]"
+    },
+    "channel": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "type": "string",
+          "enum": [
+            "own",
+            "partner",
+            "external",
+            "unknown"
+          ]
+        },
+        "sale": {
+          "type": "string",
+          "enum": [
+            "direct",
+            "resale",
+            "marketplace",
+            "unknown"
+          ]
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "selfHosted",
+            "managedPartner",
+            "upstream",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "routing": {
+          "type": "string",
+          "enum": [
+            "native",
+            "relay",
+            "aggregate",
+            "unknown"
+          ]
+        },
+        "authorization": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "unverified",
+            "notApplicable"
+          ]
+        }
+      },
+      "required": [
+        "origin",
+        "sale",
+        "operation",
+        "routing",
+        "authorization"
+      ],
+      "additionalProperties": false,
+      "description": "五轴独立渠道事实对象（`origin` / `sale` / `operation` / `routing` / `authorization`），彻底替代模糊的官方/第三方二分法。 | Five-axis independent channel taxonomy (`origin`, `sale`, `operation`, `routing`, `authorization`). [SVC-006]"
+    },
+    "routingPool": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "upstream": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+              },
+              {
+                "type": "string",
+                "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+              },
+              {
+                "type": "string",
+                "pattern": "^service:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:\\/[a-z0-9][a-z0-9._-]*)?(?:#[A-Za-z0-9._:/-]+)?$"
+              }
+            ]
+          },
+          "region": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "confirmed": {
+            "type": "boolean"
+          },
+          "weightNote": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "upstream"
+        ],
+        "additionalProperties": false
+      },
+      "description": "当 `channel.routing` 为 `relay` 或 `aggregate` 时，列出已知或可能的上游池成员。 | Upstream pool members when `channel.routing` is `relay` or `aggregate`. [SVC-007]"
+    },
+    "protocols": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "description": "服务支持的 API 协议列表（源自开放词表 `protocol` 域，如 `openai-responses`、`anthropic-messages`）。 | Supported API wire protocols from the open `protocol` vocabulary. [SVC-008]"
+    },
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "accessRegion": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "processingScope": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "protocol": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "notes": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "该服务对外暴露的接入端点清单（含接入区与处理范围）。 | Exposed service API endpoints with access regions and processing scopes. [SVC-009]"
+    },
+    "accessRegion": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "服务默认接入地域（如 `us-east-1`、`cn-beijing`、`global`）。 | Default client access region for this service. [SVC-010]"
+    },
+    "processingScope": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "官方承诺的模型推理数据处理边界（如 `eu-data-residency`、`us-only`、`global`）。 | Documented data processing residency scope (distinct from client `accessRegion`). [SVC-011]"
+    },
+    "markets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "description": "服务面向的市场或站点区分（如 `cn-mainland`、`intl`、`eu`）。 | Target commercial markets or storefronts served by this deployment. [SVC-012]"
+    },
+    "featureOverrides": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "string",
+                "const": "unknown"
+              }
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "enum": [
+                  "supported",
+                  "unsupported",
+                  "conditional",
+                  "unknown",
+                  "disputed"
+                ]
+              },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "limits": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "scope": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                  },
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                ]
+              },
+              "note": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "description": "相对底层模型能力，该服务层面的支持或限制覆写（如某云平台暂不支持批处理或上下文缓存）。 | Service-level capability overrides where the deployment differs from the underlying model. [SVC-013]"
+    },
+    "parameterOverrides": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "behavior": {
+            "type": "string",
+            "enum": [
+              "effective",
+              "ignored",
+              "rejected",
+              "remapped",
+              "unknown"
+            ]
+          },
+          "mappedTo": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "defaultValue": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            ]
+          },
+          "when": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "note": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "behavior"
+        ],
+        "additionalProperties": false
+      },
+      "description": "该服务网关层面对请求参数的额外拦截、忽略或重映射行为。 | Gateway-level parameter behavior overrides (ignored, rejected, remapped). [SVC-014]"
+    },
+    "serviceLimits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "accountTier": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "region": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "rpm": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "tpm": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "rpd": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "tpd": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "concurrency": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "cacheTtlSeconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "window": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+              },
+              {
+                "type": "string",
+                "format": "uri"
+              }
+            ]
+          }
+        },
+        "required": [
+          "accountTier"
+        ],
+        "additionalProperties": false
+      },
+      "description": "服务层面的限流、并发与缓存 TTL 约束（按账户等级与区域区分）。 | Service-level rate limits (RPM/TPM/concurrency) and cache TTLs scoped by account tier and region. [SVC-015]"
+    },
+    "bindings": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "callId": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "service": {
+            "type": "string",
+            "pattern": "^service:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:\\/[a-z0-9][a-z0-9._-]*)?(?:#[A-Za-z0-9._:/-]+)?$"
+          },
+          "aliasKind": {
+            "type": "string",
+            "enum": [
+              "canonical",
+              "rolling",
+              "pinned",
+              "legacy",
+              "service_tier",
+              "opaque"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^model:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+          },
+          "targetState": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "model_only",
+              "undisclosed",
+              "unverified",
+              "disputed"
+            ]
+          },
+          "protocol": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "endpoint": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "accessRegion": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "processingScope": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "serviceTier": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "requestConditions": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "effective": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^\\d{4}$"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                  },
+                  {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  }
+                ]
+              },
+              "until": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^\\d{4}$"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                  },
+                  {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  }
+                ]
+              },
+              "transitionNote": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "additionalProperties": false
+          },
+          "observedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}$"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+              },
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              }
+            ]
+          },
+          "checkedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}$"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+              },
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "deprecated",
+              "retired",
+              "unknown"
+            ]
+          },
+          "offers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                },
+                {
+                  "type": "string",
+                  "format": "uri"
+                }
+              ]
+            }
+          },
+          "evidence": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^\\/.*"
+            },
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                    },
+                    {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "source": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                            },
+                            {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          ]
+                        },
+                        "locator": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "publisher": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                            }
+                          ]
+                        },
+                        "publishedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^\\d{4}$"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                            },
+                            {
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            },
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "observedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^\\d{4}$"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                            },
+                            {
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            },
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "checkedAt": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^\\d{4}$"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                            },
+                            {
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            },
+                            {
+                              "type": "string",
+                              "format": "date-time",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                            }
+                          ]
+                        },
+                        "statusText": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "excerpt": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "contentHash": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "note": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "required": [
+                        "source"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                              },
+                              {
+                                "type": "string",
+                                "format": "uri"
+                              }
+                            ]
+                          },
+                          "locator": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          "publisher": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                              },
+                              {
+                                "type": "string",
+                                "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                              }
+                            ]
+                          },
+                          "publishedAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^\\d{4}$"
+                              },
+                              {
+                                "type": "string",
+                                "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              }
+                            ]
+                          },
+                          "observedAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^\\d{4}$"
+                              },
+                              {
+                                "type": "string",
+                                "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              }
+                            ]
+                          },
+                          "checkedAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^\\d{4}$"
+                              },
+                              {
+                                "type": "string",
+                                "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                              },
+                              {
+                                "type": "string",
+                                "format": "date-time",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                              }
+                            ]
+                          },
+                          "statusText": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          "excerpt": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          "contentHash": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          },
+                          "note": {
+                            "type": "string",
+                            "pattern": "\\S"
+                          }
+                        },
+                        "required": [
+                          "source"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "notes": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "callId",
+          "targetState"
+        ],
+        "additionalProperties": false
+      },
+      "description": "可选的内联调用 ID 绑定表（当条目较多时推荐使用独立 `bindings/*.jsonc` 文件）。 | Optional inline map of call-ID bindings (use standalone `bindings/*.jsonc` files for large catalogs). [SVC-016]"
+    },
+    "offers": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "seller": {
+            "type": "string",
+            "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+          },
+          "billingEntity": {
+            "type": "string",
+            "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+          },
+          "markets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "accessRegion": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "processingScope": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "accountTier": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "serviceMode": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "callIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "taxBehavior": {
+            "type": "string",
+            "enum": [
+              "tax_exclusive",
+              "tax_inclusive",
+              "unknown"
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "服务内联报价档位元数据表，供对应 `tariff.offer` 关联商业作用域。 | Optional inline commercial offer descriptors referenced by `tariff.offer`. [SVC-017]"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+          },
+          {
+            "type": "string",
+            "format": "uri"
+          }
+        ]
+      },
+      "description": "支撑本实体记录的一手来源列表（推荐引用 `source:<ns>/<key>`，也可填完整 HTTPS URL）。 | Primary source references supporting this record (`source:<ns>/<key>` preferred, or direct HTTPS URLs). [SVC-018.sources]"
+    },
+    "evidence": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^\\/.*"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+              },
+              {
+                "type": "string",
+                "format": "uri"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    ]
+                  },
+                  "locator": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "publisher": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                      }
+                    ]
+                  },
+                  "publishedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      }
+                    ]
+                  },
+                  "observedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      }
+                    ]
+                  },
+                  "checkedAt": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}$"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                      }
+                    ]
+                  },
+                  "statusText": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "excerpt": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "contentHash": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "note": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                },
+                {
+                  "type": "string",
+                  "format": "uri"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      ]
+                    },
+                    "locator": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "publisher": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+                        }
+                      ]
+                    },
+                    "publishedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      ]
+                    },
+                    "observedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      ]
+                    },
+                    "checkedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                        }
+                      ]
+                    },
+                    "statusText": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "excerpt": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "contentHash": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "note": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "source"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "description": "按 JSON Pointer 映射的字段级证据列表，用于标明事实出处、权威等级、原文摘录或定位器。 | Field-level evidence map keyed by JSON Pointer, linking individual facts to sources, authority levels, and locators. [SVC-019.evidence]"
+    },
+    "notes": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "维护者补充备注，用于记录边界说明或上下文，不得替代结构化事实字段。 | Maintainer editorial note for contextual caveats; must not replace structured fact fields. [SVC-020.notes]"
+    }
+  },
+  "required": [
+    "name",
+    "seller",
+    "operator",
+    "billingEntity",
+    "channel",
+    "protocols"
+  ],
+  "additionalProperties": false,
+  "title": "Model Registry Provider Service",
+  "description": "Provider deployment scope with 5-axis channel classification (origin/sale/operation/routing/authorization), protocols, rate limits, and optional inline bindings/offers."
+}

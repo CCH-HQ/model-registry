@@ -1,0 +1,94 @@
+name: Scheduled Temporal Check
+
+on:
+  schedule:
+    # Run daily at 01:00 UTC to detect elapsed hard retirement deadlines
+    # (asOf >= deadline) and expiring holiday calendars even with zero file edits.
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      as_of:
+        description: "Optional ISO-8601 evaluation timestamp or date (defaults to current UTC time)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-temporal-check
+  cancel-in-progress: false
+
+jobs:
+  temporal-and-coverage:
+    name: Daily Temporal Deadlines & Coverage Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      - name: Run temporal registry check and coverage report
+        env:
+          AS_OF_INPUT: ${{ inputs.as_of }}
+        shell: bash
+        run: |
+          set -uo pipefail
+
+          EVAL_TIME="${AS_OF_INPUT:-$(date -u +"%Y-%m-%dT%H:%M:%SZ")}"
+          CHECK_LOG="$(mktemp)"
+          COVERAGE_LOG="$(mktemp)"
+
+          bun run registry check >"$CHECK_LOG" 2>&1
+          CHECK_RC=$?
+
+          bun run registry coverage >"$COVERAGE_LOG" 2>&1
+          COVERAGE_RC=$?
+
+          {
+            echo "## Daily Temporal & Coverage Audit"
+            echo ""
+            echo "- **Evaluation timestamp (UTC)**: \`${EVAL_TIME}\`"
+            echo "- **Purpose**: Detect newly elapsed \`hard\` retirement deadlines (\`asOf >= deadline\`), expiring statutory holiday calendars, and pending lab coverage gaps without requiring source file changes."
+            echo ""
+            echo "| Audit Step | Status |"
+            echo "|---|---|"
+            if [ "$CHECK_RC" -eq 0 ]; then
+              echo "| \`bun run registry check\` | PASS |"
+            else
+              echo "| \`bun run registry check\` | FAIL (exit ${CHECK_RC}) |"
+            fi
+            if [ "$COVERAGE_RC" -eq 0 ]; then
+              echo "| \`bun run registry coverage\` | PASS |"
+            else
+              echo "| \`bun run registry coverage\` | FAIL (exit ${COVERAGE_RC}) |"
+            fi
+            echo ""
+            echo "### Registry Check Output"
+            echo ""
+            echo '```text'
+            cat "$CHECK_LOG"
+            echo '```'
+            echo ""
+            echo "### Coverage Report"
+            echo ""
+            echo '```text'
+            cat "$COVERAGE_LOG"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          cat "$CHECK_LOG"
+          cat "$COVERAGE_LOG"
+
+          if [ "$CHECK_RC" -ne 0 ] || [ "$COVERAGE_RC" -ne 0 ]; then
+            exit 1
+          fi

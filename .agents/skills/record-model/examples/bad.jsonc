@@ -1,0 +1,35 @@
+{
+  // BAD EXAMPLE — DO NOT COPY!
+  // Annotated list of rule violations that cause `bun run registry check` to fail:
+  //
+  // 1. `name` copies a reseller's routing slug instead of the official public product name.
+  // 2. `release.date` fabricates a UTC midnight timestamp from a snapshot suffix and cites a reseller catalog.
+  // 3. `inherits` omits immutable `revision`, illegally tracking a moving upstream target.
+  // 4. `specs.maxInputTokens` is fabricated by subtracting maxOutputTokens from contextWindow without vendor proof.
+  // 5. `features.structuredOutput` is set to `false` solely because the launch press release did not mention it (MUST omit to inherit!).
+  // 6. `features.thinkingLevels` uses an empty array `[]` to imply deletion instead of an explicit set patch `{ "replace": [] }` with evidence.
+  // 7. `description.en` is missing (mandatory bilingual violation) and `description.zh-CN` uses banned word "最强" and current pricing.
+  "name": "openrouter/example-flash-2-20260601",
+  "family": "family:example/flash",
+  "publisher": "org:example/lab",
+  "release": {
+    "date": "2026-06-01T00:00:00Z",
+    "evidenceKind": "third_party",
+    "source": "https://reseller.example.org/models/example-flash-2"
+  },
+  "inherits": {
+    "from": "model:example/flash-1"
+  },
+  "specs": {
+    "contextWindow": 262144,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  "features": {
+    "structuredOutput": false,
+    "thinkingLevels": []
+  },
+  "description": {
+    "zh-CN": "Example Flash 2 是目前最强的最新模型，每百万 token 仅需 1 元。"
+  }
+}

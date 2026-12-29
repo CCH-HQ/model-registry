@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^source:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$",
+      "description": "来源规范引用 ID（`source:<ns>/<key>`）。 | Canonical source reference ID (`source:<ns>/<key>`). [SRC-001]"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "一手原始页面的规范 HTTPS URL。 | Canonical HTTPS URL of the primary source document. [SRC-002]"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "press_release",
+        "official_blog",
+        "api_changelog",
+        "api_docs",
+        "pricing_page",
+        "model_card",
+        "official_social",
+        "benchmark_paper",
+        "brand_guide",
+        "government_notice",
+        "third_party"
+      ],
+      "description": "来源文档权威类型（定价页、API 文档、变更日志、模型卡、政府公报、官方博客、基准论文等）。 | Source authority document kind (pricing_page, api_docs, api_changelog, model_card, government_notice, etc.). [SRC-003]"
+    },
+    "publisher": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^org:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+        },
+        {
+          "type": "string",
+          "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+        }
+      ],
+      "description": "发布该来源的组织或平台引用（`org:` 或 `provider:`）。 | Publishing organization or provider reference (`org:` or `provider:`). [SRC-004]"
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "来源页面或文档的原始标题。 | Original title of the referenced source document. [SRC-005]"
+    },
+    "publishedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}$"
+        },
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        }
+      ],
+      "description": "来源原始发布时间（按原始精度存储，未披露则省略）。 | Original publication timestamp preserving vendor precision (omit if undisclosed). [SRC-006]"
+    },
+    "retrievedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}$"
+        },
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        }
+      ],
+      "description": "维护者或校验脚本检索核对该来源的时间。 | Timestamp when this source was retrieved and verified. [SRC-007]"
+    },
+    "contentHash": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "检索时正文或归档快照的摘要哈希（如 `sha256:...`），用于检测上游静默修改。 | Optional content digest (e.g. `sha256:...`) captured at retrieval time to detect silent upstream edits. [SRC-008]"
+    },
+    "authorityScope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "description": "声明本来源具备权威证明力的事实域（如 `pricing`, `release`, `retirement`, `calendar`）。 | Fact domains for which this source is authoritative (e.g. `pricing`, `release`, `retirement`, `calendar`). [SRC-009]"
+    },
+    "excerpt": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "从来源中截取的关键原文短摘录（便于审阅而不侵犯版权）。 | Short verbatim excerpt supporting key facts from the source. [SRC-010]"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "来源文档自身标注的版本号或修订标识。 | Vendor-assigned document revision or edition identifier. [SRC-011]"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "来源正文语言代码（BCP 47，如 `zh-CN`、`en`）。 | BCP 47 language code of the source document. [SRC-012]"
+    },
+    "accountHandle": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "当 `kind` 为 `official_social` 时的官方账号 handle（须与 `org.accounts` 对应）。 | Verified social account handle when `kind` is `official_social`. [SRC-013]"
+    },
+    "archiveUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "来源的第三方永久归档链接（如 Wayback Machine HTTPS URL）。 | Optional permanent archive HTTPS URL (e.g. Wayback Machine). [SRC-014]"
+    },
+    "license": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "来源文档适用的公开许可协议（如 `CC-BY-4.0`）。 | License governing the referenced source document, if specified. [SRC-015]"
+    },
+    "notes": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "维护者备注信息，不得替代结构化事实字段。 | Editorial maintainer note; must not replace structured fact fields. [SRC-016.notes]"
+    }
+  },
+  "required": [
+    "id",
+    "url",
+    "kind",
+    "title",
+    "retrievedAt"
+  ],
+  "additionalProperties": false,
+  "title": "Model Registry Primary Source",
+  "description": "Reusable primary source citation with authority scope, publication precision, and retrieval audit metadata."
+}

@@ -1,0 +1,470 @@
+import { describe, expect, test } from "bun:test";
+import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { runCli } from "../tools/icons/cli.ts";
+import { parseStrictJsonc, validateIconMetadata } from "../tools/icons/jsonc.ts";
+import {
+  computeAssetIdPrefix,
+  computeSvgDigest,
+  inspectAndSanitizeSvg,
+  verifyAssetIdPrefixes,
+} from "../tools/icons/sanitize.ts";
+import { buildIcons, checkIcons, evaluateRecipeGeometry } from "../tools/icons/synthesize.ts";
+
+const REPO_ROOT = path.resolve(import.meta.dir, "..");
+const FIXTURES_ROOT = path.join(REPO_ROOT, "fixtures", "icons");
+const INVALID_ROOT = path.join(FIXTURES_ROOT, "invalid");
+
+async function pathExists(p: string): Promise<boolean> {
+  try {
+    await stat(p);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+describe("Phase-1 SVG Icon Pipeline", () => {
+  test("1. Open-licensed org builds color, synthesized mono (24x24), synthesized square-bg (64x64), and auto-discovered custom wordmark", async () => {
+    const outDir = await mkdtemp(path.join(os.tmpdir(), "mr-icons-test-open-"));
+    try {
+      const result = await buildIcons({ rootDir: FIXTURES_ROOT, outDir });
+      expect(result.violations).toEqual([]);
+
+      const acme = result.manifest.entities["org:acme/acme"];
+      expect(acme).toBeDefined();
+
+      // color.svg (direct)
+      const color = acme!.variants.color!;
+      expect(color.status).toBe("ok");
+      expect(color.provenance).toEqual({
+        sourceEntity: "org:acme/acme",
+        sourceVariant: "color",
+        resolution: "direct",
+      });
+      expect(color.viewBox).toBe("0 0 64 64");
+      expect(color.visibility?.lightVisible).toBe(true);
+      expect(color.visibility?.darkVisible).toBe(true);
+
+      // mono.svg (derived 24x24 currentColor)
+      const mono = acme!.variants.mono!;
+      expect(mono.status).toBe("ok");
+      expect(mono.viewBox).toBe("0 0 24 24");
+      expect(mono.provenance).toEqual({
+        sourceEntity: "org:acme/acme",
+        sourceVariant: "mono",
+        resolution: "derived",
+      });
+      const monoSvg = await readFile(path.join(outDir, mono.outputFile!), "utf8");
+      expect(monoSvg).toContain('viewBox="0 0 24 24"');
+      expect(monoSvg).toContain("currentColor");
+      expect(monoSvg).not.toContain("#2563EB");
+      expect(monoSvg).not.toContain("#2563eb");
+
+      // square-bg.svg (derived 64x64 with rounded background)
+      const sq = acme!.variants["square-bg"]!;
+      expect(sq.status).toBe("ok");
+      expect(sq.viewBox).toBe("0 0 64 64");
+      expect(sq.provenance).toEqual({
+        sourceEntity: "org:acme/acme",
+        sourceVariant: "square-bg",
+        resolution: "derived",
+      });
+      const sqSvg = await readFile(path.join(outDir, sq.outputFile!), "utf8");
+      expect(sqSvg).toContain('viewBox="0 0 64 64"');
+      expect(sqSvg).toContain('rx="12"');
+      expect(sq.visibility?.surfaceColor).toBe("#F8FAFC");
+      expect(sq.visibility?.ok).toBe(true);
+
+      // wordmark.svg (custom variant auto-discovered with zero hardcoded lists)
+      const wordmark = acme!.variants.wordmark!;
+      expect(wordmark).toBeDefined();
+      expect(wordmark.status).toBe("ok");
+      expect(wordmark.viewBox).toBe("0 0 160 40");
+      expect(wordmark.provenance).toEqual({
+        sourceEntity: "org:acme/acme",
+        sourceVariant: "wordmark",
+        resolution: "direct",
+      });
+      expect(await pathExists(path.join(outDir, wordmark.outputFile!))).toBe(true);
+    } finally {
+      await rm(outDir, { recursive: true, force: true });
+    }
+  });
+
+  test("2. Restricted brand (prohibited + originalOnly), layoutOnly, colorOnly, and complex-gradient mono refusal", async () => {
+    const outDir = await mkdtemp(path.join(os.tmpdir(), "mr-icons-test-rights-"));
+    try {
+      const result = await buildIcons({ rootDir: FIXTURES_ROOT, outDir });
+      expect(result.violations).toEqual([]);
+
+      // Strict brand: keeps original color.svg, refuses mono and square-bg synthesis
+      const strict = result.manifest.entities["org:strict-brand/strict-brand"]!;
+      expect(strict.variants.color?.status).toBe("ok");
+      expect(strict.variants.color?.provenance.resolution).toBe("direct");
+      expect(strict.variants.mono?.status).toBe("restricted_modification");
+      expect(strict.variants.mono?.provenance.resolution).toBe("restricted");
+      expect(strict.variants["square-bg"]?.status).toBe("restricted_modification");
+      expect(strict.variants["square-bg"]?.provenance.resolution).toBe("restricted");
+      expect(await pathExists(path.join(outDir, "org/strict-brand/strict-brand/mono.svg"))).toBe(
+        false,
+      );
+      expect(
+        await pathExists(path.join(outDir, "org/strict-brand/strict-brand/square-bg.svg")),
+      ).toBe(false);
+
+      // layoutOnly (org:nova/nova): allows square-bg with custom scale 0.62 & offset, refuses mono
+      const nova = result.manifest.entities["org:nova/nova"]!;
+      expect(nova.variants["square-bg"]?.status).toBe("ok");
+      expect(nova.variants["square-bg"]?.provenance.resolution).toBe("derived");
+      expect(nova.variants.mono?.status).toBe("restricted_modification");
+      expect(await pathExists(path.join(outDir, "org/nova/nova/mono.svg"))).toBe(false);
+
+      // colorOnly (org:color-only-lab/color-only-lab): auto-derives mono.svg (24x24 currentColor), refuses square-bg
+      const colorOnly = result.manifest.entities["org:color-only-lab/color-only-lab"]!;
+      expect(colorOnly.variants.mono?.status).toBe("ok");
+      expect(colorOnly.variants.mono?.provenance.resolution).toBe("derived");
+      expect(colorOnly.variants.mono?.viewBox).toBe("0 0 24 24");
+      expect(colorOnly.variants["square-bg"]?.status).toBe("restricted_modification");
+
+      // Multi-color gradient with modification=allowed (org:prism/prism): refuses unconditional mono flattening!
+      const prism = result.manifest.entities["org:prism/prism"]!;
+      expect(prism.variants.mono?.status).toBe("restricted_complex_color");
+      expect(prism.variants.mono?.provenance.resolution).toBe("restricted");
+      expect(await pathExists(path.join(outDir, "org/prism/prism/mono.svg"))).toBe(false);
+    } finally {
+      await rm(outDir, { recursive: true, force: true });
+    }
+  });
+
+  test("3. linkOnly brand passes cleanly without .svg and FAILS when an .svg is accidentally committed", async () => {
+    const validCheck = await checkIcons({ rootDir: FIXTURES_ROOT });
+    expect(validCheck.ok).toBe(true);
+    const linkOnly = validCheck.manifest.entities["org:link-only-lab/link-only-lab"]!;
+    expect(linkOnly.variants.color?.status).toBe("link_only");
+    expect(linkOnly.variants.color?.provenance.resolution).toBe("restricted");
+
+    const invalidCheck = await checkIcons({
+      rootDir: path.join(INVALID_ROOT, "link-only-with-svg"),
+    });
+    expect(invalidCheck.ok).toBe(false);
+    expect(
+      invalidCheck.violations.some((v) => v.code === "RIGHTS_REDISTRIBUTION_FORBIDDEN_FILE"),
+    ).toBe(true);
+  });
+
+  test("4. Manual square-bg.svg override is preserved untouched and never overwritten by recipe", async () => {
+    const sourceManualPath = path.join(FIXTURES_ROOT, "org/prism/prism/icons/square-bg.svg");
+    const beforeSourceBytes = await readFile(sourceManualPath, "utf8");
+
+    const outDir = await mkdtemp(path.join(os.tmpdir(), "mr-icons-test-manual-"));
+    try {
+      const result = await buildIcons({ rootDir: FIXTURES_ROOT, outDir });
+      expect(result.violations).toEqual([]);
+
+      const prismSq = result.manifest.entities["org:prism/prism"]!.variants["square-bg"]!;
+      expect(prismSq.status).toBe("ok");
+      expect(prismSq.manualOverride).toBe(true);
+      expect(prismSq.provenance.resolution).toBe("direct");
+
+      const outSvg = await readFile(path.join(outDir, prismSq.outputFile!), "utf8");
+      // The manual handcrafted accent circle and #0F172A bg must remain (not replaced by recipe's #111827!)
+      expect(outSvg).toContain("manual-accent-dot");
+      expect(outSvg.toLowerCase()).toContain("#0f172a");
+      expect(outSvg.toLowerCase()).not.toContain("#111827");
+
+      // Source committed file on disk is 100% untouched byte-for-byte
+      const afterSourceBytes = await readFile(sourceManualPath, "utf8");
+      expect(afterSourceBytes).toBe(beforeSourceBytes);
+    } finally {
+      await rm(outDir, { recursive: true, force: true });
+    }
+  });
+
+  test("5. Two SVGs both containing id='grad1' receive distinct non-colliding asset-scoped prefixes", async () => {
+    const outDir = await mkdtemp(path.join(os.tmpdir(), "mr-icons-test-ids-"));
+    try {
+      const result = await buildIcons({ rootDir: FIXTURES_ROOT, outDir });
+      expect(result.violations).toEqual([]);
+
+      const novaPrefix = computeAssetIdPrefix("org:nova/nova", "color");
+      const prismPrefix = computeAssetIdPrefix("org:prism/prism", "color");
+      expect(novaPrefix).not.toBe(prismPrefix);
+      expect(novaPrefix).toMatch(/^mr-[0-9a-f]{8}-$/);
+      expect(prismPrefix).toMatch(/^mr-[0-9a-f]{8}-$/);
+
+      const novaSvg = await readFile(path.join(outDir, "org/nova/nova/color.svg"), "utf8");
+      const prismSvg = await readFile(path.join(outDir, "org/prism/prism/color.svg"), "utf8");
+
+      expect(novaSvg).toContain(`id="${novaPrefix}grad1"`);
+      expect(novaSvg).toContain(`url(#${novaPrefix}grad1)`);
+      expect(novaSvg).toContain(`id="${novaPrefix}clip1"`);
+      expect(novaSvg).toContain(`url(#${novaPrefix}clip1)`);
+      expect(novaSvg).not.toContain('id="grad1"');
+
+      expect(prismSvg).toContain(`id="${prismPrefix}grad1"`);
+      expect(prismSvg).toContain(`url(#${prismPrefix}grad1)`);
+      expect(prismSvg).not.toContain('id="grad1"');
+
+      // Also verify aria-labelledby prefixing on org:acme/acme
+      const acmePrefix = computeAssetIdPrefix("org:acme/acme", "color");
+      const acmeSvg = await readFile(path.join(outDir, "org/acme/acme/color.svg"), "utf8");
+      expect(acmeSvg).toContain(`aria-labelledby="${acmePrefix}title1"`);
+      expect(acmeSvg).toContain(`id="${acmePrefix}title1"`);
+
+      // Also verify xlink:href, mask, filter, aria-labelledby directly via sanitize.ts
+      const complexSvg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" aria-labelledby="t1 d1">
+        <title id="t1">Test</title>
+        <desc id="d1">Desc</desc>
+        <defs>
+          <mask id="m1"><rect width="64" height="64" fill="#fff"/></mask>
+          <filter id="f1"><feGaussianBlur stdDeviation="1"/></filter>
+        </defs>
+        <g id="g1" mask="url(#m1)" filter="url(#f1)"><circle cx="32" cy="32" r="20" fill="#2563EB"/></g>
+        <use xlink:href="#g1"/>
+      </svg>`;
+      const sanitized = inspectAndSanitizeSvg(complexSvg, {
+        entityId: "org:test/test",
+        variant: "color",
+      });
+      expect(sanitized.violations).toEqual([]);
+      const expectedPfx = computeAssetIdPrefix("org:test/test", "color");
+      expect(
+        verifyAssetIdPrefixes(sanitized.sanitizedSvg!, expectedPfx, {
+          entityId: "org:test/test",
+          variant: "color",
+        }),
+      ).toEqual([]);
+      expect(sanitized.sanitizedSvg).toContain(`xlink:href="#${expectedPfx}g1"`);
+      expect(sanitized.sanitizedSvg).toContain(`mask="url(#${expectedPfx}m1)"`);
+      expect(sanitized.sanitizedSvg).toContain(`filter="url(#${expectedPfx}f1)"`);
+      expect(sanitized.sanitizedSvg).toContain(
+        `aria-labelledby="${expectedPfx}t1 ${expectedPfx}d1"`,
+      );
+    } finally {
+      await rm(outDir, { recursive: true, force: true });
+    }
+  });
+
+  test("6. Malicious SVGs (<script>, onload, external href, <foreignObject>, CSS @import, javascript:, bad viewBox) are strictly rejected", async () => {
+    const checkMalicious = await checkIcons({
+      rootDir: path.join(INVALID_ROOT, "malicious-svg"),
+    });
+    expect(checkMalicious.ok).toBe(false);
+    const codes = new Set(checkMalicious.violations.map((v) => v.code));
+    expect(codes.has("FORBIDDEN_ELEMENT")).toBe(true);
+    expect(codes.has("FORBIDDEN_EVENT_HANDLER")).toBe(true);
+    expect(codes.has("FORBIDDEN_EXTERNAL_REF")).toBe(true);
+
+    const maliciousSamples: Array<{ name: string; svg: string; expectedCode: string }> = [
+      {
+        name: "iframe element",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><iframe src="https://evil.example"/></svg>`,
+        expectedCode: "FORBIDDEN_ELEMENT",
+      },
+      {
+        name: "audio/video/embed/object",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><video/><audio/><embed/><object/></svg>`,
+        expectedCode: "FORBIDDEN_ELEMENT",
+      },
+      {
+        name: "javascript URI",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><a href="javascript:alert(1)"><circle cx="12" cy="12" r="8"/></a></svg>`,
+        expectedCode: "FORBIDDEN_URI_SCHEME",
+      },
+      {
+        name: "data:text/html URI",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><a xlink:href="data:text/html,<script>alert(1)</script>"><rect width="10" height="10"/></a></svg>`,
+        expectedCode: "FORBIDDEN_URI_SCHEME",
+      },
+      {
+        name: "CSS @import",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><style>@import url("https://evil.example/x.css");</style><circle cx="12" cy="12" r="8"/></svg>`,
+        expectedCode: "FORBIDDEN_CSS_IMPORT",
+      },
+      {
+        name: "CSS external url()",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" style="fill: url(https://evil.example/grad.svg#g)"/></svg>`,
+        expectedCode: "FORBIDDEN_CSS_EXTERNAL_URL",
+      },
+      {
+        name: "protocol-relative external src",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><image href="//evil.example/track.png" width="24" height="24"/></svg>`,
+        expectedCode: "FORBIDDEN_EXTERNAL_REF",
+      },
+      {
+        name: "missing or non-positive viewBox",
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 0 24"><circle cx="12" cy="12" r="8"/></svg>`,
+        expectedCode: "INVALID_VIEWBOX",
+      },
+    ];
+
+    for (const sample of maliciousSamples) {
+      const res = inspectAndSanitizeSvg(sample.svg, {
+        entityId: "org:test/sec",
+        variant: "color",
+      });
+      expect(res.violations.length).toBeGreaterThan(0);
+      expect(
+        res.violations.some((v) => v.code === sample.expectedCode),
+        `Expected ${sample.expectedCode} for ${sample.name}, got ${JSON.stringify(res.violations.map((v) => v.code))}`,
+      ).toBe(true);
+    }
+  });
+
+  test("7. Fallback chains preserve true provenance; provider hosted-lab borrowing and circular fallback are rejected", async () => {
+    const valid = await checkIcons({ rootDir: FIXTURES_ROOT });
+    expect(valid.ok).toBe(true);
+
+    // model -> family -> org fallback with exact provenance
+    const spark1 = valid.manifest.entities["model:acme/spark-1"]!;
+    expect(spark1.variants.color?.status).toBe("fallback");
+    expect(spark1.variants.color?.provenance.sourceEntity).toBe("org:acme/acme");
+    expect(spark1.variants.color?.provenance.sourceVariant).toBe("color");
+    expect(spark1.variants.color?.provenance.resolution).toBe("fallback");
+    expect(spark1.variants["square-bg"]?.provenance.sourceEntity).toBe("org:acme/acme");
+
+    // model -> family override (color from family:acme/spark-pro, square-bg from org:acme/acme)
+    const sparkPro1 = valid.manifest.entities["model:acme/spark-pro-1"]!;
+    expect(sparkPro1.variants.color?.provenance.sourceEntity).toBe("family:acme/spark-pro");
+    expect(sparkPro1.variants.color?.provenance.resolution).toBe("fallback");
+    expect(sparkPro1.variants["square-bg"]?.provenance.sourceEntity).toBe("org:acme/acme");
+    expect(sparkPro1.variants["square-bg"]?.provenance.resolution).toBe("fallback");
+
+    // Provider with explicit authorizedBrandOrg falls back cleanly
+    const acmeCloud = valid.manifest.entities["provider:acme/acme-cloud"]!;
+    expect(acmeCloud.variants.color?.status).toBe("fallback");
+    expect(acmeCloud.variants.color?.provenance.sourceEntity).toBe("org:acme/acme");
+    expect(acmeCloud.variants.color?.provenance.resolution).toBe("fallback");
+
+    // Provider without authorizedBrandOrg does NOT borrow operator or hosted lab icon
+    const relay = valid.manifest.entities["provider:relay/relay-api"]!;
+    expect(relay.variants.color?.status).toBe("missing");
+    expect(relay.variants.color?.provenance.resolution).toBe("missing");
+
+    // Benchmark without explicit fallback does NOT borrow maintainer icon
+    const bench = valid.manifest.entities["benchmark:evals/geo-bench"]!;
+    expect(bench.variants.color?.status).toBe("missing");
+    expect(bench.variants.color?.provenance.resolution).toBe("missing");
+
+    // Provider explicitly attempting to borrow a hosted model lab's icon is REJECTED
+    const badProvider = await checkIcons({
+      rootDir: path.join(INVALID_ROOT, "provider-borrowed-lab"),
+    });
+    expect(badProvider.ok).toBe(false);
+    expect(badProvider.violations.some((v) => v.code === "FORBIDDEN_PROVIDER_FALLBACK")).toBe(true);
+
+    // Circular fallback chain is REJECTED
+    const circular = await checkIcons({
+      rootDir: path.join(INVALID_ROOT, "circular-fallback"),
+    });
+    expect(circular.ok).toBe(false);
+    expect(circular.violations.some((v) => v.code === "CIRCULAR_FALLBACK")).toBe(true);
+  });
+
+  test("8. Byte-for-byte deterministic rebuild across two temp dirs, plus clipping, contrast, JSONC strictness & empty catalog", async () => {
+    // Byte-for-byte deterministic icons:check on positive fixtures
+    const check = await checkIcons({ rootDir: FIXTURES_ROOT });
+    expect(check.ok).toBe(true);
+    expect(check.deterministic).toBe(true);
+    expect(check.violations).toEqual([]);
+    expect(check.entityCount).toBeGreaterThanOrEqual(10);
+    expect(check.generatedFileCount).toBeGreaterThanOrEqual(10);
+
+    // Empty catalog succeeds cleanly with 0 entities
+    const emptyDir = await mkdtemp(path.join(os.tmpdir(), "mr-icons-empty-"));
+    try {
+      const emptyCheck = await checkIcons({ rootDir: emptyDir });
+      expect(emptyCheck.ok).toBe(true);
+      expect(emptyCheck.deterministic).toBe(true);
+      expect(emptyCheck.entityCount).toBe(0);
+      expect(emptyCheck.generatedFileCount).toBe(0);
+      expect(emptyCheck.violations).toEqual([]);
+    } finally {
+      await rm(emptyDir, { recursive: true, force: true });
+    }
+
+    // Clipping violation check
+    const badGeom = await checkIcons({
+      rootDir: path.join(INVALID_ROOT, "bad-geometry"),
+    });
+    expect(badGeom.ok).toBe(false);
+    expect(badGeom.violations.some((v) => v.code === "ICON_CLIPPED")).toBe(true);
+
+    // Clear-space violation check
+    const clearSpace = evaluateRecipeGeometry(
+      { minX: 0, minY: 0, width: 64, height: 64, raw: "0 0 64 64" },
+      {
+        sourceVariant: "color",
+        recipeVersion: "1.0.0",
+        canvas: 64,
+        scale: 0.85,
+        paddingRatio: 0.2,
+      },
+      { entityId: "org:test/pad", variant: "square-bg" },
+    );
+    expect(clearSpace.violations.some((v) => v.code === "CLEAR_SPACE_VIOLATION")).toBe(true);
+
+    // Light/dark WCAG contrast check
+    const lowContrast = await checkIcons({
+      rootDir: path.join(INVALID_ROOT, "low-contrast"),
+    });
+    expect(lowContrast.ok).toBe(false);
+    expect(lowContrast.violations.some((v) => v.code === "LOW_CONTRAST_LIGHT")).toBe(true);
+
+    // Strict JSONC parser rejects trailing commas & duplicate keys (including escaped)
+    const dup = parseStrictJsonc('{"a": 1, "\\u0061": 2}', "test.jsonc");
+    expect(dup.violations.some((v) => v.code === "JSONC_DUPLICATE_KEY")).toBe(true);
+    const trailing = parseStrictJsonc('{"a": 1,}', "test.jsonc");
+    expect(trailing.violations.some((v) => v.code === "JSONC_PARSE_ERROR")).toBe(true);
+
+    // Supports both numeric and decimal-string recipe fields plus optional license/evidence
+    const decMeta = validateIconMetadata(
+      {
+        variant: "square-bg",
+        source: "https://acme.example.com/brand",
+        rightsUrl: "https://acme.example.com/brand/guidelines",
+        redistribution: "allowed",
+        modification: "allowed",
+        origin: "derived",
+        themes: ["light", "dark"],
+        license: "MIT",
+        evidence: { "/rightsUrl": "https://acme.example.com/brand/guidelines" },
+        recipe: {
+          sourceVariant: "color",
+          recipeVersion: "1.0.0",
+          canvas: 64,
+          background: "#111827",
+          scale: "0.68",
+          offsetX: "0",
+          offsetY: "-1",
+          cornerRadius: "12",
+          paddingRatio: "0.16",
+        },
+      },
+      "square-bg",
+      { entityId: "org:acme/acme", filePath: "square-bg.jsonc" },
+    );
+    expect(decMeta.violations).toEqual([]);
+    expect(decMeta.metadata?.recipe?.scale).toBe(0.68);
+    expect(decMeta.metadata?.recipe?.paddingRatio).toBe(0.16);
+    expect(decMeta.metadata?.license).toBe("MIT");
+
+    // Deterministic SVG digest stability
+    expect(computeSvgDigest("<svg/>\r\n")).toBe(computeSvgDigest("<svg/>\n"));
+
+    // CLI integration: check and build
+    const cliCheckCode = await runCli(["check", "--root", FIXTURES_ROOT]);
+    expect(cliCheckCode).toBe(0);
+
+    const cliOut = await mkdtemp(path.join(os.tmpdir(), "mr-icons-cli-out-"));
+    try {
+      const cliBuildCode = await runCli(["build", "--root", FIXTURES_ROOT, "--out", cliOut]);
+      expect(cliBuildCode).toBe(0);
+      expect(await pathExists(path.join(cliOut, "manifest.json"))).toBe(true);
+    } finally {
+      await rm(cliOut, { recursive: true, force: true });
+    }
+  });
+});

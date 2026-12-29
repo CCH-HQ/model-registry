@@ -1,0 +1,78 @@
+{
+  // Good example: synthetic public model with pinned predecessor inheritance,
+  // explicit capability removal, omitted inherited features, and complete bilingual copy.
+  // File path: models/example/flash-2/model.jsonc
+  "name": "Example Flash 2",
+  "family": "family:example/flash",
+  "publisher": "org:example/lab",
+  "tasks": [
+    "text-generation",
+    "image-understanding"
+  ],
+  "positioning": [
+    "lightweight"
+  ],
+  "release": {
+    "date": "2026-06-01",
+    "evidenceKind": "press_release",
+    "source": "https://example.com/releases/flash-2",
+    "retrievedAt": "2026-12-29"
+  },
+  "inherits": {
+    "from": "model:example/flash-1",
+    "revision": "r3"
+  },
+  "specs": {
+    "contextWindowRaw": "256K",
+    "contextWindow": 262144,
+    "maxOutputTokens": 16384
+  },
+  "features": {
+    // Omitted `textOutput` and `stream` continue to inherit from model:example/flash-1@r3.
+    "toolCalls": false, // Explicitly removed in official release notes & API docs
+    "imageInput": true,
+    "videoInput": "unknown" // Conflicting mentions between blog and docs; paused pending confirmation
+  },
+  "description": {
+    "zh-CN": "Example Flash 2 是 Example 实验室面向交互式文档处理推出的轻量多模态模型，接替 Example Flash 1。模型支持文本和图像输入，具备 256K 上下文窗口和最高 16,384 token 输出能力，适合提取表格内容、识别跨页标题和整理图表说明。本代新增对图像输入的支持，可以同时读取页面截图与文字批注，并按指定顺序组织摘要，同时移除了前代的工具调用接口。",
+    "en": "Example Flash 2 is a lightweight multimodal model from Example Lab for interactive document processing, succeeding Example Flash 1. It accepts text and image inputs with a 256K context window and up to 16,384 output tokens, making it suited for extracting tables, identifying cross-page headings, and organizing chart notes. This generation adds native image input so it can read screenshots alongside written annotations in a requested order, while removing the tool-calling interface present in its predecessor."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "paths": [
+        "/name",
+        "/family",
+        "/inherits/from",
+        "/specs/contextWindowRaw",
+        "/specs/maxOutputTokens",
+        "/features/imageInput",
+        "/features/toolCalls"
+      ],
+      "revision": "r1"
+    },
+    "en": {
+      "paths": [
+        "/name",
+        "/family",
+        "/inherits/from",
+        "/specs/contextWindowRaw",
+        "/specs/maxOutputTokens",
+        "/features/imageInput",
+        "/features/toolCalls"
+      ],
+      "revision": "r1"
+    }
+  },
+  "evidence": {
+    "/release": {
+      "source": "https://example.com/releases/flash-2",
+      "locator": "announcement-header",
+      "checkedAt": "2026-12-29"
+    },
+    "/features/toolCalls": {
+      "source": "https://example.com/docs/models/flash-2#breaking-changes",
+      "locator": "removed-tool-calls-note",
+      "checkedAt": "2026-12-29"
+    }
+  }
+}

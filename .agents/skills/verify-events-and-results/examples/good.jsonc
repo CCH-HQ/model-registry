@@ -1,0 +1,30 @@
+{
+  // Good example: scoped hard-deadline retirement event for a specific snapshot on one provider.
+  // File path: models/example/flash-1/events/retire-0601-api.jsonc
+  "kind": "retirement",
+  "target": "model:example/flash-1#snapshots/0601",
+  "scope": {
+    "provider": "provider:example/api",
+    "region": "global"
+  },
+  "authority": "org:example/lab",
+  "announcedAt": "2026-09-01",
+  "statusText": "Deprecated on 2026-09-01; API access to snapshot 0601 shuts down at 2026-12-01T00:00:00Z.",
+  "lifecycleState": "deprecated",
+  "retirement": {
+    "kind": "hard",
+    "deadline": "2026-12-01T00:00:00Z",
+    "timezone": "UTC"
+  },
+  "migration": {
+    "recommendedTarget": "model:example/flash-2",
+    "note": "Official deprecation notice recommends migrating to Example Flash 2."
+  },
+  "source": {
+    "url": "https://example.com/docs/deprecations#flash-1-0601",
+    "kind": "api_changelog",
+    "locator": "deprecations-table-row-flash-1-0601",
+    "publishedAt": "2026-09-01",
+    "checkedAt": "2026-12-29"
+  }
+}

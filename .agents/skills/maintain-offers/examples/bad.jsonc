@@ -1,0 +1,79 @@
+{
+  // BAD EXAMPLE — DO NOT COPY!
+  // Annotated list of rule violations that cause `bun run registry check` to fail:
+  //
+  // 1. `quotes.USD` is fabricated via FX conversion from CNY instead of citing an official USD price page (Decision 19A / T15).
+  // 2. Prices use numeric floats (`0.006`, `2.0`, `1e-2`) instead of non-negative decimal strings.
+  // 3. `quotes.EUR` fills `"0"` for an unquoted currency instead of omitting it (`unknown` != free!).
+  // 4. Child source on `quotes.CNY` cites a third-party reseller instead of the named seller (T11 authority violation).
+  // 5. `coverage: "complete"` claims full coverage while `bands` leaves a gap between `0` and `32000` (starts at `gt: 32000`) (T18).
+  // 6. `combination` lists `batch-discount` and `priority-tier` as BOTH `stack` and `exclusive` (contradiction, T18).
+  // 7. `effective.from` reuses `observedOn` as if verification date were the official price effective date.
+  "offer": "example-flash",
+  "seller": "org:example/lab",
+  "billingEntity": "org:example/lab",
+  "observedOn": "2026-12-29",
+  "effective": {
+    "from": "2026-12-29"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "https://third-party-reseller.example.org/prices",
+      "rates": {
+        "freshInput": 2.0,
+        "output": 8.0
+      }
+    },
+    "USD": {
+      "source": "https://example.com/zh-cn/docs/pricing/",
+      "note": "Converted from CNY at 7.2 FX rate",
+      "rates": {
+        "freshInput": 0.2778,
+        "output": 1.1111
+      }
+    },
+    "EUR": {
+      "rates": {
+        "freshInput": "0",
+        "output": "0"
+      }
+    }
+  },
+  "rules": {
+    "volume-tier": {
+      "kind": "volume",
+      "mode": "whole_request",
+      "basis": "request.input_tokens",
+      "bands": {
+        "long": {
+          "gt": 32000,
+          "lte": 128000,
+          "multiplier": 1.5
+        }
+      }
+    }
+  },
+  "combination": [
+    {
+      "kind": "stack",
+      "order": [
+        "batch-discount",
+        "priority-tier"
+      ],
+      "basis": "previous_result",
+      "charges": [
+        "freshInput",
+        "output"
+      ]
+    },
+    {
+      "kind": "exclusive",
+      "members": [
+        "batch-discount",
+        "priority-tier"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    name: Validate, Lint & Trust Policy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      - name: Enforce trust-policy diff scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          ACTOR: ${{ github.actor }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          bun -e '
+          import { readFileSync } from "node:fs";
+          import { execSync } from "node:child_process";
+          import { parse, printParseErrorCode } from "jsonc-parser";
+
+          const raw = readFileSync("governance/trust-policy.jsonc", "utf8");
+          const errors = [];
+          const policy = parse(raw, errors, { allowTrailingComma: false, disallowComments: false });
+          if (errors.length > 0) {
+            console.error("Failed to parse governance/trust-policy.jsonc:", errors.map((e) => printParseErrorCode(e.error)));
+            process.exit(1);
+          }
+
+          const eventName = process.env.EVENT_NAME || "";
+          const baseRef = process.env.BASE_REF || "main";
+          const actor = process.env.ACTOR || "";
+          const beforeSha = process.env.BEFORE_SHA || "";
+
+          let diffCmd = "";
+          if (eventName === "pull_request") {
+            diffCmd = `git diff --name-only origin/${baseRef}...HEAD`;
+          } else if (eventName === "push" && beforeSha && !/^0+$/.test(beforeSha)) {
+            diffCmd = `git diff --name-only ${beforeSha}..HEAD`;
+          } else {
+            try {
+              execSync("git rev-parse --verify HEAD~1", { stdio: "ignore" });
+              diffCmd = "git diff --name-only HEAD~1..HEAD";
+            } catch {
+              diffCmd = "";
+            }
+          }
+
+          const changedFiles = diffCmd
+            ? execSync(diffCmd, { encoding: "utf8" }).split(/\r?\n/).map((s) => s.trim()).filter(Boolean)
+            : [];
+
+          const globToRegExp = (pattern) => {
+            const escaped = pattern
+              .replace(/[.+^${}()|[\]\\]/g, "\\$&")
+              .replace(/\*\*\//g, "(?:.+/)?")
+              .replace(/\*\*/g, ".*")
+              .replace(/\*/g, "[^/]*");
+            return new RegExp(`^${escaped}$`);
+          };
+
+          const matchesAny = (file, patterns) => patterns.some((p) => globToRegExp(p).test(file));
+
+          const activePrincipals = (policy.principals || []).filter((p) => p.status === "active");
+          const principal =
+            activePrincipals.find((p) => (p.identities || []).includes(actor)) ||
+            activePrincipals.find((p) => (p.identities || []).includes("*"));
+
+          if (!principal) {
+            console.error(`No active trust-policy principal matched actor: ${actor}`);
+            process.exit(1);
+          }
+
+          const protectedPaths = policy.protectedPaths || [];
+          const violations = [];
+
+          if (eventName === "push" && principal.writeMode !== "direct") {
+            violations.push(`Direct push to main is forbidden for principal ${principal.id} (role=${principal.role}, actor=${actor}).`);
+          }
+
+          for (const file of changedFiles) {
+            if (matchesAny(file, principal.deniedPaths || [])) {
+              violations.push(`Denied path for ${principal.id} (${principal.role}): ${file}`);
+            }
+            if (!matchesAny(file, principal.allowedPaths || [])) {
+              violations.push(`Outside allowedPaths for ${principal.id} (${principal.role}): ${file}`);
+            }
+            if (principal.role === "trusted_agent" && matchesAny(file, protectedPaths)) {
+              violations.push(`Protected path modified by data-only trusted_agent (${principal.id}): ${file}`);
+            }
+          }
+
+          console.log(`Trust-policy actor=${actor} principal=${principal.id} role=${principal.role} changedFiles=${changedFiles.length}`);
+          if (violations.length > 0) {
+            console.error("Trust-policy scope violations:");
+            for (const v of violations) console.error(`  - ${v}`);
+            process.exit(1);
+          }
+          console.log("Trust-policy diff scope check PASSED.");
+          '
+
+      - name: Run full verification suite
+        run: bun run check
+
+      - name: Run Biome lint check
+        run: bun run lint

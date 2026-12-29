@@ -1,0 +1,28 @@
+{
+  // BAD EXAMPLE — DO NOT COPY!
+  // Annotated list of rights, fallback, and security violations that cause `bun run icons:check` to fail:
+  //
+  // 1. `redistribution: "linkOnly"` FORBIDS committing a sibling `.svg` file (`file: "mono.svg"` MUST NOT exist on disk!).
+  // 2. `modification: "prohibited"` FORBIDS recoloring or synthesizing a derived `mono` variant via `recipe` (T22).
+  // 3. `rightsUrl` is missing (mandatory for every icon metadata file per TRADEMARKS.md).
+  // 4. `fallback` attempts to borrow a hosted model lab's icon for an unrelated reseller provider (forbidden cross-brand fallback).
+  // 5. `recipe.scale` (`1.25`) exceeds the 24x24 canvas bounds, causing severe edge clipping!
+  "variant": "mono",
+  "source": "https://brand.example.com/logo.svg",
+  "redistribution": "linkOnly",
+  "modification": "prohibited",
+  "origin": "derived",
+  "file": "mono.svg",
+  "viewBox": "0 0 24 24",
+  "themes": [
+    "light"
+  ],
+  "fallback": "org:unrelated-lab/lab#icons/color",
+  "recipe": {
+    "sourceVariant": "color",
+    "recipeVersion": "1.0.0",
+    "canvas": 24,
+    "scale": 1.25,
+    "monoColor": "currentColor"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  // BAD EXAMPLE — DO NOT COPY!
+  // Annotated list of rule violations that cause `bun run registry check` to fail:
+  //
+  // 1. `retirement.kind` is set to `"hard"` even though the official text says "not earlier than Q2 2027"
+  //    (MUST be `"not_before"` or `"tentative"`, NEVER `"hard"` — T13!).
+  // 2. `retirement.deadline` fabricates an exact UTC midnight timestamp `"2027-04-01T00:00:00Z"` from "Q2 2027".
+  // 3. `scope` is omitted / global, wrongly applying one reseller's delisting to the entire public model across all providers.
+  // 4. `source` cites an aggregator's catalog removal instead of the authorized service operator (authority violation).
+  // 5. `announcedAt` copies `checkedAt` instead of the actual announcement publication date.
+  "kind": "retirement",
+  "target": "model:example/flash-1",
+  "authority": "org:reseller/aggregator",
+  "announcedAt": "2026-12-29",
+  "statusText": "Marked Legacy; planned removal not earlier than Q2 2027 (observed missing from aggregator list).",
+  "lifecycleState": "retired",
+  "retirement": {
+    "kind": "hard",
+    "deadline": "2027-04-01T00:00:00Z"
+  },
+  "source": {
+    "url": "https://aggregator.example.org/catalog/status",
+    "kind": "third_party",
+    "locator": "delisted-models",
+    "checkedAt": "2026-12-29"
+  }
+}
