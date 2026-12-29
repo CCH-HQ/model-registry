@@ -14,6 +14,7 @@ import os from "node:os";
 import path from "node:path";
 import {
   computeCoverageReport,
+  evaluateLifecycle,
   extractMentionedCurrencies,
   loadRegistry,
   validateCatalog,
@@ -628,10 +629,9 @@ describe("Codex review regressions (lint / CLI / release)", () => {
 
       // Every model reported as "unpriced" must NOT be retired or deprecated
       for (const modelId of unpricedModels) {
-        const model = liveCatalog.models.get(modelId);
-        expect(model).toBeDefined();
-        expect(model!.data.status).not.toBe("retired");
-        expect(model!.data.status).not.toBe("deprecated");
+        const lifecycle = evaluateLifecycle(liveCatalog, modelId, { asOf: "2026-12-29" });
+        expect(lifecycle.status).not.toBe("retired");
+        expect(lifecycle.status).not.toBe("deprecated");
       }
 
       // Retired historical models must NOT be mislabeled as "unpriced"
