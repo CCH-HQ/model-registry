@@ -1,0 +1,35 @@
+{
+  "name": "Together AI Geo-Specific Serverless Inference (US-Only)",
+  "provider": "provider:together/together-api",
+  "seller": "org:together/together",
+  "operator": "org:together/together",
+  "billingEntity": "org:together/together",
+  "channel": {
+    "origin": "external",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "openai-compatible",
+    "anthropic-messages"
+  ],
+  "endpoints": [
+    {
+      "url": "https://us-api.together.ai/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "us",
+      "processingScope": "us",
+      "notes": "US-only geo-specific serverless endpoint restricting inference processing to United States data centers at 1.25x standard serverless rates."
+    }
+  ],
+  "accessRegion": "us",
+  "processingScope": "us",
+  "sources": [
+    "source:together/docs-geo-specific",
+    "source:together/docs-serverless-models",
+    "source:together/docs-serverless-overview"
+  ],
+  "notes": "Auth: Bearer TOGETHER_API_KEY. USD pay-as-you-go tax-exclusive billing; US-only geo-specific serverless requests sent to us-api.together.ai are billed at 1.25x standard serverless input, cached input, and output token rates."
+}

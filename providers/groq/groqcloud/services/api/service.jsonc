@@ -1,0 +1,41 @@
+{
+  "name": "GroqCloud Inference API",
+  "provider": "provider:groq/groqcloud",
+  "seller": "org:groq/groq",
+  "operator": "org:groq/groq",
+  "billingEntity": "org:groq/groq",
+  "channel": {
+    "origin": "external",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "openai-compatible",
+    "openai-responses"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.groq.com/openai/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Primary GroqCloud OpenAI-compatible base URL serving Chat Completions, Responses API, Audio Transcriptions/Speech, and Batch API."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "sources": [
+    "source:groq/docs-models",
+    "source:groq/docs-openai",
+    "source:groq/docs-responses",
+    "source:groq/docs-batch",
+    "source:groq/docs-flex",
+    "source:groq/docs-performance-tier",
+    "source:groq/docs-prompt-caching",
+    "source:groq/docs-rate-limits",
+    "source:groq/docs-billing-faqs"
+  ],
+  "notes": "Auth: Bearer GROQ_API_KEY. USD pay-as-you-go tax-exclusive billing across chat tokens, Whisper audio hours, and Orpheus TTS characters on Developer Plan; Enterprise-only models and Performance Tier provisioned throughput require committed-spend contracts. Automatic prompt caching gives 50% off cached input tokens (2h TTL); Batch API gives 50% off synchronous rates and does not stack with prompt caching."
+}

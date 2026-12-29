@@ -1,0 +1,38 @@
+{
+  "name": "Together AI Serverless Inference (Global)",
+  "provider": "provider:together/together-api",
+  "seller": "org:together/together",
+  "operator": "org:together/together",
+  "billingEntity": "org:together/together",
+  "channel": {
+    "origin": "external",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "openai-compatible",
+    "anthropic-messages"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.together.ai/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Primary global serverless endpoint for Chat Completions, Anthropic Messages API, Audio Speech/Transcriptions, and Batch Jobs."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "sources": [
+    "source:together/docs-serverless-overview",
+    "source:together/docs-serverless-models",
+    "source:together/docs-messages-api",
+    "source:together/docs-batch",
+    "source:together/docs-rate-limits",
+    "source:together/docs-deprecations"
+  ],
+  "notes": "Auth: Bearer TOGETHER_API_KEY. USD pay-as-you-go tax-exclusive usage billing across chat/vision tokens, TTS characters, and STT audio minutes. Automatic prefix prompt caching applies to supported chat models without request flags; Batch API bills at standard rates except listed 50%-discounted audio transcription models."
+}

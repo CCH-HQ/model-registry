@@ -1,0 +1,145 @@
+{
+  "changeId": "chg-fireworks-kimi-k3p1-pro-0001",
+  "subject": "service:fireworks/fireworks-api/serverless#prices/kimi-k3p1-pro",
+  "subjectPath": "providers/fireworks/fireworks-api/services/serverless/prices/kimi-k3p1-pro.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T05:10:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified USD tariff onboarding for fireworks-kimi-k3p1-pro.",
+  "sources": [
+    "source:fireworks/docs-serverless-pricing",
+    "source:fireworks/docs-spot"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:fireworks/fireworks"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "accounts/fireworks/models/kimi-k3p1-pro"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "fireworks-kimi-k3p1-pro"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:fireworks/docs-serverless-pricing",
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "2.00",
+            "cache_read": "0.20",
+            "output": "10.00"
+          },
+          "notes": "Global serverless Kimi K3.1 Pro with Standard, Priority, and Spot modes.",
+          "rules": {
+            "priority": {
+              "kind": "service_tier",
+              "tier": "priority",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "charges": {
+                "input": "3.00",
+                "cache_read": "0.30",
+                "output": "15.00"
+              },
+              "when": {
+                "kind": "body_matches",
+                "field": "service_tier",
+                "op": "eq",
+                "value": "priority"
+              },
+              "source": "source:fireworks/docs-serverless-pricing",
+              "note": "Priority serverless tier (service_tier='priority') prioritized above Standard traffic during peak load."
+            },
+            "spot": {
+              "kind": "service_tier",
+              "tier": "spot",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "charges": {
+                "input": "1.00",
+                "cache_read": "0.10",
+                "output": "5.00"
+              },
+              "when": {
+                "kind": "body_matches",
+                "field": "service_tier",
+                "op": "eq",
+                "value": "spot"
+              },
+              "source": "source:fireworks/docs-spot",
+              "note": "Spot serverless tier (service_tier='spot', 50% off Standard) for Tier 3+ and Enterprise accounts; best-effort with no availability guarantee."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:fireworks/fireworks"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:fireworks/fireworks-api/serverless"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:moonshot/kimi-k3.1-pro"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

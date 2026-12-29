@@ -1,0 +1,56 @@
+{
+  "offer": "together-parakeet-tdt-0-6b-v3",
+  "service": "service:together/together-api/serverless",
+  "target": "model:nvidia/parakeet-tdt-0-6b-v3",
+  "seller": "org:together/together",
+  "billingEntity": "org:together/together",
+  "callIds": [
+    "nvidia/parakeet-tdt-0.6b-v3"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:together/docs-serverless-models",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_input": "0.0015"
+      },
+      "rules": {
+        "realtime": {
+          "kind": "service_tier",
+          "tier": "realtime",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_input"
+          ],
+          "charges": {
+            "audio_input": "0.0035"
+          },
+          "source": "source:together/docs-serverless-models",
+          "note": "Realtime streaming audio transcription rate on Together AI Serverless ($0.0035 per audio minute)."
+        },
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "audio_input"
+          ],
+          "multiplier": "0.5",
+          "source": "source:together/docs-batch",
+          "note": "Together AI Batch API 50% discount explicitly applies to nvidia/parakeet-tdt-0.6b-v3."
+        }
+      },
+      "notes": "Standard audio transcription is billed per audio minute; realtime streaming and batch transcription modes have dedicated rates."
+    }
+  }
+}

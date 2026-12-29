@@ -1,0 +1,57 @@
+{
+  "offer": "fireworks-minimax-m3",
+  "service": "service:fireworks/fireworks-api/serverless",
+  "target": "model:minimax/minimax-m3",
+  "seller": "org:fireworks/fireworks",
+  "billingEntity": "org:fireworks/fireworks",
+  "callIds": [
+    "accounts/fireworks/models/minimax-m3"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fireworks/docs-serverless-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.30",
+        "cache_read": "0.06",
+        "output": "1.20"
+      },
+      "notes": "Global serverless MiniMax M3 with Standard and Priority modes; Spot not listed.",
+      "rules": {
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "0.45",
+            "cache_read": "0.09",
+            "output": "1.80"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "service_tier",
+            "op": "eq",
+            "value": "priority"
+          },
+          "source": "source:fireworks/docs-serverless-pricing",
+          "note": "Priority serverless tier (service_tier='priority') prioritized above Standard traffic during peak load."
+        }
+      }
+    }
+  }
+}

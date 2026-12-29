@@ -1,0 +1,80 @@
+{
+  "offer": "fireworks-kimi-k3-us",
+  "service": "service:fireworks/fireworks-api/serverless-us",
+  "target": "model:moonshot/kimi-k3",
+  "seller": "org:fireworks/fireworks",
+  "billingEntity": "org:fireworks/fireworks",
+  "callIds": [
+    "accounts/fireworks/routers/kimi-k3-us"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fireworks/docs-serverless-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "4.50",
+        "cache_read": "0.45",
+        "output": "22.50"
+      },
+      "notes": "US-only serverless router for Kimi K3 (1.5x base rate) with Priority and Spot.",
+      "rules": {
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "5.625",
+            "cache_read": "0.5625",
+            "output": "28.125"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "service_tier",
+            "op": "eq",
+            "value": "priority"
+          },
+          "source": "source:fireworks/docs-serverless-pricing",
+          "note": "Priority serverless tier (service_tier='priority') prioritized above Standard traffic during peak load."
+        },
+        "spot": {
+          "kind": "service_tier",
+          "tier": "spot",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "2.25",
+            "cache_read": "0.225",
+            "output": "11.25"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "service_tier",
+            "op": "eq",
+            "value": "spot"
+          },
+          "source": "source:fireworks/docs-spot",
+          "note": "Spot serverless tier (service_tier='spot', 50% off Standard) for Tier 3+ and Enterprise accounts; best-effort with no availability guarantee."
+        }
+      }
+    }
+  }
+}

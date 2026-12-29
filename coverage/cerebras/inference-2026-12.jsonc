@@ -1,0 +1,115 @@
+{
+  "lab": "org:cerebras/cerebras",
+  "group": "open_weights",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": true,
+    "includeOpenWeightsOnly": false,
+    "includePreview": true,
+    "regions": [
+      "global"
+    ],
+    "notes": "Cerebras Shared Inference API (public PayGo) and Enterprise Dedicated Inference catalog. Covers active Shared GPT-OSS 120B and retired Shared models with verbatim API callIds; Dedicated Inference uses customer-defined private endpoint IDs under enterprise contract."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://inference-docs.cerebras.ai/models/overview",
+      "kind": "models_docs",
+      "label": "Cerebras Shared Inference Model Catalog",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://www.cerebras.ai/pricing",
+      "kind": "pricing_page",
+      "label": "Cerebras Inference Pricing",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://inference-docs.cerebras.ai/dedicated/overview",
+      "kind": "models_docs",
+      "label": "Cerebras Dedicated Inference Supported Models",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://inference-docs.cerebras.ai/support/deprecation",
+      "kind": "release_notes",
+      "label": "Cerebras Inference Deprecations",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "OpenAI GPT-OSS 120B (Shared)",
+      "callId": "gpt-oss-120b",
+      "modelRef": "model:openai/gpt-oss-120b",
+      "status": "covered"
+    },
+    {
+      "officialName": "Qwen 3.8 27B (Shared)",
+      "callId": "qwen-3.8-27b",
+      "status": "pending",
+      "reason": "Canonical upstream Qwen 3.8 27B model record does not yet exist in the registry."
+    },
+    {
+      "officialName": "Inkling 2 Small (Shared Preview)",
+      "callId": "inkling-2-small",
+      "status": "pending",
+      "reason": "Canonical upstream Thinking Machines Inkling 2 Small model record does not yet exist in the registry (evaluation on Cerebras until 2027-01-13)."
+    },
+    {
+      "officialName": "zai-glm-4.7 (Shared Retired)",
+      "callId": "zai-glm-4.7",
+      "modelRef": "model:zhipu/glm-4.7",
+      "status": "retired_historical",
+      "reason": "Deprecated on Cerebras Shared Inference on 2026-08-17; remains available on Dedicated Inference."
+    },
+    {
+      "officialName": "llama-3.3-70b (Shared Retired)",
+      "callId": "llama-3.3-70b",
+      "modelRef": "model:meta/llama-3-3-70b-instruct",
+      "status": "retired_historical",
+      "reason": "Deprecated on Cerebras Shared Inference on 2026-02-16 with migration guidance to gpt-oss-120b."
+    },
+    {
+      "officialName": "llama-4-scout-17b-16e-instruct (Shared Retired)",
+      "callId": "llama-4-scout-17b-16e-instruct",
+      "modelRef": "model:meta/llama-4-scout",
+      "status": "retired_historical",
+      "reason": "Deprecated on Cerebras Shared Inference on 2025-11-03."
+    },
+    {
+      "officialName": "llama-4-maverick-17b-128e-instruct (Shared Retired)",
+      "callId": "llama-4-maverick-17b-128e-instruct",
+      "modelRef": "model:meta/llama-4-maverick",
+      "status": "retired_historical",
+      "reason": "Deprecated on Cerebras Shared Inference on 2025-10-15."
+    },
+    {
+      "officialName": "Dedicated Inference Supported Open-Weight Architectures",
+      "status": "excluded",
+      "reason": "Enterprise Dedicated Inference deployments use customer-assigned private endpoint IDs rather than fixed public API callIds; contracted via enterprise sales."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "cerebras-gpt-oss-120b (Shared PayGo USD)",
+      "serviceRef": "service:cerebras/cerebras-inference/shared",
+      "tariffOffer": "cerebras-gpt-oss-120b",
+      "status": "covered"
+    },
+    {
+      "unit": "Cerebras Dedicated Inference (Enterprise)",
+      "serviceRef": "service:cerebras/cerebras-inference/dedicated",
+      "status": "inquiry_only",
+      "reason": "Dedicated Inference capacity and SLA tiers are priced offline by enterprise sales agreement."
+    }
+  ],
+  "pendingItems": [
+    {
+      "kind": "model",
+      "subject": "Shared catalog models qwen-3.8-27b and inkling-2-small",
+      "reason": "Canonical upstream model records are outside the cerebras/** namespace lock and await upstream publisher onboarding.",
+      "source": "source:cerebras/docs-models"
+    }
+  ]
+}

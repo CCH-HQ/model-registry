@@ -1,0 +1,57 @@
+{
+  "offer": "fireworks-qwen3p8-max",
+  "service": "service:fireworks/fireworks-api/serverless",
+  "target": "model:alibaba/qwen3.8-max",
+  "seller": "org:fireworks/fireworks",
+  "billingEntity": "org:fireworks/fireworks",
+  "callIds": [
+    "accounts/fireworks/models/qwen3p8-max"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fireworks/docs-serverless-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2.00",
+        "cache_read": "0.25",
+        "output": "6.00"
+      },
+      "notes": "Global serverless Qwen 3.8 Max with Standard and Priority modes; Spot not listed.",
+      "rules": {
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "3.00",
+            "cache_read": "0.375",
+            "output": "9.00"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "service_tier",
+            "op": "eq",
+            "value": "priority"
+          },
+          "source": "source:fireworks/docs-serverless-pricing",
+          "note": "Priority serverless tier (service_tier='priority') prioritized above Standard traffic during peak load."
+        }
+      }
+    }
+  }
+}

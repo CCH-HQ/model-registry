@@ -1,0 +1,80 @@
+{
+  "offer": "fireworks-qwen4-max",
+  "service": "service:fireworks/fireworks-api/serverless",
+  "target": "model:alibaba/qwen4-max",
+  "seller": "org:fireworks/fireworks",
+  "billingEntity": "org:fireworks/fireworks",
+  "callIds": [
+    "accounts/fireworks/models/qwen4-max"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fireworks/docs-serverless-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.50",
+        "cache_read": "0.075",
+        "output": "4.50"
+      },
+      "notes": "Global serverless Qwen 4 Max with Standard, Priority, and Spot modes.",
+      "rules": {
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "1.875",
+            "cache_read": "0.09375",
+            "output": "5.625"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "service_tier",
+            "op": "eq",
+            "value": "priority"
+          },
+          "source": "source:fireworks/docs-serverless-pricing",
+          "note": "Priority serverless tier (service_tier='priority') prioritized above Standard traffic during peak load."
+        },
+        "spot": {
+          "kind": "service_tier",
+          "tier": "spot",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "0.75",
+            "cache_read": "0.0375",
+            "output": "2.25"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "service_tier",
+            "op": "eq",
+            "value": "spot"
+          },
+          "source": "source:fireworks/docs-spot",
+          "note": "Spot serverless tier (service_tier='spot', 50% off Standard) for Tier 3+ and Enterprise accounts; best-effort with no availability guarantee."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Fireworks AI Serverless Inference (Global)",
+  "provider": "provider:fireworks/fireworks-api",
+  "seller": "org:fireworks/fireworks",
+  "operator": "org:fireworks/fireworks",
+  "billingEntity": "org:fireworks/fireworks",
+  "channel": {
+    "origin": "external",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "openai-compatible",
+    "openai-responses",
+    "anthropic-messages"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.fireworks.ai/inference/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Global serverless inference endpoint supporting OpenAI Chat Completions, Responses API, Embeddings, and Anthropic Messages compatibility with service_tier ('priority', 'spot') and dedicated Fast/Ultra-fast/Flex router model IDs."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "sources": [
+    "source:fireworks/docs-serverless-overview",
+    "source:fireworks/docs-serverless-pricing",
+    "source:fireworks/docs-serverless-modes",
+    "source:fireworks/docs-spot",
+    "source:fireworks/docs-prompt-caching",
+    "source:fireworks/docs-openai",
+    "source:fireworks/docs-anthropic",
+    "source:fireworks/docs-rate-limits",
+    "source:fireworks/docs-embeddings",
+    "source:fireworks/docs-data-security"
+  ],
+  "notes": "Auth: Bearer FIREWORKS_API_KEY. USD pay-as-you-go tax-exclusive billing per 1M input, cached input, and output tokens. Priority (service_tier='priority') and Spot (service_tier='spot', 50% off for Tier 3+ and Enterprise accounts) apply where published; Fast, Ultra-fast, and Flex modes are addressed via explicit accounts/fireworks/routers/* IDs."
+}

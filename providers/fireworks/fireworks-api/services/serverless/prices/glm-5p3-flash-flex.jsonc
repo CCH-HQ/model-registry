@@ -1,0 +1,57 @@
+{
+  "offer": "fireworks-glm-5p3-flash-flex",
+  "service": "service:fireworks/fireworks-api/serverless",
+  "target": "model:zhipu/glm-5.3-flash",
+  "seller": "org:fireworks/fireworks",
+  "billingEntity": "org:fireworks/fireworks",
+  "callIds": [
+    "accounts/fireworks/routers/glm-5p3-flash-flex"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fireworks/docs-serverless-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.075",
+        "cache_read": "0.015",
+        "output": "0.25"
+      },
+      "notes": "Flex serverless router (50% of Standard) for GLM 5.3 Flash with Spot support; Priority not available.",
+      "rules": {
+        "spot": {
+          "kind": "service_tier",
+          "tier": "spot",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "0.0375",
+            "cache_read": "0.0075",
+            "output": "0.125"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "service_tier",
+            "op": "eq",
+            "value": "spot"
+          },
+          "source": "source:fireworks/docs-spot",
+          "note": "Spot serverless tier (service_tier='spot', 50% off Standard) for Tier 3+ and Enterprise accounts; best-effort with no availability guarantee."
+        }
+      }
+    }
+  }
+}

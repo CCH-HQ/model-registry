@@ -1,0 +1,37 @@
+{
+  "name": "Cerebras Shared Inference API",
+  "provider": "provider:cerebras/cerebras-inference",
+  "seller": "org:cerebras/cerebras",
+  "operator": "org:cerebras/cerebras",
+  "billingEntity": "org:cerebras/cerebras",
+  "channel": {
+    "origin": "external",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "openai-compatible"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.cerebras.ai/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Shared Inference OpenAI-compatible base URL serving Free (evaluation) and PayGo developer tiers."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "sources": [
+    "source:cerebras/pricing",
+    "source:cerebras/docs-models",
+    "source:cerebras/docs-openai",
+    "source:cerebras/docs-rate-limits",
+    "source:cerebras/docs-prompt-caching",
+    "source:cerebras/docs-deprecation"
+  ],
+  "notes": "Auth: Bearer CEREBRAS_API_KEY. USD PayGo tax-exclusive per-1M-token billing (Free evaluation tier has reduced context/output caps). Automatic ZDR prompt caching (128-token blocks, 5-minute guaranteed TTL up to 1 hour) reduces TTFT with no separately published discounted cache-read rate."
+}

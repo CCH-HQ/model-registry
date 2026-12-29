@@ -1,0 +1,36 @@
+{
+  "name": "Fireworks AI US-Only Serverless",
+  "provider": "provider:fireworks/fireworks-api",
+  "seller": "org:fireworks/fireworks",
+  "operator": "org:fireworks/fireworks",
+  "billingEntity": "org:fireworks/fireworks",
+  "channel": {
+    "origin": "external",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "openai-compatible",
+    "anthropic-messages"
+  ],
+  "endpoints": [
+    {
+      "url": "https://us.api.fireworks.ai/inference/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "us",
+      "processingScope": "us",
+      "notes": "US-only data-residency serverless endpoint accepting explicit accounts/fireworks/routers/*-us IDs (and auto-routing standard model IDs for Chat Completions, Completions, and Anthropic Messages)."
+    }
+  ],
+  "accessRegion": "us",
+  "processingScope": "us",
+  "sources": [
+    "source:fireworks/docs-us-only",
+    "source:fireworks/docs-serverless-pricing",
+    "source:fireworks/docs-serverless-modes",
+    "source:fireworks/docs-data-security"
+  ],
+  "notes": "Auth: Bearer FIREWORKS_API_KEY. USD pay-as-you-go tax-exclusive US-only serverless inference priced at 1.5x standard rates (1.25x for Kimi K3.1 Pro US and DeepSeek V4.1 Flash 1214 US) with published Priority and Spot tiers."
+}
