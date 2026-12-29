@@ -1,0 +1,126 @@
+{
+  "changeId": "chg-venice-private-grok-imagine-image-0001",
+  "subject": "service:venice/venice/private#prices/grok-imagine-image",
+  "subjectPath": "providers/venice/venice/services/private/prices/grok-imagine-image.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of venice-private-grok-imagine-image tariff from verified official primary pricing sources.",
+  "sources": [
+    "source:venice/models-api",
+    "source:venice/pricing",
+    "source:venice/privacy"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:venice/venice"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "grok-imagine-image"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "venice-private-grok-imagine-image"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:venice/models-api",
+          "sources": [
+            "source:venice/models-api",
+            "source:venice/pricing",
+            "source:venice/privacy"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_image",
+          "pricingStatus": "public",
+          "charges": {
+            "image_output": "0.03"
+          },
+          "notes": "Venice AI Private (ZDR) binding for grok-imagine-image (image). Parallel VVV-staked DIEM daily allowance applies at the same USD rates. Resolution tiers: 1K=$0.03, 2K=$0.04. Optional upscale add-on: 2x=$0.02, 4x=$0.08.",
+          "rateTables": {
+            "by_resolution": {
+              "1K": "0.03",
+              "2K": "0.04"
+            },
+            "upscale_addon": {
+              "2x": "0.02",
+              "4x": "0.08"
+            }
+          },
+          "rules": {
+            "res-2k": {
+              "kind": "service_tier",
+              "tier": "2k",
+              "effect": "absolute_replace",
+              "affects": [
+                "image_output"
+              ],
+              "charges": {
+                "image_output": "0.04"
+              },
+              "source": "source:venice/models-api",
+              "note": "2K image resolution billed at $0.04 per image."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:venice/venice"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:venice/venice/private"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:xai/grok-imagine-image"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_image"
+    }
+  ]
+}

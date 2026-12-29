@@ -1,0 +1,48 @@
+{
+  "name": "Venice AI Anonymized Proxy (Upstream Relay)",
+  "provider": "provider:venice/venice",
+  "seller": "org:venice/venice",
+  "operator": "org:venice/venice",
+  "billingEntity": "org:venice/venice",
+  "channel": {
+    "origin": "external",
+    "sale": "resale",
+    "operation": "upstream",
+    "routing": "relay",
+    "authorization": "unverified"
+  },
+  "protocols": [
+    "openai-compatible",
+    "venice-native-rest"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.venice.ai/api/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "OpenAI-compatible base URL routing anonymized requests to third-party frontier labs and cloud providers."
+    },
+    {
+      "url": "https://api.venice.ai/api/v1/image/generate",
+      "protocol": "venice-native-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Venice native image generation endpoint for anonymized upstream image providers."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:venice/pricing",
+    "source:venice/models-api",
+    "source:venice/privacy",
+    "source:venice/vvv-diem",
+    "source:venice/deprecations",
+    "source:venice/video-quote"
+  ],
+  "notes": "Venice anonymized proxy tier (privacy='anonymized' in live catalog): strips user identity before forwarding to upstream frontier labs (OpenAI, Anthropic, Google, xAI, Alibaba, BFL, etc.). Video endpoints quote dynamically via POST /api/v1/video/quote."
+}

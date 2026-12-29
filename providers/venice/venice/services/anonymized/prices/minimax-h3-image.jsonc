@@ -1,0 +1,88 @@
+{
+  "offer": "venice-anonymized-minimax-h3-image",
+  "service": "service:venice/venice/anonymized",
+  "target": "model:minimax/minimax-h3-image",
+  "seller": "org:venice/venice",
+  "billingEntity": "org:venice/venice",
+  "callIds": [
+    "minimax-h3-image"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_image",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:venice/models-api",
+      "sources": [
+        "source:venice/models-api",
+        "source:venice/pricing",
+        "source:venice/privacy"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_image",
+      "pricingStatus": "public",
+      "charges": {
+        "image_output": "0.04"
+      },
+      "notes": "Venice AI Anonymized Proxy binding for minimax-h3-image (image). Parallel VVV-staked DIEM daily allowance applies at the same USD rates. Resolution tiers: 1K=$0.04, 2K=$0.04, 4K=$0.1. Optional upscale add-on: 2x=$0.02, 4x=$0.08.",
+      "rateTables": {
+        "by_resolution": {
+          "1K": "0.04",
+          "2K": "0.04",
+          "4K": "0.1"
+        },
+        "upscale_addon": {
+          "2x": "0.02",
+          "4x": "0.08"
+        }
+      },
+      "rules": {
+        "res-2k": {
+          "kind": "service_tier",
+          "tier": "2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.04"
+          },
+          "source": "source:venice/models-api",
+          "note": "2K image resolution billed at $0.04 per image."
+        },
+        "res-4k": {
+          "kind": "service_tier",
+          "tier": "4k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.1"
+          },
+          "source": "source:venice/models-api",
+          "note": "4K image resolution billed at $0.1 per image."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-2k",
+            "res-4k"
+          ],
+          "charges": [
+            "image_output"
+          ],
+          "source": "source:venice/models-api",
+          "note": "Each image generation request selects a single resolution and quality tier."
+        }
+      ]
+    }
+  }
+}

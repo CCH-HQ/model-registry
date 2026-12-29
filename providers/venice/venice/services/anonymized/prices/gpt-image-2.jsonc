@@ -1,0 +1,225 @@
+{
+  "offer": "venice-anonymized-gpt-image-2",
+  "service": "service:venice/venice/anonymized",
+  "target": "model:openai/gpt-image-2",
+  "seller": "org:venice/venice",
+  "billingEntity": "org:venice/venice",
+  "callIds": [
+    "gpt-image-2"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_image",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:venice/models-api",
+      "sources": [
+        "source:venice/models-api",
+        "source:venice/pricing",
+        "source:venice/privacy"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_image",
+      "pricingStatus": "public",
+      "charges": {
+        "image_output": "0.27"
+      },
+      "notes": "Venice AI Anonymized Proxy binding for gpt-image-2 (image). Parallel VVV-staked DIEM daily allowance applies at the same USD rates. Resolution tiers: 1K=$0.27, 2K=$0.51, 4K=$0.84. Quality tiers: 1K (high=$0.26, low=$0.02, medium=$0.07); 2K (high=$0.5, low=$0.03, medium=$0.13); 4K (high=$0.83, low=$0.05, medium=$0.21). Optional upscale add-on: 2x=$0.02, 4x=$0.08.",
+      "rateTables": {
+        "by_resolution": {
+          "1K": "0.27",
+          "2K": "0.51",
+          "4K": "0.84"
+        },
+        "by_quality": {
+          "1K_high": "0.26",
+          "1K_low": "0.02",
+          "1K_medium": "0.07",
+          "2K_high": "0.5",
+          "2K_low": "0.03",
+          "2K_medium": "0.13",
+          "4K_high": "0.83",
+          "4K_low": "0.05",
+          "4K_medium": "0.21"
+        },
+        "upscale_addon": {
+          "2x": "0.02",
+          "4x": "0.08"
+        }
+      },
+      "rules": {
+        "res-2k": {
+          "kind": "service_tier",
+          "tier": "2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.51"
+          },
+          "source": "source:venice/models-api",
+          "note": "2K image resolution billed at $0.51 per image."
+        },
+        "res-4k": {
+          "kind": "service_tier",
+          "tier": "4k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.84"
+          },
+          "source": "source:venice/models-api",
+          "note": "4K image resolution billed at $0.84 per image."
+        },
+        "qual-1k-high": {
+          "kind": "service_tier",
+          "tier": "1k_high",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.26"
+          },
+          "source": "source:venice/models-api",
+          "note": "1K resolution at high quality billed at $0.26 per image."
+        },
+        "qual-1k-low": {
+          "kind": "service_tier",
+          "tier": "1k_low",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.02"
+          },
+          "source": "source:venice/models-api",
+          "note": "1K resolution at low quality billed at $0.02 per image."
+        },
+        "qual-1k-medium": {
+          "kind": "service_tier",
+          "tier": "1k_medium",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.07"
+          },
+          "source": "source:venice/models-api",
+          "note": "1K resolution at medium quality billed at $0.07 per image."
+        },
+        "qual-2k-high": {
+          "kind": "service_tier",
+          "tier": "2k_high",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.5"
+          },
+          "source": "source:venice/models-api",
+          "note": "2K resolution at high quality billed at $0.5 per image."
+        },
+        "qual-2k-low": {
+          "kind": "service_tier",
+          "tier": "2k_low",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.03"
+          },
+          "source": "source:venice/models-api",
+          "note": "2K resolution at low quality billed at $0.03 per image."
+        },
+        "qual-2k-medium": {
+          "kind": "service_tier",
+          "tier": "2k_medium",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.13"
+          },
+          "source": "source:venice/models-api",
+          "note": "2K resolution at medium quality billed at $0.13 per image."
+        },
+        "qual-4k-high": {
+          "kind": "service_tier",
+          "tier": "4k_high",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.83"
+          },
+          "source": "source:venice/models-api",
+          "note": "4K resolution at high quality billed at $0.83 per image."
+        },
+        "qual-4k-low": {
+          "kind": "service_tier",
+          "tier": "4k_low",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.05"
+          },
+          "source": "source:venice/models-api",
+          "note": "4K resolution at low quality billed at $0.05 per image."
+        },
+        "qual-4k-medium": {
+          "kind": "service_tier",
+          "tier": "4k_medium",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.21"
+          },
+          "source": "source:venice/models-api",
+          "note": "4K resolution at medium quality billed at $0.21 per image."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-2k",
+            "res-4k",
+            "qual-1k-high",
+            "qual-1k-low",
+            "qual-1k-medium",
+            "qual-2k-high",
+            "qual-2k-low",
+            "qual-2k-medium",
+            "qual-4k-high",
+            "qual-4k-low",
+            "qual-4k-medium"
+          ],
+          "charges": [
+            "image_output"
+          ],
+          "source": "source:venice/models-api",
+          "note": "Each image generation request selects a single resolution and quality tier."
+        }
+      ]
+    }
+  }
+}

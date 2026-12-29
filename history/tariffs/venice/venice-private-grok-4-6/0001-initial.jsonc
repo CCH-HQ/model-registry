@@ -1,0 +1,135 @@
+{
+  "changeId": "chg-venice-private-grok-4-6-0001",
+  "subject": "service:venice/venice/private#prices/grok-4-6",
+  "subjectPath": "providers/venice/venice/services/private/prices/grok-4-6.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of venice-private-grok-4-6 tariff from verified official primary pricing sources.",
+  "sources": [
+    "source:venice/pricing",
+    "source:venice/models-api",
+    "source:venice/privacy"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:venice/venice"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "grok-4-6"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "venice-private-grok-4-6"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:venice/pricing",
+          "sources": [
+            "source:venice/models-api",
+            "source:venice/pricing",
+            "source:venice/privacy"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "2.27",
+            "output": "6.8",
+            "cache_read": "0.57"
+          },
+          "notes": "Venice AI Private (ZDR) binding for grok-4-6 (text). Parallel VVV-staked DIEM daily allowance applies at the same USD rates. Extended context above 200,000 input tokens bills at $4.53/$13.6 per 1M tokens.",
+          "rules": {
+            "extended-context": {
+              "kind": "volume",
+              "mode": "whole_request",
+              "basis": "input_tokens",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "bands": {
+                "standard": {
+                  "lte": 200000,
+                  "charges": {
+                    "input": "2.27",
+                    "output": "6.8",
+                    "cache_read": "0.57"
+                  }
+                },
+                "extended": {
+                  "gt": 200000,
+                  "charges": {
+                    "input": "4.53",
+                    "output": "13.6",
+                    "cache_read": "1.13"
+                  }
+                }
+              },
+              "source": "source:venice/models-api",
+              "note": "Requests exceeding 200,000 input tokens bill at extended-context rates ($4.53/$13.6 per 1M tokens)."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:venice/venice"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:venice/venice/private"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:xai/grok-4.6"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

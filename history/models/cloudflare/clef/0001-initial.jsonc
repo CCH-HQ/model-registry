@@ -1,0 +1,206 @@
+{
+  "changeId": "chg-cloudflare-clef-0001",
+  "subject": "model:cloudflare/clef",
+  "subjectPath": "models/cloudflare/clef/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Cloudflare first-party model Cloudflare Clef verified from Cloudflare Workers AI docs and Hugging Face.",
+  "sources": [
+    "source:cloudflare/blog-clef",
+    "source:cloudflare/cf-clef",
+    "source:cloudflare/hf-clef",
+    "source:cloudflare/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense-decision-transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/Cloudflare/clef",
+        "modelCardUrl": "https://huggingface.co/Cloudflare/clef",
+        "parameters": {
+          "total": {
+            "raw": "27B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Cloudflare Clef 是 Cloudflare 面向高精度结构化决策与多模态审核发布的第一代主力开放权重决策模型，权重按 Apache-2.0 协议开放，参数规模约 27B（基于 qwen3_5 稠密架构）。模型支持 65,536 上下文窗口，可接收文本、JSON、图像与视频输入，通过单次前向推理直接产出离散标签、校准概率或分级评分。适用于复杂规则审核、多模态合规核验、工单分拣与智能体决策路由，并在 Workers AI 上运行于零数据留存（ZDR）边缘推理环境。",
+        "en": "Cloudflare Clef is Cloudflare's flagship first-generation open-weight decision model in the Clef family, released under the Apache-2.0 license with roughly 27B parameters on a dense qwen3_5 architecture. Supporting a 65,536-token context window over text, JSON, image, and video inputs, it evaluates bounded decision tasks in a single forward pass to output calibrated probabilities, discrete labels, or scale scores. Target workloads cover complex policy moderation, multimodal compliance verification, document classification, and agentic workflow routing. On Workers AI it executes with zero data retention and input-only token metering."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:313cd96e2b8cc7634fc2c7d80fac1195e4f2304af2dc31879c67469fb82d9285",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:313cd96e2b8cc7634fc2c7d80fac1195e4f2304af2dc31879c67469fb82d9285",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://developers.cloudflare.com/workers-ai/models/clef/index.md"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:cloudflare/clef"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "structured_output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 65536
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "structured-data"
+        ],
+        "inputFormats": [
+          "json"
+        ],
+        "outputFormats": [
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Cloudflare Clef"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Open-weight Apache-2.0 27B multimodal decision model (Cloudflare/clef, 65,536 context). Official Cloudflare blog launch on 2026-10-01 (earlier Hugging Face upload on 2026-09-30). Accepts text, JSON, images, or video per model card and Workers AI docs. Input-only token billing on Workers AI."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights",
+        "multimodal"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:cloudflare/cloudflare"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-01",
+        "source": "source:cloudflare/blog-clef",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-10-01"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:cloudflare/blog-clef",
+        "source:cloudflare/cf-clef",
+        "source:cloudflare/hf-clef",
+        "source:cloudflare/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "clef",
+        "decision",
+        "vision",
+        "video",
+        "27b",
+        "classification",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "classification",
+        "moderation"
+      ]
+    }
+  ]
+}

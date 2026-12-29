@@ -1,0 +1,83 @@
+{
+  "offer": "ppio-serverless-qwen3-vl-plus",
+  "service": "service:ppio/ppio/serverless",
+  "target": "model:alibaba/qwen3-vl-plus",
+  "seller": "org:ppio/ppio",
+  "billingEntity": "org:ppio/ppio",
+  "callIds": [
+    "qwen/qwen3-vl-plus"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_inclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:ppio/models-api",
+      "sources": [
+        "source:ppio/models-api",
+        "source:ppio/pricing",
+        "source:ppio/docs-prompt-cache"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.008",
+        "output": "10.038",
+        "cache_read": "0.098",
+        "cache_write": "1.26"
+      },
+      "notes": "PPIO serverless qwen/qwen3-vl-plus priced natively in CNY per 1M tokens (tax_inclusive) per api.ppio.com/v3/openai/models. Context-tiered native CNY pricing (3 bands) verified from api.ppio.com/v3/openai/models.",
+      "rules": {
+        "context-tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "bands": {
+            "band-1-32k": {
+              "lte": 32000,
+              "charges": {
+                "input": "1.008",
+                "output": "10.038",
+                "cache_read": "0.098",
+                "cache_write": "1.26"
+              }
+            },
+            "band-2-128k": {
+              "gt": 32000,
+              "lte": 128000,
+              "charges": {
+                "input": "1.512",
+                "output": "15.057",
+                "cache_read": "0.154",
+                "cache_write": "1.89"
+              }
+            },
+            "band-3-256k": {
+              "gt": 128000,
+              "charges": {
+                "input": "3.017",
+                "output": "30.107",
+                "cache_read": "0.301",
+                "cache_write": "3.773"
+              }
+            }
+          },
+          "source": "source:ppio/models-api",
+          "note": "Context-window native CNY tiered pricing (3 bands) verified from api.ppio.com/v3/openai/models."
+        }
+      }
+    }
+  }
+}

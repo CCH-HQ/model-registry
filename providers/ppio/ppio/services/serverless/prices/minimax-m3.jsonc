@@ -1,0 +1,69 @@
+{
+  "offer": "ppio-serverless-minimax-m3",
+  "service": "service:ppio/ppio/serverless",
+  "target": "model:minimax/minimax-m3",
+  "seller": "org:ppio/ppio",
+  "billingEntity": "org:ppio/ppio",
+  "callIds": [
+    "minimax/minimax-m3"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_inclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:ppio/models-api",
+      "sources": [
+        "source:ppio/models-api",
+        "source:ppio/pricing",
+        "source:ppio/docs-prompt-cache"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2.1",
+        "output": "8.4",
+        "cache_read": "0.42"
+      },
+      "notes": "PPIO serverless minimax/minimax-m3 priced natively in CNY per 1M tokens (tax_inclusive) per api.ppio.com/v3/openai/models. Context-tiered native CNY pricing (2 bands) verified from api.ppio.com/v3/openai/models.",
+      "rules": {
+        "context-tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "bands": {
+            "band-1-524k": {
+              "lte": 524288,
+              "charges": {
+                "input": "2.1",
+                "output": "8.4",
+                "cache_read": "0.42"
+              }
+            },
+            "band-2-1000k": {
+              "gt": 524288,
+              "charges": {
+                "input": "4.2",
+                "output": "16.8",
+                "cache_read": "0.84"
+              }
+            }
+          },
+          "source": "source:ppio/models-api",
+          "note": "Context-window native CNY tiered pricing (2 bands) verified from api.ppio.com/v3/openai/models."
+        }
+      }
+    }
+  }
+}

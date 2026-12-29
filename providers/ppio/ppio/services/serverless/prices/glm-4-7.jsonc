@@ -1,0 +1,99 @@
+{
+  "offer": "ppio-serverless-glm-4-7",
+  "service": "service:ppio/ppio/serverless",
+  "target": "model:zhipu/glm-4.7",
+  "seller": "org:ppio/ppio",
+  "billingEntity": "org:ppio/ppio",
+  "callIds": [
+    "zai-org/glm-4.7"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_inclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:ppio/models-api",
+      "sources": [
+        "source:ppio/models-api",
+        "source:ppio/pricing",
+        "source:ppio/docs-prompt-cache"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2",
+        "output": "8",
+        "cache_read": "0.4"
+      },
+      "notes": "PPIO serverless zai-org/glm-4.7 priced natively in CNY per 1M tokens (tax_inclusive) per api.ppio.com/v3/openai/models. Native CNY 2D context×output tiers verified from api.ppio.com/v3/openai/models: <=32K & <=200 out = ¥2/¥8/¥0.4; <=32K & >200 out = ¥3/¥14/¥0.6; >32K = ¥4/¥16/¥0.8.",
+      "rateTables": {
+        "glm_4_7_2d_matrix": {
+          "in_le_32k_out_le_200_input": "2",
+          "in_le_32k_out_le_200_output": "8",
+          "in_le_32k_out_le_200_cache_read": "0.4",
+          "in_le_32k_out_gt_200_input": "3",
+          "in_le_32k_out_gt_200_output": "14",
+          "in_le_32k_out_gt_200_cache_read": "0.6",
+          "in_gt_32k_input": "4",
+          "in_gt_32k_output": "16",
+          "in_gt_32k_cache_read": "0.8"
+        }
+      },
+      "rules": {
+        "context-tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "bands": {
+            "le-32k": {
+              "lte": 32000,
+              "charges": {
+                "input": "2",
+                "output": "8",
+                "cache_read": "0.4"
+              }
+            },
+            "gt-32k": {
+              "gt": 32000,
+              "charges": {
+                "input": "4",
+                "output": "16",
+                "cache_read": "0.8"
+              }
+            }
+          },
+          "source": "source:ppio/models-api",
+          "note": "Native CNY context-window bands for zai-org/glm-4.7 (<=32K short-output base vs >32K tier)."
+        },
+        "short-ctx-long-output": {
+          "kind": "service_tier",
+          "tier": "output_gt_200",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "charges": {
+            "input": "3",
+            "output": "14",
+            "cache_read": "0.6"
+          },
+          "source": "source:ppio/models-api",
+          "note": "Within <=32K input context, when completion tokens exceed 200, rates shift to ¥3.00 input / ¥14.00 output / ¥0.60 cached read per 1M tokens."
+        }
+      }
+    }
+  }
+}

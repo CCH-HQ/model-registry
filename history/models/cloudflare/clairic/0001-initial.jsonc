@@ -1,0 +1,200 @@
+{
+  "changeId": "chg-cloudflare-clairic-0001",
+  "subject": "model:cloudflare/clairic",
+  "subjectPath": "models/cloudflare/clairic/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Cloudflare first-party model Cloudflare Clairic verified from Cloudflare Workers AI docs and Hugging Face.",
+  "sources": [
+    "source:cloudflare/blog-open-clairic",
+    "source:cloudflare/cf-clairic",
+    "source:cloudflare/hf-clairic",
+    "source:cloudflare/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense-system-one-transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/Cloudflare/clairic",
+        "modelCardUrl": "https://huggingface.co/Cloudflare/clairic"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Cloudflare Clairic 是 Cloudflare 发布的 System One 结构化提取与快速研判正式版开放权重模型，权重按 Apache-2.0 协议开放，基于 qwen3_5 架构并支持 65,536 上下文窗口。模型可输入文本、图像与 PDF 文档页面，面向结构化字段抽取、多维属性评估与事件预测概率估计等任务，在无需长链式生成的单步机制下输出结构化 JSON 结果。在 Workers AI 上以零数据留存（ZDR）和纯输入 Token 计量方式运行，适合高确定性自动化解析流水线。",
+        "en": "Cloudflare Clairic is Cloudflare's generally available open-weight System One model for rapid judgment and typed structured extraction, released under the Apache-2.0 license on a qwen3_5 architecture with a 65,536-token context window. Accepting text, image, and PDF page inputs, it handles structured field extraction, multi-criteria evaluation, and forecasting probability estimation without multi-step chain-of-thought generation. Built for deterministic parsing and automated assessment pipelines, Clairic executes on Cloudflare Workers AI with zero data retention, OpenAI-compatible interfaces, and input-only token metering."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:b53000a3d630e57e0d40cdef1a41420ede1806d40bb3b736c177f8059716a2b9",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:b53000a3d630e57e0d40cdef1a41420ede1806d40bb3b736c177f8059716a2b9",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://developers.cloudflare.com/workers-ai/models/clairic/index.md"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:cloudflare/clairic"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "structured_output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 65536
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "structured-data"
+        ],
+        "inputFormats": [
+          "json",
+          "pdf"
+        ],
+        "outputFormats": [
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Cloudflare Clairic"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Open-weight Apache-2.0 System One extraction & forecasting model (Cloudflare/clairic, 65,536 context, up to 32 images and PDF pages combined on Workers AI). Official blog announcement (blog.cloudflare.com/open-clairic/, 2026-11-18) explicitly graduates Clairic from preview to GA alongside open weights (earlier Hugging Face repo created 2026-10-16; Workers AI model doc still contains stale 'in preview' copy). Input-only token billing on Workers AI."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights",
+        "multimodal"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:cloudflare/cloudflare"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-18",
+        "source": "source:cloudflare/blog-open-clairic",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-11-18"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:cloudflare/blog-open-clairic",
+        "source:cloudflare/cf-clairic",
+        "source:cloudflare/hf-clairic",
+        "source:cloudflare/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "clairic",
+        "system-one",
+        "extraction",
+        "decision",
+        "vision",
+        "pdf",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "classification",
+        "structured-extraction"
+      ]
+    }
+  ]
+}

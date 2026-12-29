@@ -1,0 +1,51 @@
+{
+  "name": "PPIO Model API (Serverless CNY)",
+  "provider": "provider:ppio/ppio",
+  "seller": "org:ppio/ppio",
+  "operator": "org:ppio/ppio",
+  "billingEntity": "org:ppio/ppio",
+  "channel": {
+    "origin": "external",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "openai-compatible",
+    "openai-responses",
+    "anthropic-messages"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.ppio.com/openai/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "cn",
+      "processingScope": "cn",
+      "notes": "OpenAI-compatible Chat Completions, Completions, and Responses API endpoint base URL."
+    },
+    {
+      "url": "https://api.ppio.com/anthropic/v1/messages",
+      "protocol": "anthropic-messages",
+      "accessRegion": "cn",
+      "processingScope": "cn",
+      "notes": "Anthropic Messages API compatible endpoint."
+    }
+  ],
+  "accessRegion": "cn",
+  "processingScope": "cn",
+  "markets": [
+    "cn"
+  ],
+  "sources": [
+    "source:ppio/pricing",
+    "source:ppio/models-api",
+    "source:ppio/docs-llm-api",
+    "source:ppio/docs-anthropic",
+    "source:ppio/docs-prompt-cache",
+    "source:ppio/docs-billing",
+    "source:ppio/docs-rate-limits",
+    "source:ppio/docs-responses"
+  ],
+  "notes": "All live pricing figures on api.ppio.com/v3/openai/models and ppio.com/pricing are denominated natively in CNY (RMB) per 1M tokens (tax_inclusive in mainland China). Platform migrated from ppinfra.com to ppio.com."
+}

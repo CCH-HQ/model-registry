@@ -1,0 +1,47 @@
+{
+  "name": "Venice AI Private Inference (ZDR / TEE / E2EE)",
+  "provider": "provider:venice/venice",
+  "seller": "org:venice/venice",
+  "operator": "org:venice/venice",
+  "billingEntity": "org:venice/venice",
+  "channel": {
+    "origin": "external",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "openai-compatible",
+    "venice-native-rest"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.venice.ai/api/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "OpenAI-compatible Chat Completions, Embeddings, and Audio Speech base URL (Bearer API key or x402 USDC)."
+    },
+    {
+      "url": "https://api.venice.ai/api/v1/image/generate",
+      "protocol": "venice-native-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Venice native private image generation endpoint."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:venice/pricing",
+    "source:venice/models-api",
+    "source:venice/privacy",
+    "source:venice/vvv-diem",
+    "source:venice/docs-models"
+  ],
+  "notes": "Venice private inference tier (privacy='private' in live catalog, including Private ZDR, TEE, and e2ee-* end-to-end encrypted models). Parallel DIEM daily allowances (1 DIEM = $1/day from staked VVV) settle against the same USD rates."
+}

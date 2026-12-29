@@ -1,0 +1,200 @@
+{
+  "changeId": "chg-cloudflare-clef-2-0001",
+  "subject": "model:cloudflare/clef-2",
+  "subjectPath": "models/cloudflare/clef-2/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Cloudflare first-party model Cloudflare Clef 2 verified from Cloudflare Workers AI docs and Hugging Face.",
+  "sources": [
+    "source:cloudflare/changelog-clef-2",
+    "source:cloudflare/cf-clef-2",
+    "source:cloudflare/hf-clef-2",
+    "source:cloudflare/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe-decision-transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/Cloudflare/clef-2",
+        "modelCardUrl": "https://huggingface.co/Cloudflare/clef-2"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Cloudflare Clef 2 是 Cloudflare 在 Clef 决策模型家族发布的第二代多模态专用开放权重模型，以 Apache-2.0 协议公开发布权重，基于混合专家架构（qwen4_moe）构建。模型支持 65,536 上下文窗口，可接收文本、JSON、图像与视频输入，并通过单次前向计算直接返回离散选项、布尔概率或量表分值。核心适用于智能体路由、内容安全审核、多模态工单分类与检索相关性判定，并在 Workers AI 平台默认提供零数据留存（ZDR）与 OpenAI 兼容调用。",
+        "en": "Cloudflare Clef 2 is Cloudflare's second-generation open-weight multimodal decision model in the Clef family, distributed under the Apache-2.0 license on a mixture-of-experts architecture (qwen4_moe). It supports a 65,536-token context window accepting text, JSON, image, and video inputs, resolving bounded judgment queries in a single forward pass to return explicit choices, probabilities, or rubric scores. Primary use cases include agentic tool routing, multimodal content moderation, document triage, and retrieval relevance scoring. On Cloudflare Workers AI it runs with zero data retention and OpenAI-compatible structured inputs without generative output tokens."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0f8ed6d2661e6fb5ebe116d91b4ae19898cc0c65434c53bc4063365e5ac8b261",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0f8ed6d2661e6fb5ebe116d91b4ae19898cc0c65434c53bc4063365e5ac8b261",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://developers.cloudflare.com/workers-ai/models/clef-2/index.md"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:cloudflare/clef"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "structured_output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 65536
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "structured-data"
+        ],
+        "inputFormats": [
+          "json"
+        ],
+        "outputFormats": [
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Cloudflare Clef 2"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Open-weight Apache-2.0 decision model (Cloudflare/clef-2, qwen4_moe, 65,536 context). Official Workers AI changelog launch on 2026-12-11 (earlier Hugging Face repo upload on 2026-12-08). Open-weight model accepts text, JSON, images, or video (ships video_preprocessor_config.json); hosted Workers AI endpoint caps at 32 images. Input-only token billing on Workers AI."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights",
+        "multimodal"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:cloudflare/cloudflare"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-11",
+        "source": "source:cloudflare/changelog-clef-2",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-11"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:cloudflare/changelog-clef-2",
+        "source:cloudflare/cf-clef-2",
+        "source:cloudflare/hf-clef-2",
+        "source:cloudflare/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "clef",
+        "decision",
+        "vision",
+        "video",
+        "classification",
+        "moderation",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "classification",
+        "moderation"
+      ]
+    }
+  ]
+}

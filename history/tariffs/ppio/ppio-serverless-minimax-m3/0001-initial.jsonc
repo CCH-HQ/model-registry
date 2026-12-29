@@ -1,0 +1,135 @@
+{
+  "changeId": "chg-ppio-serverless-minimax-m3-0001",
+  "subject": "service:ppio/ppio/serverless#prices/minimax-m3",
+  "subjectPath": "providers/ppio/ppio/services/serverless/prices/minimax-m3.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of ppio-serverless-minimax-m3 tariff from verified official primary pricing sources.",
+  "sources": [
+    "source:ppio/models-api",
+    "source:ppio/pricing",
+    "source:ppio/docs-prompt-cache"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:ppio/ppio"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "minimax/minimax-m3"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "ppio-serverless-minimax-m3"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "CNY": {
+          "source": "source:ppio/models-api",
+          "sources": [
+            "source:ppio/models-api",
+            "source:ppio/pricing",
+            "source:ppio/docs-prompt-cache"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "2.1",
+            "output": "8.4",
+            "cache_read": "0.42"
+          },
+          "notes": "PPIO serverless minimax/minimax-m3 priced natively in CNY per 1M tokens (tax_inclusive) per api.ppio.com/v3/openai/models. Context-tiered native CNY pricing (2 bands) verified from api.ppio.com/v3/openai/models.",
+          "rules": {
+            "context-tiers": {
+              "kind": "volume",
+              "mode": "whole_request",
+              "basis": "input_tokens",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "bands": {
+                "band-1-524k": {
+                  "lte": 524288,
+                  "charges": {
+                    "input": "2.1",
+                    "output": "8.4",
+                    "cache_read": "0.42"
+                  }
+                },
+                "band-2-1000k": {
+                  "gt": 524288,
+                  "charges": {
+                    "input": "4.2",
+                    "output": "16.8",
+                    "cache_read": "0.84"
+                  }
+                }
+              },
+              "source": "source:ppio/models-api",
+              "note": "Context-window native CNY tiered pricing (2 bands) verified from api.ppio.com/v3/openai/models."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:ppio/ppio"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:ppio/ppio/serverless"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:minimax/minimax-m3"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_inclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

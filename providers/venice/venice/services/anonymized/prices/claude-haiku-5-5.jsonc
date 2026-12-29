@@ -1,0 +1,77 @@
+{
+  "offer": "venice-anonymized-claude-haiku-5-5",
+  "service": "service:venice/venice/anonymized",
+  "target": "model:anthropic/claude-haiku-5-5",
+  "seller": "org:venice/venice",
+  "billingEntity": "org:venice/venice",
+  "callIds": [
+    "claude-haiku-5-5"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:venice/models-api",
+      "sources": [
+        "source:venice/models-api",
+        "source:venice/pricing",
+        "source:venice/privacy"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.1",
+        "output": "0.5",
+        "cache_read": "0.01",
+        "cache_write": "0.125",
+        "cache_write_1h": "0.2"
+      },
+      "notes": "Venice AI Anonymized Proxy binding for claude-haiku-5-5 (text). Parallel VVV-staked DIEM daily allowance applies at the same USD rates. Extended context above 100,000 input tokens bills at $0.5/$2.5 per 1M tokens (cache_write_1h $1).",
+      "rules": {
+        "extended-context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write",
+            "cache_write_1h"
+          ],
+          "bands": {
+            "standard": {
+              "lte": 100000,
+              "charges": {
+                "input": "0.1",
+                "output": "0.5",
+                "cache_read": "0.01",
+                "cache_write": "0.125",
+                "cache_write_1h": "0.2"
+              }
+            },
+            "extended": {
+              "gt": 100000,
+              "charges": {
+                "input": "0.5",
+                "output": "2.5",
+                "cache_read": "0.05",
+                "cache_write": "0.625",
+                "cache_write_1h": "1"
+              }
+            }
+          },
+          "source": "source:venice/models-api",
+          "note": "Requests exceeding 100,000 input tokens bill at extended-context rates ($0.5/$2.5 per 1M tokens, cache_write_1h $1)."
+        }
+      }
+    }
+  }
+}

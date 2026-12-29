@@ -1,0 +1,69 @@
+{
+  "offer": "ppio-serverless-glm-5",
+  "service": "service:ppio/ppio/serverless",
+  "target": "model:zhipu/glm-5",
+  "seller": "org:ppio/ppio",
+  "billingEntity": "org:ppio/ppio",
+  "callIds": [
+    "zai-org/glm-5"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_inclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:ppio/models-api",
+      "sources": [
+        "source:ppio/models-api",
+        "source:ppio/pricing",
+        "source:ppio/docs-prompt-cache"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "4",
+        "output": "18",
+        "cache_read": "1"
+      },
+      "notes": "PPIO serverless zai-org/glm-5 priced natively in CNY per 1M tokens (tax_inclusive) per api.ppio.com/v3/openai/models. Context-tiered native CNY pricing (2 bands) verified from api.ppio.com/v3/openai/models.",
+      "rules": {
+        "context-tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "bands": {
+            "band-1-32k": {
+              "lte": 32000,
+              "charges": {
+                "input": "4",
+                "output": "18",
+                "cache_read": "1"
+              }
+            },
+            "band-2-205k": {
+              "gt": 32000,
+              "charges": {
+                "input": "6",
+                "output": "22",
+                "cache_read": "1.5"
+              }
+            }
+          },
+          "source": "source:ppio/models-api",
+          "note": "Context-window native CNY tiered pricing (2 bands) verified from api.ppio.com/v3/openai/models."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "name": "Cloudflare Clef Flash",
+  "family": "family:cloudflare/clef",
+  "publisher": "org:cloudflare/cloudflare",
+  "revision": "2026-10-01",
+  "tasks": [
+    "decision",
+    "classification",
+    "moderation"
+  ],
+  "positioning": [
+    "specialized",
+    "lightweight",
+    "fast",
+    "open-weights",
+    "multimodal"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-10-01",
+    "source": "source:cloudflare/blog-clef",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "dense-decision-transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/Cloudflare/clef-flash",
+    "modelCardUrl": "https://huggingface.co/Cloudflare/clef-flash",
+    "parameters": {
+      "total": {
+        "raw": "9B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 24576
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "structured-data"
+    ],
+    "inputFormats": [
+      "json"
+    ],
+    "outputFormats": [
+      "json"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "structured_output": true
+  },
+  "description": {
+    "zh-CN": "Cloudflare Clef Flash 是 Cloudflare 在 Clef 家族中面向低延迟、高吞吐判定场景发布的轻量级开放权重决策模型，权重采用 Apache-2.0 协议开源，参数规模约 9B（基于 qwen3_5 稠密架构）。模型支持 24,576 上下文窗口，可接收文本、JSON、图像与视频输入，通过单步前向计算输出结构化选择、二元概率或分值标签。适合实时网关路由、高频内容过滤、检索重排前置筛选与边缘分类任务，并在 Workers AI 提供零数据留存（ZDR）执行。",
+    "en": "Cloudflare Clef Flash is Cloudflare's lightweight, low-latency open-weight decision model in the Clef family, distributed under the Apache-2.0 license with approximately 9B parameters on a dense qwen3_5 architecture. It supports a 24,576-token context window over text, JSON, image, and video inputs and resolves classification, binary probability, or rubric scoring queries in a single forward pass. Tailored for high-throughput gateway routing, real-time content filtering, retrieval pre-screening, and edge triage, it runs on Workers AI with zero data retention and input-only token metering."
+  },
+  "docsUrl": "https://developers.cloudflare.com/workers-ai/models/clef-flash/index.md",
+  "tags": [
+    "clef",
+    "flash",
+    "decision",
+    "9b",
+    "fast",
+    "vision",
+    "video",
+    "open-weights"
+  ],
+  "notes": "Open-weight Apache-2.0 9B lightweight decision model (Cloudflare/clef-flash, 24,576 context). Official Cloudflare blog launch on 2026-10-01 (earlier Hugging Face upload on 2026-09-30). Accepts text, JSON, images, or video per model card and Workers AI docs. Input-only token billing on Workers AI.",
+  "sources": [
+    "source:cloudflare/blog-clef",
+    "source:cloudflare/cf-clef-flash",
+    "source:cloudflare/hf-clef-flash",
+    "source:cloudflare/pricing"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:0738356a7a66090eae1e702dfa5dfe706722e9eb59426b65e5fc1beadc0849e9",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:0738356a7a66090eae1e702dfa5dfe706722e9eb59426b65e5fc1beadc0849e9",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

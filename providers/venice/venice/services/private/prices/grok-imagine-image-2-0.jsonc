@@ -1,0 +1,135 @@
+{
+  "offer": "venice-private-grok-imagine-image-2-0",
+  "service": "service:venice/venice/private",
+  "target": "model:xai/grok-imagine-image-2.0",
+  "seller": "org:venice/venice",
+  "billingEntity": "org:venice/venice",
+  "callIds": [
+    "grok-imagine-image-2-0"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_image",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:venice/models-api",
+      "sources": [
+        "source:venice/models-api",
+        "source:venice/pricing",
+        "source:venice/privacy"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_image",
+      "pricingStatus": "public",
+      "charges": {
+        "image_output": "0.07"
+      },
+      "notes": "Venice AI Private (ZDR) binding for grok-imagine-image-2-0 (image). Parallel VVV-staked DIEM daily allowance applies at the same USD rates. Resolution tiers: 1K=$0.07, 2K=$0.1. Quality tiers: 1K (low=$0.05, medium=$0.07); 2K (low=$0.07, medium=$0.1). Optional upscale add-on: 2x=$0.02, 4x=$0.08.",
+      "rateTables": {
+        "by_resolution": {
+          "1K": "0.07",
+          "2K": "0.1"
+        },
+        "by_quality": {
+          "1K_low": "0.05",
+          "1K_medium": "0.07",
+          "2K_low": "0.07",
+          "2K_medium": "0.1"
+        },
+        "upscale_addon": {
+          "2x": "0.02",
+          "4x": "0.08"
+        }
+      },
+      "rules": {
+        "res-2k": {
+          "kind": "service_tier",
+          "tier": "2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.1"
+          },
+          "source": "source:venice/models-api",
+          "note": "2K image resolution billed at $0.1 per image."
+        },
+        "qual-1k-low": {
+          "kind": "service_tier",
+          "tier": "1k_low",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.05"
+          },
+          "source": "source:venice/models-api",
+          "note": "1K resolution at low quality billed at $0.05 per image."
+        },
+        "qual-1k-medium": {
+          "kind": "service_tier",
+          "tier": "1k_medium",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.07"
+          },
+          "source": "source:venice/models-api",
+          "note": "1K resolution at medium quality billed at $0.07 per image."
+        },
+        "qual-2k-low": {
+          "kind": "service_tier",
+          "tier": "2k_low",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.07"
+          },
+          "source": "source:venice/models-api",
+          "note": "2K resolution at low quality billed at $0.07 per image."
+        },
+        "qual-2k-medium": {
+          "kind": "service_tier",
+          "tier": "2k_medium",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.1"
+          },
+          "source": "source:venice/models-api",
+          "note": "2K resolution at medium quality billed at $0.1 per image."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-2k",
+            "qual-1k-low",
+            "qual-1k-medium",
+            "qual-2k-low",
+            "qual-2k-medium"
+          ],
+          "charges": [
+            "image_output"
+          ],
+          "source": "source:venice/models-api",
+          "note": "Each image generation request selects a single resolution and quality tier."
+        }
+      ]
+    }
+  }
+}

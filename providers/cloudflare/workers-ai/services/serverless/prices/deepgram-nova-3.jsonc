@@ -1,0 +1,55 @@
+{
+  "offer": "workers-ai-deepgram-nova-3",
+  "service": "service:cloudflare/workers-ai/serverless",
+  "target": "model:deepgram/nova-3",
+  "seller": "org:cloudflare/cloudflare",
+  "billingEntity": "org:cloudflare/cloudflare",
+  "callIds": [
+    "@cf/deepgram/nova-3"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:cloudflare/pricing",
+      "sources": [
+        "source:cloudflare/pricing",
+        "source:cloudflare/models-catalog"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_input": "0.0052"
+      },
+      "notes": "HTTP batch transcription billed at $0.0052 per audio minute (473 Neurons); WebSocket streaming billed at $0.0092 per audio minute (836 Neurons). Paid-only model on Workers AI.",
+      "rateTables": {
+        "transport": {
+          "http_batch_per_minute": "0.0052",
+          "websocket_streaming_per_minute": "0.0092"
+        }
+      },
+      "rules": {
+        "websocket": {
+          "kind": "service_tier",
+          "tier": "websocket",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_input"
+          ],
+          "charges": {
+            "audio_input": "0.0092"
+          },
+          "source": "source:cloudflare/pricing",
+          "note": "WebSocket streaming transcription billed at $0.0092 per audio minute (836 Neurons) vs $0.0052 per audio minute (473 Neurons) over HTTP."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "offer": "venice-anonymized-gemini-3-1-pro-preview",
+  "service": "service:venice/venice/anonymized",
+  "target": "model:google/gemini-3.1-pro",
+  "seller": "org:venice/venice",
+  "billingEntity": "org:venice/venice",
+  "callIds": [
+    "gemini-3-1-pro-preview"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:venice/pricing",
+      "sources": [
+        "source:venice/models-api",
+        "source:venice/pricing",
+        "source:venice/privacy"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2.5",
+        "output": "15",
+        "cache_read": "0.5",
+        "cache_write": "0.5"
+      },
+      "notes": "Venice AI Anonymized Proxy binding for gemini-3-1-pro-preview (text). Parallel VVV-staked DIEM daily allowance applies at the same USD rates. Extended context above 200,000 input tokens bills at $5/$22.5 per 1M tokens.",
+      "rules": {
+        "extended-context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "bands": {
+            "standard": {
+              "lte": 200000,
+              "charges": {
+                "input": "2.5",
+                "output": "15",
+                "cache_read": "0.5",
+                "cache_write": "0.5"
+              }
+            },
+            "extended": {
+              "gt": 200000,
+              "charges": {
+                "input": "5",
+                "output": "22.5",
+                "cache_read": "0.5",
+                "cache_write": "0.5"
+              }
+            }
+          },
+          "source": "source:venice/models-api",
+          "note": "Requests exceeding 200,000 input tokens bill at extended-context rates ($5/$22.5 per 1M tokens)."
+        }
+      }
+    }
+  }
+}

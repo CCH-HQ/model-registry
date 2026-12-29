@@ -1,0 +1,212 @@
+{
+  "changeId": "chg-cloudflare-clef-omni-0001",
+  "subject": "model:cloudflare/clef-omni",
+  "subjectPath": "models/cloudflare/clef-omni/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Cloudflare first-party model Cloudflare Clef Omni verified from Cloudflare Workers AI docs and Hugging Face.",
+  "sources": [
+    "source:cloudflare/blog-clef-omni",
+    "source:cloudflare/cf-clef-omni",
+    "source:cloudflare/hf-clef-omni",
+    "source:cloudflare/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe-omni-decision-transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/Cloudflare/clef-omni",
+        "modelCardUrl": "https://huggingface.co/Cloudflare/clef-omni",
+        "parameters": {
+          "total": {
+            "raw": "30B",
+            "approximate": true
+          },
+          "activePerToken": {
+            "raw": "3B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Cloudflare Clef Omni 是 Cloudflare 在 Clef 家族中面向全模态判定推出的稀疏混合专家开放权重决策模型，按 Apache-2.0 协议开源，总参数约 30B、单步激活参数约 3B（qwen3_omni_moe 架构）。模型支持 64,000 上下文窗口，可直接输入文本、图像、音频与视频证据，在单次前向计算内返回分类结论、置信概率与安全评估结果。适合跨媒体内容审核、音视频合规判定与多模态事件分流，支持零数据留存（ZDR）边缘部署。",
+        "en": "Cloudflare Clef Omni is Cloudflare's Apache-2.0 open-weight omnimodal decision model in the Clef family, built on a sparse mixture-of-experts architecture (qwen3_omni_moe) with roughly 30B total parameters and 3B active parameters per forward pass. It provides a 64,000-token context window accepting text, image, audio, and video inputs to produce single-pass classification labels, calibrated probabilities, and safety judgments. Designed for cross-media moderation, audiovisual compliance review, and multimodal routing, it avoids multi-token autoregressive decoding and runs with zero data retention on Cloudflare Workers AI."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:aedf33983a4116bbf6ec72643b0dfada06009a88e7782dc883b301e03a67df7a",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:aedf33983a4116bbf6ec72643b0dfada06009a88e7782dc883b301e03a67df7a",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://developers.cloudflare.com/workers-ai/models/clef-omni/index.md"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:cloudflare/clef"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "structured_output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 64000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "structured-data"
+        ],
+        "inputFormats": [
+          "json"
+        ],
+        "outputFormats": [
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Cloudflare Clef Omni"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Open-weight Apache-2.0 30B-A3B omnimodal decision model (Cloudflare/clef-omni, 64,000 context). Official Cloudflare blog launch on 2026-10-09 (same date as Hugging Face upload). Input-only token billing on Workers AI."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights",
+        "multimodal"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:cloudflare/cloudflare"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-09",
+        "source": "source:cloudflare/blog-clef-omni",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-10-09"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:cloudflare/blog-clef-omni",
+        "source:cloudflare/cf-clef-omni",
+        "source:cloudflare/hf-clef-omni",
+        "source:cloudflare/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "clef",
+        "omni",
+        "decision",
+        "audio",
+        "video",
+        "vision",
+        "moe",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "classification",
+        "moderation"
+      ]
+    }
+  ]
+}
