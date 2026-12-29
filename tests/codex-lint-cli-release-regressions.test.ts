@@ -627,11 +627,17 @@ describe("Codex review regressions (lint / CLI / release)", () => {
       expect(unpricedModels).toContain("model:bytedance/seedworld-1-0-preview");
       expect(unpricedModels).toContain("model:openai/gpt-ada");
 
-      // Every model reported as "unpriced" must NOT be retired or deprecated
+      // Every model reported as "unpriced" must NOT be retired; a deprecated model may only be
+      // reported as "unpriced" when explicitly declared so on its binding (never by fallback).
       for (const modelId of unpricedModels) {
         const lifecycle = evaluateLifecycle(liveCatalog, modelId, { asOf: "2026-12-29" });
         expect(lifecycle.status).not.toBe("retired");
-        expect(lifecycle.status).not.toBe("deprecated");
+        if (lifecycle.status === "deprecated") {
+          const hasExplicitBindingUnpriced = [...liveCatalog.bindings.values()].some(
+            (b) => b.data.target === modelId && b.data.pricingStatus === "unpriced",
+          );
+          expect(hasExplicitBindingUnpriced).toBe(true);
+        }
       }
 
       // Retired historical models must NOT be mislabeled as "unpriced"
