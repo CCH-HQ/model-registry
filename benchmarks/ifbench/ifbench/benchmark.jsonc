@@ -1,0 +1,38 @@
+{
+  "id": "benchmark:ifbench/ifbench",
+  "name": "IFBench",
+  "maintainer": "org:ifbench/ifbench",
+  "version": "1.0",
+  "task": "instruction-following",
+  "subsets": [
+    {
+      "key": "full",
+      "name": "IFBench Test Set (58 Out-of-Domain Constraints)",
+      "sampleCount": 294
+    }
+  ],
+  "metric": "prompt_strict_accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://github.com/allenai/IFBench",
+  "kind": "static_dataset",
+  "tags": [
+    "instruction-following",
+    "verifiable-constraints",
+    "generalization",
+    "text"
+  ],
+  "description": {
+    "zh-CN": "IFBench 是由艾伦人工智能研究所与华盛顿大学联合发布的分布外可验证指令遵循基准，设计了五十八项全新且具挑战性的程序化校验约束规则，涵盖复杂格式控制、字词频次、标点与字符计数、段落结构及语义组合要求。所有测试约束均刻意区别于传统评测集中常见的训练模板，通过确定性代码验证器自动判定输出是否严格满足指令，有效区分真实泛化遵循能力与模板过拟合现象。",
+    "en": "IFBench is an out-of-domain verifiable instruction-following benchmark developed by researchers at the Allen Institute for AI and the University of Washington. It introduces fifty-eight newly crafted, programmatically checkable constraints spanning intricate formatting, lexical counts, punctuation rules, structural layouts, and multi-constraint compositions across diverse test prompts. Because its constraint family deliberately differs from common alignment templates, deterministic verification scripts measure genuine instruction-following generalization rather than memorization of familiar prompt patterns."
+  },
+  "sources": [
+    "source:benchmarks/ifbench-paper",
+    "source:benchmarks/ifbench-repo",
+    "source:benchmarks/aa-ifbench-leaderboard"
+  ]
+}

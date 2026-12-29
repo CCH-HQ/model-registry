@@ -1,0 +1,49 @@
+{
+  "id": "benchmark:google/ifeval",
+  "name": "IFEval",
+  "maintainer": "org:google/deepmind",
+  "version": "1.0",
+  "task": "instruction-following",
+  "subsets": [
+    {
+      "key": "prompt-strict",
+      "name": "Prompt-Level Strict Accuracy",
+      "sampleCount": 541
+    },
+    {
+      "key": "instruction-strict",
+      "name": "Instruction-Level Strict Accuracy"
+    },
+    {
+      "key": "prompt-loose",
+      "name": "Prompt-Level Loose Accuracy",
+      "sampleCount": 541
+    },
+    {
+      "key": "instruction-loose",
+      "name": "Instruction-Level Loose Accuracy"
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://github.com/google-research/google-research/tree/master/instruction_following_eval",
+  "kind": "static_dataset",
+  "tags": [
+    "instruction-following",
+    "verifiable-constraints",
+    "text"
+  ],
+  "description": {
+    "zh-CN": "IFEval 是由谷歌研究团队提出的可验证自然语言指令遵循评测基准，包含五百四十一条测试提示与二十五类可通过确定性脚本精确校验的客观约束条件，例如字数区间、段落数量、关键词出现次数、大小写格式、指定语言及结构化输出模板。评测无需依赖外部裁判模型，分别按提示级与指令级报告严格与宽松两种准确率口径，是衡量基础语言模型指令执行可靠性的经典基准。",
+    "en": "IFEval is an objective instruction-following benchmark introduced by Google Research consisting of five hundred forty-one prompts paired with twenty-five types of programmatically verifiable constraints. Constraints cover word and paragraph counts, required or forbidden keywords, casing rules, punctuation limits, output format wrappers, and specified response languages. Evaluated entirely by deterministic Python checkers without model-based judges, IFEval reports prompt-level and instruction-level strict and loose accuracies to measure baseline adherence to explicit formatting directives."
+  },
+  "sources": [
+    "source:benchmarks/ifeval-paper",
+    "source:benchmarks/ifeval-repo"
+  ]
+}
