@@ -1,0 +1,138 @@
+{
+  "changeId": "chg:models/alibaba/qwen3-vl-rerank/0001-initial",
+  "subject": "model:alibaba/qwen3-vl-rerank",
+  "subjectPath": "models/alibaba/qwen3-vl-rerank/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:alibaba/qwen3-vl-rerank in Round 6.",
+  "sources": [
+    "source:alibaba/text-rerank-docs",
+    "source:alibaba/pricing-zh"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Qwen3-VL-Rerank 是阿里云百炼基于通义千问三代视觉语言底座推出的多模态重排序模型，面向包含文本与图像混合候选内容的检索精排场景。该闭源托管接口接收图文查询及多模态候选文档列表并输出相关性排序结果，按文本输入令牌与图像输入令牌分别计量，填补纯文本重排器在处理图文混排页面、扫描图表及商品主图时的语义盲区。它适用于多模态知识库精排、视觉电商召回排序与复杂版面文档检索增强生成流程。",
+        "en": "Qwen3-VL-Rerank is a commercial multimodal neural reranking model on Alibaba Cloud Model Studio built on Alibaba's Qwen3-VL vision-language foundation. Offered as a proprietary hosted API without public weights, it scores cross-modal relevance across mixed text and image queries and candidate documents, metering text input tokens and image input tokens separately. It complements text-only rerankers in multimodal RAG systems, visual commerce search refinement, and enterprise document workflows containing charts, screenshots, and mixed visual layouts."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:fa5db7b888663bf1994683e6b6386a51b6b2212ee323aeb9e4509c6dd01ac9c4",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:fa5db7b888663bf1994683e6b6386a51b6b2212ee323aeb9e4509c6dd01ac9c4",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://help.aliyun.com/zh/model-studio/text-rerank-api"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:alibaba/qwen-embedding"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {}
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Qwen3-VL-Rerank"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:alibaba/qwen"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:alibaba/text-rerank-docs",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:alibaba/text-rerank-docs",
+        "source:alibaba/pricing-zh"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "reranking"
+      ]
+    }
+  ]
+}

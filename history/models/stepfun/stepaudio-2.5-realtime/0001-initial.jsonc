@@ -1,0 +1,151 @@
+{
+  "changeId": "chg:models/stepfun/stepaudio-2.5-realtime/0001-initial",
+  "subject": "model:stepfun/stepaudio-2.5-realtime",
+  "subjectPath": "models/stepfun/stepaudio-2.5-realtime/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:stepfun/stepaudio-2.5-realtime in Round 6.",
+  "sources": [
+    "source:stepfun/model-migration-en",
+    "source:stepfun/audio-doc",
+    "source:stepfun/pricing-en"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "StepAudio 2.5 Realtime 是阶跃星辰第二点五代基于 WebSocket 协议的端到端实时语音对话闭源模型，支持音频与文本输入并实时返回语音及文字输出。该模型在服役期间采用按百万输入输出与缓存令牌计费的模式，依据阶跃星辰官方模型生命周期文档，其接口已排定于二〇二六年十二月二十四日正式退役并引导全部生产业务迁移至按分钟计费的 StepAudio 3 Realtime，作为历史实时语音代际归档留存。",
+        "en": "StepAudio 2.5 Realtime is StepFun's generation-2.5 proprietary speech-to-speech conversational model formerly served over a full-duplex WebSocket Realtime API supporting interactive audio and text turns under token-based input, output, and cached metering. Under StepFun's official Model Lifecycle and Deprecations schedule, stepaudio-2.5-realtime permanently retired on December 24, 2026, with all voice agent applications instructed to migrate event protocols, session configuration, and call identifiers to the per-minute-billed third-generation StepAudio 3 Realtime managed service."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a29be3bc3b065ef319d3c2eaf247908553655f381ff7d81d9b77ef7c69456ec4",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a29be3bc3b065ef319d3c2eaf247908553655f381ff7d81d9b77ef7c69456ec4",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://platform.stepfun.ai/docs/en/guides/model-migration.md"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:stepfun/stepaudio"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": {
+          "state": "supported",
+          "source": "source:stepfun/audio-doc"
+        },
+        "realtime_voice": {
+          "state": "supported",
+          "source": "source:stepfun/audio-doc"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio",
+          "text"
+        ],
+        "output": [
+          "audio",
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "StepAudio 2.5 Realtime"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:stepfun/stepfun"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:stepfun/audio-doc",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:stepfun/model-migration-en",
+        "source:stepfun/audio-doc",
+        "source:stepfun/pricing-en"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-generation",
+        "text-generation"
+      ]
+    }
+  ]
+}

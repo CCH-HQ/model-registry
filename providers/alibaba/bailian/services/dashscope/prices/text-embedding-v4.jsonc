@@ -1,0 +1,71 @@
+{
+  "offer": "text-embedding-v4",
+  "service": "service:alibaba/bailian/dashscope",
+  "target": "model:alibaba/text-embedding-v4",
+  "seller": "org:alibaba/alibaba-cloud",
+  "billingEntity": "org:alibaba/alibaba-cloud",
+  "callIds": [
+    "text-embedding-v4"
+  ],
+  "accessRegion": "cn-beijing",
+  "processingScope": "cn",
+  "serviceMode": "realtime",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:alibaba/pricing-zh",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "embedding": "0.5"
+      },
+      "rules": {
+        "hk": {
+          "kind": "region_adjustment",
+          "region": "cn-hongkong",
+          "effect": "absolute_replace",
+          "affects": [
+            "embedding"
+          ],
+          "charges": {
+            "embedding": "0.51"
+          },
+          "note": "China Hong Kong deployment scope CNY list rate.",
+          "source": "source:alibaba/pricing-zh"
+        },
+        "intl": {
+          "kind": "region_adjustment",
+          "region": "ap-southeast-1",
+          "effect": "absolute_replace",
+          "affects": [
+            "embedding"
+          ],
+          "charges": {
+            "embedding": "0.514"
+          },
+          "note": "Alibaba Cloud Model Studio International (Singapore) CNY list rate.",
+          "source": "source:alibaba/pricing-zh"
+        },
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "embedding"
+          ],
+          "multiplier": "0.5",
+          "note": "Bailian Batch API bills at 50% of realtime list price.",
+          "source": "source:alibaba/pricing-zh"
+        }
+      },
+      "notes": "Beijing (cn-beijing) CNY 0.5 per 1M input tokens; Hong Kong CNY 0.51, International CNY 0.514, and 50% Batch discount captured in rules."
+    }
+  }
+}

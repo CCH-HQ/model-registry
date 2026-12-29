@@ -1,0 +1,150 @@
+{
+  "changeId": "chg:models/stepfun/stepaudio-2.5-chat/0001-initial",
+  "subject": "model:stepfun/stepaudio-2.5-chat",
+  "subjectPath": "models/stepfun/stepaudio-2.5-chat/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:stepfun/stepaudio-2.5-chat in Round 6.",
+  "sources": [
+    "source:stepfun/audio-doc",
+    "source:stepfun/pricing-en",
+    "source:stepfun/pricing-zh"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "StepAudio 2.5 Chat 是阶跃星辰第二点五代音频理解文本回复模型，经由兼容 OpenAI 规范的对话接口向中国站与国际站用户继续提供稳定托管服务。该闭源模型能够识别说话人语音中的语气、情感与语境含义并输出纯文本答复，支持上下文提示缓存并按百万输入输出令牌计费。在三代语音对话模型上线后，该版本仍保留以保障现有生产应用平稳过渡，适用于语音客服质检、播客情绪分析以及既有语音问答系统的兼容性维护。",
+        "en": "StepAudio 2.5 Chat is StepFun's generation-2.5 proprietary speech-understanding conversational model served over an OpenAI-compatible Chat Completions endpoint across both China mainland and international developer portals. It interprets spoken tone, emotional cues, and user intent directly from audio inputs to produce structured text replies with streaming delivery, prompt caching, and per-million-token metering. Maintained alongside StepAudio 3 Chat for backward compatibility, it serves existing voice-assistant pipelines, spoken sentiment review, and audio-to-text conversational workloads."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:1f943789c74ae15539fcc1df5f067f13cc868a8c3d05cc3f61a73442db19f57d",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:1f943789c74ae15539fcc1df5f067f13cc868a8c3d05cc3f61a73442db19f57d",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://platform.stepfun.ai/docs/en/guides/models/audio.md"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:stepfun/stepaudio"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": {
+          "state": "supported",
+          "source": "source:stepfun/audio-doc"
+        },
+        "context_caching": {
+          "state": "supported",
+          "source": "source:stepfun/pricing-en"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "StepAudio 2.5 Chat"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:stepfun/stepfun"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:stepfun/audio-doc",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:stepfun/audio-doc",
+        "source:stepfun/pricing-en",
+        "source:stepfun/pricing-zh"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "speech-to-text"
+      ]
+    }
+  ]
+}

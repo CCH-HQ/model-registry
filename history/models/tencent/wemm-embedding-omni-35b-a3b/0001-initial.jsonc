@@ -1,0 +1,149 @@
+{
+  "changeId": "chg:models/tencent/wemm-embedding-omni-35b-a3b/0001-initial",
+  "subject": "model:tencent/wemm-embedding-omni-35b-a3b",
+  "subjectPath": "models/tencent/wemm-embedding-omni-35b-a3b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:tencent/wemm-embedding-omni-35b-a3b in Round 6.",
+  "sources": [
+    "source:tencent/wemm-embedding-omni-35b-hf"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "parameters": {
+          "total": {
+            "raw": "35B"
+          },
+          "activePerToken": {
+            "raw": "3B"
+          }
+        },
+        "weightsUrl": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "WeMM-Embedding-Omni-35B-A3B 是腾讯于二〇二六年十二月七日基于 Apache 2.0 协议开源发布的大规模稀疏混合专家全模态向量模型。该模型总参数三百五十亿、单步推理仅激活三十亿参数，将文本、图像、语音与视频统一映射到稠密语义向量空间，以自托管开源形态面向企业与研究机构交付，暂未提供官方商业 API 托管计费。作为同系列中容量最大的架构规格，该模型适用于高复杂度企业级跨模态检索、大型视听档案库索引与多模态召回基准构建。",
+        "en": "WeMM-Embedding-Omni-35B-A3B is Tencent's high-capacity sparse mixture-of-experts omnidirectional multimodal embedding model published on Hugging Face on December 7, 2026 under the Apache-2.0 license. Totaling 35B parameters with 3B active per token, it embeds text, images, audio, and video into a unified dense vector space for self-hosted deployment without managed cloud API billing. Positioned at the top of the WeMM-Embedding-Omni lineup, it targets complex cross-modal search, audiovisual archive indexing, and multimodal retrieval evaluation."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:709e78c53596ac2617c692367fcba50bea87da89a462ce9cd9574cdb14df9824",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:709e78c53596ac2617c692367fcba50bea87da89a462ce9cd9574cdb14df9824",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:tencent/hy-retrieval-decision"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {}
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "WeMM-Embedding-Omni-35B-A3B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:tencent/hunyuan"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "confirmed",
+        "date": "2026-12-07",
+        "source": "source:tencent/wemm-embedding-omni-35b-hf",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:tencent/wemm-embedding-omni-35b-hf"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    }
+  ]
+}

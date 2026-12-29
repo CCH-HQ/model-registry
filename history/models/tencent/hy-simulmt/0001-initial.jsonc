@@ -1,0 +1,148 @@
+{
+  "changeId": "chg:models/tencent/hy-simulmt/0001-initial",
+  "subject": "model:tencent/hy-simulmt",
+  "subjectPath": "models/tencent/hy-simulmt/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:tencent/hy-simulmt in Round 6.",
+  "sources": [
+    "source:tencent/tokenhub-models",
+    "source:tencent/hunyuan-3d-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Hy SimulMT 是腾讯混元面向实时跨语种语音交流推出的同声传译大模型，以闭源流式接口形式托管于腾讯云 TokenHub 平台。该模型专注于中文与英文之间的双向实时语音到语音翻译，支持说话人连续输入音频流并边听边译，同步向客户端返回目标语种的译文文字与合成语音，计量方式按每秒音频折算二十二令牌对应同传专属单价结算。其核心应用场景覆盖跨境线上会议同传、国际峰会直播双语解说与涉外实时语音沟通辅助。",
+        "en": "Hy SimulMT is Tencent Hunyuan's real-time simultaneous speech-to-speech interpretation model hosted as a proprietary streaming service on Tencent Cloud TokenHub. Specialized for bidirectional Chinese-English live interpretation without waiting for complete utterances, it processes continuous speaker audio while emitting synchronized target-language text transcripts and synthesized speech output, metered per audio second through TokenHub's dedicated simultaneous translation token allocation. Primary deployments include cross-border virtual meetings, international conference broadcasts, multilingual webinars, and live bilingual interpretation tools."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:f002cd1ae793ff7b6bceb4d9389b5ca2213ebd6d76bc70938d208dc1a389891f",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:f002cd1ae793ff7b6bceb4d9389b5ca2213ebd6d76bc70938d208dc1a389891f",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://cloud.tencent.com/document/product/1823/130051"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:tencent/hy-audio"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": {
+          "state": "supported",
+          "source": "source:tencent/tokenhub-models"
+        },
+        "realtime_voice": {
+          "state": "supported",
+          "source": "source:tencent/tokenhub-models"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text",
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Hy SimulMT"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:tencent/hunyuan"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:tencent/tokenhub-models",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:tencent/tokenhub-models",
+        "source:tencent/hunyuan-3d-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "speech-to-text",
+        "audio-generation"
+      ]
+    }
+  ]
+}

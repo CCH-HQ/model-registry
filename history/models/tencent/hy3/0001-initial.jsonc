@@ -1,0 +1,175 @@
+{
+  "changeId": "chg:models/tencent/hy3/0001-initial",
+  "subject": "model:tencent/hy3",
+  "subjectPath": "models/tencent/hy3/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:tencent/hy3 in Round 6.",
+  "sources": [
+    "source:tencent/tokenhub-models",
+    "source:tencent/hunyuan-3d-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Hy3 是腾讯混元第三代纯文本通用推理大模型，通过腾讯云 TokenHub 广州与新加坡区域提供实时及批量托管推理服务。该闭源模型支持二百五十六千上下文窗口、一百九十二千最大输入以及一百二十八千超长输出容量，具备保留式深度思考、结构化输出、函数调用与上下文缓存命中能力。作为混元体系中兼顾长文本生成与推理稳定性的中坚文本型号，它适合长篇报告撰写、复杂逻辑推理、代码生成重构及大规模异步批量文本处理任务。",
+        "en": "Hy3 is Tencent Hunyuan's third-generation proprietary text reasoning model hosted on Tencent Cloud TokenHub across Guangzhou and Singapore nodes. It supports a 256K-token context window with up to 192K input tokens and 128K output tokens, combining preserved chain-of-thought thinking, structured outputs, function calling, context caching, and 50%-discounted batch inference. Positioned as a balanced long-output text model alongside the multimodal Hy4 line, it suits long-form synthesis, code generation, and large-scale asynchronous processing."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:6fe5bfc7d13337183e7b67863854e9592ac72a045913cbca6c9589d619268285",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:6fe5bfc7d13337183e7b67863854e9592ac72a045913cbca6c9589d619268285",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://cloud.tencent.com/document/product/1823/130051"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:tencent/hy-flagship"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": {
+          "state": "supported",
+          "source": "source:tencent/tokenhub-models"
+        },
+        "thinking": {
+          "state": "supported",
+          "source": "source:tencent/tokenhub-models"
+        },
+        "tool_calling": {
+          "state": "supported",
+          "source": "source:tencent/tokenhub-models"
+        },
+        "structured_outputs": {
+          "state": "supported",
+          "source": "source:tencent/tokenhub-models"
+        },
+        "context_caching": {
+          "state": "supported",
+          "source": "source:tencent/tokenhub-models"
+        },
+        "batch_api": {
+          "state": "supported",
+          "source": "source:tencent/hunyuan-3d-pricing"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 262144,
+        "maxInputTokens": 196608,
+        "maxOutputTokens": 131072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Hy3"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:tencent/hunyuan"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:tencent/tokenhub-models",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:tencent/tokenhub-models",
+        "source:tencent/hunyuan-3d-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "coding"
+      ]
+    }
+  ]
+}

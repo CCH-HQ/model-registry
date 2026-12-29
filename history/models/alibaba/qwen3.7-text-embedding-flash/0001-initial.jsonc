@@ -1,0 +1,144 @@
+{
+  "changeId": "chg:models/alibaba/qwen3.7-text-embedding-flash/0001-initial",
+  "subject": "model:alibaba/qwen3.7-text-embedding-flash",
+  "subjectPath": "models/alibaba/qwen3.7-text-embedding-flash/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:alibaba/qwen3.7-text-embedding-flash in Round 6.",
+  "sources": [
+    "source:alibaba/text-embedding-docs",
+    "source:alibaba/pricing-zh",
+    "source:alibaba/models-zh"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Qwen3.7-Text-Embedding-Flash 是通义千问三点七代文本向量家族中的轻量高吞吐版本，以闭源托管接口形式部署于阿里云百炼平台。该模型针对海量文档离线建库、高频查询向量化及低延迟在线召回等对吞吐与单次开销敏感的工作流进行精简优化，仅按输入文本令牌数计量并同步支持离线批量任务折扣。通过与标准版本共享统一向量接口规范，开发者可按查询复杂度与语料规模灵活分流，服务于电商搜索、日志语义聚类与大规模知识库冷启动建索引。",
+        "en": "Qwen3.7-Text-Embedding-Flash is the lightweight, high-throughput variant of Alibaba's Qwen 3.7 text embedding line hosted on Alibaba Cloud Model Studio across China mainland and international nodes. Delivered as a proprietary API sharing the same retrieval interface as its standard sibling, it targets large-scale corpus indexing, high-frequency online query embedding, and latency-sensitive semantic matching while metering only input tokens with asynchronous batch execution support. It fits e-commerce search indexing, log clustering, and large knowledge-base ingestion workflows."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:56725a115c6a81b97da50aeda0a8cdcd151613d0d3009e61cc849f1cb08ac489",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:56725a115c6a81b97da50aeda0a8cdcd151613d0d3009e61cc849f1cb08ac489",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://help.aliyun.com/zh/model-studio/text-embedding-synchronous-api"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:alibaba/qwen-embedding"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "batch_api": {
+          "state": "supported",
+          "source": "source:alibaba/pricing-zh"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Qwen3.7-Text-Embedding-Flash"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:alibaba/qwen"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:alibaba/text-embedding-docs",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:alibaba/text-embedding-docs",
+        "source:alibaba/pricing-zh",
+        "source:alibaba/models-zh"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "StepFun Image Search Tool",
+  "owner": "org:stepfun/stepfun",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "阶跃星辰开放平台内置图像搜索工具，按每次图像检索调用计费，支持多模态工作流中的以图搜图与视觉素材检索。",
+    "en": "StepFun's built-in visual image search tool billed per call across China mainland (CNY) and global (USD) platforms."
+  },
+  "meter": "per_request",
+  "invocationModes": [
+    "builtin_server_tool"
+  ],
+  "applicableModels": [
+    "model:stepfun/step-5",
+    "model:stepfun/step-3.7-flash",
+    "model:stepfun/step-1o-turbo-vision"
+  ],
+  "applicableServices": [
+    "service:stepfun/platform/api"
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:stepfun/pricing-zh",
+      "unit": "per_request",
+      "charges": {
+        "web_search": {
+          "price": "0.12",
+          "unit": "per_request"
+        }
+      },
+      "notes": "CNY 0.12 per image search call on platform.stepfun.com."
+    },
+    "USD": {
+      "source": "source:stepfun/pricing-en",
+      "unit": "per_request",
+      "charges": {
+        "web_search": {
+          "price": "0.02",
+          "unit": "per_request"
+        }
+      },
+      "notes": "USD 0.02 per image search call on platform.stepfun.ai."
+    }
+  },
+  "sources": [
+    "source:stepfun/pricing-zh",
+    "source:stepfun/pricing-en"
+  ]
+}

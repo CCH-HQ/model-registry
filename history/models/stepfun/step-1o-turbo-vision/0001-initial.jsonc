@@ -1,0 +1,163 @@
+{
+  "changeId": "chg:models/stepfun/step-1o-turbo-vision/0001-initial",
+  "subject": "model:stepfun/step-1o-turbo-vision",
+  "subjectPath": "models/stepfun/step-1o-turbo-vision/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:stepfun/step-1o-turbo-vision in Round 6.",
+  "sources": [
+    "source:stepfun/vision-doc",
+    "source:stepfun/pricing-en",
+    "source:stepfun/pricing-zh",
+    "source:stepfun/model-migration-en"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Step 1o Turbo Vision 是阶跃星辰一代视觉理解产品线的轻量闭源多模态模型，通过阶跃开放平台中国站与国际站统一提供服务，同时也是官方指定的早期纯文本旧版模型推荐迁移目标之一。该模型具备三十二千上下文窗口，支持文本、单图与多图及短视频帧输入并输出自然语言解析结果，兼顾流式返回与提示词缓存命中机制。它适用于界面截图解析、商品图文审核、文档图片文字识别与轻量化视觉问答等常规在线业务流程。",
+        "en": "Step 1o Turbo Vision is StepFun's compact proprietary multimodal vision-language model hosted across both China mainland and global StepFun Open Platform APIs and designated as the official migration path for retired legacy Step 1 models. Supporting a 32K-token context window with text, multi-image, and short video inputs alongside streaming responses and cached input billing, it focuses on everyday visual parsing, UI screenshot inspection, OCR text extraction, and rapid multimodal question-answering workflows."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:15bbd1f30e7c38f4c4279fe553a2d2683811325bac1a25394d4c01052782ec14",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:15bbd1f30e7c38f4c4279fe553a2d2683811325bac1a25394d4c01052782ec14",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://platform.stepfun.ai/docs/en/guides/models/vision.md"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:stepfun/step-vision-image"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": {
+          "state": "supported",
+          "source": "source:stepfun/vision-doc"
+        },
+        "context_caching": {
+          "state": "supported",
+          "source": "source:stepfun/pricing-en"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Step 1o Turbo Vision"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:stepfun/stepfun"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:stepfun/vision-doc",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:stepfun/vision-doc",
+        "source:stepfun/pricing-en",
+        "source:stepfun/pricing-zh",
+        "source:stepfun/model-migration-en"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "vision-understanding",
+        "ocr",
+        "text-generation"
+      ]
+    }
+  ]
+}

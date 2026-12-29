@@ -1,35 +1,42 @@
 {
   "lab": "org:tencent/hunyuan",
   "group": "cn_frontier",
-  "baselineDate": "2026-12-29",
+  "baselineDate": "2026-12-30",
   "scope": {
-    "includeRetired": false,
-    "includeOpenWeightsOnly": false,
+    "includeRetired": true,
+    "includeOpenWeightsOnly": true,
     "includePreview": true,
     "regions": [
       "CN",
+      "SG",
       "GLOBAL"
     ],
-    "notes": "Active commercial Tencent Cloud Hunyuan API models (language, vision, and 3D) as verified against cloud.tencent.com/document/product/1729 and tencentcloud.com."
+    "notes": "Covers active Tencent Cloud Hunyuan API, Hunyuan 3D API, and TokenHub multi-domain models (Hy4.1 flash, Hy4, Hy3, Hy-MT3, HY-Vision, Hy-Image-3.5, HY-Video-1.5, Hy3D 3.6, Hy-World-2.1, Hy-Nomas, Hy ASR 3.0, Hy SimulMT, Hy Decision Flash), retired Hy-Image-3.0, and open-weight Tencent retrieval releases."
   },
   "officialCatalogs": [
     {
-      "url": "https://cloud.tencent.com/document/product/1729",
+      "url": "https://cloud.tencent.com/document/product/1823/130051",
       "kind": "models_docs",
-      "label": "Tencent Cloud Hunyuan Documentation",
-      "checkedAt": "2026-12-29"
+      "label": "Tencent Cloud TokenHub Supported Models",
+      "checkedAt": "2026-12-30"
     },
     {
-      "url": "https://cloud.tencent.com/document/product/1729/97731",
+      "url": "https://cloud.tencent.com/document/product/1823/130055",
       "kind": "pricing_page",
-      "label": "Tencent Cloud Hunyuan Billing",
-      "checkedAt": "2026-12-29"
+      "label": "Tencent Cloud TokenHub Model Pricing",
+      "checkedAt": "2026-12-30"
     },
     {
-      "url": "https://www.tencentcloud.com/document/product/1729",
+      "url": "https://cloud.tencent.com/document/product/1823/130054",
       "kind": "pricing_page",
-      "label": "Tencent Cloud International HY 3D Global",
-      "checkedAt": "2026-12-29"
+      "label": "Tencent Cloud TokenHub Billing Overview",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://www.tencentcloud.com/document/product/1284",
+      "kind": "models_docs",
+      "label": "Tencent Cloud International Tencent HY Documentation",
+      "checkedAt": "2026-12-30"
     }
   ],
   "models": [
@@ -88,9 +95,684 @@
       "ownerNote": "Legacy text SKUs superseded by Hunyuan-TurboS and TokenHub consolidation."
     },
     {
-      "officialName": "Hunyuan-2.0 Series",
-      "status": "pending",
-      "ownerNote": "Awaiting uniform public per-SKU API documentation and standalone billing table."
+      "officialName": "Hy4.1 flash",
+      "callId": "hy4-flash",
+      "modelRef": "model:tencent/hy4-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy4",
+      "callId": "hy4",
+      "modelRef": "model:tencent/hy4",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy3",
+      "callId": "hy3",
+      "modelRef": "model:tencent/hy3",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-MT3-Pro",
+      "callId": "hy-mt3-pro",
+      "modelRef": "model:tencent/hy-mt3-pro",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-MT3-Plus",
+      "callId": "hy-mt3-plus",
+      "modelRef": "model:tencent/hy-mt3-plus",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-MT3-Lite",
+      "callId": "hy-mt3-lite",
+      "modelRef": "model:tencent/hy-mt3-lite",
+      "status": "covered"
+    },
+    {
+      "officialName": "HY-Vision-2.0-Instruct",
+      "callId": "hy-vision-2.0-instruct",
+      "modelRef": "model:tencent/hy-vision-2.0-instruct",
+      "status": "covered"
+    },
+    {
+      "officialName": "HY-Vision-1.5-Thinking",
+      "callId": "hunyuan-t1-vision-20250916",
+      "modelRef": "model:tencent/hy-vision-1.5-thinking",
+      "status": "covered"
+    },
+    {
+      "officialName": "HY-Vision-Video",
+      "callId": "hunyuan-turbos-vision-video-20250728",
+      "modelRef": "model:tencent/hy-vision-video",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-Image-3.5",
+      "callId": "hy-image-v3.5",
+      "modelRef": "model:tencent/hy-image-3.5",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-Image-3.0",
+      "callId": "hy-image-v3",
+      "modelRef": "model:tencent/hy-image-3.0",
+      "status": "retired_historical",
+      "ownerNote": "Retired on Tencent Cloud TokenHub effective 2026-11-12; replaced by Hy-Image-3.5."
+    },
+    {
+      "officialName": "HY-Video-1.5",
+      "callId": "hy-video-1.5",
+      "modelRef": "model:tencent/hy-video-1.5",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy3D 3.6",
+      "callId": "hy-3d-3.6",
+      "modelRef": "model:tencent/hy-3d-3.6",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy3D 3.6 flash",
+      "callId": "hy-3d-3.6-flash",
+      "modelRef": "model:tencent/hy-3d-3.6-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-World-2.1-panorama",
+      "callId": "hy-world2-panorama",
+      "modelRef": "model:tencent/hy-world-2.1-panorama",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-World-2.1-scene",
+      "callId": "hy-world2-scene",
+      "modelRef": "model:tencent/hy-world-2.1-scene",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-Nomas-v1.0",
+      "callId": "hy-nomas-v1.0",
+      "modelRef": "model:tencent/hy-nomas-v1.0",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy ASR 3.0",
+      "callId": "hy-asr-3.0",
+      "modelRef": "model:tencent/hy-asr-3.0",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy SimulMT",
+      "callId": "hy-simulmt",
+      "modelRef": "model:tencent/hy-simulmt",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy Decision Flash",
+      "callId": "hy-decision-v0.1-flash",
+      "modelRef": "model:tencent/hy-decision-v0.1-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "WeMM-Embedding-Omni-0.9B",
+      "modelRef": "model:tencent/wemm-embedding-omni-0.9b",
+      "status": "covered"
+    },
+    {
+      "officialName": "WeMM-Embedding-Omni-35B-A3B",
+      "modelRef": "model:tencent/wemm-embedding-omni-35b-a3b",
+      "status": "covered"
+    },
+    {
+      "officialName": "Tencent-Yuanbao-Reranker-v1.5-2B",
+      "modelRef": "model:tencent/tencent-yuanbao-reranker-v1.5-2b",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy4.1 flash",
+      "callId": "hy4-flash",
+      "modelRef": "model:tencent/hy4-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy4",
+      "callId": "hy4",
+      "modelRef": "model:tencent/hy4",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy3",
+      "callId": "hy3",
+      "modelRef": "model:tencent/hy3",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-MT3-Pro",
+      "callId": "hy-mt3-pro",
+      "modelRef": "model:tencent/hy-mt3-pro",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-MT3-Plus",
+      "callId": "hy-mt3-plus",
+      "modelRef": "model:tencent/hy-mt3-plus",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-MT3-Lite",
+      "callId": "hy-mt3-lite",
+      "modelRef": "model:tencent/hy-mt3-lite",
+      "status": "covered"
+    },
+    {
+      "officialName": "HY-Vision-2.0-Instruct",
+      "callId": "hy-vision-2.0-instruct",
+      "modelRef": "model:tencent/hy-vision-2.0-instruct",
+      "status": "covered"
+    },
+    {
+      "officialName": "HY-Vision-1.5-Thinking",
+      "callId": "hunyuan-t1-vision-20250916",
+      "modelRef": "model:tencent/hy-vision-1.5-thinking",
+      "status": "covered"
+    },
+    {
+      "officialName": "HY-Vision-Video",
+      "callId": "hunyuan-turbos-vision-video-20250728",
+      "modelRef": "model:tencent/hy-vision-video",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-Image-3.5",
+      "callId": "hy-image-v3.5",
+      "modelRef": "model:tencent/hy-image-3.5",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-Image-3.0",
+      "callId": "hy-image-v3",
+      "modelRef": "model:tencent/hy-image-3.0",
+      "status": "retired_historical",
+      "ownerNote": "Retired on Tencent Cloud TokenHub effective 2026-11-12; replaced by Hy-Image-3.5."
+    },
+    {
+      "officialName": "HY-Video-1.5",
+      "callId": "hy-video-1.5",
+      "modelRef": "model:tencent/hy-video-1.5",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy3D 3.6",
+      "callId": "hy-3d-3.6",
+      "modelRef": "model:tencent/hy-3d-3.6",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy3D 3.6 flash",
+      "callId": "hy-3d-3.6-flash",
+      "modelRef": "model:tencent/hy-3d-3.6-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-World-2.1-panorama",
+      "callId": "hy-world2-panorama",
+      "modelRef": "model:tencent/hy-world-2.1-panorama",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-World-2.1-scene",
+      "callId": "hy-world2-scene",
+      "modelRef": "model:tencent/hy-world-2.1-scene",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-Nomas-v1.0",
+      "callId": "hy-nomas-v1.0",
+      "modelRef": "model:tencent/hy-nomas-v1.0",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy ASR 3.0",
+      "callId": "hy-asr-3.0",
+      "modelRef": "model:tencent/hy-asr-3.0",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy SimulMT",
+      "callId": "hy-simulmt",
+      "modelRef": "model:tencent/hy-simulmt",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy Decision Flash",
+      "callId": "hy-decision-v0.1-flash",
+      "modelRef": "model:tencent/hy-decision-v0.1-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "WeMM-Embedding-Omni-0.9B",
+      "modelRef": "model:tencent/wemm-embedding-omni-0.9b",
+      "status": "covered"
+    },
+    {
+      "officialName": "WeMM-Embedding-Omni-35B-A3B",
+      "modelRef": "model:tencent/wemm-embedding-omni-35b-a3b",
+      "status": "covered"
+    },
+    {
+      "officialName": "Tencent-Yuanbao-Reranker-v1.5-2B",
+      "modelRef": "model:tencent/tencent-yuanbao-reranker-v1.5-2b",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy4.1 flash",
+      "callId": "hy4-flash",
+      "modelRef": "model:tencent/hy4-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy4",
+      "callId": "hy4",
+      "modelRef": "model:tencent/hy4",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy3",
+      "callId": "hy3",
+      "modelRef": "model:tencent/hy3",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-MT3-Pro",
+      "callId": "hy-mt3-pro",
+      "modelRef": "model:tencent/hy-mt3-pro",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-MT3-Plus",
+      "callId": "hy-mt3-plus",
+      "modelRef": "model:tencent/hy-mt3-plus",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-MT3-Lite",
+      "callId": "hy-mt3-lite",
+      "modelRef": "model:tencent/hy-mt3-lite",
+      "status": "covered"
+    },
+    {
+      "officialName": "HY-Vision-2.0-Instruct",
+      "callId": "hy-vision-2.0-instruct",
+      "modelRef": "model:tencent/hy-vision-2.0-instruct",
+      "status": "covered"
+    },
+    {
+      "officialName": "HY-Vision-1.5-Thinking",
+      "callId": "hunyuan-t1-vision-20250916",
+      "modelRef": "model:tencent/hy-vision-1.5-thinking",
+      "status": "covered"
+    },
+    {
+      "officialName": "HY-Vision-Video",
+      "callId": "hunyuan-turbos-vision-video-20250728",
+      "modelRef": "model:tencent/hy-vision-video",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-Image-3.5",
+      "callId": "hy-image-v3.5",
+      "modelRef": "model:tencent/hy-image-3.5",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-Image-3.0",
+      "callId": "hy-image-v3",
+      "modelRef": "model:tencent/hy-image-3.0",
+      "status": "retired_historical",
+      "ownerNote": "Retired on Tencent Cloud TokenHub effective 2026-11-12; replaced by Hy-Image-3.5."
+    },
+    {
+      "officialName": "HY-Video-1.5",
+      "callId": "hy-video-1.5",
+      "modelRef": "model:tencent/hy-video-1.5",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy3D 3.6",
+      "callId": "hy-3d-3.6",
+      "modelRef": "model:tencent/hy-3d-3.6",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy3D 3.6 flash",
+      "callId": "hy-3d-3.6-flash",
+      "modelRef": "model:tencent/hy-3d-3.6-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-World-2.1-panorama",
+      "callId": "hy-world2-panorama",
+      "modelRef": "model:tencent/hy-world-2.1-panorama",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-World-2.1-scene",
+      "callId": "hy-world2-scene",
+      "modelRef": "model:tencent/hy-world-2.1-scene",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-Nomas-v1.0",
+      "callId": "hy-nomas-v1.0",
+      "modelRef": "model:tencent/hy-nomas-v1.0",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy ASR 3.0",
+      "callId": "hy-asr-3.0",
+      "modelRef": "model:tencent/hy-asr-3.0",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy SimulMT",
+      "callId": "hy-simulmt",
+      "modelRef": "model:tencent/hy-simulmt",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy Decision Flash",
+      "callId": "hy-decision-v0.1-flash",
+      "modelRef": "model:tencent/hy-decision-v0.1-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "WeMM-Embedding-Omni-0.9B",
+      "modelRef": "model:tencent/wemm-embedding-omni-0.9b",
+      "status": "covered"
+    },
+    {
+      "officialName": "WeMM-Embedding-Omni-35B-A3B",
+      "modelRef": "model:tencent/wemm-embedding-omni-35b-a3b",
+      "status": "covered"
+    },
+    {
+      "officialName": "Tencent-Yuanbao-Reranker-v1.5-2B",
+      "modelRef": "model:tencent/tencent-yuanbao-reranker-v1.5-2b",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy4.1 flash",
+      "callId": "hy4-flash",
+      "modelRef": "model:tencent/hy4-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy4",
+      "callId": "hy4",
+      "modelRef": "model:tencent/hy4",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy3",
+      "callId": "hy3",
+      "modelRef": "model:tencent/hy3",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-MT3-Pro",
+      "callId": "hy-mt3-pro",
+      "modelRef": "model:tencent/hy-mt3-pro",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-MT3-Plus",
+      "callId": "hy-mt3-plus",
+      "modelRef": "model:tencent/hy-mt3-plus",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-MT3-Lite",
+      "callId": "hy-mt3-lite",
+      "modelRef": "model:tencent/hy-mt3-lite",
+      "status": "covered"
+    },
+    {
+      "officialName": "HY-Vision-2.0-Instruct",
+      "callId": "hy-vision-2.0-instruct",
+      "modelRef": "model:tencent/hy-vision-2.0-instruct",
+      "status": "covered"
+    },
+    {
+      "officialName": "HY-Vision-1.5-Thinking",
+      "callId": "hunyuan-t1-vision-20250916",
+      "modelRef": "model:tencent/hy-vision-1.5-thinking",
+      "status": "covered"
+    },
+    {
+      "officialName": "HY-Vision-Video",
+      "callId": "hunyuan-turbos-vision-video-20250728",
+      "modelRef": "model:tencent/hy-vision-video",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-Image-3.5",
+      "callId": "hy-image-v3.5",
+      "modelRef": "model:tencent/hy-image-3.5",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-Image-3.0",
+      "callId": "hy-image-v3",
+      "modelRef": "model:tencent/hy-image-3.0",
+      "status": "retired_historical",
+      "ownerNote": "Retired on Tencent Cloud TokenHub effective 2026-11-12; replaced by Hy-Image-3.5."
+    },
+    {
+      "officialName": "HY-Video-1.5",
+      "callId": "hy-video-1.5",
+      "modelRef": "model:tencent/hy-video-1.5",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy3D 3.6",
+      "callId": "hy-3d-3.6",
+      "modelRef": "model:tencent/hy-3d-3.6",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy3D 3.6 flash",
+      "callId": "hy-3d-3.6-flash",
+      "modelRef": "model:tencent/hy-3d-3.6-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-World-2.1-panorama",
+      "callId": "hy-world2-panorama",
+      "modelRef": "model:tencent/hy-world-2.1-panorama",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-World-2.1-scene",
+      "callId": "hy-world2-scene",
+      "modelRef": "model:tencent/hy-world-2.1-scene",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-Nomas-v1.0",
+      "callId": "hy-nomas-v1.0",
+      "modelRef": "model:tencent/hy-nomas-v1.0",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy ASR 3.0",
+      "callId": "hy-asr-3.0",
+      "modelRef": "model:tencent/hy-asr-3.0",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy SimulMT",
+      "callId": "hy-simulmt",
+      "modelRef": "model:tencent/hy-simulmt",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy Decision Flash",
+      "callId": "hy-decision-v0.1-flash",
+      "modelRef": "model:tencent/hy-decision-v0.1-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "WeMM-Embedding-Omni-0.9B",
+      "modelRef": "model:tencent/wemm-embedding-omni-0.9b",
+      "status": "covered"
+    },
+    {
+      "officialName": "WeMM-Embedding-Omni-35B-A3B",
+      "modelRef": "model:tencent/wemm-embedding-omni-35b-a3b",
+      "status": "covered"
+    },
+    {
+      "officialName": "Tencent-Yuanbao-Reranker-v1.5-2B",
+      "modelRef": "model:tencent/tencent-yuanbao-reranker-v1.5-2b",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy4.1 flash",
+      "callId": "hy4-flash",
+      "modelRef": "model:tencent/hy4-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy4",
+      "callId": "hy4",
+      "modelRef": "model:tencent/hy4",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy3",
+      "callId": "hy3",
+      "modelRef": "model:tencent/hy3",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-MT3-Pro",
+      "callId": "hy-mt3-pro",
+      "modelRef": "model:tencent/hy-mt3-pro",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-MT3-Plus",
+      "callId": "hy-mt3-plus",
+      "modelRef": "model:tencent/hy-mt3-plus",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-MT3-Lite",
+      "callId": "hy-mt3-lite",
+      "modelRef": "model:tencent/hy-mt3-lite",
+      "status": "covered"
+    },
+    {
+      "officialName": "HY-Vision-2.0-Instruct",
+      "callId": "hy-vision-2.0-instruct",
+      "modelRef": "model:tencent/hy-vision-2.0-instruct",
+      "status": "covered"
+    },
+    {
+      "officialName": "HY-Vision-1.5-Thinking",
+      "callId": "hunyuan-t1-vision-20250916",
+      "modelRef": "model:tencent/hy-vision-1.5-thinking",
+      "status": "covered"
+    },
+    {
+      "officialName": "HY-Vision-Video",
+      "callId": "hunyuan-turbos-vision-video-20250728",
+      "modelRef": "model:tencent/hy-vision-video",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-Image-3.5",
+      "callId": "hy-image-v3.5",
+      "modelRef": "model:tencent/hy-image-3.5",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-Image-3.0",
+      "callId": "hy-image-v3",
+      "modelRef": "model:tencent/hy-image-3.0",
+      "status": "retired_historical",
+      "ownerNote": "Retired on Tencent Cloud TokenHub effective 2026-11-12; replaced by Hy-Image-3.5."
+    },
+    {
+      "officialName": "HY-Video-1.5",
+      "callId": "hy-video-1.5",
+      "modelRef": "model:tencent/hy-video-1.5",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy3D 3.6",
+      "callId": "hy-3d-3.6",
+      "modelRef": "model:tencent/hy-3d-3.6",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy3D 3.6 flash",
+      "callId": "hy-3d-3.6-flash",
+      "modelRef": "model:tencent/hy-3d-3.6-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-World-2.1-panorama",
+      "callId": "hy-world2-panorama",
+      "modelRef": "model:tencent/hy-world-2.1-panorama",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-World-2.1-scene",
+      "callId": "hy-world2-scene",
+      "modelRef": "model:tencent/hy-world-2.1-scene",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy-Nomas-v1.0",
+      "callId": "hy-nomas-v1.0",
+      "modelRef": "model:tencent/hy-nomas-v1.0",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy ASR 3.0",
+      "callId": "hy-asr-3.0",
+      "modelRef": "model:tencent/hy-asr-3.0",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy SimulMT",
+      "callId": "hy-simulmt",
+      "modelRef": "model:tencent/hy-simulmt",
+      "status": "covered"
+    },
+    {
+      "officialName": "Hy Decision Flash",
+      "callId": "hy-decision-v0.1-flash",
+      "modelRef": "model:tencent/hy-decision-v0.1-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "WeMM-Embedding-Omni-0.9B",
+      "modelRef": "model:tencent/wemm-embedding-omni-0.9b",
+      "status": "covered"
+    },
+    {
+      "officialName": "WeMM-Embedding-Omni-35B-A3B",
+      "modelRef": "model:tencent/wemm-embedding-omni-35b-a3b",
+      "status": "covered"
+    },
+    {
+      "officialName": "Tencent-Yuanbao-Reranker-v1.5-2B",
+      "modelRef": "model:tencent/tencent-yuanbao-reranker-v1.5-2b",
+      "status": "covered"
     }
   ],
   "pricingUnits": [
@@ -141,6 +823,576 @@
       "serviceRef": "service:tencent/tencent-cloud/hunyuan-3d-api",
       "tariffOffer": "hunyuan-3d-pro",
       "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy4-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy4",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy3",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-mt3-pro",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-mt3-plus",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-mt3-lite",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-vision-2.0-instruct",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-vision-1.5-thinking",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-vision-video",
+      "status": "covered"
+    },
+    {
+      "unit": "per_image",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-image-3.5",
+      "status": "covered"
+    },
+    {
+      "unit": "per_second",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-video-1.5",
+      "status": "covered"
+    },
+    {
+      "unit": "per_credit",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-3d-3.6",
+      "status": "covered"
+    },
+    {
+      "unit": "per_credit",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-3d-3.6-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "per_image",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-world-2.1-panorama",
+      "status": "covered"
+    },
+    {
+      "unit": "per_request",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-world-2.1-scene",
+      "status": "covered"
+    },
+    {
+      "unit": "per_request",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-nomas-v1.0",
+      "status": "covered"
+    },
+    {
+      "unit": "per_second",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-asr-3.0",
+      "status": "covered"
+    },
+    {
+      "unit": "per_second",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-simulmt",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-decision-v0.1-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy4-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy4",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy3",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-mt3-pro",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-mt3-plus",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-mt3-lite",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-vision-2.0-instruct",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-vision-1.5-thinking",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-vision-video",
+      "status": "covered"
+    },
+    {
+      "unit": "per_image",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-image-3.5",
+      "status": "covered"
+    },
+    {
+      "unit": "per_second",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-video-1.5",
+      "status": "covered"
+    },
+    {
+      "unit": "per_credit",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-3d-3.6",
+      "status": "covered"
+    },
+    {
+      "unit": "per_credit",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-3d-3.6-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "per_image",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-world-2.1-panorama",
+      "status": "covered"
+    },
+    {
+      "unit": "per_request",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-world-2.1-scene",
+      "status": "covered"
+    },
+    {
+      "unit": "per_request",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-nomas-v1.0",
+      "status": "covered"
+    },
+    {
+      "unit": "per_second",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-asr-3.0",
+      "status": "covered"
+    },
+    {
+      "unit": "per_second",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-simulmt",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-decision-v0.1-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy4-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy4",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy3",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-mt3-pro",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-mt3-plus",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-mt3-lite",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-vision-2.0-instruct",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-vision-1.5-thinking",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-vision-video",
+      "status": "covered"
+    },
+    {
+      "unit": "per_image",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-image-3.5",
+      "status": "covered"
+    },
+    {
+      "unit": "per_second",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-video-1.5",
+      "status": "covered"
+    },
+    {
+      "unit": "per_credit",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-3d-3.6",
+      "status": "covered"
+    },
+    {
+      "unit": "per_credit",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-3d-3.6-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "per_image",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-world-2.1-panorama",
+      "status": "covered"
+    },
+    {
+      "unit": "per_request",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-world-2.1-scene",
+      "status": "covered"
+    },
+    {
+      "unit": "per_request",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-nomas-v1.0",
+      "status": "covered"
+    },
+    {
+      "unit": "per_second",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-asr-3.0",
+      "status": "covered"
+    },
+    {
+      "unit": "per_second",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-simulmt",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-decision-v0.1-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy4-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy4",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy3",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-mt3-pro",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-mt3-plus",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-mt3-lite",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-vision-2.0-instruct",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-vision-1.5-thinking",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-vision-video",
+      "status": "covered"
+    },
+    {
+      "unit": "per_image",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-image-3.5",
+      "status": "covered"
+    },
+    {
+      "unit": "per_second",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-video-1.5",
+      "status": "covered"
+    },
+    {
+      "unit": "per_credit",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-3d-3.6",
+      "status": "covered"
+    },
+    {
+      "unit": "per_credit",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-3d-3.6-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "per_image",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-world-2.1-panorama",
+      "status": "covered"
+    },
+    {
+      "unit": "per_request",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-world-2.1-scene",
+      "status": "covered"
+    },
+    {
+      "unit": "per_request",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-nomas-v1.0",
+      "status": "covered"
+    },
+    {
+      "unit": "per_second",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-asr-3.0",
+      "status": "covered"
+    },
+    {
+      "unit": "per_second",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-simulmt",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-decision-v0.1-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy4-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy4",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy3",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-mt3-pro",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-mt3-plus",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-mt3-lite",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-vision-2.0-instruct",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-vision-1.5-thinking",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-vision-video",
+      "status": "covered"
+    },
+    {
+      "unit": "per_image",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-image-3.5",
+      "status": "covered"
+    },
+    {
+      "unit": "per_second",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-video-1.5",
+      "status": "covered"
+    },
+    {
+      "unit": "per_credit",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-3d-3.6",
+      "status": "covered"
+    },
+    {
+      "unit": "per_credit",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-3d-3.6-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "per_image",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-world-2.1-panorama",
+      "status": "covered"
+    },
+    {
+      "unit": "per_request",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-world-2.1-scene",
+      "status": "covered"
+    },
+    {
+      "unit": "per_request",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-nomas-v1.0",
+      "status": "covered"
+    },
+    {
+      "unit": "per_second",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-asr-3.0",
+      "status": "covered"
+    },
+    {
+      "unit": "per_second",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-simulmt",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:tencent/tencent-cloud/tokenhub",
+      "tariffOffer": "hy-decision-v0.1-flash",
+      "status": "covered"
     }
   ],
   "pendingItems": [
@@ -149,12 +1401,6 @@
       "subject": "org:tencent/hunyuan#icons/color",
       "reason": "Tencent brand guidelines prohibit unauthorized redistribution of logo SVG assets; recorded as linkOnly.",
       "source": "source:tencent/brand-guidelines"
-    },
-    {
-      "kind": "model",
-      "subject": "Hunyuan-2.0 variants",
-      "reason": "Individual API callIds and public per-token billing tables pending verification on Tencent Cloud docs.",
-      "source": "source:tencent/hunyuan-docs"
     }
   ]
 }

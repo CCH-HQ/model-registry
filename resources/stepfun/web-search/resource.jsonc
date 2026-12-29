@@ -1,0 +1,49 @@
+{
+  "name": "StepFun Internet Search Tool",
+  "owner": "org:stepfun/stepfun",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "阶跃星辰开放平台内置联网搜索工具，按每次联网搜索调用计费，支持在对话模型调用中检索实时网页信息。",
+    "en": "StepFun's built-in internet search grounding tool billed per search call in CNY on China mainland and USD on global endpoints."
+  },
+  "meter": "per_request",
+  "invocationModes": [
+    "builtin_server_tool"
+  ],
+  "applicableModels": [
+    "model:stepfun/step-5",
+    "model:stepfun/step-3.7-flash",
+    "model:stepfun/step-3.5-flash"
+  ],
+  "applicableServices": [
+    "service:stepfun/platform/api"
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:stepfun/pricing-zh",
+      "unit": "per_request",
+      "charges": {
+        "web_search": {
+          "price": "0.04",
+          "unit": "per_request"
+        }
+      },
+      "notes": "CNY 0.04 per internet search call on platform.stepfun.com."
+    },
+    "USD": {
+      "source": "source:stepfun/pricing-en",
+      "unit": "per_request",
+      "charges": {
+        "web_search": {
+          "price": "0.006",
+          "unit": "per_request"
+        }
+      },
+      "notes": "USD 0.006 per internet search call on platform.stepfun.ai."
+    }
+  },
+  "sources": [
+    "source:stepfun/pricing-zh",
+    "source:stepfun/pricing-en"
+  ]
+}

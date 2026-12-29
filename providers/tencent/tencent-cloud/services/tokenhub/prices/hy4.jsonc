@@ -1,0 +1,55 @@
+{
+  "offer": "hy4",
+  "service": "service:tencent/tencent-cloud/tokenhub",
+  "target": "model:tencent/hy4",
+  "seller": "org:tencent/hunyuan",
+  "billingEntity": "org:tencent/hunyuan",
+  "callIds": [
+    "hy4"
+  ],
+  "accessRegion": "cn-guangzhou",
+  "processingScope": "cn-mainland",
+  "market": "CN",
+  "taxBehavior": "tax_inclusive",
+  "serviceMode": "realtime",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:tencent/hunyuan-3d-pricing",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "6",
+        "output": "18",
+        "cache_read": "0.3"
+      },
+      "rules": {
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "charges": {
+            "input": "3",
+            "output": "9",
+            "cache_read": "0.15"
+          },
+          "note": "TokenHub Batch inference CNY rates (Guangzhou & Singapore): input CNY 3, output CNY 9, cache hit CNY 0.15 per 1M tokens.",
+          "source": "source:tencent/hunyuan-3d-pricing"
+        }
+      },
+      "notes": "Tencent Cloud TokenHub postpaid CNY rates per 1M tokens (Guangzhou and Singapore): input CNY 6, output CNY 18, cache hit CNY 0.3; Batch rates in rules."
+    }
+  }
+}

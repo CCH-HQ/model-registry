@@ -1,0 +1,138 @@
+{
+  "changeId": "chg:tariffs/alibaba/qwen4-35b-a3b/0001-initial",
+  "subject": "service:alibaba/bailian/dashscope#prices/qwen4-35b-a3b",
+  "subjectPath": "providers/alibaba/bailian/services/dashscope/prices/qwen4-35b-a3b.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified tariff snapshot for service:alibaba/bailian/dashscope#prices/qwen4-35b-a3b in Round 6.",
+  "sources": [
+    "source:alibaba/pricing-zh"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "cn-beijing"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:alibaba/alibaba-cloud"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "qwen4-35b-a3b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "qwen4-35b-a3b"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "cn"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "CNY": {
+          "source": "source:alibaba/pricing-zh",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.4",
+            "output": "2.4"
+          },
+          "rules": {
+            "intl": {
+              "kind": "region_adjustment",
+              "region": "ap-southeast-1",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "output"
+              ],
+              "charges": {
+                "input": "0.438",
+                "output": "2.625"
+              },
+              "note": "Alibaba Cloud Model Studio International (Singapore) CNY list rates for qwen4-35b-a3b.",
+              "source": "source:alibaba/pricing-zh"
+            },
+            "batch": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "output"
+              ],
+              "multiplier": "0.5",
+              "note": "Bailian Batch API bills input and output tokens at 50% of realtime list prices; cannot combine with context caching.",
+              "source": "source:alibaba/pricing-zh"
+            }
+          },
+          "notes": "Beijing (cn-beijing) and Global CNY list rates per 1M tokens for 0 < input <= 1M tokens; International Singapore adjustment and 50% Batch discount captured in rules."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:alibaba/alibaba-cloud"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:alibaba/bailian/dashscope"
+    },
+    {
+      "op": "add",
+      "path": "/serviceMode",
+      "newValue": "realtime"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:alibaba/qwen4-35b-a3b"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}
