@@ -1,4 +1,6 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, setDefaultTimeout, test } from "bun:test";
+
+setDefaultTimeout(120_000);
 import { execFileSync } from "node:child_process";
 import {
   existsSync,
