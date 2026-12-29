@@ -1,0 +1,45 @@
+{
+  "name": "Ideogram API v2",
+  "provider": "provider:ideogram/ideogram-api",
+  "seller": "org:ideogram/ideogram",
+  "operator": "org:ideogram/ideogram",
+  "billingEntity": "org:ideogram/ideogram",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "ideogram-rest-v2"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.ideogram.ai/v2/image/generate/{model}",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "ideogram-rest-v2",
+      "notes": "Primary raster image generation endpoint (plus /precise-edit, /remix, /inpaint, /reframe, /replace-background, /describe, /remove-background, and /remove-object routes)."
+    },
+    {
+      "url": "https://api.ideogram.ai/v2/svg/generate/ideogram-vector-1",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "ideogram-rest-v2",
+      "notes": "Native SVG vector generation endpoint (paired with /v2/svg/vectorize/ideogram-vector-1 for raster-to-SVG conversion)."
+    },
+    {
+      "url": "https://api.ideogram.ai/v2/design/layerize/ideogram-4-6",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "ideogram-rest-v2",
+      "notes": "Design layer decomposition endpoint separating flat 1K/2K artwork into background, foreground transparent PNG layers, and optional editable SVG text."
+    }
+  ],
+  "sources": [
+    "source:ideogram/docs-v2-models",
+    "source:ideogram/docs-layerize-46",
+    "source:ideogram/docs-v2-deprecations"
+  ]
+}

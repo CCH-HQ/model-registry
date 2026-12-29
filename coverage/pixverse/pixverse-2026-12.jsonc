@@ -1,0 +1,125 @@
+{
+  "lab": "org:pixverse/pixverse",
+  "group": "vertical",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": false,
+    "includeOpenWeightsOnly": false,
+    "includePreview": true,
+    "regions": [
+      "global"
+    ],
+    "notes": "Covers all active PixVerse Open Platform video generation models (V7, V6 Max, C1, V6, V5.6, V5.5, V5) with published USD/credit tariffs, the R-series real-time world models (R2, R1), and non-model Solutions metered endpoints. Legacy pre-V5 API versions (v5-fast, v4.5, v4, v3.5) without published current pricing tables are explicitly excluded."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://docs.platform.pixverse.ai/model-capability-map-2394982m0.md",
+      "kind": "models_docs",
+      "label": "PixVerse Open Platform Model Capability Map",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.platform.pixverse.ai/pixverse-api-pricing-2394995m0.md",
+      "kind": "pricing_page",
+      "label": "PixVerse Open Platform API Pricing",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.platform.pixverse.ai/changelog-2394996m0.md",
+      "kind": "release_notes",
+      "label": "PixVerse Open Platform Changelog",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "PixVerse V7",
+      "callId": "v7",
+      "modelRef": "model:pixverse/pixverse-v7",
+      "status": "covered"
+    },
+    {
+      "officialName": "PixVerse V6 Max",
+      "callId": "v6-max",
+      "modelRef": "model:pixverse/pixverse-v6-max",
+      "status": "covered"
+    },
+    {
+      "officialName": "PixVerse C1",
+      "callId": "c1",
+      "modelRef": "model:pixverse/pixverse-c1",
+      "status": "covered"
+    },
+    {
+      "officialName": "PixVerse V6",
+      "callId": "v6",
+      "modelRef": "model:pixverse/pixverse-v6",
+      "status": "covered"
+    },
+    {
+      "officialName": "PixVerse V5.6",
+      "callId": "v5.6",
+      "modelRef": "model:pixverse/pixverse-v5-6",
+      "status": "covered"
+    },
+    {
+      "officialName": "PixVerse V5.5",
+      "callId": "v5.5",
+      "modelRef": "model:pixverse/pixverse-v5-5",
+      "status": "covered"
+    },
+    {
+      "officialName": "PixVerse V5",
+      "callId": "v5",
+      "modelRef": "model:pixverse/pixverse-v5",
+      "status": "covered"
+    },
+    {
+      "officialName": "PixVerse R2",
+      "modelRef": "model:pixverse/pixverse-r2",
+      "status": "covered"
+    },
+    {
+      "officialName": "PixVerse R1",
+      "modelRef": "model:pixverse/pixverse-r1",
+      "status": "covered"
+    },
+    {
+      "officialName": "PixVerse V5 Fast (v5-fast)",
+      "callId": "v5-fast",
+      "status": "excluded",
+      "reason": "Legacy T2V/I2V compatibility ID omitted from current Model Capability Map and published API pricing schedule."
+    },
+    {
+      "officialName": "PixVerse V4.5 / V4 / V3.5 (v4.5, v4, v3.5)",
+      "status": "excluded",
+      "reason": "Superseded pre-V5 legacy API versions listed only for backward compatibility with no current public rate rows in PixVerse API Pricing."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "per_second",
+      "serviceRef": "service:pixverse/pixverse-api/video-api",
+      "tariffOffer": "pixverse-v7",
+      "status": "covered"
+    },
+    {
+      "unit": "per_request",
+      "serviceRef": "service:pixverse/pixverse-api/video-api",
+      "tariffOffer": "pixverse-v5-6",
+      "status": "covered"
+    }
+  ],
+  "evidence": {
+    "/models": [
+      "source:pixverse/docs-capability-map",
+      "source:pixverse/docs-changelog",
+      "source:pixverse/blog-v7",
+      "source:pixverse/blog-r2",
+      "source:pixverse/blog-r1"
+    ],
+    "/pricingUnits": [
+      "source:pixverse/docs-pricing"
+    ]
+  }
+}

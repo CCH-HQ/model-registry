@@ -1,0 +1,98 @@
+{
+  "changeId": "chg:services/luma/luma-api-dream-machine-v1/0001-initial",
+  "subject": "service:luma/luma-api/dream-machine-v1",
+  "subjectPath": "providers/luma/luma-api/services/dream-machine-v1/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T05:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of service:luma/luma-api/dream-machine-v1 in Round 7.",
+  "sources": [
+    "source:luma/docs-dm-video",
+    "source:luma/docs-dm-image",
+    "source:luma/docs-photon-changelog",
+    "source:luma/docs-agents-migration"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:luma/luma"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.lumalabs.ai/dream-machine/v1/generations",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "luma-dream-machine-v1",
+          "notes": "Legacy Dream Machine video generation endpoint (ray-3, ray-2, ray-flash-2); Luma directs video API callers to migrate to Ray 3.2 on the Luma Agents API."
+        },
+        {
+          "url": "https://api.lumalabs.ai/dream-machine/v1/generations/image",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "luma-dream-machine-v1",
+          "notes": "Dream Machine image generation endpoint serving photon-1 and photon-flash-1."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Luma Dream Machine API v1"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:luma/luma"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "luma-dream-machine-v1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:luma/luma-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:luma/luma"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:luma/docs-dm-video",
+        "source:luma/docs-dm-image",
+        "source:luma/docs-photon-changelog",
+        "source:luma/docs-agents-migration"
+      ]
+    }
+  ]
+}

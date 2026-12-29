@@ -1,0 +1,150 @@
+{
+  "lab": "org:ideogram/ideogram",
+  "group": "vertical",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": false,
+    "includeOpenWeightsOnly": true,
+    "includePreview": false,
+    "regions": [
+      "global"
+    ],
+    "notes": "Complete coverage of all 12 first-party Ideogram models as of 2026-12-30 across Ideogram API v2 and Hugging Face open weights: Ideogram 4.6, 4.6 Dev (open weights), 4.6 Layerize, 4.5, 4.0 (hosted + open weights), 4.0 Transparent, Vector, 3.0, 3.0 Transparent, 2a, 2.0, and 1.0, plus Custom Model Training ($40/run). Partner models hosted on Ideogram API v2 (including co-developed P-Image-Ideogram with Pruna and ~30 third-party video/image/upscale partner models) are explicitly excluded from first-party Ideogram model scope."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://developer.ideogram.ai/v2/ideogram-api/models.md",
+      "kind": "models_docs",
+      "label": "Ideogram API v2 Models Guide",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://ideogram.ai/pricing/api/",
+      "kind": "pricing_page",
+      "label": "Ideogram API Pricing",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://developer.ideogram.ai/v2/ideogram-api/deprecations.md",
+      "kind": "release_notes",
+      "label": "Ideogram API Deprecations",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://ideogram.ai/llm-info/",
+      "kind": "models_docs",
+      "label": "Ideogram Plain Facts Reference",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "Ideogram 4.6",
+      "callId": "ideogram-4-6",
+      "modelRef": "model:ideogram/ideogram-4-6",
+      "status": "covered"
+    },
+    {
+      "officialName": "Ideogram 4.6 Dev",
+      "modelRef": "model:ideogram/ideogram-4-6-dev",
+      "status": "covered"
+    },
+    {
+      "officialName": "Ideogram 4.6 Layerize",
+      "callId": "design/layerize/ideogram-4-6",
+      "modelRef": "model:ideogram/ideogram-4-6-layerize",
+      "status": "covered"
+    },
+    {
+      "officialName": "Ideogram 4.5",
+      "callId": "ideogram-4-5",
+      "modelRef": "model:ideogram/ideogram-4-5",
+      "status": "covered"
+    },
+    {
+      "officialName": "Ideogram 4.0",
+      "callId": "ideogram-4",
+      "modelRef": "model:ideogram/ideogram-4",
+      "status": "covered"
+    },
+    {
+      "officialName": "Ideogram 4.0 Transparent",
+      "callId": "ideogram-4-transparent",
+      "modelRef": "model:ideogram/ideogram-4-transparent",
+      "status": "covered"
+    },
+    {
+      "officialName": "Ideogram Vector",
+      "callId": "ideogram-vector-1",
+      "modelRef": "model:ideogram/ideogram-vector-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "Ideogram 3.0",
+      "callId": "ideogram-3",
+      "modelRef": "model:ideogram/ideogram-3",
+      "status": "covered"
+    },
+    {
+      "officialName": "Ideogram 3.0 Transparent",
+      "callId": "ideogram-3-transparent",
+      "modelRef": "model:ideogram/ideogram-3-transparent",
+      "status": "covered"
+    },
+    {
+      "officialName": "Ideogram 2a",
+      "callId": "ideogram-2a",
+      "modelRef": "model:ideogram/ideogram-2a",
+      "status": "covered"
+    },
+    {
+      "officialName": "Ideogram 2.0",
+      "callId": "ideogram-2",
+      "modelRef": "model:ideogram/ideogram-2",
+      "status": "covered"
+    },
+    {
+      "officialName": "Ideogram 1.0",
+      "callId": "ideogram-1",
+      "modelRef": "model:ideogram/ideogram-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "Ideogram 3.0 Character (ideogram-3-character)",
+      "callId": "ideogram-3-character",
+      "modelRef": "model:ideogram/ideogram-3",
+      "status": "alias_of_covered",
+      "reason": "Dedicated character-reference mode of Ideogram 3.0 documented and priced inside the ideogram-3 tariff ($0.10/$0.15/$0.20)."
+    },
+    {
+      "officialName": "P-Image-Ideogram (Pruna × Ideogram) & Hosted Partner Models",
+      "status": "excluded",
+      "reason": "Grouped under 'Partner models' on ideogram.ai/pricing/api/ (co-developed with Pruna and ~30 third-party partner video/image/upscale models hosted on Ideogram API v2 rather than standalone first-party Ideogram models)."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "per_image",
+      "serviceRef": "service:ideogram/ideogram-api/api-v2",
+      "tariffOffer": "ideogram-4-6",
+      "status": "covered"
+    },
+    {
+      "unit": "per_request",
+      "serviceRef": "service:ideogram/ideogram-api/api-v2",
+      "status": "covered",
+      "reason": "Covered via metered resource resources/ideogram/custom-model-training/resource.jsonc ($40 per custom model training run)."
+    }
+  ],
+  "evidence": {
+    "/models": [
+      "source:ideogram/docs-v2-models",
+      "source:ideogram/llm-info",
+      "source:ideogram/tool-p-image"
+    ],
+    "/pricingUnits": [
+      "source:ideogram/pricing-api",
+      "source:ideogram/docs-v2-deprecations"
+    ]
+  }
+}

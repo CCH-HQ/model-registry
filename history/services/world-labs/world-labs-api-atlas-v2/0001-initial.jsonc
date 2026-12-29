@@ -1,0 +1,89 @@
+{
+  "changeId": "chg:services/world-labs/world-labs-api-atlas-v2/0001-initial",
+  "subject": "service:world-labs/world-labs-api/atlas-v2",
+  "subjectPath": "providers/world-labs/world-labs-api/services/atlas-v2/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T05:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of service:world-labs/world-labs-api/atlas-v2 in Round 7.",
+  "sources": [
+    "source:world-labs/docs-atlas-tasks",
+    "source:world-labs/docs-atlas-generate",
+    "source:world-labs/docs-atlas-billing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:world-labs/world-labs"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.atlas.worldlabs.ai/api/v2/tasks:atlasGenerate",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "worldlabs-atlas-v2",
+          "notes": "Asynchronous Atlas view-generation task endpoint; sibling v2 tasks include atlasTextToImage, images2PosedRGBD, atlasChisel, posedImages2Splats, and splats2Mesh."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "World Labs Atlas Developer API v2"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:world-labs/world-labs"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "worldlabs-atlas-v2"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:world-labs/world-labs-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:world-labs/world-labs"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:world-labs/docs-atlas-tasks",
+        "source:world-labs/docs-atlas-generate",
+        "source:world-labs/docs-atlas-billing"
+      ]
+    }
+  ]
+}

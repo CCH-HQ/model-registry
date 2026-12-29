@@ -1,0 +1,134 @@
+{
+  "lab": "org:world-labs/world-labs",
+  "group": "vertical",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": false,
+    "includeOpenWeightsOnly": false,
+    "includePreview": true,
+    "regions": [
+      "global"
+    ],
+    "notes": "Complete coverage of World Labs' spatial intelligence catalog as of 2026-12-30: all 4 Marble API models (deprecated with hard discontinuation on 2027-01-08 and verified USD tariffs), active successor Atlas on Atlas Developer API v2 (unpriced static API table; console-billed at 1,000 credits = $1 USD), Frameboy real-time preview, and Martel / RTFM research releases."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://docs.worldlabs.ai/api/models.md",
+      "kind": "models_docs",
+      "label": "World Labs Marble API Models",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.worldlabs.ai/api/pricing.md",
+      "kind": "pricing_page",
+      "label": "World Labs Marble API Pricing",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.worldlabs.ai/discontinuation.md",
+      "kind": "release_notes",
+      "label": "World Labs Marble Discontinuation Notice",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.atlas.worldlabs.ai/task-overview.md",
+      "kind": "models_docs",
+      "label": "World Labs Atlas Developer API Task Overview",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.atlas.worldlabs.ai/billing.md",
+      "kind": "pricing_page",
+      "label": "World Labs Atlas Billing",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "Atlas",
+      "callId": "atlasGenerate",
+      "modelRef": "model:world-labs/atlas",
+      "status": "covered"
+    },
+    {
+      "officialName": "Frameboy",
+      "modelRef": "model:world-labs/frameboy",
+      "status": "covered"
+    },
+    {
+      "officialName": "Martel",
+      "modelRef": "model:world-labs/martel",
+      "status": "covered"
+    },
+    {
+      "officialName": "RTFM",
+      "modelRef": "model:world-labs/rtfm",
+      "status": "covered"
+    },
+    {
+      "officialName": "Marble 1.1 Plus",
+      "callId": "marble-1.1-plus",
+      "modelRef": "model:world-labs/marble-1-1-plus",
+      "status": "covered"
+    },
+    {
+      "officialName": "Marble 1.1",
+      "callId": "marble-1.1",
+      "modelRef": "model:world-labs/marble-1-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "Marble 1.0",
+      "callId": "marble-1.0",
+      "modelRef": "model:world-labs/marble-1-0",
+      "status": "covered"
+    },
+    {
+      "officialName": "Marble 1.0 Draft",
+      "callId": "marble-1.0-draft",
+      "modelRef": "model:world-labs/marble-1-0-draft",
+      "status": "covered"
+    },
+    {
+      "officialName": "Marble 0.1-plus",
+      "callId": "Marble 0.1-plus",
+      "modelRef": "model:world-labs/marble-1-0",
+      "status": "alias_of_covered",
+      "reason": "Official legacy display alias for marble-1.0 documented in World Labs Marble API docs."
+    },
+    {
+      "officialName": "Marble 0.1-mini",
+      "callId": "Marble 0.1-mini",
+      "modelRef": "model:world-labs/marble-1-0-draft",
+      "status": "alias_of_covered",
+      "reason": "Official legacy display alias for marble-1.0-draft documented in World Labs Marble API docs."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "per_request",
+      "serviceRef": "service:world-labs/world-labs-api/marble-v1",
+      "tariffOffer": "marble-1-1-plus",
+      "status": "covered"
+    },
+    {
+      "unit": "per_credit",
+      "serviceRef": "service:world-labs/world-labs-api/atlas-v2",
+      "status": "unpriced",
+      "reason": "Atlas Developer API converts at 1,000 credits = $1 USD, but per-task API credit schedules are displayed dynamically in the Atlas Console rather than published in a static public rate table."
+    }
+  ],
+  "evidence": {
+    "/models": [
+      "source:world-labs/docs-marble-models",
+      "source:world-labs/docs-marble-discontinuation",
+      "source:world-labs/docs-atlas-tasks",
+      "source:world-labs/blog-martel",
+      "source:world-labs/blog-rtfm"
+    ],
+    "/pricingUnits": [
+      "source:world-labs/docs-marble-pricing",
+      "source:world-labs/docs-atlas-billing"
+    ]
+  }
+}

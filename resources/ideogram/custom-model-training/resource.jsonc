@@ -1,0 +1,36 @@
+{
+  "name": "Ideogram Custom Model Training",
+  "owner": "org:ideogram/ideogram",
+  "category": "fine_tuning",
+  "description": {
+    "zh-CN": "Ideogram API 官方定制视觉风格与品牌资产模型训练服务，支持基于 Ideogram 3.0 或 Ideogram 4.0 基础模型训练专属自定义权重，按每次训练任务固定收取美元费用，训练完成后可通过自定义模型生成端点按张调用。",
+    "en": "Ideogram's first-party custom visual style and brand-asset fine-tuning service for Ideogram 3.0 and Ideogram 4.0 base models, billed at a flat USD fee per training run with trained models callable via per-image custom generation rates."
+  },
+  "meter": "per_request",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableModels": [
+    "model:ideogram/ideogram-4",
+    "model:ideogram/ideogram-3"
+  ],
+  "applicableServices": [
+    "service:ideogram/ideogram-api/api-v2"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:ideogram/pricing-api",
+      "coverage": "complete",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "finetune_training": "40"
+      },
+      "notes": "Flat $40 USD per custom model training run (applicable to Ideogram 3.0 and Ideogram 4.0 custom models; inference billed separately at $0.06/$0.12/$0.18 on 3.0 or $0.06/$0.12/$0.20 on 4.0)."
+    }
+  },
+  "sources": [
+    "source:ideogram/pricing-api",
+    "source:ideogram/docs-v2-models"
+  ]
+}
