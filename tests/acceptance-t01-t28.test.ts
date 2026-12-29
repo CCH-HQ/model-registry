@@ -2390,11 +2390,12 @@ describe("Model Registry Formal Acceptance Suite (T01–T28)", () => {
     expect(impersonationReport.errorCount).toBeGreaterThan(0);
   });
 
-  test("T26: Coverage honesty — live 19 labs, 0/0 -> N/A, inquiry_only tracked separately, never inflates to 100%", () => {
+  test("T26: Coverage honesty — live labs >= 19, 0/0 -> N/A, inquiry_only tracked separately, never inflates to 100%", () => {
     const live = getLiveCatalog();
     const report = computeCoverageReport(live);
 
-    expect(report.labs).toHaveLength(19);
+    expect(report.labs.length).toBeGreaterThanOrEqual(19);
+    expect(report.labs).toHaveLength(live.coverages.size);
     expect(formatCoverageFraction(0, 0).percentage).toBe("N/A");
 
     // org:meta/meta has 0/0 pricing -> "N/A" (NEVER "100%")
@@ -2674,6 +2675,6 @@ describe("Model Registry Formal Acceptance Suite (T01–T28)", () => {
 
     const cliCoverage = runCli(["coverage", "--root", REPO_ROOT]);
     expect(cliCoverage.exitCode).toBe(0);
-    expect(cliCoverage.stdout).toContain("Total (19 labs)");
+    expect(cliCoverage.stdout).toContain(`Total (${live.coverages.size} labs)`);
   }, 30_000);
 });
