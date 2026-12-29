@@ -1,0 +1,50 @@
+{
+  "id": "benchmark:mteb/rteb",
+  "name": "RTEB (Retrieval Embedding Benchmark)",
+  "maintainer": "org:mteb/mteb",
+  "version": "1.0",
+  "task": "search",
+  "subsets": [
+    {
+      "key": "text_28",
+      "name": "RTEB Text (28 datasets: 15 open + 13 private)",
+      "sampleCount": 28
+    },
+    {
+      "key": "multimodal_14",
+      "name": "RTEB Multimodal (14 visual document retrieval datasets)",
+      "sampleCount": 14
+    },
+    {
+      "key": "open_17",
+      "name": "MTEB RTEB Open Split (17 public retrieval datasets)",
+      "sampleCount": 17
+    }
+  ],
+  "metric": "ndcg_at_10",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://huggingface.co/spaces/embedding-benchmark/RTEB",
+  "kind": "dynamic_leaderboard",
+  "tags": [
+    "embedding",
+    "retrieval",
+    "search",
+    "multimodal",
+    "mteb",
+    "ndcg"
+  ],
+  "description": {
+    "zh-CN": "RTEB（Retrieval Embedding Benchmark）是由 MTEB 社区维护的下一代检索向量模型评测基准，旨在检验开放与未公开私域数据集上的真实泛化检索能力。基准覆盖法律、金融、医疗、代码及多语言等多领域文档检索任务，并包含文本检索与多模态文档图像检索子集，统一以 nDCG@10 百分制平均得分衡量向量模型的跨领域排序精度与抗过拟合表现。",
+    "en": "RTEB (Retrieval Embedding Benchmark) is a retrieval-focused evaluation benchmark maintained by the MTEB community to measure out-of-distribution generalization across public and private held-out datasets. Spanning legal, financial, healthcare, code, and multilingual domains alongside visual document retrieval, RTEB separates open-corpus and combined evaluation splits and reports mean nDCG@10 on a 0 to 100 scale to quantify embedding retrieval quality."
+  },
+  "sources": [
+    "source:benchmarks/rteb-leaderboard",
+    "source:benchmarks/rteb-repo",
+    "source:benchmarks/mteb-results-repo"
+  ]
+}

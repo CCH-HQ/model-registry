@@ -1,0 +1,54 @@
+{
+  "id": "benchmark:bigcode/bigcodebench",
+  "name": "BigCodeBench",
+  "maintainer": "org:bigcode/bigcode",
+  "version": "1.0",
+  "task": "code",
+  "subsets": [
+    {
+      "key": "full_instruct",
+      "name": "BigCodeBench Full (Instruct)",
+      "sampleCount": 1140
+    },
+    {
+      "key": "full_complete",
+      "name": "BigCodeBench Full (Complete)",
+      "sampleCount": 1140
+    },
+    {
+      "key": "hard_instruct",
+      "name": "BigCodeBench Hard (Instruct)",
+      "sampleCount": 148
+    },
+    {
+      "key": "hard_complete",
+      "name": "BigCodeBench Hard (Complete)",
+      "sampleCount": 148
+    }
+  ],
+  "metric": "pass_at_1",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://bigcode-bench.github.io/",
+  "kind": "static_dataset",
+  "tags": [
+    "code",
+    "python",
+    "function-calling",
+    "unit-tests",
+    "pass-at-1"
+  ],
+  "description": {
+    "zh-CN": "BigCodeBench 是由 BigCode Project 维护的复杂代码生成评测基准，面向需要综合调用多领域 Python 第三方库与组合函数接口的实用编程任务。完整集涵盖 1,140 道精细设计的编程题目，并进一步遴选出 148 道高难度 Hard 子集，同时区分指令对话（Instruct）与代码补全（Complete）两种评测模式，通过自动化单元测试执行计算 Pass@1 通过率百分数。",
+    "en": "BigCodeBench is an execution-based code generation benchmark maintained by the BigCode Project targeting practical programming tasks requiring diverse Python library invocations and complex multi-step instructions. The benchmark consists of 1,140 fine-grained problems in its full set plus a curated 148-problem Hard subset, each evaluated in both natural-language Instruct and docstring Complete modes using automated unit-test pass@1 percentage accuracy."
+  },
+  "sources": [
+    "source:benchmarks/bigcodebench-leaderboard",
+    "source:benchmarks/bigcodebench-paper",
+    "source:benchmarks/bigcodebench-repo"
+  ]
+}

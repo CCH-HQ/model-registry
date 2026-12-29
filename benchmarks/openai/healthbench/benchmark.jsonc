@@ -1,0 +1,49 @@
+{
+  "id": "benchmark:openai/healthbench",
+  "name": "HealthBench",
+  "maintainer": "org:openai/openai",
+  "version": "1.0",
+  "task": "reasoning",
+  "subsets": [
+    {
+      "key": "full",
+      "name": "HealthBench Full",
+      "sampleCount": 5000
+    },
+    {
+      "key": "consensus",
+      "name": "HealthBench Consensus",
+      "sampleCount": 3671
+    },
+    {
+      "key": "hard",
+      "name": "HealthBench Hard",
+      "sampleCount": 1000
+    }
+  ],
+  "metric": "rubric_score",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://openai.com/index/healthbench/",
+  "kind": "static_dataset",
+  "tags": [
+    "medical",
+    "healthcare",
+    "clinical",
+    "rubric",
+    "safety",
+    "dialogue"
+  ],
+  "description": {
+    "zh-CN": "HealthBench 是由 OpenAI 与全球 262 位执业临床医生共同构建的医疗健康多轮对话评测基准。基准收录 5,000 段贴近真实场景的医患与临床咨询对话，每段对话配备由医生编写的加权细粒度评分量表，并划分 3,671 题共识子集（Consensus）与 1,000 题高难子集（Hard），以百分制量表加权得分衡量模型在临床准确性、沟通清晰度与用药安全方面的综合表现。",
+    "en": "HealthBench is a clinical health evaluation benchmark developed by OpenAI in collaboration with 262 practicing physicians worldwide. It comprises 5,000 realistic multi-turn healthcare conversations graded against 57,237 physician-authored weighted rubric criteria, alongside a 3,671-example Consensus subset validated by multiple clinicians and a 1,000-example Hard subset. Models are scored on a 0 to 100 percentage rubric scale measuring clinical safety, accuracy, and communication quality."
+  },
+  "sources": [
+    "source:benchmarks/openai-healthbench-blog",
+    "source:benchmarks/openai-healthbench-paper"
+  ]
+}
