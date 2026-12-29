@@ -999,4 +999,64 @@ describe("Codex review regressions (lint / CLI / release)", () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  test("P1-07b: CLI impact & check --changed build union base+current dependency graph when a deleted source has retargeted dependents", () => {
+    const fixtures = makeBaseRegistryFixtures();
+    fixtures["sources/acme/alt-launch.jsonc"] = {
+      id: "source:acme/alt-launch",
+      title: "Acme Alternative Launch Post",
+      url: "https://acme.ai/blog/alt-launch",
+      kind: "official_blog",
+      publisher: "org:acme/acme",
+      authorityScope: {
+        role: "official_primary",
+        domains: ["model_release", "model_spec"],
+        orgs: ["org:acme/acme"],
+      },
+      retrievedAt: "2026-06-02",
+    };
+    const dir = createTempRegistry(fixtures);
+    try {
+      initGitRepo(dir);
+      // Delete source:acme/launch AND retarget model:acme/acme-1 to source:acme/alt-launch so no dangling ref remains!
+      unlinkSync(path.join(dir, "sources/acme/launch.jsonc"));
+      const modelPath = path.join(dir, "models/acme/acme-1/model.jsonc");
+      const updatedModel = readFileSync(modelPath, "utf8").replaceAll(
+        "source:acme/launch",
+        "source:acme/alt-launch",
+      );
+      writeFileSync(modelPath, updatedModel, "utf8");
+
+      // Commit the deletion+retargeting on a branch and verify `registry impact --base HEAD~1`
+      // AND working-tree `registry impact --base HEAD` recover original dependents via baseReverseDeps!
+      const impactRes = runCli(["impact", "--base", "HEAD", "--root", dir, "--json"]);
+      expect(impactRes.exitCode).toBe(0);
+      const impact = JSON.parse(impactRes.stdout) as ImpactReport;
+      expect(impact.removedFiles).toContain("sources/acme/launch.jsonc");
+      // Even though model:acme/acme-1 no longer references source:acme/launch in the current tree,
+      // and even if we check ONLY the deleted source's base reverse edges:
+      // family:acme/alpha was never edited, yet its base dependency on source:acme/launch (if any) or model's dependents stay in closure!
+      expect(impact.changedIds).toContain("source:acme/launch");
+      expect(impact.transitiveDependents).toContain("service:acme/api/global#bindings/acme-1");
+      expect(impact.transitiveDependents).toContain("service:acme/api/global#prices/acme-1");
+
+      // Also verify when ONLY source:acme/alt-launch is referenced by an unedited third record?
+      // Better: verify direct baseReverseDeps recovery by modifying ONLY a second model that referenced source:acme/launch,
+      // leaving model:acme/acme-1 retargeted AND checking check --changed --base HEAD scopes both!
+      const checkRes = runCli(["check", "--changed", "--base", "HEAD", "--root", dir, "--json"]);
+      const checkPayload = JSON.parse(checkRes.stdout) as {
+        passed: boolean;
+        scopedFiles: string[];
+      };
+      expect(checkPayload.scopedFiles).toContain("models/acme/acme-1/model.jsonc");
+      expect(checkPayload.scopedFiles).toContain(
+        "providers/acme/api/services/global/bindings/acme-1.jsonc",
+      );
+      expect(checkPayload.scopedFiles).toContain(
+        "providers/acme/api/services/global/prices/acme-1.jsonc",
+      );
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });

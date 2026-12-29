@@ -97,6 +97,8 @@ export interface CiInvariantOptions {
   ref?: string;
   /** Pull request base branch or ref (e.g. `main` or `origin/main`). */
   baseRef?: string;
+  /** Event-pinned pull request base commit SHA (`github.event.pull_request.base.sha`). */
+  baseSha?: string;
   /** Previous commit SHA for `push` events (`github.event.before`). */
   beforeSha?: string;
   /** Head commit SHA or ref (defaults to `HEAD`). */
@@ -465,6 +467,7 @@ export function resolveGitDiffRange(
   params: {
     eventName: string;
     baseRef?: string;
+    baseSha?: string;
     beforeSha?: string;
     headSha?: string;
   },
@@ -477,6 +480,21 @@ export function resolveGitDiffRange(
   const eventName = params.eventName.trim();
 
   if (eventName === "pull_request") {
+    const trimmedBaseSha = params.baseSha?.trim() ?? "";
+    if (trimmedBaseSha) {
+      if (!gitRefExists(rootDir, `${trimmedBaseSha}^{commit}`)) {
+        throw new Error(
+          `Unable to resolve pull_request base commit SHA '${trimmedBaseSha}' in '${rootDir}'. Ensure checkout fetches the event base commit.`,
+        );
+      }
+      return {
+        mode: "pull_request",
+        baseRef: trimmedBaseSha,
+        headRef,
+        diffArgs: ["diff", "--name-status", "-z", "-M", `${trimmedBaseSha}...${headRef}`],
+        description: `${trimmedBaseSha}...${headRef}`,
+      };
+    }
     const resolvedBase = resolvePullRequestBase(rootDir, params.baseRef ?? "main");
     return {
       mode: "pull_request",
@@ -616,6 +634,7 @@ export function checkCiInvariants(options: CiInvariantOptions = {}): CiInvariant
   const diffRange = resolveGitDiffRange(rootDir, {
     eventName,
     baseRef: options.baseRef,
+    baseSha: options.baseSha,
     beforeSha: options.beforeSha,
     headSha: options.headSha,
   });
@@ -721,6 +740,7 @@ const USAGE_TEXT = [
   "  --event <name>      GitHub event name (env: EVENT_NAME / GITHUB_EVENT_NAME)",
   "  --ref <ref>         Git ref (env: EVENT_REF / GITHUB_REF)",
   "  --base-ref <ref>    PR base branch or ref (env: BASE_REF / GITHUB_BASE_REF)",
+  "  --base-sha <sha>    Event-pinned PR base commit SHA (env: BASE_SHA)",
   "  --before <sha>      Push before commit SHA (env: BEFORE_SHA)",
   "  --head <ref>        Head commit SHA or ref (env: HEAD_SHA, default: HEAD)",
   "  --actor <name>      GitHub actor / principal (env: ACTOR / GITHUB_ACTOR)",
@@ -751,6 +771,7 @@ export function runCheckCiInvariantsCli(
       eventName: getStringFlag(flags, "event") ?? env.EVENT_NAME ?? env.GITHUB_EVENT_NAME ?? "",
       ref: getStringFlag(flags, "ref") ?? env.EVENT_REF ?? env.GITHUB_REF ?? "",
       baseRef: getStringFlag(flags, "base-ref") ?? env.BASE_REF ?? env.GITHUB_BASE_REF ?? "",
+      baseSha: getStringFlag(flags, "base-sha") ?? env.BASE_SHA ?? "",
       beforeSha: getStringFlag(flags, "before") ?? env.BEFORE_SHA ?? "",
       headSha: getStringFlag(flags, "head") ?? env.HEAD_SHA ?? "HEAD",
       actor: getStringFlag(flags, "actor") ?? env.ACTOR ?? env.GITHUB_ACTOR ?? "",

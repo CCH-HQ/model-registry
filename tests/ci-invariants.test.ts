@@ -546,6 +546,27 @@ describe("Git diff integration: empty-tree initial push, incremental push, PR di
     ]);
     expect(prReport.passed).toBe(true);
 
+    // Event-pinned PR baseSha + headSha MUST take precedence over a moving origin/main branch
+    const baseMainSha = git(repo, ["rev-parse", "origin/main~1"]);
+    const prHeadSha = git(repo, ["rev-parse", "feat/add-correction"]);
+    const pinnedPrReport = checkCiInvariants({
+      rootDir: repo,
+      eventName: "pull_request",
+      baseRef: "main",
+      baseSha: baseMainSha,
+      headSha: prHeadSha,
+      actor: "external-contributor",
+    });
+    expect(pinnedPrReport.diffRange.mode).toBe("pull_request");
+    expect(pinnedPrReport.diffRange.baseRef).toBe(baseMainSha);
+    expect(pinnedPrReport.diffRange.headRef).toBe(prHeadSha);
+    expect(pinnedPrReport.diffRange.description).toBe(`${baseMainSha}...${prHeadSha}`);
+    expect(pinnedPrReport.changedEntries.map((e) => `${e.rawStatus}:${e.path}`).sort()).toEqual([
+      "A:history/models/acme/m1/0002-correction.jsonc",
+      "A:models/acme/m1/model.jsonc",
+    ]);
+    expect(pinnedPrReport.passed).toBe(true);
+
     // Missing base ref MUST throw cleanly (never silently pass with 0 files)
     expect(() =>
       resolveGitDiffRange(repo, {

@@ -37,17 +37,23 @@ jobs:
         id: registry_impact
         env:
           BASE_REF: ${{ github.base_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         shell: bash
         run: |
           set -euo pipefail
 
-          if [ -z "${BASE_REF:-}" ]; then
-            echo "ERROR: github.base_ref is empty; cannot resolve PR base ref." >&2
+          if [ -n "${BASE_SHA:-}" ]; then
+            if ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+              git fetch --no-tags --quiet origin "$BASE_SHA"
+            fi
+            BASE_TARGET="$BASE_SHA"
+          elif [ -n "${BASE_REF:-}" ]; then
+            git fetch --no-tags --quiet origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+            BASE_TARGET="origin/${BASE_REF}"
+          else
+            echo "ERROR: Both github.event.pull_request.base.sha and github.base_ref are empty; cannot resolve PR base commit." >&2
             exit 1
           fi
-
-          git fetch --no-tags --quiet origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
-          BASE_TARGET="origin/${BASE_REF}"
           git rev-parse --verify "${BASE_TARGET}^{commit}" >/dev/null
 
           IMPACT_LOG="$(mktemp)"

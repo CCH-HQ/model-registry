@@ -1,6 +1,7 @@
 #!/usr/bin/env bun
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import {
   classifyRegistryFile,
@@ -310,6 +311,45 @@ interface BaseRemovedMetadata {
   removedIds: string[];
   deletedModelFamilies: string[];
   deletedEventSubjects: string[];
+}
+
+/**
+ * Materialize the `compareBase` Git tree into a short-lived temporary directory and compute its
+ * reverse-dependency graph so incremental `impact` and `check --changed` compute the true union
+ * of base and current reverse-dependency graphs even when dependents were retargeted away from a
+ * deleted or renamed entity.
+ */
+export function loadBaseReverseDeps(
+  rootDir: string,
+  compareBase: string | undefined,
+  repoPrefix: string,
+): ReadonlyMap<string, ReadonlySet<string>> | undefined {
+  if (!compareBase) return undefined;
+  const tmpDir = mkdtempSync(path.join(os.tmpdir(), "mr-base-graph-"));
+  try {
+    const cleanPrefix = repoPrefix.replace(/\/+$/, "");
+    const archiveArgs = ["archive", "--format=tar", compareBase];
+    if (cleanPrefix) {
+      archiveArgs.push(cleanPrefix);
+    }
+    const tarBuf = execFileSync("git", archiveArgs, {
+      cwd: rootDir,
+      maxBuffer: 256 * 1024 * 1024,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    execFileSync("tar", ["-xf", "-", "-C", tmpDir], {
+      input: tarBuf,
+      stdio: ["pipe", "ignore", "pipe"],
+    });
+    const baseRoot = cleanPrefix ? path.join(tmpDir, cleanPrefix) : tmpDir;
+    if (!existsSync(baseRoot)) return undefined;
+    const baseCatalog = loadRegistry(baseRoot);
+    return baseCatalog.reverseDeps;
+  } catch {
+    return undefined;
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
 }
 
 /**
@@ -1465,12 +1505,17 @@ export function runCli(argv: readonly string[]): CliResult {
           gitDiff.repoPrefix,
           gitDiff.removedFiles,
         );
+        const baseReverseDeps =
+          gitDiff.changedFiles.length > 0 || gitDiff.removedFiles.length > 0
+            ? loadBaseReverseDeps(rootDir, gitDiff.compareBase, gitDiff.repoPrefix)
+            : undefined;
         const catalog = loadRegistry(rootDir);
         const report = analyzeImpact(catalog, gitDiff.changedFiles, {
           baseRef,
           asOf,
           removedFiles: gitDiff.removedFiles,
           removedIds: baseMeta.removedIds,
+          baseReverseDeps,
           deletedModelFamilies: baseMeta.deletedModelFamilies,
           deletedEventSubjects: baseMeta.deletedEventSubjects,
           gitEntries: gitDiff.entries,
@@ -1544,6 +1589,7 @@ export function runCli(argv: readonly string[]): CliResult {
         let changedFiles: string[] | undefined;
         let removedFiles: string[] | undefined;
         let removedIds: string[] | undefined;
+        let baseReverseDeps: ReadonlyMap<string, ReadonlySet<string>> | undefined;
         if (changedOnly) {
           const gitDiff = getGitDiff(rootDir, baseRef);
           changedFiles = gitDiff.changedFiles;
@@ -1571,6 +1617,7 @@ export function runCli(argv: readonly string[]): CliResult {
             removedFiles,
           );
           removedIds = baseMeta.removedIds;
+          baseReverseDeps = loadBaseReverseDeps(rootDir, gitDiff.compareBase, gitDiff.repoPrefix);
         }
 
         const catalog = loadRegistry(rootDir);
@@ -1580,6 +1627,7 @@ export function runCli(argv: readonly string[]): CliResult {
           changedFiles,
           removedFiles,
           removedIds,
+          baseReverseDeps,
         });
         if (asJson) {
           const payload = {
