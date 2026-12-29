@@ -1,0 +1,45 @@
+{
+  "id": "benchmark:bright/bright",
+  "name": "BRIGHT",
+  "maintainer": "org:bright/bright",
+  "version": "1.0",
+  "task": "Reasoning-intensive document retrieval across 12 scientific, StackExchange, coding, and mathematical theorem domains",
+  "subsets": [
+    {
+      "key": "original",
+      "name": "Full 12-Domain BRIGHT (Original Queries, nDCG@10)",
+      "sampleCount": 1384
+    },
+    {
+      "key": "gpt4-reasoning",
+      "name": "Full 12-Domain BRIGHT (GPT-4 Reasoning Queries, nDCG@10)",
+      "sampleCount": 1384
+    },
+    {
+      "key": "rechunked-7-domain",
+      "name": "Re-chunked 7-Domain BRIGHT (256-token semantic chunks, nDCG@10)"
+    }
+  ],
+  "metric": "ndcg_at_10",
+  "unit": "score",
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "BRIGHT 是专为推理密集型信息检索场景设计的跨领域学术评测基准，收录一千三百八十四条真实复杂查询，横跨生物学、地球科学、经济学、心理学、机器人学、技术问答社区、算法竞赛题与数学定理证明共十二个专业任务。与传统字面匹配检索基准不同，BRIGHT 中的相关文档往往不与查询共享表面关键词，要求向量检索模型或推理改写管线先推导出底层原理再定位依据，核心评价指标为跨领域宏平均 nDCG@10 分数。",
+    "en": "BRIGHT (Benchmark for Reasoning-Intensive Retrieval) evaluates information retrieval systems on complex queries where relevant passages cannot be found through surface lexical overlap alone. Spanning twelve real-world domains across StackExchange scientific communities, competitive coding problems, and mathematical theorem libraries, its 1,384 queries require multi-step conceptual inference before matching candidate documents. Retrieval quality is reported as macro-averaged nDCG@10 on a 0 to 100 scale, supporting both direct query encoding and LLM-generated reasoning-augmented query reformulations."
+  },
+  "sources": [
+    "source:benchmarks/bright-homepage",
+    "source:benchmarks/bright-paper",
+    "source:benchmarks/bright-repo"
+  ],
+  "homepage": "https://brightbenchmark.github.io/",
+  "kind": "static_dataset",
+  "tags": [
+    "retrieval",
+    "reasoning"
+  ],
+  "range": {
+    "min": "0",
+    "max": "100"
+  }
+}

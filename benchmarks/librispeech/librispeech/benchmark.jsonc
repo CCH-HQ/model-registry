@@ -1,0 +1,41 @@
+{
+  "id": "benchmark:librispeech/librispeech",
+  "name": "LibriSpeech",
+  "maintainer": "org:librispeech/librispeech",
+  "version": "1.0",
+  "task": "English read-speech automatic speech recognition over public-domain audiobook recordings",
+  "subsets": [
+    {
+      "key": "test-clean",
+      "name": "LibriSpeech test-clean (5.4 hours clean read English)",
+      "sampleCount": 2620
+    },
+    {
+      "key": "test-other",
+      "name": "LibriSpeech test-other (5.1 hours harder read English)",
+      "sampleCount": 2939
+    }
+  ],
+  "metric": "wer",
+  "unit": "percent",
+  "direction": "lower_is_better",
+  "description": {
+    "zh-CN": "LibriSpeech 是自动语音识别领域最具代表性的英语朗读语音评测基准，源自公有领域 LibriVox 有声书录音并由约翰斯·霍普金斯大学团队对齐切分发布。标准评估主要依托干净录音划分 test-clean（约五点四小时）与声学条件更复杂的 test-other（约五点一小时）两个独立测试集，确保测试说话人与训练集完全不重叠。基准以词错误率百分比（越低越好）作为核心衡量指标，广泛用于对比声学识别架构与端到端语音转写模型的精度。",
+    "en": "LibriSpeech is one of the primary standardized benchmarks for English automatic speech recognition, derived from public-domain LibriVox audiobooks aligned and partitioned by researchers at Johns Hopkins University. Standard evaluation focuses on two speaker-disjoint test splits: test-clean (5.4 hours of clear read speech) and test-other (5.1 hours of more challenging acoustic and speaker conditions). Performance is measured by Word Error Rate (WER) percentage where lower values indicate higher transcription accuracy across acoustic and end-to-end ASR systems."
+  },
+  "sources": [
+    "source:benchmarks/librispeech-homepage",
+    "source:benchmarks/librispeech-paper",
+    "source:benchmarks/librispeech-dataset"
+  ],
+  "homepage": "https://www.openslr.org/12/",
+  "kind": "static_dataset",
+  "tags": [
+    "audio",
+    "asr"
+  ],
+  "range": {
+    "min": "0",
+    "max": "100"
+  }
+}

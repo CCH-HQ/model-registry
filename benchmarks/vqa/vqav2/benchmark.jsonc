@@ -1,0 +1,40 @@
+{
+  "id": "benchmark:vqa/vqav2",
+  "name": "VQAv2",
+  "maintainer": "org:vqa/vqa",
+  "version": "2.0",
+  "task": "Balanced open-ended visual question answering over natural scenes using complementary image pairs",
+  "subsets": [
+    {
+      "key": "test-dev",
+      "name": "VQAv2 test-dev split (VQA accuracy %)",
+      "sampleCount": 107394
+    },
+    {
+      "key": "val",
+      "name": "VQAv2 validation split (VQA accuracy %)",
+      "sampleCount": 214354
+    }
+  ],
+  "metric": "vqa_accuracy",
+  "unit": "percent",
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "VQAv2 是计算机视觉与多模态理解领域应用最广泛的开放式视觉问答平衡基准数据集。该基准基于大规模自然场景图像构建，通过为每个问题配对两张外观相近但答案截然不同的互补图像，大幅削弱模型仅靠语言统计偏见猜答案的空间，迫使其真正结合物体属性、数量、空间关系与场景语义进行作答。评测采用十人众包标注一致率公式计算百分制 VQA 准确率，用于衡量视觉语言模型的基础图像感知与细粒度问答能力。",
+    "en": "VQAv2 (Visual Question Answering v2.0) is a widely used balanced benchmark for open-ended multimodal image understanding over natural scenes. Constructed by pairing each question with complementary images that yield distinct ground-truth answers, VQAv2 reduces language-only guessing shortcuts and forces models to ground answers in fine-grained object recognition, counting, spatial relationships, and scene semantics. Model responses are scored on a percentage scale using the ten-annotator human-consensus VQA accuracy metric across standard validation and test-dev splits."
+  },
+  "sources": [
+    "source:benchmarks/vqav2-homepage",
+    "source:benchmarks/vqav2-paper"
+  ],
+  "homepage": "https://visualqa.org/",
+  "kind": "static_dataset",
+  "tags": [
+    "multimodal",
+    "vision"
+  ],
+  "range": {
+    "min": "0",
+    "max": "100"
+  }
+}
