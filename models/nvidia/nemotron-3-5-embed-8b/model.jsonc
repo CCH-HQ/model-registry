@@ -1,0 +1,109 @@
+{
+  "name": "NVIDIA Nemotron 3.5 Embed 8B",
+  "family": "family:nvidia/nemo-retriever",
+  "publisher": "org:nvidia/nvidia",
+  "revision": "2026-10-20",
+  "tasks": [
+    "embedding",
+    "search"
+  ],
+  "positioning": [
+    "flagship",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-10-20",
+    "source": "source:nvidia/hf-nemotron-3-5-embed-8b",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "multimodal-bi-encoder",
+    "openWeights": true,
+    "license": "OpenMDW-1.1",
+    "weightsUrl": "https://huggingface.co/nvidia/Nemotron-3.5-Embed-8B-BF16",
+    "modelCardUrl": "https://huggingface.co/nvidia/Nemotron-3.5-Embed-8B-BF16",
+    "parameters": {
+      "total": {
+        "raw": "8.38B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 32768,
+    "embeddingDimensions": [
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "defaultEmbeddingDimension": 4096,
+    "supportsTruncation": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "NVIDIA Nemotron 3.5 Embed 8B 是英伟达 NeMo Retriever 系列的旗舰开放权重多模态向量嵌入模型，在冻结 Nemotron 3 Embed 8B 语言骨干上扩展视觉检索。模型采用约 8.38B 参数的 Pixtral 视觉与文本双编码器，上下文 32,768，默认输出 4096 维归一化向量并支持 Matryoshka 动态截断，遵循 OpenMDW-1.1 许可。支持多语言文本与文档图像混合检索，并保持旧文本索引兼容。",
+    "en": "NVIDIA Nemotron 3.5 Embed 8B is NVIDIA's flagship open-weight multimodal bi-encoder embedding model in the NeMo Retriever collection, extending the text-only Nemotron 3 Embed 8B backbone to visual document retrieval. Carrying 8.38B parameters across a Pixtral vision encoder and frozen multilingual language tower, it handles up to 32,768 tokens across text and RGB document images, outputs 4096-dimensional L2-normalized vectors with dynamic Matryoshka truncation, and ships under OpenMDW-1.1. It serves multilingual semantic search, visual RAG over charts and tables, and agentic knowledge bases while preserving identical text embeddings to its predecessor so existing text indexes remain reusable."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:93aef3b7d5aa443ea12a9e5ebc1381fcbf9af6c2bb73cc68db033c1c3c289b9b",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:93aef3b7d5aa443ea12a9e5ebc1381fcbf9af6c2bb73cc68db033c1c3c289b9b",
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  "docsUrl": "https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3_5-embed-8b",
+  "tags": [
+    "nemo-retriever",
+    "nemotron-3.5",
+    "embedding",
+    "multimodal-rag",
+    "matryoshka",
+    "open-weights"
+  ],
+  "sources": [
+    "source:nvidia/hf-nemotron-3-5-embed-8b",
+    "source:nvidia/nemotron-3-5-retriever-paper",
+    "source:nvidia/nim-ref-nemotron-3-5-embed-8b",
+    "source:nvidia/nim-models-list"
+  ]
+}
