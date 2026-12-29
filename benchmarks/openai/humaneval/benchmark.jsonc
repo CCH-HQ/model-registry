@@ -1,0 +1,42 @@
+{
+  "id": "benchmark:openai/humaneval",
+  "name": "HumanEval",
+  "maintainer": "org:openai/openai",
+  "version": "1.0",
+  "task": "Python function synthesis from docstrings verified by unit test execution",
+  "subsets": [
+    {
+      "key": "base",
+      "name": "HumanEval Base (164 problems)",
+      "sampleCount": 164
+    },
+    {
+      "key": "plus",
+      "name": "HumanEval+ (EvalPlus 80x augmented tests)",
+      "sampleCount": 164
+    }
+  ],
+  "metric": "pass@1",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "HumanEval 是由 OpenAI 发布的经典 Python 代码生成功能正确性基准，包含 164 道手写编程问题，每题提供函数签名、文档字符串说明与隐藏单元测试用例，并以执行通过率 pass@1 作为核心指标。后续由 EvalPlus 团队推出的 HumanEval+ 子集将每道题的单元测试规模扩充约 80 倍以覆盖极端边界条件，共同构成衡量基础代码合成能力的标准历史对照基准。",
+    "en": "HumanEval is a foundational Python code synthesis benchmark published by OpenAI consisting of 164 hand-written programming problems specified by function signatures, docstrings, and hidden unit tests, evaluated primarily by execution-based pass@1 accuracy. Its widely adopted HumanEval+ extension maintained by EvalPlus expands unit test coverage roughly eightyfold to catch subtle edge-case failures, forming a standard historical reference for single-function code generation."
+  },
+  "sources": [
+    "source:benchmarks/humaneval-paper",
+    "source:benchmarks/humaneval-repo",
+    "source:benchmarks/evalplus-paper"
+  ],
+  "homepage": "https://github.com/openai/human-eval",
+  "kind": "static_dataset",
+  "tags": [
+    "coding",
+    "python",
+    "function-synthesis"
+  ]
+}

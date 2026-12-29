@@ -1,0 +1,49 @@
+{
+  "id": "benchmark:opencompass/mmbench",
+  "name": "MMBench",
+  "maintainer": "org:opencompass/opencompass",
+  "version": "1.1",
+  "task": "Bilingual fine-grained multimodal perception and reasoning via CircularEval",
+  "subsets": [
+    {
+      "key": "dev-en",
+      "name": "MMBench Dev (English)"
+    },
+    {
+      "key": "test-en",
+      "name": "MMBench Test (English)"
+    },
+    {
+      "key": "dev-cn",
+      "name": "MMBench Dev (Chinese)"
+    },
+    {
+      "key": "test-cn",
+      "name": "MMBench Test (Chinese)"
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "MMBench 是由 OpenCompass 司南团队构建的中英双语系统化多模态理解基准，将视觉语言能力细分为粗粒度感知、细粒度属性识别、跨实例关系、逻辑推理与常识推理等 20 项子能力维度。为消除选择题选项顺序偏差，评测采用 CircularEval 循环置换机制，仅当模型在全部选项轮换排列下均回答正确时才判定通过，从而提供稳健且可细粒度归因的多模态综合评测结果。",
+    "en": "MMBench is a systematic bilingual multimodal benchmark maintained by OpenCompass that decomposes vision-language capability into 20 fine-grained ability dimensions covering coarse perception, attribute recognition, cross-instance relations, logical deduction, and visual commonsense. To mitigate multiple-choice option-order bias, it enforces a CircularEval protocol requiring a model to answer correctly across every cyclic permutation of choices before earning credit, delivering robust, granular multimodal evaluation."
+  },
+  "sources": [
+    "source:benchmarks/mmbench-homepage",
+    "source:benchmarks/mmbench-paper",
+    "source:benchmarks/mmbench-repo"
+  ],
+  "homepage": "https://opencompass.org.cn/MMBench",
+  "kind": "static_dataset",
+  "tags": [
+    "multimodal",
+    "vision",
+    "bilingual",
+    "perception"
+  ]
+}

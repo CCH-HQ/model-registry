@@ -1,0 +1,42 @@
+{
+  "id": "benchmark:google/mbpp",
+  "name": "MBPP",
+  "maintainer": "org:google/deepmind",
+  "version": "1.0",
+  "task": "Crowd-sourced entry-level Python program synthesis verified by assertion test cases",
+  "subsets": [
+    {
+      "key": "base",
+      "name": "MBPP Base / Sanitized",
+      "sampleCount": 378
+    },
+    {
+      "key": "plus",
+      "name": "MBPP+ (EvalPlus 35x augmented tests)",
+      "sampleCount": 378
+    }
+  ],
+  "metric": "pass@1",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "MBPP（Mostly Basic Python Problems）是由 Google Research 发布的经典 Python 程序合成基准，原集收录约 974 道面向入门编程场景的自然语言描述任务与断言测试用例，后续经清洗形成 378 题规范化核心子集。配合 EvalPlus 扩展约 35 倍边界用例构成的 MBPP+ 评测集，该基准常与 HumanEval 联用，通过沙箱单元测试执行通过率 pass@1 系统衡量模型将自然语言编程需求转化为可运行且边界稳健代码的基础工程能力。",
+    "en": "MBPP (Mostly Basic Python Problems) is a classic Python program synthesis benchmark introduced by Google Research containing roughly 974 crowd-sourced entry-level coding tasks paired with assertion test cases, alongside a cleaned 378-problem sanitized subset. Together with the EvalPlus MBPP+ extension—which augments test coverage roughly thirty-fivefold—it is commonly paired with HumanEval to evaluate natural-language-to-code synthesis via execution-verified pass@1 accuracy."
+  },
+  "sources": [
+    "source:benchmarks/mbpp-paper",
+    "source:benchmarks/evalplus-paper",
+    "source:benchmarks/evalplus-leaderboard"
+  ],
+  "homepage": "https://arxiv.org/abs/2108.07732",
+  "kind": "static_dataset",
+  "tags": [
+    "coding",
+    "python",
+    "program-synthesis"
+  ]
+}

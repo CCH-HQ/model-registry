@@ -1,0 +1,44 @@
+{
+  "id": "benchmark:wildbench/wildbench",
+  "name": "WildBench",
+  "maintainer": "org:wildbench/wildbench",
+  "version": "2.0",
+  "task": "Open-ended real-world challenging user queries scored with checklist-based LLM judges",
+  "subsets": [
+    {
+      "key": "wb-score-adjusted",
+      "name": "WB-Score (Length-Adjusted, -10 to 10)",
+      "sampleCount": 1024
+    },
+    {
+      "key": "wb-score-raw",
+      "name": "WB-Score (Raw 1–10 Rubric Score)",
+      "sampleCount": 1024
+    }
+  ],
+  "metric": "WB-Score",
+  "unit": "score",
+  "range": {
+    "min": "-10",
+    "max": "10"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "WildBench 是基于真实世界用户对话日志构建的高难度大语言模型自动评测基准，精选自 WildChat 语料中的 1,024 条多领域真实请求，涵盖代码开发与调试、数学推理、信息抽取、复杂写作与头脑风暴五大类任务。评测为每道任务配备人工审定的细粒度评分清单，由自动裁判模型给出 1 至 10 分原始分并映射为带长度校正的 WB-Score 综合指标，减少冗长回答带来的评分偏差。",
+    "en": "WildBench is an automated benchmark of 1,024 challenging real-world user queries curated from WildChat interaction logs across coding and debugging, mathematical reasoning, information analysis, creative writing, and brainstorming. Each query pairs with a task-specific evaluation checklist scored by rubric-guided LLM judges on a 1 to 10 scale and transformed into length-controlled WB-Score metrics, curbing verbosity bias while reflecting authentic open-ended user demands."
+  },
+  "sources": [
+    "source:benchmarks/wildbench-leaderboard",
+    "source:benchmarks/wildbench-paper",
+    "source:benchmarks/wildbench-repo",
+    "source:benchmarks/wildbench-score-json"
+  ],
+  "homepage": "https://huggingface.co/spaces/allenai/WildBench",
+  "kind": "dynamic_leaderboard",
+  "tags": [
+    "chat",
+    "instruction-following",
+    "real-world",
+    "reasoning"
+  ]
+}
