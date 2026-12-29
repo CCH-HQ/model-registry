@@ -1,37 +1,43 @@
 {
   "lab": "org:openai/openai",
   "group": "intl_frontier",
-  "baselineDate": "2026-12-29",
+  "baselineDate": "2026-12-30",
   "scope": {
     "includeRetired": true,
     "includeOpenWeightsOnly": true,
     "includePreview": true,
-    "notes": "Audits OpenAI active commercial API models (GPT-6, GPT-5, GPT-4.1, GPT Image, Realtime/Audio, Text Embedding), Voyager preview model (GPT-Ada), retired milestone models with documented shutdown events (o3, o4-mini, Sora 2), and Apache-2.0 open-weight gpt-oss-120b."
+    "notes": "Complete audited coverage of OpenAI active commercial API models (GPT-6, GPT-5, GPT-4.1, GPT-4o, GPT Image, Realtime/Audio, Text Embedding), Voyager preview model (GPT-Ada), retired models with verified shutdown events (GPT-5, GPT-5 mini, GPT-5 nano, GPT-4.1 nano, o3, o4-mini, GPT Image 1.5, Sora 2), and Apache-2.0 open-weight releases (gpt-oss-120b, gpt-oss-20b)."
   },
   "officialCatalogs": [
     {
-      "url": "https://platform.openai.com/docs/models",
+      "url": "https://developers.openai.com/api/docs/models",
       "kind": "models_docs",
       "label": "OpenAI API Models",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
       "url": "https://openai.com/api/pricing/",
       "kind": "pricing_page",
       "label": "OpenAI API Pricing",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
-      "url": "https://platform.openai.com/docs/pricing",
+      "url": "https://developers.openai.com/api/docs/pricing",
       "kind": "pricing_page",
       "label": "OpenAI Platform Pricing Docs",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
     },
     {
-      "url": "https://platform.openai.com/docs/deprecations",
+      "url": "https://developers.openai.com/api/docs/deprecations",
       "kind": "release_notes",
       "label": "OpenAI API Deprecations",
-      "checkedAt": "2026-12-29"
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "kind": "release_notes",
+      "label": "OpenAI API Changelog",
+      "checkedAt": "2026-12-30"
     },
     {
       "url": "https://openai.com/index/voyager/",
@@ -72,28 +78,40 @@
       "status": "covered"
     },
     {
+      "officialName": "GPT-6.1 Sol",
+      "callId": "gpt-6.1-sol",
+      "modelRef": "model:openai/gpt-6.1-sol",
+      "status": "covered"
+    },
+    {
+      "officialName": "GPT-6 Astra",
+      "callId": "gpt-6-astra",
+      "modelRef": "model:openai/gpt-6-astra",
+      "status": "covered"
+    },
+    {
+      "officialName": "GPT-6 Sol",
+      "callId": "gpt-6-sol",
+      "modelRef": "model:openai/gpt-6-sol",
+      "status": "covered"
+    },
+    {
       "officialName": "GPT-6 Luna",
       "callId": "gpt-6-luna",
       "modelRef": "model:openai/gpt-6-luna",
       "status": "covered"
     },
     {
-      "officialName": "GPT-6 Astra",
-      "callId": "gpt-6-astra",
-      "status": "pending",
-      "reason": "Superseded by GPT-6.2 Astra and GPT-6.3 Astra; dedicated historical record queued for wave 2."
-    },
-    {
-      "officialName": "GPT-6 Sol / GPT-6.1 Sol",
-      "callId": "gpt-6-sol",
-      "status": "pending",
-      "reason": "Intermediate Sol revisions superseded by GPT-6.2 Sol; queued for wave 2."
-    },
-    {
-      "officialName": "GPT-5.5 / GPT-5.5 Pro",
+      "officialName": "GPT-5.5",
       "callId": "gpt-5.5",
-      "status": "pending",
-      "reason": "Active intermediate GPT-5.5 releases queued for wave 2 full fact and snapshot verification."
+      "modelRef": "model:openai/gpt-5.5",
+      "status": "covered"
+    },
+    {
+      "officialName": "GPT-5.5 Pro",
+      "callId": "gpt-5.5-pro",
+      "modelRef": "model:openai/gpt-5.5-pro",
+      "status": "covered"
     },
     {
       "officialName": "GPT-5.4",
@@ -122,8 +140,9 @@
     {
       "officialName": "GPT-5.3-Codex",
       "callId": "gpt-5.3-codex",
-      "status": "pending",
-      "reason": "Specialized Codex variant queued for wave 2 once exact per-tier Codex API pricing and snapshots are verified."
+      "modelRef": "model:openai/gpt-5.3-codex",
+      "status": "covered",
+      "ownerNote": "Deprecated 2026-10-01; active until scheduled API shutdown on 2027-04-01 (replacement: gpt-6.2-sol)."
     },
     {
       "officialName": "GPT-5.2",
@@ -134,20 +153,29 @@
     {
       "officialName": "GPT-5.2 Pro",
       "callId": "gpt-5.2-pro",
-      "status": "pending",
-      "reason": "Extended-compute Pro variant of GPT-5.2 queued for wave 2."
+      "modelRef": "model:openai/gpt-5.2-pro",
+      "status": "covered"
     },
     {
       "officialName": "GPT-5",
       "callId": "gpt-5",
       "modelRef": "model:openai/gpt-5",
-      "status": "covered"
+      "status": "retired_historical",
+      "reason": "Retired from OpenAI API on 2026-12-11 (notice 2026-06-11; replacement: gpt-6.2-sol); preserved with final pricing and retirement event."
     },
     {
-      "officialName": "GPT-5 mini / GPT-5 nano",
+      "officialName": "GPT-5 mini",
       "callId": "gpt-5-mini",
-      "status": "pending",
-      "reason": "Initial GPT-5 compact variants queued for wave 2; GPT-5.4 mini/nano are covered."
+      "modelRef": "model:openai/gpt-5-mini",
+      "status": "retired_historical",
+      "reason": "Retired from OpenAI API on 2026-12-11 (notice 2026-06-11; replacement: gpt-6.1-terra); preserved with final pricing and retirement event."
+    },
+    {
+      "officialName": "GPT-5 nano",
+      "callId": "gpt-5-nano",
+      "modelRef": "model:openai/gpt-5-nano",
+      "status": "retired_historical",
+      "reason": "Retired from OpenAI API on 2026-12-11 (notice 2026-06-11; replacement: gpt-6-luna); preserved with final pricing and retirement event."
     },
     {
       "officialName": "GPT-4.1",
@@ -165,13 +193,15 @@
       "officialName": "GPT-4.1 nano",
       "callId": "gpt-4.1-nano",
       "modelRef": "model:openai/gpt-4.1-nano",
-      "status": "covered"
+      "status": "retired_historical",
+      "reason": "Retired from OpenAI API on 2026-10-23 (notice 2026-04-22; deprecation table replacement: gpt-5.6-luna); preserved with final pricing and retirement event."
     },
     {
       "officialName": "GPT-4o mini",
       "callId": "gpt-4o-mini",
-      "status": "pending",
-      "reason": "Legacy non-reasoning tier queued for wave 2 alongside remaining GPT-4o family deprecation timeline."
+      "modelRef": "model:openai/gpt-4o-mini",
+      "status": "covered",
+      "ownerNote": "Deprecated 2026-10-14; active until scheduled API shutdown on 2027-01-14 (replacement: gpt-6-luna)."
     },
     {
       "officialName": "OpenAI o3",
@@ -227,8 +257,8 @@
     {
       "officialName": "GPT Realtime 2.1 mini",
       "callId": "gpt-realtime-2.1-mini",
-      "status": "pending",
-      "reason": "Compact realtime variant queued for wave 2 pricing verification."
+      "modelRef": "model:openai/gpt-realtime-2.1-mini",
+      "status": "covered"
     },
     {
       "officialName": "GPT-4o Transcribe",
@@ -245,8 +275,9 @@
     {
       "officialName": "GPT-4o mini TTS",
       "callId": "gpt-4o-mini-tts",
-      "status": "pending",
-      "reason": "Dedicated TTS variant queued for wave 2 exact per-character/token pricing confirmation."
+      "modelRef": "model:openai/gpt-4o-mini-tts",
+      "status": "covered",
+      "ownerNote": "Deprecated 2026-10-01; active until scheduled API shutdown on 2027-01-06 (replacement: gpt-realtime-2.1-mini)."
     },
     {
       "officialName": "text-embedding-3-large",
@@ -267,8 +298,8 @@
     },
     {
       "officialName": "gpt-oss-20b",
-      "status": "pending",
-      "reason": "Smaller Apache-2.0 open-weight sibling queued for wave 2."
+      "modelRef": "model:openai/gpt-oss-20b",
+      "status": "covered"
     }
   ],
   "pricingUnits": [
@@ -307,7 +338,7 @@
       "unit": "gpt-ada",
       "serviceRef": "service:openai/openai-api/api",
       "status": "unpriced",
-      "reason": "GPT-Ada (model:openai/gpt-ada) is an invitation-only Voyager preview model with no published public API pricing as of 2026-12-29."
+      "reason": "GPT-Ada (model:openai/gpt-ada) is an invitation-only Voyager preview model with no published public API pricing as of 2026-12-30."
     }
   ]
 }

@@ -1,0 +1,52 @@
+{
+  "offer": "gpt-5.3-codex",
+  "service": "service:openai/openai-api/api",
+  "target": "model:openai/gpt-5.3-codex",
+  "seller": "org:openai/openai",
+  "billingEntity": "org:openai/openai",
+  "callIds": [
+    "gpt-5.3-codex"
+  ],
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:openai/platform-pricing",
+      "sources": [
+        "source:openai/api-pricing",
+        "source:openai/docs-gpt-5-3-codex"
+      ],
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.75",
+        "cache_read": "0.175",
+        "output": "14"
+      },
+      "rules": {
+        "fast": {
+          "kind": "service_tier",
+          "tier": "fast",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "multiplier": "2",
+          "note": "OpenAI Fast priority tier applies a 2x multiplier ($3.50 input / $0.35 cached input / $28.00 output per 1M tokens)."
+        }
+      },
+      "notes": "Deprecated on 2026-10-01 with scheduled API shutdown on 2027-04-01; no Batch or Flex tier is published."
+    }
+  },
+  "resourceRefs": [
+    "resource:openai/web-search",
+    "resource:openai/code-interpreter",
+    "resource:openai/file-search"
+  ]
+}
