@@ -1,0 +1,82 @@
+{
+  "name": "Contextual Rerank v2 Instruct Multilingual",
+  "family": "family:contextual/ctxl-rerank",
+  "publisher": "org:contextual/contextual",
+  "revision": "2025-08-27",
+  "tasks": [
+    "rerank",
+    "search"
+  ],
+  "positioning": [
+    "flagship",
+    "specialized"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2025-08-27",
+    "dateStatus": "confirmed",
+    "source": "source:contextual/blog-rerank-v2",
+    "sourceKind": "official_blog"
+  },
+  "inherits": {
+    "from": "model:contextual/ctxl-rerank-v1-instruct",
+    "revision": "2025-03-11"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 8000,
+    "maxInputTokens": 400000
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "description": {
+    "zh-CN": "Contextual Rerank v2 Instruct Multilingual 是 Contextual AI 于 2025 年 8 月推出的第二代托管主力多语言指令遵循重排序模型，承接初代指令重排模型演进。模型覆盖百余种语言，支持结合查询、候选文档、元数据与自然语言排序指令解决来源冲突与时效性偏好，单条候选对上限 8,000 词元、单次请求总上限 400,000 词元，输出校准相关性分数。主要面向企业跨语言搜索与检索增强生成精排，仅支持文本输入且不提供文档解析或多模态图像排序。",
+    "en": "Contextual Rerank v2 Instruct Multilingual is Contextual AI's managed flagship second-generation instruction-following reranker released in August 2025, succeeding ctxl-rerank-v1-instruct. Supporting over 100 languages through POST /v1/rerank, it evaluates queries, documents, metadata, and natural-language ranking instructions to resolve source or recency conflicts within 8,000 tokens per query-document pair and 400,000 total tokens per request. Built for multilingual enterprise search and RAG reranking, it operates strictly on text inputs and relies on separate open-weight 1B, 2B, and 6B checkpoints for self-hosted deployments."
+  },
+  "docsUrl": "https://docs.contextual.ai/api-reference/rerank/rerank",
+  "sources": [
+    "source:contextual/blog-rerank-v2",
+    "source:contextual/docs-rerank-api",
+    "source:contextual/pricing"
+  ],
+  "notes": "Managed flagship multilingual instruction-following reranker served via POST /v1/rerank (open-weight 1B/2B/6B sibling checkpoints published separately on Hugging Face).",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:75c58c14c9040bd1e5fbcbb0ab0868876adeb79ac26fe29f41237cdf24b3e24d",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:75c58c14c9040bd1e5fbcbb0ab0868876adeb79ac26fe29f41237cdf24b3e24d",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

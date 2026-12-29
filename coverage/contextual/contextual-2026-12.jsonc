@@ -1,0 +1,158 @@
+{
+  "lab": "org:contextual/contextual",
+  "group": "vertical",
+  "baselineDate": "2026-12-29",
+  "scope": {
+    "includeRetired": false,
+    "includeOpenWeightsOnly": true,
+    "includePreview": false,
+    "regions": [
+      "global"
+    ],
+    "notes": "Complete coverage of Contextual AI's four standalone Component APIs (Rerank /v1/rerank, Document Parse /v1/parse, Grounded Language Model /v1/generate, and LMUnit /v1/lmunit) plus all three open-weight Reranker v2 checkpoints (1B/2B/6B) on Hugging Face. Honestly marks ctxl-rerank-v1-instruct as unpriced where contextual.ai/pricing publishes explicit rates only for Rerank-v2 and Rerank-v2-mini."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://contextual.ai/pricing",
+      "kind": "pricing_page",
+      "label": "Contextual AI Platform & Component API Pricing",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "url": "https://docs.contextual.ai/",
+      "kind": "models_docs",
+      "label": "Contextual AI Developer Documentation",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "url": "https://docs.contextual.ai/api-reference/rerank/rerank",
+      "kind": "models_docs",
+      "label": "Contextual AI Rerank API Reference",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "url": "https://docs.contextual.ai/api-reference/parse/parse-file",
+      "kind": "models_docs",
+      "label": "Contextual AI Document Parse API Reference",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "url": "https://docs.contextual.ai/api-reference/generate/generate",
+      "kind": "models_docs",
+      "label": "Contextual AI Generate (GLM) API Reference",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "url": "https://docs.contextual.ai/api-reference/lmunit/lmunit",
+      "kind": "models_docs",
+      "label": "Contextual AI LMUnit API Reference",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "url": "https://huggingface.co/ContextualAI",
+      "kind": "model_hub",
+      "label": "Contextual AI Official Hugging Face Organization",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "Contextual Rerank v2 Instruct Multilingual",
+      "callId": "ctxl-rerank-v2-instruct-multilingual",
+      "modelRef": "model:contextual/ctxl-rerank-v2-instruct-multilingual",
+      "status": "covered"
+    },
+    {
+      "officialName": "Contextual Rerank v2 Instruct Multilingual Mini",
+      "callId": "ctxl-rerank-v2-instruct-multilingual-mini",
+      "modelRef": "model:contextual/ctxl-rerank-v2-instruct-multilingual-mini",
+      "status": "covered"
+    },
+    {
+      "officialName": "Contextual Rerank v1 Instruct",
+      "callId": "ctxl-rerank-v1-instruct",
+      "modelRef": "model:contextual/ctxl-rerank-v1-instruct",
+      "status": "covered",
+      "reason": "Active API model on /v1/rerank with pricingStatus='unpriced' because contextual.ai/pricing publishes explicit USD rates only for Rerank-v2 and Rerank-v2-mini."
+    },
+    {
+      "officialName": "Contextual Rerank v2 Instruct Multilingual 6B",
+      "callId": "ctxl-rerank-v2-instruct-multilingual-6b",
+      "modelRef": "model:contextual/ctxl-rerank-v2-instruct-multilingual-6b",
+      "status": "covered",
+      "reason": "Open-weight Hugging Face checkpoint (CC-BY-NC-SA-4.0)."
+    },
+    {
+      "officialName": "Contextual Rerank v2 Instruct Multilingual 2B",
+      "callId": "ctxl-rerank-v2-instruct-multilingual-2b",
+      "modelRef": "model:contextual/ctxl-rerank-v2-instruct-multilingual-2b",
+      "status": "covered",
+      "reason": "Open-weight Hugging Face checkpoint (CC-BY-NC-SA-4.0)."
+    },
+    {
+      "officialName": "Contextual Rerank v2 Instruct Multilingual 1B",
+      "callId": "ctxl-rerank-v2-instruct-multilingual-1b",
+      "modelRef": "model:contextual/ctxl-rerank-v2-instruct-multilingual-1b",
+      "status": "covered",
+      "reason": "Open-weight Hugging Face checkpoint (CC-BY-NC-SA-4.0)."
+    },
+    {
+      "officialName": "Contextual Grounded Language Model (GLM)",
+      "callId": "v1",
+      "modelRef": "model:contextual/glm-v1",
+      "status": "covered",
+      "reason": "Grounded Language Model (GLM) on POST /v1/generate (endpoint also accepts version selector 'v2' under identical Generate API pricing)."
+    },
+    {
+      "officialName": "Contextual LMUnit",
+      "callId": "lmunit",
+      "modelRef": "model:contextual/lmunit",
+      "status": "covered"
+    },
+    {
+      "officialName": "Contextual GLM v2 Selector",
+      "callId": "v2",
+      "status": "excluded",
+      "reason": "Secondary version selector documented in /v1/generate OpenAPI schema without a separate public release date or distinct pricing from GLM v1."
+    },
+    {
+      "officialName": "LMUnit Qwen2.5 72B Research Checkpoint",
+      "callId": "LMUnit-qwen2.5-72b",
+      "status": "excluded",
+      "reason": "Research checkpoint on Hugging Face without an explicit repository license tag; hosted production capability covered by model:contextual/lmunit."
+    },
+    {
+      "officialName": "LMUnit Llama 3.1 70B Research Checkpoint",
+      "callId": "LMUnit-llama3.1-70b",
+      "status": "excluded",
+      "reason": "Research checkpoint on Hugging Face without an explicit repository license tag; hosted production capability covered by model:contextual/lmunit."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "per_M_tokens — Instruction-Following Rerankers (Rerank-v2 $0.05/1M, Rerank-v2-mini $0.02/1M on POST /v1/rerank)",
+      "serviceRef": "service:contextual/contextual-api/api",
+      "tariffOffer": "ctxl-rerank-v2-instruct-multilingual",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens — Grounded Language Model (GLM $3/1M input, $15/1M output) & LMUnit ($3/1M input, 0 output tokens)",
+      "serviceRef": "service:contextual/contextual-api/api",
+      "tariffOffer": "v1",
+      "status": "covered"
+    },
+    {
+      "unit": "per_k_pages — Document Parser API (Basic text-only $3/1,000 pages; Standard multimodal $40/1,000 pages on POST /v1/parse)",
+      "serviceRef": "service:contextual/contextual-api/api",
+      "status": "covered",
+      "reason": "Modeled as standalone resource resource:contextual/document-parse."
+    },
+    {
+      "unit": "per_M_tokens — Legacy Rerank v1 Instruct (ctxl-rerank-v1-instruct on POST /v1/rerank)",
+      "serviceRef": "service:contextual/contextual-api/api",
+      "status": "unpriced",
+      "reason": "No explicit standalone USD rate published on contextual.ai/pricing; binding honestly marked pricingStatus='unpriced'."
+    }
+  ],
+  "notes": "Initial Q-089 onboarding of Contextual AI. Covers 100% of standalone Component APIs (Rerank, Document Parse, Generate GLM, LMUnit) plus all three open-weight Reranker v2 checkpoints (1B/2B/6B); honestly records ctxl-rerank-v1-instruct as unpriced where official pricing page omits an explicit v1 rate."
+}

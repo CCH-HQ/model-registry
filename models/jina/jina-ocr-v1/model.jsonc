@@ -1,0 +1,103 @@
+{
+  "name": "Jina OCR v1",
+  "family": "family:jina/jina-reader",
+  "publisher": "org:jina/jina",
+  "revision": "2026-09-14",
+  "tasks": [
+    "ocr",
+    "image-understanding"
+  ],
+  "positioning": [
+    "flagship",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-09-14",
+    "dateStatus": "confirmed",
+    "source": "source:jina/models-llms-txt",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://huggingface.co/jinaai/jina-ocr-v1",
+    "modelCardUrl": "https://huggingface.co/jinaai/jina-ocr-v1",
+    "parameters": {
+      "total": {
+        "raw": "3.4B",
+        "unit": "parameters"
+      },
+      "activePerToken": {
+        "raw": "~570M",
+        "approximate": true,
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 32768,
+    "maxInputTokens": 32768,
+    "resolutions": [
+      "1024x1024"
+    ]
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "document"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "vision": true,
+    "pdf_input": true
+  },
+  "description": {
+    "zh-CN": "Jina OCR v1 是 Jina AI 于 2026 年 9 月推出的混合专家文档光学字符识别模型，总参数 34 亿、单词元激活约 5.7 亿，采用 64 路由专家解码结构与无损三词元贪心推测解码以提升批量解析吞吐。模型覆盖约百种语言与 32,768 词元上下文窗口，支持将渲染后的扫描图像与 PDF 页面单遍转为包含正文、数学公式、表格与阅读顺序的结构化文本，适用于海量文档入库与档案数字化管线。模型默认省略页眉页脚，且对严重退化旧扫描件需人工复核，开放权重采用非商业许可协议。",
+    "en": "Jina OCR v1 is a Mixture-of-Experts document OCR model released by Jina AI in September 2026 with 3.4 billion total parameters, approximately 570 million active parameters across 64 routed experts, and lossless three-token greedy FastMTP speculative decoding. Covering roughly 100 languages across a 32,768-token window, it transcribes PDF pages and document images into structured Markdown preserving text, formulas, tables, and reading order in a single pass. Suited for high-throughput document ingestion, it omits running headers and footers and requires extra review on heavily degraded historical scans; self-hosted weights use CC-BY-NC-4.0 non-commercial terms."
+  },
+  "docsUrl": "https://huggingface.co/jinaai/jina-ocr-v1",
+  "sources": [
+    "source:jina/models-llms-txt",
+    "source:jina/hf-ocr-v1",
+    "source:jina/docs-ocr-v1"
+  ],
+  "notes": "3.4B-total / ~570M-active MoE pairing ~380M DeepEncoder vision stack with 64-routed-expert (+2 shared, top-6) DeepSeek-3B-MoE decoder and K=3 lossless FastMTP speculative decoding (~2.7 tokens/pass) (arXiv:2609.03181). Accepts PDF, PNG, JPEG, WebP -> Markdown.",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:db44ac324be94ff129d0922bed3ff6c01d6fbea0897cc28608d03d87c57d89b5",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:db44ac324be94ff129d0922bed3ff6c01d6fbea0897cc28608d03d87c57d89b5",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "Contextual AI REST API v1",
+  "provider": "provider:contextual/contextual-api",
+  "seller": "org:contextual/contextual",
+  "operator": "org:contextual/contextual",
+  "billingEntity": "org:contextual/contextual",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "typesafe"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.contextual.ai/v1/rerank",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "typesafe",
+      "notes": "Instruction-following multilingual reranking endpoint (up to 400,000 total tokens/request, 8,000 tokens per query+instruction+doc+metadata)."
+    },
+    {
+      "url": "https://api.contextual.ai/v1/parse",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "typesafe",
+      "notes": "Asynchronous enterprise document parser endpoint (PDF, DOC, DOCX, PPT, PPTX, PNG, JPG, JPEG up to 300 MB / 2,000 pages)."
+    },
+    {
+      "url": "https://api.contextual.ai/v1/generate",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "typesafe",
+      "notes": "Grounded Language Model (GLM) generation endpoint accepting model versions v1 and v2 with explicit knowledge arrays."
+    },
+    {
+      "url": "https://api.contextual.ai/v1/lmunit",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "typesafe",
+      "notes": "Natural-language unit-test evaluation endpoint returning continuous 1-to-5 scores (max 7,000 total input tokens)."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:contextual/docs-home",
+    "source:contextual/pricing",
+    "source:contextual/docs-rerank-api",
+    "source:contextual/docs-parse-api",
+    "source:contextual/docs-generate-api",
+    "source:contextual/docs-lmunit-api"
+  ],
+  "notes": "Contextual AI REST API uses native JSON/multipart endpoints under https://api.contextual.ai/v1 with Bearer API keys. On-Demand tier includes $25 in starter credits; Enterprise tier adds custom VPC deployment and committed throughput."
+}

@@ -1,0 +1,87 @@
+{
+  "name": "Contextual Rerank v2 Instruct Multilingual 2B",
+  "family": "family:contextual/ctxl-rerank",
+  "publisher": "org:contextual/contextual",
+  "revision": "2025-08-27",
+  "tasks": [
+    "rerank",
+    "search"
+  ],
+  "positioning": [
+    "workhorse",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-08-27",
+    "dateStatus": "confirmed",
+    "source": "source:contextual/blog-rerank-v2",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "CC-BY-NC-SA-4.0",
+    "weightsUrl": "https://huggingface.co/ContextualAI/ctxl-rerank-v2-instruct-multilingual-2b",
+    "modelCardUrl": "https://huggingface.co/ContextualAI/ctxl-rerank-v2-instruct-multilingual-2b",
+    "parameters": {
+      "total": {
+        "raw": "2B",
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 32768,
+    "maxInputTokens": 32768
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "description": {
+    "zh-CN": "Contextual Rerank v2 Instruct Multilingual 2B 是 Contextual AI 于 2025 年 8 月发布的 20 亿参数中等规格开放权重指令遵循重排序模型，基于十八层 Qwen3 架构构建以在排序质量与推理延迟之间取得平衡。模型覆盖百余种语言并支持 32,768 词元上下文，能够执行基于来源权威性与时间优先级的自然语言重排规则，同时提供多种低比特量化权重以便单卡自托管。该型号仅限文本排序任务，权重遵循非商业相同方式共享许可，商业用途须通过托管接口或企业许可实施。",
+    "en": "Contextual Rerank v2 Instruct Multilingual 2B is a 2-billion-parameter mid-sized open-weight instruction-following reranker released by Contextual AI in August 2025 on an 18-layer Qwen3 backbone to balance ranking accuracy and serving latency. Covering more than 100 languages across a 32,768-token context length, it handles custom recency, source-priority, and multi-source ranking instructions with companion FP8 and NVFP4 quantizations for single-GPU self-hosting. Scoped to text reranking as a self-hosted checkpoint only, its weights carry a CC-BY-NC-SA-4.0 non-commercial license outside Contextual AI's managed API or commercial agreements."
+  },
+  "docsUrl": "https://huggingface.co/ContextualAI/ctxl-rerank-v2-instruct-multilingual-2b",
+  "sources": [
+    "source:contextual/blog-rerank-v2",
+    "source:contextual/hf-rerank-v2-2b"
+  ],
+  "notes": "2B-parameter open-weight multilingual instruction-following reranker on an 18-layer Qwen3 backbone (hidden_size=2560); documented context length up to 32K across 100+ languages.",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:4c7ff3ce659e250bee2b4bc84816fc7d3c4e65b39766a74a4a856a4a9dca6f76",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:4c7ff3ce659e250bee2b4bc84816fc7d3c4e65b39766a74a4a856a4a9dca6f76",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

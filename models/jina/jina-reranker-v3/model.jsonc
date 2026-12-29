@@ -1,0 +1,87 @@
+{
+  "name": "Jina Reranker v3",
+  "family": "family:jina/jina-reranker",
+  "publisher": "org:jina/jina",
+  "revision": "2025-10-01",
+  "tasks": [
+    "rerank",
+    "search"
+  ],
+  "positioning": [
+    "workhorse",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2025-10-01",
+    "dateStatus": "confirmed",
+    "source": "source:jina/models-llms-txt",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://huggingface.co/jinaai/jina-reranker-v3",
+    "modelCardUrl": "https://huggingface.co/jinaai/jina-reranker-v3",
+    "parameters": {
+      "total": {
+        "raw": "597M",
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 131072,
+    "maxInputTokens": 131072
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "description": {
+    "zh-CN": "Jina Reranker v3 是 Jina AI 于 2025 年 10 月推出的 5.97 亿参数多语言列表式重排序模型，首次在 Jina 重排家族中采用因果自注意力驱动的跨文档联合交互机制。模型拥有 131,072 词元上下文上限，可在单次推理内同时读取查询与数十篇候选文档并计算余弦相关性排序，覆盖百余种语言的文本与代码检索精排需求。该版本仅支持纯文本输入且随后已有 v3.5 混合注意力型号迭代，开放权重采用非商业共享许可，商用须通过托管服务或商业授权。",
+    "en": "Jina Reranker v3 is a 597-million-parameter multilingual listwise reranker released by Jina AI in October 2025 on a Qwen3-0.6B backbone introducing last-but-not-late cross-document interaction. Within a 131,072-token context window, it attends across a query and up to 64 candidate documents simultaneously in one forward pass to produce relevance scores across multilingual and code retrieval pipelines. Restricted to text inputs and later succeeded by the hybrid-attention v3.5 release, its open weights are governed by CC-BY-NC-4.0 non-commercial terms unless accessed via Jina AI's hosted API or commercial license."
+  },
+  "docsUrl": "https://huggingface.co/jinaai/jina-reranker-v3",
+  "sources": [
+    "source:jina/models-llms-txt",
+    "source:jina/hf-reranker-v3"
+  ],
+  "notes": "597M-parameter multilingual listwise reranker built on Qwen3-0.6B using last-but-not-late interaction across up to 64 documents in a 131K context window (arXiv:2509.25085).",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:4680a0ec68bea43ea45d30a3de5d86a7be47a748b95986a53a00423854fb7830",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:4680a0ec68bea43ea45d30a3de5d86a7be47a748b95986a53a00423854fb7830",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

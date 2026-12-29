@@ -1,0 +1,97 @@
+{
+  "name": "Jina Code Embeddings 1.5B",
+  "family": "family:jina/jina-embeddings",
+  "publisher": "org:jina/jina",
+  "revision": "2025-09-01",
+  "tasks": [
+    "embedding",
+    "code",
+    "search"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2025-09-01",
+    "dateStatus": "confirmed",
+    "source": "source:jina/models-llms-txt",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://huggingface.co/jinaai/jina-code-embeddings-1.5b",
+    "modelCardUrl": "https://huggingface.co/jinaai/jina-code-embeddings-1.5b",
+    "parameters": {
+      "total": {
+        "raw": "1.5B",
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 32768,
+    "maxInputTokens": 32768,
+    "embeddingDimensions": [
+      128,
+      256,
+      512,
+      1024,
+      1536
+    ],
+    "defaultEmbeddingDimension": 1536,
+    "supportsTruncation": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "code"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "Jina Code Embeddings 1.5B 是 Jina AI 于 2025 年 9 月发布的 15 亿参数专用代码向量嵌入模型，基于代码预训练语言模型主干并采用末词元池化与指令前缀训练。模型覆盖十五种以上编程语言，支持自然语言查代码、跨语言代码检索、技术问答与代码补全检索任务，提供 32,768 词元上下文窗口与 1536 默认维度，并支持 128 至 1536 维俄罗斯套娃截断。该型号专精软件工程与代码库索引场景而非通用非技术语料，开放权重采用非商业共享许可协议，商业部署需依托托管接口或授权。",
+    "en": "Jina Code Embeddings 1.5B is a 1.5-billion-parameter specialized code embedding model released by Jina AI in September 2025 on a Qwen2.5-Coder-1.5B backbone with last-token pooling and task-specific instruction prefixes. Covering over 15 programming languages across a 32,768-token context window, it generates 1536-dimensional embeddings with Matryoshka truncation from 128 to 1536 dimensions for text-to-code, code-to-code, code-to-text, and technical Q&A retrieval. Tailored for repository indexing and coding agents rather than general prose retrieval, its self-hosted weights are licensed under CC-BY-NC-4.0 for non-commercial use."
+  },
+  "docsUrl": "https://huggingface.co/jinaai/jina-code-embeddings-1.5b",
+  "sources": [
+    "source:jina/models-llms-txt",
+    "source:jina/hf-code-embeddings-1-5b"
+  ],
+  "notes": "1.5B-parameter code retrieval embedding model initialized from Qwen2.5-Coder-1.5B using last-token pooling across 15+ programming languages (arXiv:2508.21290).",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:19e4fc6bf5337815ac8a4078fa13efcc4820740a71e0cf59b87991399735b2c6",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:19e4fc6bf5337815ac8a4078fa13efcc4820740a71e0cf59b87991399735b2c6",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "name": "Jina Reranker v3.5",
+  "family": "family:jina/jina-reranker",
+  "publisher": "org:jina/jina",
+  "revision": "2026-07-27",
+  "tasks": [
+    "rerank",
+    "search"
+  ],
+  "positioning": [
+    "flagship",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-07-27",
+    "dateStatus": "confirmed",
+    "source": "source:jina/models-llms-txt",
+    "sourceKind": "api_docs"
+  },
+  "inherits": {
+    "from": "model:jina/jina-reranker-v3",
+    "revision": "2025-10-01"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://huggingface.co/jinaai/jina-reranker-v3.5",
+    "modelCardUrl": "https://huggingface.co/jinaai/jina-reranker-v3.5",
+    "parameters": {
+      "total": {
+        "raw": "0.6B",
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 131072,
+    "maxInputTokens": 131072
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "description": {
+    "zh-CN": "Jina Reranker v3.5 是 Jina AI 于 2026 年 7 月发布的 6 亿参数多语言列表式重排序模型，作为 v3 系列的架构升级版，引入滑动窗口注意力与全局注意力混合层以兼顾超长文档处理效率与跨文档比较能力。模型支持高达 131,072 词元的总上下文窗口，可在单次前向中对多个候选文档与查询联合打分并输出排序结果，适用于检索增强生成精排、多语言文档搜索与代码检索场景。该型号仅处理文本模态，开放权重遵循非商业共享许可协议，商用部署需使用托管接口或商业许可。",
+    "en": "Jina Reranker v3.5 is a 0.6-billion-parameter multilingual listwise reranker released by Jina AI in July 2026 as the successor to jina-reranker-v3, introducing a hybrid Qwen3 architecture pairing three sliding-window layers with two global attention layers. It evaluates a query jointly against multiple candidate documents within a 131,072-token context window in a single forward pass, outputting calibrated relevance rankings for multilingual search, code retrieval, and RAG pipelines. Processing text inputs only rather than images, its self-hosted weights carry a CC-BY-NC-4.0 non-commercial license outside Jina AI's commercial API or enterprise licensing."
+  },
+  "docsUrl": "https://huggingface.co/jinaai/jina-reranker-v3.5",
+  "sources": [
+    "source:jina/models-llms-txt",
+    "source:jina/hf-reranker-v3-5"
+  ],
+  "notes": "0.6B-parameter Qwen3-based multilingual listwise reranker combining 3 sliding-window layers and 2 global attention layers with a 512-dim projector (arXiv:2607.18152).",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:002e07c71bc44002e533462b2556f396bcf9a59cf080bd335a68301a0ca24dcd",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:002e07c71bc44002e533462b2556f396bcf9a59cf080bd335a68301a0ca24dcd",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "changeId": "services-contextual-api-0001-initial",
+  "subject": "service:contextual/contextual-api/api",
+  "subjectPath": "providers/contextual/contextual-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T19:00:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified service record for Contextual AI REST API v1.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Contextual AI REST API v1"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:contextual/contextual-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:contextual/contextual"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:contextual/contextual"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:contextual/contextual"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "typesafe"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.contextual.ai/v1/rerank",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "typesafe",
+          "notes": "Instruction-following multilingual reranking endpoint (up to 400,000 total tokens/request, 8,000 tokens per query+instruction+doc+metadata)."
+        },
+        {
+          "url": "https://api.contextual.ai/v1/parse",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "typesafe",
+          "notes": "Asynchronous enterprise document parser endpoint (PDF, DOC, DOCX, PPT, PPTX, PNG, JPG, JPEG up to 300 MB / 2,000 pages)."
+        },
+        {
+          "url": "https://api.contextual.ai/v1/generate",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "typesafe",
+          "notes": "Grounded Language Model (GLM) generation endpoint accepting model versions v1 and v2 with explicit knowledge arrays."
+        },
+        {
+          "url": "https://api.contextual.ai/v1/lmunit",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "typesafe",
+          "notes": "Natural-language unit-test evaluation endpoint returning continuous 1-to-5 scores (max 7,000 total input tokens)."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "global"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:contextual/docs-home",
+        "source:contextual/pricing",
+        "source:contextual/docs-rerank-api",
+        "source:contextual/docs-parse-api",
+        "source:contextual/docs-generate-api",
+        "source:contextual/docs-lmunit-api"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Contextual AI REST API uses native JSON/multipart endpoints under https://api.contextual.ai/v1 with Bearer API keys. On-Demand tier includes $25 in starter credits; Enterprise tier adds custom VPC deployment and committed throughput."
+    }
+  ],
+  "sources": [
+    "source:contextual/docs-home",
+    "source:contextual/pricing",
+    "source:contextual/docs-rerank-api",
+    "source:contextual/docs-parse-api",
+    "source:contextual/docs-generate-api",
+    "source:contextual/docs-lmunit-api"
+  ]
+}

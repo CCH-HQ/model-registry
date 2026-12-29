@@ -1,0 +1,134 @@
+{
+  "changeId": "tariffs-jina-jina-ocr-v1-0001-initial",
+  "subject": "service:jina/jina-api/api#prices/jina-ocr-v1",
+  "subjectPath": "providers/jina/jina-api/services/api/prices/jina-ocr-v1.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T19:00:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified native USD tariff record for jina-ocr-v1.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "jina-ocr-v1"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:jina/jina-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:jina/jina-ocr-v1"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:jina/jina"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:jina/jina"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "jina-ocr-v1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/accountTier",
+      "newValue": "paid"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:jina/pricing",
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-29",
+            "checkedAt": "2026-12-29"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "output": "2.00"
+          },
+          "rules": {
+            "premium_pack": {
+              "kind": "service_tier",
+              "tier": "premium_token_pack",
+              "effect": "multiplier",
+              "multiplier": "0.9",
+              "affects": [
+                "output"
+              ],
+              "source": "source:jina/pricing",
+              "note": "11B ($500) and 110B ($5,000) prepaid token packs reduce effective per-million-token rate by 10% (0.9x multiplier: $0.045/1M standard, $1.80/1M for jina-ocr-v1)."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/resourceRefs",
+      "newValue": [
+        "resource:jina/reader"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Metered via Jina Reader API at 40x the plain Reader returned output token rate: $2.00/1M returned tokens on the 1B pack ($0.050 x 40), and $1.80/1M on 11B/110B packs ($0.045 x 40)."
+    }
+  ],
+  "sources": [
+    "source:jina/pricing"
+  ]
+}

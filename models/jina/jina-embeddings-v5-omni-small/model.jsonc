@@ -1,0 +1,110 @@
+{
+  "name": "Jina Embeddings v5 Omni Small",
+  "family": "family:jina/jina-embeddings",
+  "publisher": "org:jina/jina",
+  "revision": "2026-05-07",
+  "tasks": [
+    "embedding",
+    "search",
+    "classification"
+  ],
+  "positioning": [
+    "workhorse",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-05-07",
+    "dateStatus": "confirmed",
+    "source": "source:jina/models-llms-txt",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-small",
+    "modelCardUrl": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-small",
+    "parameters": {
+      "total": {
+        "raw": "1.74B",
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 32768,
+    "maxInputTokens": 32768,
+    "embeddingDimensions": [
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "defaultEmbeddingDimension": 1024,
+    "supportsTruncation": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "document"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "features": {
+    "vision": true,
+    "audio_input": true,
+    "video_input": true,
+    "pdf_input": true
+  },
+  "description": {
+    "zh-CN": "Jina Embeddings v5 Omni Small 是 Jina AI 于 2026 年 5 月发布的首代全模态向量嵌入标准版，参数规模约 17.4 亿，组合文本骨干与视觉、语音专用编码器以实现跨模态对齐。模型支持将文本、图像、音频、视频及 PDF 文档映射至同一语义空间，具备 32,768 词元上下文窗口与 1024 默认维度，并提供 32 至 1024 维俄罗斯套娃维度截断，适用于多源媒体库统一检索与跨模态聚类。该版本后续已有 v5.1 迭代型号，开放权重仅限非商业使用，商业生产需采用托管接口或商业许可。",
+    "en": "Jina Embeddings v5 Omni Small is Jina AI's first-generation omni-modal embedding model released in May 2026, integrating 1.74 billion parameters across a 700M text backbone, SigLIP2 Large vision encoder, and Whisper-large-v3 audio encoder. It embeds text, images, audio, video, and PDF files within a 32,768-token window into 1024-dimensional vectors supporting Matryoshka truncation from 32 to 1024 dimensions. Targeted at unified multimedia retrieval and cross-modal indexing, it was later succeeded by v5.1 Omni Small; self-hosted weights are limited to CC-BY-NC-4.0 non-commercial terms unless paired with Jina AI's API or commercial license."
+  },
+  "docsUrl": "https://huggingface.co/jinaai/jina-embeddings-v5-omni-small",
+  "sources": [
+    "source:jina/models-llms-txt",
+    "source:jina/hf-embeddings-v5-omni-small"
+  ],
+  "notes": "Tri-modal unified embedding encoder pairing a 700M text backbone with SigLIP2 Large vision and Whisper-large-v3 audio encoders (arXiv:2605.08384).",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:e939808cc6c7ea5e70eda920af7e7a50b5d08a58070b6f7f171007c5f23ce424",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:e939808cc6c7ea5e70eda920af7e7a50b5d08a58070b6f7f171007c5f23ce424",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

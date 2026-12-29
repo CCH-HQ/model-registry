@@ -1,0 +1,56 @@
+{
+  "name": "Jina Search API",
+  "owner": "org:jina/jina",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Jina AI 官方联网搜索与内容抽取服务，通过 s.jina.ai 接口返回查询相关的前五条网页结果及其解析正文，按返回令牌数从统一令牌池计费并设置单次请求最低一万令牌计费门槛。",
+    "en": "Jina AI's hosted web search and content grounding service accessed via s.jina.ai and MCP. Each query retrieves top web search results with extracted Markdown page bodies, metered from the shared prepaid token pool with a flat 10,000-token minimum per request."
+  },
+  "meter": "per_M_tokens",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableServices": [
+    "service:jina/jina-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:jina/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "0.050",
+          "unit": "per_M_tokens",
+          "minimumQuantity": 10000,
+          "source": "source:jina/pricing",
+          "note": "Billed from unified token pool at $0.050/1M (1B pack = $50) with a flat minimum of 10,000 tokens ($0.0005) per search request."
+        }
+      },
+      "rules": {
+        "premium_pack": {
+          "kind": "service_tier",
+          "tier": "premium_token_pack",
+          "effect": "multiplier",
+          "multiplier": "0.9",
+          "affects": [
+            "web_search"
+          ],
+          "source": "source:jina/pricing",
+          "note": "11B ($500) and 110B ($5,000) prepaid packs reduce effective token rate to $0.045/1M ($0.00045 minimum per 10,000-token search request)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:jina/reader-api",
+    "source:jina/pricing",
+    "source:jina/llms-full"
+  ],
+  "notes": "Accessed via GET/POST https://s.jina.ai/<query> or https://mcp.jina.ai/v1; paid key supports 100 RPM and premium key supports 1,000 RPM."
+}

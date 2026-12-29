@@ -1,0 +1,82 @@
+{
+  "name": "Contextual LMUnit",
+  "family": "family:contextual/lmunit",
+  "publisher": "org:contextual/contextual",
+  "revision": "2024-12-18",
+  "tasks": [
+    "decision",
+    "classification"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2024-12-18",
+    "dateStatus": "confirmed",
+    "source": "source:contextual/research-lmunit",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 7000,
+    "maxInputTokens": 7000
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "features": {
+    "structured_output": true
+  },
+  "description": {
+    "zh-CN": "Contextual LMUnit 是 Contextual AI 于 2024 年 12 月发布的自然语言单元测试评估模型，用于将检索增强生成与大语言模型输出的质量检验拆解为可复用的自然语言验收条件。模型通过独立评估接口接收用户查询、待测回答与单项自然语言测试准则，在 7,000 词元总输入上限内直接返回一至五分连续量化评分且不生成自由文本，适合自动化回归评测、偏好打分与系统提示调优。该模型专用于文本评估打分而非通用内容生成，较长对话或文档需截取评估片段。",
+    "en": "Contextual LMUnit is Contextual AI's natural-language unit-test evaluation model introduced in December 2024 and served via POST /v1/lmunit for automated LLM and RAG quality testing. Accepting a query, candidate response, and natural-language unit-test rubric within a 7,000-token total input limit, it outputs a continuous 1-to-5 score with zero generated text tokens for deterministic regression suites, preference scoring, and prompt optimization. Purpose-built strictly for text evaluation rather than generation, it requires concise inputs under 7,000 tokens and bills solely on input token volume."
+  },
+  "docsUrl": "https://docs.contextual.ai/api-reference/lmunit/lmunit",
+  "sources": [
+    "source:contextual/research-lmunit",
+    "source:contextual/docs-lmunit-api",
+    "source:contextual/pricing"
+  ],
+  "notes": "Hosted natural-language unit-test evaluation model returning a scalar 1-to-5 score with zero generated text tokens (maxOutputTokens omitted). Research checkpoints LMUnit-qwen2.5-72b and LMUnit-llama3.1-70b also published on Hugging Face.",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:b152bc64eeeeef3f87ea4f05ab4dcdaaedc0a5deb199414eaca3fa13ab5dceed",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:b152bc64eeeeef3f87ea4f05ab4dcdaaedc0a5deb199414eaca3fa13ab5dceed",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "Jina Reader API",
+  "owner": "org:jina/jina",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Jina AI 官方网页与 PDF 文档读取服务，通过 r.jina.ai 接口将目标网页或文档转换为结构化 Markdown 或 JSON 文本，支持标准阅读与 jina-ocr-v1 光学字符识别模式，按返回输出令牌数从统一令牌池扣减计费。",
+    "en": "Jina AI's hosted URL and PDF-to-Markdown conversion service accessed via r.jina.ai and MCP. It extracts clean Markdown or structured text from web pages and documents, supports standard reading and jina-ocr-v1 document OCR via X-Respond-With headers, and meters returned output tokens from the shared prepaid token pool."
+  },
+  "meter": "per_M_tokens",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableModels": [
+    "model:jina/jina-ocr-v1",
+    "model:jina/jina-vlm",
+    "model:jina/readerlm-v2"
+  ],
+  "applicableServices": [
+    "service:jina/jina-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:jina/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "output": {
+          "price": "0.050",
+          "unit": "per_M_tokens",
+          "source": "source:jina/pricing",
+          "note": "Standard Reader mode billed on returned output tokens from unified token pool at $0.050/1M (1B pack = $50)."
+        }
+      },
+      "rateTables": {
+        "ocr_v1_mode": {
+          "output": "2.00"
+        }
+      },
+      "rules": {
+        "premium_pack": {
+          "kind": "service_tier",
+          "tier": "premium_token_pack",
+          "effect": "multiplier",
+          "multiplier": "0.9",
+          "affects": [
+            "output"
+          ],
+          "source": "source:jina/pricing",
+          "note": "11B ($500) and 110B ($5,000) prepaid packs reduce effective rate from $0.050/1M to $0.045/1M (0.9x), and OCR mode from $2.00/1M to $1.80/1M."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:jina/reader-api",
+    "source:jina/pricing",
+    "source:jina/llms-full"
+  ],
+  "notes": "Accessed via GET/POST https://r.jina.ai/<url> or https://mcp.jina.ai/v1; free API keys include 10M non-commercial tokens."
+}

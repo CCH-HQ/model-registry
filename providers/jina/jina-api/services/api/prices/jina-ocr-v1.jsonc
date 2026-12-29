@@ -1,0 +1,49 @@
+{
+  "offer": "jina-ocr-v1",
+  "service": "service:jina/jina-api/api",
+  "target": "model:jina/jina-ocr-v1",
+  "seller": "org:jina/jina",
+  "billingEntity": "org:jina/jina",
+  "callIds": [
+    "jina-ocr-v1"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "paid",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:jina/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "output": "2.00"
+      },
+      "rules": {
+        "premium_pack": {
+          "kind": "service_tier",
+          "tier": "premium_token_pack",
+          "effect": "multiplier",
+          "multiplier": "0.9",
+          "affects": [
+            "output"
+          ],
+          "source": "source:jina/pricing",
+          "note": "11B ($500) and 110B ($5,000) prepaid token packs reduce effective per-million-token rate by 10% (0.9x multiplier: $0.045/1M standard, $1.80/1M for jina-ocr-v1)."
+        }
+      }
+    }
+  },
+  "resourceRefs": [
+    "resource:jina/reader"
+  ],
+  "notes": "Metered via Jina Reader API at 40x the plain Reader returned output token rate: $2.00/1M returned tokens on the 1B pack ($0.050 x 40), and $1.80/1M on 11B/110B packs ($0.045 x 40)."
+}

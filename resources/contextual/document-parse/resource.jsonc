@@ -1,0 +1,60 @@
+{
+  "name": "Contextual AI Document Parser API",
+  "owner": "org:contextual/contextual",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Contextual AI 官方企业级文档解析服务，通过异步接口将 PDF、办公文档及图像文件解析为保留章节层级、表格结构与图表说明的 Markdown 或 JSON 数据，单文件支持上限三百兆字节与两千页，按千页区分基础纯文本与标准多模态两档计费。",
+    "en": "Contextual AI's hierarchy-aware asynchronous document parsing API (/v1/parse) converting PDF, DOC, DOCX, PPT, PPTX, and image files up to 300 MB and 2,000 pages into structured Markdown or JSON with tables, figure captions, and section hierarchies. Billed per 1,000 pages across Basic text-only and Standard multimodal parsing modes."
+  },
+  "meter": "per_k_pages",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableServices": [
+    "service:contextual/contextual-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:contextual/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      },
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "file_search": {
+          "price": "40",
+          "unit": "per_k_pages",
+          "source": "source:contextual/pricing",
+          "note": "Standard multimodal parse mode (tables, figures, section hierarchies): $40 per 1,000 pages."
+        }
+      },
+      "rateTables": {
+        "basic_text_only": {
+          "file_search": "3"
+        }
+      },
+      "rules": {
+        "basic_mode": {
+          "kind": "service_tier",
+          "tier": "basic_parse_mode",
+          "effect": "select_table",
+          "rateTable": "basic_text_only",
+          "affects": [
+            "file_search"
+          ],
+          "source": "source:contextual/pricing",
+          "note": "Selecting parse_mode: 'basic' applies the $3 per 1,000 pages text-only parsing rate table instead of the $40 per 1,000 pages Standard multimodal tier."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:contextual/blog-document-parser",
+    "source:contextual/docs-parse-api",
+    "source:contextual/pricing"
+  ],
+  "notes": "Launched 2025-05-13. Accepts PDF, DOC, DOCX, PPT, PPTX, PNG, JPG, and JPEG via POST /v1/parse with job polling and JSON/Markdown retrieval."
+}

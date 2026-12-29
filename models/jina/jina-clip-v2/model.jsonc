@@ -1,0 +1,106 @@
+{
+  "name": "Jina CLIP v2",
+  "family": "family:jina/jina-clip",
+  "publisher": "org:jina/jina",
+  "revision": "2024-11-05",
+  "tasks": [
+    "embedding",
+    "search",
+    "classification"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2024-11-05",
+    "dateStatus": "confirmed",
+    "source": "source:jina/models-llms-txt",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://huggingface.co/jinaai/jina-clip-v2",
+    "modelCardUrl": "https://huggingface.co/jinaai/jina-clip-v2",
+    "parameters": {
+      "total": {
+        "raw": "865M",
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 8192,
+    "maxInputTokens": 8192,
+    "embeddingDimensions": [
+      64,
+      128,
+      256,
+      512,
+      768,
+      1024
+    ],
+    "defaultEmbeddingDimension": 1024,
+    "supportsTruncation": true,
+    "resolutions": [
+      "512x512"
+    ]
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "features": {
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "Jina CLIP v2 是 Jina AI 于 2024 年 11 月发布的 8.65 亿参数多语言图文联合双塔编码模型，结合多语言长文本塔与 512×512 高分辨率视觉编码塔，支持 89 种语言的跨模态与纯文本语义表示。模型具备 8,192 词元文本上下文与 1024 默认向量维度，支持 64 至 1024 维俄罗斯套娃截断，广泛适用于以文搜图、以图搜文、零样本图像分类与多模态语义聚类。该模型仅限文本与静态图像输入，不包含音频或视频处理能力，开放权重遵循非商业共享许可协议。",
+    "en": "Jina CLIP v2 is an 865-million-parameter multilingual text-image dual-encoder released by Jina AI in November 2024, coupling a Jina-XLM-RoBERTa text tower with an EVA02-L14 vision encoder supporting 512x512 pixel inputs. Covering 89 languages across an 8,192-token text window, it outputs 1024-dimensional embeddings with Matryoshka truncation from 64 to 1024 dimensions for cross-modal retrieval, text-to-text similarity, and zero-shot visual classification. Scoped to text and static images without audio or video support, its open weights are governed by CC-BY-NC-4.0 non-commercial terms outside hosted API or commercial licensing."
+  },
+  "docsUrl": "https://huggingface.co/jinaai/jina-clip-v2",
+  "sources": [
+    "source:jina/models-llms-txt",
+    "source:jina/hf-clip-v2"
+  ],
+  "notes": "865M-parameter multilingual dual-encoder pairing Jina-XLM-RoBERTa text tower with EVA02-L14 vision tower at 512x512 resolution across 89 languages (arXiv:2412.08802).",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:2a345b2b196e51c08b8522601d17a3d29b81e3e107fb716d2c0ca1b93ce5474a",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:2a345b2b196e51c08b8522601d17a3d29b81e3e107fb716d2c0ca1b93ce5474a",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

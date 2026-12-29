@@ -1,0 +1,181 @@
+{
+  "changeId": "models-jina-jina-colbert-v2-0001-initial",
+  "subject": "model:jina/jina-colbert-v2",
+  "subjectPath": "models/jina/jina-colbert-v2/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T19:00:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified model record for Jina ColBERT v2.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Jina ColBERT v2"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:jina/jina-colbert"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:jina/jina"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2024-08-31"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "rerank",
+        "search"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-08-31",
+        "dateStatus": "confirmed",
+        "source": "source:jina/models-llms-txt",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "CC-BY-NC-4.0",
+        "weightsUrl": "https://huggingface.co/jinaai/jina-colbert-v2",
+        "modelCardUrl": "https://huggingface.co/jinaai/jina-colbert-v2",
+        "parameters": {
+          "total": {
+            "raw": "560M",
+            "unit": "parameters"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192,
+        "maxInputTokens": 8192,
+        "embeddingDimensions": [
+          64,
+          96,
+          128
+        ],
+        "defaultEmbeddingDimension": 128,
+        "supportsTruncation": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding",
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Jina ColBERT v2 是 Jina AI 于 2024 年 8 月发布的 5.6 亿参数多语言晚交互多向量检索模型，覆盖 89 种语言并支持 8,192 词元长文档输入。与单向量模型不同，它为每个词元生成默认 128 维的紧凑向量，并支持 64、96 与 128 维俄罗斯套娃截断，在查询阶段通过词元级最大相似度聚合实现高精度检索与重排。该模型同时支持多向量编码与重排接口，但仅面向纯文本场景且索引存储占用高于单向量方案，开放权重采用非商业共享许可协议。",
+        "en": "Jina ColBERT v2 is a 560-million-parameter multilingual late-interaction retrieval model released by Jina AI in August 2024 covering 89 languages with an 8,192-token context window. Rather than collapsing documents into one vector, it produces per-token multi-vector embeddings at 128 default dimensions with Matryoshka truncation to 96 or 64 dimensions, enabling offline indexing with MaxSim token-level scoring via Jina's multi-vector and rerank endpoints. Scoped to text inputs with higher index footprint than single-vector encoders, its self-hosted weights carry a CC-BY-NC-4.0 non-commercial license outside commercial API usage."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/jinaai/jina-colbert-v2"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:jina/models-llms-txt",
+        "source:jina/hf-colbert-v2"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "560M-parameter multilingual ColBERT late-interaction model emitting per-token multi-vector embeddings (64/96/128 dimensions) across 89 languages (arXiv:2408.16672)."
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0ffdb7722d8f69f2b4b4414ac98b3f702b62ec3d08f9adc04c67557b7e9a34ba",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0ffdb7722d8f69f2b4b4414ac98b3f702b62ec3d08f9adc04c67557b7e9a34ba",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    }
+  ],
+  "sources": [
+    "source:jina/models-llms-txt",
+    "source:jina/hf-colbert-v2"
+  ]
+}

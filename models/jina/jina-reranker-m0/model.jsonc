@@ -1,0 +1,93 @@
+{
+  "name": "Jina Reranker M0",
+  "family": "family:jina/jina-reranker",
+  "publisher": "org:jina/jina",
+  "revision": "2025-04-08",
+  "tasks": [
+    "rerank",
+    "search",
+    "image-understanding"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2025-04-08",
+    "dateStatus": "confirmed",
+    "source": "source:jina/models-llms-txt",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://huggingface.co/jinaai/jina-reranker-m0",
+    "modelCardUrl": "https://huggingface.co/jinaai/jina-reranker-m0",
+    "parameters": {
+      "total": {
+        "raw": "2.4B",
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 10240,
+    "maxInputTokens": 10240
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "features": {
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "Jina Reranker M0 是 Jina AI 于 2025 年 4 月推出的 24 亿参数多模态重排序模型，基于视觉语言编码主干打造，能够直接对文本查询、图像查询以及图文混排候选文档进行端到端相关性重排。模型支持 29 种语言与 10,240 词元上下文窗口，无需预先借助光学字符识别转写即可精准排序扫描文档页、图表与商品图片，适用于视觉检索增强生成与多模态搜索精排。相比纯文本轻量重排模型，其推理开销更高且不支持音视频输入，开放权重采用非商业许可协议。",
+    "en": "Jina Reranker M0 is a 2.4-billion-parameter multimodal reranker released by Jina AI in April 2025 on a Qwen2-VL architecture for cross-modal relevance scoring. Supporting 29 languages and a 10,240-token documented context window, it accepts text or image queries alongside text or visual document candidates such as scanned pages, diagrams, and product photos without requiring upstream OCR extraction. Intended for visual RAG and multimodal search pipelines, it carries higher compute overhead than compact text rerankers and does not process audio or video; self-hosted weights use CC-BY-NC-4.0 non-commercial terms."
+  },
+  "docsUrl": "https://huggingface.co/jinaai/jina-reranker-m0",
+  "sources": [
+    "source:jina/models-llms-txt",
+    "source:jina/hf-reranker-m0"
+  ],
+  "notes": "2.4B-parameter multimodal reranker built on Qwen2-VL covering 29 languages (accepts PNG, JPEG, WebP). Official Jina docs document 10K (10,240) token context; HF config max_position_embeddings is 32768.",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:1d760a89501b43dbdeef84df0615cc61263c9568daeef97d50f1d39c907be68c",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:1d760a89501b43dbdeef84df0615cc61263c9568daeef97d50f1d39c907be68c",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

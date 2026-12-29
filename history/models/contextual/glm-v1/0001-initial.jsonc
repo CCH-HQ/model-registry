@@ -1,0 +1,164 @@
+{
+  "changeId": "models-contextual-glm-v1-0001-initial",
+  "subject": "model:contextual/glm-v1",
+  "subjectPath": "models/contextual/glm-v1/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T19:00:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified model record for Contextual Grounded Language Model (GLM).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Contextual Grounded Language Model (GLM)"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:contextual/glm"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:contextual/contextual"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2025-03-04"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-03-04",
+        "dateStatus": "confirmed",
+        "source": "source:contextual/blog-glm",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32000,
+        "maxInputTokens": 32000,
+        "maxOutputTokens": 2048
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Contextual Grounded Language Model 是 Contextual AI 于 2025 年 3 月推出的专用忠实溯源生成语言模型，通过独立生成接口接收对话消息与显式外部知识片段数组并生成附带来源依据的回答。模型支持 32,000 词元总上下文与 2,048 词元最大新生成输出，内置克制无关评论开关以优先忠实呈现检索事实而非依赖参数记忆，广泛用于金融、法律及工程领域的低幻觉问答与智能体生成节点。该模型专精忠实检索问答而非开放创意写作，仅提供托管与企业专有部署。",
+        "en": "Contextual Grounded Language Model (GLM) is Contextual AI's proprietary RAG-focused language model launched in March 2025 and served through POST /v1/generate alongside explicit retrieved knowledge arrays. Supporting a 32,000-token total context window and up to 2,048 generated tokens per response, it prioritizes factual adherence to supplied source passages over parametric recall, with inline attribution and optional commentary suppression for regulated enterprise workflows. Purpose-built for faithful grounded synthesis rather than open-ended creative writing or multimodal chat, it is available exclusively via managed API and enterprise VPC deployments."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.contextual.ai/api-reference/generate/generate"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:contextual/blog-glm",
+        "source:contextual/docs-generate-api",
+        "source:contextual/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "POST /v1/generate accepts both 'v1' and 'v2' model version values under unified Generate API pricing ($3/1M input, $15/1M output); no separate public launch date or spec sheet has been published for v2."
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:c6ce95366052650aeb25b2484bec640e34a53e64524037e1fd889549be91400a",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:c6ce95366052650aeb25b2484bec640e34a53e64524037e1fd889549be91400a",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    }
+  ],
+  "sources": [
+    "source:contextual/blog-glm",
+    "source:contextual/docs-generate-api",
+    "source:contextual/pricing"
+  ]
+}

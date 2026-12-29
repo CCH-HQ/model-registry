@@ -1,0 +1,127 @@
+{
+  "changeId": "tariffs-jina-jina-embeddings-v5-omni-nano-0001-initial",
+  "subject": "service:jina/jina-api/api#prices/jina-embeddings-v5-omni-nano",
+  "subjectPath": "providers/jina/jina-api/services/api/prices/jina-embeddings-v5-omni-nano.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T19:00:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified native USD tariff record for jina-embeddings-v5-omni-nano.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "jina-embeddings-v5-omni-nano"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:jina/jina-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:jina/jina-embeddings-v5-omni-nano"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:jina/jina"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:jina/jina"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "jina-embeddings-v5-omni-nano"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/accountTier",
+      "newValue": "paid"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:jina/pricing",
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-29",
+            "checkedAt": "2026-12-29"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "embedding": "0.050"
+          },
+          "rules": {
+            "premium_pack": {
+              "kind": "service_tier",
+              "tier": "premium_token_pack",
+              "effect": "multiplier",
+              "multiplier": "0.9",
+              "affects": [
+                "embedding"
+              ],
+              "source": "source:jina/pricing",
+              "note": "11B ($500) and 110B ($5,000) prepaid token packs reduce effective per-million-token rate by 10% (0.9x multiplier: $0.045/1M standard, $1.80/1M for jina-ocr-v1)."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Unified Jina token pool pricing: $0.050/1M tokens on the 1B prepaid pack ($50), dropping to $0.045/1M on 11B ($500) and 110B ($5,000) packs."
+    }
+  ],
+  "sources": [
+    "source:jina/pricing"
+  ]
+}
