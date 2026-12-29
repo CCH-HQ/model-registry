@@ -1,0 +1,75 @@
+{
+  "name": "StepAudio 2.5 ASR Stream",
+  "publisher": "org:stepfun/stepfun",
+  "family": "family:stepfun/stepaudio",
+  "stage": "ga",
+  "release": {
+    "dateStatus": "pending",
+    "source": "source:stepfun/audio-doc",
+    "sourceKind": "api_docs"
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "tasks": [
+    "speech-to-text"
+  ],
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": false,
+    "parameters": {
+      "total": {
+        "raw": "4B"
+      }
+    }
+  },
+  "features": {
+    "streaming": {
+      "state": "supported",
+      "source": "source:stepfun/audio-doc"
+    }
+  },
+  "description": {
+    "zh-CN": "StepAudio 2.5 ASR Stream 是阶跃星辰第二点五代实时双向流式语音识别闭源模型，基于四十亿参数多令牌预测架构并支持中英双语识别与逆文本正则化处理。区别于单次 HTTP 接口版本，该模型通过 WebSocket 持续推流音频并实时回传增量与最终转写文本及逐词时间戳，同时内置服务端语音活动检测能力，按音频时长小时计费。它广泛用于直播实时字幕、语音输入法、实时会议同传字幕以及交互式语音助手前端听写。",
+    "en": "StepAudio 2.5 ASR Stream is StepFun's generation-2.5 proprietary real-time bidirectional streaming speech recognition model built on a 4B-parameter Multi-Token Prediction architecture supporting Chinese and English recognition with inverse text normalization. Unlike the one-shot HTTP endpoint stepaudio-2.5-asr, it streams audio continuously over WebSocket with server-side voice activity detection to return incremental and final transcripts with per-word timing, billed per audio hour across China and global portals for live captions, voice input, and real-time meeting transcription."
+  },
+  "docsUrl": "https://platform.stepfun.ai/docs/en/guides/models/audio.md",
+  "sources": [
+    "source:stepfun/audio-doc",
+    "source:stepfun/pricing-en",
+    "source:stepfun/pricing-zh"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:d47eeb74b478b370348f5767d39f49e9bbc1279459c7fffa8cf24ee53ad572c6",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:d47eeb74b478b370348f5767d39f49e9bbc1279459c7fffa8cf24ee53ad572c6",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

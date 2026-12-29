@@ -25,15 +25,20 @@
       "path": "/architecture",
       "newValue": {
         "kind": "transformer",
-        "openWeights": false
+        "openWeights": false,
+        "parameters": {
+          "total": {
+            "raw": "4B"
+          }
+        }
       }
     },
     {
       "op": "add",
       "path": "/description",
       "newValue": {
-        "zh-CN": "StepAudio 2.5 ASR 是阶跃星辰第二点五代语音识别闭源模型家族，覆盖一次性 HTTP 与服务端流式转写标识及双向流式实时识别标识。该模型通过阶跃开放平台中国站与国际站提供按音频时长小时计费的托管服务，其中单次文件识别与实时双向流式识别采用差异化费率结构。作为三代识别模型发布前的成熟生产版本，它继续承载既有语音转写、离线录音归档以及存量实时字幕对接业务。",
-        "en": "StepAudio 2.5 ASR is StepFun's generation-2.5 proprietary speech recognition model family encompassing both one-shot HTTP or server-sent-event transcription (stepaudio-2.5-asr) and bidirectional streaming speech recognition (stepaudio-2.5-asr-stream). Served across both China mainland and global StepFun Open Platform endpoints with separate per-audio-hour metering distinguishing recorded-file transcription from live streaming channels, it remains actively maintained alongside the StepAudio 3 ASR lineup to support existing production transcription pipelines, call center archives, and live captioning integrations."
+        "zh-CN": "StepAudio 2.5 ASR 是阶跃星辰第二点五代单次语音识别闭源模型，基于四十亿参数多令牌预测架构打造并支持中英双语识别与逆文本正则化输出。该接口通过标准 HTTP 提交音频并经由服务端推送事件流式返回转写文本，在阶跃开放平台中国站与国际站统一按输入音频小时计费，与采用 WebSocket 双向通信的实时流式兄弟型号区隔部署。它适合离线录音批处理、音视频文件转写、会议记录整理以及存量单次识别业务接入。",
+        "en": "StepAudio 2.5 ASR is StepFun's generation-2.5 proprietary one-shot speech recognition model built on a 4B-parameter Multi-Token Prediction architecture supporting Chinese and English transcription with inverse text normalization. Distinct from its WebSocket bidirectional streaming sibling stepaudio-2.5-asr-stream, it accepts submitted audio over HTTP and incrementally streams transcript text back via server-sent events, metered per input audio hour across China mainland and global StepFun Open Platform portals for batch file transcription, meeting notes, and offline recording archives."
       }
     },
     {
@@ -50,7 +55,7 @@
             "/features"
           ],
           "revision": "r1",
-          "factFingerprint": "sha256:16ad80d43093a3f89348eaac297f01a736adb088d7503c6ad67eedf536b31d93",
+          "factFingerprint": "sha256:2e1a3311aebca13a15a54da94bbb28beb4db8e65cab1b8c982a76b4036682746",
           "reviewedAt": "2026-12-29"
         },
         "en": {
@@ -63,7 +68,7 @@
             "/features"
           ],
           "revision": "r1",
-          "factFingerprint": "sha256:16ad80d43093a3f89348eaac297f01a736adb088d7503c6ad67eedf536b31d93",
+          "factFingerprint": "sha256:2e1a3311aebca13a15a54da94bbb28beb4db8e65cab1b8c982a76b4036682746",
           "reviewedAt": "2026-12-29"
         }
       }

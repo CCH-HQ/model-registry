@@ -27,6 +27,19 @@
         "video_output": "0.6"
       },
       "rules": {
+        "resolution-1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "1"
+          },
+          "note": "Beijing (cn-beijing) and Global CNY list rate per 1080P output video second: CNY 1.00/s.",
+          "source": "source:alibaba/pricing-zh"
+        },
         "intl": {
           "kind": "region_adjustment",
           "region": "ap-southeast-1",
@@ -37,11 +50,39 @@
           "charges": {
             "video_output": "0.733924"
           },
-          "note": "Alibaba Cloud Model Studio International (Singapore) CNY list rate per 720P output video second.",
+          "note": "Alibaba Cloud Model Studio International (Singapore / US) CNY list rate per 720P output video second.",
+          "source": "source:alibaba/pricing-zh"
+        },
+        "intl-1080p": {
+          "kind": "region_adjustment",
+          "region": "ap-southeast-1",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "1.100886"
+          },
+          "note": "Alibaba Cloud Model Studio International (Singapore / US) CNY list rate per 1080P output video second.",
           "source": "source:alibaba/pricing-zh"
         }
       },
-      "notes": "Beijing (cn-beijing) and Global CNY 0.6 per output video second at 720P resolution; failed requests are not billed."
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "resolution-1080p",
+            "intl",
+            "intl-1080p"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "source": "source:alibaba/pricing-zh",
+          "note": "Select the single rule matching deployment region (Beijing/Global vs International) and output resolution (720P vs 1080P)."
+        }
+      ],
+      "notes": "Beijing (cn-beijing) and Global CNY 0.6/s at 720P and CNY 1.0/s at 1080P (International: 0.733924/s 720P, 1.100886/s 1080P); failed requests are not billed."
     }
   }
 }

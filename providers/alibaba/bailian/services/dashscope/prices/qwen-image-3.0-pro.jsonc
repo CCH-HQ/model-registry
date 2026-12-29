@@ -28,6 +28,19 @@
         "image_output": "0.25"
       },
       "rules": {
+        "resolution-2k": {
+          "kind": "service_tier",
+          "tier": "2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.5"
+          },
+          "note": "Beijing (cn-beijing) and Global CNY list rate for 2K output resolution: CNY 0.50 per output image (input remains CNY 0.02).",
+          "source": "source:alibaba/pricing-zh"
+        },
         "intl": {
           "kind": "region_adjustment",
           "region": "ap-southeast-1",
@@ -42,9 +55,40 @@
           },
           "note": "Alibaba Cloud Model Studio International (Singapore) CNY list rates for 1K resolution.",
           "source": "source:alibaba/pricing-zh"
+        },
+        "intl-2k": {
+          "kind": "region_adjustment",
+          "region": "ap-southeast-1",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_input",
+            "image_output"
+          ],
+          "charges": {
+            "image_input": "0.022483",
+            "image_output": "0.562065"
+          },
+          "note": "Alibaba Cloud Model Studio International (Singapore) CNY list rates for 2K resolution.",
+          "source": "source:alibaba/pricing-zh"
         }
       },
-      "notes": "Beijing (cn-beijing) and Global CNY per-image rates at 1K output resolution: CNY 0.02 per input image, CNY 0.25 per output image."
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "resolution-2k",
+            "intl",
+            "intl-2k"
+          ],
+          "charges": [
+            "image_input",
+            "image_output"
+          ],
+          "source": "source:alibaba/pricing-zh",
+          "note": "Select the single rule matching deployment region (Beijing/Global vs Singapore International) and output resolution (1K vs 2K)."
+        }
+      ],
+      "notes": "Beijing (cn-beijing) and Global CNY per-image rates: CNY 0.02 per input image, CNY 0.25 per 1K output image, CNY 0.50 per 2K output image (Intl Singapore: 0.022483 in / 0.299768 1K out / 0.562065 2K out)."
     }
   }
 }
