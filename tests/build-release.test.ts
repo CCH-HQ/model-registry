@@ -595,21 +595,22 @@ describe("deterministic JSON release artifact builder", () => {
       expect(gptOss!.coveragePricingStatus).toBe("open_weights_only");
 
       // 7. Zero machine-specific / local filesystem paths leaked anywhere in generated outputs
-      const forbiddenPatterns = [
+      const forbiddenSubstrings = [
         REPO_ROOT,
         outDir,
         os.homedir(),
         "file://",
-        "/home/",
-        "/Users/",
         "C:\\\\",
         '"absPath"',
       ];
+      // Match local filesystem prefixes (`/home/...`, `/Users/...`) without false-positives on web URLs like `https://dev.hume.ai/home/overview`.
+      const localPathRegex = /(?:^|["'\s(,])\/(?:home|Users)\//;
       for (const relPath of res.filesWritten) {
         const content = readFileSync(path.join(outDir, ...relPath.split("/")), "utf8");
-        for (const forbidden of forbiddenPatterns) {
+        for (const forbidden of forbiddenSubstrings) {
           expect(content.includes(forbidden)).toBe(false);
         }
+        expect(localPathRegex.test(content)).toBe(false);
       }
     } finally {
       rmSync(outDir, { recursive: true, force: true });
