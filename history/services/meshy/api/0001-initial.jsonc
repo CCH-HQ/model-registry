@@ -1,0 +1,114 @@
+{
+  "changeId": "chg:services/meshy/api/0001-initial",
+  "subject": "service:meshy/meshy-api/api",
+  "subjectPath": "providers/meshy/meshy-api/services/api/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:45:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Meshy OpenAPI v2 service record (Q-093).",
+  "sources": [
+    "source:meshy/docs-auth",
+    "source:meshy/docs-rate-limits",
+    "source:meshy/docs-remote-mcp",
+    "source:meshy/docs-deprecations"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:meshy/meshy"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "notApplicable"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.meshy.ai/openapi/v2",
+          "protocol": "meshy-openapi-v2",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Meshy OpenAPI v2 REST"
+        },
+        {
+          "url": "https://mcp.meshy.ai/mcp",
+          "protocol": "mcp",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Meshy Remote MCP Server"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Meshy OpenAPI v2"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Billed by Meshy LLC. API access requires a paid Pro plan or higher and deducts workspace credits from monthly subscriptions or purchased credit packs. Legacy API v1 endpoints are deprecated (feature-freeze 2027-01-15, retirement 2027-03-15). Service limits: Pro (concurrency 10: 20 requests/sec rate limit; 3-day asset retention.); Premium (concurrency 30: 20 requests/sec rate limit.); Studio (concurrency 60: 20 requests/sec rate limit; 14-day Text-to-3D retention.); Enterprise (concurrency 100: 100 requests/sec rate limit.)."
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:meshy/meshy"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "meshy-openapi-v2",
+        "mcp"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:meshy/meshy-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:meshy/meshy"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:meshy/docs-auth",
+        "source:meshy/docs-rate-limits",
+        "source:meshy/docs-remote-mcp",
+        "source:meshy/docs-deprecations"
+      ]
+    }
+  ]
+}

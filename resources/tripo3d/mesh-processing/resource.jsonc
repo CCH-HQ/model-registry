@@ -1,0 +1,58 @@
+{
+  "name": "Tripo 3D Mesh Processing & Animation Pipeline",
+  "owner": "org:tripo3d/tripo3d",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Tripo API v3 配套的三维资产后处理与角色动画接口资源，涵盖独立贴图重绘、智能减面重拓扑、自动 UV 展开、语义与交互式分部件切割、格式转换及自动骨骼绑定与动作重定向，按次以美元透明计费。",
+    "en": "Tripo API v3 companion post-processing and character animation endpoints offering standalone texturing, v1-v4 retopology, Smart UV unwrapping, semantic and conversational mesh segmentation, part completion, format conversion, auto-rigging, and animation retargeting billed per request in USD."
+  },
+  "meter": "per_request",
+  "applicableServices": [
+    "service:tripo3d/tripo-api/v3-global"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:tripo3d/docs-pricing",
+      "sources": [
+        "source:tripo3d/docs-pricing",
+        "source:tripo3d/docs-decimate",
+        "source:tripo3d/docs-rig",
+        "source:tripo3d/docs-texture"
+      ],
+      "coverage": "complete",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "generation": "0.25"
+      },
+      "rateTables": {
+        "by_operation": {
+          "texture_fast_or_standard": "0.10",
+          "texture_hd": "0.20",
+          "texture_8k_ultra": "0.30",
+          "convert_basic": "0.05",
+          "convert_advanced": "0.10",
+          "retopology_v1": "0.10",
+          "retopology_v2": "0.30",
+          "retopology_v3_v4_triangle": "0.35",
+          "retopology_v3_v4_quad": "0.40",
+          "smart_uv": "0.20",
+          "mesh_segmentation": "0.40",
+          "part_completion_quick_cap": "0.30",
+          "part_completion_default": "0.50",
+          "smart_segmentation_model": "0.55",
+          "smart_segmentation_image": "0.85",
+          "auto_rig": "0.25",
+          "animation_retarget": "0.10"
+        }
+      },
+      "notes": "Representative base charge ($0.25) reflects Auto Rig; exact per-operation USD rates from developers.tripo3d.ai/en/pricing are listed in rateTables.by_operation (Rig Check is free; Conversational Segmentation Mask is $0.15/mask + $0.04/turn up to $2.00/session)."
+    }
+  },
+  "sources": [
+    "source:tripo3d/docs-pricing",
+    "source:tripo3d/docs-decimate",
+    "source:tripo3d/docs-rig",
+    "source:tripo3d/docs-texture"
+  ]
+}

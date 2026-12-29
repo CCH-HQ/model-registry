@@ -1,0 +1,156 @@
+{
+  "lab": "org:meshy/meshy",
+  "group": "vertical",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": true,
+    "includeOpenWeightsOnly": false,
+    "includePreview": true,
+    "regions": [
+      "global"
+    ],
+    "notes": "Covers all active Meshy OpenAPI v2 3D geometry, smart topology, and texture models plus recently retired Meshy 5 and Meshy T1. Excludes non-3D helper endpoints (Creative Lab, 2D preview image generators) and legacy retired v3/v4 models."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://docs.meshy.ai/en/api/v2/models",
+      "kind": "models_docs",
+      "label": "Meshy API v2 Models",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.meshy.ai/en/api/pricing",
+      "kind": "pricing_page",
+      "label": "Meshy API Credit Pricing",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.meshy.ai/en/api/deprecations",
+      "kind": "release_notes",
+      "label": "Meshy API Deprecations",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.meshy.ai/en/api/changelog",
+      "kind": "release_notes",
+      "label": "Meshy API Changelog",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "Meshy 7.5",
+      "callId": "meshy-7.5",
+      "modelRef": "model:meshy/meshy-7-5",
+      "status": "covered"
+    },
+    {
+      "officialName": "Meshy 7.1",
+      "callId": "meshy-7.1",
+      "modelRef": "model:meshy/meshy-7-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "Meshy 7",
+      "callId": "meshy-7",
+      "modelRef": "model:meshy/meshy-7",
+      "status": "covered",
+      "reason": "Geometry role retires 2026-12-31; default PBR texture model role remains active."
+    },
+    {
+      "officialName": "Meshy 6",
+      "callId": "meshy-6",
+      "modelRef": "model:meshy/meshy-6",
+      "status": "covered",
+      "reason": "Deprecated 2026-12-16; active until scheduled retirement 2027-01-28."
+    },
+    {
+      "officialName": "Meshy 6 Lite",
+      "callId": "meshy-6-lite",
+      "modelRef": "model:meshy/meshy-6-lite",
+      "status": "covered"
+    },
+    {
+      "officialName": "Meshy T3 Preview",
+      "callId": "meshy-t3-preview",
+      "modelRef": "model:meshy/meshy-t3-preview",
+      "status": "covered"
+    },
+    {
+      "officialName": "Meshy T2.5",
+      "callId": "meshy-t2.5",
+      "modelRef": "model:meshy/meshy-t2-5",
+      "status": "covered"
+    },
+    {
+      "officialName": "Meshy T2",
+      "callId": "meshy-t2",
+      "modelRef": "model:meshy/meshy-t2",
+      "status": "covered"
+    },
+    {
+      "officialName": "Meshy N1",
+      "callId": "meshy-n1",
+      "modelRef": "model:meshy/meshy-n1",
+      "status": "covered"
+    },
+    {
+      "officialName": "Meshy 7.5 aliases (latest, meshy-standard-latest)",
+      "callId": "latest",
+      "modelRef": "model:meshy/meshy-7-5",
+      "status": "alias_of_covered"
+    },
+    {
+      "officialName": "Meshy T3 alias (meshy-smart-topology-latest)",
+      "callId": "meshy-smart-topology-latest",
+      "modelRef": "model:meshy/meshy-t3-preview",
+      "status": "alias_of_covered"
+    },
+    {
+      "officialName": "Meshy 5",
+      "callId": "meshy-5",
+      "modelRef": "model:meshy/meshy-5",
+      "status": "retired_historical",
+      "reason": "Retired 2026-10-10; replaced by meshy-6-lite."
+    },
+    {
+      "officialName": "Meshy T1",
+      "callId": "meshy-t1",
+      "modelRef": "model:meshy/meshy-t1",
+      "status": "retired_historical",
+      "reason": "Retired 2026-11-30; replaced by meshy-t2.5."
+    },
+    {
+      "officialName": "Meshy 2D Text-to-Image / Image-to-Image Preview Helpers",
+      "status": "excluded",
+      "reason": "Secondary 2D reference helper endpoints outside Meshy's first-party 3D generation catalog."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "Meshy Standard 3D (credit-billed via workspace subscriptions/packs)",
+      "serviceRef": "service:meshy/meshy-api/api",
+      "status": "unpriced",
+      "reason": "docs.meshy.ai/en/api/pricing publishes per-task credit costs (5-35 credits + add-ons), but credits are supplied via tiered monthly subscriptions (Pro/Studio/Enterprise) and workspace credit packs without a single published standalone USD-per-credit API rate."
+    },
+    {
+      "unit": "Meshy Smart Topology (credit-billed via workspace subscriptions/packs)",
+      "serviceRef": "service:meshy/meshy-api/api",
+      "status": "unpriced",
+      "reason": "Credit costs published (5-25 credits) without a single standalone public USD-per-credit API tariff."
+    },
+    {
+      "unit": "Meshy Texture / Retexture (credit-billed via workspace subscriptions/packs)",
+      "serviceRef": "service:meshy/meshy-api/api",
+      "status": "unpriced",
+      "reason": "Credit costs published (10-15 credits) without a single standalone public USD-per-credit API tariff."
+    },
+    {
+      "unit": "Meshy Post-Processing, Rigging & Printability Pipeline",
+      "serviceRef": "service:meshy/meshy-api/api",
+      "status": "unpriced",
+      "reason": "Credit-billed pipeline utilities documented under resource:meshy/post-processing."
+    }
+  ],
+  "notes": "All active Meshy OpenAPI v2 models covered with honest unpriced status because Meshy publishes credit counts rather than a standalone USD-per-credit API rate card."
+}

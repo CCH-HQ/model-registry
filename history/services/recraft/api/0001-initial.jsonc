@@ -1,0 +1,115 @@
+{
+  "changeId": "chg:services/recraft/api/0001-initial",
+  "subject": "service:recraft/recraft-api/api",
+  "subjectPath": "providers/recraft/recraft-api/services/api/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:45:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Recraft External API v1 service record (Q-045).",
+  "sources": [
+    "source:recraft/docs-agents",
+    "source:recraft/docs-appendix",
+    "source:recraft/docs-mcp",
+    "source:recraft/legal-developer-terms"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:recraft/recraft"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "notApplicable"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://external.api.recraft.ai/v1",
+          "protocol": "openai-compatible",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Recraft External API v1 REST"
+        },
+        {
+          "url": "https://mcp.recraft.ai/mcp",
+          "protocol": "mcp",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Recraft Remote MCP Server"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Recraft External API v1"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Billed by Recraft Inc.. Prepaid API units ($1 USD = 1,000 units), non-refundable and non-expiring; all fees exclude applicable taxes per Section 5.3 of Recraft Developer Terms. Remote MCP server bills subscription credits rather than API units. Service limits: Standard User Quota (concurrency undefined: 100 images/min and 5 requests/sec per user; generated output URLs expire after ~24 hours; supports per-request zero data retention (zdr: true).)."
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:recraft/recraft"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-compatible",
+        "recraft-rest-v1",
+        "mcp"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:recraft/recraft-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:recraft/recraft"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:recraft/docs-agents",
+        "source:recraft/docs-appendix",
+        "source:recraft/docs-mcp",
+        "source:recraft/legal-developer-terms"
+      ]
+    }
+  ]
+}
