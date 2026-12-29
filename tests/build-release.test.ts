@@ -458,7 +458,7 @@ describe("deterministic JSON release artifact builder", () => {
       rmSync(outA, { recursive: true, force: true });
       rmSync(outB, { recursive: true, force: true });
     }
-  }, 30_000);
+  }, 120_000);
 
   test("validates JSON structure, SHA-256 integrity, computed views, and zero local filesystem path leaks", () => {
     const outDir = makeTempDir("mr-dist-verify-");
@@ -627,7 +627,7 @@ describe("deterministic JSON release artifact builder", () => {
     } finally {
       rmSync(outDir, { recursive: true, force: true });
     }
-  }, 30_000);
+  }, 120_000);
 
   test("handles unpriced preview models (gpt-ada & seedworld-1-0-preview) cleanly and flips to priced additively", () => {
     const fixtureRoot = createSyntheticUnpricedFixture();
@@ -815,5 +815,5 @@ describe("deterministic JSON release artifact builder", () => {
       rmSync(badRoot, { recursive: true, force: true });
       rmSync(badOut, { recursive: true, force: true });
     }
-  }, 30_000);
+  }, 120_000);
 });

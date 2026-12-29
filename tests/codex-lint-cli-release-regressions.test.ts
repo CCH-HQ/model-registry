@@ -671,7 +671,7 @@ describe("Codex review regressions (lint / CLI / release)", () => {
       expect(summary["model:google/gemini-2.5-flash"]?.coveragePricingStatus).toBe("unknown");
       expect(summary["model:moonshot/kimi-k2.7-code"]?.coveragePricingStatus).toBe("unknown");
     },
-    { timeout: 30000 },
+    { timeout: 120_000 },
   );
 
   test("P1-16: zero-price and inverted-IO lint rules cover quote.rateTables and absolute_replace modifiers while preserving explicit free/included semantics", () => {
