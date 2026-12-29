@@ -1,0 +1,67 @@
+{
+  "offer": "reverb-asr-async",
+  "service": "service:revai/revai-api/async-v1",
+  "target": "model:revai/reverb-asr",
+  "seller": "org:revai/revai",
+  "billingEntity": "org:revai/revai",
+  "callIds": [
+    "machine",
+    "machine_v2"
+  ],
+  "accessRegion": "global",
+  "processingScope": "us_or_eu",
+  "market": "global",
+  "accountTier": "pay_as_you_go",
+  "serviceMode": "on_demand",
+  "taxBehavior": "unknown",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_hour",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:revai/pricing",
+      "sources": [
+        "source:revai/docs-async-billing"
+      ],
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.2",
+          "unit": "per_hour",
+          "note": "Reverb English ASR pay-as-you-go rate: $0.20/hr ($0.003333.../min), rounded up to the nearest second with a 15-second minimum. New accounts receive free credits equivalent to 5 hours of Reverb ASR."
+        }
+      },
+      "rules": {
+        "foreign-language": {
+          "kind": "service_tier",
+          "tier": "foreign_language",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.3"
+          },
+          "source": "source:revai/pricing",
+          "note": "Reverb Foreign Language Transcription covering 57 non-English languages (Spanish, French, Chinese, Portuguese, and 53 others): $0.30/hr, rounded up to the nearest second with a 15-second minimum."
+        }
+      },
+      "rateTables": {
+        "reverb_asr_per_hour_usd": {
+          "english": "0.2",
+          "foreign_language_57": "0.3"
+        }
+      },
+      "notes": "Asynchronous Speech-to-Text API: rounded up to the nearest second with a 15-second minimum. English is default (transcriber='machine' or 'machine_v2'); passing a non-English language code bills at the $0.30/hr Foreign Language tier."
+    }
+  },
+  "resourceRefs": [
+    "resource:revai/speech-insights-and-alignment"
+  ]
+}

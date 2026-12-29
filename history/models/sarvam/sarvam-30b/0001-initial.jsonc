@@ -1,0 +1,127 @@
+{
+  "changeId": "chg:models/sarvam/sarvam-30b/0001-initial",
+  "subject": "model:sarvam/sarvam-30b",
+  "subjectPath": "models/sarvam/sarvam-30b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:sarvam/sarvam-30b in Round 8.",
+  "sources": [
+    "source:sarvam/hf-sarvam-30b",
+    "source:sarvam/cl-2026-08-18"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/sarvamai/sarvam-30b",
+        "parameters": {
+          "total": {
+            "raw": "30B",
+            "exact": 30000000000
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Sarvam-30B 是 Sarvam AI 于 2026 年 3 月遵循 Apache 2.0 许可公开发布的三百亿总参数混合专家轻量级印度多语种大语言模型，原生支持 64K 词元上下文窗口与显式思考推理模式，面向印度多语种问答、摘要生成与低算力推理工作负载设计；Sarvam AI 已于 2026 年 8 月 18 日从托管聊天补全接口正式弃用并下线该模型服务，引导云端用户迁移至 Sarvam-105B，当前开源权重仍在 Hugging Face 长期保留供自托管部署。",
+        "en": "Sarvam-30B is a 30B-parameter Apache 2.0 Mixture-of-Experts language model released by Sarvam AI on March 3, 2026 for Indian-language and English generation, summarization, and reasoning with a 65,536-token context window. Designed as a compact companion to Sarvam-105B for lower-compute deployments, it was officially deprecated and removed from Sarvam AI's hosted chat completions API on August 18, 2026 with migration directed to Sarvam-105B, while its open weights remain available on Hugging Face for self-hosted inference."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:sarvam/sarvam-llm"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "reasoning": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 65536
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Sarvam-30B"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "lightweight",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:sarvam/sarvam"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-03-03",
+        "source": "source:sarvam/hf-sarvam-30b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:sarvam/hf-sarvam-30b",
+        "source:sarvam/cl-2026-08-18"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning"
+      ]
+    }
+  ]
+}

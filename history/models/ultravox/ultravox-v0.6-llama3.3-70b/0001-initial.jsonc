@@ -1,0 +1,125 @@
+{
+  "changeId": "chg:models/ultravox/ultravox-v0.6-llama3.3-70b/0001-initial",
+  "subject": "model:ultravox/ultravox-v0.6-llama3.3-70b",
+  "subjectPath": "models/ultravox/ultravox-v0.6-llama3.3-70b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:ultravox/ultravox-v0.6-llama3.3-70b in Round 8.",
+  "sources": [
+    "source:ultravox/hf-v06-llama33-70b",
+    "source:ultravox/changelog-news",
+    "source:ultravox/docs-how-it-works"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "multimodal-speech-llm",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/fixie-ai/ultravox-v0_6-llama-3_3-70b"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Ultravox v0.6 (Llama 3.3 70B) 是 Ultravox（Fixie.ai）基于 Llama 3.3 70B 文本主干构建的实时多模态语音理解与对话模型，采用端到端音频投影架构直接处理连续语音流与文本系统提示，省去外部语音转写环节并降低端到端交互延迟，面向需要稳定指令遵循、电话客服问答与工具调用能力的实时语音代理系统，在 Ultravox Realtime API 中作为受支持托管版本保留，并同步在 Hugging Face 以 MIT 许可公开权重。",
+        "en": "Ultravox v0.6 (Llama 3.3 70B) is a real-time multimodal speech-language model from Ultravox (Fixie.ai) built on the Llama 3.3 70B backbone with a direct audio-to-embedding projector. It processes spoken audio streams alongside text system instructions without a separate transcription pipeline, reducing end-to-end latency for conversational voice agents, customer support telephony, instruction following, and tool invocation. The model remains a supported hosted option on the Ultravox Realtime API and is publicly released under the MIT license on Hugging Face."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ultravox/ultravox"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "audio_input": true,
+        "function_calling": true,
+        "stream": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Ultravox v0.6 (Llama 3.3 70B)"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Backbone: Llama 3.3 70B. Hosted on Ultravox Realtime API (pairs with managed or BYO TTS for end-to-end voice calls)."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ultravox/ultravox"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-05-27",
+        "source": "source:ultravox/hf-v06-llama33-70b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ultravox/hf-v06-llama33-70b",
+        "source:ultravox/changelog-news",
+        "source:ultravox/docs-how-it-works"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "realtime",
+        "audio-understanding",
+        "text-generation"
+      ]
+    }
+  ]
+}

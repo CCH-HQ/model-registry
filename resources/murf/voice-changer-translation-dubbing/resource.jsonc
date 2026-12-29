@@ -1,0 +1,50 @@
+{
+  "name": "Murf Voice Changer, Translation, and Dub Automation APIs",
+  "owner": "provider:murf/murf-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Murf API 平台在核心语音合成与转写之外提供的独立计费音频和本地化资源，包含按分钟计费的 Voice Changer 声音转换接口、按字符数计费的 Translation 文本翻译接口，以及基于额度计费的视频自动化配音接口。",
+    "en": "Additional metered audio and localization APIs on the Murf platform alongside core TTS and STT, spanning the per-minute Voice Changer API, character-metered Translation API, and credit-metered Murf Dub Automation API."
+  },
+  "meter": "Audio minutes for Voice Changer (per_minute) and source characters for Translation (per_M_characters)",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableServices": [
+    "service:murf/murf-api/speech-v1"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:murf/pricing",
+      "sources": [
+        "source:murf/cl-2025-04-10-dub"
+      ],
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_output": {
+          "price": "0.1",
+          "unit": "per_minute",
+          "note": "Voice Changer API: $0.10 per minute of converted audio."
+        },
+        "input": {
+          "price": "20",
+          "unit": "per_M_characters",
+          "note": "Translation API: $0.02 per 1,000 characters ($20 per 1M characters)."
+        }
+      },
+      "rateTables": {
+        "murf_api_addons_usd": {
+          "voice_changer_per_minute": "0.1",
+          "translation_per_1m_characters": "20",
+          "background_voice_cancellation_standalone_per_hour": "0.036"
+        }
+      },
+      "notes": "Published pay-as-you-go rates on murf.ai/pricing: Voice Changer $0.10/min, Translation $0.02/1,000 chars ($20/1M), Background Voice Cancellation $0.036/hr standalone (included with STT API). Murf Dub Automation API (released 2025-04-10) is metered in Dub credits priced by pack on murf.ai/pricing."
+    }
+  },
+  "sources": [
+    "source:murf/pricing",
+    "source:murf/cl-2025-04-10-dub"
+  ]
+}

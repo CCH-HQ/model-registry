@@ -1,0 +1,89 @@
+{
+  "changeId": "chg:services/revai/revai-api-async-v1/0001-initial",
+  "subject": "service:revai/revai-api/async-v1",
+  "subjectPath": "providers/revai/revai-api/services/async-v1/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of service:revai/revai-api/async-v1 in Round 8.",
+  "sources": [
+    "source:revai/docs-async-transcribers",
+    "source:revai/docs-async-billing",
+    "source:revai/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:revai/revai"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.rev.ai/speechtotext/v1/jobs",
+          "accessRegion": "global",
+          "processingScope": "us_or_eu",
+          "protocol": "revai-async-rest-v1",
+          "notes": "Asynchronous batch speech-to-text job submission across US and EU regional deployments with custom vocabularies, diarization, alignment, and insights."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Rev AI Asynchronous Speech-to-Text API v1"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:revai/revai"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "revai-async-rest-v1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:revai/revai-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:revai/revai"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:revai/docs-async-transcribers",
+        "source:revai/docs-async-billing",
+        "source:revai/pricing"
+      ]
+    }
+  ]
+}

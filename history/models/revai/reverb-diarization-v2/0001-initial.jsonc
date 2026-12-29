@@ -1,0 +1,113 @@
+{
+  "changeId": "chg:models/revai/reverb-diarization-v2/0001-initial",
+  "subject": "model:revai/reverb-diarization-v2",
+  "subjectPath": "models/revai/reverb-diarization-v2/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:revai/reverb-diarization-v2 in Round 8.",
+  "sources": [
+    "source:revai/hf-reverb-diarization-v2",
+    "source:revai/hf-reverb-asr"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "speaker-diarization",
+        "openWeights": true,
+        "license": "Rev Open Model License (non-commercial)",
+        "weightsUrl": "https://huggingface.co/Revai/reverb-diarization-v2"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Rev AI Reverb Diarization v2 是 Rev.com 于 2024 年 8 月随 Reverb 开源语音生态在 Hugging Face 发布的说话人分离专用模型，用于从多人会议、广播访谈、电话客服与法律庭审录音中精确划分不同说话人活跃区间并生成时间戳片段，可与开源 Reverb ASR 模型权重协同组建完整的离线语音识别与说话人归属处理管线；该模型权重采用受限的 Rev 开放模型许可，面向学术研究与非商业用途开放申请。",
+        "en": "Rev AI Reverb Diarization v2 is a dedicated open-weight speaker diarization model published by Rev.com on Hugging Face on August 30, 2024 alongside the Reverb speech ecosystem. It segments multi-speaker audio recordings such as meetings, interviews, contact-center calls, and legal proceedings into speaker-attributed time intervals and pairs cleanly with Reverb ASR open weights for end-to-end offline transcription and speaker attribution pipelines. Access to the model weights is gated under the Rev Open Model License for academic research and non-commercial use."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:revai/reverb"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "audio_input": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Rev AI Reverb Diarization v2"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:revai/revai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-08-30",
+        "source": "source:revai/hf-reverb-diarization-v2",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:revai/hf-reverb-diarization-v2",
+        "source:revai/hf-reverb-asr"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-understanding"
+      ]
+    }
+  ]
+}

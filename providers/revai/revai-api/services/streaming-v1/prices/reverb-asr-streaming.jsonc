@@ -1,0 +1,67 @@
+{
+  "offer": "reverb-asr-streaming",
+  "service": "service:revai/revai-api/streaming-v1",
+  "target": "model:revai/reverb-asr",
+  "seller": "org:revai/revai",
+  "billingEntity": "org:revai/revai",
+  "callIds": [
+    "machine",
+    "machine_v2"
+  ],
+  "accessRegion": "global",
+  "processingScope": "us_or_eu",
+  "market": "global",
+  "accountTier": "pay_as_you_go",
+  "serviceMode": "streaming",
+  "taxBehavior": "unknown",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_hour",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:revai/pricing",
+      "sources": [
+        "source:revai/docs-stream-billing"
+      ],
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.2",
+          "unit": "per_hour",
+          "note": "Reverb English ASR pay-as-you-go rate: $0.20/hr ($0.003333.../min), rounded up to the nearest second with a 15-second minimum. New accounts receive free credits equivalent to 5 hours of Reverb ASR."
+        }
+      },
+      "rules": {
+        "foreign-language": {
+          "kind": "service_tier",
+          "tier": "foreign_language",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.3"
+          },
+          "source": "source:revai/pricing",
+          "note": "Reverb Foreign Language Transcription covering 57 non-English languages (Spanish, French, Chinese, Portuguese, and 53 others): $0.30/hr, rounded up to the nearest second with a 15-second minimum."
+        }
+      },
+      "rateTables": {
+        "reverb_asr_per_hour_usd": {
+          "english": "0.2",
+          "foreign_language_57": "0.3"
+        }
+      },
+      "notes": "Streaming Speech-to-Text WebSocket API: billed per second on max(stream_duration_seconds, duration_seconds) with a 15-second minimum and 10-minute initial credit hold (5-minute recurring holds). English $0.20/hr; 57 non-English languages $0.30/hr."
+    }
+  },
+  "resourceRefs": [
+    "resource:revai/speech-insights-and-alignment"
+  ]
+}

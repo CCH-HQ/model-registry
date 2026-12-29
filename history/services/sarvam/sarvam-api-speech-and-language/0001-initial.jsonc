@@ -1,0 +1,97 @@
+{
+  "changeId": "chg:services/sarvam/sarvam-api-speech-and-language/0001-initial",
+  "subject": "service:sarvam/sarvam-api/speech-and-language",
+  "subjectPath": "providers/sarvam/sarvam-api/services/speech-and-language/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of service:sarvam/sarvam-api/speech-and-language in Round 8.",
+  "sources": [
+    "source:sarvam/docs-models",
+    "source:sarvam/pricing",
+    "source:sarvam/docs-doc-intel"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:sarvam/sarvam"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.sarvam.ai/speech-to-text",
+          "accessRegion": "global",
+          "processingScope": "in",
+          "protocol": "sarvam-speech-rest-v1",
+          "notes": "Speech recognition (Saaras v4, Saaras v3, Dictate v1) across REST, streaming WebSockets, and async batch diarization."
+        },
+        {
+          "url": "https://api.sarvam.ai/text-to-speech",
+          "accessRegion": "global",
+          "processingScope": "in",
+          "protocol": "sarvam-speech-rest-v1",
+          "notes": "Text-to-speech synthesis (Bulbul v4 Flash, Bulbul v3), translation (Mayura v1, Sarvam Translate v1), and Document Intelligence (Sarvam Vision)."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Sarvam AI Speech, Translation & Document Intelligence API"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:sarvam/sarvam"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "sarvam-speech-rest-v1",
+        "sarvam-speech-ws-v1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:sarvam/sarvam-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:sarvam/sarvam"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:sarvam/docs-models",
+        "source:sarvam/pricing",
+        "source:sarvam/docs-doc-intel"
+      ]
+    }
+  ]
+}

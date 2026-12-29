@@ -1,0 +1,69 @@
+{
+  "offer": "saaras-v4",
+  "service": "service:sarvam/sarvam-api/speech-and-language",
+  "target": "model:sarvam/saaras-v4",
+  "seller": "org:sarvam/sarvam",
+  "billingEntity": "org:sarvam/sarvam",
+  "callIds": [
+    "saaras:v4"
+  ],
+  "accessRegion": "global",
+  "processingScope": "in",
+  "market": "global",
+  "accountTier": "pay_as_you_go",
+  "serviceMode": "on_demand",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "INR": {
+      "source": "source:sarvam/docs-pricing",
+      "sources": [
+        "source:sarvam/pricing"
+      ],
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.49",
+          "unit": "per_minute",
+          "note": "Speech-to-Text (REST, realtime streaming, and standard batch): INR 0.49/min billed per second (excl. GST) on Pay-as-you-go (Pro INR 0.45/min, Growth INR 0.41/min, Business INR 0.38/min)."
+        }
+      },
+      "rules": {
+        "batch-with-diarization": {
+          "kind": "service_tier",
+          "tier": "batch_diarization",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.59"
+          },
+          "source": "source:sarvam/docs-pricing",
+          "note": "Batch STT with speaker diarization: INR 0.59/min billed per second (excl. GST) on Pay-as-you-go (Pro INR 0.54/min, Growth INR 0.50/min, Business INR 0.47/min)."
+        }
+      },
+      "rateTables": {
+        "plan_tier_per_minute_inr_excl_gst": {
+          "standard_payg": "0.49",
+          "standard_pro": "0.45",
+          "standard_growth": "0.41",
+          "standard_business": "0.38",
+          "batch_diarization_payg": "0.59",
+          "batch_diarization_pro": "0.54",
+          "batch_diarization_growth": "0.5",
+          "batch_diarization_business": "0.47"
+        }
+      },
+      "notes": "Native INR per-minute pricing (billed per second, excl. GST) from docs.sarvam.ai/api/getting-started/pricing.md and www.sarvam.ai/api-pricing."
+    }
+  }
+}

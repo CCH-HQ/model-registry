@@ -1,0 +1,97 @@
+{
+  "changeId": "chg:services/murf/murf-api-transcription-v1/0001-initial",
+  "subject": "service:murf/murf-api/transcription-v1",
+  "subjectPath": "providers/murf/murf-api/services/transcription-v1/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of service:murf/murf-api/transcription-v1 in Round 8.",
+  "sources": [
+    "source:murf/docs-finch",
+    "source:murf/cl-2026-11-02-finch",
+    "source:murf/cl-2026-11-23-stt-ga"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:murf/murf"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://in.api.murf.ai/v1/transcription",
+          "accessRegion": "in",
+          "processingScope": "in",
+          "protocol": "murf-stt-rest-v1",
+          "notes": "India regional endpoint serving Finch-Indic 1.0 for real-time WebSocket streaming and up-to-1-hour file transcription."
+        },
+        {
+          "url": "https://us-east.api.murf.ai/v1/transcription",
+          "accessRegion": "us-east",
+          "processingScope": "us",
+          "protocol": "murf-stt-rest-v1",
+          "notes": "US-East regional endpoint serving Finch-Global 1.0 for real-time WebSocket streaming and up-to-1-hour file transcription."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Murf Speech-to-Text API v1"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:murf/murf"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "murf-stt-rest-v1",
+        "murf-stt-ws-v1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:murf/murf-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:murf/murf"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:murf/docs-finch",
+        "source:murf/cl-2026-11-02-finch",
+        "source:murf/cl-2026-11-23-stt-ga"
+      ]
+    }
+  ]
+}

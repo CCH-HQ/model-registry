@@ -1,0 +1,39 @@
+{
+  "name": "Murf Text-to-Speech API v1",
+  "provider": "provider:murf/murf-api",
+  "seller": "org:murf/murf",
+  "operator": "org:murf/murf",
+  "billingEntity": "org:murf/murf",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "murf-speech-rest-v1",
+    "murf-speech-ws-v1"
+  ],
+  "endpoints": [
+    {
+      "url": "https://global.api.murf.ai/v1/speech/stream",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "murf-speech-rest-v1",
+      "notes": "Low-latency streaming TTS endpoint (HTTP streaming & WebSocket) serving Falcon 2.1 across global router and 12 regional data-residency nodes."
+    },
+    {
+      "url": "https://api.murf.ai/v1/speech/generate",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "murf-speech-rest-v1",
+      "notes": "Non-streaming studio-grade 44.1 kHz TTS endpoint serving Gen3 (modelVersion='GEN3')."
+    }
+  ],
+  "sources": [
+    "source:murf/docs-stream-api",
+    "source:murf/docs-generate-api",
+    "source:murf/pricing"
+  ]
+}

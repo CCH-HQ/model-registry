@@ -1,0 +1,115 @@
+{
+  "changeId": "chg:models/ultravox/ultravad/0001-initial",
+  "subject": "model:ultravox/ultravad",
+  "subjectPath": "models/ultravox/ultravad/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:ultravox/ultravad in Round 8.",
+  "sources": [
+    "source:ultravox/hf-ultravad",
+    "source:ultravox/docs-vad",
+    "source:ultravox/docs-how-it-works"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "neural-vad",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/fixie-ai/ultraVAD"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "UltraVAD 是 Ultravox（Fixie.ai）开源发布的神经语音活动检测与对话轮次判断模型，专为实时语音代理的端到端话轮切分场景打造，能够融合语音声学特征与口语语义上下文准确区分说话人思考停顿、犹豫打断与真实话轮结束，与传统帧级声学语音活动检测协同工作以降低误打断率并缩短对话响应等待，其开放权重已公开发布于 Hugging Face，便于研究评测和自托管实时语音交互管线直接集成。",
+        "en": "UltraVAD is a neural voice activity detection and turn-taking model published by Ultravox (Fixie.ai) for real-time conversational voice agents. Designed to complement frame-level acoustic VAD inside Ultravox's multi-model turn-detection pipeline, it predicts conversation state and end-of-turn boundaries from spoken context so agents distinguish brief hesitation pauses from completed utterances without premature interruptions or sluggish pauses. Its weights are publicly distributed on Hugging Face for research and direct integration into self-hosted real-time voice pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ultravox/ultravad"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "audio_input": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "UltraVAD"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ultravox/ultravox"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-08-28",
+        "source": "source:ultravox/hf-ultravad",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ultravox/hf-ultravad",
+        "source:ultravox/docs-vad",
+        "source:ultravox/docs-how-it-works"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-understanding",
+        "realtime"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "name": "Sarvam Prism",
+  "publisher": "org:sarvam/sarvam",
+  "family": "family:sarvam/sarvam-prism",
+  "stage": "ga",
+  "release": {
+    "date": "2026-11-02",
+    "source": "source:sarvam/hf-sarvam-prism",
+    "sourceKind": "model_card"
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "tasks": [
+    "decision"
+  ],
+  "positioning": [
+    "specialized",
+    "fast",
+    "open-weights"
+  ],
+  "limits": {
+    "contextWindow": 32768
+  },
+  "features": {
+    "open_weights": true
+  },
+  "architecture": {
+    "kind": "probabilistic-decision",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/sarvamai/prism"
+  },
+  "description": {
+    "zh-CN": "Sarvam Prism 是 Sarvam AI 于 2026 年 11 月遵循 Apache 2.0 许可开源发布并托管于 Token Factory System One 接口的概率判别与结构化决策模型，支持 32,768 词元上下文窗口；调用方可通过 /v2/systemone 端点在单次前向计算中直接获取自定义候选标签的校准概率分布，无需自回归逐字生成文本，广泛适用于印度多语种与英语的内容安全审核、意图路由分类、合规核验与低延迟自动化打分管线。",
+    "en": "Sarvam Prism is Sarvam AI's Apache 2.0 open-weight probabilistic decision and classification model released on November 2, 2026 and served on the Token Factory System One endpoint (/v2/systemone). Supporting a 32,768-token context window, it computes calibrated probability distributions over caller-defined candidate options in a single forward pass without autoregressive token generation. Designed for low-latency structured routing, safety moderation, compliance screening, and scoring pipelines across Indian languages and English, it is available both as managed inference and downloadable open weights."
+  },
+  "sources": [
+    "source:sarvam/hf-sarvam-prism",
+    "source:sarvam/docs-tf-prism",
+    "source:sarvam/api-v2-models"
+  ]
+}

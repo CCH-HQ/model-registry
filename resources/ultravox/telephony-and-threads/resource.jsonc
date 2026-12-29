@@ -1,0 +1,67 @@
+{
+  "name": "Ultravox SIP Telephony and Threads Add-ons",
+  "owner": "provider:ultravox/ultravox-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Ultravox 实时语音代理平台的可选计费扩展资源，涵盖原生 SIP 电话接入按分钟计费，以及在主通话之外并行执行背景推理与工具调用的 Threads 代理会话按输入输出百万词元独立计费。",
+    "en": "Optional metered capabilities on the Ultravox Realtime platform covering native SIP telephony minutes alongside parallel background Threads agent reasoning metered per input and output token."
+  },
+  "meter": "SIP telephony call minutes (per_minute) and Threads parallel conversation tokens (per_M_tokens)",
+  "invocationModes": [
+    "sip_medium",
+    "agent_threads"
+  ],
+  "applicableModels": [
+    "model:ultravox/ultravox-v0.7",
+    "model:ultravox/ultravox-v0.6-llama3.3-70b",
+    "model:ultravox/ultravox-v0.6-gemma3-27b"
+  ],
+  "applicableServices": [
+    "service:ultravox/ultravox-api/realtime-v1"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:ultravox/pricing",
+      "sources": [
+        "source:ultravox/docs-sip",
+        "source:ultravox/docs-threads"
+      ],
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_input": {
+          "price": "0.005",
+          "unit": "per_minute",
+          "note": "SIP Telephony add-on: $0.005/min (0.5¢/min) on Pay-As-You-Go and $0.0048/min (0.48¢/min) on Pro ($100/mo billed annually)."
+        },
+        "input": {
+          "price": "2",
+          "unit": "per_M_tokens",
+          "note": "Threads parallel agent reasoning: $2.00 per 1M uncached input tokens; cached input tokens are billed at $0."
+        },
+        "output": {
+          "price": "15",
+          "unit": "per_M_tokens",
+          "note": "Threads parallel agent reasoning: $15.00 per 1M output tokens."
+        }
+      },
+      "rateTables": {
+        "sip_per_minute_usd": {
+          "pay_as_you_go": "0.005",
+          "pro_annual": "0.0048"
+        },
+        "threads_per_1m_tokens_usd": {
+          "uncached_input": "2",
+          "cached_input": "0",
+          "output": "15"
+        }
+      },
+      "notes": "Published USD rates from www.ultravox.ai/pricing observed on 2026-12-30. Cached input tokens on Threads are free of charge."
+    }
+  },
+  "sources": [
+    "source:ultravox/pricing",
+    "source:ultravox/docs-sip",
+    "source:ultravox/docs-threads"
+  ]
+}

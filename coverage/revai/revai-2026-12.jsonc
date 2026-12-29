@@ -1,0 +1,114 @@
+{
+  "lab": "org:revai/revai",
+  "group": "vertical",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": true,
+    "includeOpenWeightsOnly": true,
+    "includePreview": true,
+    "regions": [
+      "global",
+      "us",
+      "eu"
+    ],
+    "notes": "Full coverage of Rev AI first-party Reverb ASR (Async + Streaming, English + 57 foreign languages), deprecated transcribers (low_cost, fusion), retired v1 ASR, open-weight Reverb Diarization v2, and published metered Human Transcription and Speech Insights resources."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://www.rev.ai/pricing",
+      "kind": "pricing_page",
+      "label": "Rev AI Pricing",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.rev.ai/api/asynchronous/transcribers.md",
+      "kind": "models_docs",
+      "label": "Rev AI Async Transcribers",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.rev.ai/api/streaming/transcribers.md",
+      "kind": "models_docs",
+      "label": "Rev AI Streaming Transcribers",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.rev.ai/api/asynchronous/changelog.md",
+      "kind": "release_notes",
+      "label": "Rev AI Async Changelog",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "Reverb ASR (English & 57 Foreign Languages)",
+      "callId": "machine",
+      "modelRef": "model:revai/reverb-asr",
+      "status": "covered"
+    },
+    {
+      "officialName": "Reverb Turbo (low_cost, Deprecated)",
+      "callId": "low_cost",
+      "modelRef": "model:revai/reverb-turbo",
+      "status": "covered"
+    },
+    {
+      "officialName": "Whisper Fusion (fusion, Deprecated)",
+      "callId": "fusion",
+      "modelRef": "model:revai/whisper-fusion",
+      "status": "covered"
+    },
+    {
+      "officialName": "Reverb Diarization v2 (Open Weights)",
+      "modelRef": "model:revai/reverb-diarization-v2",
+      "status": "covered"
+    },
+    {
+      "officialName": "Rev AI v1 ASR (Removed 2022-09-08)",
+      "modelRef": "model:revai/rev-v1-asr",
+      "status": "retired_historical",
+      "reason": "Deprecated and removed on 2022-09-08; superseded by Reverb ASR."
+    },
+    {
+      "officialName": "Whisper Large Transcription (Hosted English Option)",
+      "status": "excluded",
+      "reason": "Third-party hosted Whisper Large offering ($0.005/min on www.rev.ai/pricing) without a specified upstream Whisper version or explicit transcriber callId in public docs; rate captured in resources/revai/speech-insights-and-alignment."
+    },
+    {
+      "officialName": "Human Transcription (transcriber=human)",
+      "status": "excluded",
+      "reason": "Human-in-the-loop transcription service ($1.99/min + Rush/Verbatim add-ons), not an AI model; captured in resources/revai/human-transcription."
+    },
+    {
+      "officialName": "Reverb Diarization v1 / PyAnnote ResNet34 Open-Weight Checkpoints",
+      "status": "excluded",
+      "reason": "Superseded by Reverb Diarization v2 on Hugging Face."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "per_hour",
+      "serviceRef": "service:revai/revai-api/async-v1",
+      "tariffOffer": "reverb-asr-async",
+      "status": "covered"
+    },
+    {
+      "unit": "per_minute",
+      "serviceRef": "service:revai/revai-api/async-v1",
+      "status": "covered"
+    }
+  ],
+  "evidence": {
+    "/models": [
+      "source:revai/docs-async-transcribers",
+      "source:revai/docs-stream-transcribers",
+      "source:revai/cl-async",
+      "source:revai/hf-reverb-asr"
+    ],
+    "/pricingUnits": [
+      "source:revai/pricing",
+      "source:revai/docs-async-billing",
+      "source:revai/docs-stream-billing"
+    ]
+  }
+}

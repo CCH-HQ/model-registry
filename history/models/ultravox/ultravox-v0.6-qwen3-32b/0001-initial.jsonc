@@ -1,0 +1,116 @@
+{
+  "changeId": "chg:models/ultravox/ultravox-v0.6-qwen3-32b/0001-initial",
+  "subject": "model:ultravox/ultravox-v0.6-qwen3-32b",
+  "subjectPath": "models/ultravox/ultravox-v0.6-qwen3-32b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:ultravox/ultravox-v0.6-qwen3-32b in Round 8.",
+  "sources": [
+    "source:ultravox/hf-v06-qwen3-32b",
+    "source:ultravox/changelog-deprecation"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "multimodal-speech-llm",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/fixie-ai/ultravox-v0_6-qwen-3-32b"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Ultravox v0.6 (Qwen 3 32B) 是 Ultravox（Fixie.ai）基于 Qwen 3 32B 文本主干与多模态音频投影适配器构建的开源端到端语音大语言模型，直接从连续语音流理解语意并生成回复与工具调用指令；该模型曾以预览标识在 Ultravox Realtime API 中提供托管调用，官方已于 2025 年 12 月 3 日宣布弃用并在 2025 年 12 月 22 日从托管接口正式下线，建议云端迁移至 Ultravox v0.7，而其 MIT 许可开放权重仍留存于 Hugging Face 供自托管部署。",
+        "en": "Ultravox v0.6 (Qwen 3 32B) is an open-weight multimodal speech-language model from Ultravox (Fixie.ai) pairing an audio encoder and projector with a Qwen 3 32B backbone for direct speech understanding, dialogue generation, and tool calling without a standalone ASR stage. Formerly served in preview on the Ultravox Realtime API under fixie-ai/ultravox-qwen3-32b-preview, it was deprecated on December 3, 2025 and removed from hosted inference on December 22, 2025 in favor of Ultravox v0.7, while its MIT-licensed weights remain on Hugging Face."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ultravox/ultravox"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "audio_input": true,
+        "function_calling": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Ultravox v0.6 (Qwen 3 32B)"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ultravox/ultravox"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-06-20",
+        "source": "source:ultravox/hf-v06-qwen3-32b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ultravox/hf-v06-qwen3-32b",
+        "source:ultravox/changelog-deprecation"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "realtime",
+        "audio-understanding",
+        "text-generation"
+      ]
+    }
+  ]
+}

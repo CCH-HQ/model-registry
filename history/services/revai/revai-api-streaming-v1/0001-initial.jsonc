@@ -1,0 +1,89 @@
+{
+  "changeId": "chg:services/revai/revai-api-streaming-v1/0001-initial",
+  "subject": "service:revai/revai-api/streaming-v1",
+  "subjectPath": "providers/revai/revai-api/services/streaming-v1/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of service:revai/revai-api/streaming-v1 in Round 8.",
+  "sources": [
+    "source:revai/docs-stream-transcribers",
+    "source:revai/docs-stream-billing",
+    "source:revai/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:revai/revai"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.rev.ai/speechtotext/v1/stream",
+          "accessRegion": "global",
+          "processingScope": "us_or_eu",
+          "protocol": "revai-streaming-ws-v1",
+          "notes": "Real-time WebSocket streaming ASR (wss://api.rev.ai/speechtotext/v1/stream) supporting English and 57 foreign languages across US and EU deployments."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Rev AI Streaming Speech-to-Text API v1"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:revai/revai"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "revai-streaming-ws-v1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:revai/revai-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:revai/revai"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:revai/docs-stream-transcribers",
+        "source:revai/docs-stream-billing",
+        "source:revai/pricing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "changeId": "chg:models/sarvam/sarvam-prism/0001-initial",
+  "subject": "model:sarvam/sarvam-prism",
+  "subjectPath": "models/sarvam/sarvam-prism/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:sarvam/sarvam-prism in Round 8.",
+  "sources": [
+    "source:sarvam/hf-sarvam-prism",
+    "source:sarvam/docs-tf-prism",
+    "source:sarvam/api-v2-models"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "probabilistic-decision",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/sarvamai/prism"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Sarvam Prism 是 Sarvam AI 于 2026 年 11 月遵循 Apache 2.0 许可开源发布并托管于 Token Factory System One 接口的概率判别与结构化决策模型，支持 32,768 词元上下文窗口；调用方可通过 /v2/systemone 端点在单次前向计算中直接获取自定义候选标签的校准概率分布，无需自回归逐字生成文本，广泛适用于印度多语种与英语的内容安全审核、意图路由分类、合规核验与低延迟自动化打分管线。",
+        "en": "Sarvam Prism is Sarvam AI's Apache 2.0 open-weight probabilistic decision and classification model released on November 2, 2026 and served on the Token Factory System One endpoint (/v2/systemone). Supporting a 32,768-token context window, it computes calibrated probability distributions over caller-defined candidate options in a single forward pass without autoregressive token generation. Designed for low-latency structured routing, safety moderation, compliance screening, and scoring pipelines across Indian languages and English, it is available both as managed inference and downloadable open weights."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:sarvam/sarvam-prism"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Sarvam Prism"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "fast",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:sarvam/sarvam"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-02",
+        "source": "source:sarvam/hf-sarvam-prism",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:sarvam/hf-sarvam-prism",
+        "source:sarvam/docs-tf-prism",
+        "source:sarvam/api-v2-models"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision"
+      ]
+    }
+  ]
+}

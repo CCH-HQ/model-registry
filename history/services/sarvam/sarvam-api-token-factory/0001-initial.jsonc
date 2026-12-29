@@ -1,0 +1,98 @@
+{
+  "changeId": "chg:services/sarvam/sarvam-api-token-factory/0001-initial",
+  "subject": "service:sarvam/sarvam-api/token-factory",
+  "subjectPath": "providers/sarvam/sarvam-api/services/token-factory/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of service:sarvam/sarvam-api/token-factory in Round 8.",
+  "sources": [
+    "source:sarvam/api-v2-models",
+    "source:sarvam/docs-tf-models",
+    "source:sarvam/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:sarvam/sarvam"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.sarvam.ai/v2/chat/completions",
+          "accessRegion": "global",
+          "processingScope": "in",
+          "protocol": "openai-chat-completions",
+          "notes": "OpenAI-compatible chat completions endpoint serving Sarvam-105B, Sarvam-105B Conversations, and hosted open-weight models in native INR."
+        },
+        {
+          "url": "https://api.sarvam.ai/v2/systemone",
+          "accessRegion": "global",
+          "processingScope": "in",
+          "protocol": "sarvam-systemone-v2",
+          "notes": "Single-forward-pass probabilistic decision endpoint serving Sarvam Prism."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Sarvam AI Token Factory API v2"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:sarvam/sarvam"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-chat-completions",
+        "openai-responses",
+        "sarvam-systemone-v2"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:sarvam/sarvam-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:sarvam/sarvam"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:sarvam/api-v2-models",
+        "source:sarvam/docs-tf-models",
+        "source:sarvam/pricing"
+      ]
+    }
+  ]
+}

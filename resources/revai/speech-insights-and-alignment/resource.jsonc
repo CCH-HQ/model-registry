@@ -1,0 +1,58 @@
+{
+  "name": "Rev AI Speech Insights, Forced Alignment, and Whisper Large Hosting",
+  "owner": "provider:revai/revai-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Rev AI 平台围绕音频转写提供的独立计费语音洞察、强制对齐及托管英语 Whisper Large 选项，涵盖 Forced Alignment、Language ID、标准与高级翻译及摘要，以及按词数计费的情感分析与主题提取。",
+    "en": "Independently metered Rev AI audio-insights, alignment, and hosted Whisper Large capabilities covering English Whisper Large transcription, Forced Alignment, Language Identification, Standard and Premium Translation and Summarization, and word-metered Sentiment Analysis and Topic Extraction."
+  },
+  "meter": "Audio minutes (per_minute, 15s minimum rounded up per second) or text word units ($0.0008 per 10 words)",
+  "invocationModes": [
+    "standalone_api",
+    "async_job_option"
+  ],
+  "applicableModels": [
+    "model:revai/reverb-asr"
+  ],
+  "applicableServices": [
+    "service:revai/revai-api/async-v1"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:revai/pricing",
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.005",
+          "unit": "per_minute",
+          "note": "Hosted Whisper Large Transcription (English): $0.005/min, rounded up to the nearest second with 15-second minimum."
+        },
+        "audio_input": {
+          "price": "0.003",
+          "unit": "per_minute",
+          "note": "Forced Alignment ($0.003/min) and Language Identification ($0.003/min), 15-second minimum."
+        }
+      },
+      "rateTables": {
+        "per_minute_usd": {
+          "whisper_large_english": "0.005",
+          "forced_alignment": "0.003",
+          "language_identification": "0.003",
+          "language_translation_standard": "0.002",
+          "language_translation_premium": "0.025",
+          "summarization_standard": "0.002",
+          "summarization_premium": "0.025"
+        },
+        "per_10_words_usd": {
+          "sentiment_analysis": "0.0008",
+          "topic_extraction": "0.0008"
+        }
+      },
+      "notes": "Published USD rates from www.rev.ai/pricing observed on 2026-12-30. Hosted Whisper Large upstream version (v2 vs v3) and explicit transcriber parameter are not enumerated in public docs.rev.ai transcriber docs, so it is metered here without fabricating a callId."
+    }
+  },
+  "sources": [
+    "source:revai/pricing"
+  ]
+}

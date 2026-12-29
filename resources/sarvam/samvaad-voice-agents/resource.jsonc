@@ -1,0 +1,59 @@
+{
+  "name": "Sarvam Samvaad Voice Agents Platform",
+  "owner": "provider:sarvam/sarvam-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Sarvam AI 面向印度多语种企业电话与实时语音客服提供的托管端到端语音代理编排平台（Samvaad / Conversational Agents），整合语音识别、对话大语言模型与 Bulbul v4 Flash 语音合成，以原生印度卢比按通话分钟数独立计费。",
+    "en": "Sarvam AI's managed end-to-end conversational voice agent platform (Samvaad) orchestrating Indian-language ASR, conversational LLM turns, and Bulbul v4 Flash TTS over telephony and WebRTC, metered per call minute in native INR (excl. GST)."
+  },
+  "meter": "Minutes of active conversational voice agent session (per_minute, INR excl. GST)",
+  "invocationModes": [
+    "managed_voice_agent_session"
+  ],
+  "applicableModels": [
+    "model:sarvam/saaras-v4",
+    "model:sarvam/bulbul-v4-flash",
+    "model:sarvam/sarvam-105b-conversations"
+  ],
+  "applicableServices": [
+    "service:sarvam/sarvam-api/speech-and-language",
+    "service:sarvam/sarvam-api/token-factory"
+  ],
+  "quotes": {
+    "INR": {
+      "source": "source:sarvam/voice-agents-pricing",
+      "sources": [
+        "source:sarvam/pricing"
+      ],
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_output": {
+          "price": "3.5",
+          "unit": "per_minute",
+          "note": "Samvaad Voice Agents end-to-end rate (models included, billed in 60-second pulses rounded up, excl. GST): INR 3.50/min Pay-as-you-go, INR 3.25/min Pro, INR 3.15/min Growth, INR 3.00/min Business."
+        }
+      },
+      "rateTables": {
+        "voice_agents_per_minute_inr_excl_gst": {
+          "payg": "3.5",
+          "pro": "3.25",
+          "growth": "3.15",
+          "business": "3"
+        },
+        "telephony_and_addons_inr_excl_gst": {
+          "sarvam_telephony_per_30s_pulse": "0.2",
+          "pstn_call_forwarding_per_30s_pulse": "0.4",
+          "sip_call_forwarding_per_30s_pulse": "0.35",
+          "phone_number_rental_per_30_days": "59",
+          "simulated_test_run_per_run": "2"
+        }
+      },
+      "notes": "End-to-end per-minute Voice Agents rates (models included) and telephony/number/testing add-ons in native INR excluding GST from www.sarvam.ai/products/voice-agents/pricing. Rented phone numbers (INR 59 per 30 days) cover Indian 11, 79, and 80 number series; bring-your-own telephony is free on Sarvam."
+    }
+  },
+  "sources": [
+    "source:sarvam/voice-agents-pricing",
+    "source:sarvam/pricing"
+  ]
+}

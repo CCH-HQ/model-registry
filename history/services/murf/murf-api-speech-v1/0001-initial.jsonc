@@ -1,0 +1,97 @@
+{
+  "changeId": "chg:services/murf/murf-api-speech-v1/0001-initial",
+  "subject": "service:murf/murf-api/speech-v1",
+  "subjectPath": "providers/murf/murf-api/services/speech-v1/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of service:murf/murf-api/speech-v1 in Round 8.",
+  "sources": [
+    "source:murf/docs-stream-api",
+    "source:murf/docs-generate-api",
+    "source:murf/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:murf/murf"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://global.api.murf.ai/v1/speech/stream",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "murf-speech-rest-v1",
+          "notes": "Low-latency streaming TTS endpoint (HTTP streaming & WebSocket) serving Falcon 2.1 across global router and 12 regional data-residency nodes."
+        },
+        {
+          "url": "https://api.murf.ai/v1/speech/generate",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "murf-speech-rest-v1",
+          "notes": "Non-streaming studio-grade 44.1 kHz TTS endpoint serving Gen3 (modelVersion='GEN3')."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Murf Text-to-Speech API v1"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:murf/murf"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "murf-speech-rest-v1",
+        "murf-speech-ws-v1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:murf/murf-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:murf/murf"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:murf/docs-stream-api",
+        "source:murf/docs-generate-api",
+        "source:murf/pricing"
+      ]
+    }
+  ]
+}

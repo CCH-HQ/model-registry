@@ -1,0 +1,40 @@
+{
+  "name": "Sarvam AI Token Factory API v2",
+  "provider": "provider:sarvam/sarvam-api",
+  "seller": "org:sarvam/sarvam",
+  "operator": "org:sarvam/sarvam",
+  "billingEntity": "org:sarvam/sarvam",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-chat-completions",
+    "openai-responses",
+    "sarvam-systemone-v2"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.sarvam.ai/v2/chat/completions",
+      "accessRegion": "global",
+      "processingScope": "in",
+      "protocol": "openai-chat-completions",
+      "notes": "OpenAI-compatible chat completions endpoint serving Sarvam-105B, Sarvam-105B Conversations, and hosted open-weight models in native INR."
+    },
+    {
+      "url": "https://api.sarvam.ai/v2/systemone",
+      "accessRegion": "global",
+      "processingScope": "in",
+      "protocol": "sarvam-systemone-v2",
+      "notes": "Single-forward-pass probabilistic decision endpoint serving Sarvam Prism."
+    }
+  ],
+  "sources": [
+    "source:sarvam/api-v2-models",
+    "source:sarvam/docs-tf-models",
+    "source:sarvam/pricing"
+  ]
+}

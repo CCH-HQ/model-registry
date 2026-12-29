@@ -1,0 +1,47 @@
+{
+  "name": "Rev AI Human Transcription Service",
+  "owner": "provider:revai/revai-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Rev AI 异步语音转写接口中的人工专业校对转写服务（transcriber='human'），仅支持英语音频，预计 12 至 24 小时交付，基础费率按分钟计费并设 1 分钟起计，可选加急与逐字稿附加项。",
+    "en": "Human-in-the-loop English transcription callable via transcriber='human' on the Rev AI Asynchronous API with 12–24 hour estimated turnaround, one-minute minimum duration, and optional Rush and Verbatim add-on modes."
+  },
+  "meter": "Minutes of submitted English audio (per_minute, billed per second, 1-minute minimum)",
+  "invocationModes": [
+    "async_transcriber_human"
+  ],
+  "applicableServices": [
+    "service:revai/revai-api/async-v1"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:revai/pricing",
+      "sources": [
+        "source:revai/docs-async-billing",
+        "source:revai/docs-async-transcribers"
+      ],
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "1.99",
+          "unit": "per_minute",
+          "note": "Base Human Transcription: $1.99/min (1-minute minimum per async docs; test_mode=true is free)."
+        }
+      },
+      "rateTables": {
+        "human_transcription_per_minute_usd": {
+          "base": "1.99",
+          "rush_addon": "1.25",
+          "verbatim_addon": "0.5"
+        }
+      },
+      "notes": "Rush (+$1.25/min) and Verbatim (+$0.50/min) are additive surcharges on top of the $1.99/min base rate."
+    }
+  },
+  "sources": [
+    "source:revai/pricing",
+    "source:revai/docs-async-billing",
+    "source:revai/docs-async-transcribers"
+  ]
+}

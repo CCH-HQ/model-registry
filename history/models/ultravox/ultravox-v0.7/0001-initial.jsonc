@@ -1,0 +1,125 @@
+{
+  "changeId": "chg:models/ultravox/ultravox-v0.7/0001-initial",
+  "subject": "model:ultravox/ultravox-v0.7",
+  "subjectPath": "models/ultravox/ultravox-v0.7/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:ultravox/ultravox-v0.7 in Round 8.",
+  "sources": [
+    "source:ultravox/hf-v07-glm46",
+    "source:ultravox/changelog-news",
+    "source:ultravox/docs-how-it-works"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "multimodal-speech-llm",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/fixie-ai/ultravox-v0_7-glm-4_6"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Ultravox v0.7 是 Ultravox（Fixie.ai）基于 GLM-4.6 355B 主干打造的旗舰实时多模态语音对话与工具调用模型，以音频编码器与多模态投影层直接消费人类语音流，无需独立转写阶段即可保留韵律停顿与语义意图并生成文本回复，支持结构化函数调用、多阶段通话编排与外接语音合成，同时以 MIT 许可公开模型权重，作为 Ultravox Realtime API 的默认托管模型面向实时语音代理场景服务。",
+        "en": "Ultravox v0.7 is a flagship real-time multimodal speech-language model from Ultravox (Fixie.ai) built on the GLM-4.6 355B backbone with an audio encoder and multimodal projector. By consuming spoken audio directly without an intermediate ASR pipeline, it preserves vocal prosody and timing while generating text responses and executing structured tool calls for multi-stage voice agents. Served as the default hosted model on the Ultravox Realtime API with companion speech synthesis, its weights are also released under the MIT license on Hugging Face."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ultravox/ultravox"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "audio_input": true,
+        "function_calling": true,
+        "stream": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Ultravox v0.7"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Backbone: GLM-4.6 (355B). Hosted on Ultravox Realtime API (pairs with managed or BYO TTS for end-to-end voice calls)."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ultravox/ultravox"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-12-03",
+        "source": "source:ultravox/changelog-news",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ultravox/hf-v07-glm46",
+        "source:ultravox/changelog-news",
+        "source:ultravox/docs-how-it-works"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "realtime",
+        "audio-understanding",
+        "text-generation"
+      ]
+    }
+  ]
+}

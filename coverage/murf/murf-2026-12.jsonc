@@ -1,0 +1,105 @@
+{
+  "lab": "org:murf/murf",
+  "group": "vertical",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": true,
+    "includeOpenWeightsOnly": false,
+    "includePreview": true,
+    "regions": [
+      "global",
+      "in",
+      "us-east"
+    ],
+    "notes": "100% coverage of Murf AI API models (Falcon 2.1, Gen3, Finch-Indic 1.0, Finch-Global 1.0, decommissioned Gen2) and published PAYG USD API rates plus Voice Changer, Translation, and Dub resources."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://murf.ai/pricing",
+      "kind": "pricing_page",
+      "label": "Murf AI API Pricing",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://murf.ai/api/docs/models/falcon-2-1.md",
+      "kind": "models_docs",
+      "label": "Murf Falcon 2.1 Model Docs",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://murf.ai/api/docs/models/gen-3.md",
+      "kind": "models_docs",
+      "label": "Murf Gen3 Model Docs",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://murf.ai/api/docs/models/finch.md",
+      "kind": "models_docs",
+      "label": "Murf Finch STT Model Docs",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "Falcon 2.1",
+      "callId": "falcon-2.1",
+      "modelRef": "model:murf/falcon-2.1",
+      "status": "covered"
+    },
+    {
+      "officialName": "Gen3",
+      "callId": "GEN3",
+      "modelRef": "model:murf/gen-3",
+      "status": "covered"
+    },
+    {
+      "officialName": "Gen2 (Streaming Decommissioned)",
+      "callId": "GEN2",
+      "modelRef": "model:murf/gen-2",
+      "status": "retired_historical",
+      "reason": "Gen2 streaming decommissioned 2026-10-05 and superseded on /v1/speech/generate by GEN3."
+    },
+    {
+      "officialName": "Finch-Indic 1.0",
+      "callId": "finch_indic_1.0",
+      "modelRef": "model:murf/finch-indic-1.0",
+      "status": "covered"
+    },
+    {
+      "officialName": "Finch-Global 1.0",
+      "callId": "finch_global_1.0",
+      "modelRef": "model:murf/finch-global-1.0",
+      "status": "covered"
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "per_M_characters",
+      "serviceRef": "service:murf/murf-api/speech-v1",
+      "tariffOffer": "falcon-2.1",
+      "status": "covered"
+    },
+    {
+      "unit": "per_hour",
+      "serviceRef": "service:murf/murf-api/transcription-v1",
+      "tariffOffer": "finch-indic-1.0",
+      "status": "covered"
+    },
+    {
+      "unit": "per_minute",
+      "serviceRef": "service:murf/murf-api/speech-v1",
+      "status": "covered"
+    }
+  ],
+  "evidence": {
+    "/models": [
+      "source:murf/docs-falcon-2-1",
+      "source:murf/docs-gen-3",
+      "source:murf/docs-finch",
+      "source:murf/cl-2026-10-05-gen2-decomm"
+    ],
+    "/pricingUnits": [
+      "source:murf/pricing"
+    ]
+  }
+}
