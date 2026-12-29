@@ -1,5 +1,4 @@
 [test]
-# Live-catalog acceptance, release-build, and CLI subprocess tests parse the full
-# registry corpus (5,000+ JSONC records and growing). Give every test generous headroom
-# on both local machines and GitHub Actions runners.
-timeout = 30000
+# Apply a 30s default test timeout via Bun's test preload hook so plain `bun test`
+# stays deterministic locally and in GitHub Actions as the registry corpus grows.
+preload = ["./tests/preload.ts"]
