@@ -1,0 +1,100 @@
+{
+  "name": "NVIDIA Nemotron 3.5 Rerank 8B",
+  "family": "family:nvidia/nemo-retriever",
+  "publisher": "org:nvidia/nvidia",
+  "revision": "2026-10-20",
+  "tasks": [
+    "rerank",
+    "search"
+  ],
+  "positioning": [
+    "flagship",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-10-20",
+    "source": "source:nvidia/hf-nemotron-3-5-rerank-8b",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "multimodal-cross-encoder",
+    "openWeights": true,
+    "license": "OpenMDW-1.1",
+    "weightsUrl": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16",
+    "modelCardUrl": "https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16",
+    "parameters": {
+      "total": {
+        "raw": "8.38B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 32768
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "NVIDIA Nemotron 3.5 Rerank 8B 是英伟达 NeMo Retriever 系列的开放权重多模态交叉编码器重排模型，配合 Nemotron 3.5 Embed 承担检索管线精排环节。模型采用约 8.38B 参数的 Pixtral 视觉编码器与双向 Ministral 3 骨干，支持 32,768 上下文并输出文档相关性 logit 分值，按 OpenMDW-1.1 开放。经两阶段文本与图文联合训练，专精含表格图表的复杂版式文档精排。",
+    "en": "NVIDIA Nemotron 3.5 Rerank 8B is NVIDIA's open-weight multimodal cross-encoder reranking model in the NeMo Retriever lineup, pairing with Nemotron 3.5 Embed for second-stage precision scoring. Built with 8.38B parameters combining a Pixtral vision encoder and a bidirectional Ministral 3 language tower, it supports up to 32,768 tokens for text queries paired against text, document image, or mixed multimodal passages and outputs raw relevance logit scores under the OpenMDW-1.1 license. Trained in two stages across text-only and multimodal retrieval corpora, it refines candidate passages containing tables, charts, and scanned layouts before downstream agent reasoning."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:b9df8dba8b81a80451813b8ffe85edebb3646c141a5f8e543f90cfc946cf406e",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:b9df8dba8b81a80451813b8ffe85edebb3646c141a5f8e543f90cfc946cf406e",
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  "docsUrl": "https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3_5-rerank-8b",
+  "tags": [
+    "nemo-retriever",
+    "nemotron-3.5",
+    "rerank",
+    "cross-encoder",
+    "multimodal-rag",
+    "open-weights"
+  ],
+  "sources": [
+    "source:nvidia/hf-nemotron-3-5-rerank-8b",
+    "source:nvidia/nemotron-3-5-retriever-paper",
+    "source:nvidia/nim-ref-nemotron-3-5-rerank-8b"
+  ]
+}

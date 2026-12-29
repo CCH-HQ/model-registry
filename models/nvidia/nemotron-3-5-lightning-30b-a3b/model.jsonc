@@ -1,0 +1,118 @@
+{
+  "name": "NVIDIA Nemotron 3.5 Lightning 30B A3B",
+  "family": "family:nvidia/nemotron",
+  "publisher": "org:nvidia/nvidia",
+  "revision": "2026-08-11",
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "code"
+  ],
+  "positioning": [
+    "fast",
+    "lightweight",
+    "reasoning",
+    "open-weights"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-08-11",
+    "source": "source:nvidia/hf-nemotron-3-5-lightning-30b-a3b",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "hybrid-mamba-moe",
+    "openWeights": true,
+    "license": "OpenMDW-1.1",
+    "weightsUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    "modelCardUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+    "parameters": {
+      "total": {
+        "raw": "30B",
+        "approximate": true
+      },
+      "activePerToken": {
+        "raw": "3B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": {
+      "raw": "1M",
+      "exact": 1048576
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true
+  },
+  "features": {
+    "open_weights": true,
+    "reasoning": true,
+    "extended_thinking": true,
+    "function_calling": true,
+    "structured_output": true,
+    "stream": true
+  },
+  "description": {
+    "zh-CN": "NVIDIA Nemotron 3.5 Lightning 30B A3B 是英伟达推出的高吞吐轻量开放权重推理模型，承接 Nemotron 3 Nano 30B A3B 并面向实时智能体优化。模型采用 52 层 Mamba-2、注意力、稀疏 MoE 与多 token 预测结构，总参数约 30B、激活约 3B，支持最高 1M 上下文与可切换思考，按 OpenMDW-1.1 开放。擅长交互式代码生成与高频工具调用，多 token 预测显著加速解码。",
+    "en": "NVIDIA Nemotron 3.5 Lightning 30B A3B is NVIDIA's fast, lightweight open-weight reasoning model evolving the 30B/3B tier from Nemotron 3 Nano 30B A3B for responsive agentic loops. Built as a 52-layer hybrid combining Mamba-2, attention, sparse MoE routing, and Multi-Token Prediction, it holds roughly 30B total parameters with 3B active per token, handles up to 1M-token contexts with toggleable reasoning, and releases weights under OpenMDW-1.1. Key strengths include rapid code generation, tool calling, and long-document synthesis, with Multi-Token Prediction and updated post-training improving decoding throughput over the earlier Nano release."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:e0d404fc54883e6cd62a5d21932ee0ffa2e622a7f145d345fcdbeafea95ab3ee",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:e0d404fc54883e6cd62a5d21932ee0ffa2e622a7f145d345fcdbeafea95ab3ee",
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  "docsUrl": "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b",
+  "tags": [
+    "nemotron",
+    "nemotron-3.5",
+    "mamba-2",
+    "moe",
+    "mtp",
+    "open-weights",
+    "long-context"
+  ],
+  "sources": [
+    "source:nvidia/hf-nemotron-3-5-lightning-30b-a3b",
+    "source:nvidia/nim-models-list"
+  ]
+}

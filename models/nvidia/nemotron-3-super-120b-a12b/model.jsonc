@@ -1,0 +1,117 @@
+{
+  "name": "NVIDIA Nemotron 3 Super 120B A12B",
+  "family": "family:nvidia/nemotron",
+  "publisher": "org:nvidia/nvidia",
+  "revision": "2026-03-11",
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "code"
+  ],
+  "positioning": [
+    "workhorse",
+    "reasoning",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-03-11",
+    "source": "source:nvidia/nemotron-3-super-blog",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "hybrid-mamba-moe",
+    "openWeights": true,
+    "license": "NVIDIA Nemotron Open Model License",
+    "weightsUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+    "modelCardUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+    "parameters": {
+      "total": {
+        "raw": "120B",
+        "approximate": true
+      },
+      "activePerToken": {
+        "raw": "12B",
+        "approximate": true
+      }
+    },
+    "knowledgeCutoff": "2026-02"
+  },
+  "limits": {
+    "contextWindow": {
+      "raw": "1M",
+      "exact": 1048576
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true
+  },
+  "features": {
+    "open_weights": true,
+    "reasoning": true,
+    "extended_thinking": true,
+    "function_calling": true,
+    "structured_output": true,
+    "stream": true
+  },
+  "description": {
+    "zh-CN": "NVIDIA Nemotron 3 Super 120B A12B 是英伟达推出的中大规格开放权重推理模型，承接 Nano 30B 并作为多智能体主力档位。模型采用 88 层 Mamba-2、注意力、多 token 预测与潜在空间混合专家结构，总参数约 120B、激活约 12B，支持最高 1M 上下文与可切换推理，按 NVIDIA Nemotron Open Model License 开放。适用于任务规划、代码生成与工具调用。",
+    "en": "NVIDIA Nemotron 3 Super 120B A12B is NVIDIA's mid-to-large open-weight reasoning language model, scaling up from Nemotron 3 Nano as a workhorse tier for multi-agent workflows. Constructed as an 88-layer hybrid Mamba-2, attention, Multi-Token Prediction, and LatentMoE architecture, it totals roughly 120B parameters with 12B active per token, supports up to a 1M-token context window with toggleable reasoning, and releases open weights under the NVIDIA Nemotron Open Model License. Core strengths cover agentic planning, software development, tool invocation, and enterprise customization, introducing LatentMoE routing and Multi-Token Prediction to sustain deep reasoning across long contexts."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:4ba6273fcf6cc6d49220e929e229e6fc55e115996bdbcf8ec5227531ba1b8725",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:4ba6273fcf6cc6d49220e929e229e6fc55e115996bdbcf8ec5227531ba1b8725",
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  "docsUrl": "https://developer.nvidia.com/blog/introducing-nemotron-3-super-an-open-hybrid-mamba-transformer-moe-for-agentic-reasoning/",
+  "tags": [
+    "nemotron",
+    "nemotron-3",
+    "latent-moe",
+    "mamba-2",
+    "open-weights",
+    "long-context"
+  ],
+  "sources": [
+    "source:nvidia/nemotron-3-super-blog",
+    "source:nvidia/hf-nemotron-3-super-120b-a12b"
+  ]
+}

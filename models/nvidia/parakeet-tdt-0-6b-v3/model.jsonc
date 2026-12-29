@@ -1,0 +1,105 @@
+{
+  "name": "NVIDIA Parakeet TDT 0.6B v3",
+  "family": "family:nvidia/parakeet",
+  "publisher": "org:nvidia/nvidia",
+  "revision": "2025-08-14",
+  "tasks": [
+    "asr",
+    "audio-understanding"
+  ],
+  "positioning": [
+    "lightweight",
+    "fast",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-08-14",
+    "source": "source:nvidia/hf-parakeet-tdt-0-6b-v3",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "fastconformer-tdt",
+    "openWeights": true,
+    "license": "CC-BY-4.0",
+    "weightsUrl": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+    "modelCardUrl": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+    "parameters": {
+      "total": {
+        "raw": "600M",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "sampleRatesHz": [
+      16000
+    ]
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "text"
+    ],
+    "inputFormats": [
+      "wav"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "audio_input": true
+  },
+  "description": {
+    "zh-CN": "NVIDIA Parakeet TDT 0.6B v3 是英伟达推出的轻量开放权重多语言语音识别模型，由仅支持英语的 v2 演进而来。模型采用约 600M 参数的 FastConformer 编码器与 TDT 解码器，支持 16kHz 单声道 WAV 与 FLAC 音频并按 CC-BY-4.0 许可开放。它覆盖 25 种欧洲语言与自动语种检测，可同步输出标点、大小写及词级和段级时间戳，适合会议记录、字幕与语音助手。",
+    "en": "NVIDIA Parakeet TDT 0.6B v3 is NVIDIA's compact open-weight multilingual automatic speech recognition (ASR) model expanding the English-only Parakeet TDT 0.6B v2 predecessor to 25 European languages. Combining a 600M-parameter FastConformer encoder with a Token-and-Duration Transducer (TDT) decoder, it processes 16kHz monochannel WAV and FLAC audio inputs and releases weights under the permissive CC-BY-4.0 license. Core strengths include automatic language detection, punctuated and capitalized transcription, and accurate word- and segment-level timestamps in a single pass, fitting conversational voice assistants, meeting transcription, subtitling, and high-throughput audio analytics."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:139109586dcdd24e5642bbe62919cebe38595383c085166aa7e3cbc82d86a8da",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:139109586dcdd24e5642bbe62919cebe38595383c085166aa7e3cbc82d86a8da",
+      "reviewedAt": "2026-12-29"
+    }
+  },
+  "docsUrl": "https://catalog.ngc.nvidia.com/orgs/nvidia/collections/parakeet-tdt-0.6b",
+  "tags": [
+    "parakeet",
+    "asr",
+    "fastconformer",
+    "tdt",
+    "multilingual-speech",
+    "open-weights"
+  ],
+  "sources": [
+    "source:nvidia/hf-parakeet-tdt-0-6b-v3",
+    "source:nvidia/parakeet-v3-paper"
+  ],
+  "notes": "Official model card lists both .wav and .flac 16kHz monochannel audio inputs; inputFormats records core vocab 'wav' while flac is noted in prose."
+}
