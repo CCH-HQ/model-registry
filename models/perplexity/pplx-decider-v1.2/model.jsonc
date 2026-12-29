@@ -1,0 +1,99 @@
+{
+  "name": "pplx-decider-v1.2",
+  "family": "family:perplexity/pplx-decider",
+  "publisher": "org:perplexity/perplexity",
+  "revision": "1",
+  "tasks": [
+    "decision",
+    "classification"
+  ],
+  "positioning": [
+    "workhorse",
+    "open-weights"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-10-15",
+    "dateStatus": "confirmed",
+    "source": "source:perplexity/hf-decider-v1.2",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "multimodal-decision-lm",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/perplexity-ai/pplx-decider-v1.2",
+    "modelCardUrl": "https://huggingface.co/perplexity-ai/pplx-decider-v1.2",
+    "parameters": {
+      "total": {
+        "raw": "27B"
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "features": {
+    "vision": true,
+    "structured_outputs": true,
+    "web_search": true,
+    "open_weights": true
+  },
+  "description": {
+    "zh-CN": "pplx-decider-v1.2 是 Perplexity 上一代 27B 参数多模态概率决策模型，权重以 Apache-2.0 协议发布于 Hugging Face 并继续在 POST /v1/decisions 上保持在线支持，以便依赖既有概率阈值校准的存量生产流水线稳定运行。模型具备 256K 上下文窗口与最多 8 张图像输入，支持 noul、choice、score 题型但不支持 locate 跨度抽取与 Batch API，且同一请求内多个问题会相互可见。按输入 token 计费且输出免费。",
+    "en": "pplx-decider-v1.2 is Perplexity's previous-generation 27B-parameter multimodal decision model, released under Apache-2.0 on Hugging Face and maintained live on POST /v1/decisions for existing threshold-calibrated workloads. Featuring a 256K context window and up to eight images per request, it answers noul, choice, and score questions jointly (each question sees the others in a request) without locate or Batch API support. Billed strictly on input tokens with free outputs, it preserves continuity prior to v1.3 recalibration."
+  },
+  "docsUrl": "https://docs.perplexity.ai/docs/decisions/decisions.md",
+  "tags": [
+    "decision",
+    "classification",
+    "open-weights",
+    "previous-version"
+  ],
+  "sources": [
+    "source:perplexity/decisions",
+    "source:perplexity/pricing",
+    "source:perplexity/hf-decider-v1.2"
+  ],
+  "limits": {
+    "contextWindow": 262144
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:6822e43868179527d2b48e417092596ebb47ff93a6dcc0ceb4a52febaba84191",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:6822e43868179527d2b48e417092596ebb47ff93a6dcc0ceb4a52febaba84191",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

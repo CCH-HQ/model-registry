@@ -1,0 +1,49 @@
+{
+  "name": "Perplexity Search API",
+  "owner": "org:perplexity/perplexity",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Perplexity Search API 是 Perplexity 面向开发者开放的实时网页、图片与视频检索资源，经 POST /search、/v1/search/images 与 /v1/search/videos 返回排序片段与历史快照（snapshot_as_of）。单次成功请求即使包含批量查询数组或调整返回页 token 上限仍仅计为一次请求，提供标准检索与低延迟 Fast Search 两档单价。",
+    "en": "Perplexity Search API exposes Perplexity's real-time web, image, and video retrieval index via POST /search, /v1/search/images, and /v1/search/videos with ranked page snippets, structured metadata, and optional Time Machine historical snapshots (snapshot_as_of). Each successful API request counts as one billable unit regardless of query array batch size or max_tokens_per_page configuration settings, offering both standard web search and lower-latency Fast Search (search_type='fast') tiers for direct search integration and custom retrieval-augmented generation pipelines."
+  },
+  "meter": "successful_search_request",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:perplexity/perplexity-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:perplexity/pricing",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "5.00",
+          "unit": "per_k_calls",
+          "note": "Standard Search API: $5.00 / 1,000 successful requests ($0.005/req)."
+        }
+      },
+      "rules": {
+        "fast-search": {
+          "kind": "service_tier",
+          "tier": "fast",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "1.00"
+          },
+          "source": "source:perplexity/pricing",
+          "note": "Fast Search (search_type='fast'): $1.00 / 1,000 successful requests ($0.001/req)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:perplexity/pricing",
+    "source:perplexity/search-overview"
+  ]
+}

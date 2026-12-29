@@ -1,0 +1,35 @@
+{
+  "name": "Tavily Site Map",
+  "owner": "org:tavily/tavily",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Tavily Site Map 是 Tavily 提供的站点链接发现与结构测绘资源，通过 POST /map 接口从起始网址出发按广度或自然语言指令探索目标站点并返回可访问 URL 集合，不执行整页正文提取。该资源按每十个成功测绘页面向上取整计量积分，普通测绘与附带自然语言筛选指令的测绘对应不同积分倍数，适合在大规模爬取前完成站点目录发现、文档树梳理与定向链接筛选。",
+    "en": "Tavily Site Map is a website link discovery and structural mapping resource exposed on POST /map that traverses a root domain and returns discovered accessible URLs without extracting full page contents. Metered in Tavily API credits per batch of ten successfully mapped pages (rounded up), it supports both standard structural mapping and natural-language instruction-guided URL filtering at a higher credit multiplier, helping ingestion pipelines scope documentation trees and prioritize targeted crawl URLs."
+  },
+  "meter": "mapped_page_batch",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:tavily/tavily-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:tavily/credits",
+      "unit": "per_credit",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "0.008",
+          "unit": "per_credit",
+          "note": "Regular mapping = 1 credit per 10 pages; mapping with instructions = 2 credits per 10 pages ($0.008/credit PAYG)."
+        }
+      },
+      "notes": "Billed in Tavily API credits ($0.008/credit PAYG): 1 credit per 10 successful pages (regular) or 2 credits per 10 pages when instructions are provided."
+    }
+  },
+  "sources": [
+    "source:tavily/credits",
+    "source:tavily/map"
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "changeId": "exa-service-api-0001",
+  "subject": "service:exa/exa-api/api",
+  "subjectPath": "providers/exa/exa-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T05:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Exa Web Intelligence API service for Q-015.",
+  "sources": [
+    "source:exa/pricing-docs",
+    "source:exa/websets-pricing",
+    "source:exa/search-ref",
+    "source:exa/contents-ref",
+    "source:exa/answer-ref",
+    "source:exa/monitors-qs",
+    "source:exa/agent-qs"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Exa Web Intelligence API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:exa/exa-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:exa/exa"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:exa/exa"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:exa/exa"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "exa-rest",
+        "mcp"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.exa.ai/search",
+          "protocol": "exa-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Neural, fast, instant, lite, deep-lite, deep, and deep-reasoning search ($4-$15 / 1k requests up to 10 results)."
+        },
+        {
+          "url": "https://api.exa.ai/contents",
+          "protocol": "exa-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Page text, highlights, and AI summary retrieval ($1 / 1k pages per content type)."
+        },
+        {
+          "url": "https://api.exa.ai/answer",
+          "protocol": "exa-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Grounded Q&A endpoint ($5 / 1k requests)."
+        },
+        {
+          "url": "https://api.exa.ai/monitors",
+          "protocol": "exa-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Scheduled search monitors ($2 / 1k requests)."
+        },
+        {
+          "url": "https://api.exa.ai/agent",
+          "protocol": "exa-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Exa Agent fixed-effort ($0.012-$1.00/req) and metered auto/ultra ($0.10/ACU + $0.005/search) runs."
+        },
+        {
+          "url": "https://api.exa.ai/websets/v0/websets",
+          "protocol": "exa-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Websets dataset creation and enrichment ($0.10/ACU + $5/1k searches + contact enrichment fees)."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "global"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:exa/pricing-docs",
+        "source:exa/websets-pricing",
+        "source:exa/search-ref",
+        "source:exa/contents-ref",
+        "source:exa/answer-ref",
+        "source:exa/monitors-qs",
+        "source:exa/agent-qs"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Hosted MCP server also available at https://mcp.exa.ai/mcp. Usage draws from unified team USD credit balance."
+    }
+  ]
+}

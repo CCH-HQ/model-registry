@@ -1,0 +1,35 @@
+{
+  "name": "Tavily Research",
+  "owner": "org:tavily/tavily",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Tavily Research 是 Tavily 提供的异步多步深度调研报告生成资源，通过 POST /research 接口围绕给定主题自动规划子查询、执行多轮联网检索、综合交叉分析多源信息并输出带引用的结构化调研报告，支持自定义输出结构与流式状态轮询。该资源提供 mini 与 pro 两档调研模式及自动路由选项，按实际执行步骤动态消耗积分并设有明确单次上下限边界，适用于行业分析与竞品情报研究。",
+    "en": "Tavily Research is an asynchronous multi-step research synthesis resource on POST /research that plans sub-queries, conducts iterative web searches, analyzes gathered sources, and produces structured cited research reports with optional output schemas. Offering mini, pro, and auto research tiers, it consumes Tavily API credits dynamically within documented per-request credit bounds (4 to 110 credits for mini; 15 to 250 credits for pro), targeting competitive intelligence, due diligence, and automated briefing pipelines."
+  },
+  "meter": "dynamic_research_credits",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:tavily/tavily-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:tavily/credits",
+      "unit": "per_credit",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "0.008",
+          "unit": "per_credit",
+          "note": "Dynamic per-request credits at $0.008/credit PAYG: model=mini consumes 4-110 credits ($0.032-$0.88); model=pro consumes 15-250 credits ($0.12-$2.00)."
+        }
+      },
+      "notes": "Dynamic credit pricing bounded per request: model='mini' 4-110 credits, model='pro' 15-250 credits."
+    }
+  },
+  "sources": [
+    "source:tavily/credits",
+    "source:tavily/research"
+  ]
+}

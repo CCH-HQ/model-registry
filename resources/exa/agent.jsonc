@@ -1,0 +1,89 @@
+{
+  "name": "Exa Agent",
+  "owner": "org:exa/exa",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Exa Agent 是 Exa 推出的自主多步网络研究与实体信息丰富代理资源，能够围绕输入主题自主发起多轮检索、验证页面证据并按指定 JSON 结构输出研究结果，支持连接第三方数据扩展与联系方式查找。该资源同时提供从 minimal 到 xhigh 五档按次定额努力档位，以及按 Agent Compute Unit 与检索调用实际用量计量并带上限保护的 auto 和 ultra 动态档位，适用于深度尽调与自动化研究。",
+    "en": "Exa Agent is Exa's autonomous multi-step web research and enrichment resource that conducts iterative searches, verifies candidate evidence, and returns structured JSON outputs with optional Exa Connect data providers and contact enrichment. It supports five fixed-price effort tiers (minimal, low, medium, high, and xhigh) as well as metered auto and ultra modes billed by Agent Compute Units, search tool calls, and discovered email or phone contacts under configurable spend caps."
+  },
+  "meter": "agent_effort_or_acu",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:exa/exa-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:exa/pricing-docs",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "0.10",
+          "unit": "per_request",
+          "note": "Fixed-effort medium tier = $0.10/req (minimal $0.012, low $0.025, high $0.50, xhigh $1.00). Metered auto ($5 cap) & ultra ($20 cap) bill $0.10/ACU + $0.005/search + $0.02/email + $0.07/phone."
+        }
+      },
+      "rules": {
+        "effort-minimal": {
+          "kind": "service_tier",
+          "tier": "minimal",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "0.012"
+          },
+          "source": "source:exa/pricing-docs",
+          "note": "Fixed effort=minimal: $0.012/request."
+        },
+        "effort-low": {
+          "kind": "service_tier",
+          "tier": "low",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "0.025"
+          },
+          "source": "source:exa/pricing-docs",
+          "note": "Fixed effort=low: $0.025/request."
+        },
+        "effort-high": {
+          "kind": "service_tier",
+          "tier": "high",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "0.50"
+          },
+          "source": "source:exa/pricing-docs",
+          "note": "Fixed effort=high: $0.50/request."
+        },
+        "effort-xhigh": {
+          "kind": "service_tier",
+          "tier": "xhigh",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "1.00"
+          },
+          "source": "source:exa/pricing-docs",
+          "note": "Fixed effort=xhigh: $1.00/request."
+        }
+      },
+      "notes": "Metered efforts (auto default $5 cap, ultra default $20 cap) bill $0.10/ACU + $0.005/search + $0.02/email + $0.07/phone + Connect provider rates (e.g. Fiber.ai $0.02/credit)."
+    }
+  },
+  "sources": [
+    "source:exa/pricing-docs",
+    "source:exa/agent-qs"
+  ]
+}

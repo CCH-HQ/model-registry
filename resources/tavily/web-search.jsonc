@@ -1,0 +1,50 @@
+{
+  "name": "Tavily Web Search",
+  "owner": "org:tavily/tavily",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Tavily Web Search 是 Tavily 面向大语言模型与智能体联网问答提供的实时网页搜索资源，通过 POST /search 接口返回结构化网页摘要、原文片段与可选综合回答。接口区分基础检索与深度检索两档搜索深度，支持主题过滤、域名黑白名单、时间范围限定以及原始网页内容同步返回，按单次请求的积分消耗计费，广泛用于检索增强生成（RAG）、实时事实核查与多步智能体工具调用。",
+    "en": "Tavily Web Search is a real-time web search grounding resource designed for LLMs and autonomous agents via POST /search, returning clean snippets, metadata, optional raw page content, and synthesized answers. Supporting both basic and advanced search depth modes along with topic filtering, domain include and exclude lists, and recency constraints, it bills in unified Tavily API credits per request and serves retrieval-augmented generation, live fact checking, and agentic tool pipelines."
+  },
+  "meter": "request",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:tavily/tavily-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:tavily/credits",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "0.008",
+          "unit": "per_request",
+          "note": "Basic search = 1 API credit ($0.008 PAYG; $0.005-$0.0075 on monthly plans)."
+        }
+      },
+      "rules": {
+        "advanced-depth": {
+          "kind": "service_tier",
+          "tier": "advanced",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "0.016"
+          },
+          "source": "source:tavily/credits",
+          "note": "Advanced search depth (search_depth='advanced') consumes 2 API credits ($0.016 PAYG)."
+        }
+      },
+      "notes": "1 credit/request (basic) or 2 credits/request (advanced) at $0.008/credit PAYG. Monthly plans reduce per-credit cost to $0.0075 (Project) through $0.005 (Growth)."
+    }
+  },
+  "sources": [
+    "source:tavily/credits",
+    "source:tavily/search"
+  ]
+}

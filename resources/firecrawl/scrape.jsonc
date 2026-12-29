@@ -1,0 +1,35 @@
+{
+  "name": "Firecrawl Scrape",
+  "owner": "org:firecrawl/firecrawl",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Firecrawl Scrape 是 Firecrawl 的单页网页抓取与内容解析资源，通过 POST /v2/scrape 与批量接口将目标网址转换为干净 Markdown、HTML、截图或结构化 JSON，支持动态渲染与免费自动升级的增强代理。基础抓取按返回文档的页面计量积分，并可按需叠加 PDF 逐页解析、LLM 结构化 JSON 提取、问答与高亮提取、音视频转写、个人敏感信息脱敏、提示注入检测、缓存锁定以及零数据保留等可叠加修饰选项，以及特定社交平台的第三方数据路由。",
+    "en": "Firecrawl Scrape is Firecrawl's single-page and batch web scraping resource on POST /v2/scrape, turning target URLs into clean Markdown, HTML, screenshots, or structured JSON with automatic enhanced proxy escalation at no extra surcharge. Metered per returned page in Firecrawl credits (zero credits when blocked with HTTP 401/403/429 or returning no document), it supports stackable modifiers for PDF pages, JSON extraction, question/highlights/audio/video formats, PII redaction, prompt injection checks, lockdown cache hits, zero data retention, and provider-routed social domains."
+  },
+  "meter": "scraped_page",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:firecrawl/firecrawl-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:firecrawl/billing",
+      "unit": "per_credit",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "0.002",
+          "unit": "per_credit",
+          "note": "Base scrape = 1 credit/page ($0.002 PAYG). Stackable modifiers: +1 cr/PDF pg, +4 cr/pg JSON/question/highlights/audio/video/redactPII/checkPromptInjection/lockdown hit, +1 cr/pg ZDR, +0 enhanced proxy. Provider-routed URLs replace base: X/Twitter 5 cr, LinkedIn 5-40 cr, IG 8-10 cr, TikTok 10-30 cr."
+        }
+      },
+      "notes": "401/403/429 blocked pages and failed no-document scrapes cost 0 credits (threat protection scan bills 2 credits/URL; checkPromptInjection guard bills 5 credits once run)."
+    }
+  },
+  "sources": [
+    "source:firecrawl/billing",
+    "source:firecrawl/scrape"
+  ]
+}

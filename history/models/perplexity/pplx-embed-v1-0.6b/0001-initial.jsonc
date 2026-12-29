@@ -1,0 +1,184 @@
+{
+  "changeId": "perplexity-model-pplx-embed-v1-0.6b-0001",
+  "subject": "model:perplexity/pplx-embed-v1-0.6b",
+  "subjectPath": "models/perplexity/pplx-embed-v1-0.6b/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T05:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of pplx-embed-v1-0.6b for Q-008.",
+  "sources": [
+    "source:perplexity/embeddings",
+    "source:perplexity/pricing",
+    "source:perplexity/hf-embed-v1-0.6b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "pplx-embed-v1-0.6b"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:perplexity/pplx-embed"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:perplexity/perplexity"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "1"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "lightweight",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-14",
+        "dateStatus": "confirmed",
+        "source": "source:perplexity/hf-embed-v1-0.6b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "text-embedding",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/perplexity-ai/pplx-embed-v1-0.6b",
+        "modelCardUrl": "https://huggingface.co/perplexity-ai/pplx-embed-v1-0.6b",
+        "parameters": {
+          "total": {
+            "raw": "0.6B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "pplx-embed-v1-0.6b 是 Perplexity 的第一代 0.6B 标准纯文本嵌入模型，经 POST /v1/embeddings 输出 128 至 1024 维 INT8 或二值向量。权重以 MIT 协议开源于 Hugging Face，支持 32K 单文档上下文（单次请求上限 512 篇与 120,000 token）。官方计划于 2027 年内逐步退场第一代模型，建议逐步迁移至多模态第二代 pplx-embed-v2 系列。",
+        "en": "pplx-embed-v1-0.6b is Perplexity's first-generation 0.6B-parameter standard text-only embedding model on POST /v1/embeddings outputting 128 to 1024 dimensions (multiples of 8) in INT8 or binary encoding. Released under the MIT license on Hugging Face with a 32K-token per-document context limit (up to 512 texts and 120,000 tokens per API request), it remains actively served on the Perplexity Embeddings API for existing text retrieval workloads while Perplexity plans to phase out v1 embedding models during 2027 in favor of multimodal v2 models."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.perplexity.ai/docs/embeddings/contextualized-embeddings.md"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "embedding",
+        "open-weights",
+        "v1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:perplexity/embeddings",
+        "source:perplexity/pricing",
+        "source:perplexity/hf-embed-v1-0.6b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:18b244e53fb8524d9c58ca9aab757fc58a3d10be35aea7c6ab67babfe562a695",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:18b244e53fb8524d9c58ca9aab757fc58a3d10be35aea7c6ab67babfe562a695",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

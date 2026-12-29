@@ -1,0 +1,146 @@
+{
+  "changeId": "tavily-service-api-0001",
+  "subject": "service:tavily/tavily-api/api",
+  "subjectPath": "providers/tavily/tavily-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T05:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Tavily Search & Extract API service for Q-015.",
+  "sources": [
+    "source:tavily/credits",
+    "source:tavily/search",
+    "source:tavily/extract",
+    "source:tavily/crawl",
+    "source:tavily/map",
+    "source:tavily/research"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Tavily Search & Extract API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:tavily/tavily-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:tavily/tavily"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:tavily/tavily"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:tavily/tavily"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "tavily-rest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.tavily.com/search",
+          "protocol": "tavily-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Web search endpoint (basic = 1 credit, advanced = 2 credits per request)."
+        },
+        {
+          "url": "https://api.tavily.com/extract",
+          "protocol": "tavily-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "URL content extraction endpoint (basic = 1 credit per 5 successful URLs, advanced = 2 credits per 5 successful URLs)."
+        },
+        {
+          "url": "https://api.tavily.com/map",
+          "protocol": "tavily-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Site URL mapping endpoint (1 credit per 10 pages; 2 credits per 10 pages with instructions)."
+        },
+        {
+          "url": "https://api.tavily.com/crawl",
+          "protocol": "tavily-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Graph-based multi-page website crawler billed as Mapping + Extraction credits."
+        },
+        {
+          "url": "https://api.tavily.com/research",
+          "protocol": "tavily-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Asynchronous multi-step research report endpoint (dynamic credits: mini 4-110, pro 15-250)."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "global"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:tavily/credits",
+        "source:tavily/search",
+        "source:tavily/extract",
+        "source:tavily/crawl",
+        "source:tavily/map",
+        "source:tavily/research"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "All endpoints share unified Tavily API credit balance ($0.008/credit PAYG; lower unit rates on Project/Bootstrap/Startup/Growth plans)."
+    }
+  ]
+}

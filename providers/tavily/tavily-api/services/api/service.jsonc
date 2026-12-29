@@ -1,0 +1,68 @@
+{
+  "name": "Tavily Search & Extract API",
+  "provider": "provider:tavily/tavily-api",
+  "seller": "org:tavily/tavily",
+  "operator": "org:tavily/tavily",
+  "billingEntity": "org:tavily/tavily",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "tavily-rest"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.tavily.com/search",
+      "protocol": "tavily-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Web search endpoint (basic = 1 credit, advanced = 2 credits per request)."
+    },
+    {
+      "url": "https://api.tavily.com/extract",
+      "protocol": "tavily-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "URL content extraction endpoint (basic = 1 credit per 5 successful URLs, advanced = 2 credits per 5 successful URLs)."
+    },
+    {
+      "url": "https://api.tavily.com/map",
+      "protocol": "tavily-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Site URL mapping endpoint (1 credit per 10 pages; 2 credits per 10 pages with instructions)."
+    },
+    {
+      "url": "https://api.tavily.com/crawl",
+      "protocol": "tavily-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Graph-based multi-page website crawler billed as Mapping + Extraction credits."
+    },
+    {
+      "url": "https://api.tavily.com/research",
+      "protocol": "tavily-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Asynchronous multi-step research report endpoint (dynamic credits: mini 4-110, pro 15-250)."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:tavily/credits",
+    "source:tavily/search",
+    "source:tavily/extract",
+    "source:tavily/crawl",
+    "source:tavily/map",
+    "source:tavily/research"
+  ],
+  "notes": "All endpoints share unified Tavily API credit balance ($0.008/credit PAYG; lower unit rates on Project/Bootstrap/Startup/Growth plans)."
+}

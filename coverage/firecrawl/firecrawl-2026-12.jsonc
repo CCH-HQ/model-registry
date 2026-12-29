@@ -1,0 +1,98 @@
+{
+  "lab": "org:firecrawl/firecrawl",
+  "group": "vertical",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": true,
+    "includeOpenWeightsOnly": false,
+    "includePreview": true,
+    "notes": "Complete coverage of Firecrawl's active Agent model (spark-2), deprecated Spark 1 aliases routing to spark-2, all 6 active metered API resource surfaces (Scrape, Crawl, Map, Search, Interact, Alexandria), and permanent shutdown of legacy /v1/extract and /v2/extract on 2026-12-17 15:00 UTC."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://docs.firecrawl.dev/billing.md",
+      "kind": "pricing_page",
+      "label": "Firecrawl Billing, Credits & Plans",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://www.firecrawl.dev/pricing",
+      "kind": "pricing_page",
+      "label": "Firecrawl Pricing Page",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.firecrawl.dev/features/agent.md",
+      "kind": "models_docs",
+      "label": "Firecrawl Agent & Spark 2 Docs",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.firecrawl.dev/migrating-from-extract.md",
+      "kind": "models_docs",
+      "label": "Migrating from /extract Notice",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "Firecrawl Spark 2",
+      "callId": "spark-2",
+      "modelRef": "model:firecrawl/spark-2",
+      "status": "covered"
+    },
+    {
+      "officialName": "Firecrawl Spark 1 Mini",
+      "callId": "spark-1-mini",
+      "modelRef": "model:firecrawl/spark-2",
+      "status": "alias_of_covered",
+      "reason": "Deprecated per docs.firecrawl.dev/features/agent.md; accepted for compatibility and routed to spark-2."
+    },
+    {
+      "officialName": "Firecrawl Spark 1 Pro",
+      "callId": "spark-1-pro",
+      "modelRef": "model:firecrawl/spark-2",
+      "status": "alias_of_covered",
+      "reason": "Deprecated per docs.firecrawl.dev/features/agent.md; accepted for compatibility and routed to spark-2."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "Firecrawl Scrape (1 cr/pg base + stackable modifiers & provider-routed URLs)",
+      "status": "covered",
+      "serviceRef": "service:firecrawl/firecrawl-api/api"
+    },
+    {
+      "unit": "Firecrawl Crawl (1 cr/pg base + scrape modifiers)",
+      "status": "covered",
+      "serviceRef": "service:firecrawl/firecrawl-api/api"
+    },
+    {
+      "unit": "Firecrawl Map (1 cr/call)",
+      "status": "covered",
+      "serviceRef": "service:firecrawl/firecrawl-api/api"
+    },
+    {
+      "unit": "Firecrawl Search (2 cr / 10 results + optional scrape costs)",
+      "status": "covered",
+      "serviceRef": "service:firecrawl/firecrawl-api/api"
+    },
+    {
+      "unit": "Firecrawl Interact (2 cr/min code-only, 7 cr/min prompt, +2 cr/min ZDR)",
+      "status": "covered",
+      "serviceRef": "service:firecrawl/firecrawl-api/api"
+    },
+    {
+      "unit": "Firecrawl Alexandria (free discovery + per-tool creditsCost)",
+      "status": "covered",
+      "serviceRef": "service:firecrawl/firecrawl-api/api"
+    },
+    {
+      "unit": "Firecrawl Agent Spark 2 (dynamic credits at $0.002/cr PAYG; 5 free daily runs)",
+      "status": "covered",
+      "serviceRef": "service:firecrawl/firecrawl-api/api",
+      "tariffOffer": "spark-2"
+    }
+  ],
+  "notes": "100% of active Firecrawl models and credit-metered endpoints are covered. Legacy /extract permanently shut down on 2026-12-17 15:00 UTC (HTTP 410 Gone)."
+}

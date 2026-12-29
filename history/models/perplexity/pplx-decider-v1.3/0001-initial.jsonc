@@ -1,0 +1,195 @@
+{
+  "changeId": "perplexity-model-pplx-decider-v1.3-0001",
+  "subject": "model:perplexity/pplx-decider-v1.3",
+  "subjectPath": "models/perplexity/pplx-decider-v1.3/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T05:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of pplx-decider-v1.3 for Q-008.",
+  "sources": [
+    "source:perplexity/decisions",
+    "source:perplexity/changelog",
+    "source:perplexity/pricing",
+    "source:perplexity/batch",
+    "source:perplexity/hf-decider-v1.3"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "pplx-decider-v1.3"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:perplexity/pplx-decider"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:perplexity/perplexity"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "1"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "classification"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-09",
+        "dateStatus": "confirmed",
+        "source": "source:perplexity/hf-decider-v1.3",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "multimodal-decision-lm",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/perplexity-ai/pplx-decider-v1.3",
+        "modelCardUrl": "https://huggingface.co/perplexity-ai/pplx-decider-v1.3",
+        "parameters": {
+          "total": {
+            "raw": "27B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "vision": true,
+        "structured_outputs": true,
+        "batch": true,
+        "web_search": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "pplx-decider-v1.3 是 Perplexity 27B 参数多模态主力概率决策模型，同时提供官方滚动别名并支持双形式模型调用，以 Apache-2.0 协议开源于 Hugging Face 并托管于 POST /v1/decisions 及 Batch API。模型具备 256K 上下文与最多 8 张图像输入，支持 noul、choice、score 与 locate 四类题型及可选联网依据，按输入 token 计费且输出免费，适合评分、审核与内容路由。",
+        "en": "pplx-decider-v1.3 is Perplexity's 27B-parameter flagship multimodal decision model, released under Apache-2.0 on Hugging Face and hosted on POST /v1/decisions and the Batch API alongside an official rolling alias. Offering a 256K context window and up to eight images per request, it answers noul, choice, score, and extractive locate questions with calibrated probabilities and optional web grounding. Billed strictly on input tokens with free outputs, it serves rubric grading, routing, and claim verification."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.perplexity.ai/docs/decisions/decisions.md"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "decision",
+        "classification",
+        "open-weights",
+        "rerank"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:perplexity/decisions",
+        "source:perplexity/changelog",
+        "source:perplexity/pricing",
+        "source:perplexity/batch",
+        "source:perplexity/hf-decider-v1.3"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 262144
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:6214b9dc4fc4d06127ef1ed9ff5870f2306dea9e423b1a5fd0d5f060450ac44c",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:6214b9dc4fc4d06127ef1ed9ff5870f2306dea9e423b1a5fd0d5f060450ac44c",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

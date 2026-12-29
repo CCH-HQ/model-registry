@@ -1,0 +1,35 @@
+{
+  "name": "Exa Contents",
+  "owner": "org:exa/exa",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Exa Contents 是 Exa 提供的网页正文与多视图内容提取资源，通过 POST /contents 接口为指定 URL 列表提取干净全文（text）、关键高亮段落（highlights）以及由模型生成的页面摘要（summary）。该资源按每千页且按所请求的内容视图种类分别计量，同时支持缓存读取与实时抓取回退以及子页面展开抓取，面向需要高信噪比网页语料的知识库构建、引用核验与检索增强生成系统。",
+    "en": "Exa Contents is Exa's structured webpage content retrieval resource exposed via POST /contents, returning clean full page text, query-relevant highlight excerpts, or LLM-generated page summaries for caller-specified URLs and search result sets. Metered per thousand pages for each requested content view type (text, highlights, and summary), with configurable live-crawl fallback, boilerplate HTML cleanup, and subpage expansion controls, it supports high-signal corpus ingestion, automated citation verification, and production retrieval-augmented generation pipelines."
+  },
+  "meter": "page_content_view",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:exa/exa-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:exa/pricing-docs",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "1.00",
+          "unit": "per_k_calls",
+          "note": "$1.00 / 1k pages per content type requested (text, highlights, or summary)."
+        }
+      },
+      "notes": "Requesting multiple content types (e.g., text + highlights) bills $1/1k pages per type."
+    }
+  },
+  "sources": [
+    "source:exa/pricing-docs",
+    "source:exa/contents-ref"
+  ]
+}

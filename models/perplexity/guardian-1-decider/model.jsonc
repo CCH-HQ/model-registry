@@ -1,0 +1,92 @@
+{
+  "name": "Guardian 1 Decider",
+  "family": "family:perplexity/pplx-decider",
+  "publisher": "org:perplexity/perplexity",
+  "revision": "1",
+  "tasks": [
+    "decision",
+    "moderation",
+    "classification"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-12-15",
+    "dateStatus": "confirmed",
+    "source": "source:perplexity/changelog",
+    "sourceKind": "api_changelog"
+  },
+  "architecture": {
+    "kind": "multimodal-decision-lm",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "features": {
+    "vision": true,
+    "structured_outputs": true,
+    "batch": true,
+    "web_search": true
+  },
+  "description": {
+    "zh-CN": "Guardian 1 Decider 是 Perplexity 于 2026 年 12 月 15 日推出的闭源网络安全专用决策模型，同时提供官方滚动别名，托管于 POST /v1/decisions 与 Batch API。模型支持 262,144 上下文与最多 8 张图像，针对提示注入、凭据外泄、云审计日志、命令树与钓鱼邮件提供 noul、choice 与 score 判定（不支持 locate），按输入 token 计费且输出免费。",
+    "en": "Guardian 1 Decider is Perplexity's closed-weight cybersecurity decision model launched on December 15, 2026 across POST /v1/decisions and the Batch API alongside an official rolling alias. Supporting a 262,144-token (256K) context window and up to eight images per request, it answers noul, choice, and score policy checks (excluding locate) over untrusted web content, agent trajectories, audit logs, shell trees, and phishing messages. Billed strictly on input tokens with free outputs, it powers programmable security gates."
+  },
+  "docsUrl": "https://docs.perplexity.ai/docs/decisions/guardian.md",
+  "tags": [
+    "decision",
+    "cybersecurity",
+    "moderation",
+    "guardrail"
+  ],
+  "sources": [
+    "source:perplexity/guardian",
+    "source:perplexity/changelog",
+    "source:perplexity/pricing",
+    "source:perplexity/batch"
+  ],
+  "limits": {
+    "contextWindow": 262144
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:876cf99947e11a62e398bc82cd2b5c947ee92b0545b5d40b9c9940a30bedc66a",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:876cf99947e11a62e398bc82cd2b5c947ee92b0545b5d40b9c9940a30bedc66a",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

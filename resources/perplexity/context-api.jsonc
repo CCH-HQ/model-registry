@@ -1,0 +1,34 @@
+{
+  "name": "Perplexity Context API",
+  "owner": "org:perplexity/perplexity",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Perplexity Context API 是 Perplexity 面向开发者已有目标网址集合推出的网页正文提取与条件筛选资源，通过 POST /v1/context 批量返回结构化页面文本、元数据及历史时间快照，并支持可选 criteria 规则对返回页面进行自动化评分过滤。基础计费仅统计响应状态为 ok 或 not_modified 的有效拉取 URL 数量，若启用 criteria 评分则对应筛选消耗按 Decisions API 输入 token 费率另行计费。",
+    "en": "Perplexity Context API (POST /v1/context) fetches structured webpage content for caller-supplied URLs with configurable Markdown or text output format controls, Time Machine historical snapshots, and automated criteria filtering. Base metering counts only URLs in a successful response whose status.type is ok or not_modified regardless of requested content formats, while enabling optional criteria evaluation additionally bills the underlying scoring pass at Decisions API input token rates for targeted web retrieval pipelines."
+  },
+  "meter": "billable_fetched_url",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:perplexity/perplexity-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:perplexity/pricing",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "1.00",
+          "unit": "per_k_calls",
+          "note": "$1.00 / 1,000 billable fetched URLs (status ok or not_modified); optional criteria scoring bills Decisions input tokens."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:perplexity/pricing",
+    "source:perplexity/context"
+  ]
+}

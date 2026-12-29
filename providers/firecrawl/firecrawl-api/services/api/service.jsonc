@@ -1,0 +1,77 @@
+{
+  "name": "Firecrawl Web Data API",
+  "provider": "provider:firecrawl/firecrawl-api",
+  "seller": "org:firecrawl/firecrawl",
+  "operator": "org:firecrawl/firecrawl",
+  "billingEntity": "org:firecrawl/firecrawl",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "firecrawl-rest"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.firecrawl.dev/v2/scrape",
+      "protocol": "firecrawl-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Single-page scraping to Markdown, HTML, JSON, highlights, audio/video transcription (1 cr/pg base + stackable options)."
+    },
+    {
+      "url": "https://api.firecrawl.dev/v2/crawl",
+      "protocol": "firecrawl-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Multi-page website crawler (1 cr/pg base + scrape options)."
+    },
+    {
+      "url": "https://api.firecrawl.dev/v2/map",
+      "protocol": "firecrawl-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Site URL discovery (1 cr/call)."
+    },
+    {
+      "url": "https://api.firecrawl.dev/v2/search",
+      "protocol": "firecrawl-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Web search with optional result scraping (2 cr / 10 results + scrape options)."
+    },
+    {
+      "url": "https://api.firecrawl.dev/v2/interact",
+      "protocol": "firecrawl-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Interactive cloud browser sandbox (2 cr/browser min code-only; 7 cr/browser min with prompt; +2 cr/min ZDR)."
+    },
+    {
+      "url": "https://api.firecrawl.dev/v2/agent",
+      "protocol": "firecrawl-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Autonomous multi-site web research and structured extraction agent powered by spark-2 (dynamic credits; 5 free daily runs)."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:firecrawl/billing",
+    "source:firecrawl/scrape",
+    "source:firecrawl/crawl",
+    "source:firecrawl/map",
+    "source:firecrawl/search",
+    "source:firecrawl/interact",
+    "source:firecrawl/agent",
+    "source:firecrawl/migrate-extract"
+  ],
+  "notes": "Legacy /v1/extract and /v2/extract endpoints were removed for free plans on 2026-12-10 and permanently shut down on 2026-12-17 15:00 UTC (HTTP 410 Gone)."
+}

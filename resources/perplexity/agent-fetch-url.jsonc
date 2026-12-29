@@ -1,0 +1,34 @@
+{
+  "name": "Perplexity fetch_url Tool",
+  "owner": "org:perplexity/perplexity",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Perplexity fetch_url 是内置于 Agent API 且同时用于 Decisions API 网页依据抓取的服务端页面拉取工具，用于读取模型在搜索阶段发现或用户直接指定的目标网页正文内容。该工具按单次成功页面拉取调用独立计量，若抓取失败则不产生工具调用费用；在 Agent API 中若工具额外调用模型进行内容抽取，则相应抽取过程消耗的 token 按该模型常规 token 费率另行计费。",
+    "en": "Perplexity fetch_url is the server-side webpage fetching tool used inside the Agent API and during Decisions API web-grounding URL evaluation to retrieve full page content from specific caller- or search-discovered URLs. Metered per successful invocation with zero fee on failed fetches, it lets agents inspect primary web pages directly; if an Agent API fetch invokes an auxiliary language model for content extraction, those model tokens are billed separately at standard model rates."
+  },
+  "meter": "url_fetch_invocation",
+  "invocationModes": [
+    "api_parameter"
+  ],
+  "applicableServices": [
+    "service:perplexity/perplexity-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:perplexity/pricing",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "0.50",
+          "unit": "per_k_calls",
+          "note": "$0.50 / 1,000 invocations ($0.0005 per successful URL fetch)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:perplexity/pricing",
+    "source:perplexity/decisions"
+  ]
+}

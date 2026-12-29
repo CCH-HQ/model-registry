@@ -1,0 +1,35 @@
+{
+  "name": "Tavily Web Extract",
+  "owner": "org:tavily/tavily",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Tavily Web Extract 是 Tavily 提供的网页正文与结构化内容提取资源，通过 POST /extract 接口从开发者指定的一组目标 URL 中批量解析并输出适合模型消费的干净 Markdown 或纯文本内容。接口支持基础提取与包含表格及嵌入式内容解析的高级提取两档深度，仅对成功提取的网页按每五个成功 URL 计量积分消耗，失败或无返回内容的链接不计费，适用于知识库入库与智能体深度阅读。",
+    "en": "Tavily Web Extract is a managed web content extraction resource accessed through POST /extract that retrieves clean Markdown or plain text from caller-supplied URLs for downstream LLM and agent consumption. Available in basic extraction and advanced extraction modes covering complex tables and embedded media elements, it meters usage per group of five successful URL extractions in Tavily API credits without charging for failed extractions, supporting enterprise knowledge-base ingestion, citation verification, and agentic document reading workflows."
+  },
+  "meter": "url_extraction_batch",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:tavily/tavily-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:tavily/credits",
+      "unit": "per_credit",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "0.008",
+          "unit": "per_credit",
+          "note": "Basic extract = 1 credit per 5 successful URLs ($0.008 PAYG); advanced extract = 2 credits per 5 successful URLs ($0.016 PAYG)."
+        }
+      },
+      "notes": "Billed in Tavily API credits ($0.008/credit PAYG): 1 credit per 5 successful URL extractions (basic) or 2 credits per 5 successful URLs (advanced)."
+    }
+  },
+  "sources": [
+    "source:tavily/credits",
+    "source:tavily/extract"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "name": "Perplexity Agent API Search Tools",
+  "owner": "org:perplexity/perplexity",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Perplexity Agent API Search Tools 是内置于 Agent API 的服务端检索工具组，支持模型在推理轮次中按需自主调用标准网页检索（web_search）、低延迟 Fast Search、结构化图片检索（image_search）、人物资料检索（people_search）与金融市场检索（finance_search）。各类工具按单次成功工具调用独立计费，与所选基础语言模型的 token 费用叠加结算，为多步自主研究与专业领域问答提供实时外部依据。",
+    "en": "Perplexity Agent API Search Tools are server-side retrieval tools invoked autonomously by language models during Agent API runs, spanning standard web_search, low-latency Fast Search, structured image_search, professional people_search, and financial market finance_search endpoints. Metered per successful tool invocation independently of underlying LLM token consumption, these built-in tools allow both first-party and third-party Agent API models to retrieve live web, image, professional profile, and financial market evidence on demand across multi-step research workflows."
+  },
+  "meter": "tool_invocation",
+  "invocationModes": [
+    "api_parameter"
+  ],
+  "applicableServices": [
+    "service:perplexity/perplexity-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:perplexity/pricing",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "2.50",
+          "unit": "per_k_calls",
+          "note": "web_search (standard) & image_search: $2.50 / 1k invocations ($0.0025/call)."
+        }
+      },
+      "rules": {
+        "fast-search": {
+          "kind": "service_tier",
+          "tier": "fast",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "1.00"
+          },
+          "source": "source:perplexity/pricing",
+          "note": "web_search (search_type='fast'): $1.00 / 1k invocations ($0.001/call)."
+        },
+        "vertical-search": {
+          "kind": "service_tier",
+          "tier": "vertical",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "5.00"
+          },
+          "source": "source:perplexity/pricing",
+          "note": "people_search & finance_search: $5.00 / 1k invocations ($0.005/call)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:perplexity/pricing",
+    "source:perplexity/agent-models"
+  ]
+}

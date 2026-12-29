@@ -1,0 +1,76 @@
+{
+  "name": "Exa Search",
+  "owner": "org:exa/exa",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Exa Search 是 Exa 面向大语言模型与实时智能体提供的神经网页检索与深度搜索资源，通过 POST /search 接口按查询类型提供 lite 与 instant 极速检索、auto 与 fast 默认平衡检索，以及 deep-lite、deep 和 legacy deep-reasoning 多步推理检索。单次基础请求覆盖前十条检索结果，并可按需附加额外结果条数与页面 AI 摘要或通过内容参数同步取回正文与高亮片段，适用于实时 RAG 与研究管线。",
+    "en": "Exa Search is Exa's neural and deep web search resource on POST /search, offering multiple retrieval modes including lite and instant low-latency tiers, auto and fast default tiers, and deep-lite, deep, and legacy deep-reasoning multi-step synthesis modes. Base request metering includes up to ten returned results, with optional per-thousand surcharges for additional results beyond ten and AI-generated page summaries, serving real-time RAG, agent grounding, citation discovery, and structured research workloads."
+  },
+  "meter": "search_request",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:exa/exa-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:exa/pricing-docs",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "7.00",
+          "unit": "per_k_calls",
+          "note": "Default auto / fast search: $7 / 1k requests (includes up to 10 results; +$1/1k extra results, +$1/1k AI page summaries)."
+        }
+      },
+      "rules": {
+        "lite-instant": {
+          "kind": "service_tier",
+          "tier": "instant",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "4.00"
+          },
+          "source": "source:exa/pricing-docs",
+          "note": "lite / instant search types: $4 / 1k requests (up to 10 results)."
+        },
+        "deep-search": {
+          "kind": "service_tier",
+          "tier": "deep",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "12.00"
+          },
+          "source": "source:exa/pricing-docs",
+          "note": "deep-lite and deep search types: $12 / 1k requests (up to 10 results)."
+        },
+        "deep-reasoning": {
+          "kind": "service_tier",
+          "tier": "deep-reasoning",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "15.00"
+          },
+          "source": "source:exa/pricing-docs",
+          "note": "Legacy deep-reasoning search type: $15 / 1k requests (up to 10 results)."
+        }
+      },
+      "notes": "Base rates cover up to 10 results/request. Extra results above 10 cost $1/1k results; AI page summaries cost $1/1k pages."
+    }
+  },
+  "sources": [
+    "source:exa/pricing-docs",
+    "source:exa/search-ref"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Firecrawl Map",
+  "owner": "org:firecrawl/firecrawl",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Firecrawl Map 是 Firecrawl 提供的快速网站 URL 发现与站点地图枚举资源，通过官方 Map API 端点在不抓取和渲染完整页面正文的情况下高速收集目标站点下的全部可访问链接集合，支持关键词相关性排序与子域筛选。该资源按单次调用消耗固定基础积分计量，适合在启动大规模 Crawl 或批量 Scrape 作业前先行梳理站点目录结构、筛选高价值文档页面并控制后续采集范围与预算。",
+    "en": "Firecrawl Map is Firecrawl's high-speed website URL discovery resource via the official Map API endpoint that enumerates accessible links across a target domain without scraping or rendering full page contents, supporting keyword relevance ranking and subdomain filtering. Metered at one Firecrawl credit per call regardless of URL count returned, it enables automated ingestion pipelines to inspect documentation hierarchies, shortlist high-priority pages, and bound downstream Crawl or batch Scrape spending before fetching full documents."
+  },
+  "meter": "map_request",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:firecrawl/firecrawl-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:firecrawl/billing",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "0.002",
+          "unit": "per_request",
+          "note": "1 credit per /v2/map call ($0.002 PAYG; lower per-credit cost on paid plans)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:firecrawl/billing",
+    "source:firecrawl/map"
+  ]
+}

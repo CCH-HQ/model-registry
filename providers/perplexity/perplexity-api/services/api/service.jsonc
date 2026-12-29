@@ -1,0 +1,86 @@
+{
+  "name": "Perplexity API",
+  "provider": "provider:perplexity/perplexity-api",
+  "seller": "org:perplexity/perplexity",
+  "operator": "org:perplexity/perplexity",
+  "billingEntity": "org:perplexity/perplexity",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "perplexity-rest",
+    "openai-responses",
+    "openai-compatible"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.perplexity.ai/v1/agent",
+      "protocol": "openai-responses",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Agent API Responses-compatible endpoint supporting perplexity/hydra-1-flash, perplexity/sonar, multi-provider models, and built-in web/sandbox tools."
+    },
+    {
+      "url": "https://api.perplexity.ai/v1/embeddings",
+      "protocol": "perplexity-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Embeddings API for v2 contextualized multimodal models and v1 standard models."
+    },
+    {
+      "url": "https://api.perplexity.ai/v1/contextualizedembeddings",
+      "protocol": "perplexity-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Contextualized v1 embeddings endpoint (pplx-embed-context-v1-*)."
+    },
+    {
+      "url": "https://api.perplexity.ai/v1/decisions",
+      "protocol": "perplexity-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Decisions API for calibrated noul, choice, score, and locate evaluations (plus Batch API support)."
+    },
+    {
+      "url": "https://api.perplexity.ai/search",
+      "protocol": "perplexity-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Search API endpoint ($5/1k standard, $1/1k Fast Search; images & videos at /v1/search/images and /v1/search/videos)."
+    },
+    {
+      "url": "https://api.perplexity.ai/v1/context",
+      "protocol": "perplexity-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Context API URL content fetching endpoint ($1/1k fetched URLs)."
+    },
+    {
+      "url": "https://api.perplexity.ai/v1/monitors",
+      "protocol": "perplexity-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Monitor API scheduled search, page, and agent monitors ($1/1k runs or counted URLs)."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:perplexity/pricing",
+    "source:perplexity/agent-models",
+    "source:perplexity/embeddings",
+    "source:perplexity/decisions",
+    "source:perplexity/search-overview",
+    "source:perplexity/monitors",
+    "source:perplexity/context",
+    "source:perplexity/batch"
+  ],
+  "notes": "Unified Bearer-authenticated API at https://api.perplexity.ai. Batch API (/v1/batches) runs eligible Agent and Decisions workloads asynchronously."
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Firecrawl Alexandria Data Tools",
+  "owner": "org:firecrawl/firecrawl",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Firecrawl Alexandria 是 Firecrawl 推出的面向智能体的数据工具发现与执行市场资源，允许模型通过 Search 或 Find Tools 接口零积分成本检索可用数据源并检查输入参数与执行单价，随后按需调用对应结构化数据工具获取实时数据。每次工具执行均按该工具公开标注的 creditsCost 积分单价结算并在响应结果中回显实际消费，其中政府公开数据与科研索引类工具保持免费开放。",
+    "en": "Firecrawl Alexandria is Firecrawl's agentic data tool catalog and execution layer enabling autonomous assistants to discover available data tools and inspect their input schemas and execution prices at zero credit cost before invoking them. Executing a tool consumes the tool's published creditsCost from the team's Firecrawl credit balance, echoed back on every API response, while Government and Research Index tools execute at zero credit cost, giving agents predictable access to structured third-party datasets."
+  },
+  "meter": "tool_execution_credits",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:firecrawl/firecrawl-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:firecrawl/billing",
+      "unit": "per_credit",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "0.002",
+          "unit": "per_credit",
+          "note": "Tool discovery is free (0 credits); tool execution bills each tool's listed creditsCost at $0.002/credit PAYG. Government and Research Index tools are free."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:firecrawl/billing",
+    "source:firecrawl/alexandria"
+  ]
+}

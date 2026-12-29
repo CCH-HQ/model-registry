@@ -1,0 +1,115 @@
+{
+  "name": "Perplexity Hydra 1 Flash",
+  "family": "family:perplexity/perplexity-llm",
+  "publisher": "org:perplexity/perplexity",
+  "revision": "1",
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "search",
+    "code"
+  ],
+  "positioning": [
+    "flagship",
+    "open-weights",
+    "reasoning"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-12-16",
+    "dateStatus": "confirmed",
+    "source": "source:perplexity/changelog",
+    "sourceKind": "api_changelog",
+    "earlierSignals": [
+      {
+        "date": "2026-12-15",
+        "source": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+        "sourceKind": "model_card",
+        "note": "Hugging Face repo perplexity-ai/hydra-1-flash created 2026-12-15 under MIT license."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "moe-transformer",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+    "modelCardUrl": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+    "parameters": {
+      "total": {
+        "raw": "321000000000"
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ]
+  },
+  "features": {
+    "function_calling": true,
+    "stream": true,
+    "reasoning": true,
+    "prompt_caching": true,
+    "open_weights": true,
+    "web_search": true
+  },
+  "description": {
+    "zh-CN": "Perplexity Hydra 1 Flash 是基于 GLM-5.3-Flash 经多智能体异步强化学习后训练的 321B 参数稀疏混合专家模型（288 专家中每 token 激活 8 个），以 MIT 许可发布 FP8-GPTQ 开源权重并于 2026 年 12 月 16 日登陆 Agent API 与 Orchestrator API。模型支持 1,048,576 上下文与 128,000 最大输出，擅长多智能体联网研究、沙箱代码执行及提示缓存复用。",
+    "en": "Perplexity Hydra 1 Flash is a 321B-parameter Mixture-of-Experts model (8 of 288 experts active per token) post-trained from GLM-5.3-Flash with pure multi-agent asynchronous reinforcement learning for single- and multi-peer web research. Published on Hugging Face under the MIT license as merged FP8-GPTQ weights and hosted on the Perplexity Agent API and Orchestrator API since December 16, 2026, it features a 1,048,576-token context window, 128,000-token maximum output, prompt caching, and JavaScript sandbox tool coordination."
+  },
+  "docsUrl": "https://docs.perplexity.ai/docs/agent-api/models.md",
+  "tags": [
+    "moe",
+    "multi-agent",
+    "rl",
+    "open-weights",
+    "research"
+  ],
+  "sources": [
+    "source:perplexity/changelog",
+    "source:perplexity/agent-models",
+    "source:perplexity/orch-models",
+    "source:perplexity/hf-hydra-1-flash"
+  ],
+  "limits": {
+    "contextWindow": 1048576,
+    "maxOutputTokens": 128000
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:14b8fc7b61deb4b4941e96d7b815cab60cde7890dd802fad06851385f38258b7",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:14b8fc7b61deb4b4941e96d7b815cab60cde7890dd802fad06851385f38258b7",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Exa Monitors",
+  "owner": "org:exa/exa",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Exa Monitors 是 Exa 提供的定时持续网络监测资源，通过 POST /monitors 接口按预设日程自动重复执行检索查询并追踪新增网页变化与重要动态，支持通过 Webhook 或轮询获取增量匹配结果。该资源按每千次监测执行请求计量基础费用，如启用额外返回结果或页面 AI 摘要则叠加对应每千项附加费率，适用于新闻舆情追踪、竞品动态监控与持续情报订阅。",
+    "en": "Exa Monitors is Exa's scheduled web monitoring resource on POST /monitors that repeatedly runs configured search queries on a defined cadence to detect newly published pages and emerging web updates, delivering incremental matching findings through webhooks or API polling. Billed per thousand monitor execution requests at a base rate with optional per-thousand surcharges for extra results and AI page summaries, it targets competitive intelligence, news tracking, regulatory alerts, and continuous signal monitoring."
+  },
+  "meter": "monitor_request",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:exa/exa-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:exa/pricing-docs",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "2.00",
+          "unit": "per_k_calls",
+          "note": "$2.00 / 1k monitor requests (+$1/1k extra results, +$1/1k AI page summaries)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:exa/pricing-docs",
+    "source:exa/monitors-qs"
+  ]
+}

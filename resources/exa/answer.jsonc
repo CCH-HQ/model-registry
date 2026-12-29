@@ -1,0 +1,34 @@
+{
+  "name": "Exa Answer",
+  "owner": "org:exa/exa",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Exa Answer 是 Exa 提供的端到端联网事实问答资源，通过 POST /answer 接口先执行实时网络检索再综合多源网页证据生成直接答案与对应引用链接，并支持结构化输出与流式返回。该资源按每千次接口请求统一计量基础费用，若请求额外附加超过默认数量的引用来源或页面 AI 摘要则按对应附加项规则分别计费，适合直接面向用户的实时问答与自动核查场景。",
+    "en": "Exa Answer is Exa's end-to-end grounded question-answering resource on POST /answer that executes live web retrieval across indexed sources and synthesizes direct citation-backed answers with optional real-time token streaming and structured JSON output schema support. Metered per thousand API requests at a flat base rate, with separate per-thousand add-on metering when callers request additional search results or AI-generated page summaries, it serves interactive question-answering interfaces, developer assistants, and automated fact-checking pipelines."
+  },
+  "meter": "answer_request",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:exa/exa-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:exa/pricing-docs",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "5.00",
+          "unit": "per_k_calls",
+          "note": "$5.00 / 1k /answer requests (+$1/1k extra results, +$1/1k AI summaries when requested)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:exa/pricing-docs",
+    "source:exa/answer-ref"
+  ]
+}

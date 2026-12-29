@@ -1,0 +1,93 @@
+{
+  "name": "pplx-embed-context-v1-4b",
+  "family": "family:perplexity/pplx-embed",
+  "publisher": "org:perplexity/perplexity",
+  "revision": "1",
+  "tasks": [
+    "embedding"
+  ],
+  "positioning": [
+    "workhorse",
+    "open-weights"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-01-20",
+    "dateStatus": "confirmed",
+    "source": "source:perplexity/hf-embed-context-v1-4b",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "text-embedding",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/perplexity-ai/pplx-embed-context-v1-4b",
+    "modelCardUrl": "https://huggingface.co/perplexity-ai/pplx-embed-context-v1-4b",
+    "parameters": {
+      "total": {
+        "raw": "4B"
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "features": {
+    "open_weights": true
+  },
+  "description": {
+    "zh-CN": "pplx-embed-context-v1-4b 是 Perplexity 的第一代 4B 上下文纯文本嵌入模型，在 POST /v1/contextualizedembeddings 为整文档有序分块生成最高 2560 维向量。权重以 MIT 协议开源于 Hugging Face，支持 32K 单文档上下文（单次请求上限 512 篇与 120,000 token）。官方计划于 2027 年内逐步退场第一代模型，建议逐步迁移至多模态第二代 pplx-embed-v2 系列。",
+    "en": "pplx-embed-context-v1-4b is Perplexity's first-generation 4B-parameter text-only contextualized embedding model using mean pooling without instruction prefixes on POST /v1/contextualizedembeddings up to 2560 dimensions. Released under the MIT license on Hugging Face with a 32K-token per-document context limit (up to 512 texts and 120,000 tokens per API request), it remains actively served on the Perplexity Embeddings API for existing text retrieval workloads while Perplexity plans to phase out v1 embedding models during 2027 in favor of multimodal v2 models."
+  },
+  "docsUrl": "https://docs.perplexity.ai/docs/embeddings/contextualized-embeddings.md",
+  "tags": [
+    "embedding",
+    "open-weights",
+    "v1"
+  ],
+  "sources": [
+    "source:perplexity/embeddings",
+    "source:perplexity/pricing",
+    "source:perplexity/hf-embed-context-v1-4b"
+  ],
+  "limits": {
+    "contextWindow": 32768
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:83b338828d9b28f0d647c1f2ed4925ee6214df168cf69c5e53123e13c517b815",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:83b338828d9b28f0d647c1f2ed4925ee6214df168cf69c5e53123e13c517b815",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

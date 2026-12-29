@@ -1,0 +1,35 @@
+{
+  "name": "Firecrawl Crawl",
+  "owner": "org:firecrawl/firecrawl",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Firecrawl Crawl 是 Firecrawl 提供的异步全站链接遍历与多页抓取资源，通过 POST /v2/crawl 从起始网址出发自动递归发现子页面并对每个抓取页面应用完整的 Scrape 解析管线，支持深度、页面数上限与路径规则控制。其积分随每页异步完成实时扣减而非提交时预扣全额，状态轮询不额外消耗积分，且与 Scrape 共用完全一致的基础单页积分与全部可叠加选项计费规则，适用于全站文档入库与企业知识库同步。",
+    "en": "Firecrawl Crawl is Firecrawl's asynchronous multi-page website crawling resource on POST /v2/crawl that recursively follows links from a seed URL and applies the full Scrape extraction pipeline to each discovered page under configurable depth, limit, and path filters. Credits deduct asynchronously as pages finish rather than being reserved up front—status polling consumes zero credits—and inherit the exact base per-page credit cost and stackable option modifiers of Scrape, targeting full-site documentation indexing and RAG ingestion."
+  },
+  "meter": "crawled_page",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:firecrawl/firecrawl-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:firecrawl/billing",
+      "unit": "per_credit",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "0.002",
+          "unit": "per_credit",
+          "note": "1 credit/page base ($0.002 PAYG) plus any applicable Scrape option modifiers per crawled page."
+        }
+      },
+      "notes": "Polling crawl job status consumes 0 credits; omitting limit defaults to 10,000 pages with a 1-credit initial pre-flight check."
+    }
+  },
+  "sources": [
+    "source:firecrawl/billing",
+    "source:firecrawl/crawl"
+  ]
+}

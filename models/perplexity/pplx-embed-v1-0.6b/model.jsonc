@@ -1,0 +1,93 @@
+{
+  "name": "pplx-embed-v1-0.6b",
+  "family": "family:perplexity/pplx-embed",
+  "publisher": "org:perplexity/perplexity",
+  "revision": "1",
+  "tasks": [
+    "embedding"
+  ],
+  "positioning": [
+    "lightweight",
+    "open-weights"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-01-14",
+    "dateStatus": "confirmed",
+    "source": "source:perplexity/hf-embed-v1-0.6b",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "text-embedding",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/perplexity-ai/pplx-embed-v1-0.6b",
+    "modelCardUrl": "https://huggingface.co/perplexity-ai/pplx-embed-v1-0.6b",
+    "parameters": {
+      "total": {
+        "raw": "0.6B"
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "features": {
+    "open_weights": true
+  },
+  "description": {
+    "zh-CN": "pplx-embed-v1-0.6b 是 Perplexity 的第一代 0.6B 标准纯文本嵌入模型，经 POST /v1/embeddings 输出 128 至 1024 维 INT8 或二值向量。权重以 MIT 协议开源于 Hugging Face，支持 32K 单文档上下文（单次请求上限 512 篇与 120,000 token）。官方计划于 2027 年内逐步退场第一代模型，建议逐步迁移至多模态第二代 pplx-embed-v2 系列。",
+    "en": "pplx-embed-v1-0.6b is Perplexity's first-generation 0.6B-parameter standard text-only embedding model on POST /v1/embeddings outputting 128 to 1024 dimensions (multiples of 8) in INT8 or binary encoding. Released under the MIT license on Hugging Face with a 32K-token per-document context limit (up to 512 texts and 120,000 tokens per API request), it remains actively served on the Perplexity Embeddings API for existing text retrieval workloads while Perplexity plans to phase out v1 embedding models during 2027 in favor of multimodal v2 models."
+  },
+  "docsUrl": "https://docs.perplexity.ai/docs/embeddings/contextualized-embeddings.md",
+  "tags": [
+    "embedding",
+    "open-weights",
+    "v1"
+  ],
+  "sources": [
+    "source:perplexity/embeddings",
+    "source:perplexity/pricing",
+    "source:perplexity/hf-embed-v1-0.6b"
+  ],
+  "limits": {
+    "contextWindow": 32768
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:18b244e53fb8524d9c58ca9aab757fc58a3d10be35aea7c6ab67babfe562a695",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:18b244e53fb8524d9c58ca9aab757fc58a3d10be35aea7c6ab67babfe562a695",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

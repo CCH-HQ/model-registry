@@ -1,0 +1,83 @@
+{
+  "name": "Perplexity Sonar (Agent API)",
+  "family": "family:perplexity/perplexity-llm",
+  "publisher": "org:perplexity/perplexity",
+  "revision": "1",
+  "tasks": [
+    "text-generation",
+    "search"
+  ],
+  "positioning": [
+    "workhorse"
+  ],
+  "stage": "ga",
+  "release": {
+    "dateStatus": "pending",
+    "source": "source:perplexity/agent-models",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ]
+  },
+  "features": {
+    "function_calling": true,
+    "stream": true,
+    "prompt_caching": true,
+    "web_search": true
+  },
+  "description": {
+    "zh-CN": "Perplexity Sonar（Agent API 标识 perplexity/sonar）是 Perplexity 在 Agent API 上提供的第一方闭源对话与搜索协同模型，承接已于 2026 年 9 月停止支持的传统 Sonar Chat Completions 端点。与早期默认捆绑联网检索的独立接口不同，perplexity/sonar 采用显式工具组合设计，开发者按需挂载 web_search 或 fetch_url 启用实时搜索，支持提示缓存与流式输出。",
+    "en": "Perplexity Sonar (invoked as perplexity/sonar) is Perplexity's closed-weight first-party language model hosted on the Perplexity Agent API, continuing the Sonar product lineage after legacy Sonar Chat Completions endpoints ended support in September 2026. Rather than bundling mandatory web search into a standalone chat endpoint, perplexity/sonar composes explicitly with Agent API server tools such as web_search and fetch_url when live retrieval is required, supporting streaming generation, function calling, and cached input token reads."
+  },
+  "docsUrl": "https://docs.perplexity.ai/docs/agent-api/models.md",
+  "tags": [
+    "sonar",
+    "agent-api",
+    "search"
+  ],
+  "sources": [
+    "source:perplexity/agent-models",
+    "source:perplexity/migrate-sonar",
+    "source:perplexity/pricing"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:dbadda7f6f51468e8b7d22b5eb7106373c760b79be4cfb193551d1a986c8d5c8",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:dbadda7f6f51468e8b7d22b5eb7106373c760b79be4cfb193551d1a986c8d5c8",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "Firecrawl Interact Browser Sandbox",
+  "owner": "org:firecrawl/firecrawl",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Firecrawl Interact 是 Firecrawl 提供的托管交互式云端浏览器沙箱资源，通过 POST /v2/interact 允许智能体与开发者在真实浏览器会话中执行点击、填表、登录鉴权与复杂动态页面操作，支持纯 Playwright 代码控制或自然语言提示驱动两种交互模式。该资源按浏览器会话分钟数计量积分并设一分钟最低计费时长，代码模式与提示驱动模式对应不同每分钟积分消耗，并可选叠加零数据保留附加费率。",
+    "en": "Firecrawl Interact is Firecrawl's managed interactive cloud browser sandbox resource on POST /v2/interact, letting agents and developers execute Playwright code or natural-language prompts for multi-step clicking, form filling, authentication, and dynamic page interaction. Billed per browser minute with a one-minute minimum regardless of task outcome, sessions consume two credits per minute for code-only Playwright runs, seven credits per minute when using prompts, and an additional two credits per minute when Zero Data Retention is enabled."
+  },
+  "meter": "browser_minute",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:firecrawl/firecrawl-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:firecrawl/billing",
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "code_interpreter": {
+          "price": "0.004",
+          "unit": "per_minute",
+          "note": "Code-only Playwright session = 2 credits/browser minute ($0.004/min PAYG, 1-min min); +2 cr/min for ZDR."
+        }
+      },
+      "rules": {
+        "prompt-mode": {
+          "kind": "service_tier",
+          "tier": "prompt",
+          "effect": "absolute_replace",
+          "affects": [
+            "code_interpreter"
+          ],
+          "charges": {
+            "code_interpreter": "0.014"
+          },
+          "source": "source:firecrawl/billing",
+          "note": "Prompt-driven Interact session = 7 credits/browser minute ($0.014/min PAYG; 9 credits/min with ZDR)."
+        }
+      },
+      "notes": "1-minute minimum billing per session. ZDR adds +2 credits/browser minute (4 cr/min code-only, 9 cr/min prompt)."
+    }
+  },
+  "sources": [
+    "source:firecrawl/billing",
+    "source:firecrawl/interact"
+  ]
+}

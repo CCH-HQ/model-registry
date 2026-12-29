@@ -1,0 +1,35 @@
+{
+  "name": "Exa Websets",
+  "owner": "org:exa/exa",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Exa Websets 是 Exa 面向大规模结构化实体发现与字段丰富打造的异步数据集构建资源，允许用户通过自然语言条件筛选符合全部准则的企业、人物或论文列表，并自动补全自定义丰富列与联系方式。新用户默认采用与 Search API 共享余额的用量计费模式，由 Agent Compute Unit 计算量、内部网页检索次数以及命中的邮箱或电话联系信息附加费共同构成，取代早期按匹配条数计费的旧套餐。",
+    "en": "Exa Websets is Exa's asynchronous dataset discovery and enrichment resource that identifies entities such as companies, professionals, or research publications matching multi-criteria natural-language filters and automatically populates structured enrichment columns. New teams run automatically on usage-based billing drawn from shared Exa team credits rather than legacy per-match subscriptions, combining fractional Agent Compute Units, underlying web searches, and per-contact email or phone enrichment surcharges for outbound research, recruiting, and market mapping."
+  },
+  "meter": "agent_compute_unit_and_search",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:exa/exa-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:exa/websets-pricing",
+      "unit": "per_credit",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "0.10",
+          "unit": "per_credit",
+          "note": "$0.10 per Agent Compute Unit (ACU) + $5.00 / 1,000 searches ($0.005/search) + $0.02/email + $0.07/phone contact enrichment."
+        }
+      },
+      "notes": "Usage-based V2 pricing replaces legacy per-match Starter ($0.061/match) and Pro ($0.045/match) subscriptions for new accounts."
+    }
+  },
+  "sources": [
+    "source:exa/websets-pricing",
+    "source:exa/pricing-docs"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Tavily Web Crawl",
+  "owner": "org:tavily/tavily",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Tavily Web Crawl 是 Tavily 提供的图遍历式多页网站抓取资源，通过 POST /crawl 接口并行发现站点页面并同步提取各页结构化正文，支持最大深度、页面广度限制、路径正则规则与自然语言定向指引。其计费直接由站点测绘积分与成功页面提取积分两项相加构成，并随是否启用指令引导与高级提取深度对应叠加，适用于全站技术文档同步、企业知识库构建与持续信息采集。",
+    "en": "Tavily Web Crawl is a graph-based multi-page website crawling resource on POST /crawl that combines automated link discovery with parallel content extraction across configurable depth, breadth, path filter, and natural-language instruction controls. Total consumption equals the sum of mapping credits (per 10 pages) and extraction credits (per 5 successfully extracted pages) across basic or advanced depth settings, making it suited for documentation indexing, enterprise RAG pipelines, and recurring site ingestion."
+  },
+  "meter": "crawl_mapping_and_extraction_credits",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:tavily/tavily-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:tavily/credits",
+      "unit": "per_credit",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "0.008",
+          "unit": "per_credit",
+          "note": "Total crawl credits = Mapping credits (1-2 cr / 10 pages) + Extraction credits (1-2 cr / 5 successful pages) at $0.008/credit PAYG."
+        }
+      },
+      "notes": "Example: 10 pages basic crawl without instructions = 1 mapping + 2 extraction = 3 credits ($0.024 PAYG); advanced extraction = 1 + 4 = 5 credits ($0.040 PAYG)."
+    }
+  },
+  "sources": [
+    "source:tavily/credits",
+    "source:tavily/crawl"
+  ]
+}
