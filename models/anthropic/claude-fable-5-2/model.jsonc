@@ -1,0 +1,190 @@
+{
+  "name": "Claude Fable 5.2",
+  "family": "family:anthropic/claude-fable",
+  "publisher": "org:anthropic/anthropic",
+  "revision": "r1",
+  "tasks": [
+    "text-generation",
+    "code",
+    "reasoning",
+    "image-understanding",
+    "decision"
+  ],
+  "positioning": [
+    "frontier",
+    "flagship",
+    "reasoning"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-11-09",
+    "dateStatus": "confirmed",
+    "source": "source:anthropic/news-claude-fable-5-2-mythos-5-2",
+    "sourceKind": "official_blog"
+  },
+  "inherits": {
+    "from": "model:anthropic/claude-fable-5-1",
+    "revision": "r1"
+  },
+  "architecture": {
+    "openWeights": false,
+    "modelCardUrl": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+    "knowledgeCutoff": "2026-06"
+  },
+  "limits": {
+    "contextWindow": {
+      "raw": "1M",
+      "exact": 1000000,
+      "unit": "tokens"
+    },
+    "maxOutputTokens": 128000,
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "document"
+    ],
+    "output": [
+      "text",
+      "tool-call",
+      "computer-action",
+      "structured-data"
+    ],
+    "inputFormats": [
+      "pdf",
+      "png",
+      "jpeg",
+      "webp"
+    ],
+    "outputFormats": [
+      "json",
+      "markdown"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "pdf": "native"
+    }
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": false,
+    "thinkingIncludedInOutput": true,
+    "defaultEffort": "high",
+    "effortLevels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ]
+  },
+  "features": {
+    "function_calling": true,
+    "parallel_function_calling": true,
+    "prompt_caching": true,
+    "extended_thinking": false,
+    "adaptive_thinking": true,
+    "interleaved_thinking": true,
+    "structured_output": true,
+    "strict_tools": true,
+    "stream": true,
+    "vision": true,
+    "pdf_input": true,
+    "computer_use": true,
+    "batch_api": true,
+    "web_search": true,
+    "code_execution": true,
+    "tool_search": true,
+    "assistant_prefill": false,
+    "fast_mode": true
+  },
+  "parameters": {
+    "output_config.effort": {
+      "behavior": "effective",
+      "defaultValue": "high",
+      "note": "Supported effort levels: low, medium, high, xhigh, max."
+    },
+    "inference_geo": {
+      "behavior": "effective",
+      "defaultValue": "global",
+      "note": "Supports 'global' and 'us' (US-only processing billed at 1.1x on Claude 4.6+)."
+    },
+    "assistant_prefill": {
+      "behavior": "rejected",
+      "note": "Final assistant message prefill is rejected on Claude 4.6+ and Mythos Preview."
+    }
+  },
+  "description": {
+    "zh-CN": "Claude Fable 5.2 是 Anthropic 推出的 Fable 子系列前沿旗舰多模态推理模型，承接 Claude Fable 5.1 并针对长程软件工程、硬件设计、视觉图表识别与复杂智能体检索进行了代际增强。模型配备 1M token 上下文与 128K 输出上限，支持文本、图像和 PDF 输入、始终开启的自适应思考与五档努力调节，同时在该代为 Claude API 新增快速推理模式选项，并支持计算机操控、严格工具调用及多步骤交错思考。",
+    "en": "Claude Fable 5.2 is Anthropic's frontier flagship multimodal reasoning model succeeding Claude Fable 5.1, advancing capabilities across long-horizon software engineering, hardware design, visual chart interpretation, and agentic research. Equipped with a 1M-token context window, 128K max output, text, image, and PDF inputs, and always-on adaptive thinking across five effort tiers, this generation introduces Fast Mode on the Claude API alongside computer use, strict tool calling, interleaved thinking, and improved token efficiency at moderate effort."
+  },
+  "docsUrl": "https://platform.claude.com/docs/en/models/fable-5-2/overview",
+  "tags": [
+    "tokenizer-v2-4.7-plus"
+  ],
+  "sources": [
+    "source:anthropic/news-claude-fable-5-2-mythos-5-2",
+    "source:anthropic/models-overview",
+    "source:anthropic/thinking",
+    "source:anthropic/structured-outputs",
+    "source:anthropic/fast-mode",
+    "source:anthropic/effort"
+  ],
+  "evidence": {
+    "/release": "source:anthropic/news-claude-fable-5-2-mythos-5-2",
+    "/limits": "source:anthropic/models-overview",
+    "/features": "source:anthropic/models-overview",
+    "/features/assistant_prefill": "source:anthropic/thinking-config",
+    "/features/strict_tools": "source:anthropic/structured-outputs",
+    "/features/fast_mode": "source:anthropic/fast-mode"
+  },
+  "notes": "Uses Anthropic's newer tokenizer (~30% more tokens for the same text compared to Claude Sonnet 4.6 and earlier).",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/positioning",
+        "/limits/contextWindow",
+        "/limits/maxOutputTokens",
+        "/reasoning",
+        "/features",
+        "/inherits",
+        "/architecture/knowledgeCutoff"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:9df7213af0c368caa660df0fbb012b0e15d86c63555ee75c3e2f3fa7517db365",
+      "reviewedAt": "2026-12-29",
+      "omittedChecklistItems": [
+        {
+          "item": "specs_and_capabilities",
+          "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+        }
+      ]
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/positioning",
+        "/limits/contextWindow",
+        "/limits/maxOutputTokens",
+        "/reasoning",
+        "/features",
+        "/inherits",
+        "/architecture/knowledgeCutoff"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:9df7213af0c368caa660df0fbb012b0e15d86c63555ee75c3e2f3fa7517db365",
+      "reviewedAt": "2026-12-29",
+      "omittedChecklistItems": [
+        {
+          "item": "specs_and_capabilities",
+          "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+        }
+      ]
+    }
+  }
+}

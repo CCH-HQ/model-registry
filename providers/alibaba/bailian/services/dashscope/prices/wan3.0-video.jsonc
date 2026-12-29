@@ -1,0 +1,56 @@
+{
+  "offer": "wan3.0-video-per-second",
+  "service": "service:alibaba/bailian/dashscope",
+  "target": "model:alibaba/wan3.0-video",
+  "seller": "org:alibaba/alibaba-cloud",
+  "billingEntity": "org:alibaba/alibaba-cloud",
+  "callIds": [
+    "wan3.0-video",
+    "wan3.0-video-prime"
+  ],
+  "accessRegion": "cn-beijing",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "observedOn": "2026-12-29",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:alibaba/pricing-zh",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "rateTables": {
+        "standard_480p": {
+          "video_output": "0.3"
+        },
+        "standard_720p": {
+          "video_output": "0.6"
+        },
+        "standard_1080p": {
+          "video_output": "1.2"
+        },
+        "prime_480p": {
+          "video_output": "0.45"
+        },
+        "prime_720p": {
+          "video_output": "0.9"
+        },
+        "prime_1080p": {
+          "video_output": "1.8"
+        }
+      },
+      "rules": {
+        "prime_tier": {
+          "kind": "service_tier",
+          "tier": "prime",
+          "effect": "select_table",
+          "affects": [
+            "video_output"
+          ],
+          "rateTable": "prime_720p",
+          "note": "wan3.0-video-prime bills 0.45 / 0.9 / 1.8 CNY per generated video second for 480P / 720P / 1080P respectively."
+        }
+      }
+    }
+  }
+}

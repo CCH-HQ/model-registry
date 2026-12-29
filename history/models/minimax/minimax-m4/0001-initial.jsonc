@@ -1,0 +1,216 @@
+{
+  "changeId": "minimax-m4-0001",
+  "subject": "model:minimax/minimax-m4",
+  "subjectPath": "models/minimax/minimax-m4/model.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-12-03"
+  },
+  "recordedAt": "2026-12-29T15:55:00Z",
+  "actor": {
+    "id": "agent:data-cn-tier1",
+    "role": "trusted_agent",
+    "identity": "data-cn-tier1@cch-hq.org"
+  },
+  "reason": "Initial verified registry curation of MiniMax-M4.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/MiniMaxAI",
+        "parameters": {
+          "total": {
+            "raw": "2.74T"
+          },
+          "activePerToken": {
+            "raw": "66B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "MiniMax-M4 是稀宇科技推出的第四代旗舰开源混合专家多模态大模型，承接 MiniMax-M3 演进路线并采用 2.74 万亿总参数、单 token 激活 660 亿参数的稀疏架构，具备 1M token 上下文窗口与最高 256K 输出长度（默认上限 128K）。该模型原生支持文本、图像与视频联合理解及自适应常开思考，提供常规版、Highspeed 加速版以及美国零数据留存托管节点，适用于全栈编码、长程智能体协作与多模态复杂推理。",
+        "en": "MiniMax-M4 is MiniMax's fourth-generation flagship open-weight Mixture-of-Experts multimodal model, succeeding MiniMax-M3 with 2.74T total parameters, 66B active parameters per token, a 1M-token context window, and up to 256K output tokens (128K default). It natively processes text, images, and video with always-on adaptive thinking, prompt caching, and parallel tool invocation. Served in standard, Highspeed, and US Zero Data Retention hosting tiers, it targets full-stack software engineering, long-horizon agent workflows, and multimodal synthesis."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/release/date",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-29.1",
+          "factFingerprint": "sha256:b87ca728568901ec20cbaf4d99ab7d3defcfbfa369ee4b5d8d30dc394b43c698",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/release/date",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-29.1",
+          "factFingerprint": "sha256:b87ca728568901ec20cbaf4d99ab7d3defcfbfa369ee4b5d8d30dc394b43c698",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://platform.minimax.cn/docs/guides/text-models-matrix"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:minimax/minimax-text"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "stream": true,
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "structured_output": true,
+        "json_schema": true,
+        "vision": true,
+        "video_input": true,
+        "reasoning": true,
+        "adaptive_thinking": true,
+        "interleaved_thinking": true,
+        "fast_mode": true,
+        "context_caching_implicit": true,
+        "open_weights": true,
+        "web_search": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": {
+          "raw": "1M",
+          "exact": 1000000,
+          "unit": "tokens"
+        },
+        "maxOutputTokens": 262144,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text",
+          "tool-call"
+        ],
+        "ingestionPaths": {
+          "image": "native",
+          "video": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "MiniMax-M4"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:minimax/minimax"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": false,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-03",
+        "dateStatus": "confirmed",
+        "source": "source:minimax/release-notes-en",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-29.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:minimax/models-matrix-zh",
+        "source:minimax/release-notes-en",
+        "source:minimax/pricing-zh",
+        "source:minimax/pricing-en"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "code",
+        "image-understanding",
+        "video-understanding"
+      ]
+    }
+  ],
+  "sources": [
+    "source:minimax/models-matrix-zh",
+    "source:minimax/release-notes-en",
+    "source:minimax/pricing-zh",
+    "source:minimax/pricing-en"
+  ]
+}

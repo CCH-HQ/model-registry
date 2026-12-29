@@ -1,0 +1,132 @@
+{
+  "offer": "deepseek-v4-pro-standard",
+  "service": "service:deepseek/api/platform",
+  "target": "model:deepseek/deepseek-v4-pro",
+  "seller": "org:deepseek/deepseek",
+  "billingEntity": "org:deepseek/deepseek",
+  "callIds": [
+    "deepseek-v4-pro"
+  ],
+  "accessRegion": "global",
+  "processingScope": "cn",
+  "serviceMode": "realtime",
+  "taxBehavior": "unknown",
+  "observedOn": "2026-12-29",
+  "term": {
+    "kind": "effective",
+    "effectiveFrom": "2026-08-17T00:00:00+08:00",
+    "observedOn": "2026-12-29",
+    "checkedAt": "2026-12-29"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:deepseek/pricing-zh",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "peak": {
+        "cache_read": "0.3",
+        "input": "9",
+        "output": "27"
+      },
+      "offPeak": {
+        "cache_read": "0.15",
+        "input": "4.5",
+        "output": "13.5"
+      },
+      "rules": {
+        "peak_offpeak": {
+          "kind": "schedule",
+          "timezone": "Asia/Shanghai",
+          "calendar": "calendar:cn/statutory-2026",
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "exclude": [
+            "statutoryHoliday"
+          ],
+          "makeupWorkdaysAsWorkdays": false,
+          "windows": [
+            {
+              "start": "09:00",
+              "end": "12:00",
+              "rate": "peak",
+              "label": "Morning peak (09:00-12:00 UTC+8)"
+            },
+            {
+              "start": "14:00",
+              "end": "18:00",
+              "rate": "peak",
+              "label": "Afternoon peak (14:00-18:00 UTC+8)"
+            }
+          ],
+          "defaultRate": "offPeak",
+          "timeBasis": "request_start",
+          "note": "Official peak hours apply Monday–Friday excluding Chinese statutory public holidays (09:00–12:00 & 14:00–18:00 Asia/Shanghai; UTC 01:00–04:00 & 06:00–10:00). Weekends, statutory holidays, and all other hours use off-peak rates (50% of peak).",
+          "source": "source:deepseek/pricing-zh"
+        }
+      }
+    },
+    "USD": {
+      "source": "source:deepseek/pricing-en",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "peak": {
+        "cache_read": "0.044",
+        "input": "1.32",
+        "output": "3.96"
+      },
+      "offPeak": {
+        "cache_read": "0.022",
+        "input": "0.66",
+        "output": "1.98"
+      },
+      "rules": {
+        "peak_offpeak": {
+          "kind": "schedule",
+          "timezone": "Asia/Shanghai",
+          "calendar": "calendar:cn/statutory-2026",
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "exclude": [
+            "statutoryHoliday"
+          ],
+          "makeupWorkdaysAsWorkdays": false,
+          "windows": [
+            {
+              "start": "09:00",
+              "end": "12:00",
+              "rate": "peak",
+              "label": "Morning peak (09:00-12:00 UTC+8)"
+            },
+            {
+              "start": "14:00",
+              "end": "18:00",
+              "rate": "peak",
+              "label": "Afternoon peak (14:00-18:00 UTC+8)"
+            }
+          ],
+          "defaultRate": "offPeak",
+          "timeBasis": "request_start",
+          "note": "Official peak hours apply Monday–Friday excluding Chinese statutory public holidays (09:00–12:00 & 14:00–18:00 Asia/Shanghai; UTC 01:00–04:00 & 06:00–10:00). Weekends, statutory holidays, and all other hours use off-peak rates (50% of peak).",
+          "source": "source:deepseek/pricing-en"
+        }
+      }
+    }
+  },
+  "resourceRefs": [
+    "resource:deepseek/web-search",
+    "resource:deepseek/web-fetch"
+  ],
+  "notes": "Native dual-currency CNY and USD tariffs for DeepSeek-V4-Pro with statutory China holiday peak/off-peak schedule."
+}

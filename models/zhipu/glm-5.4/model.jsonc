@@ -1,0 +1,116 @@
+{
+  "name": "GLM-5.4",
+  "family": "family:zhipu/glm",
+  "publisher": "org:zhipu/zhipu",
+  "release": {
+    "date": "2026-12-02",
+    "dateStatus": "confirmed",
+    "source": "source:zhipu/glm-5-4-doc",
+    "sourceKind": "api_docs"
+  },
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "code",
+    "image-understanding",
+    "video-understanding"
+  ],
+  "positioning": [
+    "flagship"
+  ],
+  "stage": "ga",
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/zai-org"
+  },
+  "limits": {
+    "contextWindow": {
+      "raw": "1M",
+      "exact": 1000000,
+      "unit": "tokens"
+    },
+    "maxOutputTokens": 131072,
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video",
+      "document"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "video": "native",
+      "document": "native"
+    }
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": false,
+    "thinkingIncludedInOutput": true
+  },
+  "features": {
+    "stream": true,
+    "function_calling": true,
+    "parallel_function_calling": true,
+    "structured_output": true,
+    "json_schema": true,
+    "vision": true,
+    "video_input": true,
+    "pdf_input": true,
+    "reasoning": true,
+    "interleaved_thinking": true,
+    "context_caching_implicit": true,
+    "open_weights": true,
+    "web_search": true
+  },
+  "docsUrl": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.4",
+  "sources": [
+    "source:zhipu/glm-5-4-doc",
+    "source:zhipu/pricing-zh",
+    "source:zhipu/pricing-en"
+  ],
+  "description": {
+    "zh-CN": "GLM-5.4 是智谱基于 Loop Transformer 架构推出的第五代旗舰原生多模态大模型，承接纯文本旗舰 GLM-5.3 的演进路线并扩展至文本、图像、视频与文件全模态原生理解，具备 1M token 上下文窗口与 128K 最大输出长度。模型默认启用深度思考与上下文缓存复用，支持并发工具调用、结构化输出与联网检索协作，并于后续开放模型权重，适用于复杂软件工程、长文档多模态分析与端到端自主智能体任务。",
+    "en": "GLM-5.4 is Zhipu AI's flagship native multimodal model built on a Loop Transformer architecture, extending the text-only GLM-5.3 lineage to unified text, image, video, and document comprehension across a 1M-token context window and 128K maximum output. It runs always-on chain-of-thought reasoning with context caching, parallel function calling, structured JSON outputs, and web search integration, alongside an open-weight release. It is designed for full-stack software engineering, multimodal long-document analysis, and autonomous agent workflows."
+  },
+  "revision": "2026-12-29.1",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2026-12-29.1",
+      "factFingerprint": "sha256:8c9cf5a2efea17d389e8b52100d3fbaf063b2a37aa4dd565ce5422e8ce246b8c",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2026-12-29.1",
+      "factFingerprint": "sha256:8c9cf5a2efea17d389e8b52100d3fbaf063b2a37aa4dd565ce5422e8ce246b8c",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

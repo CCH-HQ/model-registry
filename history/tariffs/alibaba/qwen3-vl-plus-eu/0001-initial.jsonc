@@ -1,0 +1,197 @@
+{
+  "changeId": "alibaba-qwen3-vl-plus-eu-0001",
+  "subject": "service:alibaba/bailian/dashscope#prices/qwen3-vl-plus-eu",
+  "subjectPath": "providers/alibaba/bailian/services/dashscope/prices/qwen3-vl-plus-eu.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T15:55:00Z",
+  "actor": {
+    "id": "agent:data-cn-tier1",
+    "role": "trusted_agent",
+    "identity": "data-cn-tier1@cch-hq.org"
+  },
+  "reason": "Initial verified EU (Frankfurt) processingScope whole_request tariff for Qwen3-VL-Plus.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "eu-central-1"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:alibaba/alibaba-cloud"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "qwen3-vl-plus"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/combinations",
+      "newValue": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch",
+            "context_cache"
+          ],
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:alibaba/pricing-zh",
+          "note": "Official Bailian pricing rule: Batch API 50% discount and Context Caching cannot be combined on the same request."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Separate EU processingScope tariff per Spec §6.3; Frankfurt data-residency processing carries distinct whole-request band rates from China/Global scope."
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "qwen3-vl-plus-eu"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "eu"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "CNY": {
+          "source": "source:alibaba/pricing-zh",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "rules": {
+            "volume": {
+              "kind": "volume",
+              "mode": "whole_request",
+              "basis": "input_tokens",
+              "affects": [
+                "input",
+                "output"
+              ],
+              "unit": "per_M_tokens",
+              "bands": {
+                "0_to_32k": {
+                  "gt": 0,
+                  "lte": 32000,
+                  "input": "1.499",
+                  "output": "11.991"
+                },
+                "32k_to_128k": {
+                  "gt": 32000,
+                  "lte": 128000,
+                  "input": "2.248",
+                  "output": "17.986"
+                },
+                "128k_to_256k": {
+                  "gt": 128000,
+                  "lte": 256000,
+                  "input": "4.497",
+                  "output": "35.972"
+                }
+              },
+              "note": "EU (Frankfurt / eu-central-1) processing scope rates published in Bailian official CNY pricing table."
+            },
+            "batch": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "output"
+              ],
+              "multiplier": "0.5",
+              "note": "Model Studio Batch API bills input and output tokens at 50% of real-time list price.",
+              "source": "source:alibaba/pricing-zh"
+            },
+            "context_cache": {
+              "kind": "service_tier",
+              "tier": "context_cache",
+              "effect": "multiplier",
+              "affects": [
+                "cache_read",
+                "cache_write"
+              ],
+              "multiplier": "0.1",
+              "note": "Context caching bills cache_read hits at 10% of input token price; explicit cache creation bills cache_write at 125% of input token price.",
+              "source": "source:alibaba/pricing-zh"
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "batch",
+                "context_cache"
+              ],
+              "charges": [
+                "input",
+                "output"
+              ],
+              "source": "source:alibaba/pricing-zh",
+              "note": "Official Bailian pricing rule: Batch API 50% discount and Context Caching cannot be combined on the same request."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:alibaba/alibaba-cloud"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:alibaba/bailian/dashscope"
+    },
+    {
+      "op": "add",
+      "path": "/serviceMode",
+      "newValue": "realtime"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:alibaba/qwen3-vl-plus"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "unknown"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ],
+  "sources": [
+    "source:alibaba/pricing-zh"
+  ]
+}

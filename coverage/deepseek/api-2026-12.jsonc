@@ -1,0 +1,98 @@
+{
+  "lab": "org:deepseek/deepseek",
+  "group": "cn_frontier",
+  "baselineDate": "2026-12-29",
+  "scope": {
+    "includeRetired": false,
+    "includeOpenWeightsOnly": true,
+    "includePreview": true,
+    "regions": [
+      "cn",
+      "global"
+    ],
+    "notes": "Covers all active commercial API chat/reasoning models plus major open-weight models (DeepSeek-V3.2, DeepSeek-R1) and standalone API resources."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "kind": "pricing_page",
+      "label": "DeepSeek API 价格与模型详情 (CNY)",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "kind": "pricing_page",
+      "label": "DeepSeek API Models & Pricing (USD)",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "DeepSeek-V4.1-Flash-1214",
+      "callId": "deepseek-flash",
+      "modelRef": "model:deepseek/deepseek-v4.1-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "DeepSeek-V4-Flash (legacy alias)",
+      "callId": "deepseek-v4-flash",
+      "modelRef": "model:deepseek/deepseek-v4.1-flash",
+      "status": "alias_of_covered",
+      "reason": "Routed to DeepSeek-V4.1-Flash-1214 at deepseek-flash pricing."
+    },
+    {
+      "officialName": "DeepSeek-V4-Flash-Vision-Exp (legacy alias)",
+      "callId": "deepseek-v4-flash-vision-exp",
+      "modelRef": "model:deepseek/deepseek-v4.1-flash",
+      "status": "alias_of_covered",
+      "reason": "Routed to DeepSeek-V4.1-Flash-1214 at deepseek-flash pricing."
+    },
+    {
+      "officialName": "DeepSeek-V4-Pro-0813",
+      "callId": "deepseek-v4-pro",
+      "modelRef": "model:deepseek/deepseek-v4-pro",
+      "status": "covered"
+    },
+    {
+      "officialName": "DeepSeek-V3.2",
+      "modelRef": "model:deepseek/deepseek-v3.2",
+      "status": "covered",
+      "reason": "Open-weights release preserved for lineage and third-party hosting bindings."
+    },
+    {
+      "officialName": "DeepSeek-R1",
+      "modelRef": "model:deepseek/deepseek-r1",
+      "status": "covered",
+      "reason": "Open-weights reasoning release (including 0528 snapshot)."
+    },
+    {
+      "officialName": "DeepSeek Standalone TTS API",
+      "status": "pending",
+      "reason": "Standalone speech synthesis utility (CNY 3 / 1.5 promo per 10k chars); queued for audio expansion."
+    },
+    {
+      "officialName": "DeepSeek Standalone ASR API",
+      "status": "pending",
+      "reason": "Standalone speech recognition utility (CNY 0.78 / 0.39 promo per hour); queued for audio expansion."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "deepseek-flash (CNY + USD peak/off-peak)",
+      "serviceRef": "service:deepseek/api/platform",
+      "tariffOffer": "deepseek-flash-standard",
+      "status": "covered"
+    },
+    {
+      "unit": "deepseek-v4-pro (CNY + USD peak/off-peak)",
+      "serviceRef": "service:deepseek/api/platform",
+      "tariffOffer": "deepseek-v4-pro-standard",
+      "status": "covered"
+    },
+    {
+      "unit": "Standalone Search / Fetch / File Parse APIs",
+      "serviceRef": "service:deepseek/api/platform",
+      "status": "covered"
+    }
+  ]
+}

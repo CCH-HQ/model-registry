@@ -1,0 +1,44 @@
+{
+  "offer": "bedrock-nova-premier-us-east-1",
+  "service": "service:amazon/bedrock/nova-first-party",
+  "target": "model:amazon/nova-premier",
+  "seller": "org:amazon/aws",
+  "billingEntity": "org:amazon/aws",
+  "callIds": [
+    "amazon.nova-premier-v1:0"
+  ],
+  "accessRegion": "us-east-1",
+  "observedOn": "2026-12-29",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:amazon/bedrock-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2.50",
+        "output": "12.50"
+      },
+      "rules": {
+        "batch_mode": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:amazon/bedrock-pricing",
+          "note": "Amazon Bedrock Batch inference provides 50% discount off standard on-demand token rates."
+        }
+      }
+    }
+  }
+}

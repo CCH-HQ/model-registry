@@ -1,0 +1,243 @@
+{
+  "changeId": "xai-grok-4.5-2026-12-29-001",
+  "subject": "model:xai/grok-4.5",
+  "subjectPath": "models/xai/grok-4.5/model.jsonc",
+  "revision": "2026-07-16",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T16:00:00Z",
+  "actor": {
+    "id": "us-xai",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial web-verified registry record for Grok 4.5 based on live SpaceXSI / xAI developer documentation.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Grok 4.5 是 xAI（SpaceX Super Intelligence）在 Grok 家族中于 2026 年 7 月发布的闭源推理语言模型，承接 Grok 4.3 演进并兼作 Grok Build 滚动别名路由目标，定位于代码开发、多步骤智能体与复杂知识处理。模型提供 500,000 Token 上下文及文本、图像多模态理解，支持四档可调推理强度（默认 high）、自动前缀缓存、函数调用、结构化输出、服务端工具、Batch API 与优先处理调度，面向工程与分析类商业 API 负载。",
+        "en": "Grok 4.5 is a closed-weight reasoning language model in the Grok family from xAI (SpaceX Super Intelligence), introduced in July 2026 following Grok 4.3 for coding, agentic automation, and analytical knowledge work, and also serving as the target for the Grok Build rolling alias. It features a 500,000-token context window with native text and image understanding, configurable low, medium, high (default), and xhigh reasoning effort levels, automatic prefix prompt caching, parallel tool calling, strict structured outputs, server-side search and code execution tools, Batch API support, and priority scheduling via first-party commercial APIs."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/release/date",
+            "/limits/contextWindow",
+            "/modalities/input",
+            "/modalities/output",
+            "/reasoning/effortLevels",
+            "/reasoning/defaultEffort",
+            "/features"
+          ],
+          "revision": "2026-12-29",
+          "factFingerprint": "sha256:d08c5c6d40a66b6d59b5ddb5999af6be467860f85bdf2054e051c30d5177b5c2",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/release/date",
+            "/limits/contextWindow",
+            "/modalities/input",
+            "/modalities/output",
+            "/reasoning/effortLevels",
+            "/reasoning/defaultEffort",
+            "/features"
+          ],
+          "revision": "2026-12-29",
+          "factFingerprint": "sha256:d08c5c6d40a66b6d59b5ddb5999af6be467860f85bdf2054e051c30d5177b5c2",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.grok.com/developers/models/grok-4.5"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:xai/grok"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "prompt_caching": true,
+        "context_caching_implicit": true,
+        "structured_output": true,
+        "json_schema": true,
+        "stream": true,
+        "vision": true,
+        "web_search": true,
+        "code_execution": true,
+        "file_search": true,
+        "mcp_native": true,
+        "batch_api": true,
+        "reasoning": true,
+        "extended_thinking": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 500000,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "tool-call"
+        ],
+        "output": [
+          "text",
+          "tool-call",
+          "structured-data"
+        ],
+        "ingestionPaths": {
+          "image": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Grok 4.5"
+    },
+    {
+      "op": "add",
+      "path": "/parameters",
+      "newValue": {
+        "logprobs": {
+          "behavior": "ignored",
+          "note": "Silently ignored on grok-4.20 and newer models per SpaceXSI REST API documentation."
+        },
+        "presence_penalty": {
+          "behavior": "rejected",
+          "note": "Not supported by reasoning models per SpaceXSI REST API documentation."
+        },
+        "stop": {
+          "behavior": "rejected",
+          "note": "Not supported by reasoning models per SpaceXSI REST API documentation."
+        },
+        "reasoning_effort": {
+          "behavior": "effective",
+          "defaultValue": "high",
+          "note": "Supports low, medium, high (default), and xhigh effort levels."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "reasoning",
+        "workhorse"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:xai/xai"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": false,
+        "defaultEffort": "high",
+        "effortLevels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-07-16",
+        "dateStatus": "confirmed",
+        "source": "source:xai/news-grok-4-5",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-07-16"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:xai/docs-models",
+        "source:xai/news-grok-4-5",
+        "source:xai/docs-release-notes"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "reasoning",
+        "coding",
+        "agentic"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "code",
+        "reasoning",
+        "image-understanding",
+        "decision"
+      ]
+    }
+  ],
+  "sources": [
+    "source:xai/docs-models",
+    "source:xai/news-grok-4-5"
+  ]
+}

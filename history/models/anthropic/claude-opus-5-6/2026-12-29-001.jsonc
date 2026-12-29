@@ -1,0 +1,306 @@
+{
+  "changeId": "2026-12-29-001",
+  "subject": "model:anthropic/claude-opus-5-6",
+  "subjectPath": "models/anthropic/claude-opus-5-6/model.jsonc",
+  "revision": "r1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-12-21"
+  },
+  "recordedAt": "2026-12-29T16:00:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "agent:us-anthropic",
+    "role": "trusted_agent",
+    "identity": "us-anthropic"
+  },
+  "reason": "Initial web-verified curation of model:anthropic/claude-opus-5-6 from official Anthropic documentation.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false,
+        "modelCardUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+        "knowledgeCutoff": "2026-10"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Claude Opus 5.6 是 Anthropic 推出的 Opus 系列旗舰多模态推理模型，承接 Claude Opus 5.5 并将知识截止日期推进至 2026 年 10 月，与 Claude Sonnet 5.6 同步发布。该模型具备 1M token 上下文窗口与 128K 输出上限，支持文本、图像及 PDF 输入，全程启用自适应思考并默认采用 medium 努力档位，覆盖多步软件工程、科学推理、法律与医疗分析、视觉硬件推理及机器人仿真等高复杂度智能体场景。",
+        "en": "Claude Opus 5.6 is Anthropic's flagship multimodal reasoning model succeeding Claude Opus 5.5 and launching alongside Claude Sonnet 5.6 with an October 2026 knowledge cutoff. It provides a 1M-token context window, 128K max output tokens, text, image, and PDF understanding, and always-on adaptive thinking defaulting to medium effort across five configurable levels. Supporting strict tool calling, structured outputs, computer use, prompt caching, and US data residency, it advances complex agentic coding, scientific workflows, legal and clinical reasoning, and visual CAD tasks."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/positioning",
+            "/limits/contextWindow",
+            "/limits/maxOutputTokens",
+            "/reasoning",
+            "/features",
+            "/inherits",
+            "/architecture/knowledgeCutoff"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0f2fe91c444c1bfdfbe614e9aa91863fd4b8631746af85b9a59207995b432028",
+          "reviewedAt": "2026-12-29",
+          "omittedChecklistItems": [
+            {
+              "item": "specs_and_capabilities",
+              "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+            }
+          ]
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/positioning",
+            "/limits/contextWindow",
+            "/limits/maxOutputTokens",
+            "/reasoning",
+            "/features",
+            "/inherits",
+            "/architecture/knowledgeCutoff"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0f2fe91c444c1bfdfbe614e9aa91863fd4b8631746af85b9a59207995b432028",
+          "reviewedAt": "2026-12-29",
+          "omittedChecklistItems": [
+            {
+              "item": "specs_and_capabilities",
+              "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release": "source:anthropic/news-claude-opus-5-6-sonnet-5-6",
+        "/limits": "source:anthropic/models-overview",
+        "/features": "source:anthropic/models-overview",
+        "/features/assistant_prefill": "source:anthropic/thinking-config",
+        "/features/strict_tools": "source:anthropic/structured-outputs",
+        "/features/fast_mode": "source:anthropic/fast-mode"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:anthropic/claude-opus"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "prompt_caching": true,
+        "extended_thinking": false,
+        "adaptive_thinking": true,
+        "interleaved_thinking": true,
+        "structured_output": true,
+        "strict_tools": true,
+        "stream": true,
+        "vision": true,
+        "pdf_input": true,
+        "computer_use": true,
+        "batch_api": true,
+        "web_search": true,
+        "code_execution": true,
+        "tool_search": true,
+        "assistant_prefill": false,
+        "fast_mode": {
+          "state": "conditional",
+          "conditions": [
+            "Available on Claude Models on Google Cloud (Anthropic managed); not listed for Claude API"
+          ],
+          "source": "source:anthropic/fast-mode"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/inherits",
+      "newValue": {
+        "from": "model:anthropic/claude-opus-5-5",
+        "revision": "r1"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": {
+          "raw": "1M",
+          "exact": 1000000,
+          "unit": "tokens"
+        },
+        "maxOutputTokens": 128000,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "document"
+        ],
+        "output": [
+          "text",
+          "tool-call",
+          "computer-action",
+          "structured-data"
+        ],
+        "inputFormats": [
+          "pdf",
+          "png",
+          "jpeg",
+          "webp"
+        ],
+        "outputFormats": [
+          "json",
+          "markdown"
+        ],
+        "ingestionPaths": {
+          "image": "native",
+          "pdf": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Claude Opus 5.6"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Uses Anthropic's newer tokenizer (~30% more tokens for the same text compared to Claude Sonnet 4.6 and earlier)."
+    },
+    {
+      "op": "add",
+      "path": "/parameters",
+      "newValue": {
+        "output_config.effort": {
+          "behavior": "effective",
+          "defaultValue": "medium",
+          "note": "Supported effort levels: low, medium, high, xhigh, max."
+        },
+        "inference_geo": {
+          "behavior": "effective",
+          "defaultValue": "global",
+          "note": "Supports 'global' and 'us' (US-only processing billed at 1.1x on Claude 4.6+)."
+        },
+        "assistant_prefill": {
+          "behavior": "rejected",
+          "note": "Final assistant message prefill is rejected on Claude 4.6+ and Mythos Preview."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "reasoning"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:anthropic/anthropic"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": false,
+        "thinkingIncludedInOutput": true,
+        "defaultEffort": "medium",
+        "effortLevels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-21",
+        "dateStatus": "confirmed",
+        "source": "source:anthropic/news-claude-opus-5-6-sonnet-5-6",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "r1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:anthropic/news-claude-opus-5-6-sonnet-5-6",
+        "source:anthropic/models-overview",
+        "source:anthropic/thinking",
+        "source:anthropic/structured-outputs",
+        "source:anthropic/fast-mode",
+        "source:anthropic/effort"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "tokenizer-v2-4.7-plus"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "code",
+        "reasoning",
+        "image-understanding",
+        "decision"
+      ]
+    }
+  ],
+  "sources": [
+    "source:anthropic/news-claude-opus-5-6-sonnet-5-6",
+    "source:anthropic/models-overview"
+  ]
+}

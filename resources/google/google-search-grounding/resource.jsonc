@@ -1,0 +1,66 @@
+{
+  "name": "Grounding with Google Search",
+  "owner": "provider:google/gemini-api",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Grounding with Google Search 是 Google Gemini Developer API 提供的原生网络搜索接地工具，允许 Gemini 模型在推理过程中自主发起一条或多条 Google 搜索查询，并返回来源链接与可验证引用元数据以减少事实性幻觉。对于 Gemini 3 及 Gemini 4 系列模型，该工具按模型实际执行的每条非空搜索查询计费并共享月度免费额度；对于 Gemini 2.5 系列模型，则沿用按接地提示词次数计费并按日分配免费调用额度。",
+    "en": "Grounding with Google Search is a built-in web retrieval tool in the Google Gemini Developer API that lets Gemini models execute one or more live Google Search queries during generation and return verifiable source citations and grounding metadata. For Gemini 3 and Gemini 4 models, usage is metered per non-empty search query executed with a shared monthly free allowance and daily paid-tier quota, whereas Gemini 2.5 models retain per-grounded-prompt billing with a daily free request allowance."
+  },
+  "meter": "search_query",
+  "invocationModes": [
+    "tool_call",
+    "interactions_builtin_tool"
+  ],
+  "applicableModels": [
+    "model:google/gemini-4-carbon",
+    "model:google/gemini-4-neon",
+    "model:google/gemini-helium",
+    "model:google/gemini-4-hydrogen",
+    "model:google/gemini-3.1-pro",
+    "model:google/gemini-3.8-flash",
+    "model:google/gemini-3.6-flash",
+    "model:google/gemini-3.5-flash-lite",
+    "model:google/gemini-3.1-flash-lite",
+    "model:google/gemini-3-flash",
+    "model:google/gemini-2.5-flash-lite",
+    "model:google/gemini-nano-banana-3",
+    "model:google/gemini-3-pro-image",
+    "model:google/gemini-3.1-flash-image"
+  ],
+  "applicableServices": [
+    "service:google/gemini-api/generativelanguage"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:google/gemini-api-google-search",
+      "sources": [
+        "source:google/gemini-api-pricing"
+      ],
+      "unit": "per_k_search_units",
+      "charges": {
+        "web_search": {
+          "price": "14",
+          "unit": "per_k_search_units",
+          "meter": "search_query",
+          "freeAllowance": {
+            "quantity": 5000,
+            "unit": "search_queries",
+            "resetPeriod": "month",
+            "scope": "project"
+          },
+          "note": "Gemini 3 and Gemini 4 models: 5,000 free search queries/month shared across Gemini 3/4 models (default 1,500 RPD paid quota), then $14 per 1,000 search queries. Gemini 2.5 models are billed $35 per 1,000 grounded prompts with 1,500 RPD free (Paid Tier) or 500 RPD free (Free Tier)."
+        }
+      },
+      "rateTables": {
+        "gemini_2_5_per_prompt": {
+          "web_search": "35"
+        }
+      },
+      "notes": "Gemini 3/4: $14 per 1,000 search queries after 5,000 free/month. Gemini 2.5 (rateTable gemini_2_5_per_prompt): $35 per 1,000 grounded prompts after 1,500 RPD free (Paid) or 500 RPD free (Free Tier)."
+    }
+  },
+  "sources": [
+    "source:google/gemini-api-google-search",
+    "source:google/gemini-api-pricing"
+  ]
+}

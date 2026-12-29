@@ -1,0 +1,50 @@
+{
+  "name": "Zhipu BigModel / Z.AI Web Search Tool",
+  "owner": "org:zhipu/zhipu",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "智谱开放平台内置联网搜索工具，国内站区分 Search-Std（0.01 元/次）与 Search-Pro（0.03 元/次），国际站统一按 0.01 美元/次计费。",
+    "en": "Zhipu BigModel and Z.AI built-in web search tool billed per request across domestic Search-Std/Search-Pro and international tiers."
+  },
+  "meter": "per_request",
+  "invocationModes": [
+    "builtin_server_tool",
+    "standalone_api"
+  ],
+  "applicableModels": [
+    "model:zhipu/glm-5.4",
+    "model:zhipu/glm-5.3",
+    "model:zhipu/glm-5.3-flash"
+  ],
+  "applicableServices": [
+    "service:zhipu/bigmodel/api"
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:zhipu/pricing-zh",
+      "unit": "per_request",
+      "rateTables": {
+        "search_std": {
+          "web_search": "0.01"
+        },
+        "search_pro": {
+          "web_search": "0.03"
+        }
+      },
+      "charges": {
+        "web_search": "0.01"
+      }
+    },
+    "USD": {
+      "source": "source:zhipu/pricing-en",
+      "unit": "per_request",
+      "charges": {
+        "web_search": "0.01"
+      }
+    }
+  },
+  "sources": [
+    "source:zhipu/pricing-zh",
+    "source:zhipu/pricing-en"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "name": "Kimi Web Search Tool",
+  "owner": "org:moonshot/moonshot",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Kimi 开放平台内置联网搜索工具，区分 Search Basic、Search Pro 以及 Responses API web_search 档位并按成功调用次数独立计费。",
+    "en": "Kimi Open Platform built-in web search tool billed per call across Search Basic, Search Pro, and Responses API web_search tiers."
+  },
+  "meter": "per_request",
+  "invocationModes": [
+    "builtin_server_tool",
+    "responses_tool"
+  ],
+  "applicableModels": [
+    "model:moonshot/kimi-k3.2-flash",
+    "model:moonshot/kimi-k3.1-pro",
+    "model:moonshot/kimi-k3"
+  ],
+  "applicableServices": [
+    "service:moonshot/kimi-platform/api"
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:moonshot/pricing-websearch-zh",
+      "unit": "per_request",
+      "rateTables": {
+        "search_basic": {
+          "web_search": "0.01"
+        },
+        "search_pro": {
+          "web_search": "0.015"
+        },
+        "responses_web_search": {
+          "web_search": "0.03"
+        }
+      },
+      "charges": {
+        "web_search": {
+          "price": "0.01",
+          "unit": "per_request",
+          "note": "Search Basic rate; Search Pro 0.015 CNY; Responses web_search 0.03 CNY."
+        }
+      }
+    },
+    "USD": {
+      "source": "source:moonshot/pricing-websearch-en",
+      "unit": "per_request",
+      "rateTables": {
+        "search_basic": {
+          "web_search": "0.002"
+        },
+        "search_pro": {
+          "web_search": "0.003"
+        },
+        "responses_web_search": {
+          "web_search": "0.005"
+        }
+      },
+      "charges": {
+        "web_search": {
+          "price": "0.002",
+          "unit": "per_request",
+          "note": "Search Basic rate; Search Pro 0.003 USD; Responses web_search 0.005 USD."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:moonshot/pricing-websearch-zh",
+    "source:moonshot/pricing-websearch-en"
+  ]
+}

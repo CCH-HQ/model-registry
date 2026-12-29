@@ -1,0 +1,73 @@
+{
+  "offer": "gemini-3.1-flash-image",
+  "service": "service:google/gemini-api/generativelanguage",
+  "target": "model:google/gemini-3.1-flash-image",
+  "seller": "org:google/deepmind",
+  "billingEntity": "org:google/deepmind",
+  "callIds": [
+    "gemini-3.1-flash-image"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "paid",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:google/gemini-api-pricing",
+      "unit": "per_M_tokens",
+      "charges": {
+        "input": {
+          "price": "0.50",
+          "unit": "per_M_tokens"
+        },
+        "output": {
+          "price": "3.00",
+          "unit": "per_M_tokens",
+          "note": "Text and thinking output."
+        },
+        "image_output": {
+          "price": "60.00",
+          "unit": "per_M_tokens",
+          "note": "Image output tokens ($0.045/0.5K, $0.067/1K, $0.101/2K, $0.151/4K)."
+        },
+        "batch_input": {
+          "price": "0.25",
+          "unit": "per_M_tokens"
+        },
+        "batch_output": {
+          "price": "1.50",
+          "unit": "per_M_tokens"
+        }
+      },
+      "rateTables": {
+        "per_image_equivalent_usd": {
+          "image_0_5k": "0.045",
+          "image_1k": "0.067",
+          "image_2k": "0.101",
+          "image_4k": "0.151"
+        }
+      },
+      "notes": "Per-image equivalents at $60/1M image output tokens: 0.5K (747 tokens) $0.045; 1K (1,120 tokens) $0.067; 2K (1,680 tokens) $0.101; 4K (2,520 tokens) $0.151.",
+      "rules": {
+        "batch_tier": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "image_output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:google/gemini-api-pricing"
+        }
+      }
+    }
+  },
+  "resourceRefs": [
+    "resource:google/google-search-grounding"
+  ]
+}

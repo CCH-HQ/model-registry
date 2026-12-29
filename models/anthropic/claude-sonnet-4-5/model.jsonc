@@ -1,0 +1,173 @@
+{
+  "name": "Claude Sonnet 4.5",
+  "family": "family:anthropic/claude-sonnet",
+  "publisher": "org:anthropic/anthropic",
+  "revision": "r1",
+  "tasks": [
+    "text-generation",
+    "code",
+    "reasoning",
+    "image-understanding",
+    "decision"
+  ],
+  "positioning": [
+    "workhorse",
+    "reasoning"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2025-09-29",
+    "dateStatus": "confirmed",
+    "source": "source:anthropic/news-claude-sonnet-4-5",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "openWeights": false,
+    "knowledgeCutoff": "2025-07"
+  },
+  "limits": {
+    "contextWindow": {
+      "raw": "200K",
+      "exact": 200000,
+      "unit": "tokens"
+    },
+    "maxOutputTokens": 64000,
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "document"
+    ],
+    "output": [
+      "text",
+      "tool-call",
+      "computer-action",
+      "structured-data"
+    ],
+    "inputFormats": [
+      "pdf",
+      "png",
+      "jpeg",
+      "webp"
+    ],
+    "outputFormats": [
+      "json",
+      "markdown"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "pdf": "native"
+    }
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true,
+    "thinkingIncludedInOutput": true
+  },
+  "features": {
+    "function_calling": true,
+    "parallel_function_calling": true,
+    "prompt_caching": true,
+    "extended_thinking": true,
+    "adaptive_thinking": false,
+    "interleaved_thinking": true,
+    "structured_output": true,
+    "strict_tools": true,
+    "stream": true,
+    "vision": true,
+    "pdf_input": true,
+    "computer_use": true,
+    "batch_api": true,
+    "web_search": true,
+    "code_execution": true,
+    "tool_search": true,
+    "assistant_prefill": true,
+    "fast_mode": false
+  },
+  "parameters": {
+    "output_config.effort": {
+      "behavior": "rejected",
+      "note": "Effort parameter is not supported on this model."
+    },
+    "inference_geo": {
+      "behavior": "rejected",
+      "note": "Specifying inference_geo='us' returns HTTP 400 on pre-4.6 models."
+    }
+  },
+  "description": {
+    "zh-CN": "Claude Sonnet 4.5 是 Anthropic 发布的 Claude 4.5 代主力均衡多模态模型，原通过日期快照 claude-sonnet-4-5-20250929 与别名 claude-sonnet-4-5 提供调用，后在 Claude API 完成退役周期。模型配备 200K token 上下文与 64K 输出上限，支持文本、图像与 PDF 输入、可扩展思考、交错思考、计算机操控及助手预填充，曾主打长时自主软件工程与智能体工具执行，官方迁移指引指向 Claude Sonnet 5.6。",
+    "en": "Claude Sonnet 4.5 is Anthropic's workhorse multimodal model of the Claude 4.5 generation, originally served via dated snapshot claude-sonnet-4-5-20250929 and rolling alias claude-sonnet-4-5 prior to its scheduled Claude API retirement. Featuring a 200K-token context window, 64K max output, text, image, and PDF inputs, extended and interleaved thinking, computer use, and assistant prefill, it focused on sustained agentic software engineering and tool orchestration, with official migration documentation directing workloads to Claude Sonnet 5.6."
+  },
+  "docsUrl": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+  "tags": [
+    "tokenizer-v1-pre-4.7"
+  ],
+  "sources": [
+    "source:anthropic/news-claude-sonnet-4-5",
+    "source:anthropic/models-overview",
+    "source:anthropic/thinking",
+    "source:anthropic/structured-outputs"
+  ],
+  "evidence": {
+    "/release": "source:anthropic/news-claude-sonnet-4-5",
+    "/limits": "source:anthropic/models-overview",
+    "/features": "source:anthropic/models-overview",
+    "/features/assistant_prefill": "source:anthropic/thinking-config",
+    "/features/strict_tools": "source:anthropic/structured-outputs"
+  },
+  "notes": "Uses Anthropic's pre-4.7 tokenizer.",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/positioning",
+        "/limits/contextWindow",
+        "/limits/maxOutputTokens",
+        "/reasoning",
+        "/features",
+        "/architecture/knowledgeCutoff"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:353524d989b31cb3462c1b7eaa1897bf579eef4e43eddb4abce2171dfa4e8f51",
+      "reviewedAt": "2026-12-29",
+      "omittedChecklistItems": [
+        {
+          "item": "specs_and_capabilities",
+          "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+        },
+        {
+          "item": "predecessor",
+          "reason": "Earliest Claude 4.5 Sonnet baseline included to document the recently retired 4.5 generation and migration chain."
+        }
+      ]
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/positioning",
+        "/limits/contextWindow",
+        "/limits/maxOutputTokens",
+        "/reasoning",
+        "/features",
+        "/architecture/knowledgeCutoff"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:353524d989b31cb3462c1b7eaa1897bf579eef4e43eddb4abce2171dfa4e8f51",
+      "reviewedAt": "2026-12-29",
+      "omittedChecklistItems": [
+        {
+          "item": "specs_and_capabilities",
+          "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+        },
+        {
+          "item": "predecessor",
+          "reason": "Earliest Claude 4.5 Sonnet baseline included to document the recently retired 4.5 generation and migration chain."
+        }
+      ]
+    }
+  }
+}

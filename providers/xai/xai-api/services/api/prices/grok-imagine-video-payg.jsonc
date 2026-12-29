@@ -1,0 +1,50 @@
+{
+  "service": "service:xai/xai-api/api",
+  "target": "model:xai/grok-imagine-video",
+  "seller": "org:xai/xai",
+  "billingEntity": "org:xai/xai",
+  "callIds": [
+    "grok-imagine-video"
+  ],
+  "offer": "grok-imagine-video-payg",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29",
+    "checkedAt": "2026-12-29"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:xai/docs-pricing",
+      "sources": [
+        "source:xai/docs-pricing",
+        "source:xai/docs-models",
+        "source:xai/docs-video-generation"
+      ],
+      "coverage": "complete",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.05",
+        "video_input": "0.01",
+        "image_input": {
+          "price": "0.002",
+          "unit": "per_image"
+        }
+      },
+      "rateTables": {
+        "output_by_resolution": {
+          "480p": "0.05",
+          "720p": "0.07"
+        }
+      },
+      "notes": "Billed per generated output second ($0.05/s at 480p, $0.07/s at 720p) plus $0.01/s for input video editing and $0.002 per input reference image. Batch API jobs use standard rates."
+    }
+  }
+}

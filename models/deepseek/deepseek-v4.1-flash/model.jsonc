@@ -1,0 +1,136 @@
+{
+  "name": "DeepSeek-V4.1-Flash",
+  "family": "family:deepseek/deepseek-flash",
+  "publisher": "org:deepseek/deepseek",
+  "release": {
+    "date": "2026-09-10",
+    "dateStatus": "confirmed",
+    "source": "source:deepseek/news-261214",
+    "sourceKind": "api_changelog"
+  },
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "code",
+    "image-understanding",
+    "ocr"
+  ],
+  "positioning": [
+    "fast"
+  ],
+  "stage": "ga",
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  },
+  "limits": {
+    "contextWindow": {
+      "raw": "1M",
+      "exact": 1000000,
+      "unit": "tokens"
+    },
+    "maxOutputTokens": {
+      "raw": "384K",
+      "exact": 384000,
+      "unit": "tokens"
+    },
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "document"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "document": "native"
+    }
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true,
+    "effortLevels": [
+      "low",
+      "high",
+      "max"
+    ],
+    "thinkingIncludedInOutput": true
+  },
+  "features": {
+    "stream": true,
+    "function_calling": true,
+    "parallel_function_calling": true,
+    "structured_output": true,
+    "json_schema": true,
+    "vision": true,
+    "pdf_input": true,
+    "reasoning": true,
+    "interleaved_thinking": true,
+    "computer_use": true,
+    "context_caching_implicit": true,
+    "assistant_prefill": true,
+    "open_weights": true,
+    "web_search": true
+  },
+  "parameters": {
+    "reasoning_effort": {
+      "behavior": "effective",
+      "note": "Supports low, high, and max in thinking mode."
+    }
+  },
+  "docsUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "tags": [
+    "multimodal",
+    "agent",
+    "cua",
+    "open-weights"
+  ],
+  "sources": [
+    "source:deepseek/pricing-zh",
+    "source:deepseek/pricing-en",
+    "source:deepseek/news-261214"
+  ],
+  "description": {
+    "zh-CN": "DeepSeek-V4.1-Flash 是深度求索推出的高速多模态混合专家模型，承接 V4 Flash 架构演进并支持 1M 上下文窗口与最高 384K 输出长度。该模型原生支持文本、图像及文档理解，可按需开启或关闭思维链推理并调节推理档位，同时提供并发工具调用、计算机操作代理（CUA）、JSON 结构化输出及前缀续写能力，面向高并发智能体协作、代码工程与多模态交互等实际生产任务；1214 版本由 NVIDIA GPU 与昇腾 950DT 联合训练并开放权重。",
+    "en": "DeepSeek-V4.1-Flash is DeepSeek's fast multimodal Mixture-of-Experts model, advancing the V4 Flash line with a 1M-token context window and up to 384K output tokens. It natively processes text, images, and documents while supporting toggleable chain-of-thought reasoning across configurable effort levels. Engineered for high-concurrency production workloads, it provides parallel function calling, Computer Use Agent (CUA) execution, structured JSON outputs, and assistant prefill alongside implicit context caching. Its 1214 snapshot was jointly trained across NVIDIA GPUs and Ascend 950DT accelerators and released with open weights for self-hosted deployment."
+  },
+  "revision": "2026-12-29.1",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2026-12-29.1",
+      "factFingerprint": "sha256:9ffe8ad818188cea937172a17b9781198b171e97aa472c2abc8a394e64d88dbe",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2026-12-29.1",
+      "factFingerprint": "sha256:9ffe8ad818188cea937172a17b9781198b171e97aa472c2abc8a394e64d88dbe",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

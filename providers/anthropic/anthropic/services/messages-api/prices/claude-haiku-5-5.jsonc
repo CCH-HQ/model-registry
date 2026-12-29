@@ -1,0 +1,175 @@
+{
+  "offer": "claude-haiku-5-5-standard",
+  "service": "service:anthropic/anthropic/messages-api",
+  "target": "model:anthropic/claude-haiku-5-5",
+  "seller": "org:anthropic/anthropic",
+  "billingEntity": "org:anthropic/anthropic",
+  "callIds": [
+    "claude-haiku-5-5"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global_or_us_opt_in",
+  "market": "global",
+  "serviceMode": "standard_and_batch",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:anthropic/pricing",
+      "sources": [
+        "source:anthropic/pricing",
+        "source:anthropic/prompt-caching",
+        "source:anthropic/batch-processing",
+        "source:anthropic/data-residency"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.1",
+        "output": "0.5",
+        "cache_write_5m": "0.125",
+        "cache_write_1h": "0.2",
+        "cache_read": "0.01",
+        "batch_input": "0.05",
+        "batch_output": "0.25"
+      },
+      "rules": {
+        "batch_api": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "when": {
+            "kind": "endpoint_matches",
+            "field": "endpoint",
+            "op": "eq",
+            "value": "/v1/messages/batches"
+          },
+          "source": "source:anthropic/batch-processing",
+          "note": "Message Batches API provides a 50% discount on input and output tokens; stackable with prompt caching and US data residency, incompatible with fast mode."
+        },
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "includesCacheRead": true,
+          "includesCacheWrite": true,
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_write_5m",
+            "cache_write_1h",
+            "cache_read",
+            "batch_input",
+            "batch_output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 100000,
+              "charges": {
+                "input": "0.1",
+                "output": "0.5",
+                "cache_write_5m": "0.125",
+                "cache_write_1h": "0.2",
+                "cache_read": "0.01",
+                "batch_input": "0.05",
+                "batch_output": "0.25"
+              }
+            },
+            "extended_context": {
+              "gt": 100000,
+              "charges": {
+                "input": "0.5",
+                "output": "2.5",
+                "cache_write_5m": "0.625",
+                "cache_write_1h": "1",
+                "cache_read": "0.05",
+                "batch_input": "0.25",
+                "batch_output": "1.25"
+              },
+              "note": "When total input tokens (including cache_read_input_tokens and cache_creation_input_tokens) exceed 100,000, the entire request is billed at extended_context rates."
+            }
+          },
+          "source": "source:anthropic/pricing"
+        },
+        "us_data_residency": {
+          "kind": "region_adjustment",
+          "region": "us",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "cache_write_5m",
+            "cache_write_1h",
+            "cache_read",
+            "batch_input",
+            "batch_output"
+          ],
+          "multiplier": "1.1",
+          "when": {
+            "kind": "processing_scope_matches",
+            "field": "inference_geo",
+            "op": "eq",
+            "value": "us"
+          },
+          "source": "source:anthropic/data-residency",
+          "note": "US-only inference (inference_geo='us') adds a 1.1x multiplier across all token categories on Claude 4.6+ models."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "stack",
+          "order": [
+            "long_context",
+            "batch_api",
+            "us_data_residency"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:anthropic/pricing",
+          "note": "Long-context (>100k whole_request), 50% Batch discount, and 1.1x US data residency stack multiplicatively."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "long_context",
+            "us_data_residency"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "cache_write_5m",
+            "cache_write_1h",
+            "cache_read",
+            "batch_input",
+            "batch_output"
+          ],
+          "source": "source:anthropic/pricing",
+          "note": "US-only 1.1x multiplier applies to both <=100k and >100k token pricing tiers."
+        }
+      ]
+    }
+  },
+  "resourceRefs": [
+    "resource:anthropic/web-search",
+    "resource:anthropic/code-execution"
+  ],
+  "evidence": {
+    "/quotes/USD": "source:anthropic/pricing"
+  }
+}

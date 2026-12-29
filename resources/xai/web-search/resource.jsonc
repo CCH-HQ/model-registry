@@ -1,0 +1,49 @@
+{
+  "name": "xAI Web Search Tool",
+  "owner": "org:xai/xai",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "xAI Web Search 是由 xAI（SpaceX Super Intelligence）在第一方商业 API 中提供的服务端联网检索工具，运行于 Responses API 代理循环中并独立于模型 Token 之外按成功调用次数计量。该工具允许 Grok 4.x 系列模型与语音代理自动执行实时网页查询、页面内容抓取以及可选的图像检索（enable_image_search），并可与客户端自定义函数及其他服务端工具混排调用，适用于事实核查、实时新闻汇总与带引用的开放网络调研任务。",
+    "en": "xAI Web Search is a first-party server-side web retrieval tool operated by xAI (SpaceX Super Intelligence) within the xAI API agent loop and metered separately per successful tool invocation alongside model token usage. It allows Grok 4.x language models and voice agents to execute live web queries, inspect web pages, and optionally retrieve embedded images via enable_image_search, seamlessly mixing with client-side functions and other server-side tools for grounded research, verification, and open-web information synthesis."
+  },
+  "meter": "per_k_calls",
+  "invocationModes": [
+    "responses_api",
+    "batch_api",
+    "realtime_voice"
+  ],
+  "applicableModels": [
+    "model:xai/grok-4.7",
+    "model:xai/grok-4.6",
+    "model:xai/grok-4.5",
+    "model:xai/grok-4.3",
+    "model:xai/grok-4.20-reasoning",
+    "model:xai/grok-4.20-non-reasoning",
+    "model:xai/grok-4.20-multi-agent",
+    "model:xai/grok-voice-3.0",
+    "model:xai/grok-voice-2.0"
+  ],
+  "applicableServices": [
+    "service:xai/xai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:xai/docs-pricing",
+      "sources": [
+        "source:xai/docs-pricing",
+        "source:xai/docs-tools-overview"
+      ],
+      "coverage": "complete",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": "5"
+      },
+      "notes": "Billed at $5.00 per 1,000 successful web_search tool calls in addition to token usage."
+    }
+  },
+  "sources": [
+    "source:xai/docs-pricing",
+    "source:xai/docs-tools-overview"
+  ]
+}

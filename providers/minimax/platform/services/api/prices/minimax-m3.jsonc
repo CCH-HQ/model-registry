@@ -1,0 +1,116 @@
+{
+  "offer": "minimax-m3-standard",
+  "service": "service:minimax/platform/api",
+  "target": "model:minimax/minimax-m3",
+  "seller": "org:minimax/minimax",
+  "billingEntity": "org:minimax/minimax",
+  "callIds": [
+    "MiniMax-M3"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "observedOn": "2026-12-29",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:minimax/pricing-zh",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "rules": {
+        "volume": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "0_to_512k": {
+              "gte": 0,
+              "lte": 512000,
+              "charges": {
+                "input": "2.1",
+                "output": "8.4",
+                "cache_read": "0.42"
+              }
+            },
+            "512k_to_1m": {
+              "gt": 512000,
+              "lte": 1000000,
+              "charges": {
+                "input": "4.2",
+                "output": "16.8",
+                "cache_read": "0.84"
+              }
+            }
+          }
+        },
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "multiplier": "1.5"
+        }
+      }
+    },
+    "USD": {
+      "source": "source:minimax/pricing-en",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "rules": {
+        "volume": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "0_to_512k": {
+              "gte": 0,
+              "lte": 512000,
+              "charges": {
+                "input": "0.3",
+                "output": "1.2",
+                "cache_read": "0.06"
+              }
+            },
+            "512k_to_1m": {
+              "gt": 512000,
+              "lte": 1000000,
+              "charges": {
+                "input": "0.6",
+                "output": "2.4",
+                "cache_read": "0.12"
+              }
+            }
+          }
+        },
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "multiplier": "1.5"
+        }
+      }
+    }
+  }
+}

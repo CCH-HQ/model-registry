@@ -1,0 +1,125 @@
+{
+  "name": "Llama-3.3-70B-Instruct-GGUF (Unsloth Dynamic)",
+  "family": "family:unsloth/dynamic-quants",
+  "publisher": "org:unsloth/unsloth",
+  "revision": "2024-12",
+  "release": {
+    "date": "2024-12",
+    "dateStatus": "confirmed",
+    "source": "source:unsloth/llama-3-3-70b-gguf-card",
+    "sourceKind": "model_card"
+  },
+  "tasks": [
+    "text-generation",
+    "code",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "lightweight"
+  ],
+  "stage": "open_weights_only",
+  "derivedFrom": [
+    {
+      "baseModel": "model:meta/llama-3-3-70b-instruct",
+      "method": "quantization",
+      "author": "org:unsloth/unsloth",
+      "modelCard": "https://huggingface.co/unsloth/Llama-3.3-70B-Instruct-GGUF",
+      "weightsUrl": "https://huggingface.co/unsloth/Llama-3.3-70B-Instruct-GGUF",
+      "license": "Llama 3.3 Community License",
+      "quantization": "Unsloth Dynamic GGUF (imatrix mixed-precision IQ1_S to Q8_0)",
+      "note": "Importance-matrix calibrated dynamic GGUF quantization for local inference."
+    }
+  ],
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Llama 3.3 Community License",
+    "weightsUrl": "https://huggingface.co/unsloth/Llama-3.3-70B-Instruct-GGUF",
+    "modelCardUrl": "https://huggingface.co/unsloth/Llama-3.3-70B-Instruct-GGUF",
+    "parameters": {
+      "total": {
+        "raw": "70B",
+        "approximate": true,
+        "unit": "parameters"
+      }
+    },
+    "knowledgeCutoff": "2023-12"
+  },
+  "limits": {
+    "contextWindow": 128000
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "function_calling": true,
+    "structured_output": true,
+    "stream": true
+  },
+  "description": {
+    "zh-CN": "Llama-3.3-70B-Instruct-GGUF 是社区作者 Unsloth AI 基于 Meta Llama 3.3 70B Instruct（700 亿参数稠密底座、128K 上下文窗口）制作的动态量化 GGUF 衍生模型，遵循 Llama 3.3 社区许可。通过重要性矩阵（imatrix）校准与选择性分层位宽压缩，它在显著降低显存占用的同时尽量维持指令遵循与对话质量，适合在 llama.cpp、Ollama 及本地工作站中开展离线推理与开发测试。",
+    "en": "Llama-3.3-70B-Instruct-GGUF (Unsloth Dynamic) is a community-quantized GGUF derivative published by Unsloth AI within the Unsloth Dynamic Quants family, derived from Meta's Llama 3.3 70B Instruct model under the Llama 3.3 Community License. Preserving the 70B dense transformer architecture and 128K-token context window while selectively retaining higher precision on sensitive transformer layers, it enables practical local and single-node inference via llama.cpp, Ollama, and other GGUF-compatible engines without full BF16 memory footprints."
+  },
+  "docsUrl": "https://huggingface.co/unsloth/Llama-3.3-70B-Instruct-GGUF",
+  "tags": [
+    "community-derivative",
+    "gguf",
+    "quantization",
+    "imatrix"
+  ],
+  "sources": [
+    "source:unsloth/llama-3-3-70b-gguf-card",
+    "source:unsloth/dynamic-quants-docs"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/derivedFrom/0/baseModel",
+        "/derivedFrom/0/method",
+        "/derivedFrom/0/quantization",
+        "/derivedFrom/0/license",
+        "/architecture/parameters/total/raw",
+        "/limits/contextWindow"
+      ],
+      "revision": "2024-12",
+      "factFingerprint": "sha256:7cb6368b5c1d2593a0ead8f838d08f9d125807eeabbe1031aa0e9daf25e5ff3f",
+      "reviewedAt": "2026-12-29",
+      "omittedChecklistItems": [
+        {
+          "item": "predecessor",
+          "reason": "Community quantized derivative linked via derivedFrom to model:meta/llama-3-3-70b-instruct."
+        }
+      ]
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/derivedFrom/0/baseModel",
+        "/derivedFrom/0/method",
+        "/derivedFrom/0/quantization",
+        "/derivedFrom/0/license",
+        "/architecture/parameters/total/raw",
+        "/limits/contextWindow"
+      ],
+      "revision": "2024-12",
+      "factFingerprint": "sha256:7cb6368b5c1d2593a0ead8f838d08f9d125807eeabbe1031aa0e9daf25e5ff3f",
+      "reviewedAt": "2026-12-29",
+      "omittedChecklistItems": [
+        {
+          "item": "predecessor",
+          "reason": "Community quantized derivative linked via derivedFrom to model:meta/llama-3-3-70b-instruct."
+        }
+      ]
+    }
+  }
+}

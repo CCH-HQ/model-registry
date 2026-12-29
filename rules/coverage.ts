@@ -1,0 +1,503 @@
+import { resolveInheritance } from "./inheritance.ts";
+import { findServiceRecord } from "./loader.ts";
+import { parseFlexibleTimestamp, type RegistryCatalog } from "./types.ts";
+
+export interface CoverageFraction {
+  numerator: number;
+  denominator: number;
+  /** `"N/A"` whenever `denominator === 0` — NEVER `"100%"` from `0/0` (T26)! */
+  percentage: string;
+  pending: number;
+}
+
+export interface LabCoverageReport {
+  lab: string;
+  group: string;
+  baselineDate: string;
+  manifestFile: string;
+  officialCatalogUrls: string[];
+  models: CoverageFraction & {
+    excluded: number;
+    aliasOfCovered: number;
+    retiredHistorical: number;
+    bilingualVerified: number;
+    missingOrInvalidBilingual: string[];
+  };
+  pricing: CoverageFraction & {
+    inquiryOnly: number;
+    excluded: number;
+    missingQuoteGaps: string[];
+  };
+  releasePrecision: {
+    datetime: number;
+    date: number;
+    yearMonth: number;
+    year: number;
+    pending: number;
+    atLeastDate: CoverageFraction;
+  };
+  callBindings: {
+    verified: number;
+    modelOnly: number;
+    undisclosed: number;
+    unverified: number;
+    disputed: number;
+    verifiedCoverage: CoverageFraction;
+  };
+  inheritance: {
+    inheritingModels: number;
+    driftReviewRequired: number;
+    driftModelIds: string[];
+  };
+  benchmarks: {
+    totalResults: number;
+    completeConditionResults: number;
+    conditionCoverage: CoverageFraction;
+  };
+  icons: {
+    official: number;
+    derived: number;
+    fallback: number;
+    restricted: number;
+    missing: number;
+    coverage: CoverageFraction;
+  };
+  pendingItems: Array<{
+    kind: string;
+    subject: string;
+    reason: string;
+  }>;
+}
+
+export interface RegistryCoverageReport {
+  labs: LabCoverageReport[];
+  summary: {
+    labCount: number;
+    models: CoverageFraction;
+    pricing: CoverageFraction;
+    pricingInquiryOnly: number;
+    icons: CoverageFraction;
+  };
+}
+
+/**
+ * Format numerator/denominator fraction cleanly.
+ * CRITICAL (Spec §10.1 & T26): `0 / 0` MUST return `"N/A"`, NEVER `"100%"`!
+ */
+export function formatCoverageFraction(
+  numerator: number,
+  denominator: number,
+  pending = Math.max(0, denominator - numerator),
+): CoverageFraction {
+  if (denominator === 0) {
+    return { numerator: 0, denominator: 0, percentage: "N/A", pending };
+  }
+  const pct = Number(((numerator / denominator) * 100).toFixed(1));
+  return {
+    numerator,
+    denominator,
+    percentage: `${pct}%`,
+    pending,
+  };
+}
+
+function hasValidBilingualDescription(desc: Record<string, string> | undefined): boolean {
+  if (!desc) return false;
+  const zh = desc["zh-CN"]?.trim() ?? "";
+  const en = desc.en?.trim() ?? "";
+  return zh.length > 0 && en.length > 0 && zh !== en;
+}
+
+/**
+ * Extract explicit ISO 4217 currency token if a coverage pricing unit mentions one (e.g. "USD", "CNY", "EUR").
+ */
+function extractMentionedCurrency(unitLabel: string): string | undefined {
+  const m = /\b(USD|CNY|EUR|GBP|JPY|SGD|HKD|KRW|INR|AUD|CAD)\b/.exec(unitLabel);
+  return m?.[1];
+}
+
+/**
+ * Compute per-lab and global coverage metrics from `coverage/<ns>/<key>.jsonc` manifests + live catalog (Spec §10, T26).
+ */
+export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverageReport {
+  const labs: LabCoverageReport[] = [];
+
+  const sortedManifests = [...catalog.coverages.values()].sort((a, b) =>
+    a.data.lab.localeCompare(b.data.lab),
+  );
+
+  let totalModelNum = 0;
+  let totalModelDen = 0;
+  let totalModelPend = 0;
+  let totalPriceNum = 0;
+  let totalPriceDen = 0;
+  let totalPricePend = 0;
+  let totalPriceInquiry = 0;
+  let totalIconNum = 0;
+  let totalIconDen = 0;
+
+  for (const covRec of sortedManifests) {
+    const cov = covRec.data;
+    const labOrgId = cov.lab;
+
+    // --- 1. Models coverage (separating excluded / alias_of_covered / retired_historical, verifying zh-CN + en!) ---
+    let modelCovered = 0;
+    let modelPending = 0;
+    let modelExcluded = 0;
+    let modelAlias = 0;
+    let modelRetiredHist = 0;
+    let bilingualVerified = 0;
+    const missingOrInvalidBilingual: string[] = [];
+    const labModelIds = new Set<string>();
+
+    for (const entry of cov.models) {
+      if (entry.status === "excluded") {
+        modelExcluded += 1;
+        continue;
+      }
+      if (entry.status === "alias_of_covered") {
+        modelAlias += 1;
+        continue;
+      }
+      if (entry.status === "retired_historical") {
+        modelRetiredHist += 1;
+        continue;
+      }
+      if (entry.status === "pending") {
+        modelPending += 1;
+        continue;
+      }
+      // status === "covered"
+      const mRec = entry.modelRef ? catalog.models.get(entry.modelRef) : undefined;
+      if (!mRec) {
+        modelPending += 1;
+        missingOrInvalidBilingual.push(
+          `${entry.officialName} (missing modelRef ${entry.modelRef ?? "none"})`,
+        );
+        continue;
+      }
+      labModelIds.add(mRec.id);
+      if (hasValidBilingualDescription(mRec.data.description)) {
+        bilingualVerified += 1;
+        modelCovered += 1;
+      } else {
+        modelPending += 1;
+        missingOrInvalidBilingual.push(`${mRec.id} (missing/invalid zh-CN or en description)`);
+      }
+    }
+
+    // Also include live models published by this lab (for release precision / inheritance metrics)
+    for (const [mId, mRec] of catalog.models.entries()) {
+      const fam = catalog.families.get(mRec.data.family)?.data;
+      if (mRec.data.publisher === labOrgId || fam?.publisher === labOrgId) {
+        labModelIds.add(mId);
+      }
+    }
+
+    const modelDen = modelCovered + modelPending;
+    const modelsFrac = formatCoverageFraction(modelCovered, modelDen, modelPending);
+
+    // --- 2. Pricing coverage (separating inquiry_only; verifying tariffs & currency quotes exist — T26!) ---
+    let priceCovered = 0;
+    let pricePending = 0;
+    let priceInquiryOnly = 0;
+    let priceExcluded = 0;
+    const missingQuoteGaps: string[] = [];
+
+    for (const pu of cov.pricingUnits) {
+      if (pu.status === "excluded") {
+        priceExcluded += 1;
+        continue;
+      }
+      if (pu.status === "inquiry_only") {
+        priceInquiryOnly += 1;
+        continue;
+      }
+      if (pu.status === "pending") {
+        pricePending += 1;
+        missingQuoteGaps.push(`${pu.unit}: ${pu.reason ?? "pending"}`);
+        continue;
+      }
+      // status === "covered": cross-check against live catalog tariffs when serviceRef/tariffOffer is given
+      let tariffVerified = true;
+      if (pu.serviceRef || pu.tariffOffer) {
+        const normSvc = pu.serviceRef
+          ? (findServiceRecord(catalog, pu.serviceRef)?.id ?? pu.serviceRef)
+          : undefined;
+        const matchingTariffs = [...catalog.tariffs.values()].filter((t) => {
+          const tSvc = t.data.service
+            ? (findServiceRecord(catalog, t.data.service)?.id ?? t.data.service)
+            : t.parentId;
+          const svcOk = !normSvc || tSvc === normSvc;
+          const offerOk =
+            !pu.tariffOffer || t.data.offer === pu.tariffOffer || t.localKey === pu.tariffOffer;
+          return svcOk && offerOk;
+        });
+
+        if (matchingTariffs.length === 0) {
+          tariffVerified = false;
+          missingQuoteGaps.push(
+            `${pu.unit}: no matching tariff found for service=${pu.serviceRef ?? "*"} offer=${pu.tariffOffer ?? "*"}`,
+          );
+        } else {
+          const expectedCcy = extractMentionedCurrency(pu.unit);
+          if (expectedCcy) {
+            const hasCcy = matchingTariffs.some((t) => Object.hasOwn(t.data.quotes, expectedCcy));
+            if (!hasCcy) {
+              tariffVerified = false;
+              missingQuoteGaps.push(`${pu.unit}: missing ${expectedCcy} quote in tariff`);
+            }
+          }
+        }
+      }
+
+      if (tariffVerified) {
+        priceCovered += 1;
+      } else {
+        pricePending += 1;
+      }
+    }
+
+    const priceDen = priceCovered + pricePending;
+    const pricingFrac = formatCoverageFraction(priceCovered, priceDen, pricePending);
+
+    // --- 3. Release date precision across lab models ---
+    let dtCount = 0;
+    let dateCount = 0;
+    let ymCount = 0;
+    let yCount = 0;
+    let relPending = 0;
+    for (const mId of labModelIds) {
+      const m = catalog.models.get(mId)?.data;
+      if (!m) continue;
+      if (!m.release.date || m.release.dateStatus === "pending") {
+        relPending += 1;
+        continue;
+      }
+      const p = parseFlexibleTimestamp(m.release.date);
+      if (!p) relPending += 1;
+      else if (p.precision === "datetime") dtCount += 1;
+      else if (p.precision === "date") dateCount += 1;
+      else if (p.precision === "year_month") ymCount += 1;
+      else yCount += 1;
+    }
+    const totalRel = dtCount + dateCount + ymCount + yCount + relPending;
+    const atLeastDate = formatCoverageFraction(
+      dtCount + dateCount,
+      totalRel,
+      totalRel - (dtCount + dateCount),
+    );
+
+    // --- 4. Call bindings coverage for lab models ---
+    let bVerified = 0;
+    let bModelOnly = 0;
+    let bUndisclosed = 0;
+    let bUnverified = 0;
+    let bDisputed = 0;
+    for (const bRec of catalog.bindings.values()) {
+      const target = bRec.data.target;
+      const baseModel = target?.includes("#snapshots/")
+        ? target.slice(0, target.indexOf("#snapshots/"))
+        : target;
+      const svc = bRec.data.service
+        ? findServiceRecord(catalog, bRec.data.service)
+        : bRec.parentId
+          ? catalog.services.get(bRec.parentId)
+          : undefined;
+      const belongsToLab =
+        (baseModel !== undefined && labModelIds.has(baseModel)) ||
+        svc?.data.operator === labOrgId ||
+        svc?.data.seller === labOrgId;
+      if (!belongsToLab) continue;
+
+      switch (bRec.data.targetState) {
+        case "verified":
+          bVerified += 1;
+          break;
+        case "model_only":
+          bModelOnly += 1;
+          break;
+        case "undisclosed":
+          bUndisclosed += 1;
+          break;
+        case "unverified":
+          bUnverified += 1;
+          break;
+        case "disputed":
+          bDisputed += 1;
+          break;
+      }
+    }
+    const totalBindings = bVerified + bModelOnly + bUndisclosed + bUnverified + bDisputed;
+    const verifiedBindingFrac = formatCoverageFraction(
+      bVerified + bModelOnly,
+      totalBindings,
+      bUndisclosed + bUnverified + bDisputed,
+    );
+
+    // --- 5. Inheritance pending / drift ---
+    let inheritingModels = 0;
+    const driftModelIds: string[] = [];
+    for (const mId of labModelIds) {
+      const m = catalog.models.get(mId)?.data;
+      if (!m?.inherits) continue;
+      inheritingModels += 1;
+      const res = resolveInheritance(catalog, mId);
+      if (res.driftWarnings.length > 0) {
+        driftModelIds.push(mId);
+      }
+    }
+
+    // --- 6. Benchmark condition completeness ---
+    let totalResults = 0;
+    let completeConditionResults = 0;
+    for (const resRec of catalog.results.values()) {
+      if (!labModelIds.has(resRec.data.target.model)) continue;
+      totalResults += 1;
+      const cfg = resRec.data.config;
+      const hasConfig = Object.keys(cfg).length > 0;
+      if (hasConfig && resRec.data.executor && resRec.data.reporter && resRec.data.observedAt) {
+        completeConditionResults += 1;
+      }
+    }
+    const benchFrac = formatCoverageFraction(
+      completeConditionResults,
+      totalResults,
+      totalResults - completeConditionResults,
+    );
+
+    // --- 7. SVG icon coverage across lab org + lab providers ---
+    const iconTargets = new Set<string>();
+    if (catalog.orgs.has(labOrgId)) {
+      iconTargets.add(labOrgId);
+    }
+    for (const [pId, pRec] of catalog.providers.entries()) {
+      if (pRec.data.operator === labOrgId || pRec.data.brandOwner === labOrgId) {
+        iconTargets.add(pId);
+      }
+    }
+
+    let iconOfficial = 0;
+    let iconDerived = 0;
+    let iconFallback = 0;
+    let iconRestricted = 0;
+    let iconMissing = 0;
+
+    for (const targetId of iconTargets) {
+      const targetIcons = [...catalog.icons.values()].filter((ic) => ic.parentId === targetId);
+      if (targetIcons.length === 0) {
+        // Check provider iconFallbackOrg
+        const prov = catalog.providers.get(targetId)?.data;
+        if (prov?.iconFallbackOrg) {
+          const fallbackIcons = [...catalog.icons.values()].filter(
+            (ic) => ic.parentId === prov.iconFallbackOrg,
+          );
+          if (fallbackIcons.length > 0) {
+            iconFallback += 1;
+            continue;
+          }
+        }
+        iconMissing += 1;
+        continue;
+      }
+      const primary = targetIcons[0]!.data;
+      if (primary.redistribution === "linkOnly" || primary.redistribution === "pending") {
+        iconRestricted += 1;
+      } else if (primary.origin === "official") {
+        iconOfficial += 1;
+      } else if (primary.origin === "derived" || primary.origin === "authorized_redrawn") {
+        iconDerived += 1;
+      } else {
+        iconFallback += 1;
+      }
+    }
+    const iconCovered = iconOfficial + iconDerived + iconFallback;
+    const iconDen = iconTargets.size;
+    const iconFrac = formatCoverageFraction(iconCovered, iconDen, iconMissing + iconRestricted);
+
+    // --- Combine pendingItems ---
+    const pendingItems = (cov.pendingItems ?? []).map((p) => ({
+      kind: p.kind,
+      subject: p.subject,
+      reason: p.reason,
+    }));
+
+    labs.push({
+      lab: labOrgId,
+      group: cov.group,
+      baselineDate: cov.baselineDate,
+      manifestFile: covRec.file,
+      officialCatalogUrls: cov.officialCatalogs.map((c) => c.url),
+      models: {
+        ...modelsFrac,
+        excluded: modelExcluded,
+        aliasOfCovered: modelAlias,
+        retiredHistorical: modelRetiredHist,
+        bilingualVerified,
+        missingOrInvalidBilingual,
+      },
+      pricing: {
+        ...pricingFrac,
+        inquiryOnly: priceInquiryOnly,
+        excluded: priceExcluded,
+        missingQuoteGaps,
+      },
+      releasePrecision: {
+        datetime: dtCount,
+        date: dateCount,
+        yearMonth: ymCount,
+        year: yCount,
+        pending: relPending,
+        atLeastDate,
+      },
+      callBindings: {
+        verified: bVerified,
+        modelOnly: bModelOnly,
+        undisclosed: bUndisclosed,
+        unverified: bUnverified,
+        disputed: bDisputed,
+        verifiedCoverage: verifiedBindingFrac,
+      },
+      inheritance: {
+        inheritingModels,
+        driftReviewRequired: driftModelIds.length,
+        driftModelIds,
+      },
+      benchmarks: {
+        totalResults,
+        completeConditionResults,
+        conditionCoverage: benchFrac,
+      },
+      icons: {
+        official: iconOfficial,
+        derived: iconDerived,
+        fallback: iconFallback,
+        restricted: iconRestricted,
+        missing: iconMissing,
+        coverage: iconFrac,
+      },
+      pendingItems,
+    });
+
+    totalModelNum += modelsFrac.numerator;
+    totalModelDen += modelsFrac.denominator;
+    totalModelPend += modelsFrac.pending;
+    totalPriceNum += pricingFrac.numerator;
+    totalPriceDen += pricingFrac.denominator;
+    totalPricePend += pricingFrac.pending;
+    totalPriceInquiry += priceInquiryOnly;
+    totalIconNum += iconFrac.numerator;
+    totalIconDen += iconFrac.denominator;
+  }
+
+  return {
+    labs,
+    summary: {
+      labCount: labs.length,
+      models: formatCoverageFraction(totalModelNum, totalModelDen, totalModelPend),
+      pricing: formatCoverageFraction(totalPriceNum, totalPriceDen, totalPricePend),
+      pricingInquiryOnly: totalPriceInquiry,
+      icons: formatCoverageFraction(totalIconNum, totalIconDen, totalIconDen - totalIconNum),
+    },
+  };
+}

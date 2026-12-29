@@ -1,0 +1,170 @@
+{
+  "changeId": "minimax-m4-tariff-0001",
+  "subject": "service:minimax/platform/api#prices/minimax-m4",
+  "subjectPath": "providers/minimax/platform/services/api/prices/minimax-m4.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-12-03"
+  },
+  "recordedAt": "2026-12-29T15:55:00Z",
+  "actor": {
+    "id": "agent:data-cn-tier1",
+    "role": "trusted_agent",
+    "identity": "data-cn-tier1@cch-hq.org"
+  },
+  "reason": "Initial verified CNY + USD native tariff for MiniMax-M4 (including Highspeed & US Hosting ZDR).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:minimax/minimax"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "MiniMax-M4",
+        "MiniMax-M4-Highspeed"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "minimax-m4-standard"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "CNY": {
+          "source": "source:minimax/pricing-zh",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "5",
+            "output": "20",
+            "cache_read": "0.3"
+          },
+          "rules": {
+            "highspeed": {
+              "kind": "service_tier",
+              "tier": "highspeed",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "charges": {
+                "input": "10",
+                "output": "40",
+                "cache_read": "0.6"
+              }
+            }
+          }
+        },
+        "USD": {
+          "source": "source:minimax/pricing-en",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.8",
+            "output": "3.1",
+            "cache_read": "0.05"
+          },
+          "rules": {
+            "highspeed": {
+              "kind": "service_tier",
+              "tier": "highspeed",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "charges": {
+                "input": "1.6",
+                "output": "6.2",
+                "cache_read": "0.1"
+              }
+            },
+            "us_hosting_zdr": {
+              "kind": "region_adjustment",
+              "region": "us",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "charges": {
+                "input": "1.2",
+                "output": "4.65",
+                "cache_read": "0.075"
+              },
+              "note": "US Hosting Zero Data Retention endpoint (api-us.minimax.io); Highspeed on US Hosting is 2.4 / 9.3 / 0.15 USD."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/resourceRefs",
+      "newValue": [
+        "resource:minimax/web-search"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:minimax/minimax"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:minimax/platform/api"
+    },
+    {
+      "op": "add",
+      "path": "/serviceMode",
+      "newValue": "realtime"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:minimax/minimax-m4"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ],
+  "sources": [
+    "source:minimax/pricing-zh",
+    "source:minimax/pricing-en"
+  ]
+}

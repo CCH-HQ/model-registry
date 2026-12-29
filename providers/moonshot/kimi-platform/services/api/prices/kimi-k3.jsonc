@@ -1,0 +1,89 @@
+{
+  "offer": "kimi-k3-standard",
+  "service": "service:moonshot/kimi-platform/api",
+  "target": "model:moonshot/kimi-k3",
+  "seller": "org:moonshot/moonshot",
+  "billingEntity": "org:moonshot/moonshot",
+  "callIds": [
+    "kimi-k3"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:moonshot/pricing-chat-zh",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "20",
+        "output": "100",
+        "cache_read": "2",
+        "cache_write_5m": "20",
+        "cache_write_1h": "40"
+      },
+      "rules": {
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write_5m",
+            "cache_write_1h"
+          ],
+          "charges": {
+            "input": "12",
+            "output": "60",
+            "cache_read": "1.2",
+            "cache_write_5m": "12",
+            "cache_write_1h": "24"
+          }
+        }
+      }
+    },
+    "USD": {
+      "source": "source:moonshot/pricing-chat-en",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "3",
+        "output": "15",
+        "cache_read": "0.3",
+        "cache_write_5m": "3",
+        "cache_write_1h": "6"
+      },
+      "rules": {
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write_5m",
+            "cache_write_1h"
+          ],
+          "charges": {
+            "input": "1.8",
+            "output": "9",
+            "cache_read": "0.18",
+            "cache_write_5m": "1.8",
+            "cache_write_1h": "3.6"
+          }
+        }
+      }
+    }
+  },
+  "resourceRefs": [
+    "resource:moonshot/web-search",
+    "resource:moonshot/url-fetch"
+  ]
+}

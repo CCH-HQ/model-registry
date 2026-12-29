@@ -1,0 +1,44 @@
+{
+  "name": "OpenRouter Unified Aggregation API",
+  "provider": "provider:openrouter/openrouter",
+  "seller": "org:openrouter/openrouter",
+  "operator": "org:openrouter/openrouter",
+  "billingEntity": "org:openrouter/openrouter",
+  "channel": {
+    "origin": "external",
+    "sale": "resale",
+    "operation": "upstream",
+    "routing": "aggregate",
+    "authorization": "unverified"
+  },
+  "protocols": [
+    "openai-compatible",
+    "anthropic-messages"
+  ],
+  "routingPool": [
+    {
+      "upstream": "provider:amazon/bedrock",
+      "confirmed": false,
+      "weightNote": "Selectable upstream hosting partner for Meta Llama models."
+    },
+    {
+      "upstream": "provider:mistral/la-plateforme",
+      "confirmed": false,
+      "weightNote": "Upstream provider option for Mistral AI commercial models."
+    }
+  ],
+  "endpoints": [
+    {
+      "url": "https://openrouter.ai/api/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global"
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "sources": [
+    "source:openrouter/api-docs",
+    "source:openrouter/models-catalog"
+  ]
+}

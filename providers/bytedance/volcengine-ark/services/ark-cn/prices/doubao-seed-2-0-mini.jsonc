@@ -1,0 +1,61 @@
+{
+  "offer": "doubao-seed-2-0-mini",
+  "service": "service:bytedance/volcengine-ark/ark-cn",
+  "target": "model:bytedance/doubao-seed-2-0-mini",
+  "seller": "org:bytedance/seed",
+  "billingEntity": "org:bytedance/seed",
+  "callIds": [
+    "doubao-seed-2-0-mini"
+  ],
+  "accessRegion": "cn-beijing",
+  "processingScope": "cn-mainland",
+  "market": "CN",
+  "taxBehavior": "tax_inclusive",
+  "observedOn": "2026-12-29",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29",
+    "checkedAt": "2026-12-29"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "partial",
+  "quotes": {
+    "CNY": {
+      "source": "source:bytedance/ark-pricing",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.2",
+        "audio_input": "3",
+        "output": "2"
+      },
+      "rules": {
+        "context_length_tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "audio_input",
+            "output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "0_32k": {
+              "gte": 0,
+              "lte": 32000,
+              "charges": {
+                "input": "0.2",
+                "audio_input": "3",
+                "output": "2"
+              }
+            }
+          },
+          "source": "source:bytedance/ark-pricing",
+          "note": "Base [0, 32k] input-length tier in CNY per 1M tokens; non-audio input CNY 0.2, audio input CNY 3.0, output CNY 2.0."
+        }
+      }
+    }
+  }
+}

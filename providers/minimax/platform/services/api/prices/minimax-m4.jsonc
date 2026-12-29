@@ -1,0 +1,92 @@
+{
+  "offer": "minimax-m4-standard",
+  "service": "service:minimax/platform/api",
+  "target": "model:minimax/minimax-m4",
+  "seller": "org:minimax/minimax",
+  "billingEntity": "org:minimax/minimax",
+  "callIds": [
+    "MiniMax-M4",
+    "MiniMax-M4-Highspeed"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "observedOn": "2026-12-29",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:minimax/pricing-zh",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "5",
+        "output": "20",
+        "cache_read": "0.3"
+      },
+      "rules": {
+        "highspeed": {
+          "kind": "service_tier",
+          "tier": "highspeed",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "charges": {
+            "input": "10",
+            "output": "40",
+            "cache_read": "0.6"
+          }
+        }
+      }
+    },
+    "USD": {
+      "source": "source:minimax/pricing-en",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.8",
+        "output": "3.1",
+        "cache_read": "0.05"
+      },
+      "rules": {
+        "highspeed": {
+          "kind": "service_tier",
+          "tier": "highspeed",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "charges": {
+            "input": "1.6",
+            "output": "6.2",
+            "cache_read": "0.1"
+          }
+        },
+        "us_hosting_zdr": {
+          "kind": "region_adjustment",
+          "region": "us",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "charges": {
+            "input": "1.2",
+            "output": "4.65",
+            "cache_read": "0.075"
+          },
+          "note": "US Hosting Zero Data Retention endpoint (api-us.minimax.io); Highspeed on US Hosting is 2.4 / 9.3 / 0.15 USD."
+        }
+      }
+    }
+  },
+  "resourceRefs": [
+    "resource:minimax/web-search"
+  ]
+}

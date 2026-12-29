@@ -1,0 +1,91 @@
+{
+  "offer": "mistral-large-4-standard",
+  "service": "service:mistral/la-plateforme/api",
+  "target": "model:mistral/mistral-large-4",
+  "seller": "org:mistral/mistral",
+  "billingEntity": "org:mistral/mistral",
+  "callIds": [
+    "mistral-large-4-0",
+    "mistral-large-latest"
+  ],
+  "observedOn": "2026-12-29",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:mistral/pricing",
+      "sources": [
+        "source:mistral/platform-pricing-docs"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.70",
+        "cache_read": "0.07",
+        "output": "2.10"
+      },
+      "rules": {
+        "batch_discount": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:mistral/platform-pricing-docs",
+          "note": "Mistral Batch API offers 50% discount on standard token rates."
+        },
+        "eu_regional_processing": {
+          "kind": "region_adjustment",
+          "region": "eu",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "multiplier": "1.1",
+          "source": "source:mistral/pricing",
+          "note": "Dedicated EU data-processing endpoints add a 10% regional uplift."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "unconfirmed",
+          "members": [
+            "batch_discount",
+            "eu_regional_processing"
+          ],
+          "reason": "Official pricing documentation does not explicitly confirm stacking order between batch discount and EU regional uplift.",
+          "source": "source:mistral/platform-pricing-docs"
+        }
+      ]
+    },
+    "EUR": {
+      "source": "source:mistral/pricing",
+      "sources": [
+        "source:mistral/platform-pricing-docs"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.70",
+        "cache_read": "0.07",
+        "output": "2.10"
+      },
+      "notes": "Native EUR pricing toggle published on mistral.ai/pricing (independent native quote, not FX-converted)."
+    }
+  }
+}

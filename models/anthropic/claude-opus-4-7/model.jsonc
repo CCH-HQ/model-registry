@@ -1,0 +1,187 @@
+{
+  "name": "Claude Opus 4.7",
+  "family": "family:anthropic/claude-opus",
+  "publisher": "org:anthropic/anthropic",
+  "revision": "r1",
+  "tasks": [
+    "text-generation",
+    "code",
+    "reasoning",
+    "image-understanding",
+    "decision"
+  ],
+  "positioning": [
+    "flagship",
+    "reasoning"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-04-16",
+    "dateStatus": "confirmed",
+    "source": "source:anthropic/news-claude-opus-4-7",
+    "sourceKind": "official_blog"
+  },
+  "inherits": {
+    "from": "model:anthropic/claude-opus-4-6",
+    "revision": "r1"
+  },
+  "architecture": {
+    "openWeights": false,
+    "modelCardUrl": "https://www.anthropic.com/claude-opus-4-7-system-card",
+    "knowledgeCutoff": "2026-01"
+  },
+  "limits": {
+    "contextWindow": {
+      "raw": "1M",
+      "exact": 1000000,
+      "unit": "tokens"
+    },
+    "maxOutputTokens": 128000,
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "document"
+    ],
+    "output": [
+      "text",
+      "tool-call",
+      "computer-action",
+      "structured-data"
+    ],
+    "inputFormats": [
+      "pdf",
+      "png",
+      "jpeg",
+      "webp"
+    ],
+    "outputFormats": [
+      "json",
+      "markdown"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "pdf": "native"
+    }
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true,
+    "thinkingIncludedInOutput": true,
+    "defaultEffort": "high",
+    "effortLevels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ]
+  },
+  "features": {
+    "function_calling": true,
+    "parallel_function_calling": true,
+    "prompt_caching": true,
+    "extended_thinking": false,
+    "adaptive_thinking": true,
+    "interleaved_thinking": true,
+    "structured_output": true,
+    "strict_tools": true,
+    "stream": true,
+    "vision": true,
+    "pdf_input": true,
+    "computer_use": true,
+    "batch_api": true,
+    "web_search": true,
+    "code_execution": true,
+    "tool_search": true,
+    "assistant_prefill": false,
+    "fast_mode": false
+  },
+  "parameters": {
+    "output_config.effort": {
+      "behavior": "effective",
+      "defaultValue": "high",
+      "note": "Supported effort levels: low, medium, high, xhigh, max."
+    },
+    "inference_geo": {
+      "behavior": "effective",
+      "defaultValue": "global",
+      "note": "Supports 'global' and 'us' (US-only processing billed at 1.1x on Claude 4.6+)."
+    },
+    "assistant_prefill": {
+      "behavior": "rejected",
+      "note": "Final assistant message prefill is rejected on Claude 4.6+ and Mythos Preview."
+    }
+  },
+  "description": {
+    "zh-CN": "Claude Opus 4.7 是 Anthropic 推出的 Opus 系列旗舰多模态推理模型，继承 Claude Opus 4.6 并将知识截止时间更新至 2026 年 1 月。本代全面切换至新一代分词器，移除旧式手动思考预算模式以专注自适应思考，新增 xhigh 努力档位并显著提高低中档位下的指令遵循精度与高分辨率视觉辨识度。模型维持 1M token 上下文与 128K 输出上限，面向生产级软件工程、终端运维智能体与复杂视觉界面操作。",
+    "en": "Claude Opus 4.7 is Anthropic's flagship multimodal reasoning model succeeding Claude Opus 4.6, updating the knowledge cutoff to January 2026 and transitioning to Anthropic's newer tokenizer. Maintaining a 1M-token context window and 128K max output, this generation standardizes exclusively on adaptive thinking, adds the xhigh effort tier, and sharpens effort-level scoping alongside higher-resolution visual perception. It targets demanding software engineering, terminal agent execution, legal document review, and computer-use workflows with strict tool schemas and US data residency."
+  },
+  "docsUrl": "https://platform.claude.com/docs/en/models/opus-4-7/overview",
+  "tags": [
+    "tokenizer-v2-4.7-plus"
+  ],
+  "sources": [
+    "source:anthropic/news-claude-opus-4-7",
+    "source:anthropic/models-overview",
+    "source:anthropic/thinking",
+    "source:anthropic/structured-outputs",
+    "source:anthropic/effort"
+  ],
+  "evidence": {
+    "/release": "source:anthropic/news-claude-opus-4-7",
+    "/limits": "source:anthropic/models-overview",
+    "/features": "source:anthropic/models-overview",
+    "/features/assistant_prefill": "source:anthropic/thinking-config",
+    "/features/strict_tools": "source:anthropic/structured-outputs"
+  },
+  "notes": "Uses Anthropic's newer tokenizer (~30% more tokens for the same text compared to Claude Sonnet 4.6 and earlier).",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/positioning",
+        "/limits/contextWindow",
+        "/limits/maxOutputTokens",
+        "/reasoning",
+        "/features",
+        "/inherits",
+        "/architecture/knowledgeCutoff"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:73a51d3d96635597408037aff536d6fa2fe4f711cd2d529a6cfab69897bd0f38",
+      "reviewedAt": "2026-12-29",
+      "omittedChecklistItems": [
+        {
+          "item": "specs_and_capabilities",
+          "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+        }
+      ]
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/positioning",
+        "/limits/contextWindow",
+        "/limits/maxOutputTokens",
+        "/reasoning",
+        "/features",
+        "/inherits",
+        "/architecture/knowledgeCutoff"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:73a51d3d96635597408037aff536d6fa2fe4f711cd2d529a6cfab69897bd0f38",
+      "reviewedAt": "2026-12-29",
+      "omittedChecklistItems": [
+        {
+          "item": "specs_and_capabilities",
+          "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+        }
+      ]
+    }
+  }
+}

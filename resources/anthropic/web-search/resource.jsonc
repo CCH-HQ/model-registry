@@ -1,0 +1,64 @@
+{
+  "name": "Claude API Web Search Tool",
+  "owner": "provider:anthropic/anthropic",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Claude API 联网搜索工具是 Anthropic 提供的服务端内置检索资源，允许模型在生成过程中主动发起网络查询并结合实时网页结果作答。该资源在 Messages API 中按千次有效搜索独立计费，检索失败不计入搜索次数，返回给模型的搜索结果内容则继续按对应模型的常规输入 token 费率计量。",
+    "en": "The Claude API Web Search tool is a server-side built-in search grounding resource operated directly by Anthropic within the Messages API. When enabled in a request, Claude can formulate queries, retrieve live web content, cite returned pages, and combine retrieved context with reasoning during generation. Search invocations are metered independently by completed search count alongside standard model input token accounting for retrieved search results, while failed searches are excluded from search-call billing across supported Claude models."
+  },
+  "meter": "searches",
+  "invocationModes": [
+    "server_tool"
+  ],
+  "applicableServices": [
+    "service:anthropic/anthropic/messages-api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:anthropic/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      },
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "10",
+          "status": "priced",
+          "unit": "per_k_calls",
+          "meter": "web_searches",
+          "requestScope": "successful_only",
+          "source": "source:anthropic/pricing",
+          "note": "Plus standard token costs for search-generated content; failed searches are not charged."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:anthropic/pricing"
+  ],
+  "applicableModels": [
+    "model:anthropic/claude-fable-5",
+    "model:anthropic/claude-fable-5-1",
+    "model:anthropic/claude-fable-5-2",
+    "model:anthropic/claude-mythos-preview",
+    "model:anthropic/claude-mythos-5",
+    "model:anthropic/claude-mythos-5-1",
+    "model:anthropic/claude-mythos-5-2",
+    "model:anthropic/claude-opus-4-5",
+    "model:anthropic/claude-opus-4-6",
+    "model:anthropic/claude-opus-4-7",
+    "model:anthropic/claude-opus-4-8",
+    "model:anthropic/claude-opus-5",
+    "model:anthropic/claude-opus-5-5",
+    "model:anthropic/claude-opus-5-6",
+    "model:anthropic/claude-sonnet-4-6",
+    "model:anthropic/claude-sonnet-5",
+    "model:anthropic/claude-sonnet-5-5",
+    "model:anthropic/claude-sonnet-5-6",
+    "model:anthropic/claude-haiku-4-5",
+    "model:anthropic/claude-haiku-5-5"
+  ]
+}

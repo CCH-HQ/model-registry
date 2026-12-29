@@ -1,0 +1,52 @@
+{
+  "name": "xAI X Search Tool",
+  "owner": "org:xai/xai",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "xAI X Search 是由 xAI（SpaceX Super Intelligence）在第一方商业 API 中提供的 X 平台实时社交检索工具，面向 Grok 4.x 系列模型提供服务端帖子搜索与账号主页查询能力并按成功调用次数独立计量。开发者可通过 Responses API 开启该工具以限定账号白名单、黑名单或时间区间检索公开 X 动态及多媒体内容，并支持与网页搜索及代码执行协同完成舆情监测、实时事件追踪和社交信号交叉验证。",
+    "en": "xAI X Search is a first-party server-side social retrieval tool operated by xAI (SpaceX Super Intelligence) on the xAI API, enabling Grok 4.x models to search public X posts and look up user profiles under separate per-invocation metering. Configured through the Responses API with optional handle filters and date bounds, it can be combined with web search, collections retrieval, and sandboxed code execution for live event monitoring, public sentiment tracking, and cross-referenced social media research."
+  },
+  "meter": "per_k_calls",
+  "invocationModes": [
+    "responses_api",
+    "batch_api"
+  ],
+  "applicableModels": [
+    "model:xai/grok-4.7",
+    "model:xai/grok-4.6",
+    "model:xai/grok-4.5",
+    "model:xai/grok-4.3",
+    "model:xai/grok-4.20-reasoning",
+    "model:xai/grok-4.20-non-reasoning",
+    "model:xai/grok-4.20-multi-agent"
+  ],
+  "applicableServices": [
+    "service:xai/xai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:xai/docs-pricing",
+      "sources": [
+        "source:xai/docs-pricing",
+        "source:xai/docs-tools-overview"
+      ],
+      "coverage": "complete",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": "5"
+      },
+      "rateTables": {
+        "by_operation": {
+          "post_search_per_1k_calls": "5",
+          "profile_lookup_per_1k_calls": "10"
+        }
+      },
+      "notes": "Billed at $5.00 per 1,000 successful X post searches and $10.00 per 1,000 X profile lookups in addition to model tokens."
+    }
+  },
+  "sources": [
+    "source:xai/docs-pricing",
+    "source:xai/docs-tools-overview"
+  ]
+}

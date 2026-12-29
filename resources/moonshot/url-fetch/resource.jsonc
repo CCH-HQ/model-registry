@@ -1,0 +1,41 @@
+{
+  "name": "Kimi URL Fetch Tool",
+  "owner": "org:moonshot/moonshot",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Kimi 开放平台网页内容抓取工具，用于在智能体与对话流程中提取指定 URL 正文并按次计费。",
+    "en": "Kimi Open Platform URL content fetching tool used inside agentic chat workflows, billed per call."
+  },
+  "meter": "per_request",
+  "invocationModes": [
+    "builtin_server_tool"
+  ],
+  "applicableModels": [
+    "model:moonshot/kimi-k3.2-flash",
+    "model:moonshot/kimi-k3.1-pro",
+    "model:moonshot/kimi-k3"
+  ],
+  "applicableServices": [
+    "service:moonshot/kimi-platform/api"
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:moonshot/pricing-websearch-zh",
+      "unit": "per_request",
+      "charges": {
+        "web_search": "0.01"
+      }
+    },
+    "USD": {
+      "source": "source:moonshot/pricing-websearch-en",
+      "unit": "per_request",
+      "charges": {
+        "web_search": "0.002"
+      }
+    }
+  },
+  "sources": [
+    "source:moonshot/pricing-websearch-zh",
+    "source:moonshot/pricing-websearch-en"
+  ]
+}

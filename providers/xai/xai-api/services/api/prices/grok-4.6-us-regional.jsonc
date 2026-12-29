@@ -1,0 +1,120 @@
+{
+  "service": "service:xai/xai-api/api",
+  "target": "model:xai/grok-4.6",
+  "seller": "org:xai/xai",
+  "billingEntity": "org:xai/xai",
+  "callIds": [
+    "grok-4.6",
+    "grok-4.6-latest"
+  ],
+  "offer": "grok-4.6-us-regional",
+  "accessRegion": "US",
+  "processingScope": "us",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29",
+    "checkedAt": "2026-12-29"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "resourceRefs": [
+    "resource:xai/web-search",
+    "resource:xai/x-search",
+    "resource:xai/code-execution",
+    "resource:xai/collections-search",
+    "resource:xai/attachment-search"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:xai/docs-regions",
+      "sources": [
+        "source:xai/docs-regions",
+        "source:xai/docs-pricing",
+        "source:xai/docs-priority-processing"
+      ],
+      "coverage": "complete",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2.2",
+        "cache_read": "0.55",
+        "output": "6.6"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "includesCacheRead": true,
+          "period": "per_request",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "bands": {
+            "standard": {
+              "gte": 0,
+              "lt": 200000,
+              "charges": {
+                "input": "2.2",
+                "cache_read": "0.55",
+                "output": "6.6"
+              },
+              "note": "US regional endpoint (<200k prompt tokens) at 1.1x global standard rates."
+            },
+            "long_context": {
+              "gte": 200000,
+              "charges": {
+                "input": "4.4",
+                "cache_read": "1.1",
+                "output": "13.2"
+              },
+              "note": "US regional endpoint (>=200k prompt tokens) at 1.1x global long-context rates."
+            }
+          },
+          "source": "source:xai/docs-regions"
+        },
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "multiplier": "2",
+          "when": {
+            "kind": "request_body",
+            "field": "service_tier",
+            "op": "eq",
+            "value": "priority"
+          },
+          "source": "source:xai/docs-priority-processing",
+          "note": "2x priority processing multiplier applies on top of US regional token rates."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "stack",
+          "order": [
+            "long_context",
+            "priority"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:xai/docs-regions"
+        }
+      ],
+      "notes": "Applies to requests sent to https://us.api.grok.com/v1, restricting processing to US clusters at 1.1x global token pricing."
+    }
+  }
+}

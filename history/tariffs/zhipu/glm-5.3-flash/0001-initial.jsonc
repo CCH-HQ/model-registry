@@ -1,0 +1,148 @@
+{
+  "changeId": "zhipu-glm-5.3-flash-tariff-0001",
+  "subject": "service:zhipu/bigmodel/api#prices/glm-5.3-flash",
+  "subjectPath": "providers/zhipu/bigmodel/services/api/prices/glm-5.3-flash.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-08-26"
+  },
+  "recordedAt": "2026-12-29T15:55:00Z",
+  "actor": {
+    "id": "agent:data-cn-tier1",
+    "role": "trusted_agent",
+    "identity": "data-cn-tier1@cch-hq.org"
+  },
+  "reason": "Initial verified CNY + USD native tariff for glm-5.3-flash and glm-5.3-flashx.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:zhipu/zhipu"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "glm-5.3-flash",
+        "glm-5.3-flashx"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "glm-5.3-flash-standard"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "CNY": {
+          "source": "source:zhipu/pricing-zh",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.8",
+            "output": "2.8",
+            "cache_read": "0.23"
+          },
+          "rules": {
+            "flashx": {
+              "kind": "service_tier",
+              "tier": "flashx",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "charges": {
+                "input": "2",
+                "output": "7",
+                "cache_read": "0.57"
+              },
+              "note": "glm-5.3-flashx high-speed tier (~200 tok/s)."
+            }
+          }
+        },
+        "USD": {
+          "source": "source:zhipu/pricing-en",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.15",
+            "output": "0.5",
+            "cache_read": "0.03"
+          },
+          "rules": {
+            "flashx": {
+              "kind": "service_tier",
+              "tier": "flashx",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "charges": {
+                "input": "0.37",
+                "output": "1.25",
+                "cache_read": "0.075"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:zhipu/zhipu"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:zhipu/bigmodel/api"
+    },
+    {
+      "op": "add",
+      "path": "/serviceMode",
+      "newValue": "realtime"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:zhipu/glm-5.3-flash"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ],
+  "sources": [
+    "source:zhipu/pricing-zh",
+    "source:zhipu/pricing-en"
+  ]
+}

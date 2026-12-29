@@ -1,0 +1,187 @@
+{
+  "name": "Claude Sonnet 5.6",
+  "family": "family:anthropic/claude-sonnet",
+  "publisher": "org:anthropic/anthropic",
+  "revision": "r1",
+  "tasks": [
+    "text-generation",
+    "code",
+    "reasoning",
+    "image-understanding",
+    "decision"
+  ],
+  "positioning": [
+    "workhorse",
+    "reasoning"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-12-21",
+    "dateStatus": "confirmed",
+    "source": "source:anthropic/news-claude-opus-5-6-sonnet-5-6",
+    "sourceKind": "official_blog"
+  },
+  "inherits": {
+    "from": "model:anthropic/claude-sonnet-5-5",
+    "revision": "r1"
+  },
+  "architecture": {
+    "openWeights": false,
+    "modelCardUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+    "knowledgeCutoff": "2026-10"
+  },
+  "limits": {
+    "contextWindow": {
+      "raw": "1M",
+      "exact": 1000000,
+      "unit": "tokens"
+    },
+    "maxOutputTokens": 128000,
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "document"
+    ],
+    "output": [
+      "text",
+      "tool-call",
+      "computer-action",
+      "structured-data"
+    ],
+    "inputFormats": [
+      "pdf",
+      "png",
+      "jpeg",
+      "webp"
+    ],
+    "outputFormats": [
+      "json",
+      "markdown"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "pdf": "native"
+    }
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": false,
+    "thinkingIncludedInOutput": true,
+    "defaultEffort": "medium",
+    "effortLevels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ]
+  },
+  "features": {
+    "function_calling": true,
+    "parallel_function_calling": true,
+    "prompt_caching": true,
+    "extended_thinking": false,
+    "adaptive_thinking": true,
+    "interleaved_thinking": true,
+    "structured_output": true,
+    "strict_tools": true,
+    "stream": true,
+    "vision": true,
+    "pdf_input": true,
+    "computer_use": true,
+    "batch_api": true,
+    "web_search": true,
+    "code_execution": true,
+    "tool_search": true,
+    "assistant_prefill": false,
+    "fast_mode": false
+  },
+  "parameters": {
+    "output_config.effort": {
+      "behavior": "effective",
+      "defaultValue": "medium",
+      "note": "Supported effort levels: low, medium, high, xhigh, max."
+    },
+    "inference_geo": {
+      "behavior": "effective",
+      "defaultValue": "global",
+      "note": "Supports 'global' and 'us' (US-only processing billed at 1.1x on Claude 4.6+)."
+    },
+    "assistant_prefill": {
+      "behavior": "rejected",
+      "note": "Final assistant message prefill is rejected on Claude 4.6+ and Mythos Preview."
+    }
+  },
+  "description": {
+    "zh-CN": "Claude Sonnet 5.6 是 Anthropic 推出的 Sonnet 系列主力均衡多模态模型，承接 Claude Sonnet 5.5 并与 Claude Opus 5.6 联合发布，将知识截止时间更新至 2026 年 10 月。本代切换为始终开启的自适应思考与默认 medium 努力档位，保持 1M token 上下文与 128K 输出上限，支持文本、图像与 PDF 输入、严格工具调用及计算机操控，重点提升生产级自主编程、科研协作、法律医疗分析与商业流程自动化能力。",
+    "en": "Claude Sonnet 5.6 is Anthropic's balanced workhorse multimodal model succeeding Claude Sonnet 5.5 and launching alongside Claude Opus 5.6 with an October 2026 knowledge cutoff. This generation shifts to always-on adaptive thinking with a medium default effort across five configurable levels while retaining a 1M-token context window and 128K max output. Supporting vision, PDF parsing, strict tool calling, structured outputs, computer use, and US data residency, it elevates everyday agentic coding, scientific research, clinical and legal workflows, and visual reasoning."
+  },
+  "docsUrl": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+  "tags": [
+    "tokenizer-v2-4.7-plus"
+  ],
+  "sources": [
+    "source:anthropic/news-claude-opus-5-6-sonnet-5-6",
+    "source:anthropic/models-overview",
+    "source:anthropic/thinking",
+    "source:anthropic/structured-outputs",
+    "source:anthropic/effort"
+  ],
+  "evidence": {
+    "/release": "source:anthropic/news-claude-opus-5-6-sonnet-5-6",
+    "/limits": "source:anthropic/models-overview",
+    "/features": "source:anthropic/models-overview",
+    "/features/assistant_prefill": "source:anthropic/thinking-config",
+    "/features/strict_tools": "source:anthropic/structured-outputs"
+  },
+  "notes": "Uses Anthropic's newer tokenizer (~30% more tokens for the same text compared to Claude Sonnet 4.6 and earlier).",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/positioning",
+        "/limits/contextWindow",
+        "/limits/maxOutputTokens",
+        "/reasoning",
+        "/features",
+        "/inherits",
+        "/architecture/knowledgeCutoff"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:b784c88f3b2bd5250aac3a715362d40331b6c82a69d0e96810f2a22b98a3ec2d",
+      "reviewedAt": "2026-12-29",
+      "omittedChecklistItems": [
+        {
+          "item": "specs_and_capabilities",
+          "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+        }
+      ]
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/positioning",
+        "/limits/contextWindow",
+        "/limits/maxOutputTokens",
+        "/reasoning",
+        "/features",
+        "/inherits",
+        "/architecture/knowledgeCutoff"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:b784c88f3b2bd5250aac3a715362d40331b6c82a69d0e96810f2a22b98a3ec2d",
+      "reviewedAt": "2026-12-29",
+      "omittedChecklistItems": [
+        {
+          "item": "specs_and_capabilities",
+          "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+        }
+      ]
+    }
+  }
+}

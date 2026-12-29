@@ -1,0 +1,46 @@
+{
+  "name": "xAI Attachment Search Tool",
+  "owner": "org:xai/xai",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "xAI Attachment Search 是由 xAI（SpaceX Super Intelligence）在第一方商业 API 中内置的对话附件检索工具，面向通过 Files API 随单次或长程对话挂载的文档文件提供服务端按需定位与内容抽取，并按成功工具调用次数独立计量。该能力使 Grok 4.x 模型无需将大体积附件全文硬塞入提示词即可精准检索所需段落，兼顾上下文容量效率与文档细节保真，适合合同审阅、财报分析与长篇附件问答任务。",
+    "en": "xAI Attachment Search is a built-in server-side document retrieval tool operated by xAI (SpaceX Super Intelligence) on the xAI API, allowing Grok 4.x models to search files attached to conversations through the Files API under separate per-invocation billing. Rather than stuffing entire large attachments into the active prompt window, the model dynamically locates relevant passages inside the agent loop, supporting contract review, financial filing analysis, and multi-document question answering with lower prompt overhead."
+  },
+  "meter": "per_k_calls",
+  "invocationModes": [
+    "responses_api",
+    "batch_api"
+  ],
+  "applicableModels": [
+    "model:xai/grok-4.7",
+    "model:xai/grok-4.6",
+    "model:xai/grok-4.5",
+    "model:xai/grok-4.3",
+    "model:xai/grok-4.20-reasoning",
+    "model:xai/grok-4.20-non-reasoning",
+    "model:xai/grok-4.20-multi-agent"
+  ],
+  "applicableServices": [
+    "service:xai/xai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:xai/docs-pricing",
+      "sources": [
+        "source:xai/docs-pricing",
+        "source:xai/docs-tools-overview"
+      ],
+      "coverage": "complete",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "file_search": "5"
+      },
+      "notes": "Billed at $5.00 per 1,000 successful attachment_search calls in addition to model tokens."
+    }
+  },
+  "sources": [
+    "source:xai/docs-pricing",
+    "source:xai/docs-tools-overview"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "xAI Code Execution Tool",
+  "owner": "org:xai/xai",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "xAI Code Execution 是由 xAI（SpaceX Super Intelligence）在第一方商业 API 中托管的服务端沙箱代码运行环境，独立于模型 Token 按成功执行次数计量。该资源允许 Grok 4.x 系列模型在代理循环中自主编写并执行代码，完成精确数值计算、数据分析、图表脚本验证以及多步算法测试，同时返回运行输出供模型继续推理，适用于科学计算、财务建模与自动化数据处理等需要确定性代码执行的商业工作流。",
+    "en": "xAI Code Execution is a managed server-side sandbox runtime provided by xAI (SpaceX Super Intelligence) on the xAI API and metered per successful execution independently of model tokens. Operating inside the Responses API agent loop, it enables Grok 4.x models to write and run code for exact numerical computation, structured dataset analysis, and iterative algorithmic verification, returning execution outputs directly into the reasoning trace for scientific analysis, financial modeling, and automated data engineering workflows."
+  },
+  "meter": "per_k_calls",
+  "invocationModes": [
+    "responses_api",
+    "batch_api"
+  ],
+  "applicableModels": [
+    "model:xai/grok-4.7",
+    "model:xai/grok-4.6",
+    "model:xai/grok-4.5",
+    "model:xai/grok-4.3",
+    "model:xai/grok-4.20-reasoning",
+    "model:xai/grok-4.20-non-reasoning",
+    "model:xai/grok-4.20-multi-agent"
+  ],
+  "applicableServices": [
+    "service:xai/xai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:xai/docs-pricing",
+      "sources": [
+        "source:xai/docs-pricing",
+        "source:xai/docs-tools-overview"
+      ],
+      "coverage": "complete",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "code_interpreter": "5"
+      },
+      "notes": "Billed at $5.00 per 1,000 successful code_execution calls in addition to token usage."
+    }
+  },
+  "sources": [
+    "source:xai/docs-pricing",
+    "source:xai/docs-tools-overview"
+  ]
+}

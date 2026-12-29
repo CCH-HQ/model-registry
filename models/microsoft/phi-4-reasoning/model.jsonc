@@ -1,0 +1,104 @@
+{
+  "name": "Phi-4-reasoning",
+  "family": "family:microsoft/phi",
+  "publisher": "org:microsoft/microsoft",
+  "revision": "2025-04-30",
+  "release": {
+    "date": "2025-04-30",
+    "dateStatus": "confirmed",
+    "source": "source:microsoft/phi-4-reasoning-model-card",
+    "sourceKind": "model_card"
+  },
+  "tasks": [
+    "reasoning",
+    "text-generation",
+    "code"
+  ],
+  "positioning": [
+    "reasoning",
+    "lightweight",
+    "open-weights"
+  ],
+  "stage": "ga",
+  "inherits": {
+    "from": "model:microsoft/phi-4",
+    "revision": "2024-12-12"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/microsoft/Phi-4-reasoning",
+    "modelCardUrl": "https://huggingface.co/microsoft/Phi-4-reasoning",
+    "parameters": {
+      "total": {
+        "raw": "14B",
+        "approximate": true,
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 32768
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": false
+  },
+  "features": {
+    "open_weights": true,
+    "reasoning": true,
+    "extended_thinking": true,
+    "stream": true
+  },
+  "description": {
+    "zh-CN": "Phi-4-reasoning 是微软基于 140 亿参数 Phi-4 底座微调打造的开源链式思维推理模型，遵循 MIT 许可并将上下文窗口翻倍至 32K token。它通过思维链监督微调与强化学习训练，在输出最终答案前生成显式推理过程，重点擅长高等数学、科学问答、算法编程与多步逻辑演绎。本代亮点在于将深度显式推理能力引入 14B 轻量参数规模。",
+    "en": "Phi-4-reasoning is a 14B-parameter specialized reasoning model developed by Microsoft Research within the Phi family, derived from the Phi-4 base architecture through supervised chain-of-thought fine-tuning. Operating over a 32K-token context window under an MIT license, it generates structured step-by-step deliberation traces prior to producing final answers for mathematics, algorithmic coding, and scientific analysis. Phi-4-reasoning brings dedicated deliberative reasoning capabilities to compact single-GPU local servers and managed endpoints on Microsoft Azure AI Foundry."
+  },
+  "docsUrl": "https://huggingface.co/microsoft/Phi-4-reasoning",
+  "sources": [
+    "source:microsoft/phi-4-reasoning-model-card"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/inherits/from",
+        "/architecture/parameters/total/raw",
+        "/architecture/license",
+        "/limits/contextWindow",
+        "/reasoning/supported",
+        "/reasoning/toggleable",
+        "/positioning"
+      ],
+      "revision": "2025-04-30",
+      "factFingerprint": "sha256:fa3515e5516e2b878b115e7a40de37e7aadd3f09963c35cbe7902d38fbc36642",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/inherits/from",
+        "/architecture/parameters/total/raw",
+        "/architecture/license",
+        "/limits/contextWindow",
+        "/reasoning/supported",
+        "/reasoning/toggleable",
+        "/positioning"
+      ],
+      "revision": "2025-04-30",
+      "factFingerprint": "sha256:fa3515e5516e2b878b115e7a40de37e7aadd3f09963c35cbe7902d38fbc36642",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

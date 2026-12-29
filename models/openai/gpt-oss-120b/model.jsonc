@@ -1,0 +1,112 @@
+{
+  "name": "gpt-oss-120b",
+  "family": "family:openai/gpt-oss",
+  "publisher": "org:openai/openai",
+  "tasks": [
+    "text-generation",
+    "code",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "reasoning"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-08-05",
+    "dateStatus": "confirmed",
+    "source": "source:openai/blog-gpt-oss",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/openai/gpt-oss-120b",
+    "parameters": {
+      "total": {
+        "raw": "117B"
+      },
+      "activePerToken": {
+        "raw": "5.1B"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 128000,
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text",
+      "structured-data",
+      "tool-call"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true,
+    "defaultEffort": "medium",
+    "effortLevels": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "thinkingIncludedInOutput": true
+  },
+  "features": {
+    "open_weights": true,
+    "stream": true,
+    "function_calling": true,
+    "structured_output": true,
+    "reasoning": true
+  },
+  "description": {
+    "zh-CN": "gpt-oss-120b 是 OpenAI 于 2025 年 8 月 5 日基于宽松的 Apache-2.0 协议发布的开放权重混合专家（MoE）推理大语言模型，总参数量 117B、单 token 激活参数量 5.1B，经过架构优化可在单张 80 GB 显存 GPU 上部署推理。该模型支持 128K 上下文窗口、可调节低中高三档推理深度、结构化输出与函数调用，专面向私有化部署、离线合规环境及第三方托管云平台运行。作为纯文本开放权重推理模型，它不提供原生图像或音频多模态输入，亦不由 OpenAI 官方商业 API 直接托管。",
+    "en": "gpt-oss-120b is OpenAI's open-weight Mixture-of-Experts (MoE) reasoning language model released on August 5, 2025 under the permissive Apache 2.0 license, featuring 117B total parameters with 5.1B active parameters per token engineered to fit on a single 80 GB GPU. Supporting a 128,000-token context window, configurable low-to-high reasoning effort, structured outputs, and function calling, it targets self-hosted infrastructure, air-gapped enterprise deployments, and partner cloud platforms. Because it is distributed strictly as text-only open weights, it lacks native vision or audio input and is not served directly via OpenAI's first-party paid API."
+  },
+  "docsUrl": "https://openai.com/index/open-models-gpt-oss/",
+  "tags": [
+    "open-weights",
+    "apache-2.0",
+    "moe",
+    "reasoning"
+  ],
+  "sources": [
+    "source:openai/blog-gpt-oss"
+  ],
+  "revision": "1",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/family",
+        "/positioning",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning"
+      ],
+      "revision": "1",
+      "factFingerprint": "sha256:52b20b0d08b9da12c1b1bcf3beb6df378776e2032e81c93a71926935fe375feb",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/family",
+        "/positioning",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning"
+      ],
+      "revision": "1",
+      "factFingerprint": "sha256:52b20b0d08b9da12c1b1bcf3beb6df378776e2032e81c93a71926935fe375feb",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

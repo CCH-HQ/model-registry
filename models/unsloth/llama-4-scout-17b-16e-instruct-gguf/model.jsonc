@@ -1,0 +1,132 @@
+{
+  "name": "Llama-4-Scout-17B-16E-Instruct-GGUF (Unsloth Dynamic)",
+  "family": "family:unsloth/dynamic-quants",
+  "publisher": "org:unsloth/unsloth",
+  "revision": "2025-04",
+  "release": {
+    "date": "2025-04",
+    "dateStatus": "confirmed",
+    "source": "source:unsloth/llama-4-scout-gguf-card",
+    "sourceKind": "model_card"
+  },
+  "tasks": [
+    "text-generation",
+    "image-understanding",
+    "code",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "lightweight"
+  ],
+  "stage": "open_weights_only",
+  "derivedFrom": [
+    {
+      "baseModel": "model:meta/llama-4-scout",
+      "method": "quantization",
+      "author": "org:unsloth/unsloth",
+      "modelCard": "https://huggingface.co/unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF",
+      "weightsUrl": "https://huggingface.co/unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF",
+      "license": "Llama 4 Community License",
+      "quantization": "Unsloth Dynamic GGUF (imatrix mixed-precision IQ1_S to Q8_0)",
+      "note": "Selective layer quantization preserving higher precision on attention layers while compressing MoE expert weights."
+    }
+  ],
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "Llama 4 Community License",
+    "weightsUrl": "https://huggingface.co/unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF",
+    "modelCardUrl": "https://huggingface.co/unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF",
+    "parameters": {
+      "total": {
+        "raw": "109B",
+        "approximate": true,
+        "unit": "parameters"
+      },
+      "activePerToken": {
+        "raw": "17B",
+        "approximate": true,
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 10000000
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true,
+    "stream": true
+  },
+  "description": {
+    "zh-CN": "Llama-4-Scout-17B-16E-Instruct-GGUF 是社区作者 Unsloth AI 基于 Meta Llama 4 Scout（1090 亿总参数、170 亿激活参数的 16 专家 MoE 底座）构建的动态量化 GGUF 衍生模型，遵循 Llama 4 社区许可。它借助重要性矩阵（imatrix）与分层混合精度策略，对关键注意力层保留更高位宽并对专家层采用紧凑量化，覆盖 IQ1_S 至 Q8_0 多种档位，适合在 llama.cpp 与 Ollama 等本地环境中运行超长上下文推理。",
+    "en": "Llama-4-Scout-17B-16E-Instruct-GGUF (Unsloth Dynamic 2.0) is a community-quantized GGUF derivative published by Unsloth AI within the Unsloth Dynamic Quants family, derived from Meta's Llama 4 Scout 17B-16E Instruct model under the Llama 4 Community License. Retaining the 109B-total and 17B-active Mixture-of-Experts architecture alongside its 10M-token context window while applying selective layer-wise Dynamic 2.0 quantization across 2-bit through 8-bit tiers, it enables practical local execution on consumer GPUs, workstation servers, and llama.cpp runtimes."
+  },
+  "docsUrl": "https://huggingface.co/unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF",
+  "tags": [
+    "community-derivative",
+    "gguf",
+    "quantization",
+    "imatrix"
+  ],
+  "sources": [
+    "source:unsloth/llama-4-scout-gguf-card",
+    "source:unsloth/dynamic-quants-docs"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/derivedFrom/0/baseModel",
+        "/derivedFrom/0/method",
+        "/derivedFrom/0/quantization",
+        "/derivedFrom/0/license",
+        "/architecture/parameters/total/raw",
+        "/architecture/parameters/activePerToken/raw",
+        "/limits/contextWindow"
+      ],
+      "revision": "2025-04",
+      "factFingerprint": "sha256:973ab8fe49d2d1f6883517e6bc31be7678761ee8fac79d450ec2ad8ba470fef8",
+      "reviewedAt": "2026-12-29",
+      "omittedChecklistItems": [
+        {
+          "item": "predecessor",
+          "reason": "Community quantized derivative linked via derivedFrom to model:meta/llama-4-scout rather than a generational predecessor."
+        }
+      ]
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/derivedFrom/0/baseModel",
+        "/derivedFrom/0/method",
+        "/derivedFrom/0/quantization",
+        "/derivedFrom/0/license",
+        "/architecture/parameters/total/raw",
+        "/architecture/parameters/activePerToken/raw",
+        "/limits/contextWindow"
+      ],
+      "revision": "2025-04",
+      "factFingerprint": "sha256:973ab8fe49d2d1f6883517e6bc31be7678761ee8fac79d450ec2ad8ba470fef8",
+      "reviewedAt": "2026-12-29",
+      "omittedChecklistItems": [
+        {
+          "item": "predecessor",
+          "reason": "Community quantized derivative linked via derivedFrom to model:meta/llama-4-scout rather than a generational predecessor."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "changeId": "xai-grok-4.20-multi-agent-2026-12-29-001",
+  "subject": "model:xai/grok-4.20-multi-agent",
+  "subjectPath": "models/xai/grok-4.20-multi-agent/model.jsonc",
+  "revision": "2026-03-09",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T16:00:00Z",
+  "actor": {
+    "id": "us-xai",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial web-verified registry record for Grok 4.20 Multi-Agent based on live SpaceXSI / xAI developer documentation.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "multi-agent-orchestrated",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Grok 4.20 Multi-Agent（固定快照 grok-4.20-multi-agent-0309）是 xAI（SpaceX Super Intelligence）基于 4.20 架构在 Grok 家族中推出的并行多智能体公测模型。它具备 1,000,000 Token 上下文与文本、图像输入，单次请求可在服务端并行调度 4 个（low/medium）或 16 个（high/xhigh）子代理协同检索、交叉验证并由主代理综合结论，子代理中间状态以加密载荷返回，面向跨领域深度研究与复杂信息综合。",
+        "en": "Grok 4.20 Multi-Agent (pinned release grok-4.20-multi-agent-0309) is a parallel multi-agent research model in the Grok family from xAI (SpaceX Super Intelligence), introduced in March 2026 alongside the 4.20 release line and documented as a beta feature. Equipped with a 1,000,000-token context window and native text and image inputs, it orchestrates 4 collaborating agents at low or medium effort and 16 agents at high or xhigh effort to search, cross-check, and synthesize findings through a leader agent while returning encrypted sub-agent state for multi-turn research workflows via the commercial API."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/release/date",
+            "/limits/contextWindow",
+            "/modalities/input",
+            "/modalities/output",
+            "/reasoning/effortLevels",
+            "/reasoning/effortAliases",
+            "/features"
+          ],
+          "revision": "2026-12-29",
+          "factFingerprint": "sha256:55b8aa3d6eaba27b2ca66b6d2526a820c09593d04826ab7a9c3c4fb4cb322a9d",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/release/date",
+            "/limits/contextWindow",
+            "/modalities/input",
+            "/modalities/output",
+            "/reasoning/effortLevels",
+            "/reasoning/effortAliases",
+            "/features"
+          ],
+          "revision": "2026-12-29",
+          "factFingerprint": "sha256:55b8aa3d6eaba27b2ca66b6d2526a820c09593d04826ab7a9c3c4fb4cb322a9d",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.grok.com/developers/models/grok-4.20-multi-agent-0309"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:xai/grok"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "prompt_caching": true,
+        "context_caching_implicit": true,
+        "structured_output": true,
+        "json_schema": true,
+        "stream": true,
+        "vision": true,
+        "web_search": true,
+        "code_execution": true,
+        "file_search": true,
+        "mcp_native": true,
+        "batch_api": true,
+        "reasoning": true,
+        "extended_thinking": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 1000000,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "tool-call"
+        ],
+        "output": [
+          "text",
+          "tool-call",
+          "structured-data"
+        ],
+        "ingestionPaths": {
+          "image": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Grok 4.20 Multi-Agent"
+    },
+    {
+      "op": "add",
+      "path": "/parameters",
+      "newValue": {
+        "logprobs": {
+          "behavior": "ignored",
+          "note": "Silently ignored on grok-4.20 and newer models per SpaceXSI REST API documentation."
+        },
+        "presence_penalty": {
+          "behavior": "rejected",
+          "note": "Not supported by reasoning models per SpaceXSI REST API documentation."
+        },
+        "stop": {
+          "behavior": "rejected",
+          "note": "Not supported by reasoning models per SpaceXSI REST API documentation."
+        },
+        "reasoning_effort": {
+          "behavior": "remapped",
+          "mappedTo": "agent_count",
+          "defaultValue": "low",
+          "note": "Maps low/medium to 4 collaborating agents and high/xhigh to 16 collaborating agents."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "reasoning"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:xai/xai"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": false,
+        "defaultEffort": "low",
+        "effortLevels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "effortAliases": {
+          "low": "4-agents",
+          "medium": "4-agents",
+          "high": "16-agents",
+          "xhigh": "16-agents"
+        },
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-03",
+        "dateStatus": "confirmed",
+        "source": "source:xai/docs-release-notes",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-03-09"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:xai/docs-models",
+        "source:xai/docs-release-notes",
+        "source:xai/docs-tools-overview"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "preview"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "multi-agent",
+        "deep-research",
+        "reasoning",
+        "long-context"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "search",
+        "decision",
+        "image-understanding"
+      ]
+    }
+  ],
+  "sources": [
+    "source:xai/docs-models",
+    "source:xai/docs-release-notes"
+  ]
+}

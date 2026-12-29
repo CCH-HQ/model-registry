@@ -1,0 +1,153 @@
+{
+  "name": "Grok 4.7",
+  "family": "family:xai/grok",
+  "publisher": "org:xai/xai",
+  "revision": "2026-09-21",
+  "tasks": [
+    "text-generation",
+    "code",
+    "reasoning",
+    "image-understanding",
+    "decision"
+  ],
+  "positioning": [
+    "flagship",
+    "frontier",
+    "reasoning"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-09-21",
+    "dateStatus": "confirmed",
+    "source": "source:xai/news-grok-4-7",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "openWeights": false,
+    "knowledgeCutoff": "2026-05"
+  },
+  "limits": {
+    "contextWindow": 500000,
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "tool-call"
+    ],
+    "output": [
+      "text",
+      "tool-call",
+      "structured-data"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": false,
+    "defaultEffort": "high",
+    "effortLevels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "thinkingIncludedInOutput": true
+  },
+  "features": {
+    "function_calling": true,
+    "parallel_function_calling": true,
+    "prompt_caching": true,
+    "context_caching_implicit": true,
+    "structured_output": true,
+    "json_schema": true,
+    "stream": true,
+    "vision": true,
+    "web_search": true,
+    "code_execution": true,
+    "file_search": true,
+    "mcp_native": true,
+    "batch_api": true,
+    "reasoning": true,
+    "extended_thinking": true
+  },
+  "parameters": {
+    "logprobs": {
+      "behavior": "ignored",
+      "note": "Silently ignored on grok-4.20 and newer models per SpaceXSI REST API documentation."
+    },
+    "presence_penalty": {
+      "behavior": "rejected",
+      "note": "Not supported by reasoning models per SpaceXSI REST API documentation."
+    },
+    "stop": {
+      "behavior": "rejected",
+      "note": "Not supported by reasoning models per SpaceXSI REST API documentation."
+    },
+    "reasoning_effort": {
+      "behavior": "effective",
+      "defaultValue": "high",
+      "note": "Accepts low, medium, high (default), and xhigh; reasoning cannot be disabled."
+    }
+  },
+  "description": {
+    "zh-CN": "Grok 4.7 是 xAI（SpaceX Super Intelligence）在 Grok 家族中推出的旗舰闭源推理模型，承接 Grok 4.6，面向软件工程、长程智能体协作与高复杂度知识工作。公开 API 提供 500,000 Token 上下文、2026 年 5 月知识截止日期与不设独立上限的文本输出，支持文本与图像输入、四档可调推理强度（默认 high）、自动前缀缓存、并行函数调用、结构化输出、服务端工具、Batch API 与美国区域专属端点，仅通过第一方商业 API 提供。",
+    "en": "Grok 4.7 is a flagship closed-weight reasoning language model in the Grok family from xAI (SpaceX Super Intelligence), succeeding Grok 4.6 for software engineering, multi-step agentic workflows, and demanding knowledge work. Via the public xAI API it offers a 500,000-token context window, a May 2026 knowledge cutoff, and no fixed output token cap, accepting text and image inputs for text and structured outputs. It supports configurable low, medium, high (default), and xhigh reasoning effort, automatic prefix caching, parallel function calling, server-side tools, Batch API jobs, encrypted reasoning state on Responses, and optional US regional processing."
+  },
+  "docsUrl": "https://docs.grok.com/developers/grok-4-7",
+  "tags": [
+    "flagship",
+    "reasoning",
+    "coding",
+    "agentic",
+    "us-regional"
+  ],
+  "sources": [
+    "source:xai/docs-models",
+    "source:xai/docs-grok-4-7",
+    "source:xai/news-grok-4-7",
+    "source:xai/docs-regions"
+  ],
+  "notes": "Grok 4.7 Fast uses the same underlying model at higher speed exclusively inside Grok Build plans and is not exposed on the public xAI API.",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/release/date",
+        "/architecture/knowledgeCutoff",
+        "/limits/contextWindow",
+        "/modalities/input",
+        "/modalities/output",
+        "/reasoning/effortLevels",
+        "/reasoning/defaultEffort",
+        "/features"
+      ],
+      "revision": "2026-12-29",
+      "factFingerprint": "sha256:a50b7b725704690da1d6528bc5b32eefa962ba4d9b7536366af3bd1cd270945a",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/release/date",
+        "/architecture/knowledgeCutoff",
+        "/limits/contextWindow",
+        "/modalities/input",
+        "/modalities/output",
+        "/reasoning/effortLevels",
+        "/reasoning/defaultEffort",
+        "/features"
+      ],
+      "revision": "2026-12-29",
+      "factFingerprint": "sha256:a50b7b725704690da1d6528bc5b32eefa962ba4d9b7536366af3bd1cd270945a",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

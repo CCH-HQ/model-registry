@@ -1,0 +1,141 @@
+{
+  "name": "Grok 4.3",
+  "family": "family:xai/grok",
+  "publisher": "org:xai/xai",
+  "revision": "2026-04",
+  "tasks": [
+    "text-generation",
+    "code",
+    "reasoning",
+    "image-understanding",
+    "decision"
+  ],
+  "positioning": [
+    "workhorse",
+    "fast",
+    "reasoning"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-04",
+    "dateStatus": "confirmed",
+    "source": "source:xai/migration-may-15-2026",
+    "sourceKind": "api_changelog"
+  },
+  "architecture": {
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 1000000,
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "tool-call"
+    ],
+    "output": [
+      "text",
+      "tool-call",
+      "structured-data"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true,
+    "defaultEffort": "low",
+    "effortLevels": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "thinkingIncludedInOutput": true
+  },
+  "features": {
+    "function_calling": true,
+    "parallel_function_calling": true,
+    "prompt_caching": true,
+    "context_caching_implicit": true,
+    "structured_output": true,
+    "json_schema": true,
+    "stream": true,
+    "vision": true,
+    "web_search": true,
+    "code_execution": true,
+    "file_search": true,
+    "mcp_native": true,
+    "batch_api": true,
+    "reasoning": true,
+    "adaptive_thinking": true
+  },
+  "parameters": {
+    "logprobs": {
+      "behavior": "ignored",
+      "note": "Silently ignored on grok-4.20 and newer models."
+    },
+    "reasoning_effort": {
+      "behavior": "effective",
+      "defaultValue": "low",
+      "note": "Supports none (disables reasoning), low (default), medium, high, and xhigh."
+    }
+  },
+  "description": {
+    "zh-CN": "Grok 4.3 是 xAI（SpaceX Super Intelligence）在 Grok 家族中推出的主力闭源多模态语言模型，承接 Grok 4.20 及 2026 年 5 月退役的早期 Grok 3/4 系列负载。模型支持关闭或开启思考，提供五级推理强度（none 至 xhigh，默认 low）与 1,000,000 Token 上下文，覆盖美欧多区域推理集群。它原生支持文本与图像输入、函数调用、结构化输出、自动前缀缓存、服务端工具、优先调度及 Batch API，兼顾低延迟交互与长文档代理任务。",
+    "en": "Grok 4.3 is a workhorse closed-weight multimodal language model in the Grok family from xAI (SpaceX Super Intelligence), advancing from Grok 4.20 and serving as the primary migration target for retired Grok 3 and Grok 4 workloads. Uniquely within the active 4.x line, it provides toggleable reasoning across five effort levels—none, low (default), medium, high, and xhigh—paired with a 1,000,000-token context window deployed across US and EU inference clusters. It supports text and image inputs, parallel function calling, JSON schema structured outputs, prefix caching, server-side tools, priority processing, and Batch API execution."
+  },
+  "docsUrl": "https://docs.grok.com/developers/models/grok-4.3",
+  "tags": [
+    "workhorse",
+    "long-context",
+    "toggleable-reasoning"
+  ],
+  "sources": [
+    "source:xai/docs-models",
+    "source:xai/migration-may-15-2026",
+    "source:xai/docs-pricing"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/release/date",
+        "/limits/contextWindow",
+        "/modalities/input",
+        "/modalities/output",
+        "/reasoning/toggleable",
+        "/reasoning/effortLevels",
+        "/reasoning/defaultEffort",
+        "/features"
+      ],
+      "revision": "2026-12-29",
+      "factFingerprint": "sha256:b9ea28bee3b65265478f585b8081f50cd52046a94a8d21f68749034923584df7",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/release/date",
+        "/limits/contextWindow",
+        "/modalities/input",
+        "/modalities/output",
+        "/reasoning/toggleable",
+        "/reasoning/effortLevels",
+        "/reasoning/defaultEffort",
+        "/features"
+      ],
+      "revision": "2026-12-29",
+      "factFingerprint": "sha256:b9ea28bee3b65265478f585b8081f50cd52046a94a8d21f68749034923584df7",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Claude API Code Execution Sandbox",
+  "owner": "provider:anthropic/anthropic",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Claude API 代码执行沙箱是 Anthropic 提供的托管容器运行时资源，支持模型在隔离环境中编写并执行代码、处理文件及验证计算结果。当与动态过滤版联网搜索或网页抓取工具联合启用时该工具免费包含；单独调用则以组织为单位提供每月免费容器时长配额，超出后按每容器每小时独立计费并设五分钟最低计费时长。",
+    "en": "The Claude API Code Execution tool is an Anthropic-managed sandboxed container runtime that allows Claude to write and run code, inspect files, transform structured data, and verify calculations inside isolated execution environments during a Messages API turn. When paired with dynamic-filtering web search or web fetch tools, container execution is bundled with those tools; standalone usage follows organization-level monthly container-hour allowances and per-container hourly metering with a five-minute minimum session duration."
+  },
+  "meter": "container_hours",
+  "invocationModes": [
+    "server_tool"
+  ],
+  "applicableServices": [
+    "service:anthropic/anthropic/messages-api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:anthropic/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      },
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "code_interpreter": {
+          "price": "0.05",
+          "status": "priced",
+          "unit": "per_hour",
+          "meter": "container_hours",
+          "freeAllowance": {
+            "quantity": 1550,
+            "unit": "container_hours",
+            "resetPeriod": "monthly",
+            "scope": "organization"
+          },
+          "source": "source:anthropic/pricing",
+          "note": "Included free when used with web_search_20260209+ or web_fetch_20260209+; standalone usage billed at $0.05/container-hour after 1,550 free org hours/month with a 5-minute minimum container session."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:anthropic/pricing"
+  ],
+  "applicableModels": [
+    "model:anthropic/claude-fable-5",
+    "model:anthropic/claude-fable-5-1",
+    "model:anthropic/claude-fable-5-2",
+    "model:anthropic/claude-mythos-preview",
+    "model:anthropic/claude-mythos-5",
+    "model:anthropic/claude-mythos-5-1",
+    "model:anthropic/claude-mythos-5-2",
+    "model:anthropic/claude-opus-4-5",
+    "model:anthropic/claude-opus-4-6",
+    "model:anthropic/claude-opus-4-7",
+    "model:anthropic/claude-opus-4-8",
+    "model:anthropic/claude-opus-5",
+    "model:anthropic/claude-opus-5-5",
+    "model:anthropic/claude-opus-5-6",
+    "model:anthropic/claude-sonnet-4-6",
+    "model:anthropic/claude-sonnet-5",
+    "model:anthropic/claude-sonnet-5-5",
+    "model:anthropic/claude-sonnet-5-6",
+    "model:anthropic/claude-haiku-4-5",
+    "model:anthropic/claude-haiku-5-5"
+  ]
+}

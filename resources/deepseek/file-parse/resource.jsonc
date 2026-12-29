@@ -1,0 +1,46 @@
+{
+  "name": "DeepSeek File Parsing & OCR API",
+  "owner": "org:deepseek/deepseek",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "深度求索文档解析与 OCR 识别服务，支持 PDF 与办公文档页面结构化抽取，按每千页成功解析计费。",
+    "en": "DeepSeek's file parsing and OCR extraction API for PDF and document pipelines, billed per 1,000 successfully parsed pages."
+  },
+  "meter": "per_k_pages",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableServices": [
+    "service:deepseek/api/platform"
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:deepseek/pricing-zh",
+      "unit": "per_k_calls",
+      "charges": {
+        "file_search": {
+          "price": "1.5",
+          "unit": "per_k_pages",
+          "requestScope": "successful_only",
+          "note": "1.5 CNY per 1,000 parsed pages"
+        }
+      }
+    },
+    "USD": {
+      "source": "source:deepseek/pricing-en",
+      "unit": "per_k_calls",
+      "charges": {
+        "file_search": {
+          "price": "0.225",
+          "unit": "per_k_pages",
+          "requestScope": "successful_only",
+          "note": "0.225 USD per 1,000 parsed pages"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:deepseek/pricing-zh",
+    "source:deepseek/pricing-en"
+  ]
+}

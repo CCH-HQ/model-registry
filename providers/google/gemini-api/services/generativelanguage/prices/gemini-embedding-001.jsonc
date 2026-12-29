@@ -1,0 +1,47 @@
+{
+  "offer": "gemini-embedding-001",
+  "service": "service:google/gemini-api/generativelanguage",
+  "target": "model:google/gemini-embedding-001",
+  "seller": "org:google/deepmind",
+  "billingEntity": "org:google/deepmind",
+  "callIds": [
+    "gemini-embedding-001"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "paid",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:google/gemini-api-pricing",
+      "unit": "per_M_tokens",
+      "charges": {
+        "embedding": {
+          "price": "0.15",
+          "unit": "per_M_tokens",
+          "note": "Text embedding input rate."
+        },
+        "batch_input": {
+          "price": "0.075",
+          "unit": "per_M_tokens",
+          "note": "Batch API text embedding rate (50% off)."
+        }
+      },
+      "rules": {
+        "batch_tier": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "embedding"
+          ],
+          "multiplier": "0.5",
+          "source": "source:google/gemini-api-pricing"
+        }
+      }
+    }
+  }
+}

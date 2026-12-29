@@ -1,0 +1,114 @@
+{
+  "name": "Hunyuan-A13B",
+  "family": "family:tencent/hunyuan",
+  "publisher": "org:tencent/hunyuan",
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "code"
+  ],
+  "positioning": [
+    "open-weights"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2025-06",
+    "dateStatus": "confirmed",
+    "source": "source:tencent/hunyuan-docs",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "MoE",
+    "openWeights": true,
+    "parameters": {
+      "total": {
+        "raw": "80B",
+        "exact": 80000000000,
+        "approximate": true
+      },
+      "activePerToken": {
+        "raw": "13B",
+        "exact": 13000000000,
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 256000
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true
+  },
+  "features": {
+    "stream": true,
+    "function_calling": true,
+    "structured_output": true,
+    "reasoning": true,
+    "open_weights": true
+  },
+  "description": {
+    "zh-CN": "Hunyuan-A13B 是腾讯混元推出的开源权重与云端托管并行的混合专家模型，总参数约 80B、每 token 激活参数 13B，定位高效率主力推理与通用部署。该代际模型支持 256K 超长上下文，并在同一权重内提供可切换的快慢思考模式与工具调用能力，适用于私有化部署、智能体工具编排、长文本摘要以及需要兼顾吞吐与逻辑深度的研发场景。",
+    "en": "Hunyuan-A13B is Tencent Hunyuan's open-weights and API-hosted mixture-of-experts model with roughly 80B total parameters and 13B active parameters per token, positioned for efficient workhorse deployment across cloud and self-hosted environments. Offering a 256K context window, toggleable fast and slow reasoning modes, streaming responses, structured outputs, and function calling within a single model, this generation suits private hosting, agentic tool orchestration, long-document summarization, and software engineering workloads that balance high throughput with analytical depth."
+  },
+  "docsUrl": "https://cloud.tencent.com/document/product/1729",
+  "tags": [
+    "moe",
+    "open-weights",
+    "toggleable-reasoning"
+  ],
+  "sources": [
+    "source:tencent/hunyuan-docs",
+    "source:tencent/hunyuan-pricing"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/architecture",
+        "/limits",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:04981783a33e163ec8a14f7ef22c49e9adbb5dc15bf606d9939438fd2f949de0",
+      "reviewedAt": "2026-12-29",
+      "omittedChecklistItems": [
+        {
+          "item": "predecessor",
+          "reason": "First 80B-A13B open-weights hybrid-reasoning MoE release in this parameter tier."
+        }
+      ]
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/architecture",
+        "/limits",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:04981783a33e163ec8a14f7ef22c49e9adbb5dc15bf606d9939438fd2f949de0",
+      "reviewedAt": "2026-12-29",
+      "omittedChecklistItems": [
+        {
+          "item": "predecessor",
+          "reason": "First 80B-A13B open-weights hybrid-reasoning MoE release in this parameter tier."
+        }
+      ]
+    }
+  }
+}

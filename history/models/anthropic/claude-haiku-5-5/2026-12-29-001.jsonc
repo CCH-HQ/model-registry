@@ -1,0 +1,298 @@
+{
+  "changeId": "2026-12-29-001",
+  "subject": "model:anthropic/claude-haiku-5-5",
+  "subjectPath": "models/anthropic/claude-haiku-5-5/model.jsonc",
+  "revision": "r1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-10-07"
+  },
+  "recordedAt": "2026-12-29T16:00:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "agent:us-anthropic",
+    "role": "trusted_agent",
+    "identity": "us-anthropic"
+  },
+  "reason": "Initial web-verified curation of model:anthropic/claude-haiku-5-5 from official Anthropic documentation.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false,
+        "modelCardUrl": "https://www.anthropic.com/document/claude-haiku-5-5-system-card",
+        "knowledgeCutoff": "2026-06"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Claude Haiku 5.5 是 Anthropic 推出的 Haiku 系列快速轻量多模态模型，承接 Claude Haiku 4.5 并将知识截止日期更新至 2026 年 6 月。本代首次为 Haiku 线带来 1M token 上下文窗口、128K 输出上限、新一代分词器、五档自适应思考（默认 medium 努力档位）及美国数据驻留控制，同时采用不可变无日期模型 ID 并停止支持助手预填充。模型兼顾极低响应延迟与多步工具、视觉及计算机操控能力，适合高频交互与大规模并行智能体任务。",
+        "en": "Claude Haiku 5.5 is Anthropic's fast, lightweight multimodal model succeeding Claude Haiku 4.5, updating the knowledge cutoff to June 2026 and upgrading the Haiku tier to a 1M-token context window and 128K max output. Adopting Anthropic's newer tokenizer and immutable dateless model IDs, this generation introduces five-tier adaptive thinking defaulting to medium effort alongside US data residency while removing assistant prefill. Built for high-speed throughput, it supports vision, PDF analysis, strict tool calling, and computer use for real-time applications and parallel sub-agent orchestration."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/positioning",
+            "/limits/contextWindow",
+            "/limits/maxOutputTokens",
+            "/reasoning",
+            "/features",
+            "/inherits",
+            "/architecture/knowledgeCutoff"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:2bebca05dd9a54a0af4b4e82c8c0ce19fe357c773db4acf4c325653cb66bca83",
+          "reviewedAt": "2026-12-29",
+          "omittedChecklistItems": [
+            {
+              "item": "specs_and_capabilities",
+              "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+            }
+          ]
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/positioning",
+            "/limits/contextWindow",
+            "/limits/maxOutputTokens",
+            "/reasoning",
+            "/features",
+            "/inherits",
+            "/architecture/knowledgeCutoff"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:2bebca05dd9a54a0af4b4e82c8c0ce19fe357c773db4acf4c325653cb66bca83",
+          "reviewedAt": "2026-12-29",
+          "omittedChecklistItems": [
+            {
+              "item": "specs_and_capabilities",
+              "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release": "source:anthropic/news-claude-haiku-5-5",
+        "/limits": "source:anthropic/models-overview",
+        "/features": "source:anthropic/models-overview",
+        "/features/assistant_prefill": "source:anthropic/thinking-config",
+        "/features/strict_tools": "source:anthropic/structured-outputs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:anthropic/claude-haiku"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "prompt_caching": true,
+        "extended_thinking": false,
+        "adaptive_thinking": true,
+        "interleaved_thinking": true,
+        "structured_output": true,
+        "strict_tools": true,
+        "stream": true,
+        "vision": true,
+        "pdf_input": true,
+        "computer_use": true,
+        "batch_api": true,
+        "web_search": true,
+        "code_execution": true,
+        "tool_search": true,
+        "assistant_prefill": false,
+        "fast_mode": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/inherits",
+      "newValue": {
+        "from": "model:anthropic/claude-haiku-4-5",
+        "revision": "r1"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": {
+          "raw": "1M",
+          "exact": 1000000,
+          "unit": "tokens"
+        },
+        "maxOutputTokens": 128000,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "document"
+        ],
+        "output": [
+          "text",
+          "tool-call",
+          "computer-action",
+          "structured-data"
+        ],
+        "inputFormats": [
+          "pdf",
+          "png",
+          "jpeg",
+          "webp"
+        ],
+        "outputFormats": [
+          "json",
+          "markdown"
+        ],
+        "ingestionPaths": {
+          "image": "native",
+          "pdf": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Claude Haiku 5.5"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Uses Anthropic's newer tokenizer (~30% more tokens for the same text compared to Claude Sonnet 4.6 and earlier)."
+    },
+    {
+      "op": "add",
+      "path": "/parameters",
+      "newValue": {
+        "output_config.effort": {
+          "behavior": "effective",
+          "defaultValue": "medium",
+          "note": "Supported effort levels: low, medium, high, xhigh, max."
+        },
+        "inference_geo": {
+          "behavior": "effective",
+          "defaultValue": "global",
+          "note": "Supports 'global' and 'us' (US-only processing billed at 1.1x on Claude 4.6+)."
+        },
+        "assistant_prefill": {
+          "behavior": "rejected",
+          "note": "Final assistant message prefill is rejected on Claude 4.6+ and Mythos Preview."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "fast",
+        "lightweight"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:anthropic/anthropic"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": true,
+        "thinkingIncludedInOutput": true,
+        "defaultEffort": "medium",
+        "effortLevels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-07",
+        "dateStatus": "confirmed",
+        "source": "source:anthropic/news-claude-haiku-5-5",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "r1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:anthropic/news-claude-haiku-5-5",
+        "source:anthropic/models-overview",
+        "source:anthropic/thinking",
+        "source:anthropic/structured-outputs",
+        "source:anthropic/effort"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "tokenizer-v2-4.7-plus"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "code",
+        "reasoning",
+        "image-understanding",
+        "decision"
+      ]
+    }
+  ],
+  "sources": [
+    "source:anthropic/news-claude-haiku-5-5",
+    "source:anthropic/models-overview"
+  ]
+}

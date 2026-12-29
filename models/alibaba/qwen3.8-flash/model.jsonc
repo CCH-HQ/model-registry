@@ -1,0 +1,111 @@
+{
+  "name": "Qwen3.8-Flash",
+  "family": "family:alibaba/qwen-flash",
+  "publisher": "org:alibaba/qwen",
+  "release": {
+    "date": "2026-08-26",
+    "dateStatus": "confirmed",
+    "source": "source:alibaba/pricing-zh",
+    "sourceKind": "pricing_page"
+  },
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "code",
+    "image-understanding"
+  ],
+  "positioning": [
+    "fast"
+  ],
+  "stage": "ga",
+  "architecture": {
+    "kind": "moe",
+    "openWeights": false,
+    "parameters": {
+      "total": {
+        "raw": "125B"
+      },
+      "activePerToken": {
+        "raw": "6B"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": {
+      "raw": "1M",
+      "exact": 1000000,
+      "unit": "tokens"
+    },
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true,
+    "thinkingIncludedInOutput": true
+  },
+  "features": {
+    "stream": true,
+    "function_calling": true,
+    "structured_output": true,
+    "json_schema": true,
+    "vision": true,
+    "reasoning": true,
+    "context_caching_explicit": true,
+    "context_caching_implicit": true
+  },
+  "docsUrl": "https://help.aliyun.com/zh/model-studio/model-pricing",
+  "sources": [
+    "source:alibaba/pricing-zh",
+    "source:alibaba/pricing-en"
+  ],
+  "description": {
+    "zh-CN": "Qwen3.8-Flash 是阿里巴巴通义千问团队推出的超稀疏高效多模态模型，基于 1250 亿总参数、单 token 仅激活 60 亿参数的混合专家架构，并支持 1M token 超长上下文窗口。作为 Qwen-Flash 高速系列的升级代系，它同时支持文本与图像原生输入、可切换思考推理、工具调用与上下文缓存，面向高吞吐实时对话、文档信息抽取、低延迟智能体路由及大规模批处理前筛任务。",
+    "en": "Qwen3.8-Flash is Alibaba Qwen team's ultra-sparse multimodal model built on a 125B-parameter Mixture-of-Experts backbone that activates 6B parameters per token while supporting a full 1M-token context window. Advancing the Qwen-Flash speed-oriented family, it accepts native text and image inputs with toggleable chain-of-thought reasoning, function calling, structured JSON output, and explicit or implicit context caching. Its compact active-parameter footprint targets high-throughput real-time chat, large-scale document extraction, fast agent sub-routing, and latency-sensitive multimodal production applications."
+  },
+  "revision": "2026-12-29.1",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2026-12-29.1",
+      "factFingerprint": "sha256:1d1a6e9505f76689c7b66aced720685805c71c4c28c70c0152bf9db6660d144d",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2026-12-29.1",
+      "factFingerprint": "sha256:1d1a6e9505f76689c7b66aced720685805c71c4c28c70c0152bf9db6660d144d",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

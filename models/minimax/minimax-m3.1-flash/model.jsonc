@@ -1,0 +1,112 @@
+{
+  "name": "MiniMax-M3.1-Flash",
+  "family": "family:minimax/minimax-text",
+  "publisher": "org:minimax/minimax",
+  "release": {
+    "date": "2026-10-19",
+    "dateStatus": "confirmed",
+    "source": "source:minimax/release-notes-en",
+    "sourceKind": "api_changelog"
+  },
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "code",
+    "image-understanding",
+    "video-understanding"
+  ],
+  "positioning": [
+    "fast"
+  ],
+  "stage": "ga",
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/MiniMaxAI"
+  },
+  "limits": {
+    "contextWindow": {
+      "raw": "1M",
+      "exact": 1000000,
+      "unit": "tokens"
+    },
+    "maxOutputTokens": 524288,
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "video": "native"
+    }
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": false,
+    "thinkingIncludedInOutput": true
+  },
+  "features": {
+    "stream": true,
+    "function_calling": true,
+    "parallel_function_calling": true,
+    "structured_output": true,
+    "vision": true,
+    "video_input": true,
+    "reasoning": true,
+    "adaptive_thinking": true,
+    "context_caching_implicit": true,
+    "open_weights": true
+  },
+  "docsUrl": "https://platform.minimax.cn/docs/guides/text-models-matrix",
+  "sources": [
+    "source:minimax/models-matrix-zh",
+    "source:minimax/release-notes-en",
+    "source:minimax/pricing-zh",
+    "source:minimax/pricing-en"
+  ],
+  "description": {
+    "zh-CN": "MiniMax-M3.1-Flash 是稀宇科技推出的高速高效开源多模态混合专家模型，延续 MiniMax-M3 架构演进并支持 1M token 上下文窗口与最高 512K 超长输出容量（默认输出上限 128K）。模型原生支持文本、图像与视频输入、自适应思考推理以及自动上下文缓存命中复用，在保持低响应延迟的同时胜任超长代码与报告生成、大规模多模态信息提取和高并发智能体子任务并行调度。",
+    "en": "MiniMax-M3.1-Flash is MiniMax's high-speed open-weight Mixture-of-Experts multimodal model, advancing the MiniMax-M3 generation with a 1M-token context window and an extended maximum output limit of 512K tokens (128K default). Accepting native text, image, and video inputs alongside adaptive chain-of-thought reasoning, parallel tool calling, and implicit context caching, it balances low-latency serving with unusually long output generation capacity. It fits large-scale multimodal extraction, long-form code and report synthesis, and high-concurrency sub-agent orchestration fleets."
+  },
+  "revision": "2026-12-29.1",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2026-12-29.1",
+      "factFingerprint": "sha256:2c46ee6ee088d5c462f66468465a3a8a09cb2020d277bb088de9c7d02464a8ac",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2026-12-29.1",
+      "factFingerprint": "sha256:2c46ee6ee088d5c462f66468465a3a8a09cb2020d277bb088de9c7d02464a8ac",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

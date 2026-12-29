@@ -1,0 +1,44 @@
+{
+  "name": "Claude Messages API",
+  "provider": "provider:anthropic/anthropic",
+  "seller": "org:anthropic/anthropic",
+  "operator": "org:anthropic/anthropic",
+  "billingEntity": "org:anthropic/anthropic",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "anthropic-messages"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.anthropic.com/v1/messages",
+      "accessRegion": "global",
+      "processingScope": "global_or_us_opt_in",
+      "protocol": "anthropic-messages",
+      "notes": "Primary Messages API endpoint; supports inference_geo='us' on Claude 4.6+ models at 1.1x pricing."
+    },
+    {
+      "url": "https://api.anthropic.com/v1/messages/batches",
+      "accessRegion": "global",
+      "processingScope": "global_or_us_opt_in",
+      "protocol": "anthropic-messages",
+      "notes": "Asynchronous Message Batches endpoint offering 50% discount on input and output tokens."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:anthropic/models-overview",
+    "source:anthropic/pricing",
+    "source:anthropic/data-residency",
+    "source:anthropic/batch-processing"
+  ]
+}

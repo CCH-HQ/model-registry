@@ -1,0 +1,49 @@
+{
+  "name": "xAI Collections Search Tool",
+  "owner": "org:xai/xai",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "xAI Collections Search 是由 xAI（SpaceX Super Intelligence）在第一方商业 API 中提供的托管知识库检索工具，与 Collections API 配合运行并按成功检索调用次数单独计量。开发者上传企业文档并构建向量索引集合后，Grok 4.x 模型及语音代理即可在推理过程中自动检索私有文档片段并生成带溯源依据的回答，无需在客户端自行编排检索链路，面向企业内部问答、技术文档助手与合规档案查询场景。",
+    "en": "xAI Collections Search is a managed knowledge-base retrieval tool operated by xAI (SpaceX Super Intelligence) on the xAI API, paired with the Collections API and metered separately per successful search call. Once developers upload documents into indexed collections, Grok 4.x language models and voice agents can query private corpora directly inside the server-side tool loop to ground responses with domain evidence, serving enterprise knowledge assistants, technical documentation search, and compliance retrieval without custom client-side RAG orchestration."
+  },
+  "meter": "per_k_calls",
+  "invocationModes": [
+    "responses_api",
+    "batch_api",
+    "realtime_voice"
+  ],
+  "applicableModels": [
+    "model:xai/grok-4.7",
+    "model:xai/grok-4.6",
+    "model:xai/grok-4.5",
+    "model:xai/grok-4.3",
+    "model:xai/grok-4.20-reasoning",
+    "model:xai/grok-4.20-non-reasoning",
+    "model:xai/grok-4.20-multi-agent",
+    "model:xai/grok-voice-3.0",
+    "model:xai/grok-voice-2.0"
+  ],
+  "applicableServices": [
+    "service:xai/xai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:xai/docs-pricing",
+      "sources": [
+        "source:xai/docs-pricing",
+        "source:xai/docs-tools-overview"
+      ],
+      "coverage": "complete",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "file_search": "2.5"
+      },
+      "notes": "Billed at $2.50 per 1,000 successful collections_search calls in addition to storage and model tokens."
+    }
+  },
+  "sources": [
+    "source:xai/docs-pricing",
+    "source:xai/docs-tools-overview"
+  ]
+}

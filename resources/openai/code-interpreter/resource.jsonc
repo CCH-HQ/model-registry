@@ -1,0 +1,31 @@
+{
+  "name": "OpenAI Code Interpreter Container",
+  "owner": "provider:openai/openai-api",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "OpenAI API 托管代码解释器（Code Interpreter）容器运行时，为模型提供隔离的 Python 执行沙箱与文件读写环境，用于数据分析、数学验算、图表绘制与代码验证。资源按托管容器会话独立计费，不同内存规格对应不同容器档位。",
+    "en": "OpenAI's hosted Code Interpreter container runtime provides an isolated Python sandbox and ephemeral workspace for data analysis, numerical verification, chart generation, and programmatic file processing. Container runtime is billed independently per session according to container memory tier."
+  },
+  "meter": "Hosted container sessions (20-minute baseline session for 1 GB container tier)",
+  "invocationModes": [
+    "responses_builtin_tool",
+    "assistants_builtin_tool"
+  ],
+  "applicableServices": [
+    "service:openai/openai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:openai/platform-pricing",
+      "unit": "per_session",
+      "charges": {
+        "code_interpreter": "0.03"
+      },
+      "notes": "Baseline 1 GB container billed at $0.03 per 20-minute container session; higher-memory hosted shell containers scale by RAM tier."
+    }
+  },
+  "sources": [
+    "source:openai/api-pricing",
+    "source:openai/platform-pricing"
+  ]
+}

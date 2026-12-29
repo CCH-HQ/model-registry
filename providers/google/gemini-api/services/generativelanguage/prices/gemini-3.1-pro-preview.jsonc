@@ -1,0 +1,133 @@
+{
+  "offer": "gemini-3.1-pro-preview",
+  "service": "service:google/gemini-api/generativelanguage",
+  "target": "model:google/gemini-3.1-pro",
+  "seller": "org:google/deepmind",
+  "billingEntity": "org:google/deepmind",
+  "callIds": [
+    "gemini-3.1-pro-preview",
+    "gemini-3.1-pro-preview-customtools"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "paid",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:google/gemini-api-pricing",
+      "unit": "per_M_tokens",
+      "charges": {
+        "input": {
+          "price": "2.00",
+          "unit": "per_M_tokens",
+          "note": "Standard rate for prompts <= 200,000 tokens."
+        },
+        "output": {
+          "price": "12.00",
+          "unit": "per_M_tokens",
+          "note": "Standard output (including thinking tokens) for prompts <= 200,000 tokens."
+        },
+        "cache_read": {
+          "price": "0.20",
+          "unit": "per_M_tokens",
+          "note": "Context caching read for prompts <= 200,000 tokens."
+        },
+        "cache_storage": {
+          "price": "4.50",
+          "unit": "per_M_tokens_per_hour",
+          "note": "Explicit context cache storage rate per 1M tokens per hour."
+        },
+        "batch_input": {
+          "price": "1.00",
+          "unit": "per_M_tokens",
+          "note": "Batch input for prompts <= 200,000 tokens ($2.00 for >200,000 tokens)."
+        },
+        "batch_output": {
+          "price": "6.00",
+          "unit": "per_M_tokens",
+          "note": "Batch output for prompts <= 200,000 tokens ($9.00 for >200,000 tokens)."
+        }
+      },
+      "rules": {
+        "long_context_volume": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "includesCacheRead": true,
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "up_to_200k": {
+              "lte": 200000,
+              "charges": {
+                "input": "2.00",
+                "output": "12.00",
+                "cache_read": "0.20"
+              },
+              "note": "Prompts <= 200k tokens"
+            },
+            "over_200k": {
+              "gt": 200000,
+              "charges": {
+                "input": "4.00",
+                "output": "18.00",
+                "cache_read": "0.40"
+              },
+              "note": "Prompts > 200k tokens (whole-request billing)"
+            }
+          },
+          "source": "source:google/gemini-api-pricing"
+        },
+        "batch_tier": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:google/gemini-api-pricing",
+          "note": "Batch API: 50% off input/output ($1.00/$6.00 <=200k; $2.00/$9.00 >200k). Context cache read & storage remain at Standard rates."
+        },
+        "flex_tier": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:google/gemini-api-pricing",
+          "note": "Flex inference: 50% off input/output ($1.00/$6.00 <=200k; $2.00/$9.00 >200k). Cache read & storage match Standard."
+        },
+        "priority_tier": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_storage"
+          ],
+          "multiplier": "1.8",
+          "source": "source:google/gemini-api-pricing",
+          "note": "Priority inference: 1.8x Standard ($3.60/$21.60/$0.36 <=200k; $7.20/$32.40/$0.72 >200k; storage $8.10/M/hr)."
+        }
+      },
+      "notes": "Paid Tier only; applies identically to gemini-3.1-pro-preview and gemini-3.1-pro-preview-customtools."
+    }
+  },
+  "resourceRefs": [
+    "resource:google/google-search-grounding"
+  ]
+}

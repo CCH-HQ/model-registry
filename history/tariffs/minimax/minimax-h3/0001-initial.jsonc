@@ -1,0 +1,152 @@
+{
+  "changeId": "minimax-h3-tariff-0001",
+  "subject": "service:minimax/platform/api#prices/minimax-h3",
+  "subjectPath": "providers/minimax/platform/services/api/prices/minimax-h3.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-07-31"
+  },
+  "recordedAt": "2026-12-29T15:55:00Z",
+  "actor": {
+    "id": "agent:data-cn-tier1",
+    "role": "trusted_agent",
+    "identity": "data-cn-tier1@cch-hq.org"
+  },
+  "reason": "Initial verified CNY + USD per-second tariff for MiniMax-H3 video family.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:minimax/minimax"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "MiniMax-H3",
+        "MiniMax-H3-Highspeed",
+        "MiniMax-H3-Lite"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "minimax-h3-per-second"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "CNY": {
+          "source": "source:minimax/pricing-zh",
+          "unit": "per_second",
+          "pricingStatus": "public",
+          "rateTables": {
+            "standard_2k": {
+              "video_output": "0.8"
+            },
+            "standard_768p": {
+              "video_output": "0.5"
+            },
+            "highspeed_768p": {
+              "video_output": "0.4"
+            },
+            "highspeed_480p": {
+              "video_output": "0.26"
+            },
+            "lite_768p": {
+              "video_output": "0.26"
+            },
+            "lite_480p": {
+              "video_output": "0.16"
+            }
+          },
+          "charges": {
+            "video_output": "0.5"
+          },
+          "notes": "Additional reference images beyond 5 free images incur 0.2 CNY per image."
+        },
+        "USD": {
+          "source": "source:minimax/pricing-en",
+          "unit": "per_second",
+          "pricingStatus": "public",
+          "rateTables": {
+            "standard_2k": {
+              "video_output": "0.13"
+            },
+            "standard_768p": {
+              "video_output": "0.08"
+            },
+            "highspeed_768p": {
+              "video_output": "0.06"
+            },
+            "highspeed_480p": {
+              "video_output": "0.04"
+            },
+            "lite_768p": {
+              "video_output": "0.04"
+            },
+            "lite_480p": {
+              "video_output": "0.025"
+            }
+          },
+          "charges": {
+            "video_output": "0.08"
+          },
+          "notes": "Additional reference images beyond 5 free images incur 0.04 USD per image."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:minimax/minimax"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:minimax/platform/api"
+    },
+    {
+      "op": "add",
+      "path": "/serviceMode",
+      "newValue": "realtime"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:minimax/minimax-h3"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_second"
+    }
+  ],
+  "sources": [
+    "source:minimax/pricing-zh",
+    "source:minimax/pricing-en"
+  ]
+}

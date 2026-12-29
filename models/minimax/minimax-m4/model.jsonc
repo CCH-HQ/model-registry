@@ -1,0 +1,124 @@
+{
+  "name": "MiniMax-M4",
+  "family": "family:minimax/minimax-text",
+  "publisher": "org:minimax/minimax",
+  "release": {
+    "date": "2026-12-03",
+    "dateStatus": "confirmed",
+    "source": "source:minimax/release-notes-en",
+    "sourceKind": "api_changelog"
+  },
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "code",
+    "image-understanding",
+    "video-understanding"
+  ],
+  "positioning": [
+    "flagship"
+  ],
+  "stage": "ga",
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/MiniMaxAI",
+    "parameters": {
+      "total": {
+        "raw": "2.74T"
+      },
+      "activePerToken": {
+        "raw": "66B"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": {
+      "raw": "1M",
+      "exact": 1000000,
+      "unit": "tokens"
+    },
+    "maxOutputTokens": 262144,
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "video": "native"
+    }
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": false,
+    "thinkingIncludedInOutput": true
+  },
+  "features": {
+    "stream": true,
+    "function_calling": true,
+    "parallel_function_calling": true,
+    "structured_output": true,
+    "json_schema": true,
+    "vision": true,
+    "video_input": true,
+    "reasoning": true,
+    "adaptive_thinking": true,
+    "interleaved_thinking": true,
+    "fast_mode": true,
+    "context_caching_implicit": true,
+    "open_weights": true,
+    "web_search": true
+  },
+  "docsUrl": "https://platform.minimax.cn/docs/guides/text-models-matrix",
+  "sources": [
+    "source:minimax/models-matrix-zh",
+    "source:minimax/release-notes-en",
+    "source:minimax/pricing-zh",
+    "source:minimax/pricing-en"
+  ],
+  "description": {
+    "zh-CN": "MiniMax-M4 是稀宇科技推出的第四代旗舰开源混合专家多模态大模型，承接 MiniMax-M3 演进路线并采用 2.74 万亿总参数、单 token 激活 660 亿参数的稀疏架构，具备 1M token 上下文窗口与最高 256K 输出长度（默认上限 128K）。该模型原生支持文本、图像与视频联合理解及自适应常开思考，提供常规版、Highspeed 加速版以及美国零数据留存托管节点，适用于全栈编码、长程智能体协作与多模态复杂推理。",
+    "en": "MiniMax-M4 is MiniMax's fourth-generation flagship open-weight Mixture-of-Experts multimodal model, succeeding MiniMax-M3 with 2.74T total parameters, 66B active parameters per token, a 1M-token context window, and up to 256K output tokens (128K default). It natively processes text, images, and video with always-on adaptive thinking, prompt caching, and parallel tool invocation. Served in standard, Highspeed, and US Zero Data Retention hosting tiers, it targets full-stack software engineering, long-horizon agent workflows, and multimodal synthesis."
+  },
+  "revision": "2026-12-29.1",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2026-12-29.1",
+      "factFingerprint": "sha256:b87ca728568901ec20cbaf4d99ab7d3defcfbfa369ee4b5d8d30dc394b43c698",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2026-12-29.1",
+      "factFingerprint": "sha256:b87ca728568901ec20cbaf4d99ab7d3defcfbfa369ee4b5d8d30dc394b43c698",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

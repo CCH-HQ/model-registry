@@ -1,0 +1,35 @@
+{
+  "name": "OpenAI File Search & Vector Storage",
+  "owner": "provider:openai/openai-api",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "OpenAI API 内置文件检索工具（File Search）与托管向量存储服务，支持对用户上传文档自动分块、建立语义索引并在 Responses API 中执行检索增强问答。费用由工具调用次数与超出免费额度的向量存储容量两部分共同构成。",
+    "en": "OpenAI's built-in File Search tool and managed vector store service automatically chunk, index, and retrieve uploaded documents during Responses API workflows. Usage is metered across both per-call retrieval invocations and daily vector store capacity beyond the included free allowance."
+  },
+  "meter": "File Search tool calls (per 1,000 calls) plus managed vector storage capacity (per GB-day after 1 GB free allowance)",
+  "invocationModes": [
+    "responses_builtin_tool"
+  ],
+  "applicableServices": [
+    "service:openai/openai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:openai/platform-pricing",
+      "unit": "per_k_calls",
+      "charges": {
+        "file_search": "2.5"
+      },
+      "rateTables": {
+        "vector_storage_per_GB_day": {
+          "file_search": "0.1"
+        }
+      },
+      "notes": "Tool calls billed at $2.50 per 1,000 calls in the Responses API; vector storage billed separately at $0.10 per GB-day above the 1 GB free tier."
+    }
+  },
+  "sources": [
+    "source:openai/api-pricing",
+    "source:openai/platform-pricing"
+  ]
+}

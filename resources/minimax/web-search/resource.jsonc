@@ -1,0 +1,40 @@
+{
+  "name": "MiniMax Built-in Web Search Tool",
+  "owner": "org:minimax/minimax",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "MiniMax 开放平台服务端内置联网搜索工具，按次分别以人民币（0.03 元/次）与美元（0.01 美元/次）计费。",
+    "en": "MiniMax Open Platform built-in server-side web search tool billed per request in CNY (0.03) and USD (0.01)."
+  },
+  "meter": "per_request",
+  "invocationModes": [
+    "builtin_server_tool"
+  ],
+  "applicableModels": [
+    "model:minimax/minimax-m4",
+    "model:minimax/minimax-m3.1-flash"
+  ],
+  "applicableServices": [
+    "service:minimax/platform/api"
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:minimax/pricing-zh",
+      "unit": "per_request",
+      "charges": {
+        "web_search": "0.03"
+      }
+    },
+    "USD": {
+      "source": "source:minimax/pricing-en",
+      "unit": "per_request",
+      "charges": {
+        "web_search": "0.01"
+      }
+    }
+  },
+  "sources": [
+    "source:minimax/pricing-zh",
+    "source:minimax/pricing-en"
+  ]
+}

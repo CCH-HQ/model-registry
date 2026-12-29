@@ -1,0 +1,93 @@
+{
+  "lab": "org:moonshot/moonshot",
+  "group": "cn_frontier",
+  "baselineDate": "2026-12-29",
+  "scope": {
+    "includeRetired": false,
+    "includeOpenWeightsOnly": true,
+    "includePreview": true,
+    "regions": [
+      "cn",
+      "global"
+    ],
+    "notes": "Covers all active Kimi K3 commercial API models, Highspeed & Batch tiers, search/fetch resources, and K2.7-Code deprecation notice."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://platform.kimi.com/docs/pricing/chat",
+      "kind": "pricing_page",
+      "label": "Kimi 开放平台计费文档 (CNY)",
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "url": "https://platform.kimi.ai/docs/pricing/chat",
+      "kind": "pricing_page",
+      "label": "Kimi Open Platform Pricing (USD)",
+      "checkedAt": "2026-12-29"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "Kimi K3.2 Flash",
+      "callId": "kimi-k3.2-flash",
+      "modelRef": "model:moonshot/kimi-k3.2-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "Kimi K3.1 Pro",
+      "callId": "kimi-k3.1-pro",
+      "modelRef": "model:moonshot/kimi-k3.1-pro",
+      "status": "covered"
+    },
+    {
+      "officialName": "Kimi K3.1 Pro Highspeed",
+      "callId": "kimi-k3.1-pro-highspeed",
+      "modelRef": "model:moonshot/kimi-k3.1-pro",
+      "status": "alias_of_covered",
+      "reason": "Highspeed serving tier of Kimi K3.1 Pro."
+    },
+    {
+      "officialName": "Kimi K3",
+      "callId": "kimi-k3",
+      "modelRef": "model:moonshot/kimi-k3",
+      "status": "covered"
+    },
+    {
+      "officialName": "Kimi K2.7 Code",
+      "callId": "kimi-k2.7-code",
+      "modelRef": "model:moonshot/kimi-k2.7-code",
+      "status": "covered",
+      "reason": "Deprecated legacy model closed to new users 2026-10-31."
+    },
+    {
+      "officialName": "Kimi K2.6 / K2.5 / moonshot-v1-*",
+      "status": "retired_historical",
+      "reason": "Legacy K2/V1 models retired or scheduled for end-of-Dec-2026 retirement."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "kimi-k3.2-flash (CNY + USD)",
+      "serviceRef": "service:moonshot/kimi-platform/api",
+      "tariffOffer": "kimi-k3.2-flash-standard",
+      "status": "covered"
+    },
+    {
+      "unit": "kimi-k3.1-pro / highspeed / batch (CNY + USD)",
+      "serviceRef": "service:moonshot/kimi-platform/api",
+      "tariffOffer": "kimi-k3.1-pro-standard",
+      "status": "covered"
+    },
+    {
+      "unit": "kimi-k3 / batch (CNY + USD)",
+      "serviceRef": "service:moonshot/kimi-platform/api",
+      "tariffOffer": "kimi-k3-standard",
+      "status": "covered"
+    },
+    {
+      "unit": "Web Search & URL Fetch Tools (CNY + USD)",
+      "serviceRef": "service:moonshot/kimi-platform/api",
+      "status": "covered"
+    }
+  ]
+}

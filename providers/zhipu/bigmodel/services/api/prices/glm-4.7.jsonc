@@ -1,0 +1,67 @@
+{
+  "offer": "glm-4.7-standard",
+  "service": "service:zhipu/bigmodel/api",
+  "target": "model:zhipu/glm-4.7",
+  "seller": "org:zhipu/zhipu",
+  "billingEntity": "org:zhipu/zhipu",
+  "callIds": [
+    "glm-4.7"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "observedOn": "2026-12-29",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:zhipu/pricing-zh",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "rules": {
+        "volume": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "0_to_32k_short_out": {
+              "gte": 0,
+              "lt": 32000,
+              "charges": {
+                "input": "2",
+                "output": "8",
+                "cache_read": "0.4"
+              },
+              "note": "Input <32K with output <=0.2K bills 2/8/0.4; output >0.2K bills 3/14/0.6."
+            },
+            "32k_to_200k": {
+              "gte": 32000,
+              "lte": 200000,
+              "charges": {
+                "input": "4",
+                "output": "16",
+                "cache_read": "0.8"
+              }
+            }
+          }
+        }
+      }
+    },
+    "USD": {
+      "source": "source:zhipu/pricing-en",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.6",
+        "output": "2.2",
+        "cache_read": "0.11"
+      }
+    }
+  }
+}

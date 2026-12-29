@@ -1,0 +1,289 @@
+{
+  "changeId": "2026-12-29-001",
+  "subject": "model:anthropic/claude-opus-4-5",
+  "subjectPath": "models/anthropic/claude-opus-4-5/model.jsonc",
+  "revision": "r1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-11-24"
+  },
+  "recordedAt": "2026-12-29T16:00:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "agent:us-anthropic",
+    "role": "trusted_agent",
+    "identity": "us-anthropic"
+  },
+  "reason": "Initial web-verified curation of model:anthropic/claude-opus-4-5 from official Anthropic documentation.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false,
+        "modelCardUrl": "https://www.anthropic.com/claude-opus-4-5-system-card",
+        "knowledgeCutoff": "2025-05"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Claude Opus 4.5 是 Anthropic 推出的 Claude 4.5 代旗舰通用多模态模型，通过日期快照 claude-opus-4-5-20251101 与别名 claude-opus-4-5 提供调用。模型具备 200K token 上下文窗口与 64K 最大输出，支持文本、图像和 PDF 输入、可扩展思考、交错思考、计算机操控及助手预填充。该代首次在 Claude API 引入三档努力程度参数，帮助开发者在复杂软件工程与多步智能体任务中灵活权衡思考深度与输出开销。",
+        "en": "Claude Opus 4.5 is Anthropic's flagship multimodal model of the Claude 4.5 generation, exposed via the dated snapshot claude-opus-4-5-20251101 and rolling alias claude-opus-4-5. It offers a 200K-token context window, 64K max output tokens, text, image, and PDF inputs, extended and interleaved thinking, computer use, strict tool calling, and assistant prefill. This generation pioneered the configurable effort parameter across low, medium, and high tiers to balance reasoning depth and token efficiency on complex software engineering and agentic workloads."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/positioning",
+            "/limits/contextWindow",
+            "/limits/maxOutputTokens",
+            "/reasoning",
+            "/features",
+            "/architecture/knowledgeCutoff"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:2ed6d9bce39ce98933ea0ab2b55ef86ece821bdaa27198824a2c7d93ee1345c7",
+          "reviewedAt": "2026-12-29",
+          "omittedChecklistItems": [
+            {
+              "item": "specs_and_capabilities",
+              "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+            },
+            {
+              "item": "predecessor",
+              "reason": "Earliest active/deprecated Claude Opus generation within the registry's non-retired catalog scope."
+            }
+          ]
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/positioning",
+            "/limits/contextWindow",
+            "/limits/maxOutputTokens",
+            "/reasoning",
+            "/features",
+            "/architecture/knowledgeCutoff"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:2ed6d9bce39ce98933ea0ab2b55ef86ece821bdaa27198824a2c7d93ee1345c7",
+          "reviewedAt": "2026-12-29",
+          "omittedChecklistItems": [
+            {
+              "item": "specs_and_capabilities",
+              "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+            },
+            {
+              "item": "predecessor",
+              "reason": "Earliest active/deprecated Claude Opus generation within the registry's non-retired catalog scope."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://platform.claude.com/docs/en/models/opus-4-5/overview"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release": "source:anthropic/news-claude-opus-4-5",
+        "/limits": "source:anthropic/models-overview",
+        "/features": "source:anthropic/models-overview",
+        "/features/assistant_prefill": "source:anthropic/thinking-config",
+        "/features/strict_tools": "source:anthropic/structured-outputs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:anthropic/claude-opus"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "prompt_caching": true,
+        "extended_thinking": true,
+        "adaptive_thinking": false,
+        "interleaved_thinking": true,
+        "structured_output": true,
+        "strict_tools": true,
+        "stream": true,
+        "vision": true,
+        "pdf_input": true,
+        "computer_use": true,
+        "batch_api": true,
+        "web_search": true,
+        "code_execution": true,
+        "tool_search": true,
+        "assistant_prefill": true,
+        "fast_mode": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": {
+          "raw": "200K",
+          "exact": 200000,
+          "unit": "tokens"
+        },
+        "maxOutputTokens": 64000,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "document"
+        ],
+        "output": [
+          "text",
+          "tool-call",
+          "computer-action",
+          "structured-data"
+        ],
+        "inputFormats": [
+          "pdf",
+          "png",
+          "jpeg",
+          "webp"
+        ],
+        "outputFormats": [
+          "json",
+          "markdown"
+        ],
+        "ingestionPaths": {
+          "image": "native",
+          "pdf": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Claude Opus 4.5"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Uses Anthropic's pre-4.7 tokenizer."
+    },
+    {
+      "op": "add",
+      "path": "/parameters",
+      "newValue": {
+        "output_config.effort": {
+          "behavior": "effective",
+          "defaultValue": "high",
+          "note": "Supported effort levels: low, medium, high."
+        },
+        "inference_geo": {
+          "behavior": "rejected",
+          "note": "Specifying inference_geo='us' returns HTTP 400 on pre-4.6 models."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "reasoning"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:anthropic/anthropic"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": true,
+        "thinkingIncludedInOutput": true,
+        "defaultEffort": "high",
+        "effortLevels": [
+          "low",
+          "medium",
+          "high"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-11-24",
+        "dateStatus": "confirmed",
+        "source": "source:anthropic/news-claude-opus-4-5",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "r1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:anthropic/news-claude-opus-4-5",
+        "source:anthropic/models-overview",
+        "source:anthropic/thinking",
+        "source:anthropic/structured-outputs",
+        "source:anthropic/effort"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "tokenizer-v1-pre-4.7"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "code",
+        "reasoning",
+        "image-understanding",
+        "decision"
+      ]
+    }
+  ],
+  "sources": [
+    "source:anthropic/news-claude-opus-4-5",
+    "source:anthropic/models-overview"
+  ]
+}

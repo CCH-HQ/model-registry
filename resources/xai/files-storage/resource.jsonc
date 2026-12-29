@@ -1,0 +1,59 @@
+{
+  "name": "xAI Files and Collections Storage",
+  "owner": "org:xai/xai",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "xAI Files and Collections Storage 是由 xAI（SpaceX Super Intelligence）在第一方商业 API 中提供的托管文件与知识集合持久化存储资源，按日均占用容量（GiB/天）与数据下载流量（GiB）分别计量。该存储层同时服务于 Files API 上传文档、Batch API JSONL 批处理清单、Grok Imagine 图像与视频的输入输出资产直连（含可选公开 URL）以及 Collections API 向量知识库托管，并支持通过 TTL 策略自动清理过期对象。",
+    "en": "xAI Files and Collections Storage is the managed persistence layer operated by xAI (SpaceX Super Intelligence) on the xAI API, metered by daily storage volume (GiB-day) and egress downloads (GiB). It underpins Files API document uploads, Batch API JSONL job manifests, direct Grok Imagine image and video asset inputs and outputs (including optional revocable public URLs), and indexed Collections API knowledge bases, with configurable expiration TTL policies for automated lifecycle cleanup."
+  },
+  "meter": "per_GB_day",
+  "invocationModes": [
+    "files_api",
+    "collections_api",
+    "batch_api"
+  ],
+  "applicableModels": [
+    "model:xai/grok-4.7",
+    "model:xai/grok-4.6",
+    "model:xai/grok-4.5",
+    "model:xai/grok-4.3",
+    "model:xai/grok-4.20-reasoning",
+    "model:xai/grok-4.20-non-reasoning",
+    "model:xai/grok-4.20-multi-agent",
+    "model:xai/grok-imagine-image",
+    "model:xai/grok-imagine-image-2.0",
+    "model:xai/grok-imagine-video",
+    "model:xai/grok-imagine-video-1.5",
+    "model:xai/grok-imagine-video-1.5-lite"
+  ],
+  "applicableServices": [
+    "service:xai/xai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:xai/docs-pricing",
+      "sources": [
+        "source:xai/docs-pricing",
+        "source:xai/docs-release-notes"
+      ],
+      "coverage": "complete",
+      "unit": "per_GB_day",
+      "pricingStatus": "public",
+      "charges": {
+        "cache_storage": "0.025"
+      },
+      "rateTables": {
+        "storage_and_transfer": {
+          "files_storage_per_gib_day": "0.025",
+          "collections_storage_per_gib_day": "0.1",
+          "download_egress_per_gib": "0.2"
+        }
+      },
+      "notes": "Files API storage is billed at $0.025/GiB/day, Collections storage at $0.10/GiB/day, and file download egress at $0.20/GiB."
+    }
+  },
+  "sources": [
+    "source:xai/docs-pricing",
+    "source:xai/docs-release-notes"
+  ]
+}

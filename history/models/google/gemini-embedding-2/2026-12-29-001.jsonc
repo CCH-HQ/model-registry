@@ -1,0 +1,201 @@
+{
+  "changeId": "2026-12-29-001",
+  "subject": "model:google/gemini-embedding-2",
+  "subjectPath": "models/google/gemini-embedding-2/model.jsonc",
+  "revision": "2026-12-29-001",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T16:00:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "us-google",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial web-verified Google DeepMind model record for Wave 1 baseline.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Gemini Embedding 2 是 Google DeepMind 推出的原生多模态稠密向量嵌入正式版模型，作为纯文本 Gemini Embedding 001 的跨代升级产品，首次将文本、图像、音频、视频及 PDF 文档映射至同一统一语义向量空间。模型支持高达 8,192 Token 的输入长度，默认输出 3,072 维向量并基于套娃表示学习（MRL）灵活截断至 128 至 3,072 维区间，兼容标准同步调用与 Batch API 异步批处理，面向跨模态检索增强生成、多媒资语义搜索、聚类与相似度匹配场景。",
+        "en": "Gemini Embedding 2 is Google DeepMind's general-availability natively multimodal dense embedding model, advancing text-only Gemini Embedding 001 by projecting text, images, audio, video, and PDF documents into a single unified semantic vector space. Accepting up to 8,192 input tokens, it outputs 3,072-dimensional embeddings by default with Matryoshka Representation Learning (MRL) truncation down to 128 dimensions and supports both synchronous EmbedContent and asynchronous Batch API execution for cross-modal RAG, multimedia search, clustering, and semantic similarity pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/positioning",
+            "/stage",
+            "/release/date",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "2026-12-29",
+          "factFingerprint": "sha256:9f6aeff92cb05c14d1f0a7352f26ec56f313b94ebee50ccb89e6d411c144797c",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/positioning",
+            "/stage",
+            "/release/date",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "2026-12-29",
+          "factFingerprint": "sha256:9f6aeff92cb05c14d1f0a7352f26ec56f313b94ebee50ccb89e6d411c144797c",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://aistudio.google.com/docs/models/gemini-embedding-2"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:google/gemini-embedding"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "vision": true,
+        "audio_input": true,
+        "video_input": true,
+        "pdf_input": true,
+        "batch_api": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "maxInputTokens": 8192,
+        "embeddingDimensions": [
+          128,
+          256,
+          512,
+          768,
+          1536,
+          3072
+        ],
+        "defaultEmbeddingDimension": 3072,
+        "supportsTruncation": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video",
+          "document"
+        ],
+        "output": [
+          "embedding"
+        ],
+        "inputFormats": [
+          "pdf",
+          "png",
+          "jpeg",
+          "mp3",
+          "wav",
+          "mp4"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Gemini Embedding 2"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-04-22",
+        "dateStatus": "confirmed",
+        "source": "source:google/docs-gemini-embedding-2",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:google/gemini-api-models",
+        "source:google/gemini-api-pricing",
+        "source:google/docs-gemini-embedding-2"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "embedding",
+        "multimodal-embedding",
+        "mrl",
+        "ga"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "search"
+      ]
+    }
+  ],
+  "sources": [
+    "source:google/gemini-api-models",
+    "source:google/gemini-api-pricing",
+    "source:google/docs-gemini-embedding-2"
+  ]
+}

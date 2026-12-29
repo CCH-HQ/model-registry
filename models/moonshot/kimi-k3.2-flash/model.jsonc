@@ -1,0 +1,136 @@
+{
+  "name": "Kimi K3.2 Flash",
+  "family": "family:moonshot/kimi-k",
+  "publisher": "org:moonshot/moonshot",
+  "release": {
+    "date": "2026-12-22",
+    "dateStatus": "confirmed",
+    "source": "source:moonshot/k32-quickstart",
+    "sourceKind": "api_docs"
+  },
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "code",
+    "image-understanding",
+    "video-understanding"
+  ],
+  "positioning": [
+    "fast"
+  ],
+  "stage": "ga",
+  "architecture": {
+    "kind": "moe",
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 1048576,
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "video": "native"
+    }
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": false,
+    "defaultEffort": "max",
+    "effortLevels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "thinkingIncludedInOutput": true
+  },
+  "features": {
+    "stream": true,
+    "function_calling": true,
+    "parallel_function_calling": true,
+    "structured_output": true,
+    "json_schema": true,
+    "vision": true,
+    "video_input": true,
+    "reasoning": true,
+    "interleaved_thinking": true,
+    "computer_use": true,
+    "context_caching_implicit": true,
+    "web_search": true
+  },
+  "parameters": {
+    "thinking": {
+      "behavior": "rejected",
+      "note": "Thinking is always enabled on K3 series; use reasoning_effort to control depth."
+    },
+    "reasoning_effort": {
+      "behavior": "effective",
+      "defaultValue": "max",
+      "note": "Accepts low, medium, high, xhigh, or max."
+    },
+    "temperature": {
+      "behavior": "ignored",
+      "defaultValue": "1.0",
+      "note": "Sampling temperature is fixed at 1.0."
+    },
+    "top_p": {
+      "behavior": "ignored",
+      "defaultValue": "0.95",
+      "note": "Sampling top_p is fixed at 0.95."
+    }
+  },
+  "docsUrl": "https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart",
+  "sources": [
+    "source:moonshot/k32-quickstart",
+    "source:moonshot/pricing-chat-zh",
+    "source:moonshot/pricing-chat-en"
+  ],
+  "description": {
+    "zh-CN": "Kimi K3.2 Flash 是月之暗面在 Kimi K3 代系中推出的首款 Flash 级高效多模态推理模型，承接 Kimi K3 与 K3.1 Pro 的统一保留思考框架，提供 1,048,576 token 上下文窗口。该模型原生支持文本、图像与视频输入，内置五档 reasoning_effort 推理深度调节（默认 max）以及自动上下文缓存机制，兼顾响应速度与多步推理能力，适合高频日常交互、低延迟视觉视频理解、桌面操作智能体及多子代理并发协作场景。",
+    "en": "Kimi K3.2 Flash is Moonshot AI's first Flash-tier multimodal reasoning model in the Kimi K3 lineage, building on the preserved-thinking design of Kimi K3 and K3.1 Pro with a 1,048,576-token context window. It natively ingests text, images, and video while running always-on chain-of-thought reasoning configurable across five reasoning_effort levels from low to max. Paired with automatic context caching, parallel tool execution, and GUI agent capabilities, it targets high-frequency production tasks, low-latency multimodal workflows, and parallel sub-agent orchestration."
+  },
+  "revision": "2026-12-29.1",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/release/date",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features",
+        "/parameters"
+      ],
+      "revision": "2026-12-29.1",
+      "factFingerprint": "sha256:db4151ce107efcc3d20db9958e2f30fa829ae1f5b53adf6a264d282840d38236",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/release/date",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features",
+        "/parameters"
+      ],
+      "revision": "2026-12-29.1",
+      "factFingerprint": "sha256:db4151ce107efcc3d20db9958e2f30fa829ae1f5b53adf6a264d282840d38236",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

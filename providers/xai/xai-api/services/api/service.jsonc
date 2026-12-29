@@ -1,0 +1,98 @@
+{
+  "name": "xAI Commercial Inference API",
+  "provider": "provider:xai/xai-api",
+  "seller": "org:xai/xai",
+  "operator": "org:xai/xai",
+  "billingEntity": "org:xai/xai",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "openai-responses",
+    "openai-compatible",
+    "openai-realtime",
+    "anthropic-messages"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.grok.com/v1",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "openai-responses",
+      "notes": "Primary global REST base URL for /v1/responses, /v1/chat/completions, /v1/images/*, /v1/videos/*, /v1/audio/*, /v1/tts, and /v1/batches. Realtime speech-to-speech uses wss://api.grok.com/v1/realtime. Deprecated Anthropic Messages compatibility is served on /v1/messages."
+    },
+    {
+      "url": "https://us.api.grok.com/v1",
+      "accessRegion": "US",
+      "processingScope": "us",
+      "protocol": "openai-responses",
+      "notes": "US regional endpoint restricting request processing to US clusters (us-east-1, us-west-2, us-central-1) for grok-4.7 and grok-4.6 at a 1.1x token pricing multiplier."
+    },
+    {
+      "url": "https://api.x.ai/v1",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "openai-compatible",
+      "notes": "Legacy primary domain host coexisting with api.grok.com/v1."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceLimits": [
+    {
+      "accountTier": "default",
+      "rpm": 7200,
+      "tpm": 50000000,
+      "source": "source:xai/docs-models"
+    },
+    {
+      "accountTier": "grok-voice-base",
+      "concurrency": 10,
+      "source": "source:xai/docs-models"
+    }
+  ],
+  "offers": {
+    "payg": {
+      "name": "Pay-As-You-Go",
+      "seller": "org:xai/xai",
+      "billingEntity": "org:xai/xai",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "serviceMode": "realtime",
+      "taxBehavior": "tax_exclusive"
+    },
+    "batch": {
+      "name": "Batch API",
+      "seller": "org:xai/xai",
+      "billingEntity": "org:xai/xai",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "serviceMode": "batch",
+      "taxBehavior": "tax_exclusive",
+      "notes": "20% discount on text model token rates; standard rates on image and video batch jobs."
+    },
+    "priority": {
+      "name": "Priority Processing",
+      "seller": "org:xai/xai",
+      "billingEntity": "org:xai/xai",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "serviceMode": "priority",
+      "taxBehavior": "tax_exclusive",
+      "notes": "2x token rate via service_tier='priority' on Chat Completions and Responses API."
+    }
+  },
+  "sources": [
+    "source:xai/docs-models",
+    "source:xai/docs-rest-inference",
+    "source:xai/docs-rest-legacy",
+    "source:xai/docs-regions",
+    "source:xai/docs-priority-processing",
+    "source:xai/docs-batch-api"
+  ],
+  "notes": "Anthropic Messages API compatibility (/v1/messages) is officially documented as legacy/deprecated in docs.grok.com/developers/rest-api-reference/inference/legacy."
+}

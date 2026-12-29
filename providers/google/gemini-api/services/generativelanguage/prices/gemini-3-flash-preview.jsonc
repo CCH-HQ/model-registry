@@ -1,0 +1,102 @@
+{
+  "offer": "gemini-3-flash-preview",
+  "service": "service:google/gemini-api/generativelanguage",
+  "target": "model:google/gemini-3-flash",
+  "seller": "org:google/deepmind",
+  "billingEntity": "org:google/deepmind",
+  "callIds": [
+    "gemini-3-flash-preview"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "paid",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:google/gemini-api-pricing",
+      "unit": "per_M_tokens",
+      "charges": {
+        "input": {
+          "price": "0.50",
+          "unit": "per_M_tokens",
+          "note": "Text, image, and video input."
+        },
+        "audio_input": {
+          "price": "1.00",
+          "unit": "per_M_tokens",
+          "note": "Audio input rate."
+        },
+        "output": {
+          "price": "3.00",
+          "unit": "per_M_tokens"
+        },
+        "cache_read": {
+          "price": "0.05",
+          "unit": "per_M_tokens",
+          "note": "Text/image/video cached input ($0.10 for cached audio)."
+        },
+        "cache_storage": {
+          "price": "1.00",
+          "unit": "per_M_tokens_per_hour"
+        },
+        "batch_input": {
+          "price": "0.25",
+          "unit": "per_M_tokens",
+          "note": "Batch text/image/video input ($0.50 audio)."
+        },
+        "batch_output": {
+          "price": "1.50",
+          "unit": "per_M_tokens"
+        }
+      },
+      "rules": {
+        "batch_tier": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "audio_input",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:google/gemini-api-pricing",
+          "note": "Batch: 50% off input/output; cache read & storage remain at Standard rates."
+        },
+        "flex_tier": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "audio_input",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:google/gemini-api-pricing"
+        },
+        "priority_tier": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "audio_input",
+            "output",
+            "cache_read",
+            "cache_storage"
+          ],
+          "multiplier": "1.8",
+          "source": "source:google/gemini-api-pricing"
+        }
+      }
+    }
+  },
+  "resourceRefs": [
+    "resource:google/google-search-grounding",
+    "resource:google/google-maps-grounding"
+  ]
+}

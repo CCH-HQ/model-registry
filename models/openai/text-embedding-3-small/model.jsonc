@@ -1,0 +1,91 @@
+{
+  "name": "text-embedding-3-small",
+  "family": "family:openai/text-embedding",
+  "publisher": "org:openai/openai",
+  "tasks": [
+    "embedding",
+    "search"
+  ],
+  "positioning": [
+    "lightweight",
+    "fast",
+    "specialized"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2024-01-25",
+    "dateStatus": "confirmed",
+    "source": "source:openai/blog-embeddings-3",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "openWeights": false
+  },
+  "limits": {
+    "maxInputTokens": 8191,
+    "embeddingDimensions": [
+      256,
+      512,
+      1024,
+      1536
+    ],
+    "defaultEmbeddingDimension": 1536,
+    "supportsTruncation": true
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "features": {
+    "batch_api": true
+  },
+  "description": {
+    "zh-CN": "text-embedding-3-small 是 OpenAI 于 2024 年 1 月 25 日发布的第三代轻量文本向量模型，作为 text-embedding-ada-002 的直接升级版，广泛用于大规模文档索引、语义去重与轻量 RAG 管线。该闭源模型支持 8,191 token 输入，默认生成 1,536 维向量并可截断至 512 维，兼容 Batch API 批处理。相比 text-embedding-3-large 索引占用更小、吞吐更高；高难度跨语言细粒度检索则建议升级至 large 版本。",
+    "en": "text-embedding-3-small is OpenAI's lightweight third-generation dense text embedding model, launched on January 25, 2024 as the direct successor to text-embedding-ada-002 for high-scale semantic indexing, deduplication, recommendation, and RAG pipelines. Offered as a proprietary embedding model accepting up to 8,191 input tokens, it outputs 1,536-dimensional vectors by default with native dimension truncation (such as 512 dimensions) and Batch API support. It reduces vector index memory and latency relative to text-embedding-3-large, though demanding multilingual or fine-grained domain retrieval benefits from stepping up to text-embedding-3-large."
+  },
+  "docsUrl": "https://platform.openai.com/docs/models",
+  "tags": [
+    "embedding",
+    "lightweight",
+    "rag",
+    "search"
+  ],
+  "sources": [
+    "source:openai/blog-embeddings-3",
+    "source:openai/api-models",
+    "source:openai/platform-pricing"
+  ],
+  "revision": "1",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/family",
+        "/positioning",
+        "/release/date",
+        "/limits",
+        "/modalities",
+        "/architecture/openWeights"
+      ],
+      "revision": "1",
+      "factFingerprint": "sha256:3853e8af5df693fc065a224b9c3a905fa703080d4e3f671c691b2b3fdce1e57c",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/family",
+        "/positioning",
+        "/release/date",
+        "/limits",
+        "/modalities",
+        "/architecture/openWeights"
+      ],
+      "revision": "1",
+      "factFingerprint": "sha256:3853e8af5df693fc065a224b9c3a905fa703080d4e3f671c691b2b3fdce1e57c",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

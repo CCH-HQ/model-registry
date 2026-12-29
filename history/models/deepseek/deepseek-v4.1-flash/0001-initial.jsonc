@@ -1,0 +1,235 @@
+{
+  "changeId": "deepseek-v4.1-flash-0001",
+  "subject": "model:deepseek/deepseek-v4.1-flash",
+  "subjectPath": "models/deepseek/deepseek-v4.1-flash/model.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-12-14"
+  },
+  "recordedAt": "2026-12-29T15:55:00Z",
+  "actor": {
+    "id": "agent:data-cn-tier1",
+    "role": "trusted_agent",
+    "identity": "data-cn-tier1@cch-hq.org"
+  },
+  "reason": "Initial verified registry curation of DeepSeek-V4.1-Flash (including 1214 snapshot specs).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "DeepSeek-V4.1-Flash 是深度求索推出的高速多模态混合专家模型，承接 V4 Flash 架构演进并支持 1M 上下文窗口与最高 384K 输出长度。该模型原生支持文本、图像及文档理解，可按需开启或关闭思维链推理并调节推理档位，同时提供并发工具调用、计算机操作代理（CUA）、JSON 结构化输出及前缀续写能力，面向高并发智能体协作、代码工程与多模态交互等实际生产任务；1214 版本由 NVIDIA GPU 与昇腾 950DT 联合训练并开放权重。",
+        "en": "DeepSeek-V4.1-Flash is DeepSeek's fast multimodal Mixture-of-Experts model, advancing the V4 Flash line with a 1M-token context window and up to 384K output tokens. It natively processes text, images, and documents while supporting toggleable chain-of-thought reasoning across configurable effort levels. Engineered for high-concurrency production workloads, it provides parallel function calling, Computer Use Agent (CUA) execution, structured JSON outputs, and assistant prefill alongside implicit context caching. Its 1214 snapshot was jointly trained across NVIDIA GPUs and Ascend 950DT accelerators and released with open weights for self-hosted deployment."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/release/date",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-29.1",
+          "factFingerprint": "sha256:9ffe8ad818188cea937172a17b9781198b171e97aa472c2abc8a394e64d88dbe",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/release/date",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-29.1",
+          "factFingerprint": "sha256:9ffe8ad818188cea937172a17b9781198b171e97aa472c2abc8a394e64d88dbe",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://api-docs.deepseek.com/quick_start/pricing/"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:deepseek/deepseek-flash"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "stream": true,
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "structured_output": true,
+        "json_schema": true,
+        "vision": true,
+        "pdf_input": true,
+        "reasoning": true,
+        "interleaved_thinking": true,
+        "computer_use": true,
+        "context_caching_implicit": true,
+        "assistant_prefill": true,
+        "open_weights": true,
+        "web_search": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": {
+          "raw": "1M",
+          "exact": 1000000,
+          "unit": "tokens"
+        },
+        "maxOutputTokens": {
+          "raw": "384K",
+          "exact": 384000,
+          "unit": "tokens"
+        },
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "document"
+        ],
+        "output": [
+          "text",
+          "tool-call"
+        ],
+        "ingestionPaths": {
+          "image": "native",
+          "document": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "DeepSeek-V4.1-Flash"
+    },
+    {
+      "op": "add",
+      "path": "/parameters",
+      "newValue": {
+        "reasoning_effort": {
+          "behavior": "effective",
+          "note": "Supports low, high, and max in thinking mode."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "fast"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:deepseek/deepseek"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": true,
+        "effortLevels": [
+          "low",
+          "high",
+          "max"
+        ],
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-09-10",
+        "dateStatus": "confirmed",
+        "source": "source:deepseek/news-261214",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-29.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:deepseek/pricing-zh",
+        "source:deepseek/pricing-en",
+        "source:deepseek/news-261214"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "multimodal",
+        "agent",
+        "cua",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "code",
+        "image-understanding",
+        "ocr"
+      ]
+    }
+  ],
+  "sources": [
+    "source:deepseek/pricing-zh",
+    "source:deepseek/pricing-en",
+    "source:deepseek/news-261214"
+  ]
+}

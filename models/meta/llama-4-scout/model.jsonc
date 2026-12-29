@@ -1,0 +1,118 @@
+{
+  "name": "Llama 4 Scout",
+  "family": "family:meta/llama",
+  "publisher": "org:meta/meta",
+  "revision": "2025-04-05",
+  "release": {
+    "date": "2025-04-05",
+    "dateStatus": "confirmed",
+    "source": "source:meta/llama-4-blog",
+    "sourceKind": "official_blog"
+  },
+  "tasks": [
+    "text-generation",
+    "image-understanding",
+    "code",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "workhorse"
+  ],
+  "stage": "open_weights_only",
+  "inherits": {
+    "from": "model:meta/llama-3-3-70b-instruct",
+    "revision": "2024-12-06"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "Llama 4 Community License",
+    "weightsUrl": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    "modelCardUrl": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    "parameters": {
+      "total": {
+        "raw": "109B",
+        "approximate": true,
+        "unit": "parameters"
+      },
+      "activePerToken": {
+        "raw": "17B",
+        "approximate": true,
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 10000000
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true,
+    "function_calling": true,
+    "structured_output": true,
+    "stream": true
+  },
+  "description": {
+    "zh-CN": "Llama 4 Scout 是 Meta 在 Llama 3.3 70B Instruct 之后推出的开放权重原生多模态主力模型，采用 16 专家混合专家架构，总参数约 1090 亿、每 token 激活 170 亿参数，并支持高达 1000 万 token 的超长上下文窗口。它融合早期多模态架构以处理文本与图像输入，适合超大规模代码库分析、多文档摘要与视觉问答。本代亮点在于将超长上下文与较低激活参数量结合，在 Llama 4 社区许可下便于单机多卡或量化部署。",
+    "en": "Llama 4 Scout is an open-weights natively multimodal workhorse model from Meta, succeeding Llama 3.3 70B Instruct. It transitions to a 16-expert Mixture-of-Experts architecture with roughly 109B total parameters, 17B active parameters per token, and a 10M token context window. Using early-fusion multimodal design for text and image inputs, it excels at repository-scale code analysis, multi-document summarization, and visual reasoning while keeping active compute compact under the Llama 4 Community License."
+  },
+  "docsUrl": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct",
+  "tags": [
+    "open-weights",
+    "moe",
+    "10m-context",
+    "multimodal"
+  ],
+  "sources": [
+    "source:meta/llama-4-blog",
+    "source:meta/llama-4-scout-model-card"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/inherits/from",
+        "/architecture/kind",
+        "/architecture/parameters/total/raw",
+        "/architecture/parameters/activePerToken/raw",
+        "/architecture/license",
+        "/limits/contextWindow",
+        "/modalities/input",
+        "/modalities/output",
+        "/positioning"
+      ],
+      "revision": "2025-04-05",
+      "factFingerprint": "sha256:a0d78c110a18bd25a3d04c0f983bfc1b482a2297acb145604c3748dbd2901321",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/inherits/from",
+        "/architecture/kind",
+        "/architecture/parameters/total/raw",
+        "/architecture/parameters/activePerToken/raw",
+        "/architecture/license",
+        "/limits/contextWindow",
+        "/modalities/input",
+        "/modalities/output",
+        "/positioning"
+      ],
+      "revision": "2025-04-05",
+      "factFingerprint": "sha256:a0d78c110a18bd25a3d04c0f983bfc1b482a2297acb145604c3748dbd2901321",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

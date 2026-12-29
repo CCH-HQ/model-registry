@@ -1,0 +1,109 @@
+{
+  "name": "Doubao-Seed-1.6-Flash",
+  "family": "family:bytedance/doubao-seed",
+  "publisher": "org:bytedance/seed",
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "image-understanding",
+    "video-understanding"
+  ],
+  "positioning": [
+    "fast"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2025-06-11",
+    "dateStatus": "confirmed",
+    "source": "source:bytedance/ark-docs",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "Multimodal-Transformer",
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 256000,
+    "maxInputTokens": 224000,
+    "maxOutputTokens": 64000,
+    "thinkingBudget": {
+      "min": 0,
+      "max": 32000
+    },
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true,
+    "thinkingIncludedInOutput": true,
+    "budgetRange": {
+      "min": 0,
+      "max": 32000
+    }
+  },
+  "features": {
+    "stream": true,
+    "vision": true,
+    "video_input": true,
+    "reasoning": true,
+    "function_calling": true,
+    "structured_output": true,
+    "context_caching_explicit": true,
+    "batch_api": true
+  },
+  "description": {
+    "zh-CN": "Doubao-Seed-1.6-Flash 是字节跳动 Seed 面向低延迟与大规模吞吐设计的快速多模态模型，在 Doubao-1.5-Lite 轻量路线上新增视觉视频输入与可切换深度思考能力。模型支持 256K 上下文、224K 最大输入与 64K 输出，并兼容上下文缓存及批量推理接口，擅长高并发视觉问答、短视频理解、实时信息抽取与交互式助手编排。",
+    "en": "Doubao-Seed-1.6-Flash is ByteDance Seed's fast multimodal model engineered for low latency and high throughput, extending the lightweight Doubao-1.5-Lite-32K lineage with native vision, video input, and toggleable reasoning. Offering a 256K context window, 224K max input, 64K max output, up to 32K thinking budget, explicit context caching, function calling, and batch API execution, this generation handles rapid multimodal inference cleanly. Primary use cases include high-concurrency visual QA, short-video understanding, structured extraction, and interactive assistant routing."
+  },
+  "docsUrl": "https://www.volcengine.com/docs/82379",
+  "tags": [
+    "fast",
+    "multimodal",
+    "long-context",
+    "batch"
+  ],
+  "sources": [
+    "source:bytedance/ark-docs",
+    "source:bytedance/ark-pricing"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:dfd3c5b82d6e8b2b3a522b7bd7ada34ae224a50324697883c21c8fbd471a83d8",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:dfd3c5b82d6e8b2b3a522b7bd7ada34ae224a50324697883c21c8fbd471a83d8",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

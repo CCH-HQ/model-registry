@@ -1,0 +1,302 @@
+{
+  "changeId": "2026-12-29-001",
+  "subject": "model:anthropic/claude-mythos-5-2",
+  "subjectPath": "models/anthropic/claude-mythos-5-2/model.jsonc",
+  "revision": "r1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-11-09"
+  },
+  "recordedAt": "2026-12-29T16:00:00Z",
+  "observedAt": "2026-12-29",
+  "actor": {
+    "id": "agent:us-anthropic",
+    "role": "trusted_agent",
+    "identity": "us-anthropic"
+  },
+  "reason": "Initial web-verified curation of model:anthropic/claude-mythos-5-2 from official Anthropic documentation.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false,
+        "modelCardUrl": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+        "knowledgeCutoff": "2026-06"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Claude Mythos 5.2 是 Anthropic 面向经核验安全及科研机构的受限前沿多模态模型，作为 Claude Mythos 5.1 的继任代际并与 Claude Fable 5.2 联合发布。模型保留 1M token 上下文与 128K 输出上限、视觉与 PDF 文档理解以及始终开启的自适应思考，支持五档努力程度调节、计算机操控与严格工具调用，并在本代于 Claude API 引入快速推理模式，进一步增强网络安全场景验证与蛋白质设计等专业科研任务能力。",
+        "en": "Claude Mythos 5.2 is Anthropic's verification-gated frontier multimodal reasoning model succeeding Claude Mythos 5.1 and released alongside Claude Fable 5.2. It combines a 1M-token context window, 128K max output, text, image, and PDF comprehension, and always-on adaptive thinking across five effort tiers. This generation adds Fast Mode support on the Claude API alongside computer use and strict tool calling, delivering substantial upgrades in defensive cybersecurity scenarios, vulnerability analysis, and specialized scientific modeling."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/positioning",
+            "/limits/contextWindow",
+            "/limits/maxOutputTokens",
+            "/reasoning",
+            "/features",
+            "/inherits",
+            "/architecture/knowledgeCutoff"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:7e79ffd3804770e9c3658228ec1e2234248cef0d09a597ae6df73c17c5a83228",
+          "reviewedAt": "2026-12-29",
+          "omittedChecklistItems": [
+            {
+              "item": "specs_and_capabilities",
+              "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+            }
+          ]
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/positioning",
+            "/limits/contextWindow",
+            "/limits/maxOutputTokens",
+            "/reasoning",
+            "/features",
+            "/inherits",
+            "/architecture/knowledgeCutoff"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:7e79ffd3804770e9c3658228ec1e2234248cef0d09a597ae6df73c17c5a83228",
+          "reviewedAt": "2026-12-29",
+          "omittedChecklistItems": [
+            {
+              "item": "specs_and_capabilities",
+              "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://platform.claude.com/docs/en/models/mythos-5-2/overview"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release": "source:anthropic/news-claude-fable-5-2-mythos-5-2",
+        "/limits": "source:anthropic/models-overview",
+        "/features": "source:anthropic/models-overview",
+        "/features/assistant_prefill": "source:anthropic/thinking-config",
+        "/features/strict_tools": "source:anthropic/structured-outputs",
+        "/features/fast_mode": "source:anthropic/fast-mode"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:anthropic/claude-mythos"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "prompt_caching": true,
+        "extended_thinking": false,
+        "adaptive_thinking": true,
+        "interleaved_thinking": true,
+        "structured_output": true,
+        "strict_tools": true,
+        "stream": true,
+        "vision": true,
+        "pdf_input": true,
+        "computer_use": true,
+        "batch_api": true,
+        "web_search": true,
+        "code_execution": true,
+        "tool_search": true,
+        "assistant_prefill": false,
+        "fast_mode": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/inherits",
+      "newValue": {
+        "from": "model:anthropic/claude-mythos-5-1",
+        "revision": "r1"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": {
+          "raw": "1M",
+          "exact": 1000000,
+          "unit": "tokens"
+        },
+        "maxOutputTokens": 128000,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "document"
+        ],
+        "output": [
+          "text",
+          "tool-call",
+          "computer-action",
+          "structured-data"
+        ],
+        "inputFormats": [
+          "pdf",
+          "png",
+          "jpeg",
+          "webp"
+        ],
+        "outputFormats": [
+          "json",
+          "markdown"
+        ],
+        "ingestionPaths": {
+          "image": "native",
+          "pdf": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Claude Mythos 5.2"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Uses Anthropic's newer tokenizer (~30% more tokens for the same text compared to Claude Sonnet 4.6 and earlier)."
+    },
+    {
+      "op": "add",
+      "path": "/parameters",
+      "newValue": {
+        "output_config.effort": {
+          "behavior": "effective",
+          "defaultValue": "high",
+          "note": "Supported effort levels: low, medium, high, xhigh, max."
+        },
+        "inference_geo": {
+          "behavior": "effective",
+          "defaultValue": "global",
+          "note": "Supports 'global' and 'us' (US-only processing billed at 1.1x on Claude 4.6+)."
+        },
+        "assistant_prefill": {
+          "behavior": "rejected",
+          "note": "Final assistant message prefill is rejected on Claude 4.6+ and Mythos Preview."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "frontier",
+        "specialized",
+        "reasoning"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:anthropic/anthropic"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": false,
+        "thinkingIncludedInOutput": true,
+        "defaultEffort": "high",
+        "effortLevels": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-09",
+        "dateStatus": "confirmed",
+        "source": "source:anthropic/news-claude-fable-5-2-mythos-5-2",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "r1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:anthropic/news-claude-fable-5-2-mythos-5-2",
+        "source:anthropic/models-overview",
+        "source:anthropic/thinking",
+        "source:anthropic/structured-outputs",
+        "source:anthropic/fast-mode",
+        "source:anthropic/effort"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "tokenizer-v2-4.7-plus",
+        "verification-required"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "code",
+        "reasoning",
+        "image-understanding",
+        "decision"
+      ]
+    }
+  ],
+  "sources": [
+    "source:anthropic/news-claude-fable-5-2-mythos-5-2",
+    "source:anthropic/models-overview"
+  ]
+}

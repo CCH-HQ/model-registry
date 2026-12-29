@@ -1,0 +1,49 @@
+{
+  "name": "DeepSeek Standalone Search API",
+  "owner": "org:deepseek/deepseek",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "深度求索独立联网搜索接口，按每千次成功调用计费；模型对话内嵌的服务端搜索工具自 2026 年 11 月 18 日起不再单独按次收费，仅计入模型 token。",
+    "en": "DeepSeek's standalone Search API billed per 1,000 successful requests. Since 2026-11-18, server-side web search invoked inside model calls is billed solely via model tokens with no per-call tool surcharge."
+  },
+  "meter": "per_k_calls",
+  "invocationModes": [
+    "standalone_api",
+    "builtin_server_tool"
+  ],
+  "applicableModels": [
+    "model:deepseek/deepseek-v4.1-flash",
+    "model:deepseek/deepseek-v4-pro"
+  ],
+  "applicableServices": [
+    "service:deepseek/api/platform"
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:deepseek/pricing-zh",
+      "unit": "per_k_calls",
+      "charges": {
+        "web_search": {
+          "price": "5",
+          "unit": "per_k_calls",
+          "requestScope": "successful_only"
+        }
+      }
+    },
+    "USD": {
+      "source": "source:deepseek/pricing-en",
+      "unit": "per_k_calls",
+      "charges": {
+        "web_search": {
+          "price": "0.75",
+          "unit": "per_k_calls",
+          "requestScope": "successful_only"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:deepseek/pricing-zh",
+    "source:deepseek/pricing-en"
+  ]
+}

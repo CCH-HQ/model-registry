@@ -1,0 +1,151 @@
+{
+  "service": "service:xai/xai-api/api",
+  "target": "model:xai/grok-4.3",
+  "seller": "org:xai/xai",
+  "billingEntity": "org:xai/xai",
+  "callIds": [
+    "grok-4.3",
+    "grok-4.3-latest"
+  ],
+  "offer": "grok-4.3-payg",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29",
+    "checkedAt": "2026-12-29"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "resourceRefs": [
+    "resource:xai/web-search",
+    "resource:xai/x-search",
+    "resource:xai/code-execution",
+    "resource:xai/collections-search",
+    "resource:xai/attachment-search"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:xai/docs-pricing",
+      "sources": [
+        "source:xai/docs-pricing",
+        "source:xai/docs-models",
+        "source:xai/docs-priority-processing",
+        "source:xai/docs-batch-api"
+      ],
+      "coverage": "complete",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.25",
+        "cache_read": "0.2",
+        "output": "2.5",
+        "batch_input": "1",
+        "batch_output": "2"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "includesCacheRead": true,
+          "period": "per_request",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "bands": {
+            "standard": {
+              "gte": 0,
+              "lt": 200000,
+              "charges": {
+                "input": "1.25",
+                "cache_read": "0.2",
+                "output": "2.5"
+              },
+              "note": "Requests with fewer than 200,000 total prompt tokens."
+            },
+            "long_context": {
+              "gte": 200000,
+              "charges": {
+                "input": "2.5",
+                "cache_read": "0.4",
+                "output": "5"
+              },
+              "note": "Whole-request 2x rate when prompt tokens reach 200,000 or more."
+            }
+          },
+          "source": "source:xai/docs-pricing"
+        },
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "multiplier": "2",
+          "when": {
+            "kind": "request_body",
+            "field": "service_tier",
+            "op": "eq",
+            "value": "priority"
+          },
+          "source": "source:xai/docs-priority-processing",
+          "note": "2x multiplier on all token types for Chat Completions and Responses API requests served at priority tier."
+        },
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "multiplier": "0.8",
+          "source": "source:xai/docs-batch-api",
+          "note": "20% discount across token charges for asynchronous Batch API jobs."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "priority",
+            "batch"
+          ],
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:xai/docs-priority-processing",
+          "note": "Priority processing does not apply to Batch API requests."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "long_context",
+            "priority"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:xai/docs-priority-processing",
+          "note": "Priority 2x multiplier applies on top of standard or long-context token rates."
+        }
+      ],
+      "notes": "Reasoning tokens are billed at the output token rate. Prompt caching is automatic with no separate cache write fee."
+    }
+  }
+}

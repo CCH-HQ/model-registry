@@ -1,0 +1,50 @@
+{
+  "service": "service:xai/xai-api/api",
+  "target": "model:xai/grok-imagine-video-1.5-lite",
+  "seller": "org:xai/xai",
+  "billingEntity": "org:xai/xai",
+  "callIds": [
+    "grok-imagine-video-1.5-lite"
+  ],
+  "offer": "grok-imagine-video-1.5-lite-payg",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29",
+    "checkedAt": "2026-12-29"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:xai/docs-pricing",
+      "sources": [
+        "source:xai/docs-pricing",
+        "source:xai/docs-models",
+        "source:xai/docs-video-generation"
+      ],
+      "coverage": "complete",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.02",
+        "image_input": {
+          "price": "0.01",
+          "unit": "per_image"
+        }
+      },
+      "rateTables": {
+        "output_by_resolution": {
+          "480p": "0.02",
+          "720p": "0.03",
+          "1080p": "0.14"
+        }
+      },
+      "notes": "Billed per generated output second ($0.02/s at 480p, $0.03/s at 720p, $0.14/s at upscaled 1080p) plus $0.01 per input reference image. Batch API jobs use standard rates."
+    }
+  }
+}
