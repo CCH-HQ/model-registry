@@ -1,0 +1,105 @@
+{
+  "name": "Laguna XS 2.1",
+  "family": "family:poolside/laguna",
+  "publisher": "org:poolside/poolside",
+  "tasks": [
+    "text_generation",
+    "chat",
+    "coding",
+    "reasoning",
+    "tool_use"
+  ],
+  "positioning": [
+    "compact",
+    "agentic",
+    "coding",
+    "reasoning",
+    "open_weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-07-02",
+    "dateStatus": "confirmed",
+    "source": "source:poolside/blog-laguna-xs-2-1",
+    "sourceKind": "official_blog",
+    "earlierSignals": [
+      {
+        "date": "2026-06-20",
+        "source": "source:poolside/hf-laguna-xs-2-1",
+        "sourceKind": "model_card",
+        "note": "Hugging Face repository poolside/Laguna-XS-2.1 created 2026-06-20 prior to the 2026-07-02 launch post."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "OpenMDW-1.1",
+    "weightsUrl": "https://huggingface.co/poolside/Laguna-XS-2.1",
+    "modelCardUrl": "https://huggingface.co/poolside/Laguna-XS-2.1",
+    "parameters": {
+      "total": {
+        "raw": "33B",
+        "exact": 33442617088
+      },
+      "activePerToken": {
+        "raw": "3B"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 262144
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true
+  },
+  "description": {
+    "zh-CN": "Laguna XS 2.1 是 Poolside 对 Laguna XS.2 的迭代升级版本，隶属 Laguna 软件工程系列，采用 33B 总参数、3B 激活参数的 40 层混合专家架构，定位于本地工作站与快速迭代的智能体编程。模型支持 262,144 token 纯文本上下文与 FP8 KV 缓存量化，不支持视觉输入，并新增工具调用间的原生推理思考开关。权重以 OpenMDW-1.1 协议开源，面向 36 GB 内存级设备及自托管引擎运行。",
+    "en": "Laguna XS 2.1 is Poolside's incremental update to Laguna XS.2 in the Laguna software engineering family, using a 40-layer sparse Mixture-of-Experts architecture with 33B total parameters and 3B active parameters per token for rapid agentic coding and local developer workflows. It supports a 262,144-token text-only context window with FP8 KV-cache quantization and no vision support, adding per-request toggleable native reasoning with interleaved thinking across tool calls. Released as open weights under the OpenMDW-1.1 license on Hugging Face with multiple quantized builds, it targets local machines with 36 GB of memory as well as self-managed OpenAI-compatible inference deployments."
+  },
+  "sources": [
+    "source:poolside/blog-laguna-xs-2-1",
+    "source:poolside/docs-supported-models",
+    "source:poolside/docs-release-notes",
+    "source:poolside/hf-laguna-xs-2-1"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:f286513b215b0f2f3e1a8b7594a359d14968a6cbe89233e07a81e3301d727023",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:f286513b215b0f2f3e1a8b7594a359d14968a6cbe89233e07a81e3301d727023",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

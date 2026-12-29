@@ -1,0 +1,104 @@
+{
+  "name": "INTELLECT-3.1",
+  "family": "family:primeintellect/intellect",
+  "publisher": "org:primeintellect/primeintellect",
+  "tasks": [
+    "text_generation",
+    "chat",
+    "reasoning",
+    "coding",
+    "tool_use"
+  ],
+  "positioning": [
+    "reasoning",
+    "agentic",
+    "open_weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-01-20",
+    "dateStatus": "confirmed",
+    "source": "source:primeintellect/hf-intellect-3-1",
+    "sourceKind": "model_card"
+  },
+  "derivedFrom": [
+    {
+      "baseModel": "model:primeintellect/intellect-3",
+      "method": "continued_rl",
+      "author": "org:primeintellect/primeintellect",
+      "modelCard": "https://huggingface.co/PrimeIntellect/INTELLECT-3.1",
+      "weightsUrl": "https://huggingface.co/PrimeIntellect/INTELLECT-3.1",
+      "license": "MIT",
+      "note": "Continued large-scale RL training of INTELLECT-3 (106B/A12B MoE from GLM-4.5-Air-Base) using prime-rl and verifiers."
+    }
+  ],
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/PrimeIntellect/INTELLECT-3.1",
+    "modelCardUrl": "https://huggingface.co/PrimeIntellect/INTELLECT-3.1",
+    "parameters": {
+      "total": {
+        "raw": "106B",
+        "exact": 106852251264
+      },
+      "activePerToken": {
+        "raw": "12B"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 131072
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": false
+  },
+  "description": {
+    "zh-CN": "INTELLECT-3.1 是 Prime Intellect 在 INTELLECT-3 基础上经大规模强化学习迭代训练的开源推理模型，隶属 INTELLECT 系列，在 Hugging Face 纯开源分发。模型沿用源自 GLM-4.5-Air-Base 的 46 层混合专家架构，具备 106B 总参数与 12B 激活参数，支持 131,072 token 纯文本上下文。借助验证环境持续强化数学、代码与智能体推理，权重采用 MIT 许可，面向自托管部署与二次 RL 微调。",
+    "en": "INTELLECT-3.1 is Prime Intellect's continued-training open-weight reasoning model built directly on INTELLECT-3 in the INTELLECT series and distributed as self-hosted weights on Hugging Face. Retaining the 46-layer Mixture-of-Experts architecture derived from GLM-4.5-Air-Base with 106B total parameters, 12B active parameters per token, and a 131,072-token text context window, it extends math, coding, and agentic reinforcement learning via prime-rl and Environments Hub verifiers. Published under the permissive MIT license, it serves research benchmarking, self-hosted inference, and downstream RL experimentation."
+  },
+  "sources": [
+    "source:primeintellect/hf-intellect-3-1",
+    "source:primeintellect/blog-intellect-3"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:de31434b1451dc1aeefe4f96693d20dfac5404bdefe5480597a0062b023368dc",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:de31434b1451dc1aeefe4f96693d20dfac5404bdefe5480597a0062b023368dc",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

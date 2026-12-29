@@ -1,0 +1,198 @@
+{
+  "changeId": "thinkingmachines-model-inkling-2-mini-0001",
+  "subject": "model:thinkingmachines/inkling-2-mini",
+  "subjectPath": "models/thinkingmachines/inkling-2-mini/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Inkling 2 Mini for Q-135.",
+  "sources": [
+    "source:thinkingmachines/news-inkling-2-mini",
+    "source:thinkingmachines/hf-inkling-2-mini"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Inkling 2 Mini"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:thinkingmachines/inkling"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:thinkingmachines/thinkingmachines"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text_generation",
+        "chat",
+        "multimodal",
+        "coding",
+        "reasoning",
+        "tool_use"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "compact",
+        "multimodal",
+        "reasoning",
+        "long_context",
+        "open_weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-20",
+        "dateStatus": "confirmed",
+        "source": "source:thinkingmachines/news-inkling-2-mini",
+        "sourceKind": "official_blog",
+        "earlierSignals": [
+          {
+            "date": "2026-11-17",
+            "source": "source:thinkingmachines/hf-inkling-2-mini",
+            "sourceKind": "model_card",
+            "note": "Hugging Face repository thinkingmachines/Inkling-2-Mini created 2026-11-17 ahead of the 2026-11-20 official release date."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/derivedFrom",
+      "newValue": [
+        {
+          "baseModel": "model:thinkingmachines/inkling-2-mini-base",
+          "method": "post_training",
+          "author": "org:thinkingmachines/thinkingmachines",
+          "modelCard": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+          "weightsUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+          "license": "Apache-2.0",
+          "note": "Post-trained conversational and reasoning checkpoint built from thinkingmachines/Inkling-2-Mini-Base."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+        "modelCardUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+        "parameters": {
+          "total": {
+            "raw": "26.4B",
+            "exact": 26388646440
+          },
+          "activePerToken": {
+            "raw": "3.4B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 1048576
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Inkling 2 Mini 是 Thinking Machines Lab 首款公开发布的循环多模态稀疏混合专家模型，隶属 Inkling 系列，定位于紧凑显存下的长上下文推理、视觉解析、检索增强与工具调用。模型采用 24 层稀疏解码器，中间 12 层共享权重循环三次，总参数 26.4B、单次激活 3.4B，支持 1,048,576 token 上下文。模型接受文本与图像输入并输出文本，默认开启推理链路，以 Apache-2.0 协议在 Hugging Face 开源。",
+        "en": "Inkling 2 Mini is Thinking Machines Lab's first open-weight looped multimodal Mixture-of-Experts model in the Inkling family, designed for compact-footprint reasoning, visual interpretation, RAG, coding assistants, and agentic tool use. Its 24-layer sparse decoder executes the middle 12 layers across three weight-shared passes with 26.4B total parameters and 3.4B base active parameters per pass (roughly 5.4B effective active parameters), supporting a 1,048,576-token context window. Processing text and image inputs to produce text outputs with always-on reasoning behavior, it is distributed under the Apache-2.0 license on Hugging Face."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:thinkingmachines/news-inkling-2-mini",
+        "source:thinkingmachines/hf-inkling-2-mini"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:95c98268bedeabcbb3e069acfca16b59920559a347696da33f4d9f0760e3feb5",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:95c98268bedeabcbb3e069acfca16b59920559a347696da33f4d9f0760e3feb5",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

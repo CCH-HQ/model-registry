@@ -1,0 +1,72 @@
+{
+  "lab": "org:poolside/poolside",
+  "group": "intl_frontier",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": false,
+    "includeOpenWeightsOnly": true,
+    "includePreview": false,
+    "regions": [
+      "global"
+    ],
+    "notes": "Covers all supported Poolside Laguna open-weight software engineering models documented at docs.poolside.ai/get-started/supported-models.md and docs.poolside.ai/release-notes/models.md, plus the documented Poolside-hosted inference binding for poolside/laguna-s-2.1 (unpriced; no public per-token tariff sheet). Quantized derivative repositories (FP8/NVFP4/INT4/GGUF/MLX) and DFlash speculative drafters on Hugging Face are excluded as format variants."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://docs.poolside.ai/get-started/supported-models.md",
+      "kind": "models_docs",
+      "label": "Poolside Docs — Supported Models",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.poolside.ai/release-notes/models.md",
+      "kind": "release_notes",
+      "label": "Poolside Docs — Model Release Notes",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.poolside.ai/api/overview.md",
+      "kind": "models_docs",
+      "label": "Poolside Docs — Poolside API Overview",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://huggingface.co/poolside",
+      "kind": "model_hub",
+      "label": "Hugging Face — poolside",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "Laguna S 2.1",
+      "callId": "poolside/laguna-s-2.1",
+      "modelRef": "model:poolside/laguna-s-2-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "Laguna XS 2.1",
+      "modelRef": "model:poolside/laguna-xs-2-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "Laguna M.1",
+      "modelRef": "model:poolside/laguna-m-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "Laguna XS.2",
+      "modelRef": "model:poolside/laguna-xs-2",
+      "status": "covered"
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "per_M_tokens",
+      "status": "unpriced",
+      "serviceRef": "service:poolside/poolside-api/api",
+      "reason": "Poolside documents hosted OpenAI-compatible inference at https://inference.poolside.ai/v1 for Poolside Platform API keys without publishing public per-token pricing tables."
+    }
+  ],
+  "notes": "All four Laguna open-weight models are covered with official blog release dates, exact Hugging Face parameter counts, and licenses (OpenMDW-1.1 for Laguna S 2.1 and XS 2.1; Apache-2.0 for Laguna M.1 and XS.2). Third-party hosted Laguna pricing is tracked under reseller providers such as OpenRouter."
+}

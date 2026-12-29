@@ -1,0 +1,119 @@
+{
+  "changeId": "reflection-service-api-0001",
+  "subject": "service:reflection/reflection-api/api",
+  "subjectPath": "providers/reflection/reflection-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Reflection Hosted Inference API service for Q-137.",
+  "sources": [
+    "source:reflection/docs-api-overview",
+    "source:reflection/docs-models"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Reflection Hosted Inference API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:reflection/reflection-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:reflection/reflection"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:reflection/reflection"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:reflection/reflection"
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-compatible",
+        "anthropic-messages",
+        "reflection-rest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.reflection.ai/openai/v1",
+          "protocol": "openai-compatible",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "OpenAI-compatible Chat Completions, Responses (requires store=false), and Models endpoints authenticated via Bearer REFLECTION_API_KEY."
+        },
+        {
+          "url": "https://api.reflection.ai/anthropic/v1",
+          "protocol": "anthropic-messages",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Anthropic Messages-compatible endpoint (/anthropic/v1/messages) for Anthropic SDKs and Claude Code."
+        },
+        {
+          "url": "https://api.reflection.ai/v1",
+          "protocol": "reflection-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Native Reflection client HTTPS base URL."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:reflection/docs-api-overview",
+        "source:reflection/docs-models"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "First-party Reflection API serving Beam-1.0-501B-A23B across OpenAI, Anthropic, and native protocols; no public per-token USD rate table is published."
+    }
+  ]
+}

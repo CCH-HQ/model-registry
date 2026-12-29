@@ -1,0 +1,49 @@
+{
+  "name": "Reflection Hosted Inference API",
+  "provider": "provider:reflection/reflection-api",
+  "seller": "org:reflection/reflection",
+  "operator": "org:reflection/reflection",
+  "billingEntity": "org:reflection/reflection",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-compatible",
+    "anthropic-messages",
+    "reflection-rest"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.reflection.ai/openai/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "OpenAI-compatible Chat Completions, Responses (requires store=false), and Models endpoints authenticated via Bearer REFLECTION_API_KEY."
+    },
+    {
+      "url": "https://api.reflection.ai/anthropic/v1",
+      "protocol": "anthropic-messages",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Anthropic Messages-compatible endpoint (/anthropic/v1/messages) for Anthropic SDKs and Claude Code."
+    },
+    {
+      "url": "https://api.reflection.ai/v1",
+      "protocol": "reflection-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Native Reflection client HTTPS base URL."
+    }
+  ],
+  "sources": [
+    "source:reflection/docs-api-overview",
+    "source:reflection/docs-models"
+  ],
+  "notes": "First-party Reflection API serving Beam-1.0-501B-A23B across OpenAI, Anthropic, and native protocols; no public per-token USD rate table is published."
+}

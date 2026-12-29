@@ -1,0 +1,103 @@
+{
+  "changeId": "primeintellect-service-api-0001",
+  "subject": "service:primeintellect/prime-inference/api",
+  "subjectPath": "providers/primeintellect/prime-inference/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Prime Inference First-Party API service for Q-136.",
+  "sources": [
+    "source:primeintellect/docs-inference-overview",
+    "source:primeintellect/pinference-models"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Prime Inference First-Party API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:primeintellect/prime-inference"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:primeintellect/primeintellect"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:primeintellect/primeintellect"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:primeintellect/primeintellect"
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-compatible"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.pinference.ai/api/v1",
+          "protocol": "openai-compatible",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Bearer PRIME_API_KEY authentication; serves first-party INTELLECT-4 (paid ZDR and free non-ZDR tier) with live catalog & pricing exposed at GET /api/v1/models."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:primeintellect/docs-inference-overview",
+        "source:primeintellect/pinference-models"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "First-party Prime Intellect inference service for INTELLECT-4 on Prime Intellect's own GPU infrastructure."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "changeId": "poolside-service-api-0001",
+  "subject": "service:poolside/poolside-api/api",
+  "subjectPath": "providers/poolside/poolside-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Poolside Hosted Inference API service for Q-138.",
+  "sources": [
+    "source:poolside/docs-api-overview",
+    "source:poolside/docs-api-examples"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Poolside Hosted Inference API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:poolside/poolside-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:poolside/poolside"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:poolside/poolside"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:poolside/poolside"
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-compatible"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://inference.poolside.ai/v1",
+          "protocol": "openai-compatible",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Bearer POOLSIDE_API_KEY authentication via Poolside Platform; serves Chat Completions with native thinking enabled by default."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:poolside/docs-api-overview",
+        "source:poolside/docs-api-examples"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Poolside-hosted inference endpoint documented at docs.poolside.ai/api/overview.md; no public per-token USD rate table is published."
+    }
+  ]
+}

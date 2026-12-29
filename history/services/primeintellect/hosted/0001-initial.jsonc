@@ -1,0 +1,103 @@
+{
+  "changeId": "primeintellect-service-hosted-0001",
+  "subject": "service:primeintellect/prime-inference/hosted",
+  "subjectPath": "providers/primeintellect/prime-inference/services/hosted/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Prime Inference Hosted Open-Weight Models service for Q-136.",
+  "sources": [
+    "source:primeintellect/docs-inference-overview",
+    "source:primeintellect/pinference-models"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Prime Inference Hosted Open-Weight Models"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:primeintellect/prime-inference"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:primeintellect/primeintellect"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:primeintellect/primeintellect"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:primeintellect/primeintellect"
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "external",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "notApplicable"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-compatible"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.pinference.ai/api/v1",
+          "protocol": "openai-compatible",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Shared Prime Inference endpoint serving third-party open-weight models with serving='hosted' directly on Prime Intellect infrastructure."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:primeintellect/docs-inference-overview",
+        "source:primeintellect/pinference-models"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Third-party self-hosted open-weight models run on Prime Intellect's own inference cluster (serving='hosted' in api.pinference.ai/api/v1/models)."
+    }
+  ]
+}

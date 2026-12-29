@@ -1,0 +1,173 @@
+{
+  "changeId": "poolside-model-laguna-xs-2-0001",
+  "subject": "model:poolside/laguna-xs-2",
+  "subjectPath": "models/poolside/laguna-xs-2/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Laguna XS.2 for Q-138.",
+  "sources": [
+    "source:poolside/blog-laguna-xs2-m1",
+    "source:poolside/docs-release-notes",
+    "source:poolside/hf-laguna-xs-2"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Laguna XS.2"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:poolside/laguna"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:poolside/poolside"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text_generation",
+        "chat",
+        "coding",
+        "tool_use"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "compact",
+        "agentic",
+        "coding",
+        "open_weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-04-28",
+        "dateStatus": "confirmed",
+        "source": "source:poolside/blog-laguna-xs2-m1",
+        "sourceKind": "official_blog",
+        "earlierSignals": [
+          {
+            "date": "2026-04-23",
+            "source": "source:poolside/hf-laguna-xs-2",
+            "sourceKind": "model_card",
+            "note": "Hugging Face repository poolside/Laguna-XS.2 created 2026-04-23 ahead of the 2026-04-28 release post."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/poolside/Laguna-XS.2",
+        "modelCardUrl": "https://huggingface.co/poolside/Laguna-XS.2",
+        "parameters": {
+          "total": {
+            "raw": "33B",
+            "exact": 33442617088
+          },
+          "activePerToken": {
+            "raw": "3B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 262144
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Laguna XS.2 是 Poolside 与 Laguna M.1 同期发布的紧凑型混合专家软件工程模型，隶属 Laguna 系列，具备 33B 总参数与 3B 激活参数，定位于高吞吐代码探索、多文件编辑与智能体开发。模型采用 40 层 256 专家架构，支持 262,144 token 纯文本上下文，不提供视觉输入。作为 Laguna XS 2.1 的前代版本，权重以 Apache-2.0 许可在 Hugging Face 开源，适合轻量级自托管推理。",
+        "en": "Laguna XS.2 is Poolside's second-generation compact Mixture-of-Experts coding model launched alongside Laguna M.1 in the Laguna family, featuring 33B total parameters and 3B active parameters per token for fast, well-scoped agentic software engineering tasks. It uses a 40-layer, 256-expert sparse architecture with a 262,144-token text-only context window and no vision inputs, serving as the predecessor to the reasoning-enabled Laguna XS 2.1 update. Distributed as open weights under the Apache-2.0 license on Hugging Face alongside FP8, NVFP4, and INT4 quantizations, it targets low-latency local and self-hosted OpenAI-compatible inference deployments."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:poolside/blog-laguna-xs2-m1",
+        "source:poolside/docs-release-notes",
+        "source:poolside/hf-laguna-xs-2"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:2da4f260aef1acc1d96e314222aef58119cbaec72f7dd13abd75fdfa7abfb460",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:2da4f260aef1acc1d96e314222aef58119cbaec72f7dd13abd75fdfa7abfb460",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "name": "Laguna S 2.1",
+  "family": "family:poolside/laguna",
+  "publisher": "org:poolside/poolside",
+  "tasks": [
+    "text_generation",
+    "chat",
+    "coding",
+    "reasoning",
+    "tool_use"
+  ],
+  "positioning": [
+    "agentic",
+    "coding",
+    "reasoning",
+    "long_context",
+    "open_weights"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-07-21",
+    "dateStatus": "confirmed",
+    "source": "source:poolside/blog-laguna-s-2-1",
+    "sourceKind": "official_blog",
+    "earlierSignals": [
+      {
+        "date": "2026-07-13",
+        "source": "source:poolside/hf-laguna-s-2-1",
+        "sourceKind": "model_card",
+        "note": "Hugging Face repository poolside/Laguna-S-2.1 created 2026-07-13 prior to the 2026-07-21 blog announcement."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "OpenMDW-1.1",
+    "weightsUrl": "https://huggingface.co/poolside/Laguna-S-2.1",
+    "modelCardUrl": "https://huggingface.co/poolside/Laguna-S-2.1",
+    "parameters": {
+      "total": {
+        "raw": "118B",
+        "exact": 117561977600
+      },
+      "activePerToken": {
+        "raw": "8B"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 1048576
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true
+  },
+  "description": {
+    "zh-CN": "Laguna S 2.1 是 Poolside 发布的 118B 总参数、8B 激活参数混合专家软件工程模型，隶属 Laguna 系列，定位于长周期智能体编程、代码库探索与工具验证。模型采用 48 层 256 专家架构，支持 1,048,576 token 纯文本上下文，不包含视觉输入，具备原生推理思考开关。权重以 OpenMDW-1.1 协议在 Hugging Face 开源，支持通过 Poolside API 与 vLLM、SGLang 等引擎部署。",
+    "en": "Laguna S 2.1 is Poolside's 118B-total, 8B-active Mixture-of-Experts software engineering model in the Laguna family, positioned between Laguna XS 2.1 and Laguna M.1 for long-horizon agentic coding, codebase exploration, and extended tool-use validation loops. It supports a 1,048,576-token text-only context window across a 48-layer, 256-expert sparse transformer architecture without vision input, and includes toggleable native reasoning with off and max thinking modes. Weights are distributed under the OpenMDW-1.1 license on Hugging Face in BF16 alongside FP8, NVFP4, INT4, GGUF, and MLX quantizations, and the model runs via Poolside's hosted OpenAI-compatible API, local runtimes, or self-managed Kubernetes clusters."
+  },
+  "sources": [
+    "source:poolside/blog-laguna-s-2-1",
+    "source:poolside/docs-supported-models",
+    "source:poolside/docs-release-notes",
+    "source:poolside/hf-laguna-s-2-1"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:3f4c28f0b166b3935314a29dc85891ade87e004475b569d85fa7dcb0b6fd4f83",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:3f4c28f0b166b3935314a29dc85891ade87e004475b569d85fa7dcb0b6fd4f83",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}
