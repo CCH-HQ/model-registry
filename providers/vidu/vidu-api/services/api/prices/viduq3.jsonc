@@ -1,0 +1,68 @@
+{
+  "service": "service:vidu/vidu-api/api",
+  "target": "model:vidu/viduq3",
+  "seller": "org:vidu/shengshu",
+  "billingEntity": "org:vidu/shengshu",
+  "callIds": [
+    "viduq3"
+  ],
+  "offer": "viduq3",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "async",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29",
+    "checkedAt": "2026-12-29"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:vidu/docs-pricing",
+      "sources": [
+        "source:vidu/docs-pricing",
+        "source:vidu/docs-faq",
+        "source:vidu/docs-terms"
+      ],
+      "coverage": "complete",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.06"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "540p": "0.035",
+          "720p": "0.06",
+          "1080p": "0.075",
+          "540p_off_peak": "0.02",
+          "720p_off_peak": "0.03",
+          "1080p_off_peak": "0.035"
+        }
+      },
+      "rules": {
+        "off_peak_deferred": {
+          "kind": "service_tier",
+          "tier": "off_peak",
+          "effect": "multiplier",
+          "affects": [
+            "video_output"
+          ],
+          "multiplier": "0.5",
+          "when": {
+            "kind": "body_matches",
+            "field": "off_peak",
+            "op": "eq",
+            "value": true
+          },
+          "source": "source:vidu/docs-pricing",
+          "note": "Request parameter off_peak: true queues within 48h at 4/6/7 cr/s for 540p/720p/1080p."
+        }
+      },
+      "notes": "Reference-to-video: 540p 7 cr/s ($0.035, off-peak 4 cr/s); 720p 12 cr/s ($0.06, off-peak 6 cr/s); 1080p 15 cr/s ($0.075, off-peak 7 cr/s)."
+    }
+  }
+}

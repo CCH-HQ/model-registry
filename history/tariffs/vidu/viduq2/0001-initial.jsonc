@@ -1,0 +1,166 @@
+{
+  "changeId": "chg:tariffs/vidu/viduq2/0001-initial",
+  "subject": "service:vidu/vidu-api/api#prices/viduq2",
+  "subjectPath": "providers/vidu/vidu-api/services/api/prices/viduq2.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T20:20:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of vidu viduq2 tariff record (Q-057).",
+  "sources": [
+    "source:vidu/docs-pricing",
+    "source:vidu/docs-faq",
+    "source:vidu/docs-terms"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:vidu/shengshu"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "viduq2"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "viduq2"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:vidu/docs-pricing",
+          "sources": [
+            "source:vidu/docs-pricing",
+            "source:vidu/docs-faq",
+            "source:vidu/docs-terms"
+          ],
+          "coverage": "complete",
+          "unit": "per_second",
+          "pricingStatus": "public",
+          "charges": {
+            "video_output": "0.025",
+            "image_output": "0.03"
+          },
+          "rateTables": {
+            "by_task_resolution": {
+              "t2v_540p_first_s": "0.05",
+              "t2v_540p_addl_s": "0.01",
+              "t2v_720p_first_s": "0.075",
+              "t2v_720p_addl_s": "0.025",
+              "t2v_1080p_first_s": "0.1",
+              "t2v_1080p_addl_s": "0.05",
+              "ref2v_540p_first_s": "0.075",
+              "ref2v_540p_addl_s": "0.025",
+              "ref2v_720p_first_s": "0.125",
+              "ref2v_720p_addl_s": "0.025",
+              "ref2v_1080p_first_s": "0.375",
+              "ref2v_1080p_addl_s": "0.05",
+              "t2i_1080p_per_image": "0.03",
+              "t2i_2k_per_image": "0.04",
+              "t2i_4k_per_image": "0.05",
+              "ref2i_1_3_1080p_per_image": "0.04",
+              "ref2i_1_3_2k_per_image": "0.06",
+              "ref2i_1_3_4k_per_image": "0.1",
+              "ref2i_4_7_1080p_per_image": "0.05",
+              "ref2i_4_7_2k_per_image": "0.08",
+              "ref2i_4_7_4k_per_image": "0.15"
+            }
+          },
+          "rules": {
+            "off_peak_deferred": {
+              "kind": "service_tier",
+              "tier": "off_peak",
+              "effect": "multiplier",
+              "affects": [
+                "video_output"
+              ],
+              "multiplier": "0.5",
+              "when": {
+                "kind": "body_matches",
+                "field": "off_peak",
+                "op": "eq",
+                "value": true
+              },
+              "source": "source:vidu/docs-pricing",
+              "note": "Off-peak halves video credit cost rounded up to the next integer credit."
+            }
+          },
+          "notes": "Video billed per first second + incremental seconds (base $0.025/s = 720p T2V/Ref2V incremental second of 5 cr/s); image generation billed per image ($0.03–$0.05 T2I; $0.04–$0.15 Ref2I across 1080p/2K/4K and 1–7 refs)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:vidu/shengshu"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:vidu/vidu-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/serviceMode",
+      "newValue": "async"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:vidu/viduq2"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_second"
+    }
+  ]
+}

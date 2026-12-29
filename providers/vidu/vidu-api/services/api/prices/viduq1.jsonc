@@ -1,0 +1,66 @@
+{
+  "service": "service:vidu/vidu-api/api",
+  "target": "model:vidu/viduq1",
+  "seller": "org:vidu/shengshu",
+  "billingEntity": "org:vidu/shengshu",
+  "callIds": [
+    "viduq1"
+  ],
+  "offer": "viduq1",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "async",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29",
+    "checkedAt": "2026-12-29"
+  },
+  "unit": "per_request",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:vidu/docs-pricing",
+      "sources": [
+        "source:vidu/docs-pricing",
+        "source:vidu/docs-faq",
+        "source:vidu/docs-terms"
+      ],
+      "coverage": "complete",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.4",
+        "image_output": "0.1"
+      },
+      "rateTables": {
+        "by_task": {
+          "video_5s_1080p_standard": "0.4",
+          "video_5s_1080p_off_peak": "0.2",
+          "ref2i_1_7_1080p_per_image": "0.1"
+        }
+      },
+      "rules": {
+        "off_peak_deferred": {
+          "kind": "service_tier",
+          "tier": "off_peak",
+          "effect": "multiplier",
+          "affects": [
+            "video_output"
+          ],
+          "multiplier": "0.5",
+          "when": {
+            "kind": "body_matches",
+            "field": "off_peak",
+            "op": "eq",
+            "value": true
+          },
+          "source": "source:vidu/docs-pricing",
+          "note": "Off-peak deferred queue reduces 5s 1080p video generation from 80 credits ($0.40) to 40 credits ($0.20)."
+        }
+      },
+      "notes": "Fixed 5s 1080p clip across T2V/I2V/FLF/Ref2V: 80 credits ($0.40/request), off-peak 40 credits ($0.20). Reference-to-image (1–7 refs, 1080p): 20 credits ($0.10/image)."
+    }
+  }
+}

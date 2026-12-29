@@ -1,0 +1,170 @@
+{
+  "changeId": "chg:models/runway/enhance-frame-rate/0001-initial",
+  "subject": "model:runway/enhance-frame-rate",
+  "subjectPath": "models/runway/enhance-frame-rate/model.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T20:20:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Enhance Frame Rate model record (Q-022).",
+  "sources": [
+    "source:runway/docs-changelog",
+    "source:runway/docs-models",
+    "source:runway/docs-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "proprietary",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Enhance Frame Rate 是 Runway 于 2026 年 9 月在开发者接口上线的专用视频帧率转换增强模型，调用标识为 enhance_frame_rate，运行于 POST /v1/video_upscale 端点。该闭源专有模型面向生成式视频后处理与广电成片交付，输入已有视频片段并通过神经网络运动插帧将其平滑转换至目标帧率，有效改善低帧率素材的运动卡顿与残影问题。它可独立于超分流程调用，按输入视频时长线性计费，适配各类分辨率视频资产。",
+        "en": "Enhance Frame Rate is a proprietary neural frame-rate conversion model launched on Runway Dev API on September 17, 2026 under the call ID enhance_frame_rate on POST /v1/video_upscale. Designed for post-production finishing of generated or captured footage, it converts input videos to a target frame rate via motion-aware frame interpolation to smooth playback without jarring ghosting artifacts. Metered per second of input video independently from spatial upscaling, it fits cleanly into automated multi-step finishing pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a54ebed7854b84caa0953db7e0b80823cf722ed03d96dd7f752d00b361160d91",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a54ebed7854b84caa0953db7e0b80823cf722ed03d96dd7f752d00b361160d91",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.dev.runwayml.com/guides/models/"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:runway/video-post"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "resolutions": [
+          "720p",
+          "1080p",
+          "4K"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "video"
+        ],
+        "output": [
+          "video"
+        ],
+        "inputFormats": [
+          "mp4"
+        ],
+        "outputFormats": [
+          "mp4"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Enhance Frame Rate"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "fast"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:runway/runway"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-09-17",
+        "source": "source:runway/docs-changelog",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:runway/docs-changelog",
+        "source:runway/docs-models",
+        "source:runway/docs-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "video-generation",
+        "frame-interpolation",
+        "post-production"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "video-generation"
+      ]
+    }
+  ]
+}

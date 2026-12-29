@@ -1,0 +1,150 @@
+{
+  "changeId": "chg:tariffs/vidu/viduq3/0001-initial",
+  "subject": "service:vidu/vidu-api/api#prices/viduq3",
+  "subjectPath": "providers/vidu/vidu-api/services/api/prices/viduq3.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29"
+  },
+  "recordedAt": "2026-12-29T20:20:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of vidu viduq3 tariff record (Q-057).",
+  "sources": [
+    "source:vidu/docs-pricing",
+    "source:vidu/docs-faq",
+    "source:vidu/docs-terms"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:vidu/shengshu"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "viduq3"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "viduq3"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:vidu/docs-pricing",
+          "sources": [
+            "source:vidu/docs-pricing",
+            "source:vidu/docs-faq",
+            "source:vidu/docs-terms"
+          ],
+          "coverage": "complete",
+          "unit": "per_second",
+          "pricingStatus": "public",
+          "charges": {
+            "video_output": "0.06"
+          },
+          "rateTables": {
+            "by_resolution": {
+              "540p": "0.035",
+              "720p": "0.06",
+              "1080p": "0.075",
+              "540p_off_peak": "0.02",
+              "720p_off_peak": "0.03",
+              "1080p_off_peak": "0.035"
+            }
+          },
+          "rules": {
+            "off_peak_deferred": {
+              "kind": "service_tier",
+              "tier": "off_peak",
+              "effect": "multiplier",
+              "affects": [
+                "video_output"
+              ],
+              "multiplier": "0.5",
+              "when": {
+                "kind": "body_matches",
+                "field": "off_peak",
+                "op": "eq",
+                "value": true
+              },
+              "source": "source:vidu/docs-pricing",
+              "note": "Request parameter off_peak: true queues within 48h at 4/6/7 cr/s for 540p/720p/1080p."
+            }
+          },
+          "notes": "Reference-to-video: 540p 7 cr/s ($0.035, off-peak 4 cr/s); 720p 12 cr/s ($0.06, off-peak 6 cr/s); 1080p 15 cr/s ($0.075, off-peak 7 cr/s)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:vidu/shengshu"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:vidu/vidu-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/serviceMode",
+      "newValue": "async"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:vidu/viduq3"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_second"
+    }
+  ]
+}

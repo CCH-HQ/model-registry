@@ -1,0 +1,84 @@
+{
+  "service": "service:vidu/vidu-api/api",
+  "target": "model:vidu/viduq2",
+  "seller": "org:vidu/shengshu",
+  "billingEntity": "org:vidu/shengshu",
+  "callIds": [
+    "viduq2"
+  ],
+  "offer": "viduq2",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "async",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29",
+    "checkedAt": "2026-12-29"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:vidu/docs-pricing",
+      "sources": [
+        "source:vidu/docs-pricing",
+        "source:vidu/docs-faq",
+        "source:vidu/docs-terms"
+      ],
+      "coverage": "complete",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.025",
+        "image_output": "0.03"
+      },
+      "rateTables": {
+        "by_task_resolution": {
+          "t2v_540p_first_s": "0.05",
+          "t2v_540p_addl_s": "0.01",
+          "t2v_720p_first_s": "0.075",
+          "t2v_720p_addl_s": "0.025",
+          "t2v_1080p_first_s": "0.1",
+          "t2v_1080p_addl_s": "0.05",
+          "ref2v_540p_first_s": "0.075",
+          "ref2v_540p_addl_s": "0.025",
+          "ref2v_720p_first_s": "0.125",
+          "ref2v_720p_addl_s": "0.025",
+          "ref2v_1080p_first_s": "0.375",
+          "ref2v_1080p_addl_s": "0.05",
+          "t2i_1080p_per_image": "0.03",
+          "t2i_2k_per_image": "0.04",
+          "t2i_4k_per_image": "0.05",
+          "ref2i_1_3_1080p_per_image": "0.04",
+          "ref2i_1_3_2k_per_image": "0.06",
+          "ref2i_1_3_4k_per_image": "0.1",
+          "ref2i_4_7_1080p_per_image": "0.05",
+          "ref2i_4_7_2k_per_image": "0.08",
+          "ref2i_4_7_4k_per_image": "0.15"
+        }
+      },
+      "rules": {
+        "off_peak_deferred": {
+          "kind": "service_tier",
+          "tier": "off_peak",
+          "effect": "multiplier",
+          "affects": [
+            "video_output"
+          ],
+          "multiplier": "0.5",
+          "when": {
+            "kind": "body_matches",
+            "field": "off_peak",
+            "op": "eq",
+            "value": true
+          },
+          "source": "source:vidu/docs-pricing",
+          "note": "Off-peak halves video credit cost rounded up to the next integer credit."
+        }
+      },
+      "notes": "Video billed per first second + incremental seconds (base $0.025/s = 720p T2V/Ref2V incremental second of 5 cr/s); image generation billed per image ($0.03–$0.05 T2I; $0.04–$0.15 Ref2I across 1080p/2K/4K and 1–7 refs)."
+    }
+  }
+}

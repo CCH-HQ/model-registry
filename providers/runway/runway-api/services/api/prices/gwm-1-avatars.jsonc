@@ -1,0 +1,46 @@
+{
+  "service": "service:runway/runway-api/api",
+  "target": "model:runway/gwm-1-avatars",
+  "seller": "org:runway/runway",
+  "billingEntity": "org:runway/runway",
+  "callIds": [
+    "gwm1_avatars"
+  ],
+  "offer": "gwm-1-avatars",
+  "accessRegion": "global",
+  "processingScope": "us",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29",
+    "checkedAt": "2026-12-29"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:runway/docs-pricing",
+      "sources": [
+        "source:runway/docs-pricing",
+        "source:runway/legal-terms"
+      ],
+      "coverage": "complete",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.003333"
+      },
+      "rateTables": {
+        "by_mode": {
+          "realtime_session_upfront_per_session": "0.02",
+          "realtime_session_per_6s": "0.02",
+          "async_avatar_video_per_3s": "0.01",
+          "async_avatar_script_speech_per_50_chars": "0.01"
+        }
+      },
+      "notes": "Real-time sessions: 2 credits ($0.02) upfront plus 2 credits ($0.02) per 6 seconds (~$0.003333/s). Async avatar videos (POST /v1/avatar_videos): 1 credit ($0.01) per 3 seconds plus 1 credit ($0.01) per 50 characters of text script (rounded up, 2-credit minimum)."
+    }
+  }
+}

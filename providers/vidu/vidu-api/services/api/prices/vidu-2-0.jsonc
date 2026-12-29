@@ -1,0 +1,67 @@
+{
+  "service": "service:vidu/vidu-api/api",
+  "target": "model:vidu/vidu-2-0",
+  "seller": "org:vidu/shengshu",
+  "billingEntity": "org:vidu/shengshu",
+  "callIds": [
+    "vidu2.0"
+  ],
+  "offer": "vidu-2-0",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "async",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-29",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-29",
+    "checkedAt": "2026-12-29"
+  },
+  "unit": "per_request",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:vidu/docs-pricing",
+      "sources": [
+        "source:vidu/docs-pricing",
+        "source:vidu/docs-faq",
+        "source:vidu/docs-terms"
+      ],
+      "coverage": "complete",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.2"
+      },
+      "rateTables": {
+        "by_spec": {
+          "i2v_flf_4s_360p": "0.1",
+          "i2v_flf_4s_720p": "0.2",
+          "i2v_flf_4s_1080p": "0.5",
+          "i2v_flf_8s_720p": "0.5",
+          "ref2v_4s_360p_or_720p": "0.4"
+        }
+      },
+      "rules": {
+        "off_peak_deferred": {
+          "kind": "service_tier",
+          "tier": "off_peak",
+          "effect": "multiplier",
+          "affects": [
+            "video_output"
+          ],
+          "multiplier": "0.5",
+          "when": {
+            "kind": "body_matches",
+            "field": "off_peak",
+            "op": "eq",
+            "value": true
+          },
+          "source": "source:vidu/docs-pricing",
+          "note": "Off-peak deferred queue halves credits (10/20/50/40 credits per clip)."
+        }
+      },
+      "notes": "Fixed clip pricing: I2V/FLF 4s 360p 20 cr ($0.10), 4s 720p 40 cr ($0.20), 4s 1080p 100 cr ($0.50), 8s 720p 100 cr ($0.50); Ref2V 4s 360p/720p 80 cr ($0.40); off-peak halves all rates."
+    }
+  }
+}
