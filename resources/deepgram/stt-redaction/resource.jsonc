@@ -1,0 +1,47 @@
+{
+  "name": "Deepgram STT Redaction Add-on",
+  "owner": "provider:deepgram/deepgram-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Deepgram 语音识别敏感信息脱敏（Redaction）附加组件，用于在预录或流式转录结果中自动检测并遮蔽个人身份信息、支付卡数据与其他合规敏感字段。该功能在基础语音识别分钟费率之外按处理音频时长逐秒累加计费。",
+    "en": "Deepgram STT Redaction is an independently metered speech-to-text add-on that automatically detects and masks sensitive PII, PCI, and regulated entities in pre-recorded and streaming transcripts, billed per processed audio minute on top of base STT rates."
+  },
+  "meter": "Processed audio duration with redaction enabled (per minute, billed per second with no rounding)",
+  "invocationModes": [
+    "listen_query_parameter"
+  ],
+  "applicableModels": [
+    "model:deepgram/flux-general-en",
+    "model:deepgram/flux-general-multi",
+    "model:deepgram/nova-3",
+    "model:deepgram/nova-3-medical",
+    "model:deepgram/nova-3-pharma",
+    "model:deepgram/nova-2"
+  ],
+  "applicableServices": [
+    "service:deepgram/deepgram-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:deepgram/pricing",
+      "unit": "per_minute",
+      "charges": {
+        "transcription": {
+          "price": "0.002",
+          "unit": "per_minute",
+          "note": "Pay as you go add-on surcharge ($0.0020/min) billed on top of base STT rate."
+        }
+      },
+      "rateTables": {
+        "growth_plan_per_minute_usd": {
+          "transcription": "0.0017"
+        }
+      },
+      "notes": "Pay as you go: $0.0020/min; Growth plan: $0.0017/min."
+    }
+  },
+  "sources": [
+    "source:deepgram/pricing",
+    "source:deepgram/models-overview"
+  ]
+}

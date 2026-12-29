@@ -1,0 +1,145 @@
+{
+  "offer": "voice-agent",
+  "service": "service:deepgram/deepgram-api/api",
+  "target": "model:deepgram/voice-agent",
+  "seller": "org:deepgram/deepgram",
+  "billingEntity": "org:deepgram/deepgram",
+  "callIds": [
+    "voice-agent"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "pay_as_you_go",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:deepgram/pricing",
+      "sources": [
+        "source:deepgram/voice-agent-docs"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_minute",
+      "charges": {
+        "audio_output": {
+          "price": "0.075",
+          "unit": "per_minute",
+          "note": "Voice Agent Standard tier (Pay as you go): $0.075/min ($4.50/hr) of WebSocket connection time covering Deepgram STT, managed LLM, and Deepgram TTS."
+        }
+      },
+      "rules": {
+        "standard-byo-tts": {
+          "kind": "service_tier",
+          "tier": "standard_byo_tts",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_output"
+          ],
+          "charges": {
+            "audio_output": "0.056"
+          },
+          "note": "Standard, BYO TTS (PayG): $0.056/min ($3.38/hr); Growth: $0.051/min ($3.04/hr)."
+        },
+        "custom-byo-llm": {
+          "kind": "service_tier",
+          "tier": "custom_byo_llm",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_output"
+          ],
+          "charges": {
+            "audio_output": "0.065"
+          },
+          "note": "Custom, BYO LLM (PayG): $0.065/min ($3.90/hr); Growth: $0.059/min ($3.51/hr)."
+        },
+        "custom-byo-llm-and-tts": {
+          "kind": "service_tier",
+          "tier": "custom_byo_llm_and_tts",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_output"
+          ],
+          "charges": {
+            "audio_output": "0.05"
+          },
+          "note": "Custom, BYO LLM and TTS (PayG): $0.050/min ($3.00/hr); Growth: $0.040/min ($2.40/hr)."
+        },
+        "advanced": {
+          "kind": "service_tier",
+          "tier": "advanced",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_output"
+          ],
+          "charges": {
+            "audio_output": "0.163"
+          },
+          "note": "Advanced tier with frontier managed LLM (PayG): $0.163/min ($9.75/hr); Growth: $0.146/min ($8.78/hr)."
+        },
+        "advanced-byo-tts": {
+          "kind": "service_tier",
+          "tier": "advanced_byo_tts",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_output"
+          ],
+          "charges": {
+            "audio_output": "0.122"
+          },
+          "note": "Advanced, BYO TTS (PayG): $0.122/min ($7.31/hr); Growth: $0.110/min ($6.58/hr)."
+        },
+        "growth-standard": {
+          "kind": "service_tier",
+          "tier": "growth_standard",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_output"
+          ],
+          "charges": {
+            "audio_output": "0.068"
+          },
+          "note": "Growth plan Standard tier: $0.068/min ($4.05/hr); full Growth BYO/Advanced matrix in rateTables."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "standard-byo-tts",
+            "custom-byo-llm",
+            "custom-byo-llm-and-tts",
+            "advanced",
+            "advanced-byo-tts",
+            "growth-standard"
+          ],
+          "note": "Each Voice Agent session selects a single mutually exclusive tier based on managed vs. BYO LLM/TTS configuration and account plan."
+        }
+      ],
+      "rateTables": {
+        "pay_as_you_go_per_minute_usd": {
+          "standard": "0.075",
+          "standard_byo_tts": "0.056",
+          "custom_byo_llm": "0.065",
+          "custom_byo_llm_and_tts": "0.05",
+          "advanced": "0.163",
+          "advanced_byo_tts": "0.122"
+        },
+        "growth_plan_per_minute_usd": {
+          "standard": "0.068",
+          "standard_byo_tts": "0.051",
+          "custom_byo_llm": "0.059",
+          "custom_byo_llm_and_tts": "0.04",
+          "advanced": "0.146",
+          "advanced_byo_tts": "0.11"
+        }
+      },
+      "notes": "Billed per minute of WebSocket connection time on /v1/agent/converse (up to 2 hours per session), bundling STT, managed LLM, and TTS into a single rate. Bringing your own LLM or TTS selects the corresponding lower tier."
+    }
+  }
+}

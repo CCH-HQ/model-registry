@@ -1,0 +1,151 @@
+{
+  "changeId": "tariffs-deepgram-flux-general-multi-0001-initial",
+  "subject": "service:deepgram/deepgram-api/api#prices/flux-general-multi",
+  "subjectPath": "providers/deepgram/deepgram-api/services/api/prices/flux-general-multi.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial web-verified onboarding of Deepgram tariff flux-general-multi from https://deepgram.com/pricing as of 2026-12-30.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "flux-general-multi"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:deepgram/deepgram-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:deepgram/flux-general-multi"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:deepgram/deepgram"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:deepgram/deepgram"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "flux-general-multi",
+        "flux-general-multi-v1.0",
+        "flux-general-multi-v1.5"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/accountTier",
+      "newValue": "pay_as_you_go"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_minute"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:deepgram/pricing",
+          "sources": [
+            "source:deepgram/flux-versions"
+          ],
+          "pricingStatus": "public",
+          "unit": "per_minute",
+          "charges": {
+            "transcription": {
+              "price": "0.0078",
+              "unit": "per_minute",
+              "note": "Pay as you go streaming rate ($0.0078/min, billed per second with no rounding; applies identically to alias and -v1.0/-v1.5 versioned names)."
+            }
+          },
+          "rules": {
+            "growth": {
+              "kind": "service_tier",
+              "tier": "growth",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.0068"
+              },
+              "note": "Growth plan ($4,000/yr pre-paid credits): $0.0068/min."
+            }
+          },
+          "rateTables": {
+            "plans_per_minute_usd": {
+              "pay_as_you_go": "0.0078",
+              "growth": "0.0068"
+            }
+          },
+          "notes": "Flux STT Multilingual is streaming-only on /v2/listen ($0.0078/min PayG, $0.0068/min Growth, equivalent to ~$0.47/hr PayG). Billed per second of processed audio with no rounding."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/resourceRefs",
+      "newValue": [
+        "resource:deepgram/stt-redaction",
+        "resource:deepgram/stt-keyterm-prompting"
+      ]
+    }
+  ],
+  "sources": [
+    "source:deepgram/pricing",
+    "source:deepgram/flux-versions"
+  ]
+}

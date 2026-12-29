@@ -1,0 +1,114 @@
+{
+  "offer": "nova-3-medical",
+  "service": "service:deepgram/deepgram-api/api",
+  "target": "model:deepgram/nova-3-medical",
+  "seller": "org:deepgram/deepgram",
+  "billingEntity": "org:deepgram/deepgram",
+  "callIds": [
+    "nova-3-medical"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "pay_as_you_go",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:deepgram/pricing",
+      "sources": [
+        "source:deepgram/blog-nova-3-medical",
+        "source:deepgram/blog-nova-3-medical-multi"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_minute",
+      "charges": {
+        "transcription": {
+          "price": "0.0043",
+          "unit": "per_minute",
+          "note": "Pay as you go pre-recorded monolingual starting rate ($0.0043/min, confirmed in official Nova-3 Medical launch announcement and standard Nova-3 pricing schedule)."
+        }
+      },
+      "rules": {
+        "streaming-monolingual": {
+          "kind": "service_tier",
+          "tier": "streaming_monolingual",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.0048"
+          },
+          "note": "PayG streaming monolingual promo rate ($0.0048/min valid through 2027-02-13; standard list $0.0077/min)."
+        },
+        "prerecorded-multilingual": {
+          "kind": "service_tier",
+          "tier": "prerecorded_multilingual",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.0052"
+          },
+          "note": "PayG pre-recorded 10-language multilingual rate: $0.0052/min."
+        },
+        "streaming-multilingual": {
+          "kind": "service_tier",
+          "tier": "streaming_multilingual",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.0058"
+          },
+          "note": "PayG streaming 10-language multilingual promo rate ($0.0058/min valid through 2027-02-13; standard list $0.0092/min)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "streaming-monolingual",
+            "prerecorded-multilingual",
+            "streaming-multilingual"
+          ],
+          "note": "Transport and language mode tiers are mutually exclusive flat per-minute schedules."
+        }
+      ],
+      "rateTables": {
+        "pay_as_you_go_per_minute_usd": {
+          "prerecorded_monolingual": "0.0043",
+          "prerecorded_multilingual": "0.0052",
+          "streaming_monolingual_promo_until_2027_02_13": "0.0048",
+          "streaming_monolingual_list": "0.0077",
+          "streaming_multilingual_promo_until_2027_02_13": "0.0058",
+          "streaming_multilingual_list": "0.0092"
+        },
+        "growth_plan_per_minute_usd": {
+          "prerecorded_monolingual": "0.0036",
+          "prerecorded_multilingual": "0.0043",
+          "streaming_monolingual_promo_until_2027_02_13": "0.0042",
+          "streaming_monolingual_list": "0.0065",
+          "streaming_multilingual_promo_until_2027_02_13": "0.005",
+          "streaming_multilingual_list": "0.0078"
+        }
+      },
+      "notes": "Billed under Deepgram's standard Nova-3 Monolingual and Multilingual pricing schedule ($0.0043/min starting pre-recorded monolingual rate explicitly confirmed in the official Nova-3 Medical announcement)."
+    }
+  },
+  "resourceRefs": [
+    "resource:deepgram/stt-redaction",
+    "resource:deepgram/stt-keyterm-prompting",
+    "resource:deepgram/stt-entity-detection",
+    "resource:deepgram/stt-diarization",
+    "resource:deepgram/audio-intelligence"
+  ]
+}

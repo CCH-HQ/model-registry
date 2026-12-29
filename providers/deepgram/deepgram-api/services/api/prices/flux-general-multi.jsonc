@@ -1,0 +1,65 @@
+{
+  "offer": "flux-general-multi",
+  "service": "service:deepgram/deepgram-api/api",
+  "target": "model:deepgram/flux-general-multi",
+  "seller": "org:deepgram/deepgram",
+  "billingEntity": "org:deepgram/deepgram",
+  "callIds": [
+    "flux-general-multi",
+    "flux-general-multi-v1.0",
+    "flux-general-multi-v1.5"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "pay_as_you_go",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:deepgram/pricing",
+      "sources": [
+        "source:deepgram/flux-versions"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_minute",
+      "charges": {
+        "transcription": {
+          "price": "0.0078",
+          "unit": "per_minute",
+          "note": "Pay as you go streaming rate ($0.0078/min, billed per second with no rounding; applies identically to alias and -v1.0/-v1.5 versioned names)."
+        }
+      },
+      "rules": {
+        "growth": {
+          "kind": "service_tier",
+          "tier": "growth",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.0068"
+          },
+          "note": "Growth plan ($4,000/yr pre-paid credits): $0.0068/min."
+        }
+      },
+      "rateTables": {
+        "plans_per_minute_usd": {
+          "pay_as_you_go": "0.0078",
+          "growth": "0.0068"
+        }
+      },
+      "notes": "Flux STT Multilingual is streaming-only on /v2/listen ($0.0078/min PayG, $0.0068/min Growth, equivalent to ~$0.47/hr PayG). Billed per second of processed audio with no rounding."
+    }
+  },
+  "resourceRefs": [
+    "resource:deepgram/stt-redaction",
+    "resource:deepgram/stt-keyterm-prompting"
+  ]
+}

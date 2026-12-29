@@ -1,0 +1,57 @@
+{
+  "name": "Deepgram Audio Intelligence",
+  "owner": "provider:deepgram/deepgram-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Deepgram Audio Intelligence 是在语音转录后或文本分析请求中按 token 独立计费的语义理解组件，涵盖摘要生成（Summarization）、主题检测（Topic Detection）、意图识别（Intent Recognition）与情感分析（Sentiment Analysis）。该能力基于专用小语言模型运行于 /v1/listen 预录音频与 /v1/read 文本分析接口，支持按需组合启用。",
+    "en": "Deepgram Audio Intelligence provides independently metered transcript and text understanding features—Summarization, Topic Detection, Intent Recognition, and Sentiment Analysis—executed by purpose-built small language models. Developers can attach these analyzers to pre-recorded /v1/listen transcription requests or invoke them directly on text via /v1/read."
+  },
+  "meter": "Input and output text tokens processed by Audio Intelligence analyzers (per 1,000,000 tokens; quoted officially per 1,000 tokens)",
+  "invocationModes": [
+    "listen_query_parameter",
+    "read_rest_api"
+  ],
+  "applicableModels": [
+    "model:deepgram/nova-3",
+    "model:deepgram/nova-3-medical",
+    "model:deepgram/nova-3-pharma",
+    "model:deepgram/nova-2"
+  ],
+  "applicableServices": [
+    "service:deepgram/deepgram-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:deepgram/pricing",
+      "sources": [
+        "source:deepgram/audio-intelligence-docs",
+        "source:deepgram/blog-audio-intelligence"
+      ],
+      "unit": "per_M_tokens",
+      "charges": {
+        "input": {
+          "price": "0.3",
+          "unit": "per_M_tokens",
+          "note": "Pay as you go: $0.0003 per 1,000 input tokens ($0.30/1M) across Summarization, Topic Detection, Intent Recognition, and Sentiment Analysis."
+        },
+        "output": {
+          "price": "0.6",
+          "unit": "per_M_tokens",
+          "note": "Pay as you go: $0.0006 per 1,000 output tokens ($0.60/1M)."
+        }
+      },
+      "rateTables": {
+        "growth_plan_per_M_tokens_usd": {
+          "input": "0.24",
+          "output": "0.48"
+        }
+      },
+      "notes": "Official deepgram.com/pricing quotes $0.0003/1k input tokens ($0.30/1M) and $0.0006/1k output tokens ($0.60/1M) on Pay as you go, and $0.00024/1k input ($0.24/1M) and $0.00048/1k output ($0.48/1M) on Growth, billed in addition to base transcription."
+    }
+  },
+  "sources": [
+    "source:deepgram/pricing",
+    "source:deepgram/audio-intelligence-docs",
+    "source:deepgram/blog-audio-intelligence"
+  ]
+}

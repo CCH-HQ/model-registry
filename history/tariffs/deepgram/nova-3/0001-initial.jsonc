@@ -1,0 +1,213 @@
+{
+  "changeId": "tariffs-deepgram-nova-3-0001-initial",
+  "subject": "service:deepgram/deepgram-api/api#prices/nova-3",
+  "subjectPath": "providers/deepgram/deepgram-api/services/api/prices/nova-3.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial web-verified onboarding of Deepgram tariff nova-3 from https://deepgram.com/pricing as of 2026-12-30.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "nova-3"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:deepgram/deepgram-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:deepgram/nova-3"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:deepgram/deepgram"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:deepgram/deepgram"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "nova-3",
+        "nova-3-general"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/accountTier",
+      "newValue": "pay_as_you_go"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_minute"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:deepgram/pricing",
+          "sources": [
+            "source:deepgram/models-overview"
+          ],
+          "pricingStatus": "public",
+          "unit": "per_minute",
+          "charges": {
+            "transcription": {
+              "price": "0.0043",
+              "unit": "per_minute",
+              "note": "Pay as you go pre-recorded monolingual base rate ($0.0043/min, billed per second with no rounding; multichannel audio bills per channel-minute)."
+            }
+          },
+          "rules": {
+            "streaming-monolingual": {
+              "kind": "service_tier",
+              "tier": "streaming_monolingual",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.0048"
+              },
+              "note": "PayG streaming monolingual active promo rate ($0.0048/min valid through 2027-02-13; standard list rate $0.0077/min)."
+            },
+            "prerecorded-multilingual": {
+              "kind": "service_tier",
+              "tier": "prerecorded_multilingual",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.0052"
+              },
+              "note": "PayG pre-recorded multilingual (language=multi): $0.0052/min."
+            },
+            "streaming-multilingual": {
+              "kind": "service_tier",
+              "tier": "streaming_multilingual",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.0058"
+              },
+              "note": "PayG streaming multilingual active promo rate ($0.0058/min valid through 2027-02-13; standard list rate $0.0092/min)."
+            },
+            "growth-prerecorded-monolingual": {
+              "kind": "service_tier",
+              "tier": "growth_prerecorded_monolingual",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.0036"
+              },
+              "note": "Growth plan pre-recorded monolingual: $0.0036/min (full Growth streaming and multilingual matrix in rateTables)."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "streaming-monolingual",
+                "prerecorded-multilingual",
+                "streaming-multilingual",
+                "growth-prerecorded-monolingual"
+              ],
+              "note": "Each Nova-3 transport, language mode, and account plan selects a single flat per-minute tier."
+            }
+          ],
+          "rateTables": {
+            "pay_as_you_go_per_minute_usd": {
+              "prerecorded_monolingual": "0.0043",
+              "prerecorded_multilingual": "0.0052",
+              "streaming_monolingual_promo_until_2027_02_13": "0.0048",
+              "streaming_monolingual_list": "0.0077",
+              "streaming_multilingual_promo_until_2027_02_13": "0.0058",
+              "streaming_multilingual_list": "0.0092"
+            },
+            "growth_plan_per_minute_usd": {
+              "prerecorded_monolingual": "0.0036",
+              "prerecorded_multilingual": "0.0043",
+              "streaming_monolingual_promo_until_2027_02_13": "0.0042",
+              "streaming_monolingual_list": "0.0065",
+              "streaming_multilingual_promo_until_2027_02_13": "0.005",
+              "streaming_multilingual_list": "0.0078"
+            }
+          },
+          "notes": "Billed per second of processed audio with no silence charge or rounding; multichannel audio bills by total channel-minutes. Streaming promotional rates are valid through 2027-02-13. Smart formatting is included at no extra cost; Redaction, Keyterm Prompting, Entity Detection, Diarization, and Audio Intelligence are billed separately via linked resources."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/resourceRefs",
+      "newValue": [
+        "resource:deepgram/stt-redaction",
+        "resource:deepgram/stt-keyterm-prompting",
+        "resource:deepgram/stt-entity-detection",
+        "resource:deepgram/stt-diarization",
+        "resource:deepgram/audio-intelligence"
+      ]
+    }
+  ],
+  "sources": [
+    "source:deepgram/pricing",
+    "source:deepgram/models-overview"
+  ]
+}

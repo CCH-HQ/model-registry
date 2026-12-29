@@ -1,0 +1,46 @@
+{
+  "name": "Deepgram STT Keyterm Prompting Add-on",
+  "owner": "provider:deepgram/deepgram-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Deepgram 语音识别关键词提示（Keyterm Prompting）附加组件，允许开发者在请求阶段动态注入专业术语、品牌名称、医学词汇或专有名词以提升识别召回率而无需重新微调模型。该功能在基础转录费用之外按实际处理的音频时长计费。",
+    "en": "Deepgram STT Keyterm Prompting is an independently metered transcription add-on enabling request-time biasing toward domain terminology, brand names, and specialized vocabulary without retraining, billed per processed audio minute on top of base STT rates."
+  },
+  "meter": "Processed audio duration with keyterm prompting enabled (per minute, billed per second)",
+  "invocationModes": [
+    "listen_query_parameter"
+  ],
+  "applicableModels": [
+    "model:deepgram/flux-general-en",
+    "model:deepgram/flux-general-multi",
+    "model:deepgram/nova-3",
+    "model:deepgram/nova-3-medical",
+    "model:deepgram/nova-3-pharma"
+  ],
+  "applicableServices": [
+    "service:deepgram/deepgram-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:deepgram/pricing",
+      "unit": "per_minute",
+      "charges": {
+        "transcription": {
+          "price": "0.0013",
+          "unit": "per_minute",
+          "note": "Pay as you go add-on surcharge ($0.0013/min) billed on top of base STT rate."
+        }
+      },
+      "rateTables": {
+        "growth_plan_per_minute_usd": {
+          "transcription": "0.0011"
+        }
+      },
+      "notes": "Pay as you go: $0.0013/min; Growth plan: $0.0011/min."
+    }
+  },
+  "sources": [
+    "source:deepgram/pricing",
+    "source:deepgram/models-overview"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "name": "Deepgram Cloud API",
+  "provider": "provider:deepgram/deepgram-api",
+  "seller": "org:deepgram/deepgram",
+  "operator": "org:deepgram/deepgram",
+  "billingEntity": "org:deepgram/deepgram",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "deepgram-rest-v1",
+    "deepgram-websocket-v1",
+    "deepgram-websocket-v2",
+    "deepgram-voice-agent-v1",
+    "openai-compatible"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.deepgram.com/v1",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "deepgram-rest-v1",
+      "notes": "Global REST endpoint for /v1/listen pre-recorded STT (Nova-3, Nova-2), /v1/speak REST TTS (Aura-2, Aura-1), and /v1/read Text Intelligence; WebSocket streaming uses wss://api.deepgram.com/v1."
+    },
+    {
+      "url": "https://api.deepgram.com/v2",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "deepgram-websocket-v2",
+      "notes": "Global /v2 base endpoint for Flux STT (wss://api.deepgram.com/v2/listen) and Flux TTS (wss://api.deepgram.com/v2/speak and HTTPS POST https://api.deepgram.com/v2/speak)."
+    },
+    {
+      "url": "https://agent.deepgram.com/v1/agent/converse",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "deepgram-voice-agent-v1",
+      "notes": "Global Voice Agent endpoint connected over WebSocket at wss://agent.deepgram.com/v1/agent/converse (max 2-hour session duration)."
+    },
+    {
+      "url": "https://agent.deepgram.com/v1/think",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "openai-compatible",
+      "notes": "Global Early Access HTTP endpoint for Deepgram LLMs (Think-Fast and hosted phoneLLM mini) following the OpenAI Chat Completions schema with Token authentication."
+    },
+    {
+      "url": "https://api.us.deepgram.com",
+      "accessRegion": "us",
+      "processingScope": "us",
+      "protocol": "deepgram-rest-v1",
+      "notes": "US data-residency endpoint (GA 2026-11-23) supporting /v1/listen, /v2/listen, /v1/speak, /v2/speak, /v1/agent/converse, and /v1/read over HTTPS/WSS at identical pricing."
+    },
+    {
+      "url": "https://api.eu.deepgram.com",
+      "accessRegion": "eu",
+      "processingScope": "eu",
+      "protocol": "deepgram-rest-v1",
+      "notes": "EU data-residency endpoint (GA 2025-12-03) supporting /v1/listen, /v2/listen, /v1/speak, /v2/speak, /v1/agent/converse, and /v1/read over HTTPS/WSS at identical pricing."
+    },
+    {
+      "url": "https://api.au.deepgram.com",
+      "accessRegion": "au",
+      "processingScope": "au",
+      "protocol": "deepgram-rest-v1",
+      "notes": "Australia data-residency endpoint (GA 2026-06-17) over HTTPS/WSS at identical pricing."
+    },
+    {
+      "url": "https://api.in.deepgram.com",
+      "accessRegion": "in",
+      "processingScope": "in",
+      "protocol": "deepgram-rest-v1",
+      "notes": "India data-residency endpoint (GA 2026-09-15) over HTTPS/WSS at identical pricing."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:deepgram/models-overview",
+    "source:deepgram/regional-endpoints",
+    "source:deepgram/flux-tts-overview",
+    "source:deepgram/voice-agent-docs",
+    "source:deepgram/llm-request-format"
+  ],
+  "notes": "Regional endpoints (US, EU, AU, IN) use the same API keys, SDKs, and pricing as the global endpoint. With zero data retention (mip_opt_out=true), processing remains strictly within the selected region."
+}

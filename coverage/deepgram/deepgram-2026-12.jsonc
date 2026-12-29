@@ -1,0 +1,177 @@
+{
+  "lab": "org:deepgram/deepgram",
+  "group": "vertical",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": false,
+    "includeOpenWeightsOnly": false,
+    "includePreview": true,
+    "notes": "Complete first-party Deepgram API onboarding covering 11 active models across Flux STT/TTS, Nova-3 (General, Medical, Pharma), Nova-2, Aura-2/Aura-1, Voice Agent API, and Think-Fast Early Access, plus 5 metered platform resources (Audio Intelligence and 4 STT add-ons) and global/regional data-residency endpoints (Global, US, EU, AU, IN)."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://developers.deepgram.com/docs/models-languages-overview",
+      "kind": "models_docs",
+      "label": "Deepgram Speech-to-Text Models & Languages Overview",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://developers.deepgram.com/docs/tts-models",
+      "kind": "models_docs",
+      "label": "Deepgram Text-to-Speech Models (Aura-2 & Aura-1)",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://developers.deepgram.com/docs/flux-tts/overview",
+      "kind": "models_docs",
+      "label": "Deepgram Flux TTS Overview",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://developers.deepgram.com/docs/llm/models",
+      "kind": "models_docs",
+      "label": "Deepgram LLM Models Overview (Early Access)",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://deepgram.com/pricing",
+      "kind": "pricing_page",
+      "label": "Deepgram Official Pricing Page",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "Deepgram Flux STT English",
+      "callId": "flux-general-en",
+      "modelRef": "model:deepgram/flux-general-en",
+      "status": "covered"
+    },
+    {
+      "officialName": "Deepgram Flux STT Multilingual",
+      "callId": "flux-general-multi",
+      "modelRef": "model:deepgram/flux-general-multi",
+      "status": "covered"
+    },
+    {
+      "officialName": "Deepgram Flux TTS",
+      "callId": "flux-sienna-en",
+      "modelRef": "model:deepgram/flux-tts",
+      "status": "covered"
+    },
+    {
+      "officialName": "Deepgram Nova-3",
+      "callId": "nova-3",
+      "modelRef": "model:deepgram/nova-3",
+      "status": "covered"
+    },
+    {
+      "officialName": "Deepgram Nova-3 Medical",
+      "callId": "nova-3-medical",
+      "modelRef": "model:deepgram/nova-3-medical",
+      "status": "covered"
+    },
+    {
+      "officialName": "Deepgram Nova-3 Pharma",
+      "callId": "nova-3-pharma",
+      "modelRef": "model:deepgram/nova-3-pharma",
+      "status": "covered"
+    },
+    {
+      "officialName": "Deepgram Nova-2",
+      "callId": "nova-2",
+      "modelRef": "model:deepgram/nova-2",
+      "status": "covered"
+    },
+    {
+      "officialName": "Deepgram Aura-2",
+      "callId": "aura-2-thalia-en",
+      "modelRef": "model:deepgram/aura-2",
+      "status": "covered"
+    },
+    {
+      "officialName": "Deepgram Aura-1",
+      "callId": "aura-asteria-en",
+      "modelRef": "model:deepgram/aura-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "Deepgram Voice Agent API",
+      "callId": "voice-agent",
+      "modelRef": "model:deepgram/voice-agent",
+      "status": "covered"
+    },
+    {
+      "officialName": "Deepgram Think-Fast",
+      "callId": "think-fast",
+      "modelRef": "model:deepgram/think-fast",
+      "status": "covered"
+    },
+    {
+      "officialName": "Deepgram Whisper Cloud (Hosted OpenAI Whisper)",
+      "callId": "whisper-large",
+      "status": "excluded",
+      "reason": "Third-party open-weight OpenAI Whisper models hosted by Deepgram for pre-recorded transcription ($0.0048/min); model definitions belong under the originating OpenAI namespace rather than deepgram first-party models."
+    },
+    {
+      "officialName": "Pipecat phoneLLM mini (Hosted Early Access)",
+      "callId": "phonellm-mini-alpha-2-fp8",
+      "status": "excluded",
+      "reason": "Third-party open-weight 30B/3.5B MoE model from Pipecat based on NVIDIA Nemotron 3 Nano hosted on Deepgram /v1/think during Early Access; not a first-party Deepgram model."
+    },
+    {
+      "officialName": "Deepgram Legacy ASR Models (Nova-1, Enhanced, Base)",
+      "status": "excluded",
+      "reason": "Earlier legacy ASR tiers retained only for existing customer deployments ($0.99/hr Enhanced, $0.87/hr Base); Deepgram explicitly directs all new workloads to Nova-3 or Flux STT."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "Flux STT English & Multilingual (/v2/listen streaming)",
+      "serviceRef": "service:deepgram/deepgram-api/api",
+      "status": "covered"
+    },
+    {
+      "unit": "Flux TTS (/v2/speak per-character synthesis)",
+      "serviceRef": "service:deepgram/deepgram-api/api",
+      "status": "covered"
+    },
+    {
+      "unit": "Nova-3 General, Medical & Pharma (/v1/listen pre-recorded & streaming)",
+      "serviceRef": "service:deepgram/deepgram-api/api",
+      "status": "covered"
+    },
+    {
+      "unit": "Nova-2 (/v1/listen pre-recorded & streaming)",
+      "serviceRef": "service:deepgram/deepgram-api/api",
+      "status": "covered"
+    },
+    {
+      "unit": "Aura-2 & Aura-1 (/v1/speak per-character TTS)",
+      "serviceRef": "service:deepgram/deepgram-api/api",
+      "status": "covered"
+    },
+    {
+      "unit": "Voice Agent API (/v1/agent/converse per-minute tiers)",
+      "serviceRef": "service:deepgram/deepgram-api/api",
+      "status": "covered"
+    },
+    {
+      "unit": "Audio Intelligence & STT Add-on Resources (Redaction, Keyterm Prompting, Entity Detection, Diarization)",
+      "serviceRef": "service:deepgram/deepgram-api/api",
+      "status": "covered"
+    },
+    {
+      "unit": "Deepgram Think-Fast LLM (/v1/think Early Access)",
+      "serviceRef": "service:deepgram/deepgram-api/api",
+      "status": "unpriced",
+      "reason": "Free during Early Access for enrolled Deepgram contract customers; no public GA per-token USD tariff has been published yet."
+    },
+    {
+      "unit": "Enterprise Custom Volume & Self-Hosted GPU Container Licensing",
+      "serviceRef": "service:deepgram/deepgram-api/api",
+      "status": "inquiry_only",
+      "reason": "Enterprise high-volume tiers, HIPAA BAA, custom model training, and self-hosted NVIDIA GPU containers require direct sales contracts."
+    }
+  ]
+}

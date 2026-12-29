@@ -1,0 +1,69 @@
+{
+  "offer": "flux-general-en",
+  "service": "service:deepgram/deepgram-api/api",
+  "target": "model:deepgram/flux-general-en",
+  "seller": "org:deepgram/deepgram",
+  "billingEntity": "org:deepgram/deepgram",
+  "callIds": [
+    "flux-general-en",
+    "flux-general-en-v1.0",
+    "flux-general-en-v1.5"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "pay_as_you_go",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:deepgram/pricing",
+      "sources": [
+        "source:deepgram/flux-versions"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_minute",
+      "charges": {
+        "transcription": {
+          "price": "0.0065",
+          "unit": "per_minute",
+          "note": "Active Pay as you go promotional streaming rate ($0.0065/min, valid through 2027-02-13; standard PayG list rate $0.0077/min). Billed per second with no rounding; applies identically to alias and -v1.0/-v1.5 versioned names."
+        }
+      },
+      "rules": {
+        "growth": {
+          "kind": "service_tier",
+          "tier": "growth",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.0057"
+          },
+          "note": "Growth plan ($4,000/yr pre-paid credits): $0.0057/min promotional rate valid through 2027-02-13 (standard Growth list rate $0.0065/min)."
+        }
+      },
+      "rateTables": {
+        "pay_as_you_go_per_minute_usd": {
+          "streaming_promo_until_2027_02_13": "0.0065",
+          "streaming_standard_list": "0.0077"
+        },
+        "growth_plan_per_minute_usd": {
+          "streaming_promo_until_2027_02_13": "0.0057",
+          "streaming_standard_list": "0.0065"
+        }
+      },
+      "notes": "Flux STT English is streaming-only on /v2/listen (billed per second of processed audio, no silence charge or rounding). Active promotional rate ($0.0065/min PayG, $0.0057/min Growth) is valid through 2027-02-13; standard list rates are $0.0077/min PayG and $0.0065/min Growth. Regional endpoints (US, EU, AU, IN) carry identical pricing."
+    }
+  },
+  "resourceRefs": [
+    "resource:deepgram/stt-redaction",
+    "resource:deepgram/stt-keyterm-prompting"
+  ]
+}

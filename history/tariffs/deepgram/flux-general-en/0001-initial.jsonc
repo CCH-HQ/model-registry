@@ -1,0 +1,155 @@
+{
+  "changeId": "tariffs-deepgram-flux-general-en-0001-initial",
+  "subject": "service:deepgram/deepgram-api/api#prices/flux-general-en",
+  "subjectPath": "providers/deepgram/deepgram-api/services/api/prices/flux-general-en.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial web-verified onboarding of Deepgram tariff flux-general-en from https://deepgram.com/pricing as of 2026-12-30.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "flux-general-en"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:deepgram/deepgram-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:deepgram/flux-general-en"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:deepgram/deepgram"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:deepgram/deepgram"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "flux-general-en",
+        "flux-general-en-v1.0",
+        "flux-general-en-v1.5"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/accountTier",
+      "newValue": "pay_as_you_go"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_minute"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:deepgram/pricing",
+          "sources": [
+            "source:deepgram/flux-versions"
+          ],
+          "pricingStatus": "public",
+          "unit": "per_minute",
+          "charges": {
+            "transcription": {
+              "price": "0.0065",
+              "unit": "per_minute",
+              "note": "Active Pay as you go promotional streaming rate ($0.0065/min, valid through 2027-02-13; standard PayG list rate $0.0077/min). Billed per second with no rounding; applies identically to alias and -v1.0/-v1.5 versioned names."
+            }
+          },
+          "rules": {
+            "growth": {
+              "kind": "service_tier",
+              "tier": "growth",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.0057"
+              },
+              "note": "Growth plan ($4,000/yr pre-paid credits): $0.0057/min promotional rate valid through 2027-02-13 (standard Growth list rate $0.0065/min)."
+            }
+          },
+          "rateTables": {
+            "pay_as_you_go_per_minute_usd": {
+              "streaming_promo_until_2027_02_13": "0.0065",
+              "streaming_standard_list": "0.0077"
+            },
+            "growth_plan_per_minute_usd": {
+              "streaming_promo_until_2027_02_13": "0.0057",
+              "streaming_standard_list": "0.0065"
+            }
+          },
+          "notes": "Flux STT English is streaming-only on /v2/listen (billed per second of processed audio, no silence charge or rounding). Active promotional rate ($0.0065/min PayG, $0.0057/min Growth) is valid through 2027-02-13; standard list rates are $0.0077/min PayG and $0.0065/min Growth. Regional endpoints (US, EU, AU, IN) carry identical pricing."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/resourceRefs",
+      "newValue": [
+        "resource:deepgram/stt-redaction",
+        "resource:deepgram/stt-keyterm-prompting"
+      ]
+    }
+  ],
+  "sources": [
+    "source:deepgram/pricing",
+    "source:deepgram/flux-versions"
+  ]
+}

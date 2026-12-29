@@ -1,0 +1,94 @@
+{
+  "offer": "nova-3-pharma",
+  "service": "service:deepgram/deepgram-api/api",
+  "target": "model:deepgram/nova-3-pharma",
+  "seller": "org:deepgram/deepgram",
+  "billingEntity": "org:deepgram/deepgram",
+  "callIds": [
+    "nova-3-pharma"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "pay_as_you_go",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:deepgram/pricing",
+      "sources": [
+        "source:deepgram/blog-nova-3-pharma"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_minute",
+      "charges": {
+        "transcription": {
+          "price": "0.0043",
+          "unit": "per_minute",
+          "note": "Pay as you go pre-recorded monolingual rate ($0.0043/min) under Deepgram's standard Nova-3 Monolingual tier."
+        }
+      },
+      "rules": {
+        "streaming-monolingual": {
+          "kind": "service_tier",
+          "tier": "streaming_monolingual",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.0048"
+          },
+          "note": "PayG streaming monolingual promo rate ($0.0048/min valid through 2027-02-13; standard list $0.0077/min)."
+        },
+        "growth-prerecorded": {
+          "kind": "service_tier",
+          "tier": "growth_prerecorded",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.0036"
+          },
+          "note": "Growth plan pre-recorded monolingual: $0.0036/min."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "streaming-monolingual",
+            "growth-prerecorded"
+          ],
+          "note": "Transport mode and plan schedules are mutually exclusive flat tiers (full Growth streaming rates in rateTables)."
+        }
+      ],
+      "rateTables": {
+        "pay_as_you_go_per_minute_usd": {
+          "prerecorded_monolingual": "0.0043",
+          "streaming_monolingual_promo_until_2027_02_13": "0.0048",
+          "streaming_monolingual_list": "0.0077"
+        },
+        "growth_plan_per_minute_usd": {
+          "prerecorded_monolingual": "0.0036",
+          "streaming_monolingual_promo_until_2027_02_13": "0.0042",
+          "streaming_monolingual_list": "0.0065"
+        }
+      },
+      "notes": "English-only pharmaceutical model sharing the Nova-3 Medical architecture and billed under Deepgram's standard Nova-3 Monolingual pricing schedule on deepgram.com/pricing."
+    }
+  },
+  "resourceRefs": [
+    "resource:deepgram/stt-redaction",
+    "resource:deepgram/stt-keyterm-prompting",
+    "resource:deepgram/stt-entity-detection",
+    "resource:deepgram/stt-diarization",
+    "resource:deepgram/audio-intelligence"
+  ]
+}

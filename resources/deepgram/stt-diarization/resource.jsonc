@@ -1,0 +1,45 @@
+{
+  "name": "Deepgram STT Speaker Diarization Add-on",
+  "owner": "provider:deepgram/deepgram-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Deepgram 语音识别说话人分离（Speaker Diarization）附加组件，在多说话人会议、客服通话与访谈音频中为每个词级片段分配说话人标识。该功能在基础语音转录费率之外按处理音频分钟数独立计量计费。",
+    "en": "Deepgram STT Speaker Diarization is an independently metered speech-to-text add-on that assigns speaker labels to word segments in multi-speaker calls, meetings, and interviews, billed per processed audio minute on top of base STT rates."
+  },
+  "meter": "Processed audio duration with speaker diarization enabled (per minute, billed per second)",
+  "invocationModes": [
+    "listen_query_parameter"
+  ],
+  "applicableModels": [
+    "model:deepgram/nova-3",
+    "model:deepgram/nova-3-medical",
+    "model:deepgram/nova-3-pharma",
+    "model:deepgram/nova-2"
+  ],
+  "applicableServices": [
+    "service:deepgram/deepgram-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:deepgram/pricing",
+      "unit": "per_minute",
+      "charges": {
+        "transcription": {
+          "price": "0.002",
+          "unit": "per_minute",
+          "note": "Pay as you go add-on surcharge ($0.0020/min) billed on top of base STT rate."
+        }
+      },
+      "rateTables": {
+        "growth_plan_per_minute_usd": {
+          "transcription": "0.0017"
+        }
+      },
+      "notes": "Pay as you go: $0.0020/min; Growth plan: $0.0017/min."
+    }
+  },
+  "sources": [
+    "source:deepgram/pricing",
+    "source:deepgram/models-overview"
+  ]
+}

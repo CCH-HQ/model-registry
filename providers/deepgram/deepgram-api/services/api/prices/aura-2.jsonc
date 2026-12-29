@@ -1,0 +1,59 @@
+{
+  "offer": "aura-2",
+  "service": "service:deepgram/deepgram-api/api",
+  "target": "model:deepgram/aura-2",
+  "seller": "org:deepgram/deepgram",
+  "billingEntity": "org:deepgram/deepgram",
+  "callIds": [
+    "aura-2-thalia-en"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "pay_as_you_go",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "unit": "per_M_characters",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:deepgram/pricing",
+      "sources": [
+        "source:deepgram/tts-models"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_M_characters",
+      "charges": {
+        "tts": {
+          "price": "30",
+          "unit": "per_M_characters",
+          "note": "Pay as you go: $0.030 per 1,000 input characters ($30.00 per 1,000,000 characters) across all aura-2-{voice}-{language} voices."
+        }
+      },
+      "rules": {
+        "growth": {
+          "kind": "service_tier",
+          "tier": "growth",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "27"
+          },
+          "note": "Growth plan ($4,000/yr pre-paid credits): $0.027 per 1,000 input characters ($27.00 per 1,000,000 characters)."
+        }
+      },
+      "rateTables": {
+        "per_1k_characters_usd": {
+          "pay_as_you_go": "0.03",
+          "growth": "0.027"
+        }
+      },
+      "notes": "Official deepgram.com/pricing quotes $0.030 per 1,000 characters ($30/1M) on Pay as you go and $0.027 per 1,000 characters ($27/1M) on Growth across all Aura-2 voices on /v1/speak."
+    }
+  }
+}
