@@ -1,0 +1,85 @@
+{
+  "name": "Trinity Large Base",
+  "publisher": "org:arcee/arcee",
+  "family": "family:arcee/trinity",
+  "stage": "ga",
+  "positioning": [
+    "general",
+    "open_weights"
+  ],
+  "description": {
+    "zh-CN": "Trinity Large Base 是 Arcee AI 开放的大规模稀疏专家混合预训练基座模型，包含约 398.6B 总参数与 13B 激活参数，原生支持 256K 令牌上下文长度。该检查点未经过对话指令对齐，主要面向继续预训练、监督微调、强化学习后训练以及领域专属大语言模型研发，以 OpenMDW-1.1 协议开放完整参数，适合研究机构与企业定制训练流水线。",
+    "en": "Trinity Large Base is an open-weight sparse Mixture-of-Experts pretrained foundation checkpoint from Arcee AI containing approximately 398.6B total parameters and 13B active parameters per token with a 256K-token context window. Released without instruction alignment under the OpenMDW-1.1 license, it serves as a starting checkpoint for continued pretraining, supervised fine-tuning, reinforcement learning post-training, and custom domain model development across enterprise and research infrastructure. Technically, this mixture-of-experts architecture accepts text input and produces text output with a 262,144-token input context window while supporting streaming token generation."
+  },
+  "release": {
+    "date": "2026-01-27",
+    "dateStatus": "confirmed",
+    "source": "source:arcee/hf-trinity-large-base"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "OpenMDW-1.1",
+    "weightsUrl": "https://huggingface.co/arcee-ai/Trinity-Large-Base",
+    "parameters": {
+      "total": {
+        "raw": "398.6B",
+        "exact": 398643106688
+      },
+      "activePerToken": {
+        "raw": "13.00B",
+        "exact": 13000000000
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "limits": {
+    "contextWindow": 262144
+  },
+  "features": {
+    "streaming": true
+  },
+  "sources": [
+    "source:arcee/hf-trinity-large-base",
+    "source:arcee/docs-trinity-large-preview"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:26a368dcf0635275bfd4eecc86fcaca97fe5c1ce140e0e37fb7cf61795f6b70b",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:26a368dcf0635275bfd4eecc86fcaca97fe5c1ce140e0e37fb7cf61795f6b70b",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

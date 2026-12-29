@@ -1,0 +1,40 @@
+{
+  "name": "PLaMo API Web Search & Deep Research",
+  "owner": "provider:pfn/plamo-api",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Preferred Networks PLaMo API 内置的服务端联网搜索与深度研究工具，为 PLaMo 3 Prime 系列模型补充实时网络检索能力；深度研究报告通常触发多轮检索并按每次搜索以原生日元独立计量。",
+    "en": "Built-in server-side Web Search and Deep Research grounding tool on Preferred Networks' PLaMo API augmenting PLaMo 3 Prime responses with live web retrieval, metered independently per search invocation in native JPY."
+  },
+  "meter": "1_request",
+  "invocationModes": [
+    "server_tool"
+  ],
+  "applicableModels": [
+    "model:pfn/plamo-3-1-prime",
+    "model:pfn/plamo-3-0-prime"
+  ],
+  "applicableServices": [
+    "service:pfn/plamo-api/api"
+  ],
+  "quotes": {
+    "JPY": {
+      "source": "source:pfn/docs-pricing-en",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "3",
+          "unit": "per_request",
+          "meter": "1_request",
+          "note": "Standard list rate: 3 JPY per search (tax-exclusive); promotional launch campaign rate of 2 JPY per search applies until 2027-01-31 JST. Deep Research typically executes 15 to 25 searches per report."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:pfn/docs-pricing-en",
+    "source:pfn/docs-pricing-ja"
+  ],
+  "notes": "Native JPY per-search grounding charge (tax-exclusive; 2 JPY campaign price active through 2027-01-31 per docs.plamo.preferredai.jp/en/pricing)."
+}

@@ -1,0 +1,147 @@
+{
+  "changeId": "tii-model-falcon-perception-0001",
+  "subject": "model:tii/falcon-perception",
+  "subjectPath": "models/tii/falcon-perception/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:35:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Falcon-Perception model for Q-068.",
+  "sources": [
+    "source:tii/hf-falcon-perception",
+    "source:tii/page-falcon-perception"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Falcon-Perception"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:tii/tii"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:tii/falcon-vision"
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "vision",
+        "open_weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Falcon-Perception 是 TII 推出的开放权重视觉感知与目标定位多模态模型，参数量约 630M，采用 Apache-2.0 许可协议公开发布。该模型接收图像和自然语言查询提示，输出细粒度目标检测框、实例分割区域与空间定位描述，面向机器人感知、视觉检索及开放词汇图像理解等自托管视觉流水线。",
+        "en": "Falcon-Perception is a 630M-parameter open-weight visual perception and grounding multimodal model published by TII under the Apache-2.0 license. Taking images paired with natural-language queries to produce object detections, segmentation outputs, and spatial grounding, it serves robotics perception, open-vocabulary visual understanding, and self-hosted computer vision workflows. Technically, this vision-language architecture accepts image, text input and produces text output with a 8,192-token input context window. Published with open model weights under Apache-2.0, it can be downloaded directly from the publisher repository for local inference, domain fine-tuning, and self-hosted enterprise or research workflows."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-02-22",
+        "dateStatus": "confirmed",
+        "source": "source:tii/hf-falcon-perception"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "vlm",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/tiiuae/Falcon-Perception",
+        "parameters": {
+          "total": {
+            "raw": "632M",
+            "exact": 632372288
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:tii/hf-falcon-perception",
+        "source:tii/page-falcon-perception"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:438dea470db088e59399b6a4b77220a20fc092e446f58645055b73ba9e690d6b",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:438dea470db088e59399b6a4b77220a20fc092e446f58645055b73ba9e690d6b",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

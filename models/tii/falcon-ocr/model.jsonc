@@ -1,0 +1,83 @@
+{
+  "name": "Falcon-OCR",
+  "publisher": "org:tii/tii",
+  "family": "family:tii/falcon-vision",
+  "stage": "ga",
+  "positioning": [
+    "vision",
+    "edge",
+    "open_weights"
+  ],
+  "description": {
+    "zh-CN": "Falcon-OCR 是 TII 发布的超轻量开放权重光学字符识别与文档解析视觉语言模型，总参数量约 270M，采用 Apache-2.0 开源许可发布。该模型直接以图像与提示文本为输入，面向扫描文档、表格、票据与多版面印刷文本的高吞吐文字识别和结构化转录任务，适合在低算力服务器与边缘设备上自托管运行。",
+    "en": "Falcon-OCR is an ultra-compact 270M-parameter open-weight vision-language model released by TII under the Apache-2.0 license for optical character recognition and document transcription. Accepting document images and text prompts to output structured text from scans, tables, and multi-column layouts, it is engineered for high-throughput self-hosted and edge OCR pipelines. Technically, this vision-language architecture accepts image, text input and produces text output with a 8,192-token input context window while supporting streaming token generation. Published with open model weights under Apache-2.0, it can be downloaded directly from the publisher repository for local inference, domain fine-tuning, and self-hosted enterprise or research workflows."
+  },
+  "release": {
+    "date": "2026-02-22",
+    "dateStatus": "confirmed",
+    "source": "source:tii/hf-falcon-ocr"
+  },
+  "architecture": {
+    "kind": "vlm",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/tiiuae/Falcon-OCR",
+    "parameters": {
+      "total": {
+        "raw": "270M",
+        "exact": 269944416
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "limits": {
+    "contextWindow": 8192
+  },
+  "sources": [
+    "source:tii/hf-falcon-ocr",
+    "source:tii/page-falcon-ocr"
+  ],
+  "features": {
+    "streaming": true
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:e47d16632bb8c75f1e8dee342ea90f979c1a40fc2c70b52f2ee9ba95afae3e9a",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:e47d16632bb8c75f1e8dee342ea90f979c1a40fc2c70b52f2ee9ba95afae3e9a",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

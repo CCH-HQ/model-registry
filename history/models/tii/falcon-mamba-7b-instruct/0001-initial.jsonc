@@ -1,0 +1,159 @@
+{
+  "changeId": "tii-model-falcon-mamba-7b-instruct-0001",
+  "subject": "model:tii/falcon-mamba-7b-instruct",
+  "subjectPath": "models/tii/falcon-mamba-7b-instruct/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:35:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Falcon Mamba 7B Instruct model for Q-068.",
+  "sources": [
+    "source:tii/blog-falcon-mamba",
+    "source:tii/hf-falcon-mamba-7b-instruct",
+    "source:tii/models-page",
+    "source:tii/license-falcon-mamba"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Falcon Mamba 7B Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:tii/tii"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:tii/falcon-mamba"
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "general",
+        "open_weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Falcon Mamba 7B Instruct 是 TII 推出的首代 7.27B 纯状态空间架构（SSM）开放权重指令语言模型，完全基于 Mamba 层构建且不依赖传统注意力机制。该模型在长上下文生成期间保持线性计算与恒定显存开销，用于通用对话、文本生成与非 Transformer 序列建模研究，依照 Falcon-Mamba 7B 许可协议发布。",
+        "en": "Falcon Mamba 7B Instruct is TII's first-generation 7.27B-parameter pure State Space Model (SSM) instruction checkpoint built exclusively with Mamba layers rather than Transformer attention. Offering linear-time scaling and constant memory overhead during sequence generation for general dialogue and SSM architecture research, it is released under the falcon-mamba-7b-license terms. Technically, this state-space Mamba architecture accepts text input and produces text output with a 8,192-token input context window while supporting streaming token generation. Published with open model weights under falcon-mamba-7b-license, it can be downloaded directly from the publisher repository for local inference, domain fine-tuning, and self-hosted enterprise or research workflows."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-08-12",
+        "dateStatus": "confirmed",
+        "source": "source:tii/blog-falcon-mamba"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "ssm",
+        "openWeights": true,
+        "license": "falcon-mamba-7b-license",
+        "weightsUrl": "https://huggingface.co/tiiuae/falcon-mamba-7b-instruct",
+        "parameters": {
+          "total": {
+            "raw": "7.27B",
+            "exact": 7272665088
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:tii/blog-falcon-mamba",
+        "source:tii/hf-falcon-mamba-7b-instruct",
+        "source:tii/models-page",
+        "source:tii/license-falcon-mamba"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:60efae672796a46e08fa467c305012b3145824a2d5a9172a4436a7fb1d878dfd",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:60efae672796a46e08fa467c305012b3145824a2d5a9172a4436a7fb1d878dfd",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "CLOVA Studio Inference API",
+  "provider": "provider:naver/clova-studio",
+  "seller": "org:naver/naver",
+  "operator": "org:naver/naver",
+  "billingEntity": "org:naver/naver",
+  "accessRegion": "KR",
+  "processingScope": "KR",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-compatible",
+    "clova-studio-rest"
+  ],
+  "endpoints": [
+    {
+      "url": "https://clovastudio.stream.ntruss.com",
+      "protocol": "clova-studio-rest",
+      "accessRegion": "KR",
+      "processingScope": "KR",
+      "notes": "Native CLOVA Studio Chat Completions v3 (/v3/chat-completions/{modelName}) and Explorer API tools endpoint."
+    },
+    {
+      "url": "https://clovastudio.stream.ntruss.com/v1/openai",
+      "protocol": "openai-compatible",
+      "accessRegion": "KR",
+      "processingScope": "KR",
+      "notes": "OpenAI-compatible base URL supporting Chat Completions (HCX-007, HCX-005, HCX-DASH-002) and Embeddings."
+    }
+  ],
+  "sources": [
+    "source:naver/docs-summary",
+    "source:naver/docs-openai-compat",
+    "source:naver/krw-price-api"
+  ],
+  "notes": "Billed in native KRW (tax exclusive; 10% Korean VAT applies separately per NAVER Cloud Platform billing policy)."
+}

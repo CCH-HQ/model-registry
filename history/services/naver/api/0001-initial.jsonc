@@ -1,0 +1,113 @@
+{
+  "changeId": "naver-service-api-0001",
+  "subject": "service:naver/clova-studio/api",
+  "subjectPath": "providers/naver/clova-studio/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:35:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of CLOVA Studio Inference API service for Q-078.",
+  "sources": [
+    "source:naver/docs-summary",
+    "source:naver/docs-openai-compat",
+    "source:naver/krw-price-api"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "CLOVA Studio Inference API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:naver/clova-studio"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:naver/naver"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:naver/naver"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:naver/naver"
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "KR"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "KR"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-compatible",
+        "clova-studio-rest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://clovastudio.stream.ntruss.com",
+          "protocol": "clova-studio-rest",
+          "accessRegion": "KR",
+          "processingScope": "KR",
+          "notes": "Native CLOVA Studio Chat Completions v3 (/v3/chat-completions/{modelName}) and Explorer API tools endpoint."
+        },
+        {
+          "url": "https://clovastudio.stream.ntruss.com/v1/openai",
+          "protocol": "openai-compatible",
+          "accessRegion": "KR",
+          "processingScope": "KR",
+          "notes": "OpenAI-compatible base URL supporting Chat Completions (HCX-007, HCX-005, HCX-DASH-002) and Embeddings."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:naver/docs-summary",
+        "source:naver/docs-openai-compat",
+        "source:naver/krw-price-api"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Billed in native KRW (tax exclusive; 10% Korean VAT applies separately per NAVER Cloud Platform billing policy)."
+    }
+  ]
+}

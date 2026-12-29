@@ -1,0 +1,36 @@
+{
+  "name": "CLOVA Studio Explorer Paragraph Division",
+  "owner": "provider:naver/clova-studio",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "NAVER Cloud CLOVA Studio Explorer 内置的文档语义分段与切块工具，面向检索索引和知识库构建对长文本执行自动主题边界划分，按令牌用量以原生韩元独立计费。",
+    "en": "Semantic document segmentation and chunking tool in NAVER Cloud CLOVA Studio Explorer that splits long texts by topic boundary for search indexing and RAG ingestion, metered independently by token usage in native KRW."
+  },
+  "meter": "1000000_tokens",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableServices": [
+    "service:naver/clova-studio/api"
+  ],
+  "quotes": {
+    "KRW": {
+      "source": "source:naver/krw-price-api",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "tokens": {
+          "price": "400",
+          "unit": "per_M_tokens",
+          "meter": "1000000_tokens",
+          "note": "EXPLR_PRGRP_DIV: 0.0004 KRW/token = 400 KRW per 1M tokens (tax-exclusive)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:naver/docs-summary",
+    "source:naver/krw-price-api"
+  ],
+  "notes": "Native KRW pay-as-you-go CLOVA Studio Explorer rate (tax-exclusive; 10% VAT applies separately)."
+}

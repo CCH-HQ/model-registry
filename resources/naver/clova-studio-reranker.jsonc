@@ -1,0 +1,42 @@
+{
+  "name": "CLOVA Studio Reranker",
+  "owner": "provider:naver/clova-studio",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "NAVER Cloud CLOVA Studio 面向检索增强生成提供的文档相关性重排工具接口，对候选检索文档按查询意图进行筛选与精简以降低下游上下文开销，按输入与输出令牌以原生韩元计量。",
+    "en": "Document relevance reranking API tool on NAVER Cloud CLOVA Studio that filters and condenses retrieved passages for retrieval-augmented generation pipelines, metered independently on input and output tokens in native KRW."
+  },
+  "meter": "1000000_tokens",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableServices": [
+    "service:naver/clova-studio/api"
+  ],
+  "quotes": {
+    "KRW": {
+      "source": "source:naver/krw-price-api",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "1250",
+          "unit": "per_M_tokens",
+          "meter": "1000000_tokens",
+          "note": "EXPLR_RRKR_IN: 0.00125 KRW/token = 1,250 KRW per 1M input tokens (tax-exclusive)."
+        },
+        "output": {
+          "price": "5000",
+          "unit": "per_M_tokens",
+          "meter": "1000000_tokens",
+          "note": "EXPLR_RRKR_OUT: 0.005 KRW/token = 5,000 KRW per 1M output tokens (tax-exclusive)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:naver/docs-reranker",
+    "source:naver/krw-price-api"
+  ],
+  "notes": "Native KRW pay-as-you-go CLOVA Studio Explorer rate (tax-exclusive; 10% VAT applies separately)."
+}

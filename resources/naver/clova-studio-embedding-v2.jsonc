@@ -1,0 +1,37 @@
+{
+  "name": "CLOVA Studio Embedding v2",
+  "owner": "provider:naver/clova-studio",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "NAVER Cloud CLOVA Studio 提供的文本向量化服务，支持最长 8,192 令牌输入并输出 1,024 维稠密向量，覆盖原生 Embedding v2 接口及兼容 OpenAI 的 bge-m3 向量接口，按输入令牌量以原生韩元独立计费。",
+    "en": "Text embedding service on NAVER Cloud CLOVA Studio supporting up to 8,192 input tokens and 1,024-dimensional dense vectors across native Embedding v2 and OpenAI-compatible bge-m3 endpoints, metered independently by input token volume in native KRW."
+  },
+  "meter": "1000000_tokens",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableServices": [
+    "service:naver/clova-studio/api"
+  ],
+  "quotes": {
+    "KRW": {
+      "source": "source:naver/krw-price-api",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "200",
+          "unit": "per_M_tokens",
+          "meter": "1000000_tokens",
+          "note": "EXPLR_EMBD2: 0.0002 KRW/token = 200 KRW per 1M tokens (tax-exclusive)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:naver/docs-embedding-v2",
+    "source:naver/docs-openai-compat",
+    "source:naver/krw-price-api"
+  ],
+  "notes": "Native KRW pay-as-you-go CLOVA Studio Explorer rate (tax-exclusive; 10% VAT applies separately)."
+}

@@ -1,0 +1,42 @@
+{
+  "name": "CLOVA Studio RAG Reasoning",
+  "owner": "provider:naver/clova-studio",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "NAVER Cloud CLOVA Studio 提供的带引用溯源能力的检索增强推理工具接口，结合函数调用检索编排生成可验证证据答案，按输入与输出令牌量以原生韩元独立计费。",
+    "en": "Citation-grounded RAG Reasoning tool API on NAVER Cloud CLOVA Studio that autonomously invokes retrieval functions to synthesize source-indexed answers, metered independently on input and output tokens in native KRW."
+  },
+  "meter": "1000000_tokens",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableServices": [
+    "service:naver/clova-studio/api"
+  ],
+  "quotes": {
+    "KRW": {
+      "source": "source:naver/krw-price-api",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "2500",
+          "unit": "per_M_tokens",
+          "meter": "1000000_tokens",
+          "note": "EXPLR_RAGR_IN: 0.0025 KRW/token = 2,500 KRW per 1M input tokens (tax-exclusive)."
+        },
+        "output": {
+          "price": "10000",
+          "unit": "per_M_tokens",
+          "meter": "1000000_tokens",
+          "note": "EXPLR_RAGR_OUT: 0.01 KRW/token = 10,000 KRW per 1M output tokens (tax-exclusive)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:naver/docs-rag-reasoning",
+    "source:naver/krw-price-api"
+  ],
+  "notes": "Native KRW pay-as-you-go CLOVA Studio Explorer rate (tax-exclusive; 10% VAT applies separately)."
+}
