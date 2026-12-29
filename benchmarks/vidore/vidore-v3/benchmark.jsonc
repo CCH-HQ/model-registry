@@ -1,0 +1,47 @@
+{
+  "id": "benchmark:vidore/vidore-v3",
+  "name": "ViDoRe V3",
+  "maintainer": "org:vidore/vidore",
+  "version": "3.0",
+  "task": "search",
+  "subsets": [
+    {
+      "key": "image",
+      "name": "Visual Page Image Retrieval"
+    },
+    {
+      "key": "text",
+      "name": "Extracted Text Retrieval"
+    },
+    {
+      "key": "image-and-text",
+      "name": "Multimodal Image + Text Retrieval"
+    }
+  ],
+  "metric": "ndcg_at_10",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://huggingface.co/spaces/vidore/vidore-leaderboard",
+  "kind": "static_dataset",
+  "tags": [
+    "retrieval",
+    "visual-document",
+    "multimodal",
+    "embedding",
+    "reranking",
+    "ndcg"
+  ],
+  "description": {
+    "zh-CN": "ViDoRe V3（Visual Document Retrieval Benchmark V3）是面向多模态视觉文档检索与重排模型的第三代公开基准测试，涵盖工业报告、科研论文、多栏排版图表、信息图与多语言企业文档页面。基准分别考察纯页面图像检索、抽取文本检索以及图文融合多模态检索三种评测模态，采用归一化折损累计增益 nDCG@10（百分制标度）作为核心排序相关性指标，用于客观衡量文档嵌入模型与跨编码重排器在复杂视觉版面信息检索任务中的召回与排序精度。",
+    "en": "ViDoRe V3 (Visual Document Retrieval Benchmark V3) is a third-generation multimodal document retrieval benchmark designed to evaluate dense embedding models and cross-encoder rerankers over visually rich PDF pages, charts, tables, infographics, and multilingual enterprise documents. It partitions evaluation into page-image, extracted-text, and combined image-plus-text retrieval settings, reporting mean normalized discounted cumulative gain at rank ten (nDCG@10 on a 0–100 scale) to measure ranking relevance across complex visual document layouts."
+  },
+  "sources": [
+    "source:benchmarks/vidore-leaderboard",
+    "source:benchmarks/vidore-paper"
+  ],
+  "notes": "Publicly hosted on Hugging Face under the ViDoRe organization; nDCG@10 reported on a 0–100 percentage-point scale."
+}

@@ -1,0 +1,45 @@
+{
+  "id": "benchmark:openai/simpleqa",
+  "name": "SimpleQA",
+  "maintainer": "org:openai/openai",
+  "version": "1.0",
+  "task": "text-generation",
+  "subsets": [
+    {
+      "key": "full",
+      "name": "SimpleQA Full",
+      "sampleCount": 4326
+    },
+    {
+      "key": "verified",
+      "name": "SimpleQA Verified",
+      "sampleCount": 1000
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://openai.com/index/introducing-simpleqa/",
+  "kind": "static_dataset",
+  "tags": [
+    "factuality",
+    "hallucination",
+    "knowledge",
+    "qa",
+    "calibration"
+  ],
+  "description": {
+    "zh-CN": "SimpleQA 是由 OpenAI 发布的短答案事实准确性基准测试，完整数据集包含 4,326 道经双人独立核验且答案客观唯一、不随时间变化的知识问答题目，覆盖科学、历史、地理、文化与人物传记等领域；后续经社区与独立机构精校的 SimpleQA Verified 子集精选 1,000 道高信噪比考题以消除歧义与过时条目。评测采用自动化裁判将模型回复划分为正确、错误或未尝试，用于定量衡量模型参数知识记忆精度与幻觉抑制校准能力。",
+    "en": "SimpleQA is a short-form factuality benchmark created by OpenAI consisting of 4,326 adversarially filtered, time-invariant factual questions with single indisputable answers verified by dual human annotators across science, history, politics, and culture. The curated SimpleQA Verified subset refines 1,000 high-confidence items to eliminate ambiguity and stale references. Automated graders classify responses as correct, incorrect, or not attempted, allowing evaluators to measure parametric factual recall accuracy and hallucination calibration without external web search."
+  },
+  "sources": [
+    "source:benchmarks/simpleqa-blog",
+    "source:benchmarks/simpleqa-paper",
+    "source:benchmarks/epoch-simpleqa-verified"
+  ],
+  "notes": "SimpleQA full split has 4,326 items; SimpleQA Verified (1,000 items) is independently evaluated by Epoch AI."
+}

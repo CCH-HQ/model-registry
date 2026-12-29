@@ -1,0 +1,63 @@
+{
+  "id": "benchmark:livebench/livebench",
+  "name": "LiveBench",
+  "maintainer": "org:livebench/livebench",
+  "version": "live",
+  "task": "reasoning",
+  "subsets": [
+    {
+      "key": "global-average",
+      "name": "Global Average"
+    },
+    {
+      "key": "reasoning",
+      "name": "Reasoning"
+    },
+    {
+      "key": "coding",
+      "name": "Coding"
+    },
+    {
+      "key": "math",
+      "name": "Mathematics"
+    },
+    {
+      "key": "data-analysis",
+      "name": "Data Analysis"
+    },
+    {
+      "key": "language",
+      "name": "Language"
+    },
+    {
+      "key": "instruction-following",
+      "name": "Instruction Following"
+    }
+  ],
+  "metric": "global_average",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://livebench.ai/",
+  "kind": "dynamic_leaderboard",
+  "tags": [
+    "contamination-free",
+    "reasoning",
+    "coding",
+    "math",
+    "general-benchmark"
+  ],
+  "description": {
+    "zh-CN": "LiveBench 是面向大语言模型设计的抗数据污染动态综合基准测试，由学术界与产业界团队按月持续引入来源于近期数学竞赛、学术论文、公开编程竞赛与时事新闻的新鲜考题，以防止预训练语料泄露导致评分虚高。评测涵盖逻辑推理、代码生成、数学求解、数据分析、语言理解与指令遵循六大类别，所有任务均具备唯一可程序化校验的客观标准答案，无需依赖语言模型裁判，最终以各类别平均分汇总为全局综合得分。",
+    "en": "LiveBench is a contamination-limited dynamic benchmark for language models that regularly publishes fresh tasks sourced from recent math competitions, arXiv publications, coding contests, and news datasets to prevent training-set leakage. It evaluates six capability categories—reasoning, coding, mathematics, data analysis, language comprehension, and instruction following—using strictly objective programmatic ground-truth graders rather than LLM-as-a-judge scoring. Category scores are averaged into a global percentage score on a zero-to-one-hundred scale across versioned benchmark releases."
+  },
+  "sources": [
+    "source:benchmarks/livebench-site",
+    "source:benchmarks/livebench-repo",
+    "source:benchmarks/livebench-paper"
+  ],
+  "notes": "Open-source harness and periodically refreshed task splits; global averages reflect the specific benchmark release window."
+}

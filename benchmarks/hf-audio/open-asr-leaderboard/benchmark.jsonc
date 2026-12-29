@@ -1,0 +1,42 @@
+{
+  "id": "benchmark:hf-audio/open-asr-leaderboard",
+  "name": "Open ASR Leaderboard",
+  "maintainer": "org:hf-audio/hf-audio",
+  "version": "live",
+  "task": "asr",
+  "subsets": [
+    {
+      "key": "english-short-form",
+      "name": "English Short-Form Average (8 Datasets)"
+    },
+    {
+      "key": "multilingual",
+      "name": "Multilingual Speech Recognition Track"
+    }
+  ],
+  "metric": "average_wer",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "lower_is_better",
+  "homepage": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
+  "kind": "dynamic_leaderboard",
+  "tags": [
+    "asr",
+    "speech-to-text",
+    "wer",
+    "audio",
+    "leaderboard"
+  ],
+  "description": {
+    "zh-CN": "Open ASR Leaderboard 是由 Hugging Face 语音团队维护的公开自动语音识别综合排行榜，通过统一文本归一化与标准评测脚本衡量开源及商用语音转写模型的识别精度与推理速度。核心英语短音频子集汇总 AMI、Earnings-22、GigaSpeech、LibriSpeech 清洁与噪声测试集、SPGISpeech、TEDLIUM-v3 及 VoxPopuli 共八个公开语音语料的平均词错误率，指标数值越低代表转写误差越小，同时记录实时因子以反映硬件吞吐效率。",
+    "en": "The Open ASR Leaderboard is a public speech recognition benchmark maintained by Hugging Face Audio using unified text normalization and reproducible evaluation scripts. Its primary English short-form track computes macro-average Word Error Rate across eight established datasets: AMI, Earnings-22, GigaSpeech, LibriSpeech test-clean, LibriSpeech test-other, SPGISpeech, TEDLIUM-v3, and VoxPopuli. Lower percentage WER indicates higher transcription accuracy, and the leaderboard pairs accuracy with inverse real-time factor measurements across standardized GPU inference environments."
+  },
+  "sources": [
+    "source:benchmarks/open-asr-leaderboard-space",
+    "source:benchmarks/open-asr-leaderboard-dataset"
+  ],
+  "notes": "Lower average WER is better. Evaluation code and leaderboard dataset are openly hosted on Hugging Face."
+}

@@ -1,0 +1,48 @@
+{
+  "id": "benchmark:openai/mrcr",
+  "name": "OpenAI-MRCR",
+  "maintainer": "org:openai/openai",
+  "version": "1.0",
+  "task": "reasoning",
+  "subsets": [
+    {
+      "key": "2-needle-128k",
+      "name": "2-Needle up to 128k Tokens"
+    },
+    {
+      "key": "2-needle-1m",
+      "name": "2-Needle up to 1M Tokens"
+    },
+    {
+      "key": "4-needle",
+      "name": "4-Needle Multi-Round Coreference"
+    },
+    {
+      "key": "8-needle",
+      "name": "8-Needle Multi-Round Coreference"
+    }
+  ],
+  "metric": "match_score",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://huggingface.co/datasets/openai/mrcr",
+  "kind": "static_dataset",
+  "tags": [
+    "long-context",
+    "needle-in-a-haystack",
+    "retrieval",
+    "coreference"
+  ],
+  "description": {
+    "zh-CN": "OpenAI-MRCR（Multi-Round Coreference Resolution）是由 OpenAI 开源的长上下文多针信息区分与检索基准，旨在克服传统单针大海捞针测试过于容易的缺陷。测试样本在跨度高达十二万八千乃至一百万词元的多轮合成对话中嵌入二至八条主题与体裁高度相似的目标请求，要求模型精准定位并原样复现指定序号的目标回答，并以序列匹配相似度百分比衡量模型在超长上下文窗口内的精确记忆定位与抗干扰检索能力。",
+    "en": "OpenAI-MRCR (Multi-Round Coreference Resolution) is an open-source long-context benchmark released by OpenAI to test precise information retrieval beyond simple single-needle tasks. Each prompt embeds two, four, or eight nearly identical writing requests and responses inside synthetic multi-turn dialogues spanning up to 128k or 1M tokens, asking the model to reproduce the exact k-th occurrence of a specific topic and format. Scoring computes sequence-match accuracy percentages across context-length buckets to evaluate long-window discrimination and recall."
+  },
+  "sources": [
+    "source:benchmarks/mrcr-dataset"
+  ],
+  "notes": "Openly hosted on Hugging Face under openai/mrcr with standardized 2-needle, 4-needle, and 8-needle evaluation subsets."
+}
