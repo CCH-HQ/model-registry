@@ -1,0 +1,60 @@
+{
+  "offer": "deepinfra-partner-qwen-image-3-0-pro",
+  "service": "service:deepinfra/deepinfra/partner",
+  "target": "model:alibaba/qwen-image-3.0-pro",
+  "seller": "org:deepinfra/deepinfra",
+  "billingEntity": "org:deepinfra/deepinfra",
+  "callIds": [
+    "Qwen/Qwen-Image-3.0-Pro"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_image",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:deepinfra/models-api",
+      "sources": [
+        "source:deepinfra/models-api",
+        "source:deepinfra/data-privacy"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_image",
+      "pricingStatus": "public",
+      "charges": {
+        "image_output": "0.03438",
+        "image_input": {
+          "price": "0.00275",
+          "unit": "per_image",
+          "note": "Input reference image surcharge ($0.00275 per input image)."
+        }
+      },
+      "rateTables": {
+        "resolution_tier": {
+          "up_to_1_5k": "0.03438",
+          "above_1_5k": "0.0688"
+        }
+      },
+      "rules": {
+        "above-1-5k": {
+          "kind": "service_tier",
+          "tier": "above_1.5k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.0688"
+          },
+          "source": "source:deepinfra/models-api",
+          "note": "Generated images above 1.5K (2.25 MP) are billed at $0.0688 per image (per api.deepinfra.com/models/list pricing.full)."
+        }
+      },
+      "notes": "Partner-relayed Alibaba Qwen-Image-3.0-Pro (is_partner=true, zdr=false): $0.03438/image (displayed as $0.0344/image) up to 1.5K (2.25 MP), $0.0688/image above 1.5K, plus $0.00275 per input image per api.deepinfra.com/models/list."
+    }
+  }
+}

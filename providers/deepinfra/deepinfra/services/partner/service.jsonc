@@ -1,0 +1,48 @@
+{
+  "name": "DeepInfra Partner Model API (Upstream Relay)",
+  "provider": "provider:deepinfra/deepinfra",
+  "seller": "org:deepinfra/deepinfra",
+  "operator": "org:deepinfra/deepinfra",
+  "billingEntity": "org:deepinfra/deepinfra",
+  "channel": {
+    "origin": "external",
+    "sale": "resale",
+    "operation": "upstream",
+    "routing": "relay",
+    "authorization": "unverified"
+  },
+  "protocols": [
+    "openai-compatible",
+    "openai-responses",
+    "anthropic-messages"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.deepinfra.com/v1/openai",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Unified DeepInfra OpenAI-compatible base URL routing partner-hosted models (is_partner=true, zdr=false) to upstream providers."
+    },
+    {
+      "url": "https://api.deepinfra.com/v1/anthropic",
+      "protocol": "anthropic-messages",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Anthropic Messages API compatible relay endpoint."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:deepinfra/pricing",
+    "source:deepinfra/models-api",
+    "source:deepinfra/chat-overview",
+    "source:deepinfra/data-privacy",
+    "source:deepinfra/batch"
+  ],
+  "notes": "Auth: Bearer DEEPINFRA_TOKEN. Third-party partner-hosted proprietary models (is_partner=true, zdr=false) including Anthropic, Google, Alibaba Qwen proprietary, Black Forest Labs Pro/Max, and ByteDance models; per DeepInfra data-privacy policy, partner-hosted models may not adhere to DeepInfra's zero-data-retention policy."
+}

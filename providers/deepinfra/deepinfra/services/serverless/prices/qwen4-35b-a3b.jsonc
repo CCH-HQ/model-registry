@@ -1,0 +1,58 @@
+{
+  "offer": "deepinfra-serverless-qwen4-35b-a3b",
+  "service": "service:deepinfra/deepinfra/serverless",
+  "target": "model:alibaba/qwen4-35b-a3b",
+  "seller": "org:deepinfra/deepinfra",
+  "billingEntity": "org:deepinfra/deepinfra",
+  "callIds": [
+    "Qwen/Qwen4-35B-A3B"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:deepinfra/pricing",
+      "sources": [
+        "source:deepinfra/pricing",
+        "source:deepinfra/models-api",
+        "source:deepinfra/prompt-caching",
+        "source:deepinfra/batch"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.048",
+        "cache_read": "0.0024",
+        "output": "0.288"
+      },
+      "notes": "Self-hosted ZDR Qwen4-35B-A3B (1024k context) at active 20%-off rate ($0.048/$0.288 per 1M, $0.0024 cached; list $0.06/$0.36, $0.003 cached) with Batch (-20%).",
+      "rules": {
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "multiplier": "0.8",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "when": {
+            "kind": "endpoint_matches",
+            "op": "eq",
+            "value": "/v1/openai/batches"
+          },
+          "source": "source:deepinfra/batch",
+          "note": "Asynchronous Batch API requests on /v1/chat/completions, /v1/completions, and /v1/embeddings are billed at 20% off (0.8x)."
+        }
+      }
+    }
+  }
+}

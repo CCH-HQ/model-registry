@@ -1,0 +1,115 @@
+{
+  "offer": "deepinfra-partner-wan3-0-video",
+  "service": "service:deepinfra/deepinfra/partner",
+  "target": "model:alibaba/wan3.0-video",
+  "seller": "org:deepinfra/deepinfra",
+  "billingEntity": "org:deepinfra/deepinfra",
+  "callIds": [
+    "Wan-AI/Wan3.0-Video"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:deepinfra/models-api",
+      "sources": [
+        "source:deepinfra/models-api",
+        "source:deepinfra/data-privacy"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.2"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "480P": "0.05",
+          "720P": "0.10",
+          "1080P": "0.20"
+        }
+      },
+      "rules": {
+        "resolution-480p": {
+          "kind": "service_tier",
+          "tier": "480p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.05"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "resolution",
+            "op": "eq",
+            "value": "480P"
+          },
+          "source": "source:deepinfra/models-api",
+          "note": "480P video generation ($0.05 per output second)."
+        },
+        "resolution-720p": {
+          "kind": "service_tier",
+          "tier": "720p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.10"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "resolution",
+            "op": "eq",
+            "value": "720P"
+          },
+          "source": "source:deepinfra/models-api",
+          "note": "720P video generation ($0.10 per output second)."
+        },
+        "resolution-1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.20"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "resolution",
+            "op": "eq",
+            "value": "1080P"
+          },
+          "source": "source:deepinfra/models-api",
+          "note": "1080P video generation ($0.20 per output second)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "resolution-480p",
+            "resolution-720p",
+            "resolution-1080p"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "source": "source:deepinfra/models-api",
+          "note": "Each video generation request specifies a single output resolution tier (480P, 720P, or 1080P)."
+        }
+      ],
+      "notes": "Partner-relayed Wan3.0-Video (is_partner=true, zdr=false): $0.05/second for 480P, $0.10/second for 720P, and $0.20/second for 1080P per api.deepinfra.com/models/list."
+    }
+  }
+}

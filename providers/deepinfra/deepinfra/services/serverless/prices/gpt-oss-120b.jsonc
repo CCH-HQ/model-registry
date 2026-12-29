@@ -1,0 +1,57 @@
+{
+  "offer": "deepinfra-serverless-gpt-oss-120b",
+  "service": "service:deepinfra/deepinfra/serverless",
+  "target": "model:openai/gpt-oss-120b",
+  "seller": "org:deepinfra/deepinfra",
+  "billingEntity": "org:deepinfra/deepinfra",
+  "callIds": [
+    "openai/gpt-oss-120b"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:deepinfra/models-api",
+      "sources": [
+        "source:deepinfra/models-api",
+        "source:deepinfra/prompt-caching",
+        "source:deepinfra/batch"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.037",
+        "cache_read": "0.0185",
+        "output": "0.17"
+      },
+      "notes": "Self-hosted ZDR openai/gpt-oss-120b ($0.037/$0.17 per 1M, 0.5x cached = $0.0185/1M) with Batch (-20%) support.",
+      "rules": {
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "multiplier": "0.8",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "when": {
+            "kind": "endpoint_matches",
+            "op": "eq",
+            "value": "/v1/openai/batches"
+          },
+          "source": "source:deepinfra/batch",
+          "note": "Asynchronous Batch API requests on /v1/chat/completions, /v1/completions, and /v1/embeddings are billed at 20% off (0.8x)."
+        }
+      }
+    }
+  }
+}

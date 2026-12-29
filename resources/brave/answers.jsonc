@@ -1,0 +1,49 @@
+{
+  "name": "Brave Answers",
+  "owner": "org:brave/brave",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Brave Answers 是 Brave Search API 提供的端到端联网综合问答资源，通过兼容 OpenAI 标准的 POST /res/v1/chat/completions 接口输出基于实时网页搜索结果生成并附带可核查来源引用的完整回答。接口同时接受 X-Subscription-Token 与 Bearer 令牌鉴权，支持流式输出与单次或研究型搜索组合计费，适合无需自建编排链路的实时问答应用。",
+    "en": "Brave Answers is an end-to-end grounded answer generation resource served via an OpenAI-compatible POST /res/v1/chat/completions endpoint backed by live Brave Search results and verifiable citations. Accepting both X-Subscription-Token and Bearer authentication with streaming support, it meters both underlying search queries and model input/output tokens for applications requiring finished cited answers."
+  },
+  "meter": "request_and_token",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:brave/brave-search-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:brave/pricing",
+      "sources": [
+        "source:brave/pricing",
+        "source:brave/answers"
+      ],
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "4",
+          "unit": "per_k_calls",
+          "note": "$4.00 per 1,000 search queries executed by Brave Answers."
+        },
+        "input": {
+          "price": "5",
+          "unit": "per_M_tokens",
+          "note": "$5.00 per 1,000,000 input tokens."
+        },
+        "output": {
+          "price": "5",
+          "unit": "per_M_tokens",
+          "note": "$5.00 per 1,000,000 output tokens."
+        }
+      },
+      "notes": "Prepaid Answers plan ($4.00 per 1,000 queries + $5.00 per 1M input tokens + $5.00 per 1M output tokens) with $5 free credits every month and 2 requests/second capacity."
+    }
+  },
+  "sources": [
+    "source:brave/pricing",
+    "source:brave/answers"
+  ]
+}

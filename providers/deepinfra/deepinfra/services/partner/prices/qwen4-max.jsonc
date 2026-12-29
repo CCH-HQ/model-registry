@@ -1,0 +1,59 @@
+{
+  "offer": "deepinfra-partner-qwen4-max",
+  "service": "service:deepinfra/deepinfra/partner",
+  "target": "model:alibaba/qwen4-max",
+  "seller": "org:deepinfra/deepinfra",
+  "billingEntity": "org:deepinfra/deepinfra",
+  "callIds": [
+    "Qwen/Qwen4-Max"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:deepinfra/pricing",
+      "sources": [
+        "source:deepinfra/pricing",
+        "source:deepinfra/models-api",
+        "source:deepinfra/prompt-caching",
+        "source:deepinfra/batch",
+        "source:deepinfra/data-privacy"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.413",
+        "cache_read": "0.071",
+        "output": "4.24"
+      },
+      "notes": "Partner-relayed Alibaba Qwen4-Max (976k context, is_partner=true, zdr=false) with $0.071/1M cached input.",
+      "rules": {
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "multiplier": "0.8",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "when": {
+            "kind": "endpoint_matches",
+            "op": "eq",
+            "value": "/v1/openai/batches"
+          },
+          "source": "source:deepinfra/batch",
+          "note": "Asynchronous Batch API requests on /v1/chat/completions, /v1/completions, and /v1/embeddings are billed at 20% off (0.8x)."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "SambaCloud Serverless API",
+  "provider": "provider:sambanova/sambacloud",
+  "seller": "org:sambanova/sambanova",
+  "operator": "org:sambanova/sambanova",
+  "billingEntity": "org:sambanova/sambanova",
+  "channel": {
+    "origin": "external",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "openai-compatible",
+    "anthropic-messages"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.sambanova.ai/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "us",
+      "notes": "OpenAI-compatible Chat Completions, Responses, and Models endpoints."
+    },
+    {
+      "url": "https://api.sambanova.ai/v1/messages",
+      "protocol": "anthropic-messages",
+      "accessRegion": "global",
+      "processingScope": "us",
+      "notes": "Anthropic Messages API compatible endpoint (base_url=https://api.sambanova.ai/v1)."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "us",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:sambanova/pricing",
+    "source:sambanova/models",
+    "source:sambanova/models-api",
+    "source:sambanova/openai-compat",
+    "source:sambanova/anthropic-compat",
+    "source:sambanova/prompt-caching",
+    "source:sambanova/rate-limits",
+    "source:sambanova/deprecations"
+  ],
+  "notes": "Auth: Bearer SAMBANOVA_API_KEY. Developer tier requires a prepaid credit balance (minimum $5 USD) with a shared 20M TPD pool across Developer tier models; Enterprise tier offers custom limits and dedicated deployment."
+}

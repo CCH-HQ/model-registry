@@ -1,0 +1,78 @@
+{
+  "lab": "org:sambanova/sambanova",
+  "group": "open_weights",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": false,
+    "includeOpenWeightsOnly": false,
+    "includePreview": true,
+    "regions": [
+      "global"
+    ],
+    "notes": "SambaCloud Developer Tier serverless RDU inference API (api.sambanova.ai/v1). Covers 3 of 4 active preview models whose upstream canonical records exist in the registry; gemma-4-31B-it ($0.38/$1.15 per 1M tokens) is tracked as pending upstream model onboarding. Historical SambaCloud deprecations are documented on docs.sambanova.ai/docs/en/models/deprecations.md and are not emitted as upstream lab lifecycle events."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://cloud.sambanova.ai/plans/pricing",
+      "kind": "pricing_page",
+      "label": "SambaCloud Plans and Pricing",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.sambanova.ai/docs/en/models/sambacloud-models.md",
+      "kind": "models_docs",
+      "label": "SambaCloud Supported Models",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://api.sambanova.ai/v1/models",
+      "kind": "api_models_list",
+      "label": "SambaCloud Live Models Endpoint",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "gpt-oss-120b",
+      "callId": "gpt-oss-120b",
+      "modelRef": "model:openai/gpt-oss-120b",
+      "status": "covered"
+    },
+    {
+      "officialName": "MiniMax-M3.1-Flash",
+      "callId": "MiniMax-M3.1-Flash",
+      "modelRef": "model:minimax/minimax-m3.1-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "GLM-5.3",
+      "callId": "GLM-5.3",
+      "modelRef": "model:zhipu/glm-5.3",
+      "status": "covered"
+    },
+    {
+      "officialName": "gemma-4-31B-it",
+      "callId": "gemma-4-31B-it",
+      "status": "pending",
+      "reason": "Active on SambaCloud ($0.38 input / $1.15 output per 1M tokens, 128k context); awaiting canonical model:google/gemma-4-31b-it record in registry."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "gpt-oss-120b (per 1M tokens USD)",
+      "status": "covered",
+      "serviceRef": "service:sambanova/sambacloud/api"
+    },
+    {
+      "unit": "MiniMax-M3.1-Flash (per 1M tokens USD)",
+      "status": "covered",
+      "serviceRef": "service:sambanova/sambacloud/api"
+    },
+    {
+      "unit": "GLM-5.3 (per 1M tokens USD)",
+      "status": "covered",
+      "serviceRef": "service:sambanova/sambacloud/api"
+    }
+  ],
+  "notes": "3/4 active SambaCloud Developer Tier models covered with verified USD per-million-token pricing and prompt caching rates; gemma-4-31B-it pending canonical Google model record; Enterprise dedicated pricing is custom/negotiated."
+}

@@ -1,0 +1,58 @@
+{
+  "offer": "deepinfra-serverless-nemotron-3-5-lightning",
+  "service": "service:deepinfra/deepinfra/serverless",
+  "target": "model:nvidia/nemotron-3-5-lightning-30b-a3b",
+  "seller": "org:deepinfra/deepinfra",
+  "billingEntity": "org:deepinfra/deepinfra",
+  "callIds": [
+    "nvidia/NVIDIA-Nemotron-3.5-Lightning"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:deepinfra/pricing",
+      "sources": [
+        "source:deepinfra/pricing",
+        "source:deepinfra/models-api",
+        "source:deepinfra/prompt-caching",
+        "source:deepinfra/batch"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.06",
+        "cache_read": "0.03",
+        "output": "0.16"
+      },
+      "notes": "Self-hosted ZDR NVIDIA-Nemotron-3.5-Lightning (256k context) with prompt caching ($0.03/1M cached input) and Batch (-20%) support.",
+      "rules": {
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "multiplier": "0.8",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "when": {
+            "kind": "endpoint_matches",
+            "op": "eq",
+            "value": "/v1/openai/batches"
+          },
+          "source": "source:deepinfra/batch",
+          "note": "Asynchronous Batch API requests on /v1/chat/completions, /v1/completions, and /v1/embeddings are billed at 20% off (0.8x)."
+        }
+      }
+    }
+  }
+}

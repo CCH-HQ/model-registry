@@ -1,0 +1,90 @@
+{
+  "offer": "novita-qwen3-vl-plus",
+  "service": "service:novita/novita-ai/serverless",
+  "target": "model:alibaba/qwen3-vl-plus",
+  "seller": "org:novita/novita",
+  "billingEntity": "org:novita/novita",
+  "callIds": [
+    "qwen/qwen3-vl-plus"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:novita/pricing",
+      "sources": [
+        "source:novita/pricing",
+        "source:novita/models-api",
+        "source:novita/llm-api",
+        "source:novita/prompt-cache"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.144",
+        "output": "1.434",
+        "cache_read": "0.014",
+        "cache_write_5m": "0.18"
+      },
+      "notes": "Novita AI serverless Qwen3 VL Plus (256K context) billed across three whole-request context tiers: [0,32K) $0.144/$1.434, [32K,128K) $0.216/$2.151, [128K,256K] $0.431/$4.301 per 1M tokens.",
+      "rules": {
+        "context-length": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "cache_write_5m",
+            "cache_read",
+            "output"
+          ],
+          "bands": {
+            "0-32k": {
+              "gte": 0,
+              "lt": 32000,
+              "charges": {
+                "input": "0.144",
+                "cache_write_5m": "0.18",
+                "cache_read": "0.014",
+                "output": "1.434"
+              },
+              "note": "Input tokens in [0, 32K)."
+            },
+            "32k-128k": {
+              "gte": 32000,
+              "lt": 128000,
+              "charges": {
+                "input": "0.216",
+                "cache_write_5m": "0.27",
+                "cache_read": "0.022",
+                "output": "2.151"
+              },
+              "note": "Input tokens in [32K, 128K)."
+            },
+            "128k-256k": {
+              "gte": 128000,
+              "lte": 262144,
+              "charges": {
+                "input": "0.431",
+                "cache_write_5m": "0.539",
+                "cache_read": "0.043",
+                "output": "4.301"
+              },
+              "note": "Input tokens in [128K, 256K]."
+            }
+          },
+          "source": "source:novita/pricing",
+          "note": "Whole-request context tiers published on https://novita.ai/pricing for qwen/qwen3-vl-plus."
+        }
+      }
+    }
+  }
+}

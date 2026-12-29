@@ -1,0 +1,107 @@
+{
+  "changeId": "chg-novita-qwen4-35b-a3b-0001",
+  "subject": "service:novita/novita-ai/serverless#prices/qwen4-35b-a3b",
+  "subjectPath": "providers/novita/novita-ai/services/serverless/prices/qwen4-35b-a3b.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:35:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified USD tariff onboarding for novita-qwen4-35b-a3b.",
+  "sources": [
+    "source:novita/pricing",
+    "source:novita/models-api",
+    "source:novita/llm-api",
+    "source:novita/prompt-cache"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:novita/novita"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "qwen/qwen4-35b-a3b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "novita-qwen4-35b-a3b"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:novita/pricing",
+          "sources": [
+            "source:novita/pricing",
+            "source:novita/models-api",
+            "source:novita/llm-api",
+            "source:novita/prompt-cache"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.057",
+            "output": "0.339",
+            "cache_read": "0.02",
+            "cache_write_5m": "0.071",
+            "cache_write_1h": "0.113"
+          },
+          "notes": "Novita AI serverless Qwen4 35B A3B (1M context) with TTL prompt caching (5m cache write $0.071/1M, 1h cache write $0.113/1M, cache read $0.02/1M)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:novita/novita"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:novita/novita-ai/serverless"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:alibaba/qwen4-35b-a3b"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

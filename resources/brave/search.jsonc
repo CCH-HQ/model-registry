@@ -1,0 +1,41 @@
+{
+  "name": "Brave Search & LLM Context",
+  "owner": "org:brave/brave",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Brave Search & LLM Context 是 Brave Search API 提供的实时网页检索与大模型上下文提取资源，覆盖网页搜索、LLM Context 预提取语料接口以及新闻、图像、视频和本地地点检索端点。接口通过 X-Subscription-Token 鉴权并支持高并发实时查询，返回结构化网页摘要与适配智能体和检索增强生成流程的原文片段，适用于联网问答与实时信息核验。",
+    "en": "Brave Search and LLM Context is a real-time web retrieval and grounding resource offered through Brave Search API, covering web search, pre-extracted LLM Context chunks, news, images, videos, and local places endpoints. Authenticated via X-Subscription-Token, it returns structured snippets and agent-ready context passages for retrieval-augmented generation and live fact verification."
+  },
+  "meter": "request",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:brave/brave-search-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:brave/pricing",
+      "sources": [
+        "source:brave/pricing",
+        "source:brave/web-search",
+        "source:brave/llm-context"
+      ],
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "5",
+          "unit": "per_k_calls",
+          "note": "$5.00 per 1,000 requests across Web, LLM Context, News, Images, Videos, and Places (50 req/s capacity; $5 monthly free credits)."
+        }
+      },
+      "notes": "Prepaid Search plan at $5.00 per 1,000 requests with $5 free credits every month and 50 requests/second capacity."
+    }
+  },
+  "sources": [
+    "source:brave/pricing",
+    "source:brave/web-search",
+    "source:brave/llm-context"
+  ]
+}

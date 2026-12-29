@@ -1,0 +1,108 @@
+{
+  "offer": "deepinfra-serverless-llama-4-scout",
+  "service": "service:deepinfra/deepinfra/serverless",
+  "target": "model:meta/llama-4-scout",
+  "seller": "org:deepinfra/deepinfra",
+  "billingEntity": "org:deepinfra/deepinfra",
+  "callIds": [
+    "meta-llama/Llama-4-Scout-17B-16E-Instruct"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:deepinfra/pricing",
+      "sources": [
+        "source:deepinfra/pricing",
+        "source:deepinfra/models-api",
+        "source:deepinfra/chat-overview",
+        "source:deepinfra/batch"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.1",
+        "output": "0.3"
+      },
+      "notes": "Self-hosted ZDR Llama-4-Scout-17B-16E-Instruct (320k context) with Priority (+50%), Flex (-20%), and Batch (-20%) support.",
+      "rules": {
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "multiplier": "1.5",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "when": {
+            "kind": "body_matches",
+            "field": "service_tier",
+            "op": "eq",
+            "value": "priority"
+          },
+          "source": "source:deepinfra/chat-overview",
+          "note": "Priority inference tier (service_tier='priority') incurs a 50% surcharge (1.5x) over standard per-token rates."
+        },
+        "flex": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "multiplier",
+          "multiplier": "0.8",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "when": {
+            "kind": "body_matches",
+            "field": "service_tier",
+            "op": "eq",
+            "value": "flex"
+          },
+          "source": "source:deepinfra/chat-overview",
+          "note": "Flex inference tier (service_tier='flex') provides a 20% discount (0.8x) in exchange for slower turnaround."
+        },
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "multiplier": "0.8",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "when": {
+            "kind": "endpoint_matches",
+            "op": "eq",
+            "value": "/v1/openai/batches"
+          },
+          "source": "source:deepinfra/batch",
+          "note": "Asynchronous Batch API requests on /v1/chat/completions, /v1/completions, and /v1/embeddings are billed at 20% off (0.8x)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "priority",
+            "flex",
+            "batch"
+          ],
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:deepinfra/chat-overview",
+          "note": "service_tier (priority/flex) applies to real-time Chat Completions while batch applies to asynchronous /v1/openai/batches jobs; tiers do not stack."
+        }
+      ]
+    }
+  }
+}

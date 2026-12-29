@@ -1,0 +1,123 @@
+{
+  "changeId": "chg-deepinfra-serverless-hy4-0001",
+  "subject": "service:deepinfra/deepinfra/serverless#prices/hy4",
+  "subjectPath": "providers/deepinfra/deepinfra/services/serverless/prices/hy4.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:35:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified USD tariff onboarding for deepinfra-serverless-hy4.",
+  "sources": [
+    "source:deepinfra/models-api",
+    "source:deepinfra/prompt-caching",
+    "source:deepinfra/batch"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:deepinfra/deepinfra"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "tencent/Hy4"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "deepinfra-serverless-hy4"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:deepinfra/models-api",
+          "sources": [
+            "source:deepinfra/models-api",
+            "source:deepinfra/prompt-caching",
+            "source:deepinfra/batch"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.834",
+            "cache_read": "0.042",
+            "output": "2.501"
+          },
+          "notes": "Self-hosted ZDR Tencent Hy4 ($0.834/$2.501 per 1M, cached rate ~0.05036x = $0.042/1M) with Batch (-20%) support.",
+          "rules": {
+            "batch": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "multiplier": "0.8",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "when": {
+                "kind": "endpoint_matches",
+                "op": "eq",
+                "value": "/v1/openai/batches"
+              },
+              "source": "source:deepinfra/batch",
+              "note": "Asynchronous Batch API requests on /v1/chat/completions, /v1/completions, and /v1/embeddings are billed at 20% off (0.8x)."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:deepinfra/deepinfra"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:deepinfra/deepinfra/serverless"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:tencent/hy4"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

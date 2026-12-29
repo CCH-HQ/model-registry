@@ -1,0 +1,61 @@
+{
+  "offer": "deepinfra-serverless-kimi-k3",
+  "service": "service:deepinfra/deepinfra/serverless",
+  "target": "model:moonshot/kimi-k3",
+  "seller": "org:deepinfra/deepinfra",
+  "billingEntity": "org:deepinfra/deepinfra",
+  "callIds": [
+    "moonshotai/Kimi-K3"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:deepinfra/pricing",
+      "sources": [
+        "source:deepinfra/pricing",
+        "source:deepinfra/models-api",
+        "source:deepinfra/prompt-caching",
+        "source:deepinfra/prompt-cache-retention",
+        "source:deepinfra/batch"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2.85",
+        "cache_read": "0.285",
+        "cache_write_5m": "3.5625",
+        "cache_write_1h": "5.7",
+        "output": "14.25"
+      },
+      "notes": "Self-hosted ZDR Kimi-K3 (1024k context) with explicit prompt cache retention (5m = 1.25x = $3.5625/1M, 1h = 2.0x = $5.70/1M, granularity 1536 tokens) and Batch (-20%).",
+      "rules": {
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "multiplier": "0.8",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "when": {
+            "kind": "endpoint_matches",
+            "op": "eq",
+            "value": "/v1/openai/batches"
+          },
+          "source": "source:deepinfra/batch",
+          "note": "Asynchronous Batch API requests on /v1/chat/completions, /v1/completions, and /v1/embeddings are billed at 20% off (0.8x)."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "name": "Brave Search & Answers API",
+  "provider": "provider:brave/brave-search-api",
+  "seller": "org:brave/brave",
+  "operator": "org:brave/brave",
+  "billingEntity": "org:brave/brave",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "brave-search-rest",
+    "openai-compatible"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.search.brave.com/res/v1/web/search",
+      "protocol": "brave-search-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Web Search REST endpoint (X-Subscription-Token auth; Search plan: 50 req/s)."
+    },
+    {
+      "url": "https://api.search.brave.com/res/v1/llm/context",
+      "protocol": "brave-search-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "LLM Context grounding endpoint returning pre-extracted web content chunks for RAG and agents (included in Search plan)."
+    },
+    {
+      "url": "https://api.search.brave.com/res/v1/chat/completions",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Brave Answers OpenAI-compatible Chat Completions endpoint (model='brave'; accepts X-Subscription-Token or Bearer token; 2 req/s)."
+    },
+    {
+      "url": "https://api.search.brave.com/res/v1/suggest/search",
+      "protocol": "brave-search-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Autosuggest query completion endpoint (100 req/s)."
+    },
+    {
+      "url": "https://api.search.brave.com/res/v1/spellcheck/search",
+      "protocol": "brave-search-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Spellcheck query correction endpoint (100 req/s)."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:brave/pricing",
+    "source:brave/api-overview",
+    "source:brave/web-search",
+    "source:brave/llm-context",
+    "source:brave/answers",
+    "source:brave/autosuggest",
+    "source:brave/spellcheck"
+  ],
+  "notes": "Auth: X-Subscription-Token header across REST endpoints (Answers also accepts Authorization: Bearer). Prepaid USD billing with $5 monthly free credits per subscribed plan; Enterprise plans add Zero Data Retention (ZDR), storage rights, and custom rate limits."
+}

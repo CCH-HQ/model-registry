@@ -1,0 +1,60 @@
+{
+  "name": "DeepInfra Serverless Inference (Self-Hosted ZDR)",
+  "provider": "provider:deepinfra/deepinfra",
+  "seller": "org:deepinfra/deepinfra",
+  "operator": "org:deepinfra/deepinfra",
+  "billingEntity": "org:deepinfra/deepinfra",
+  "channel": {
+    "origin": "external",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "openai-compatible",
+    "openai-responses",
+    "anthropic-messages"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.deepinfra.com/v1/openai",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "OpenAI-compatible Chat Completions, Completions, Embeddings, Audio Transcriptions, Images, and Batch API base URL."
+    },
+    {
+      "url": "https://api.deepinfra.com/v1/openai/responses",
+      "protocol": "openai-responses",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "OpenAI Responses API compatible endpoint."
+    },
+    {
+      "url": "https://api.deepinfra.com/v1/anthropic",
+      "protocol": "anthropic-messages",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Anthropic Messages API compatible endpoint."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:deepinfra/pricing",
+    "source:deepinfra/models-api",
+    "source:deepinfra/chat-overview",
+    "source:deepinfra/prompt-caching",
+    "source:deepinfra/prompt-cache-retention",
+    "source:deepinfra/batch",
+    "source:deepinfra/data-privacy",
+    "source:deepinfra/rate-limits",
+    "source:deepinfra/anthropic-compat",
+    "source:deepinfra/responses-api"
+  ],
+  "notes": "Auth: Bearer DEEPINFRA_TOKEN. Self-hosted open-weight models operated directly by DeepInfra under Zero Data Retention (zdr=true, is_partner=false). Supports Priority (+50%) and Flex (-20%) service tiers on tagged models and asynchronous Batch API (-20%) on /v1/chat/completions, /v1/completions, and /v1/embeddings."
+}
