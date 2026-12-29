@@ -1,0 +1,153 @@
+{
+  "changeId": "elevenlabs-service-api-0001",
+  "subject": "service:elevenlabs/eleven-api/api",
+  "subjectPath": "providers/elevenlabs/eleven-api/services/api/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:00:00Z",
+  "actor": {
+    "id": "agent:author-3",
+    "role": "trusted_agent",
+    "identity": "author-3@cch-hq.org"
+  },
+  "reason": "Initial verified ElevenLabs API service record.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:elevenlabs/elevenlabs"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "notApplicable"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.elevenlabs.io/v1/text-to-speech",
+          "protocol": "elevenlabs-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Text to Speech REST synthesis endpoint (also available on US, EU, India, and Singapore data-residency hosts)."
+        },
+        {
+          "url": "https://api.elevenlabs.io/v1/speech-to-text",
+          "protocol": "elevenlabs-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Batch Speech to Text transcription endpoint supporting files up to 5 GB and 15 hours."
+        },
+        {
+          "url": "https://api.elevenlabs.io/v1/speech-to-text/realtime",
+          "protocol": "elevenlabs-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Real-time Speech to Text streaming endpoint accessed via wss://api.elevenlabs.io/v1/speech-to-text/realtime."
+        },
+        {
+          "url": "https://api.elevenlabs.io/v1/convai/realtime",
+          "protocol": "openai-realtime",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "OpenAI Realtime API-compatible bidirectional WebSocket endpoint (wss://api.elevenlabs.io/v1/convai/realtime) for Eleven Realtime v1 Mini and Max."
+        },
+        {
+          "url": "https://api.elevenlabs.io/v1/music",
+          "protocol": "elevenlabs-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Music composition REST endpoint supporting text prompts, composition plans, Audio Reference, and section inpainting."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "global",
+        "US",
+        "EU",
+        "IN",
+        "SG"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ElevenLabs API (ElevenAPI)"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Regional residency base hosts are api.us.elevenlabs.io (US), api.eu.residency.elevenlabs.io (EU), api.in.residency.elevenlabs.io (India), and api.sg.residency.elevenlabs.io (Singapore). WebSocket endpoints use wss:// transport over the same hostnames."
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:elevenlabs/elevenlabs"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "elevenlabs-rest",
+        "openai-realtime"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:elevenlabs/eleven-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:elevenlabs/elevenlabs"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:elevenlabs/docs-models",
+        "source:elevenlabs/docs-tts-convert-api",
+        "source:elevenlabs/docs-stt-batch-api",
+        "source:elevenlabs/docs-stt-realtime-api",
+        "source:elevenlabs/docs-openai-realtime-compat",
+        "source:elevenlabs/docs-music-compose-api",
+        "source:elevenlabs/api-pricing"
+      ]
+    }
+  ],
+  "sources": [
+    "source:elevenlabs/docs-models",
+    "source:elevenlabs/docs-tts-convert-api",
+    "source:elevenlabs/docs-stt-batch-api",
+    "source:elevenlabs/docs-stt-realtime-api",
+    "source:elevenlabs/docs-openai-realtime-compat",
+    "source:elevenlabs/docs-music-compose-api",
+    "source:elevenlabs/api-pricing"
+  ]
+}

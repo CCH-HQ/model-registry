@@ -1,0 +1,97 @@
+{
+  "name": "Scribe v2 Realtime",
+  "publisher": "org:elevenlabs/elevenlabs",
+  "family": "family:elevenlabs/scribe",
+  "release": {
+    "date": "2025-11-11",
+    "source": "source:elevenlabs/blog-scribe-v2-realtime",
+    "sourceKind": "official_blog"
+  },
+  "description": {
+    "zh-CN": "Scribe v2 Realtime 是 ElevenLabs 面向低延迟交互式场景推出的第二代实时流式语音识别（ASR）模型，通过 WebSocket 接口接收持续音频流并输出增量与已提交转写结果。该模型覆盖 90 余种语言，支持 8 kHz 至 48 kHz PCM 与 μ-law 电话编码输入、约 150 毫秒级中位转写延迟，并提供语音活动检测（VAD）及手动分段提交策略。它为对话式语音助手、实时会议字幕与电话客服流式听写提供了稳定的前代低延迟识别方案。",
+    "en": "Scribe v2 Realtime is ElevenLabs' second-generation streaming automatic speech recognition (ASR) model built for low-latency live transcription over WebSocket. Covering 90+ languages across 8 kHz to 48 kHz PCM and μ-law telephony audio streams, it delivers partial and committed transcripts with roughly 150 ms median latency alongside voice activity detection (VAD) and manual commit strategies. Serving as the predecessor to Scribe v3 Live, it provides real-time multilingual transcription for conversational voice agents, live captioning, and streaming dictation workflows."
+  },
+  "tasks": [
+    "asr",
+    "realtime",
+    "audio-understanding"
+  ],
+  "positioning": [
+    "fast"
+  ],
+  "stage": "ga",
+  "architecture": {
+    "kind": "proprietary",
+    "openWeights": false
+  },
+  "limits": {
+    "sampleRatesHz": [
+      8000,
+      16000,
+      22050,
+      24000,
+      44100,
+      48000
+    ]
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "text",
+      "structured-data"
+    ]
+  },
+  "features": {
+    "audio_input": true,
+    "stream": true
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:44ae64b247359ef3763bb4df856c7d6fc1ff315a47816d2845fbf547dcb93db8",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:44ae64b247359ef3763bb4df856c7d6fc1ff315a47816d2845fbf547dcb93db8",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "docsUrl": "https://elevenlabs.io/docs/overview/models#scribe-v2-realtime",
+  "tags": [
+    "asr",
+    "realtime-asr",
+    "streaming",
+    "low-latency",
+    "multilingual"
+  ],
+  "sources": [
+    "source:elevenlabs/blog-scribe-v2-realtime",
+    "source:elevenlabs/docs-models",
+    "source:elevenlabs/docs-stt",
+    "source:elevenlabs/docs-stt-realtime-api"
+  ],
+  "notes": "API callId: scribe_v2_realtime on wss://api.elevenlabs.io/v1/speech-to-text/realtime. Supports PCM (8–48 kHz) and μ-law 8 kHz streaming inputs across 90+ languages."
+}

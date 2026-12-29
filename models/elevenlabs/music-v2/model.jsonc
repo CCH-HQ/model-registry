@@ -1,0 +1,96 @@
+{
+  "name": "Eleven Music v2",
+  "publisher": "org:elevenlabs/elevenlabs",
+  "family": "family:elevenlabs/eleven-music",
+  "release": {
+    "date": "2026-05-26",
+    "source": "source:elevenlabs/blog-music-v2",
+    "sourceKind": "official_blog"
+  },
+  "description": {
+    "zh-CN": "Eleven Music v2 是 ElevenLabs 推出的第二代工作室级文本生成音乐模型，承接初代 Music v1 并为后续 Music v2.5 奠定了分段式 CompositionPlan 编曲架构。该模型支持通过自然语言提示词或带曲风、歌词与时长的分段编曲计划生成 3 秒至 10 分钟的多语种人声或纯器乐曲目，默认输出 48 kHz 高码率音频并支持章节局部重绘与 C2PA 签名。相比初代在结构编排控制与段落时长严格遵循方面显著提升，适用于背景配乐、广告短片及内容创作。",
+    "en": "Eleven Music v2 is ElevenLabs' second-generation studio-grade text-to-music generation model, succeeding Music v1 and introducing the structured CompositionPlan architecture shared with Music v2.5. Generating vocal or instrumental songs from 3 seconds up to 10 minutes at 48 kHz default stereo quality, it accepts natural-language prompts or multi-chunk composition plans specifying per-section lyrics, styles, and durations, alongside section inpainting and optional C2PA signing. Improving structural fidelity and strict section timing over Music v1, it serves podcasts, advertising reels, and multimedia scoring."
+  },
+  "tasks": [
+    "music",
+    "audio-generation"
+  ],
+  "positioning": [
+    "workhorse"
+  ],
+  "stage": "ga",
+  "architecture": {
+    "kind": "proprietary",
+    "openWeights": false
+  },
+  "limits": {
+    "maxDurationSeconds": "600",
+    "sampleRatesHz": [
+      22050,
+      24000,
+      44100,
+      48000
+    ]
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "audio"
+    ],
+    "outputFormats": [
+      "mp3",
+      "wav"
+    ]
+  },
+  "features": {
+    "audio_output": true
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:170c5c4148f4f0d7bdc04d1d5960d909f484046030afde272a1f354cb4a5ecad",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:170c5c4148f4f0d7bdc04d1d5960d909f484046030afde272a1f354cb4a5ecad",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "docsUrl": "https://elevenlabs.io/docs/overview/capabilities/music",
+  "tags": [
+    "music",
+    "text-to-music",
+    "vocals",
+    "composition-plan"
+  ],
+  "sources": [
+    "source:elevenlabs/blog-music-v2",
+    "source:elevenlabs/docs-models",
+    "source:elevenlabs/docs-music",
+    "source:elevenlabs/docs-music-compose-api"
+  ],
+  "notes": "API callId: music_v2 on POST /v1/music. Introduced CompositionPlan chunked structure and default 48 kHz stereo output (mp3_48000_192) over deprecated music_v1."
+}
