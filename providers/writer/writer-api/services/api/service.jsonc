@@ -1,0 +1,35 @@
+{
+  "name": "WRITER REST API v1",
+  "provider": "provider:writer/writer-api",
+  "seller": "org:writer/writer",
+  "operator": "org:writer/writer",
+  "billingEntity": "org:writer/writer",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "rest"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.writer.com/v1",
+      "protocol": "rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Bearer WRITER_API_KEY authentication; chat completions (/v1/chat), text completions (/v1/completions), Knowledge Graph, and Tools API (/v1/tools/pdf-parser)."
+    }
+  ],
+  "sources": [
+    "source:writer/docs-models",
+    "source:writer/docs-pricing",
+    "source:writer/docs-rate-limits",
+    "source:writer/docs-external-models"
+  ],
+  "notes": "First-party hosted inference and developer tools service at api.writer.com/v1. Default rate limits are 400 RPM and 25,000 TPM (custom enterprise limits available via Sales). Third-party WRITER-managed models are restricted to WRITER Agent UI and not served via WRITER REST API; Enterprise BYOM (AWS Bedrock / OpenRouter) carries a 10% pass-through platform fee."
+}

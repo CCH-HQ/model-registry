@@ -1,0 +1,196 @@
+{
+  "changeId": "chg-reka-reka-flash-3-0001",
+  "subject": "model:reka/reka-flash-3",
+  "subjectPath": "models/reka/reka-flash-3/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:00:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Reka Flash 3 (reka).",
+  "sources": [
+    "source:reka/hf-reka-flash-3",
+    "source:reka/dev-models",
+    "source:reka/dev-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/RekaAI/reka-flash-3",
+        "modelCardUrl": "https://huggingface.co/RekaAI/reka-flash-3",
+        "parameters": {
+          "total": {
+            "raw": "21B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Reka Flash 3 是 Reka AI 以 Apache-2.0 许可发布的 21B 参数开源通用推理语言模型，承接早期 Reka Flash 2 路线并同时托管于 Reka Chat API 与 Hugging Face。模型在托管接口提供 65,536 tokens 上下文与输出上限，支持通过推理标签按需控制思考深度、结构化输出、对数概率与流式生成。相比前代非推理版本，Reka Flash 3 针对通用对话、代码生成与预算受限的私有部署显著强化了逻辑推理能力。",
+        "en": "Reka Flash 3 is Reka AI's 21B-parameter Apache-2.0 open-weight general reasoning model succeeding earlier Reka Flash generations, offered both via the hosted Reka Chat API and on Hugging Face. On Reka's API it provides a 65,536-token context and output window with structured outputs, logprobs, streaming, and controllable reasoning budget tags. Compared with prior non-reasoning Flash iterations, Reka Flash 3 strengthens analytical problem solving, coding, and instruction following within a single-node deployable parameter footprint."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:1bd547989cab4a778ad8d41d95e32ed81c7c2679d6c297a7af19b737d4a58254",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:1bd547989cab4a778ad8d41d95e32ed81c7c2679d6c297a7af19b737d4a58254",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://developer.reka.ai/models"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:reka/reka-flash"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": true,
+        "structured_outputs": true,
+        "logprobs": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 65536,
+        "maxOutputTokens": 65536
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Reka Flash 3"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "compact",
+        "reasoning",
+        "open_weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:reka/reka"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-03-11",
+        "dateStatus": "confirmed",
+        "source": "source:reka/hf-reka-flash-3",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:reka/hf-reka-flash-3",
+        "source:reka/dev-models",
+        "source:reka/dev-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "reasoning",
+        "open-weights",
+        "apache-2.0",
+        "21b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text_generation",
+        "chat",
+        "reasoning",
+        "coding"
+      ]
+    }
+  ]
+}

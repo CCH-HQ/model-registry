@@ -1,0 +1,174 @@
+{
+  "changeId": "chg-ai21-jamba-2-3b-0001",
+  "subject": "model:ai21/jamba-2-3b",
+  "subjectPath": "models/ai21/jamba-2-3b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:00:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of AI21 Jamba2 3B (ai21).",
+  "sources": [
+    "source:ai21/hf-jamba2-3b",
+    "source:ai21/docs-jamba-models",
+    "source:ai21/docs-platforms"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "hybrid_ssm_transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/ai21labs/AI21-Jamba2-3B",
+        "modelCardUrl": "https://huggingface.co/ai21labs/AI21-Jamba2-3B",
+        "parameters": {
+          "total": {
+            "raw": "3B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "AI21 Jamba2 3B 是 AI21 Labs 面向端侧与本地私有部署推出的 3B 参数 Apache-2.0 开源混合架构语言模型，承接 Jamba 3B 小参数路线并专供自托管部署（不提供 AI21 Studio 托管端点）。模型在 3B 紧凑体量内保留 256K 长上下文与 SSM-Transformer 低内存缓存特性，可运行于智能手机、Mac 与个人电脑设备。相比早期紧凑模型，它在端侧保持企业级指令遵循、文档依据问答与多语言理解能力。",
+        "en": "AI21 Jamba2 3B is AI21 Labs' 3B-parameter Apache-2.0 open-weight hybrid SSM-Transformer model built for consumer and on-device self-deployment, following the compact Jamba 3B lineage without a hosted AI21 Studio API endpoint. Retaining a 256K context window and low-memory state-space caching within a 3B footprint, it runs locally on smartphones, Macs, and PCs. Relative to earlier small models, Jamba2 3B emphasizes grounded retrieval accuracy, enterprise instruction following, and local privacy for edge deployments."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:3e1af24c7a2da32e023782cd4a9e1045a7c17e000b2a8b0a818d5d9a4cd45666",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:3e1af24c7a2da32e023782cd4a9e1045a7c17e000b2a8b0a818d5d9a4cd45666",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.ai21.com/docs/jamba-foundation-models"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ai21/jamba"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 256000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "AI21 Jamba2 3B"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "compact",
+        "on_device",
+        "open_weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ai21/ai21"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-06",
+        "dateStatus": "confirmed",
+        "source": "source:ai21/hf-jamba2-3b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ai21/hf-jamba2-3b",
+        "source:ai21/docs-jamba-models",
+        "source:ai21/docs-platforms"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "hybrid-ssm",
+        "compact",
+        "on-device",
+        "open-weights",
+        "apache-2.0"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text_generation",
+        "chat",
+        "rag"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "changeId": "chg-ai21-jamba-2-mini-0001",
+  "subject": "model:ai21/jamba-2-mini",
+  "subjectPath": "models/ai21/jamba-2-mini/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:00:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of AI21 Jamba2 Mini (ai21).",
+  "sources": [
+    "source:ai21/hf-jamba2-mini",
+    "source:ai21/docs-jamba-models",
+    "source:ai21/docs-chat-api"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "hybrid_ssm_transformer_moe",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/ai21labs/AI21-Jamba2-Mini",
+        "modelCardUrl": "https://huggingface.co/ai21labs/AI21-Jamba2-Mini",
+        "parameters": {
+          "total": {
+            "raw": "52B"
+          },
+          "activePerToken": {
+            "raw": "12B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "AI21 Jamba2 Mini 是 AI21 Labs 发布的第二代轻量企业级混合 SSM-Transformer 语言模型，承接 Jamba Mini 1.7 并同时以 Apache-2.0 协议开放权重与接入 AI21 Studio API。模型总参数 52B、每 token 激活 12B，支持 256K 上下文、4,096 tokens 单次输出与 9 种官方语言，提供函数调用、结构化 JSON 输出与原生文档上下文参数。相比 1.7 代，Jamba2 Mini 强化了企业知识问答的事实依据与低延迟推理效率。",
+        "en": "AI21 Jamba2 Mini is AI21 Labs' second-generation compact enterprise hybrid SSM-Transformer model succeeding Jamba Mini 1.7, published under Apache-2.0 open weights and served via AI21 Studio API. Using 52B total parameters with 12B active per token, it supports a 256K context window, 4,096-token output ceiling, nine official languages, tool calling, JSON mode, and grounded document inputs. Compared with Jamba Mini 1.7, Jamba2 Mini strengthens factual enterprise question answering and long-context memory efficiency for production deployments."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:3a0e9636fa88fd4a241458f7531643b4bc0fe848c89428d4f1a36f8e163b0cf2",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:3a0e9636fa88fd4a241458f7531643b4bc0fe848c89428d4f1a36f8e163b0cf2",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.ai21.com/docs/jamba-foundation-models"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ai21/jamba"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": true,
+        "tool_calling": true,
+        "json_mode": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 256000,
+        "maxOutputTokens": 4096
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "AI21 Jamba2 Mini"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Hugging Face weights published 2026-01-06; AI21 Studio exposes canonical aliases jamba-mini, jamba-mini-2, and jamba-mini-2-2026-01."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "enterprise",
+        "long_context",
+        "open_weights",
+        "efficient"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ai21/ai21"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-06",
+        "dateStatus": "confirmed",
+        "source": "source:ai21/hf-jamba2-mini",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ai21/hf-jamba2-mini",
+        "source:ai21/docs-jamba-models",
+        "source:ai21/docs-chat-api"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "hybrid-ssm",
+        "moe",
+        "open-weights",
+        "apache-2.0",
+        "enterprise"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text_generation",
+        "chat",
+        "tool_use",
+        "rag"
+      ]
+    }
+  ]
+}

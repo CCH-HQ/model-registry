@@ -1,0 +1,91 @@
+{
+  "name": "Jamba v0.1",
+  "family": "family:ai21/jamba",
+  "publisher": "org:ai21/ai21",
+  "tasks": [
+    "text_generation"
+  ],
+  "positioning": [
+    "foundation_base",
+    "open_weights",
+    "long_context"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-03-28",
+    "dateStatus": "confirmed",
+    "source": "source:ai21/hf-jamba-v0.1",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "hybrid_ssm_transformer_moe",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/ai21labs/Jamba-v0.1",
+    "modelCardUrl": "https://huggingface.co/ai21labs/Jamba-v0.1",
+    "parameters": {
+      "total": {
+        "raw": "52B"
+      },
+      "activePerToken": {
+        "raw": "12B"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 256000
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "Jamba v0.1 是 AI21 Labs 在 Apache-2.0 协议下开源的初代混合 Mamba 与 Transformer 架构预训练基座模型，作为整个 Jamba 模型家族的起点而无前代同线版本。模型采用稀疏 MoE 混合层设计，总参数 52B、每 token 激活 12B，支持 256K 上下文窗口并大幅缩减长序列 KV 缓存占用。作为未经指令微调的开放基座，Jamba v0.1 主要服务于架构研究、长上下文预训练验证及社区自定义微调。",
+    "en": "Jamba v0.1 is AI21 Labs' inaugural open-weight pretrained base model released under Apache-2.0, founding the Jamba hybrid architecture family with no prior predecessor. Interleaving Mamba state-space layers, Transformer attention, and sparse Mixture-of-Experts routing, it totals 52B parameters with 12B active per token and supports a 256K context window with substantially reduced KV-cache memory overhead. Distributed as a non-instruction-tuned foundation checkpoint, Jamba v0.1 serves architecture research, long-sequence evaluation, and custom downstream fine-tuning."
+  },
+  "docsUrl": "https://huggingface.co/ai21labs/Jamba-v0.1",
+  "tags": [
+    "hybrid-ssm",
+    "moe",
+    "base-model",
+    "open-weights",
+    "apache-2.0"
+  ],
+  "sources": [
+    "source:ai21/hf-jamba-v0.1"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:83abe10b9a14eb2f9135911c7ea1706d3f508dd64a061a9141ef3ba998e44636",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:83abe10b9a14eb2f9135911c7ea1706d3f508dd64a061a9141ef3ba998e44636",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

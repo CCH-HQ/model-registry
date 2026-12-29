@@ -1,0 +1,189 @@
+{
+  "changeId": "chg-ai21-jamba-1-5-large-0001",
+  "subject": "model:ai21/jamba-1.5-large",
+  "subjectPath": "models/ai21/jamba-1.5-large/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:00:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of AI21 Jamba 1.5 Large (ai21).",
+  "sources": [
+    "source:ai21/hf-jamba-large-1.5",
+    "source:ai21/docs-jamba-models",
+    "source:ai21/docs-platforms"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "hybrid_ssm_transformer_moe",
+        "openWeights": true,
+        "license": "Jamba Open Model License",
+        "weightsUrl": "https://huggingface.co/ai21labs/AI21-Jamba-Large-1.5",
+        "modelCardUrl": "https://huggingface.co/ai21labs/AI21-Jamba-Large-1.5",
+        "parameters": {
+          "total": {
+            "raw": "398B"
+          },
+          "activePerToken": {
+            "raw": "94B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "AI21 Jamba 1.5 Large 是 AI21 Labs 基于 Jamba v0.1 架构扩展而来的首款大参数指令微调混合 SSM-Transformer 模型，在 Jamba Open Model License 下开源并曾登陆多家云平台，其 AI21 Studio 快照于 2025 年 5 月 6 日弃用。模型总参数 398B、激活 94B，支持 256K 长上下文、9 种语言、函数调用、引用文档参数与结构化 JSON 输出。相比基础版 v0.1，1.5 Large 确立了大规模 MoE 混合架构在企业长文档分析与多语言生成中的应用范式。",
+        "en": "AI21 Jamba 1.5 Large is AI21 Labs' first large-scale instruction-tuned hybrid SSM-Transformer model building on the Jamba v0.1 architecture, published under the Jamba Open Model License and deprecated on AI21 Studio API on May 6, 2025. Scaling to 398B total parameters with 94B active per token, it introduced a 256K context window, nine-language coverage, tool calling, grounded document inputs, and JSON mode. Relative to base Jamba v0.1, 1.5 Large brought instruction following and enterprise long-document analytics to production scale."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:6c5bad816caa09ece4e4ab81c71357adc8b1bd909492714378cb63114afd5be6",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:6c5bad816caa09ece4e4ab81c71357adc8b1bd909492714378cb63114afd5be6",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.ai21.com/docs/jamba-foundation-models"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ai21/jamba"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": true,
+        "tool_calling": true,
+        "json_mode": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 256000,
+        "maxOutputTokens": 4096
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "AI21 Jamba 1.5 Large"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "enterprise",
+        "long_context",
+        "open_weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ai21/ai21"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-08-19",
+        "dateStatus": "confirmed",
+        "source": "source:ai21/hf-jamba-large-1.5",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ai21/hf-jamba-large-1.5",
+        "source:ai21/docs-jamba-models",
+        "source:ai21/docs-platforms"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "hybrid-ssm",
+        "moe",
+        "open-weights",
+        "deprecated-api"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text_generation",
+        "chat",
+        "tool_use",
+        "rag"
+      ]
+    }
+  ]
+}

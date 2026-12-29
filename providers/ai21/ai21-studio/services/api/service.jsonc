@@ -1,0 +1,36 @@
+{
+  "name": "AI21 Studio Chat API",
+  "provider": "provider:ai21/ai21-studio",
+  "seller": "org:ai21/ai21",
+  "operator": "org:ai21/ai21",
+  "billingEntity": "org:ai21/ai21",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-compatible"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.ai21.com/studio/v1/chat/completions",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Bearer AI21_API_KEY authentication; max_tokens capped at 4096 for Jamba models; supports tools, documents grounding parameter, and JSON mode. Enterprise Batch API requires sales onboarding."
+    }
+  ],
+  "sources": [
+    "source:ai21/docs-jamba-models",
+    "source:ai21/docs-chat-api",
+    "source:ai21/docs-usage-cost",
+    "source:ai21/docs-batch",
+    "source:ai21/docs-rate-limits"
+  ],
+  "notes": "First-party hosted inference service at api.ai21.com/studio/v1/chat/completions. AI21 docs (docs.ai21.com/docs/usage-cost) note a $10 three-month trial credit and defer numeric token rates to www.ai21.com/pricing, which returns HTTP 403 WAF blocks to automated retrieval; therefore hosted bindings are honestly recorded as pricingStatus: 'unpriced' with zero fabricated offers."
+}

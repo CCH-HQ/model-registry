@@ -1,0 +1,34 @@
+{
+  "name": "Mixedbread Store Indexing",
+  "owner": "org:mixedbread/mixedbread",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Mixedbread Store Indexing 负责将上传至托管知识库的文本与多模态文档切分并构建语义索引，提供快速索引（Fast）与高质量深度解析（High Quality）两种托管处理挡位。",
+    "en": "Mixedbread Store Indexing parses and indexes text and multimodal files uploaded to managed Stores, offering Fast and High Quality ingestion pipelines billed per million content tokens."
+  },
+  "meter": "per_m_tokens",
+  "applicableServices": [
+    "service:mixedbread/mixedbread-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:mixedbread/pricing",
+      "coverage": "complete",
+      "unit": "per_m_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.25"
+      },
+      "rateTables": {
+        "by_tier_per_1m_content_tokens": {
+          "fast": "0.25",
+          "high_quality": "0.5"
+        }
+      },
+      "notes": "Published on www.mixedbread.com/pricing: Fast indexing $0.25 per 1M content tokens; High Quality indexing $0.50 per 1M content tokens."
+    }
+  },
+  "sources": [
+    "source:mixedbread/pricing"
+  ]
+}

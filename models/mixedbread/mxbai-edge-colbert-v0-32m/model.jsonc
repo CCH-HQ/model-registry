@@ -1,0 +1,91 @@
+{
+  "name": "mxbai-edge-colbert-v0-32m",
+  "family": "family:mixedbread/mxbai-embed",
+  "publisher": "org:mixedbread/mixedbread",
+  "tasks": [
+    "embedding",
+    "reranking",
+    "rag"
+  ],
+  "positioning": [
+    "open_weights",
+    "late_interaction",
+    "on_device"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-10-13",
+    "dateStatus": "confirmed",
+    "source": "source:mixedbread/hf-edge-colbert-32m",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "encoder",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/mixedbread-ai/mxbai-edge-colbert-v0-32m",
+    "modelCardUrl": "https://huggingface.co/mixedbread-ai/mxbai-edge-colbert-v0-32m",
+    "parameters": {
+      "total": {
+        "raw": "32M"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 7999
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "mxbai-edge-colbert-v0-32m 是 Mixedbread 在 Apache-2.0 协议下开源的 32M 参数端侧后期交互多向量模型，承接 mxbai-colbert-large-v1 技术路线并面向离线与边缘设备纯开源发布。模型采用 ModernBERT 架构，在极小参数体量内将上下文上限扩展至约 8K tokens（7,999），并与更轻量的 17M 变体并行提供，专为本地文件检索、端侧精排及低内存多向量索引打造。",
+    "en": "mxbai-edge-colbert-v0-32m is Mixedbread's 32M-parameter Apache-2.0 open-weight edge ColBERT late-interaction model evolving the mxbai-colbert-large-v1 lineage for local and on-device self-deployment without a hosted API endpoint. Built on the ModernBERT encoder architecture with an expanded 7,999-token context window alongside its smaller 17M sibling, it generates compact token-level multi-vector representations scored via MaxSim matching. Compared with the 335M BERT-based v1 model, it shrinks parameter count sharply while supporting much longer documents on consumer CPUs."
+  },
+  "docsUrl": "https://huggingface.co/mixedbread-ai/mxbai-edge-colbert-v0-32m",
+  "tags": [
+    "colbert",
+    "on-device",
+    "modernbert",
+    "open-weights",
+    "apache-2.0"
+  ],
+  "sources": [
+    "source:mixedbread/docs-lifecycle",
+    "source:mixedbread/hf-edge-colbert-32m"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:7c8b967752da6809108a769b68bedac1edc948452ffb63e54a820411e2465930",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:7c8b967752da6809108a769b68bedac1edc948452ffb63e54a820411e2465930",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "changeId": "chg-writer-palmyra-mini-0001",
+  "subject": "model:writer/palmyra-mini",
+  "subjectPath": "models/writer/palmyra-mini/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:00:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Palmyra Mini (writer).",
+  "sources": [
+    "source:writer/eng-palmyra-mini",
+    "source:writer/hf-palmyra-mini"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/Writer/palmyra-mini",
+        "modelCardUrl": "https://huggingface.co/Writer/palmyra-mini",
+        "parameters": {
+          "total": {
+            "raw": "1.7B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Palmyra Mini 是 WRITER 在 Apache-2.0 协议下开放权重的 1.7B 参数紧凑型语言模型，为 Palmyra 开源小参数系列的首批基础成员且无直接前代开源版本。模型基于 Qwen2.5-1.5B 架构微调，提供 131,072 tokens 上下文窗口，面向英文数学推理、代码编写与本地边缘部署场景。它在极小参数体量下兼顾长上下文指令遵循与轻量化运行需求，适合资源受限设备、离线实验与二次微调。",
+        "en": "Palmyra Mini is WRITER's 1.7B-parameter open-weight compact language model released under Apache-2.0 as the inaugural base member of the open-source Palmyra Mini trio with no prior open-weight predecessor. Fine-tuned from Qwen2.5-1.5B with a 131,072-token context window, it targets English mathematical problem solving, coding tasks, and lightweight local execution. Its compact parameter footprint and permissive license make it well suited for edge inference, offline prototyping, local research evaluation, and domain-specific post-training on constrained hardware."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:5fba89754a46e7ee2bc77b07fd3b86a44e1fd2e4873b0fb3f289237145c4d2df",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:5fba89754a46e7ee2bc77b07fd3b86a44e1fd2e4873b0fb3f289237145c4d2df",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/Writer/palmyra-mini"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:writer/palmyra"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 131072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Palmyra Mini"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Fine-tuned from Qwen/Qwen2.5-1.5B; open-weight release on Hugging Face without a hosted Writer API call ID."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "compact",
+        "open_weights",
+        "math_coding"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:writer/writer"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-09-19",
+        "dateStatus": "confirmed",
+        "source": "source:writer/eng-palmyra-mini",
+        "sourceKind": "official_blog",
+        "earlierSignals": [
+          {
+            "date": "2025-09-05",
+            "source": "source:writer/hf-palmyra-mini",
+            "sourceKind": "model_card",
+            "note": "Initial Hugging Face weights repository published on 2025-09-05 ahead of the 2025-09-19 engineering blog announcement."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:writer/eng-palmyra-mini",
+        "source:writer/hf-palmyra-mini"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "open-weights",
+        "compact",
+        "apache-2.0"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text_generation",
+        "chat",
+        "reasoning"
+      ]
+    }
+  ]
+}

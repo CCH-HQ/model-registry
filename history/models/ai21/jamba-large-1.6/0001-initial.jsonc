@@ -1,0 +1,185 @@
+{
+  "changeId": "chg-ai21-jamba-large-1-6-0001",
+  "subject": "model:ai21/jamba-large-1.6",
+  "subjectPath": "models/ai21/jamba-large-1.6/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:00:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of AI21 Jamba Large 1.6 (ai21).",
+  "sources": [
+    "source:ai21/docs-changelog",
+    "source:ai21/docs-jamba-models",
+    "source:ai21/docs-platforms"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "hybrid_ssm_transformer_moe",
+        "openWeights": true,
+        "license": "Jamba Open Model License",
+        "parameters": {
+          "total": {
+            "raw": "398B"
+          },
+          "activePerToken": {
+            "raw": "94B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "AI21 Jamba Large 1.6 是 AI21 Labs 推出的 1.6 代大参数混合 SSM-Transformer 企业语言模型，承接 Jamba 1.5 Large 并在 2025 年 8 月 3 日在 AI21 Studio API 弃用。模型总参数 398B、激活 94B，支持 256K 上下文窗口、4,096 tokens 输出上限、函数调用、JSON 模式与 9 种语言，曾上架云端自托管生态。相比 1.5 版本，1.6 重点优化了企业长文档理解与指令遵循质量，随后由 Jamba Large 1.7 接替。",
+        "en": "AI21 Jamba Large 1.6 is AI21 Labs' generation-1.6 large enterprise hybrid SSM-Transformer model succeeding Jamba 1.5 Large, with its AI21 Studio API snapshot (jamba-large-1.6-2025-03) deprecated on August 3, 2025. Built with 398B total parameters and 94B active per token, it provides a 256K context window, 4,096-token output limit, tool calling, JSON mode, and nine official languages. Compared with Jamba 1.5 Large, version 1.6 improved enterprise long-context grounding and instruction adherence prior to Jamba Large 1.7."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:02f5eaee89b5bc9f1eb18b225bf8a6e3f82ce2389387036a17fa5e2cf0804bde",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:02f5eaee89b5bc9f1eb18b225bf8a6e3f82ce2389387036a17fa5e2cf0804bde",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.ai21.com/docs/jamba-foundation-models"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ai21/jamba"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": true,
+        "tool_calling": true,
+        "json_mode": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 256000,
+        "maxOutputTokens": 4096
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "AI21 Jamba Large 1.6"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "enterprise",
+        "long_context"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ai21/ai21"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-03-06",
+        "dateStatus": "confirmed",
+        "source": "source:ai21/docs-changelog",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ai21/docs-changelog",
+        "source:ai21/docs-jamba-models",
+        "source:ai21/docs-platforms"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "hybrid-ssm",
+        "moe",
+        "deprecated-api"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text_generation",
+        "chat",
+        "tool_use",
+        "rag"
+      ]
+    }
+  ]
+}

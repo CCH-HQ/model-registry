@@ -1,0 +1,172 @@
+{
+  "changeId": "chg-mixedbread-mxbai-edge-colbert-v0-32m-0001",
+  "subject": "model:mixedbread/mxbai-edge-colbert-v0-32m",
+  "subjectPath": "models/mixedbread/mxbai-edge-colbert-v0-32m/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:00:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of mxbai-edge-colbert-v0-32m (mixedbread).",
+  "sources": [
+    "source:mixedbread/docs-lifecycle",
+    "source:mixedbread/hf-edge-colbert-32m"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/mixedbread-ai/mxbai-edge-colbert-v0-32m",
+        "modelCardUrl": "https://huggingface.co/mixedbread-ai/mxbai-edge-colbert-v0-32m",
+        "parameters": {
+          "total": {
+            "raw": "32M"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "mxbai-edge-colbert-v0-32m 是 Mixedbread 在 Apache-2.0 协议下开源的 32M 参数端侧后期交互多向量模型，承接 mxbai-colbert-large-v1 技术路线并面向离线与边缘设备纯开源发布。模型采用 ModernBERT 架构，在极小参数体量内将上下文上限扩展至约 8K tokens（7,999），并与更轻量的 17M 变体并行提供，专为本地文件检索、端侧精排及低内存多向量索引打造。",
+        "en": "mxbai-edge-colbert-v0-32m is Mixedbread's 32M-parameter Apache-2.0 open-weight edge ColBERT late-interaction model evolving the mxbai-colbert-large-v1 lineage for local and on-device self-deployment without a hosted API endpoint. Built on the ModernBERT encoder architecture with an expanded 7,999-token context window alongside its smaller 17M sibling, it generates compact token-level multi-vector representations scored via MaxSim matching. Compared with the 335M BERT-based v1 model, it shrinks parameter count sharply while supporting much longer documents on consumer CPUs."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:7c8b967752da6809108a769b68bedac1edc948452ffb63e54a820411e2465930",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:7c8b967752da6809108a769b68bedac1edc948452ffb63e54a820411e2465930",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/mixedbread-ai/mxbai-edge-colbert-v0-32m"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:mixedbread/mxbai-embed"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 7999
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "mxbai-edge-colbert-v0-32m"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open_weights",
+        "late_interaction",
+        "on_device"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:mixedbread/mixedbread"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-10-13",
+        "dateStatus": "confirmed",
+        "source": "source:mixedbread/hf-edge-colbert-32m",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:mixedbread/docs-lifecycle",
+        "source:mixedbread/hf-edge-colbert-32m"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "colbert",
+        "on-device",
+        "modernbert",
+        "open-weights",
+        "apache-2.0"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "reranking",
+        "rag"
+      ]
+    }
+  ]
+}

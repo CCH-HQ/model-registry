@@ -1,0 +1,89 @@
+{
+  "name": "mxbai-colbert-large-v1",
+  "family": "family:mixedbread/mxbai-embed",
+  "publisher": "org:mixedbread/mixedbread",
+  "tasks": [
+    "embedding",
+    "reranking",
+    "rag"
+  ],
+  "positioning": [
+    "open_weights",
+    "late_interaction"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-03-18",
+    "dateStatus": "confirmed",
+    "source": "source:mixedbread/hf-colbert-large-v1",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "encoder",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/mixedbread-ai/mxbai-colbert-large-v1",
+    "modelCardUrl": "https://huggingface.co/mixedbread-ai/mxbai-colbert-large-v1",
+    "parameters": {
+      "total": {
+        "raw": "335M"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 512
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "mxbai-colbert-large-v1 是 Mixedbread 在 Apache-2.0 许可下发布的初代大型后期交互（ColBERT）多向量检索模型，与 mxbai-embed-large-v1 同期推出并作为纯开源权重维护。模型约 335M 参数、支持 512 tokens 序列，为每个 token 生成细粒度向量并通过 MaxSim 匹配计算相关性，适用于兼顾召回率与词级精确匹配的自建多向量搜索引擎。",
+    "en": "mxbai-colbert-large-v1 is Mixedbread's inaugural large Apache-2.0 open-weight ColBERT late-interaction retrieval model, released alongside mxbai-embed-large-v1 as Mixedbread's first multi-vector encoder and maintained strictly as self-hosted open weights without an active hosted API endpoint. Using a 335M-parameter BERT encoder with a 512-token context window, it outputs token-level multi-vector representations scored through MaxSim matching, enabling strong lexical precision alongside semantic recall for self-managed hybrid search indices, custom vector engines, and fine-grained passage reranking pipelines."
+  },
+  "docsUrl": "https://huggingface.co/mixedbread-ai/mxbai-colbert-large-v1",
+  "tags": [
+    "colbert",
+    "multi-vector",
+    "open-weights",
+    "apache-2.0"
+  ],
+  "sources": [
+    "source:mixedbread/docs-lifecycle",
+    "source:mixedbread/hf-colbert-large-v1"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:a1aca44299627f86aade0c575e0ab0e513b4a18c34dbb888c6bcf09cfee7bf40",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:a1aca44299627f86aade0c575e0ab0e513b4a18c34dbb888c6bcf09cfee7bf40",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

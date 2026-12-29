@@ -1,0 +1,91 @@
+{
+  "name": "mxbai-edge-colbert-v0-17m",
+  "family": "family:mixedbread/mxbai-embed",
+  "publisher": "org:mixedbread/mixedbread",
+  "tasks": [
+    "embedding",
+    "reranking",
+    "rag"
+  ],
+  "positioning": [
+    "open_weights",
+    "late_interaction",
+    "on_device"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-10-13",
+    "dateStatus": "confirmed",
+    "source": "source:mixedbread/hf-edge-colbert-17m",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "encoder",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/mixedbread-ai/mxbai-edge-colbert-v0-17m",
+    "modelCardUrl": "https://huggingface.co/mixedbread-ai/mxbai-edge-colbert-v0-17m",
+    "parameters": {
+      "total": {
+        "raw": "17M"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 7999
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "mxbai-edge-colbert-v0-17m 是 Mixedbread 以 Apache-2.0 许可发布的 17M 参数超紧凑端侧 ColBERT 多向量模型，与 32M 版本同期推出且定位为极限低资源设备自托管选择。模型基于 ModernBERT 编码器并支持约 8K（7,999）tokens 长序列，通过后期交互 MaxSim 评分在极小内存与算力占用下实现细粒度局部文本搜索，适合移动端、嵌入式设备及浏览器内本地检索应用。",
+    "en": "mxbai-edge-colbert-v0-17m is Mixedbread's 17M-parameter ultra-compact Apache-2.0 open-weight edge ColBERT model released alongside the 32M variant as a self-hosted open-weight-only checkpoint for severely resource-constrained hardware. Powered by a ModernBERT encoder supporting input sequences up to 7,999 tokens, it performs token-level MaxSim late-interaction matching within minimal RAM and CPU footprints. Compared with the 32M variant and earlier 335M ColBERT v1, it targets mobile, embedded, and in-browser local search where memory is strictly bounded."
+  },
+  "docsUrl": "https://huggingface.co/mixedbread-ai/mxbai-edge-colbert-v0-17m",
+  "tags": [
+    "colbert",
+    "on-device",
+    "modernbert",
+    "open-weights",
+    "apache-2.0"
+  ],
+  "sources": [
+    "source:mixedbread/docs-lifecycle",
+    "source:mixedbread/hf-edge-colbert-17m"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:b66c35d5a15ce9f1e5049e99d87293adff816f4c25208412db3d3fb8d335947b",
+      "reviewedAt": "2026-12-29"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:b66c35d5a15ce9f1e5049e99d87293adff816f4c25208412db3d3fb8d335947b",
+      "reviewedAt": "2026-12-29"
+    }
+  }
+}

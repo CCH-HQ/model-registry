@@ -1,0 +1,37 @@
+{
+  "name": "Mixedbread API v1",
+  "provider": "provider:mixedbread/mixedbread-api",
+  "seller": "org:mixedbread/mixedbread",
+  "operator": "org:mixedbread/mixedbread",
+  "billingEntity": "org:mixedbread/mixedbread",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-responses",
+    "openai-compatible"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.mixedbread.com/v1",
+      "protocol": "openai-responses",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Bearer MXBAI_API_KEY authentication; hosts OpenAI-compatible /v1/responses and /v1/chat/completions (Toast 1 on Scale/Enterprise), Stores indexing & search, and legacy direct embed/rerank endpoints."
+    }
+  ],
+  "sources": [
+    "source:mixedbread/pricing",
+    "source:mixedbread/docs-lifecycle",
+    "source:mixedbread/docs-billing",
+    "source:mixedbread/docs-limits",
+    "source:mixedbread/docs-legacy"
+  ],
+  "notes": "First-party managed retrieval and agent inference service at api.mixedbread.com/v1. Starter (Free) includes $5 one-time credits, 3 stores, 100 QPM; Scale ($20/mo included as $20 credits + PAYG) raises limits to 10,000 stores / 2,400 QPM and unlocks Toast 1; Enterprise adds custom volume, BYOB/BYOC, and PrivateLink."
+}

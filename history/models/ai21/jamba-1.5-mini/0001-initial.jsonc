@@ -1,0 +1,189 @@
+{
+  "changeId": "chg-ai21-jamba-1-5-mini-0001",
+  "subject": "model:ai21/jamba-1.5-mini",
+  "subjectPath": "models/ai21/jamba-1.5-mini/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T06:00:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of AI21 Jamba 1.5 Mini (ai21).",
+  "sources": [
+    "source:ai21/hf-jamba-mini-1.5",
+    "source:ai21/docs-jamba-models",
+    "source:ai21/docs-platforms"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "hybrid_ssm_transformer_moe",
+        "openWeights": true,
+        "license": "Jamba Open Model License",
+        "weightsUrl": "https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.5",
+        "modelCardUrl": "https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.5",
+        "parameters": {
+          "total": {
+            "raw": "52B"
+          },
+          "activePerToken": {
+            "raw": "12B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "AI21 Jamba 1.5 Mini 是 AI21 Labs 面向高效企业长上下文应用发布的轻量级指令微调混合 SSM-Transformer 模型，承接基础版 Jamba v0.1 并以 Jamba Open Model License 开放权重，其 AI21 Studio 快照于 2025 年 5 月 6 日弃用。模型总参数 52B、激活 12B，支持 256K 上下文、9 种语言、函数调用与 JSON 输出，并兼顾单卡高效推理。相较基座模型 v0.1，1.5 Mini 完整加入指令遵循、工具使用与文档依据生成能力。",
+        "en": "AI21 Jamba 1.5 Mini is AI21 Labs' compact instruction-tuned hybrid SSM-Transformer model succeeding base Jamba v0.1, released under the Jamba Open Model License while its AI21 Studio snapshot was deprecated on May 6, 2025. Using 52B total parameters and 12B active per token, it delivers a 256K context window, nine official languages, tool calling, JSON mode, and grounded document support for efficient enterprise inference. Relative to base Jamba v0.1, 1.5 Mini added instruction tuning and structured workflow capabilities."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:10f0676bf1565c80c2b37342e02c774d7205034633d9a26eced4bfd8a409e8ec",
+          "reviewedAt": "2026-12-29"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:10f0676bf1565c80c2b37342e02c774d7205034633d9a26eced4bfd8a409e8ec",
+          "reviewedAt": "2026-12-29"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.ai21.com/docs/jamba-foundation-models"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ai21/jamba"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": true,
+        "tool_calling": true,
+        "json_mode": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 256000,
+        "maxOutputTokens": 4096
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "AI21 Jamba 1.5 Mini"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "enterprise",
+        "long_context",
+        "open_weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ai21/ai21"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-08-19",
+        "dateStatus": "confirmed",
+        "source": "source:ai21/hf-jamba-mini-1.5",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ai21/hf-jamba-mini-1.5",
+        "source:ai21/docs-jamba-models",
+        "source:ai21/docs-platforms"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "hybrid-ssm",
+        "moe",
+        "open-weights",
+        "deprecated-api"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text_generation",
+        "chat",
+        "tool_use",
+        "rag"
+      ]
+    }
+  ]
+}

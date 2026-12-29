@@ -1,0 +1,38 @@
+{
+  "name": "Mixedbread Managed Store Search",
+  "owner": "org:mixedbread/mixedbread",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Mixedbread Managed Store Search 为托管知识库提供词法匹配（Grep）、多模态语义检索与可选重排加精服务，并面向 Toast 1 检索智能体调用提供优惠检索挡位。",
+    "en": "Mixedbread Managed Store Search provides lexical Grep queries, multimodal semantic search, and optional reranking over managed Stores, with dedicated query rates when invoked by Toast 1."
+  },
+  "meter": "per_k_calls",
+  "applicableServices": [
+    "service:mixedbread/mixedbread-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:mixedbread/pricing",
+      "coverage": "complete",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "4"
+      },
+      "rateTables": {
+        "by_mode_per_1k_queries": {
+          "grep": "0.1",
+          "semantic_search": "4",
+          "rerank_addon": "3.5",
+          "toast_1_search": "1",
+          "toast_1_rerank_addon": "1.5"
+        }
+      },
+      "notes": "Published on www.mixedbread.com/pricing: Grep $0.10/1K queries, Semantic Search $4.00/1K queries (+$3.50/1K with rerank), Toast 1 Search $1.00/1K queries (+$1.50/1K with rerank)."
+    }
+  },
+  "sources": [
+    "source:mixedbread/pricing",
+    "source:mixedbread/docs-agent-models"
+  ]
+}
