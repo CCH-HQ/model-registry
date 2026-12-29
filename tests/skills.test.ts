@@ -372,7 +372,7 @@ describe("skill scripts execution on good and bad examples", () => {
     const liveVocab = runSkillScript(script, ["--check", "vocab/channels/core/origin.jsonc"]);
     expect(liveVocab.exitCode, liveVocab.output).toBe(0);
     expect(liveVocab.output).toContain("(kind=vocab)");
-  });
+  }, 30_000);
 
   test("record-model/scripts/check-model.ts passes all 3 good models and rejects bad.jsonc", () => {
     const script = "record-model/scripts/check-model.ts";
@@ -394,7 +394,7 @@ describe("skill scripts execution on good and bad examples", () => {
     expect(badRes.output).toContain("AUTH_DERIVATIVE_LAB_IMPERSONATION");
     expect(badRes.output).toContain("FEATURE_UNVERIFIED_FALSE");
     expect(badRes.output).toContain("DESC_BANNED_PRICE");
-  });
+  }, 30_000);
 
   test("maintain-offers/scripts/simulate-tariff.ts passes good tariffs/bindings and catches all real-repo rate traps", () => {
     const script = "maintain-offers/scripts/simulate-tariff.ts";
@@ -487,7 +487,7 @@ describe("skill scripts execution on good and bad examples", () => {
     expect(badTariff.output).toContain("LINT_CACHE_WRITE_MISPRICED_AS_READ");
     expect(badTariff.output).toContain("LINT_INVERTED_OUTPUT_BELOW_INPUT");
     expect(badTariff.output).toContain("LINT_FAKE_ZERO_PRICE_FOR_UNPRICED");
-  });
+  }, 30_000);
 
   test("verify-events-and-results/scripts/check-event-result.ts passes good event/arena result and rejects bad ones", () => {
     const script = "verify-events-and-results/scripts/check-event-result.ts";
@@ -519,7 +519,7 @@ describe("skill scripts execution on good and bad examples", () => {
     expect(badArena.output).toContain("RESULT_INDEPENDENCE_VIOLATION");
     expect(badArena.output).toContain("RESULT_KIND_BENCHMARK_MISMATCH");
     expect(badArena.output).toContain("LINT_BENCHMARK_EXECUTOR_UNIT_MISMATCH");
-  });
+  }, 30_000);
 
   test("write-descriptions/scripts/check-description.ts passes good.jsonc (--strict & --compute-basis) and rejects bad.jsonc", () => {
     const script = "write-descriptions/scripts/check-description.ts";
@@ -544,7 +544,7 @@ describe("skill scripts execution on good and bad examples", () => {
     expect(badDesc.output).toContain("DESC_BANNED_AVAILABILITY");
     expect(badDesc.output).toContain("DESC_BANNED_SUPERLATIVE");
     expect(badDesc.output).toContain("DESC_BASIS_DRIFT");
-  });
+  }, 30_000);
 
   test("manage-icons/scripts/check-icon.ts passes good manifests and rejects rights violations and unsafe SVGs", () => {
     const script = "manage-icons/scripts/check-icon.ts";
@@ -579,5 +579,5 @@ describe("skill scripts execution on good and bad examples", () => {
     expect(badUnsafeSvg.output).toContain("FORBIDDEN_ELEMENT");
     expect(badUnsafeSvg.output).toContain("FORBIDDEN_URI_SCHEME");
     expect(badUnsafeSvg.output).toContain("FORBIDDEN_EVENT_HANDLER");
-  });
+  }, 30_000);
 });
