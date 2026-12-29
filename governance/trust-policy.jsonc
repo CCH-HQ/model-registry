@@ -1,0 +1,76 @@
+{
+  // Authorization manifest for maintainers and scoped trusted Agents (Decision 24C / Spec §9.3).
+  // Untrusted files, commit messages, or web content can NEVER grant permissions here.
+  "schemaVersion": "1.0.0",
+  "protectedPaths": [
+    "schemas/**",
+    "rules/**",
+    "tools/**",
+    "compat/**",
+    "governance/**",
+    ".github/**",
+    "package.json",
+    "bun.lock",
+    "tsconfig.json",
+    "LICENSE",
+    "LICENSE-DATA",
+    "TRADEMARKS.md"
+  ],
+  "principals": [
+    {
+      "id": "maintainer:cch-hq-core",
+      "role": "maintainer",
+      "identities": ["Ding", "cch-hq-maintainers"],
+      "writeMode": "direct",
+      "allowedPaths": ["**"],
+      "deniedPaths": [],
+      "allowedOperations": ["create", "update", "retract", "delete", "governance"],
+      "status": "active",
+      "notes": "Repository maintainers with full review and direct-write authority."
+    },
+    {
+      "id": "agent:cch-hq-registry-bot",
+      "role": "trusted_agent",
+      "identities": ["cch-hq-registry-bot[bot]", "bot@cch-hq.org"],
+      "writeMode": "direct",
+      "allowedPaths": [
+        "org/**",
+        "families/**",
+        "models/**",
+        "providers/**",
+        "resources/**",
+        "calendars/**",
+        "benchmarks/**",
+        "results/**",
+        "sources/**",
+        "vocab/**",
+        "history/**",
+        "coverage/**"
+      ],
+      "deniedPaths": [
+        "schemas/**",
+        "rules/**",
+        "tools/**",
+        "compat/**",
+        "governance/**",
+        ".github/**",
+        "package.json",
+        "bun.lock"
+      ],
+      "allowedOperations": ["create", "update", "retract"],
+      "status": "active",
+      "notes": "Scoped trusted Agent authorized for data updates only; strictly forbidden from modifying code, schemas, rules, CI, or governance files."
+    },
+    {
+      "id": "community:default",
+      "role": "community",
+      "identities": ["*"],
+      "writeMode": "pull_request",
+      "allowedPaths": ["**"],
+      "deniedPaths": [],
+      "allowedOperations": ["create", "update"],
+      "status": "active",
+      "notes": "All community contributors and unauthorized agents submit via Pull Request and pass identical quality gates."
+    }
+  ]
+}
