@@ -1,0 +1,43 @@
+{
+  "id": "benchmark:meta/cruxeval",
+  "name": "CRUXEval",
+  "maintainer": "org:meta/meta",
+  "version": "1.0",
+  "task": "code_reasoning",
+  "subsets": [
+    {
+      "key": "input-prediction",
+      "name": "CRUXEval-I (Input Prediction)",
+      "sampleCount": 800
+    },
+    {
+      "key": "output-prediction",
+      "name": "CRUXEval-O (Output Prediction)",
+      "sampleCount": 800
+    }
+  ],
+  "metric": "pass@1 accuracy (%)",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "CRUXEval 是由 Meta AI 提出的代码推理、理解与执行模拟评测基准，包含八百道由 Code Llama 生成并通过程序验证筛选的短小 Python 函数。基准划分为输入预测（CRUXEval-I）和输出预测（CRUXEval-O）两项核心子任务：前者要求模型根据函数源码和目标输出反推合法输入，后者要求模型在无需外部解释器的情况下直接推演给定输入对应的执行结果，以 pass@1 准确率评估模型的代码心智执行能力。",
+    "en": "CRUXEval is a code reasoning, understanding, and execution benchmark created by Meta AI comprising 800 short Python functions paired with verified input-output examples. It evaluates models across two complementary splits: CRUXEval-I (input prediction), where models must synthesize a valid input producing a given output, and CRUXEval-O (output prediction), where models mentally trace code execution to predict the exact return value without running an interpreter, scored by pass@1 accuracy."
+  },
+  "sources": [
+    "source:benchmarks/cruxeval-paper",
+    "source:benchmarks/cruxeval-repo",
+    "source:benchmarks/cruxeval-site"
+  ],
+  "homepage": "https://crux-eval.github.io/",
+  "kind": "static_dataset",
+  "tags": [
+    "coding",
+    "reasoning",
+    "python",
+    "execution"
+  ]
+}

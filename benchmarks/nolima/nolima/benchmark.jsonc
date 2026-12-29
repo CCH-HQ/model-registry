@@ -1,0 +1,43 @@
+{
+  "id": "benchmark:nolima/nolima",
+  "name": "NoLiMa",
+  "maintainer": "org:nolima/nolima",
+  "version": "1.0",
+  "task": "long_context_retrieval",
+  "subsets": [
+    {
+      "key": "effective-length",
+      "name": "Overall Retention across Context Lengths"
+    },
+    {
+      "key": "32k",
+      "name": "32K Context Window"
+    },
+    {
+      "key": "128k",
+      "name": "128K Context Window"
+    }
+  ],
+  "metric": "latent retrieval accuracy (%)",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "NoLiMa（No Literal Matching）是面向大语言模型长上下文语义检索与潜在联想能力的压力评测基准。与传统直接包含关键词线索的大海捞针测试不同，NoLiMa 在提问与隐藏事实片段之间刻意消除字面词汇重合，要求模型依靠世界知识或一跳逻辑关联在长篇无关干扰文本中定位答案，并在 1K 至 128K 等多档上下文长度下追踪准确率衰减，揭示模型真正的有效上下文推理长度。",
+    "en": "NoLiMa (No Literal Matching) is a long-context evaluation benchmark designed to measure latent associative retrieval beyond lexical keyword matching. Unlike standard needle-in-a-haystack tests, NoLiMa constructs needle-question pairs with minimal literal overlap so models must rely on implicit semantic links or single-hop inference across long distractor books, tracking accuracy degradation across context lengths up to 32K and 128K tokens to identify effective context limits."
+  },
+  "sources": [
+    "source:benchmarks/nolima-paper",
+    "source:benchmarks/nolima-repo"
+  ],
+  "homepage": "https://github.com/adobe-research/NoLiMa",
+  "kind": "static_dataset",
+  "tags": [
+    "long-context",
+    "retrieval",
+    "reasoning"
+  ]
+}
