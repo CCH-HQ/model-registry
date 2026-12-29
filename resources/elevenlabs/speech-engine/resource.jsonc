@@ -1,0 +1,48 @@
+{
+  "name": "ElevenLabs Speech Engine",
+  "owner": "provider:elevenlabs/eleven-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "ElevenLabs Speech Engine 是 ElevenAPI 面向自托管或自带大语言模型（BYO LLM）语音智能体提供的托管实时语音管线服务。该服务通过 WebSocket 连接应用服务器，由 ElevenLabs 端侧统一负责实时语音识别、话轮切换检测、打断中止信号触发及流式语音合成播报，支持接入任意文本大语言模型流，单次会话最长可持续 2 小时（默认 600 秒），并按已连接音频时长分钟数独立计量。",
+    "en": "ElevenLabs Speech Engine is a managed real-time voice pipeline in ElevenAPI designed for voice agents that bring their own LLM. Connected to developer servers over WebSocket, it handles live speech-to-text capture, turn-taking detection, user-interruption cancellation signals, and streamed text-to-speech playback while delegating dialogue generation to any external text LLM stream. Conversations support up to 2 hours (7,200 seconds; default 600 seconds) and are metered independently per connected audio minute."
+  },
+  "meter": "connected_audio_minute",
+  "invocationModes": [
+    "websocket_session"
+  ],
+  "applicableModels": [
+    "model:elevenlabs/eleven-realtime-v1-mini",
+    "model:elevenlabs/eleven-realtime-v1-max"
+  ],
+  "applicableServices": [
+    "service:elevenlabs/eleven-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:elevenlabs/api-pricing",
+      "sources": [
+        "source:elevenlabs/docs-speech-engine"
+      ],
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_output": {
+          "price": "0.08",
+          "unit": "per_minute",
+          "meter": "connected_audio_minute",
+          "note": "Standard connected audio pipeline rate ($0.08/min across self-serve and Business plans; excludes external BYO LLM token costs)."
+        }
+      },
+      "rateTables": {
+        "burst_concurrency": {
+          "audio_output": "0.16"
+        }
+      },
+      "notes": "Billed at $0.08 per connected audio minute within workspace concurrency limits, or $0.16 per minute in burst mode above concurrency limits. External BYO LLM tokens are billed separately by the caller's chosen LLM provider; Eleven Realtime models combine this $0.08/min connected audio rate with Eleven Realtime token rates."
+    }
+  },
+  "sources": [
+    "source:elevenlabs/docs-speech-engine",
+    "source:elevenlabs/api-pricing"
+  ]
+}

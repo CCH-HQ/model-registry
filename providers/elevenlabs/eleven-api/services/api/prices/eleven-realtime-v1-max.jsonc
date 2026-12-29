@@ -1,0 +1,61 @@
+{
+  "offer": "eleven-realtime-v1-max",
+  "service": "service:elevenlabs/eleven-api/api",
+  "target": "model:elevenlabs/eleven-realtime-v1-max",
+  "seller": "org:elevenlabs/elevenlabs",
+  "billingEntity": "org:elevenlabs/elevenlabs",
+  "callIds": [
+    "eleven_realtime_v1_max"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "coverage": "complete",
+  "serviceMode": "realtime",
+  "unit": "per_minute",
+  "quotes": {
+    "USD": {
+      "source": "source:elevenlabs/api-pricing",
+      "sources": [
+        "source:elevenlabs/docs-eleven-realtime",
+        "source:elevenlabs/docs-changelog",
+        "source:elevenlabs/terms-of-use"
+      ],
+      "coverage": "complete",
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_output": {
+          "price": "0.08",
+          "unit": "per_minute",
+          "note": "Connected audio time ($0.08/min within workspace concurrency limits; $0.16/min burst above concurrency limit)."
+        },
+        "input": {
+          "price": "1.80",
+          "unit": "per_M_tokens",
+          "note": "Realtime LLM input text tokens ($1.80/1M tokens)."
+        },
+        "output": {
+          "price": "9.00",
+          "unit": "per_M_tokens",
+          "note": "Realtime LLM output tokens ($9.00/1M tokens)."
+        }
+      },
+      "rateTables": {
+        "burst_concurrency": {
+          "audio_output": "0.16"
+        }
+      },
+      "notes": "Tax-exclusive USD Realtime API billing combines connected audio ($0.08/min standard, $0.16/min burst above concurrency) plus Realtime LLM token rates ($1.80/1M input, $9.00/1M output)."
+    }
+  },
+  "resourceRefs": [
+    "resource:elevenlabs/speech-engine"
+  ]
+}

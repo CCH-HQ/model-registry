@@ -1,0 +1,107 @@
+{
+  "name": "Scribe v3",
+  "publisher": "org:elevenlabs/elevenlabs",
+  "family": "family:elevenlabs/scribe",
+  "release": {
+    "date": "2026-11-10",
+    "source": "source:elevenlabs/blog-scribe-v3",
+    "sourceKind": "official_blog",
+    "earlierSignals": [
+      {
+        "date": "2026-11-09",
+        "source": "source:elevenlabs/docs-changelog",
+        "note": "Scribe v3 API availability recorded in the November 9, 2026 ElevenLabs changelog prior to the November 10 blog announcement.",
+        "sourceKind": "api_changelog"
+      }
+    ]
+  },
+  "description": {
+    "zh-CN": "Scribe v3 是 ElevenLabs 推出的旗舰级多语种离线自动语音识别（ASR）模型，作为 Scribe v2 的继任版本通过 Speech to Text API 提供批量转写服务。该模型支持 90 余种语言以及单文件最高 5 GB、最长 15 小时的音视频输入，具备最多 32 名说话人分离与姓名推断、词级与字符级时间戳、音频事件标注、实体检测及最多 1,000 条关键词提示。相比前代新增数字格式控制与辅助语种声明，适用于会议纪要、字幕制作、混语讲座及客服质检分析。",
+    "en": "Scribe v3 is ElevenLabs' flagship multilingual batch automatic speech recognition (ASR) model, succeeding Scribe v2 on the Speech to Text REST API. Supporting 90+ languages with audio and video files up to 5 GB and 15 hours in duration, it provides speaker diarization for up to 32 speakers with inferred speaker names, word- and character-level timestamps, audio event tagging, entity detection, and keyterm prompting up to 1,000 terms. Over Scribe v2, it adds numeric formatting controls, secondary language hints for mixed-language audio, and improved multi-speaker labeling for meetings, subtitling, and contact-center analytics."
+  },
+  "tasks": [
+    "asr",
+    "audio-understanding"
+  ],
+  "positioning": [
+    "flagship"
+  ],
+  "stage": "ga",
+  "architecture": {
+    "kind": "proprietary",
+    "openWeights": false
+  },
+  "limits": {
+    "maxDurationSeconds": "54000",
+    "maxFileSizeBytes": 5000000000
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "video"
+    ],
+    "output": [
+      "text",
+      "structured-data"
+    ],
+    "inputFormats": [
+      "mp3",
+      "wav",
+      "mp4"
+    ],
+    "outputFormats": [
+      "json"
+    ]
+  },
+  "features": {
+    "audio_input": true
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:e35762b7a812c149cb04ff018eaac5a42375fd547479cb3b18ecff31f05a801c",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:e35762b7a812c149cb04ff018eaac5a42375fd547479cb3b18ecff31f05a801c",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "docsUrl": "https://elevenlabs.io/docs/overview/models#scribe-v3",
+  "tags": [
+    "asr",
+    "batch-transcription",
+    "diarization",
+    "multilingual",
+    "timestamps"
+  ],
+  "sources": [
+    "source:elevenlabs/blog-scribe-v3",
+    "source:elevenlabs/docs-models",
+    "source:elevenlabs/docs-stt",
+    "source:elevenlabs/docs-stt-batch-api",
+    "source:elevenlabs/docs-changelog"
+  ],
+  "notes": "API callId: scribe_v3 on POST /v1/speech-to-text. Supports AAC, AIFF, OGG, MP3, OPUS, WAV, FLAC, M4A, WebM audio and MP4, AVI, MKV, MOV, WMV, FLV, WebM, MPEG, 3GPP video up to 5 GB / 15 hours, plus SRT/DOCX/PDF export, webhooks, numbers_format, secondary_language_codes, keyterm prompting, and transcript editing."
+}

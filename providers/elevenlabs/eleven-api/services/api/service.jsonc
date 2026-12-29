@@ -1,0 +1,74 @@
+{
+  "name": "ElevenLabs API (ElevenAPI)",
+  "provider": "provider:elevenlabs/eleven-api",
+  "seller": "org:elevenlabs/elevenlabs",
+  "operator": "org:elevenlabs/elevenlabs",
+  "billingEntity": "org:elevenlabs/elevenlabs",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "elevenlabs-rest",
+    "openai-realtime"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.elevenlabs.io/v1/text-to-speech",
+      "protocol": "elevenlabs-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Text to Speech REST synthesis endpoint (also available on US, EU, India, and Singapore data-residency hosts)."
+    },
+    {
+      "url": "https://api.elevenlabs.io/v1/speech-to-text",
+      "protocol": "elevenlabs-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Batch Speech to Text transcription endpoint supporting files up to 5 GB and 15 hours."
+    },
+    {
+      "url": "https://api.elevenlabs.io/v1/speech-to-text/realtime",
+      "protocol": "elevenlabs-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Real-time Speech to Text streaming endpoint accessed via wss://api.elevenlabs.io/v1/speech-to-text/realtime."
+    },
+    {
+      "url": "https://api.elevenlabs.io/v1/convai/realtime",
+      "protocol": "openai-realtime",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "OpenAI Realtime API-compatible bidirectional WebSocket endpoint (wss://api.elevenlabs.io/v1/convai/realtime) for Eleven Realtime v1 Mini and Max."
+    },
+    {
+      "url": "https://api.elevenlabs.io/v1/music",
+      "protocol": "elevenlabs-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Music composition REST endpoint supporting text prompts, composition plans, Audio Reference, and section inpainting."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global",
+    "US",
+    "EU",
+    "IN",
+    "SG"
+  ],
+  "sources": [
+    "source:elevenlabs/docs-models",
+    "source:elevenlabs/docs-tts-convert-api",
+    "source:elevenlabs/docs-stt-batch-api",
+    "source:elevenlabs/docs-stt-realtime-api",
+    "source:elevenlabs/docs-openai-realtime-compat",
+    "source:elevenlabs/docs-music-compose-api",
+    "source:elevenlabs/api-pricing"
+  ],
+  "notes": "Regional residency base hosts are api.us.elevenlabs.io (US), api.eu.residency.elevenlabs.io (EU), api.in.residency.elevenlabs.io (India), and api.sg.residency.elevenlabs.io (Singapore). WebSocket endpoints use wss:// transport over the same hostnames."
+}
