@@ -1,0 +1,123 @@
+{
+  "changeId": "tariffs-openai-gpt-5.3-codex-0001-initial",
+  "subject": "service:openai/openai-api/api#prices/gpt-5.3-codex",
+  "subjectPath": "providers/openai/openai-api/services/api/prices/gpt-5.3-codex.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T02:25:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "agent:author-2",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial primary-source verified USD tariff record for OpenAI gpt-5.3-codex (Q-002 OpenAI pending gap closure).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "gpt-5.3-codex"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:openai/openai-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:openai/gpt-5.3-codex"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "gpt-5.3-codex"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:openai/platform-pricing",
+          "sources": [
+            "source:openai/api-pricing",
+            "source:openai/docs-gpt-5-3-codex"
+          ],
+          "pricingStatus": "public",
+          "charges": {
+            "input": "1.75",
+            "cache_read": "0.175",
+            "output": "14"
+          },
+          "rules": {
+            "fast": {
+              "kind": "service_tier",
+              "tier": "fast",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "multiplier": "2",
+              "note": "OpenAI Fast priority tier applies a 2x multiplier ($3.50 input / $0.35 cached input / $28.00 output per 1M tokens)."
+            }
+          },
+          "notes": "Deprecated on 2026-10-01 with scheduled API shutdown on 2027-04-01; no Batch or Flex tier is published."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/resourceRefs",
+      "newValue": [
+        "resource:openai/web-search",
+        "resource:openai/code-interpreter",
+        "resource:openai/file-search"
+      ]
+    }
+  ],
+  "sources": [
+    "source:openai/platform-pricing",
+    "source:openai/api-pricing",
+    "source:openai/docs-gpt-5-3-codex"
+  ]
+}

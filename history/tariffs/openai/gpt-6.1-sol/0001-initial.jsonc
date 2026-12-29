@@ -1,0 +1,270 @@
+{
+  "changeId": "tariffs-openai-gpt-6.1-sol-0001-initial",
+  "subject": "service:openai/openai-api/api#prices/gpt-6.1-sol",
+  "subjectPath": "providers/openai/openai-api/services/api/prices/gpt-6.1-sol.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T02:25:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "agent:author-2",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial primary-source verified USD tariff record for OpenAI gpt-6.1-sol (Q-002 OpenAI pending gap closure).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "gpt-6.1-sol"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:openai/openai-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:openai/gpt-6.1-sol"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "gpt-6.1-sol"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:openai/platform-pricing",
+          "sources": [
+            "source:openai/api-pricing",
+            "source:openai/docs-gpt-6-1-sol"
+          ],
+          "pricingStatus": "public",
+          "charges": {
+            "input": "2",
+            "cache_read": "0.1",
+            "cache_write": "2.5",
+            "output": "10"
+          },
+          "rules": {
+            "longContext": {
+              "kind": "volume",
+              "mode": "whole_request",
+              "basis": "input_tokens",
+              "includesCacheRead": true,
+              "affects": [
+                "input",
+                "cache_read",
+                "cache_write",
+                "output"
+              ],
+              "unit": "per_M_tokens",
+              "bands": {
+                "short_context_le_272k": {
+                  "lte": 272000,
+                  "charges": {
+                    "input": "2",
+                    "cache_read": "0.1",
+                    "cache_write": "2.5",
+                    "output": "10"
+                  }
+                },
+                "long_context_gt_272k": {
+                  "gt": 272000,
+                  "charges": {
+                    "input": "4",
+                    "cache_read": "0.2",
+                    "cache_write": "5",
+                    "output": "15"
+                  }
+                }
+              },
+              "note": "OpenAI whole-request long-context threshold above 272,000 input tokens (including cached input) applies 2x input/cache and 1.5x output rates to the full request."
+            },
+            "batch": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "cache_read",
+                "cache_write",
+                "output"
+              ],
+              "multiplier": "0.5",
+              "note": "OpenAI Batch API 24-hour asynchronous tier (0.5x all token rates; Batch 30m cache_write $1.25 short / $2.50 long remains 1.25x Batch input) [allow-cache-write-discount]."
+            },
+            "flex": {
+              "kind": "service_tier",
+              "tier": "flex",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "cache_read",
+                "cache_write",
+                "output"
+              ],
+              "multiplier": "0.5",
+              "note": "OpenAI Flex processing tier (0.5x all token rates; Flex 30m cache_write $1.25 short / $2.50 long remains 1.25x Flex input) [allow-cache-write-discount]."
+            },
+            "fast": {
+              "kind": "service_tier",
+              "tier": "fast",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "cache_read",
+                "cache_write",
+                "output"
+              ],
+              "multiplier": "2",
+              "note": "OpenAI Fast priority tier applies a 2x multiplier across standard and long-context rates."
+            },
+            "ultrafast": {
+              "kind": "service_tier",
+              "tier": "ultrafast",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "cache_read",
+                "cache_write",
+                "output"
+              ],
+              "multiplier": "6",
+              "note": "OpenAI Ultrafast low-latency tier applies a 6x multiplier across standard and long-context rates."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "batch",
+                "flex",
+                "fast",
+                "ultrafast"
+              ],
+              "note": "Batch, Flex, Fast, and Ultrafast service tiers are mutually exclusive."
+            },
+            {
+              "kind": "stack",
+              "order": [
+                "longContext",
+                "batch"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "input",
+                "cache_read",
+                "cache_write",
+                "output"
+              ],
+              "note": "Batch 0.5x stacks on active context band."
+            },
+            {
+              "kind": "stack",
+              "order": [
+                "longContext",
+                "flex"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "input",
+                "cache_read",
+                "cache_write",
+                "output"
+              ],
+              "note": "Flex 0.5x stacks on active context band."
+            },
+            {
+              "kind": "stack",
+              "order": [
+                "longContext",
+                "fast"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "input",
+                "cache_read",
+                "cache_write",
+                "output"
+              ],
+              "note": "Fast 2x stacks on active context band."
+            },
+            {
+              "kind": "stack",
+              "order": [
+                "longContext",
+                "ultrafast"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "input",
+                "cache_read",
+                "cache_write",
+                "output"
+              ],
+              "note": "Ultrafast 6x stacks on active context band."
+            }
+          ],
+          "notes": "Cached input rate is 5% of input ($0.10/1M short, $0.20/1M long). cache_write reflects 30-minute extended prompt cache retention ($2.50/1M short, $5.00/1M long); 12-hour retention cache writes are $5.00/1M short and $10.00/1M long. Regional data residency endpoints add a 10% uplift."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/resourceRefs",
+      "newValue": [
+        "resource:openai/web-search",
+        "resource:openai/code-interpreter",
+        "resource:openai/file-search"
+      ]
+    }
+  ],
+  "sources": [
+    "source:openai/platform-pricing",
+    "source:openai/api-pricing",
+    "source:openai/docs-gpt-6-1-sol"
+  ]
+}

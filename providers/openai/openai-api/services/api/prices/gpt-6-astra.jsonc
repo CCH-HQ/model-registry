@@ -1,0 +1,199 @@
+{
+  "offer": "gpt-6-astra",
+  "service": "service:openai/openai-api/api",
+  "target": "model:openai/gpt-6-astra",
+  "seller": "org:openai/openai",
+  "billingEntity": "org:openai/openai",
+  "callIds": [
+    "gpt-6-astra"
+  ],
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:openai/platform-pricing",
+      "sources": [
+        "source:openai/api-pricing",
+        "source:openai/docs-gpt-6-astra"
+      ],
+      "pricingStatus": "public",
+      "charges": {
+        "input": "10",
+        "cache_read": "1",
+        "cache_write": "12.5",
+        "output": "50"
+      },
+      "rules": {
+        "longContext": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "includesCacheRead": true,
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "short_context_le_272k": {
+              "lte": 272000,
+              "charges": {
+                "input": "10",
+                "cache_read": "1",
+                "cache_write": "12.5",
+                "output": "50"
+              }
+            },
+            "long_context_gt_272k": {
+              "gt": 272000,
+              "charges": {
+                "input": "20",
+                "cache_read": "2",
+                "cache_write": "25",
+                "output": "75"
+              }
+            }
+          },
+          "note": "OpenAI whole-request long-context threshold above 272,000 input tokens (including cached input) applies 2x input/cache and 1.5x output rates to the full request."
+        },
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "note": "OpenAI Batch API 24-hour asynchronous tier (0.5x all token rates; Batch 30m cache_write $6.25 short / $12.50 long remains 1.25x Batch input) [allow-cache-write-discount]."
+        },
+        "flex": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "note": "OpenAI Flex processing tier (0.5x all token rates; Flex 30m cache_write $6.25 short / $12.50 long remains 1.25x Flex input) [allow-cache-write-discount]."
+        },
+        "fast": {
+          "kind": "service_tier",
+          "tier": "fast",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "output"
+          ],
+          "multiplier": "2",
+          "note": "OpenAI Fast priority tier applies a 2x multiplier across standard and long-context rates."
+        },
+        "ultrafast": {
+          "kind": "service_tier",
+          "tier": "ultrafast",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "output"
+          ],
+          "multiplier": "6",
+          "note": "OpenAI Ultrafast low-latency tier applies a 6x multiplier across standard and long-context rates."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch",
+            "flex",
+            "fast",
+            "ultrafast"
+          ],
+          "note": "Batch, Flex, Fast, and Ultrafast service tiers are mutually exclusive."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "batch"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "output"
+          ],
+          "note": "Batch 0.5x stacks on active context band."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "flex"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "output"
+          ],
+          "note": "Flex 0.5x stacks on active context band."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "fast"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "output"
+          ],
+          "note": "Fast 2x stacks on active context band."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "ultrafast"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "output"
+          ],
+          "note": "Ultrafast 6x stacks on active context band."
+        }
+      ],
+      "notes": "cache_write reflects 30-minute extended prompt cache retention (1.25x input); 12-hour extended retention cache writes are billed at 2.5x input ($25/1M short, $50/1M long; scaled proportionally across Batch/Flex/Fast/Ultrafast). Regional data residency endpoints add a 10% uplift."
+    }
+  },
+  "resourceRefs": [
+    "resource:openai/web-search",
+    "resource:openai/code-interpreter",
+    "resource:openai/file-search"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "name": "gpt-oss-20b",
+  "family": "family:openai/gpt-oss",
+  "publisher": "org:openai/openai",
+  "tasks": [
+    "text-generation",
+    "code",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "lightweight",
+    "fast",
+    "reasoning"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-08-05",
+    "dateStatus": "confirmed",
+    "source": "source:openai/blog-gpt-oss",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/openai/gpt-oss-20b",
+    "parameters": {
+      "total": {
+        "raw": "21B"
+      },
+      "activePerToken": {
+        "raw": "3.6B"
+      }
+    },
+    "knowledgeCutoff": "2024-06-01"
+  },
+  "limits": {
+    "contextWindow": 131072,
+    "maxOutputTokens": 131072,
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text",
+      "structured-data",
+      "tool-call"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true,
+    "defaultEffort": "medium",
+    "effortLevels": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "thinkingIncludedInOutput": true
+  },
+  "features": {
+    "open_weights": true,
+    "stream": true,
+    "function_calling": true,
+    "structured_output": true,
+    "json_schema": true,
+    "reasoning": true
+  },
+  "description": {
+    "zh-CN": "gpt-oss-20b 是 OpenAI 于 2025 年 8 月 5 日基于 Apache-2.0 协议发布的轻量级开放权重混合专家（MoE）推理模型，总参数 21B、单 token 激活 3.6B，知识截止 2024 年 6 月 1 日，适合低延迟本地与边缘部署。该模型具备 131,072 上下文与同等输出上限，支持三档可调推理深度、流式输出、函数调用与结构化输出；作为纯文本开放权重型号，不含视觉与音频输入，也不由 OpenAI 第一方商业 API 直接托管。",
+    "en": "gpt-oss-20b is OpenAI's compact open-weight Mixture-of-Experts (MoE) reasoning language model, released on August 5, 2025 under the permissive Apache 2.0 license with 21B total parameters, 3.6B active parameters per token, and a June 1, 2024 knowledge cutoff. Engineered for low-latency local inference and constrained hardware deployments, it supports a 131,072-token context window, 131,072-token output cap, configurable low-to-high reasoning effort, streaming, structured outputs, and function calling. Distributed strictly as text-only open weights rather than a first-party paid API offering, it omits native vision and audio modalities and targets self-hosted infrastructure or third-party cloud providers."
+  },
+  "docsUrl": "https://developers.openai.com/api/docs/models/gpt-oss-20b",
+  "tags": [
+    "open-weights",
+    "apache-2.0",
+    "moe",
+    "lightweight",
+    "reasoning"
+  ],
+  "sources": [
+    "source:openai/blog-gpt-oss",
+    "source:openai/docs-gpt-oss-20b"
+  ],
+  "revision": "1",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/family",
+        "/positioning",
+        "/release/date",
+        "/limits",
+        "/modalities",
+        "/architecture/openWeights",
+        "/architecture/parameters",
+        "/architecture/license",
+        "/architecture/knowledgeCutoff",
+        "/reasoning"
+      ],
+      "revision": "1",
+      "factFingerprint": "sha256:62ee8f0b2b06fefe6c169792582e2fd4b901ae72505ac661998aae84476db3eb",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/family",
+        "/positioning",
+        "/release/date",
+        "/limits",
+        "/modalities",
+        "/architecture/openWeights",
+        "/architecture/parameters",
+        "/architecture/license",
+        "/architecture/knowledgeCutoff",
+        "/reasoning"
+      ],
+      "revision": "1",
+      "factFingerprint": "sha256:62ee8f0b2b06fefe6c169792582e2fd4b901ae72505ac661998aae84476db3eb",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}
