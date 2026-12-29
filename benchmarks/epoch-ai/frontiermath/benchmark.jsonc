@@ -1,0 +1,49 @@
+{
+  "id": "benchmark:epoch-ai/frontiermath",
+  "name": "FrontierMath",
+  "maintainer": "org:epoch-ai/epoch-ai",
+  "version": "v2",
+  "task": "reasoning",
+  "subsets": [
+    {
+      "key": "tiers-1-3-v2",
+      "name": "Tiers 1-3 (v2 Private Evaluation Set)",
+      "sampleCount": 285
+    },
+    {
+      "key": "tier-4-v2",
+      "name": "Tier 4 (v2 Private Research-Level Evaluation Set)",
+      "sampleCount": 41
+    },
+    {
+      "key": "full-v2",
+      "name": "Full v2 Private Evaluation Set (Tiers 1-4)",
+      "sampleCount": 326
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://epoch.ai/frontiermath",
+  "kind": "static_dataset",
+  "tags": [
+    "mathematics",
+    "research-math",
+    "held-out"
+  ],
+  "description": {
+    "zh-CN": "FrontierMath 是由 Epoch AI 联合多位职业数学家构建的高难度原创研究级数学基准，旨在检验人工智能系统在未公开数学难题上的深度探索与形式化求解能力。该基准第二版共收录三百三十八道经严格保密评审的新题，划分为覆盖奥赛至研究生水准的一至三级基础集（含二百八十五道私有评测题）以及对应前沿数学研究难度的第四级扩展集（含四十一道私有评测题）。评测环境允许模型结合长程推理与 Python 代码执行提交可验证答案函数，由客观程序自动判定正误。",
+    "en": "FrontierMath is a benchmark of original, unpublished mathematics problems developed by Epoch AI in collaboration with practicing research mathematicians to test advanced mathematical reasoning beyond textbook curricula. Its second version comprises three hundred thirty-eight vetted problems organized into a Tiers 1 through 3 base set with two hundred eighty-five private evaluation items and a Tier 4 research-level expansion with forty-one private evaluation items. During evaluation, models reason over long horizons and execute Python code before submitting a deterministic answer function that is automatically verified against hidden ground-truth outputs."
+  },
+  "sources": [
+    "source:benchmarks/frontiermath-site",
+    "source:benchmarks/frontiermath-paper",
+    "source:benchmarks/frontiermath-leaderboard",
+    "source:benchmarks/frontiermath-tiers-1-3-leaderboard"
+  ],
+  "notes": "Proprietary held-out problem set maintained by Epoch AI to prevent training-data contamination; independent evaluations are conducted by Epoch AI."
+}

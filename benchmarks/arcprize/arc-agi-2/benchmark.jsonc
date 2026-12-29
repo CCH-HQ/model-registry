@@ -1,0 +1,53 @@
+{
+  "id": "benchmark:arcprize/arc-agi-2",
+  "name": "ARC-AGI-2",
+  "maintainer": "org:arcprize/arcprize",
+  "version": "2.0",
+  "task": "reasoning",
+  "subsets": [
+    {
+      "key": "training",
+      "name": "Training Set",
+      "sampleCount": 1000
+    },
+    {
+      "key": "public-eval",
+      "name": "Public Evaluation",
+      "sampleCount": 120
+    },
+    {
+      "key": "semi-private-eval",
+      "name": "Semi-Private Evaluation",
+      "sampleCount": 120
+    },
+    {
+      "key": "private-eval",
+      "name": "Private Evaluation",
+      "sampleCount": 120
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://arcprize.org/arc-agi/2",
+  "kind": "static_dataset",
+  "tags": [
+    "abstract-reasoning",
+    "fluid-intelligence",
+    "generalization"
+  ],
+  "description": {
+    "zh-CN": "ARC-AGI-2 是由 ARC Prize 基金会设计的第二代抽象与流体推理基准测试，用于评估系统在缺乏先验训练样本情况下归纳新颖视觉符号规则的能力。基准包含训练、公开评估、半私有评估与全私有评估四个独立拆分，每道题要求模型从少量二维网格输入输出示例中推导通用变换逻辑并在测试网格上精确复现。所有任务均通过人类答题者校验以保证对人类可解，同时显式衡量程序合成、符号泛化以及计算效率与求解成本之间的权衡。",
+    "en": "ARC-AGI-2 is a second-generation abstract and fluid reasoning benchmark created by the ARC Prize Foundation to measure how well AI systems infer novel symbolic rules from minimal examples without task-specific pretraining. The benchmark partitions tasks across training, public evaluation, semi-private evaluation, and fully private holdout splits, requiring models to deduce underlying two-dimensional grid transformations and produce exact output grids under pass-at-two scoring. Every puzzle is calibrated for human solvability while intentionally resisting brute-force memorization, allowing evaluators to compare generalization accuracy alongside inference cost and compute efficiency."
+  },
+  "sources": [
+    "source:benchmarks/arc-agi-2-site",
+    "source:benchmarks/arc-agi-2-paper",
+    "source:benchmarks/arcprize-leaderboard"
+  ],
+  "notes": "Dataset distributed under Apache-2.0 license (training & public eval); semi-private and private splits are held out by ARC Prize Foundation for independent verification."
+}

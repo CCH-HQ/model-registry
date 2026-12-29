@@ -1,0 +1,50 @@
+{
+  "id": "benchmark:mteb/mteb",
+  "name": "MTEB (Massive Text Embedding Benchmark)",
+  "maintainer": "org:mteb/mteb",
+  "version": "v2",
+  "task": "embedding",
+  "subsets": [
+    {
+      "key": "english-v2",
+      "name": "MTEB (English, v2)"
+    },
+    {
+      "key": "multilingual-v2",
+      "name": "MTEB (Multilingual, v2)"
+    },
+    {
+      "key": "chinese-cmteb",
+      "name": "C-MTEB (Chinese)"
+    },
+    {
+      "key": "code",
+      "name": "MTEB (Code)"
+    }
+  ],
+  "metric": "mean_score",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://huggingface.co/spaces/mteb/leaderboard",
+  "kind": "dynamic_leaderboard",
+  "tags": [
+    "embedding",
+    "retrieval",
+    "semantic-similarity",
+    "multilingual"
+  ],
+  "description": {
+    "zh-CN": "MTEB（大规模文本嵌入基准）是由开源社区与 Hugging Face 生态共同维护的向量表示模型综合评估框架，旨在以统一协议衡量文本及多语种嵌入模型在真实信息检索与语义理解场景中的通用质量。基准覆盖文本分类、聚类、句对分类、重排序、语义检索、语义文本相似度、摘要评估以及双语文本挖掘八大核心任务类型，并持续扩展英语、多语种、中文与代码等专项排行榜分支。通过汇总跨任务标准化百分制平均分，该体系为嵌入模型选型、维度压缩与领域迁移提供了透明且可复现的参照标准。",
+    "en": "The Massive Text Embedding Benchmark (MTEB) is an open-source evaluation suite and leaderboard framework for measuring the generalization quality of text and multilingual embedding models across diverse downstream tasks. Rather than relying on a single retrieval or similarity dataset, MTEB standardizes evaluation across eight task categories: classification, clustering, pair classification, reranking, retrieval, semantic textual similarity, summarization, and bitext mining. Maintained with dedicated English, multilingual, Chinese, and code benchmark splits, it reports mean normalized scores on a zero-to-one-hundred scale to support reproducible comparison of dense and sparse representation models."
+  },
+  "sources": [
+    "source:benchmarks/mteb-paper",
+    "source:benchmarks/mteb-leaderboard",
+    "source:benchmarks/mteb-repo"
+  ],
+  "notes": "Evaluation package released under Apache-2.0 license; compare scores strictly within the same MTEB suite version (e.g., English v2, Multilingual v2, or C-MTEB)."
+}

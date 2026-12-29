@@ -1,0 +1,58 @@
+{
+  "id": "benchmark:video-mme/video-mme",
+  "name": "Video-MME",
+  "maintainer": "org:video-mme/video-mme",
+  "version": "1.0",
+  "task": "video-understanding",
+  "subsets": [
+    {
+      "key": "without-subtitles",
+      "name": "Without Subtitles",
+      "sampleCount": 2700
+    },
+    {
+      "key": "with-subtitles",
+      "name": "With Subtitles",
+      "sampleCount": 2700
+    },
+    {
+      "key": "short",
+      "name": "Short Videos (<2 min)",
+      "sampleCount": 900
+    },
+    {
+      "key": "medium",
+      "name": "Medium Videos (4–15 min)",
+      "sampleCount": 900
+    },
+    {
+      "key": "long",
+      "name": "Long Videos (30–60 min)",
+      "sampleCount": 900
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://video-mme.github.io/",
+  "kind": "static_dataset",
+  "tags": [
+    "video-understanding",
+    "multimodal",
+    "long-video"
+  ],
+  "description": {
+    "zh-CN": "Video-MME 是由 MME 基准联盟构建的全方位多模态视频理解评测集，用于系统检验大语言模型与视觉语言模型在多样化视频时长与多感官信息融合条件下的综合分析能力。数据集精心收集并人工标注了九百段覆盖知识科普、影视娱乐、体育赛事、艺术表演、生活记录与多语种场景的视频，总计包含两千七百道高质量多选题，并按时长严格划分为短、中、长三个区间。评测同时设置无字幕与带字幕两种输入协议，能够清晰区分模型对视觉帧时序演进、音频语境与文字线索的联合理解水平。",
+    "en": "Video-MME is a comprehensive multimodal video understanding benchmark developed by the MME-Benchmarks group to evaluate vision-language models across diverse temporal spans and multi-sensory inputs. It comprises nine hundred manually curated and annotated videos paired with two thousand seven hundred multiple-choice questions spanning knowledge, film, sports, artistic performance, daily life, and multilingual domains, systematically stratified into short, medium, and long duration categories. Protocols evaluate models both without subtitles and with subtitles alongside visual frames and audio context, isolating temporal reasoning, fine-grained visual comprehension, and cross-modal integration."
+  },
+  "sources": [
+    "source:benchmarks/video-mme-site",
+    "source:benchmarks/video-mme-paper",
+    "source:benchmarks/video-mme-repo"
+  ],
+  "notes": "Benchmark metadata and evaluation code are publicly maintained by MME-Benchmarks; evaluation reports should specify frame sampling count and subtitle availability."
+}

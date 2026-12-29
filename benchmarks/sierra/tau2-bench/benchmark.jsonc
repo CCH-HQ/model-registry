@@ -1,0 +1,49 @@
+{
+  "id": "benchmark:sierra/tau2-bench",
+  "name": "τ²-bench",
+  "maintainer": "org:sierra/sierra",
+  "version": "2.0",
+  "task": "decision",
+  "subsets": [
+    {
+      "key": "airline",
+      "name": "Airline Domain"
+    },
+    {
+      "key": "retail",
+      "name": "Retail Domain"
+    },
+    {
+      "key": "telecom",
+      "name": "Telecom Dual-Control Domain"
+    },
+    {
+      "key": "average",
+      "name": "Cross-Domain Average"
+    }
+  ],
+  "metric": "pass_at_1",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://taubench.com/",
+  "kind": "static_dataset",
+  "tags": [
+    "tool-use",
+    "conversational-agent",
+    "policy-following"
+  ],
+  "description": {
+    "zh-CN": "τ²-bench（tau2-bench）是由 Sierra Research 推出的双控式多轮对话智能体评测基准，面向航空、零售与电信三大真实客户服务与技术支持业务领域构建交互式仿真环境。与仅允许智能体单方面调用后端接口的初代设计不同，基准在电信等场景中引入由用户模拟器与智能体共同操作共享世界状态的双控机制，要求模型严格遵循业务政策文档、引导用户完成排查步骤并准确执行数据库工具调用。评测通过核查最终环境状态与策略合规性计算单次通过率与多轮一致性表现。",
+    "en": "tau2-bench is a dual-control conversational agent benchmark introduced by Sierra Research to evaluate tool-using assistants in interactive simulated customer service environments across airline, retail, and telecom domains. Extending the original tau-bench framework, it models shared world states where both the AI agent and a simulated human user can execute actions, requiring the assistant to follow strict domain policies, guide user troubleshooting, and invoke structured backend APIs accurately. Evaluation scores trajectories by comparing final database state and rule compliance against ground-truth outcomes using pass-at-one and consistency metrics."
+  },
+  "sources": [
+    "source:benchmarks/tau2-bench-site",
+    "source:benchmarks/tau2-bench-paper",
+    "source:benchmarks/tau2-bench-repo"
+  ],
+  "notes": "Code and task environments released under the MIT license; report which user-simulator model and domain subset are used."
+}

@@ -1,0 +1,44 @@
+{
+  "id": "benchmark:osworld/osworld",
+  "name": "OSWorld",
+  "maintainer": "org:osworld/xlang-ai",
+  "version": "2025-verified",
+  "task": "decision",
+  "subsets": [
+    {
+      "key": "full",
+      "name": "OSWorld Full",
+      "sampleCount": 369
+    },
+    {
+      "key": "osworld-verified",
+      "name": "OSWorld-Verified",
+      "sampleCount": 369
+    }
+  ],
+  "metric": "success_rate",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://osworld-v1.xlang.ai/",
+  "kind": "static_dataset",
+  "tags": [
+    "computer-use",
+    "gui-agent",
+    "desktop",
+    "multimodal"
+  ],
+  "description": {
+    "zh-CN": "OSWorld 是由香港大学 XLANG 实验室主导构建的开放域真实操作系统桌面环境评测基准，专门用于检验多模态计算机操作智能体在完整图形界面中的端到端任务执行能力。该基准在真实可运行的 Ubuntu、Windows 与 macOS 虚拟机环境中设计了三百六十九项跨应用日常与专业任务，涵盖办公文档编辑、命令行终端管理、网页浏览、图像处理与多软件协同流程。模型需依据屏幕截图或无障碍树观察自主规划鼠标点击与键盘输入动作，最终通过可复现的系统状态执行脚本自动核验任务完成率。",
+    "en": "OSWorld is a scalable real-computer operating system benchmark created by the XLANG Lab to evaluate multimodal computer-use agents on open-ended desktop workflows inside live virtual machines. Across Ubuntu, Windows, and macOS environments, the suite spans three hundred sixty-nine realistic tasks involving office software, web browsers, file management, terminal utilities, coding tools, and multi-application coordination, alongside the cleaned OSWorld-Verified subset. Agents observe screenshots or accessibility trees, issue low-level mouse and keyboard actions over multi-turn trajectories, and receive binary success grades from deterministic execution-based environment verification scripts."
+  },
+  "sources": [
+    "source:benchmarks/osworld-site",
+    "source:benchmarks/osworld-paper",
+    "source:benchmarks/osworld-repo"
+  ],
+  "notes": "Released under the Apache-2.0 license; evaluation reports should specify max step budget and observation mode (screenshot-only vs accessibility tree)."
+}

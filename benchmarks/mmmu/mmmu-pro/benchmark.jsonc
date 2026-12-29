@@ -1,0 +1,47 @@
+{
+  "id": "benchmark:mmmu/mmmu-pro",
+  "name": "MMMU-Pro",
+  "maintainer": "org:mmmu/mmmu",
+  "version": "1.0",
+  "task": "image-understanding",
+  "subsets": [
+    {
+      "key": "standard-10-options",
+      "name": "Standard (10 Options)",
+      "sampleCount": 1730
+    },
+    {
+      "key": "vision-only",
+      "name": "Vision-Only (Image-Embedded Question)",
+      "sampleCount": 1730
+    },
+    {
+      "key": "overall",
+      "name": "Overall Combined",
+      "sampleCount": 3460
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://mmmu-benchmark.github.io/",
+  "kind": "static_dataset",
+  "tags": [
+    "multimodal",
+    "vision-reasoning",
+    "college-level"
+  ],
+  "description": {
+    "zh-CN": "MMMU-Pro 是在大学学科级多模态理解基准 MMMU 基础上升级而成的严格视觉推理评测集，旨在消除原始多模态选择题中仅依赖纯文本线索或有限选项即可作答的捷径偏差。该基准通过筛选必须结合图像内容才能解答的核心题目、将每道题的选项扩展至十个，并额外引入将题干文本直接渲染进图片中的纯视觉输入设置，全面检验模型在三十个专业学科上的深度图文融合理解能力。评测在标准十选一与纯视觉两大子集上统计总体准确率，提供更严谨的多模态推理区分度。",
+    "en": "MMMU-Pro is a hardened multimodal understanding benchmark built upon the college-level MMMU dataset to eliminate text-only shortcuts and superficial guessing heuristics in vision-language evaluation. Starting from thirty academic disciplines, the benchmark removes items solvable without inspecting visual inputs, expands candidate multiple-choice answers to ten options, and introduces a vision-only setting in which question text is rendered directly onto the image. By evaluating models across both standard ten-option and vision-only splits totaling three thousand four hundred sixty instances, MMMU-Pro measures genuine visual perception integrated with domain reasoning."
+  },
+  "sources": [
+    "source:benchmarks/mmmu-pro-paper",
+    "source:benchmarks/mmmu-site"
+  ],
+  "notes": "Released under Apache-2.0 license by the MMMU research team."
+}
