@@ -1,0 +1,57 @@
+{
+  "name": "Speechmatics Cloud Speech-to-Text API",
+  "provider": "provider:speechmatics/speechmatics-api",
+  "seller": "org:speechmatics/speechmatics",
+  "operator": "org:speechmatics/speechmatics",
+  "billingEntity": "org:speechmatics/speechmatics",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "speechmatics-rest",
+    "speechmatics-websocket"
+  ],
+  "endpoints": [
+    {
+      "url": "https://eu1.asr.api.speechmatics.com/v2",
+      "protocol": "speechmatics-rest",
+      "accessRegion": "eu",
+      "processingScope": "single_region",
+      "notes": "EU1 Batch REST endpoint (/v2/jobs); US1 (us1.asr.api.speechmatics.com/v2) and AU1 (au1.asr.api.speechmatics.com/v2) regional batch hosts are also available."
+    },
+    {
+      "url": "https://global.rt.speechmatics.com/v2",
+      "protocol": "speechmatics-websocket",
+      "accessRegion": "global",
+      "processingScope": "multi_region",
+      "notes": "Realtime WebSocket endpoint accessed via wss://global.rt.speechmatics.com/v2 (plus wss://eu.rt.speechmatics.com/v2, wss://us.rt.speechmatics.com/v2, and wss://au.rt.speechmatics.com/v2)."
+    },
+    {
+      "url": "https://global.rt.speechmatics.com/v2/agent",
+      "protocol": "speechmatics-websocket",
+      "accessRegion": "global",
+      "processingScope": "multi_region",
+      "notes": "Dedicated Agent STT Realtime WebSocket endpoint accessed via wss://global.rt.speechmatics.com/v2/agent for Linden 1."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "multi_region",
+  "markets": [
+    "global",
+    "EU",
+    "US",
+    "AU"
+  ],
+  "sources": [
+    "source:speechmatics/docs-auth",
+    "source:speechmatics/docs-models",
+    "source:speechmatics/docs-realtime-limits",
+    "source:speechmatics/docs-agent-stt-ws",
+    "source:speechmatics/docs-plans"
+  ],
+  "notes": "Realtime SaaS supports 2 concurrent streams on Free and 50 on Pro (higher on Enterprise), 48-hour max session duration, up to 20,000 custom vocabulary items, and zero data retention."
+}

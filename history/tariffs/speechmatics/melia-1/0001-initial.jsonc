@@ -1,0 +1,190 @@
+{
+  "changeId": "chg:tariffs/speechmatics/melia-1/0001-initial",
+  "subject": "service:speechmatics/speechmatics-api/api#prices/melia-1",
+  "subjectPath": "providers/speechmatics/speechmatics-api/services/api/prices/melia-1.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:20:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of speechmatics melia-1 tariff record.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/accountTier",
+      "newValue": "pay_as_you_go"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:speechmatics/speechmatics"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "melia-1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "melia-1"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "multi_region"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:speechmatics/pricing",
+          "sources": [
+            "source:speechmatics/docs-billing",
+            "source:speechmatics/docs-plans",
+            "source:speechmatics/terms-of-service"
+          ],
+          "coverage": "complete",
+          "pricingStatus": "public",
+          "unit": "per_hour",
+          "charges": {
+            "transcription": {
+              "price": "0.24",
+              "unit": "per_hour",
+              "note": "Standard zero-training Batch (pre-recorded) list rate ($0.24/hr, billed to the second; new accounts receive $100 in one-time free credits)."
+            }
+          },
+          "rules": {
+            "batch-training-opt-in": {
+              "kind": "service_tier",
+              "tier": "batch_training_opt_in",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.16"
+              },
+              "note": "Batch rate with optional model-training data opt-in (-33% discount): $0.16/hr."
+            },
+            "realtime-standard": {
+              "kind": "service_tier",
+              "tier": "realtime",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.40"
+              },
+              "note": "Standard zero-training Realtime WebSocket list rate: $0.40/hr."
+            },
+            "realtime-training-opt-in": {
+              "kind": "service_tier",
+              "tier": "realtime_training_opt_in",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.27"
+              },
+              "note": "Realtime WebSocket rate with optional model-training data opt-in (-33% discount): $0.27/hr."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "batch-training-opt-in",
+                "realtime-standard",
+                "realtime-training-opt-in"
+              ],
+              "note": "Each request selects one combination of Batch vs Realtime transport and zero-training vs model-training opt-in billing."
+            }
+          ],
+          "rateTables": {
+            "pay_as_you_go_per_hour_usd": {
+              "batch_standard": "0.24",
+              "batch_training_opt_in": "0.16",
+              "realtime_standard": "0.40",
+              "realtime_training_opt_in": "0.27"
+            }
+          },
+          "notes": "Tax-exclusive USD pay-as-you-go rates billed to the second (1 credit = $1 USD; $100 free sign-up credits). Standard rates exclude customer data from training; opting into model training reduces rates by 33%. Speaker diarization is included; Batch PII redaction is billed separately via Speech Intelligence."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/resourceRefs",
+      "newValue": [
+        "resource:speechmatics/speech-intelligence"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:speechmatics/speechmatics"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:speechmatics/speechmatics-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:speechmatics/melia-1"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_hour"
+    }
+  ],
+  "sources": [
+    "source:speechmatics/pricing",
+    "source:speechmatics/docs-billing",
+    "source:speechmatics/docs-plans",
+    "source:speechmatics/terms-of-service"
+  ]
+}

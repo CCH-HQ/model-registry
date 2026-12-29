@@ -1,0 +1,102 @@
+{
+  "name": "Speechmatics Linden 1",
+  "family": "family:speechmatics/speech-to-text",
+  "publisher": "org:speechmatics/speechmatics",
+  "tasks": [
+    "asr",
+    "realtime"
+  ],
+  "positioning": [
+    "fast",
+    "specialized"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-09-17",
+    "dateStatus": "confirmed",
+    "source": "source:speechmatics/blog-linden-1",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "openWeights": false
+  },
+  "limits": {
+    "maxDurationSeconds": "172800",
+    "sampleRatesHz": [
+      16000
+    ]
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "text"
+    ],
+    "inputFormats": [
+      "wav"
+    ],
+    "outputFormats": [
+      "json"
+    ]
+  },
+  "features": {
+    "audio_input": true,
+    "stream": true,
+    "batch_api": {
+      "state": "unsupported",
+      "source": "source:speechmatics/docs-models"
+    }
+  },
+  "description": {
+    "zh-CN": "Speechmatics Linden 1 是由 Speechmatics 于 2026 年 9 月发布的闭源实时语音代理识别模型，隶属 Speechmatics Speech-to-Text 家族并驱动 Agent STT 接口。模型运行于专用实时 WebSocket 端点 /v2/agent，内置语义轮次检测，直接输出带说话人归属的分段转录及 StartOfTurn、EndOfTurn 等轮次事件信号。该模型仅支持实时流式而不提供批处理，专注低延迟对话语音代理。",
+    "en": "Speechmatics Linden 1 is a closed-source real-time speech recognition model released by Speechmatics on September 17, 2026 within the Speechmatics Speech-to-Text family to power the Agent STT API. Connected exclusively through the dedicated /v2/agent WebSocket endpoint, Linden 1 replaces raw word streams with speaker-attributed transcript segments and native turn-taking events such as SpeechStarted, StartOfTurn, AddSegment, and EndOfTurn so conversational outputs can feed directly into downstream LLM pipelines. It operates strictly in real-time mode without batch transcription or Speech Intelligence post-processing add-ons, targeting interactive voice agents and real-time telephony assistants."
+  },
+  "docsUrl": "https://docs.speechmatics.com/api-ref/agent-stt-websocket",
+  "tags": [
+    "asr",
+    "realtime",
+    "voice-agent",
+    "turn-detection"
+  ],
+  "sources": [
+    "source:speechmatics/blog-linden-1",
+    "source:speechmatics/docs-models",
+    "source:speechmatics/docs-agent-stt-ws",
+    "source:speechmatics/docs-realtime-limits",
+    "source:speechmatics/pricing"
+  ],
+  "notes": "Real-time Agent STT endpoint (/v2/agent) only; batch transcription is not supported. Accepts raw audio streams (e.g., pcm_s16le) over WebSocket with 48-hour max session duration.",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:47bf17a0be10835514c8015f7215c6ebd6f9ac3370fa881dbf098a3cfdb74c87",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:47bf17a0be10835514c8015f7215c6ebd6f9ac3370fa881dbf098a3cfdb74c87",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

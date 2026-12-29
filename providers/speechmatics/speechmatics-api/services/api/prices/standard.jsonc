@@ -1,0 +1,103 @@
+{
+  "offer": "standard",
+  "service": "service:speechmatics/speechmatics-api/api",
+  "target": "model:speechmatics/standard",
+  "seller": "org:speechmatics/speechmatics",
+  "billingEntity": "org:speechmatics/speechmatics",
+  "callIds": [
+    "standard"
+  ],
+  "accessRegion": "global",
+  "processingScope": "multi_region",
+  "accountTier": "pay_as_you_go",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_hour",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:speechmatics/pricing",
+      "sources": [
+        "source:speechmatics/docs-billing",
+        "source:speechmatics/docs-plans",
+        "source:speechmatics/terms-of-service"
+      ],
+      "coverage": "complete",
+      "pricingStatus": "public",
+      "unit": "per_hour",
+      "charges": {
+        "transcription": {
+          "price": "0.45",
+          "unit": "per_hour",
+          "note": "Standard zero-training Batch (pre-recorded) list rate ($0.45/hr, billed to the second; new accounts receive $100 in one-time free credits)."
+        }
+      },
+      "rules": {
+        "batch-training-opt-in": {
+          "kind": "service_tier",
+          "tier": "batch_training_opt_in",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.30"
+          },
+          "note": "Batch rate with optional model-training data opt-in (-33% discount): $0.30/hr."
+        },
+        "realtime-standard": {
+          "kind": "service_tier",
+          "tier": "realtime",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.45"
+          },
+          "note": "Standard zero-training Realtime WebSocket list rate: $0.45/hr."
+        },
+        "realtime-training-opt-in": {
+          "kind": "service_tier",
+          "tier": "realtime_training_opt_in",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.30"
+          },
+          "note": "Realtime WebSocket rate with optional model-training data opt-in (-33% discount): $0.30/hr."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch-training-opt-in",
+            "realtime-standard",
+            "realtime-training-opt-in"
+          ],
+          "note": "Each request selects one combination of Batch vs Realtime transport and zero-training vs model-training opt-in billing."
+        }
+      ],
+      "rateTables": {
+        "pay_as_you_go_per_hour_usd": {
+          "batch_standard": "0.45",
+          "batch_training_opt_in": "0.30",
+          "realtime_standard": "0.45",
+          "realtime_training_opt_in": "0.30"
+        }
+      },
+      "notes": "Tax-exclusive USD pay-as-you-go rates billed to the second for Standard default single-language ASR. Standard rates exclude customer data from training; opting into model training reduces rates by 33%. Speaker diarization is included; optional Speech Intelligence add-ons are billed separately."
+    }
+  },
+  "resourceRefs": [
+    "resource:speechmatics/speech-intelligence"
+  ]
+}

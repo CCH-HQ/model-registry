@@ -1,0 +1,48 @@
+{
+  "name": "Gladia V2 Speech-to-Text API",
+  "provider": "provider:gladia/gladia-api",
+  "seller": "org:gladia/gladia",
+  "operator": "org:gladia/gladia",
+  "billingEntity": "org:gladia/gladia",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "gladia-v2-rest",
+    "gladia-v2-websocket"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.gladia.io/v2/pre-recorded",
+      "protocol": "gladia-v2-rest",
+      "accessRegion": "global",
+      "processingScope": "multi_region",
+      "notes": "Asynchronous pre-recorded transcription init endpoint (POST /v2/pre-recorded; supports solaria-3 and solaria-1)."
+    },
+    {
+      "url": "https://api.gladia.io/v2/live",
+      "protocol": "gladia-v2-websocket",
+      "accessRegion": "global",
+      "processingScope": "multi_region",
+      "notes": "Live WebSocket session init endpoint (POST /v2/live returning wss:// session URL in us-west or eu-west streaming regions)."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "multi_region",
+  "markets": [
+    "global",
+    "EU",
+    "US"
+  ],
+  "sources": [
+    "source:gladia/docs-prerecorded-init",
+    "source:gladia/docs-live-init",
+    "source:gladia/docs-supported-formats",
+    "source:gladia/docs-concurrency"
+  ],
+  "notes": "Self-serve paid concurrency covers 30 live sessions and 25 parallel async jobs (300 queued); pre-recorded files cap at 135 minutes (4h15 Enterprise) and 1000 MB, and live sessions cap at 3 hours across us-west and eu-west regions."
+}

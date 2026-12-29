@@ -1,0 +1,54 @@
+{
+  "name": "Speechmatics Speech Intelligence Add-ons",
+  "owner": "provider:speechmatics/speechmatics-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Speechmatics 语音转写平台的可选后处理与实时增值组件，按处理音频小时数在基础转写费用之外独立计费，涵盖 PII 隐私脱敏、最多 5 种目标语言的译文生成、章节划分、主题检测、摘要生成与情感分析；说话人分离已包含在基础转写内。",
+    "en": "Optional audio and transcript intelligence add-ons on the Speechmatics API metered per hour of audio on top of base transcription rates, covering PII redaction, multi-target translation, chapters, topic detection, summarization, and sentiment analysis, while speaker diarization is included in base transcription."
+  },
+  "meter": "Hours of processed audio with each enabled Speech Intelligence add-on (per_hour, billed to the second)",
+  "invocationModes": [
+    "batch_job_config",
+    "realtime_start_recognition"
+  ],
+  "applicableModels": [
+    "model:speechmatics/enhanced",
+    "model:speechmatics/standard",
+    "model:speechmatics/melia-1",
+    "model:speechmatics/oak-1"
+  ],
+  "applicableServices": [
+    "service:speechmatics/speechmatics-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:speechmatics/pricing",
+      "sources": [
+        "source:speechmatics/docs-models"
+      ],
+      "unit": "per_hour",
+      "charges": {
+        "transcription": {
+          "price": "0.12",
+          "unit": "per_hour",
+          "note": "Entry add-on rate ($0.12/hr) applies individually to PII redaction (Batch; Realtime on request), Summaries (Batch), and Sentiment (Batch). See rateTables for Topics ($0.20/hr), Chapters ($0.40/hr), and Translation ($0.65/hr)."
+        }
+      },
+      "rateTables": {
+        "addons_per_hour_usd": {
+          "pii_redaction_batch": "0.12",
+          "summaries_batch": "0.12",
+          "sentiment_batch": "0.12",
+          "topics_batch": "0.20",
+          "chapters_batch": "0.40",
+          "translation_batch_or_realtime": "0.65"
+        }
+      },
+      "notes": "Speaker diarization is included at no additional charge. Entity detection is available on request. On Enhanced and Standard models, full Speech Intelligence add-ons are supported on Batch (and Translation on Realtime); Melia 1 and Oak 1 support PII redaction on Batch and do not support Translation, Chapters, Topics, Summaries, or Sentiment."
+    }
+  },
+  "sources": [
+    "source:speechmatics/pricing",
+    "source:speechmatics/docs-models"
+  ]
+}

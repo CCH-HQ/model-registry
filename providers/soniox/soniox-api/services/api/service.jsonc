@@ -1,0 +1,66 @@
+{
+  "name": "Soniox Voice AI API",
+  "provider": "provider:soniox/soniox-api",
+  "seller": "org:soniox/soniox",
+  "operator": "org:soniox/soniox",
+  "billingEntity": "org:soniox/soniox",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "soniox-rest",
+    "soniox-websocket",
+    "soniox-webrtc"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.soniox.com",
+      "protocol": "soniox-rest",
+      "accessRegion": "global",
+      "processingScope": "multi_region",
+      "notes": "Primary REST base host (US); regional residency hosts are api.eu.soniox.com (EU), api.jp.soniox.com (JP), and api.in.soniox.com (IN)."
+    },
+    {
+      "url": "https://stt-rt.soniox.com",
+      "protocol": "soniox-websocket",
+      "accessRegion": "global",
+      "processingScope": "multi_region",
+      "notes": "Real-time STT WebSocket host accessed via wss://stt-rt.soniox.com (plus stt-rt.eu/jp/in.soniox.com)."
+    },
+    {
+      "url": "https://tts-rt.soniox.com",
+      "protocol": "soniox-websocket",
+      "accessRegion": "global",
+      "processingScope": "multi_region",
+      "notes": "Real-time TTS WebSocket host accessed via wss://tts-rt.soniox.com (plus tts-rt.eu/jp/in.soniox.com)."
+    },
+    {
+      "url": "https://interactions-rt.soniox.com",
+      "protocol": "soniox-websocket",
+      "accessRegion": "us",
+      "processingScope": "single_region",
+      "notes": "Omnio full-duplex real-time interaction WebSocket/WebRTC host (wss://interactions-rt.soniox.com, US region)."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "multi_region",
+  "markets": [
+    "global",
+    "US",
+    "EU",
+    "JP",
+    "IN"
+  ],
+  "sources": [
+    "source:soniox/docs-api-reference",
+    "source:soniox/docs-data-residency",
+    "source:soniox/docs-stt-rt-limits",
+    "source:soniox/docs-stt-async-limits",
+    "source:soniox/docs-omnio-limits"
+  ],
+  "notes": "Default quotas include 100 RPM and 10 concurrent STT RT streams (max 300 min per stream/file), 10 GB / 1,000 async STT files (30-day retention), and 120-minute Omnio sessions with up to 64 tools / 8 MCP servers."
+}

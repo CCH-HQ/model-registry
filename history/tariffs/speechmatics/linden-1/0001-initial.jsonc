@@ -1,0 +1,151 @@
+{
+  "changeId": "chg:tariffs/speechmatics/linden-1/0001-initial",
+  "subject": "service:speechmatics/speechmatics-api/api#prices/linden-1",
+  "subjectPath": "providers/speechmatics/speechmatics-api/services/api/prices/linden-1.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:20:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of speechmatics linden-1 tariff record.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/accountTier",
+      "newValue": "pay_as_you_go"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:speechmatics/speechmatics"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "linden-1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "linden-1"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "multi_region"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:speechmatics/pricing",
+          "sources": [
+            "source:speechmatics/docs-billing",
+            "source:speechmatics/docs-plans",
+            "source:speechmatics/terms-of-service"
+          ],
+          "coverage": "complete",
+          "pricingStatus": "public",
+          "unit": "per_hour",
+          "charges": {
+            "transcription": {
+              "price": "0.30",
+              "unit": "per_hour",
+              "note": "Standard zero-training Real-time Agent STT list rate ($0.30/hr, billed to the second; real-time only)."
+            }
+          },
+          "rules": {
+            "realtime-training-opt-in": {
+              "kind": "service_tier",
+              "tier": "realtime_training_opt_in",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.20"
+              },
+              "note": "Real-time Agent STT rate with optional model-training data opt-in (-33% discount): $0.20/hr."
+            }
+          },
+          "rateTables": {
+            "pay_as_you_go_per_hour_usd": {
+              "realtime_standard": "0.30",
+              "realtime_training_opt_in": "0.20"
+            }
+          },
+          "notes": "Tax-exclusive USD pay-as-you-go real-time rate for Linden 1 on the /v2/agent WebSocket endpoint (1 credit = $1 USD; $100 free sign-up credits). Standard rate ($0.30/hr) excludes customer data from model training; optional training opt-in reduces the rate to $0.20/hr."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:speechmatics/speechmatics"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:speechmatics/speechmatics-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/serviceMode",
+      "newValue": "realtime"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:speechmatics/linden-1"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_hour"
+    }
+  ],
+  "sources": [
+    "source:speechmatics/pricing",
+    "source:speechmatics/docs-billing",
+    "source:speechmatics/docs-plans",
+    "source:speechmatics/terms-of-service"
+  ]
+}

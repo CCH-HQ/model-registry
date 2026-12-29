@@ -1,0 +1,64 @@
+{
+  "offer": "linden-1",
+  "service": "service:speechmatics/speechmatics-api/api",
+  "target": "model:speechmatics/linden-1",
+  "seller": "org:speechmatics/speechmatics",
+  "billingEntity": "org:speechmatics/speechmatics",
+  "callIds": [
+    "linden-1"
+  ],
+  "accessRegion": "global",
+  "processingScope": "multi_region",
+  "accountTier": "pay_as_you_go",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_hour",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:speechmatics/pricing",
+      "sources": [
+        "source:speechmatics/docs-billing",
+        "source:speechmatics/docs-plans",
+        "source:speechmatics/terms-of-service"
+      ],
+      "coverage": "complete",
+      "pricingStatus": "public",
+      "unit": "per_hour",
+      "charges": {
+        "transcription": {
+          "price": "0.30",
+          "unit": "per_hour",
+          "note": "Standard zero-training Real-time Agent STT list rate ($0.30/hr, billed to the second; real-time only)."
+        }
+      },
+      "rules": {
+        "realtime-training-opt-in": {
+          "kind": "service_tier",
+          "tier": "realtime_training_opt_in",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.20"
+          },
+          "note": "Real-time Agent STT rate with optional model-training data opt-in (-33% discount): $0.20/hr."
+        }
+      },
+      "rateTables": {
+        "pay_as_you_go_per_hour_usd": {
+          "realtime_standard": "0.30",
+          "realtime_training_opt_in": "0.20"
+        }
+      },
+      "notes": "Tax-exclusive USD pay-as-you-go real-time rate for Linden 1 on the /v2/agent WebSocket endpoint (1 credit = $1 USD; $100 free sign-up credits). Standard rate ($0.30/hr) excludes customer data from model training; optional training opt-in reduces the rate to $0.20/hr."
+    }
+  }
+}

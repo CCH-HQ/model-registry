@@ -1,0 +1,131 @@
+{
+  "changeId": "chg:services/speechmatics/api/0001-initial",
+  "subject": "service:speechmatics/speechmatics-api/api",
+  "subjectPath": "providers/speechmatics/speechmatics-api/services/api/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T03:20:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Speechmatics Cloud Speech-to-Text API service record (Q-081).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:speechmatics/speechmatics"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "notApplicable"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://eu1.asr.api.speechmatics.com/v2",
+          "protocol": "speechmatics-rest",
+          "accessRegion": "eu",
+          "processingScope": "single_region",
+          "notes": "EU1 Batch REST endpoint (/v2/jobs); US1 (us1.asr.api.speechmatics.com/v2) and AU1 (au1.asr.api.speechmatics.com/v2) regional batch hosts are also available."
+        },
+        {
+          "url": "https://global.rt.speechmatics.com/v2",
+          "protocol": "speechmatics-websocket",
+          "accessRegion": "global",
+          "processingScope": "multi_region",
+          "notes": "Realtime WebSocket endpoint accessed via wss://global.rt.speechmatics.com/v2 (plus wss://eu.rt.speechmatics.com/v2, wss://us.rt.speechmatics.com/v2, and wss://au.rt.speechmatics.com/v2)."
+        },
+        {
+          "url": "https://global.rt.speechmatics.com/v2/agent",
+          "protocol": "speechmatics-websocket",
+          "accessRegion": "global",
+          "processingScope": "multi_region",
+          "notes": "Dedicated Agent STT Realtime WebSocket endpoint accessed via wss://global.rt.speechmatics.com/v2/agent for Linden 1."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "global",
+        "EU",
+        "US",
+        "AU"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Speechmatics Cloud Speech-to-Text API"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Realtime SaaS supports 2 concurrent streams on Free and 50 on Pro (higher on Enterprise), 48-hour max session duration, up to 20,000 custom vocabulary items, and zero data retention."
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:speechmatics/speechmatics"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "multi_region"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "speechmatics-rest",
+        "speechmatics-websocket"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:speechmatics/speechmatics-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:speechmatics/speechmatics"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:speechmatics/docs-auth",
+        "source:speechmatics/docs-models",
+        "source:speechmatics/docs-realtime-limits",
+        "source:speechmatics/docs-agent-stt-ws",
+        "source:speechmatics/docs-plans"
+      ]
+    }
+  ],
+  "sources": [
+    "source:speechmatics/docs-auth",
+    "source:speechmatics/docs-models",
+    "source:speechmatics/docs-realtime-limits"
+  ]
+}

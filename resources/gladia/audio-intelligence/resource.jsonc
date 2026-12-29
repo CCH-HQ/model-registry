@@ -1,0 +1,57 @@
+{
+  "name": "Gladia Audio Intelligence Add-ons",
+  "owner": "provider:gladia/gladia-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Gladia V2 语音转写 API 的可选音频智能分析组件，按处理音频小时数以欧元在基础转写费率之外独立计费，涵盖情感分析、摘要生成、多语种翻译、命名实体识别、PII 隐私脱敏与实时说话人分离；预录模式的说话人分离免费包含在基础转写内。",
+    "en": "Optional audio intelligence add-ons on the Gladia V2 Speech-to-Text API billed in EUR per hour of processed audio on top of base transcription rates, covering sentiment analysis, summarization, translation, named entity recognition, PII redaction, and live speaker diarization, while async speaker diarization is included at no extra cost."
+  },
+  "meter": "Hours of processed audio per enabled Audio Intelligence add-on (per_hour in EUR)",
+  "invocationModes": [
+    "prerecorded_request_flags",
+    "live_session_init_flags"
+  ],
+  "applicableModels": [
+    "model:gladia/solaria-3",
+    "model:gladia/solaria-1"
+  ],
+  "applicableServices": [
+    "service:gladia/gladia-api/api"
+  ],
+  "quotes": {
+    "EUR": {
+      "source": "source:gladia/pricing",
+      "sources": [
+        "source:gladia/docs-audio-intelligence"
+      ],
+      "unit": "per_hour",
+      "charges": {
+        "transcription": {
+          "price": "0.02",
+          "unit": "per_hour",
+          "note": "Entry Audio Intelligence add-on rate (0.02 EUR/hr for Sentiment analysis in async or real-time). See rateTables for all add-on rates per mode."
+        }
+      },
+      "rateTables": {
+        "async_addons_per_hour_eur": {
+          "sentiment": "0.02",
+          "summarization": "0.03",
+          "translation": "0.06",
+          "named_entity_recognition": "0.07",
+          "pii_redaction": "0.07"
+        },
+        "realtime_addons_per_hour_eur": {
+          "sentiment": "0.02",
+          "translation": "0.06",
+          "named_entity_recognition": "0.11",
+          "live_diarization": "0.11"
+        }
+      },
+      "notes": "Speaker diarization is included at no extra cost in async (pre-recorded) transcription and billed at 0.11 EUR/hr in real-time mode. Summarization is async-only; real-time PII redaction is Pro plan only."
+    }
+  },
+  "sources": [
+    "source:gladia/pricing",
+    "source:gladia/docs-audio-intelligence"
+  ]
+}
