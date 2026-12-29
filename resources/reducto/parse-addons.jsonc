@@ -1,0 +1,53 @@
+{
+  "name": "Reducto Parse Add-ons & Legacy Parse",
+  "owner": "org:reducto/reducto",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Reducto Parse Add-ons 与 Legacy Parse 涵盖解析接口的独立计费增值能力与旧版兼容管线，包括 R-1 Mini 的可选 OCR/引文定位加购项、提示词定制区块（Prompted Blocks）、高级图表智能体（Advanced Chart Agent）以及维护至 2027 年 8 月 9 日的 Legacy 标准与复杂解析档位。",
+    "en": "Reducto Parse Add-ons and Legacy Parse cover separately metered enhancements on /parse alongside the transitional legacy pipeline: optional OCR and citations for R-1 Mini, custom prompted blocks, the Advanced Chart Agent, and Legacy Standard/Complex parse tiers maintained through August 9, 2027."
+  },
+  "meter": "addon_unit",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:reducto/reducto-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:reducto/pricing-reference",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "r1_mini_ocr_citations": {
+          "price": "1.00",
+          "unit": "per_k_calls",
+          "meter": "1000_pages",
+          "note": "Optional OCR + citations add-on on r-1-mini: +$1.00 per 1,000 pages."
+        },
+        "prompted_blocks": {
+          "price": "5.00",
+          "unit": "per_k_calls",
+          "meter": "1000_blocks",
+          "note": "Custom prompted blocks / custom regions: $5.00 per 1,000 blocks."
+        },
+        "advanced_chart_agent": {
+          "price": "0.06",
+          "unit": "per_request",
+          "meter": "chart",
+          "note": "Advanced Chart Agent: $0.06 per chart."
+        },
+        "legacy_parse_standard": {
+          "price": "15.00",
+          "unit": "per_k_calls",
+          "meter": "1000_pages",
+          "note": "Legacy Parse (model='legacy', supported through 2027-08-09): $15.00/1,000 standard pages; $30.00/1,000 complex pages (2x for agentic modes)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:reducto/pricing-reference",
+    "source:reducto/model-versions"
+  ]
+}

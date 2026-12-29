@@ -1,0 +1,111 @@
+{
+  "changeId": "landingai-service-api-0001",
+  "subject": "service:landingai/landingai-api/api",
+  "subjectPath": "providers/landingai/landingai-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T05:50:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Agentic Document Extraction (ADE) API service for Q-115.",
+  "sources": [
+    "source:landingai/dpt3-overview",
+    "source:landingai/dpt3-eu",
+    "source:landingai/ade-overview-legacy",
+    "source:landingai/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Agentic Document Extraction (ADE) API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:landingai/landingai-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:landingai/landingai"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:landingai/landingai"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:landingai/landingai"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "landingai-rest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.ade.landing.ai",
+          "protocol": "landingai-rest",
+          "accessRegion": "global",
+          "processingScope": "us",
+          "notes": "ADE Gen2 US production base URL (/v2/parse, /v2/parse/jobs, /v2/extract, /v2/extract/jobs, /v2/ground, /v2/classify, /v2/split)."
+        },
+        {
+          "url": "https://api.ade.eu-west-1.landing.ai",
+          "protocol": "landingai-rest",
+          "accessRegion": "global",
+          "processingScope": "eu",
+          "notes": "ADE Gen2 EU production base URL (identical USD credit pricing; requires EU-scoped API key)."
+        },
+        {
+          "url": "https://api.va.landing.ai",
+          "protocol": "landingai-rest",
+          "accessRegion": "global",
+          "processingScope": "us",
+          "notes": "ADE Gen1 legacy base URL (/v1/ade/parse, /v1/ade/extract, /v1/ade/split) serving DPT-2."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:landingai/dpt3-overview",
+        "source:landingai/dpt3-eu",
+        "source:landingai/ade-overview-legacy",
+        "source:landingai/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Credit-billed API at $0.01 USD per credit ($1 = 100 credits) across Explore (PAYG, 1,000 free credits expiring in 90 days) and Team ($250/mo+ packs with ZDR and HIPAA BAA). Credit totals round up to the nearest 0.1 credit. California sales tax applies starting 2027-01-01 per CA SB 122."
+    }
+  ]
+}

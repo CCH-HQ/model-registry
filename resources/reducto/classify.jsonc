@@ -1,0 +1,50 @@
+{
+  "name": "Reducto Classify",
+  "owner": "org:reducto/reducto",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Reducto Classify（POST /classify）提供面向文档类型识别的独立分类端点，默认检查文档前 5 页以控制长文档路由开销，并提供标准分类与高精度 Deep Classify（model='accurate'）两档按页计量模式。",
+    "en": "Reducto Classify (POST /classify) classifies incoming documents into user-defined categories, inspecting the first 5 pages by default to keep long-document routing economical, with Standard Classify and high-precision Deep Classify (model='accurate') metering tiers."
+  },
+  "meter": "classified_page",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:reducto/reducto-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:reducto/pricing-reference",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "page": {
+          "price": "7.50",
+          "unit": "per_k_calls",
+          "meter": "1000_pages",
+          "note": "Standard Classify: $7.50/1,000 classified pages (inspects first 5 pages by default)."
+        }
+      },
+      "rules": {
+        "deep-classify": {
+          "kind": "service_tier",
+          "tier": "deep",
+          "effect": "absolute_replace",
+          "affects": [
+            "page"
+          ],
+          "charges": {
+            "page": "30.00"
+          },
+          "source": "source:reducto/pricing-reference",
+          "note": "Deep Classify (model='accurate'): $30.00/1,000 pages."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:reducto/pricing-reference",
+    "source:reducto/pricing"
+  ]
+}

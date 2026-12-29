@@ -1,0 +1,62 @@
+{
+  "name": "Reducto Extract",
+  "owner": "org:reducto/reducto",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Reducto Extract（POST /extract）是将文档直接转换为严格符合 JSON Schema 结构化数据的独立计费管线，已将前置解析纳入统一按页计量，提供标准 Extract 与高精度 Deep Extract 两档，并支持标准档异步批处理队列及高密度 Schema 附加计量。",
+    "en": "Reducto Extract (POST /extract) transforms documents directly into schema-validated JSON with parsing bundled into per-page billing. It offers standard Extract (eligible for asynchronous Batch Queue processing) and high-precision Deep Extract, plus dense-schema metering above 100 fields per page."
+  },
+  "meter": "extracted_page",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:reducto/reducto-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:reducto/pricing-reference",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "page": {
+          "price": "20.00",
+          "unit": "per_k_calls",
+          "meter": "1000_pages",
+          "note": "Standard Extract (v4 default): $20.00/1,000 pages (parsing included). Dense schemas (>100 fields/page) incur an additional surcharge."
+        }
+      },
+      "rules": {
+        "deep-extract": {
+          "kind": "service_tier",
+          "tier": "deep",
+          "effect": "absolute_replace",
+          "affects": [
+            "page"
+          ],
+          "charges": {
+            "page": "40.00"
+          },
+          "source": "source:reducto/pricing-reference",
+          "note": "Deep Extract (v3 default; v4 alpha): $40.00/1,000 pages (not eligible for Batch Queue discount)."
+        },
+        "batch-queue": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "page"
+          ],
+          "multiplier": "0.8",
+          "source": "source:reducto/pricing-reference",
+          "note": "Batch Queue (12-hour SLA): 20% off standard Extract = $16.00/1,000 pages."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:reducto/pricing-reference",
+    "source:reducto/pricing",
+    "source:reducto/model-versions"
+  ]
+}

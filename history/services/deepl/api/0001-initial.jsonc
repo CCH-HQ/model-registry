@@ -1,0 +1,118 @@
+{
+  "changeId": "deepl-service-api-0001",
+  "subject": "service:deepl/deepl-api/api",
+  "subjectPath": "providers/deepl/deepl-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T05:50:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of DeepL Language AI & Voice API service for Q-101.",
+  "sources": [
+    "source:deepl/about",
+    "source:deepl/regional-endpoints",
+    "source:deepl/pricing",
+    "source:deepl/usage-limits"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "DeepL Language AI & Voice API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:deepl/deepl-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:deepl/deepl"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:deepl/deepl"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:deepl/deepl"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "deepl-rest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.deepl.com",
+          "protocol": "deepl-rest",
+          "accessRegion": "global",
+          "processingScope": "eu",
+          "notes": "Primary DeepL API Pro endpoint (EU processing default; serves /v2/translate, /v2/document, /v2/write/*, and realtime voice REST session creation)."
+        },
+        {
+          "url": "https://api-free.deepl.com",
+          "protocol": "deepl-rest",
+          "accessRegion": "global",
+          "processingScope": "eu",
+          "notes": "DeepL API Developer (Free) endpoint (1,000,000 Unicode code points/month included, max 1 API key)."
+        },
+        {
+          "url": "https://api-us.deepl.com",
+          "protocol": "deepl-rest",
+          "accessRegion": "global",
+          "processingScope": "us",
+          "notes": "US regional endpoint (requires US data residency addendum)."
+        },
+        {
+          "url": "https://api-jp.deepl.com",
+          "protocol": "deepl-rest",
+          "accessRegion": "global",
+          "processingScope": "jp",
+          "notes": "Japan regional endpoint (requires JP data residency addendum)."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:deepl/about",
+        "source:deepl/regional-endpoints",
+        "source:deepl/pricing",
+        "source:deepl/usage-limits"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Native EUR pricing by DeepL SE (Cologne, Germany): API Developer Free (€0/mo, 1M Unicode code points/mo); API Growth (€29.75/mo or €285.60/yr base + €22.00/1M code points, Voice STT €1.96/hr, Voice STS €3.93/hr); API Enterprise (custom base, identical reference metered EUR rates). Authenticate via Authorization: DeepL-Auth-Key <key>. Real-time voice streaming uses WebSockets after session creation."
+    }
+  ]
+}

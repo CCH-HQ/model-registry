@@ -1,0 +1,144 @@
+{
+  "changeId": "llamaindex-tariff-ocria-1.7-2b-0001",
+  "subject": "service:llamaindex/llamacloud-api/api#prices/ocria-1.7-2b",
+  "subjectPath": "providers/llamaindex/llamacloud-api/services/api/prices/ocria-1.7-2b.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T05:50:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of ocria-1.7-2b tariff for Q-115.",
+  "sources": [
+    "source:llamaindex/pricing-docs"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "ocria-1.7-2b"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:llamaindex/llamacloud-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:llamaindex/ocria-1.7-2b"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:llamaindex/llamaindex"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:llamaindex/llamaindex"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "cost_effective"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/market",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_k_calls"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:llamaindex/pricing-docs",
+          "unit": "per_k_calls",
+          "pricingStatus": "public",
+          "charges": {
+            "page": {
+              "price": "3.75",
+              "unit": "per_k_calls",
+              "meter": "1000_pages",
+              "note": "LlamaParse v2 Cost-Effective tier (OCRia-1.7-2B): 3 credits/page. At PAYG rate ($1.25/1,000 credits) = $3.75 per 1,000 pages ($0.00375/page). 48-hour smart cache re-parses cost 0 credits."
+            }
+          },
+          "rules": {
+            "pro-plan": {
+              "kind": "service_tier",
+              "tier": "pro",
+              "effect": "multiplier",
+              "affects": [
+                "page"
+              ],
+              "multiplier": "0.8",
+              "source": "source:llamaindex/pricing-web",
+              "note": "Pro plan ($1.00 per 1,000 credits): 3 credits/page = $3.00 per 1,000 pages ($0.003/page)."
+            }
+          },
+          "notes": "PAYG includes 10,000 free credits/month (~3,333 Cost-Effective pages). Optional enriched forms (+10 cr/page) and high-effort confidence (+5 cr/page).",
+          "sources": [
+            "source:llamaindex/pricing-docs",
+            "source:llamaindex/pricing-web",
+            "source:llamaindex/billing-docs"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/resourceRefs",
+      "newValue": [
+        "resource:llamaindex/llamaparse-parse"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "name": "LlamaCloud Retained File Storage",
+  "owner": "org:llamaindex/llamaindex",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "LlamaCloud 持久文件存储针对需在项目中长期保留的文件资产按容量与保留天数计量平台积分，仅用于单次瞬时处理的临时上传文件不产生存储消耗。",
+    "en": "LlamaCloud Retained File Storage meters persistently retained project files in LlamaCloud credits by storage volume and retention duration, while ephemeral files uploaded solely for transient processing incur no storage charge."
+  },
+  "meter": "gb_day",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:llamaindex/llamacloud-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:llamaindex/pricing-docs",
+      "unit": "per_GB_day",
+      "pricingStatus": "public",
+      "charges": {
+        "storage": {
+          "price": "0.125",
+          "unit": "per_GB_day",
+          "meter": "retained_gb_day",
+          "note": "100 credits/GB-day at $0.00125/cr PAYG = $0.125/GB-day. Ephemeral files cost 0 credits."
+        }
+      },
+      "rules": {
+        "pro-plan": {
+          "kind": "service_tier",
+          "tier": "pro",
+          "effect": "multiplier",
+          "affects": [
+            "storage"
+          ],
+          "multiplier": "0.8",
+          "source": "source:llamaindex/pricing-web",
+          "note": "Pro plan ($0.001/cr): $0.10/GB-day."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:llamaindex/pricing-docs",
+    "source:llamaindex/billing-docs"
+  ]
+}

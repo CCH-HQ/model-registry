@@ -1,0 +1,48 @@
+{
+  "name": "LlamaCloud Index v2",
+  "owner": "org:llamaindex/llamaindex",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "LlamaCloud Index v2 提供托管检索索引与问答服务，按导出入库页数（2 积分/页）、单次检索查询（1 积分/次）以及托管对话轮次（100 积分/轮）计量积分。",
+    "en": "LlamaCloud Index v2 provides managed retrieval indexing and grounded chat over parsed files, metering 2 credits per exported indexed page, 1 credit per retrieval query, and 100 credits per hosted chat turn."
+  },
+  "meter": "index_operation",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:llamaindex/llamacloud-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:llamaindex/pricing-docs",
+      "unit": "per_credit",
+      "pricingStatus": "public",
+      "charges": {
+        "credit": {
+          "price": "0.00125",
+          "unit": "per_credit",
+          "meter": "llamacloud_credit",
+          "note": "PAYG $0.00125/cr (Pro $0.001/cr). Index v2: 2 cr/exported page, 1 cr/retrieval query, 100 cr/chat turn."
+        }
+      },
+      "rules": {
+        "pro-plan": {
+          "kind": "service_tier",
+          "tier": "pro",
+          "effect": "multiplier",
+          "affects": [
+            "credit"
+          ],
+          "multiplier": "0.8",
+          "source": "source:llamaindex/pricing-web",
+          "note": "Pro plan credit rate: $0.001/credit."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:llamaindex/pricing-docs",
+    "source:llamaindex/index-docs"
+  ]
+}

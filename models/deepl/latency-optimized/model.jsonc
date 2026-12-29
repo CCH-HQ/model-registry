@@ -1,0 +1,74 @@
+{
+  "name": "DeepL Translation (latency_optimized)",
+  "family": "family:deepl/deepl-translate",
+  "publisher": "org:deepl/deepl",
+  "revision": "1",
+  "tasks": [
+    "translation"
+  ],
+  "positioning": [
+    "specialized",
+    "fast"
+  ],
+  "stage": "ga",
+  "release": {
+    "dateStatus": "pending",
+    "source": "source:deepl/changelog",
+    "sourceKind": "api_changelog",
+    "timezoneNote": "DeepL classic neural API predates Q3 2022; explicit model_type=latency_optimized selector introduced in Q4 2024 and gained full feature parity across all options on 2026-06-17."
+  },
+  "architecture": {
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "fast_mode": true
+  },
+  "description": {
+    "zh-CN": "DeepL Translation (latency_optimized) 是 DeepL SE 文本翻译接口 /v2/translate 的默认低延迟闭源神经翻译模式，当请求省略 model_type 或传入 latency_optimized 时自动启用。该模式针对交互式实时翻译与高并发低时延业务优化响应速度，自 2026 年 6 月起已全面兼容所有翻译功能与全部语言对，单次请求支持最高 128 KiB 负载，并通过欧盟、美国与日本区域云端节点按源文本 Unicode 码点托管提供。",
+    "en": "DeepL Translation (latency_optimized) is DeepL SE's default low-latency proprietary translation mode on the /v2/translate endpoint, invoked automatically when model_type is omitted or explicitly set to latency_optimized. Tuned for fast turnaround in interactive applications and high-throughput pipelines, it reached full feature parity across all DeepL API options in June 2026 and covers all supported language pairs up to 128 KiB per request. Delivered exclusively as a managed cloud service across EU, US, and JP endpoints, it meters source text in Unicode code points."
+  },
+  "sources": [
+    "source:deepl/model-types",
+    "source:deepl/usage-limits",
+    "source:deepl/changelog"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:4a3db564448019471aef198f6f1363b4ee68c7816d31d8094a3906bb7542e36a",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:4a3db564448019471aef198f6f1363b4ee68c7816d31d8094a3906bb7542e36a",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "notes": "DeepL's classic neural machine translation architecture (model_type='latency_optimized') predates the current developer release notes archive; no single official API launch day is documented."
+}

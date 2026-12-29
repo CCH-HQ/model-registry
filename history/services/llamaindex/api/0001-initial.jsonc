@@ -1,0 +1,104 @@
+{
+  "changeId": "llamaindex-service-api-0001",
+  "subject": "service:llamaindex/llamacloud-api/api",
+  "subjectPath": "providers/llamaindex/llamacloud-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T05:50:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of LlamaParse & LlamaCloud Platform API service for Q-115.",
+  "sources": [
+    "source:llamaindex/regions-docs",
+    "source:llamaindex/pricing-web",
+    "source:llamaindex/pricing-docs",
+    "source:llamaindex/billing-docs"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LlamaParse & LlamaCloud Platform API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:llamaindex/llamacloud-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:llamaindex/llamaindex"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:llamaindex/llamaindex"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:llamaindex/llamaindex"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "llamaindex-rest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.cloud.llamaindex.ai",
+          "protocol": "llamaindex-rest",
+          "accessRegion": "global",
+          "processingScope": "us",
+          "notes": "North America LlamaParse / LlamaCloud API (AWS us-east-1)."
+        },
+        {
+          "url": "https://api.cloud.eu.llamaindex.ai",
+          "protocol": "llamaindex-rest",
+          "accessRegion": "global",
+          "processingScope": "eu",
+          "notes": "European Union LlamaParse / LlamaCloud API (AWS eu-central-1, EU data residency)."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:llamaindex/regions-docs",
+        "source:llamaindex/pricing-web",
+        "source:llamaindex/pricing-docs",
+        "source:llamaindex/billing-docs"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Unified credit billing: Pay-as-you-go ($0/mo, 10,000 free credits/mo, $1.25 per 1,000 purchased credits = $0.00125/cr, 5 concurrent jobs), Pro ($500/mo incl. 500,000 credits, $1.00 per 1,000 credits = $0.001/cr, 20 concurrent jobs), and Enterprise (custom, 100 concurrent jobs, HIPAA BAA, BYOC/on-prem)."
+    }
+  ]
+}

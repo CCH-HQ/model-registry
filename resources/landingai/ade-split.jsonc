@@ -1,0 +1,35 @@
+{
+  "name": "LandingAI ADE Split",
+  "owner": "org:landingai/landingai",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "LandingAI ADE Split 是 ADE Gen2 平台的同步多文档拆分资源（POST /v2/split），可将包含多个合同、表单或附件的复合文件切分为独立子文档段落。默认运行 split-20261111 快照，单次请求支持多达 136 种拆分文档类型，按输入 Markdown 字符量线性计量积分。",
+    "en": "LandingAI ADE Split is the synchronous multi-document splitting endpoint on ADE Gen2 (POST /v2/split), partitioning bundled files such as loan packets or multi-form PDFs into individual document segments. Running split-20261111 by default with support for up to 136 split types per request, it meters credits strictly by input Markdown character volume."
+  },
+  "meter": "input_characters",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:landingai/landingai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:landingai/dpt3-credit-consumption",
+      "unit": "per_M_characters",
+      "pricingStatus": "public",
+      "charges": {
+        "input_characters": {
+          "price": "2.00",
+          "unit": "per_M_characters",
+          "meter": "1m_input_chars",
+          "note": "1 credit per 5,000 input characters at $0.01/credit = $2.00 per 1,000,000 input characters."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:landingai/dpt3-credit-consumption",
+    "source:landingai/dpt3-split"
+  ]
+}

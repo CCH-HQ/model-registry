@@ -1,0 +1,54 @@
+{
+  "name": "DeepL Language AI & Voice API",
+  "provider": "provider:deepl/deepl-api",
+  "seller": "org:deepl/deepl",
+  "operator": "org:deepl/deepl",
+  "billingEntity": "org:deepl/deepl",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "deepl-rest"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.deepl.com",
+      "protocol": "deepl-rest",
+      "accessRegion": "global",
+      "processingScope": "eu",
+      "notes": "Primary DeepL API Pro endpoint (EU processing default; serves /v2/translate, /v2/document, /v2/write/*, and realtime voice REST session creation)."
+    },
+    {
+      "url": "https://api-free.deepl.com",
+      "protocol": "deepl-rest",
+      "accessRegion": "global",
+      "processingScope": "eu",
+      "notes": "DeepL API Developer (Free) endpoint (1,000,000 Unicode code points/month included, max 1 API key)."
+    },
+    {
+      "url": "https://api-us.deepl.com",
+      "protocol": "deepl-rest",
+      "accessRegion": "global",
+      "processingScope": "us",
+      "notes": "US regional endpoint (requires US data residency addendum)."
+    },
+    {
+      "url": "https://api-jp.deepl.com",
+      "protocol": "deepl-rest",
+      "accessRegion": "global",
+      "processingScope": "jp",
+      "notes": "Japan regional endpoint (requires JP data residency addendum)."
+    }
+  ],
+  "sources": [
+    "source:deepl/about",
+    "source:deepl/regional-endpoints",
+    "source:deepl/pricing",
+    "source:deepl/usage-limits"
+  ],
+  "notes": "Native EUR pricing by DeepL SE (Cologne, Germany): API Developer Free (€0/mo, 1M Unicode code points/mo); API Growth (€29.75/mo or €285.60/yr base + €22.00/1M code points, Voice STT €1.96/hr, Voice STS €3.93/hr); API Enterprise (custom base, identical reference metered EUR rates). Authenticate via Authorization: DeepL-Auth-Key <key>. Real-time voice streaming uses WebSockets after session creation."
+}

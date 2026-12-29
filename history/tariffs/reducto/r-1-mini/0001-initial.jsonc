@@ -1,0 +1,145 @@
+{
+  "changeId": "reducto-tariff-r-1-mini-0001",
+  "subject": "service:reducto/reducto-api/api#prices/r-1-mini",
+  "subjectPath": "providers/reducto/reducto-api/services/api/prices/r-1-mini.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T05:50:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of r-1-mini tariff for Q-115.",
+  "sources": [
+    "source:reducto/pricing-reference"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "r-1-mini"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:reducto/reducto-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:reducto/r-1-mini"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:reducto/reducto"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:reducto/reducto"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "r-1-mini",
+        "r-1-mini-latest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/market",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_k_calls"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:reducto/pricing-reference",
+          "unit": "per_k_calls",
+          "pricingStatus": "public",
+          "charges": {
+            "page": {
+              "price": "1.00",
+              "unit": "per_k_calls",
+              "meter": "1000_pages",
+              "note": "$1.00 per 1,000 pages ($0.001/page) base rate. Optional OCR & citations add-on is +$1.00 per 1,000 pages (tracked in resource:reducto/parse-addons)."
+            }
+          },
+          "rules": {
+            "batch-queue": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "affects": [
+                "page"
+              ],
+              "multiplier": "0.8",
+              "source": "source:reducto/pricing-reference",
+              "note": "Batch Queue (12-hour SLA): 20% discount = $0.80 per 1,000 pages ($0.0008/page)."
+            }
+          },
+          "notes": "Direct USD per-product pricing effective 2026-09-01. With preview auto_route=true, pages routed to r-1 bill at $10.00/1,000 pages.",
+          "sources": [
+            "source:reducto/pricing-reference",
+            "source:reducto/pricing",
+            "source:reducto/blog-r1-mini"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/resourceRefs",
+      "newValue": [
+        "resource:reducto/parse-addons"
+      ]
+    }
+  ]
+}

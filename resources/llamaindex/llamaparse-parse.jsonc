@@ -1,0 +1,49 @@
+{
+  "name": "LlamaParse Parse v2 (All Tiers & Media)",
+  "owner": "org:llamaindex/llamaindex",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "LlamaParse Parse v2 提供多档位统一积分制文档解析，涵盖无 AI 快速解析（Fast 1 积分/页）、经济档（Cost-Effective 3 积分/页）、代理档（Agentic 10 积分/页）与增强代理档（Agentic Plus 25 积分/页），以及电子表格按单元格、音频按分钟计量和 48 小时免费缓存命中机制。",
+    "en": "LlamaParse Parse v2 meters document parsing in unified credits across Fast (1 cr/page, no AI), Cost-Effective (3 cr/page), Agentic (10 cr/page), and Agentic Plus (25 cr/page), alongside spreadsheets (1 cr per 20,000 non-empty cells, min 1/sheet), audio (3 cr/min), optional add-ons (+5 cr high-effort confidence, +10 cr enriched forms), and free 48-hour cached re-parses."
+  },
+  "meter": "parsed_page_or_unit",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:llamaindex/llamacloud-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:llamaindex/pricing-docs",
+      "unit": "per_credit",
+      "pricingStatus": "public",
+      "charges": {
+        "credit": {
+          "price": "0.00125",
+          "unit": "per_credit",
+          "meter": "llamacloud_credit",
+          "note": "PAYG credit rate ($1.25/1,000 credits; Pro $0.001/credit). Parse v2: Fast 1 cr/pg, Cost-Effective 3 cr/pg, Agentic 10 cr/pg, Agentic Plus 25 cr/pg; spreadsheets 1 cr/20k cells; audio 3 cr/min."
+        }
+      },
+      "rules": {
+        "pro-plan": {
+          "kind": "service_tier",
+          "tier": "pro",
+          "effect": "multiplier",
+          "affects": [
+            "credit"
+          ],
+          "multiplier": "0.8",
+          "source": "source:llamaindex/pricing-web",
+          "note": "Pro plan credit rate: $0.001/credit ($1.00 per 1,000 credits)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:llamaindex/pricing-docs",
+    "source:llamaindex/pricing-web",
+    "source:llamaindex/parse-tiers"
+  ]
+}

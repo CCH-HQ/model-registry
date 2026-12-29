@@ -1,0 +1,56 @@
+{
+  "name": "LandingAI ADE Extract",
+  "owner": "org:landingai/landingai",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "LandingAI ADE Extract 是代理式文档提取平台的结构化字段抽取资源，通过 POST /v2/extract 与异步 /v2/extract/jobs（以及 Gen1 /v1/ade/extract）按用户提供的 JSON Schema 从已解析文档中提取键值对与溯源引用。接口按输入字符数与输出字符数双向计量积分，支持同步优先档与半价异步标准档，并支持零数据保留选项。",
+    "en": "LandingAI ADE Extract is the schema-driven structured extraction endpoint on /v2/extract and /v2/extract/jobs (plus legacy Gen1 /v1/ade/extract), extracting typed JSON fields with source references from parsed document Markdown. Billed in LandingAI credits by both input and output character volume across Priority and half-price Standard asynchronous tiers, it supports snapshots extract-20260903 and extract-20261111."
+  },
+  "meter": "input_and_output_characters",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:landingai/landingai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:landingai/dpt3-credit-consumption",
+      "unit": "per_M_characters",
+      "pricingStatus": "public",
+      "charges": {
+        "input_characters": {
+          "price": "4.00",
+          "unit": "per_M_characters",
+          "meter": "1m_input_chars",
+          "note": "Priority tier: 1 credit per 2,500 input characters at $0.01/cr = $4.00/1M input chars."
+        },
+        "output_characters": {
+          "price": "20.00",
+          "unit": "per_M_characters",
+          "meter": "1m_output_chars",
+          "note": "Priority tier: 1 credit per 500 output characters at $0.01/cr = $20.00/1M output chars."
+        }
+      },
+      "rules": {
+        "standard-jobs-tier": {
+          "kind": "service_tier",
+          "tier": "standard",
+          "effect": "multiplier",
+          "affects": [
+            "input_characters",
+            "output_characters"
+          ],
+          "multiplier": "0.5",
+          "source": "source:landingai/dpt3-credit-consumption",
+          "note": "Standard async Extract Jobs (and ADE Gen1 /v1/ade/extract): 1 cr/5,000 input chars ($2.00/1M) + 1 cr/1,000 output chars ($10.00/1M)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:landingai/dpt3-credit-consumption",
+    "source:landingai/dpt3-extract",
+    "source:landingai/ade-credit-consumption"
+  ]
+}

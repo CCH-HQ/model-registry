@@ -1,0 +1,37 @@
+{
+  "name": "DeepL Document Translation",
+  "owner": "org:deepl/deepl",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "DeepL Document Translation（POST /v2/document）提供整份文件格式保留翻译，支持 Word、PDF、PowerPoint、Excel、ODT、RTF、图片、XLIFF 及 HTML 等格式。接口按输入文件的 Unicode 码点数量计量，其中富文档格式每次上传设有最低计费字符门槛，纯文本格式按实际字符数计费。",
+    "en": "DeepL Document Translation (POST /v2/document) translates entire files (.docx, .pdf, .pptx, .xlsx, .odt, .rtf, images, XLIFF, HTML) while preserving layout and formatting. Metered by Unicode code points on paid API plans, rich document formats enforce a per-upload minimum character floor while plain text formats bill exact character counts."
+  },
+  "meter": "unicode_code_points",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:deepl/deepl-api/api"
+  ],
+  "quotes": {
+    "EUR": {
+      "source": "source:deepl/pricing",
+      "unit": "per_M_characters",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "22.00",
+          "unit": "per_M_characters",
+          "meter": "1m_unicode_code_points",
+          "minimumQuantity": 50000,
+          "note": "€22.00 per 1,000,000 Unicode code points; rich document formats (.docx, .pdf, .pptx, .xlsx, .odt, .rtf, images, etc.) bill a minimum of 50,000 characters per document."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:deepl/pricing",
+    "source:deepl/usage-limits",
+    "source:deepl/model-types"
+  ]
+}

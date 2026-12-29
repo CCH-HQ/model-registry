@@ -1,0 +1,60 @@
+{
+  "offer": "r-1-mini",
+  "service": "service:reducto/reducto-api/api",
+  "target": "model:reducto/r-1-mini",
+  "seller": "org:reducto/reducto",
+  "billingEntity": "org:reducto/reducto",
+  "callIds": [
+    "r-1-mini",
+    "r-1-mini-latest"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_k_calls",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:reducto/pricing-reference",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "page": {
+          "price": "1.00",
+          "unit": "per_k_calls",
+          "meter": "1000_pages",
+          "note": "$1.00 per 1,000 pages ($0.001/page) base rate. Optional OCR & citations add-on is +$1.00 per 1,000 pages (tracked in resource:reducto/parse-addons)."
+        }
+      },
+      "rules": {
+        "batch-queue": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "page"
+          ],
+          "multiplier": "0.8",
+          "source": "source:reducto/pricing-reference",
+          "note": "Batch Queue (12-hour SLA): 20% discount = $0.80 per 1,000 pages ($0.0008/page)."
+        }
+      },
+      "notes": "Direct USD per-product pricing effective 2026-09-01. With preview auto_route=true, pages routed to r-1 bill at $10.00/1,000 pages.",
+      "sources": [
+        "source:reducto/pricing-reference",
+        "source:reducto/pricing",
+        "source:reducto/blog-r1-mini"
+      ]
+    }
+  },
+  "resourceRefs": [
+    "resource:reducto/parse-addons"
+  ]
+}

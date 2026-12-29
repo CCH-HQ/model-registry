@@ -1,0 +1,65 @@
+{
+  "offer": "dpt-3-verity",
+  "service": "service:landingai/landingai-api/api",
+  "target": "model:landingai/dpt-3-verity",
+  "seller": "org:landingai/landingai",
+  "billingEntity": "org:landingai/landingai",
+  "callIds": [
+    "dpt-3-verity",
+    "dpt-3-verity-latest",
+    "dpt-3-verity-20261125"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_k_calls",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:landingai/dpt3-credit-consumption",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "page": {
+          "price": "3.00",
+          "unit": "per_k_calls",
+          "meter": "1000_pages",
+          "note": "Priority tier (synchronous /v2/parse and priority /v2/parse/jobs): 0.3 credit/page at $0.01/credit = $0.003/page ($3.00/1,000 pages)."
+        },
+        "output_characters": {
+          "price": "2.00",
+          "unit": "per_M_characters",
+          "meter": "1m_output_chars",
+          "note": "Priority tier output text charge: 0.2 credit per 1,000 output characters at $0.01/credit = $0.002/1k chars ($2.00/1M output chars). Totals round up to nearest 0.1 credit."
+        }
+      },
+      "rules": {
+        "standard-jobs-tier": {
+          "kind": "service_tier",
+          "tier": "standard",
+          "effect": "multiplier",
+          "affects": [
+            "page",
+            "output_characters"
+          ],
+          "multiplier": "0.5",
+          "source": "source:landingai/dpt3-credit-consumption",
+          "note": "Standard async Parse Jobs tier: 50% credit rate = 0.15 credit/page ($1.50/1,000 pages) + 0.1 credit/1,000 output chars ($1.00/1M output chars)."
+        }
+      },
+      "notes": "Credit price is $0.01 USD/credit across Explore and Team plans in US and EU regions.",
+      "sources": [
+        "source:landingai/dpt3-credit-consumption",
+        "source:landingai/pricing",
+        "source:landingai/dpt3-parse-models"
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "offer": "ocria-1.7-2b",
+  "service": "service:llamaindex/llamacloud-api/api",
+  "target": "model:llamaindex/ocria-1.7-2b",
+  "seller": "org:llamaindex/llamaindex",
+  "billingEntity": "org:llamaindex/llamaindex",
+  "callIds": [
+    "cost_effective"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_k_calls",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:llamaindex/pricing-docs",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "page": {
+          "price": "3.75",
+          "unit": "per_k_calls",
+          "meter": "1000_pages",
+          "note": "LlamaParse v2 Cost-Effective tier (OCRia-1.7-2B): 3 credits/page. At PAYG rate ($1.25/1,000 credits) = $3.75 per 1,000 pages ($0.00375/page). 48-hour smart cache re-parses cost 0 credits."
+        }
+      },
+      "rules": {
+        "pro-plan": {
+          "kind": "service_tier",
+          "tier": "pro",
+          "effect": "multiplier",
+          "affects": [
+            "page"
+          ],
+          "multiplier": "0.8",
+          "source": "source:llamaindex/pricing-web",
+          "note": "Pro plan ($1.00 per 1,000 credits): 3 credits/page = $3.00 per 1,000 pages ($0.003/page)."
+        }
+      },
+      "notes": "PAYG includes 10,000 free credits/month (~3,333 Cost-Effective pages). Optional enriched forms (+10 cr/page) and high-effort confidence (+5 cr/page).",
+      "sources": [
+        "source:llamaindex/pricing-docs",
+        "source:llamaindex/pricing-web",
+        "source:llamaindex/billing-docs"
+      ]
+    }
+  },
+  "resourceRefs": [
+    "resource:llamaindex/llamaparse-parse"
+  ]
+}

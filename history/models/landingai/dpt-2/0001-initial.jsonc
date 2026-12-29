@@ -1,0 +1,157 @@
+{
+  "changeId": "landingai-model-dpt-2-0001",
+  "subject": "model:landingai/dpt-2",
+  "subjectPath": "models/landingai/dpt-2/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T05:50:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of DPT-2 for Q-115.",
+  "sources": [
+    "source:landingai/ade-parse-models",
+    "source:landingai/ade-changelog",
+    "source:landingai/blog-dpt2"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "DPT-2"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:landingai/dpt-2"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:landingai/landingai"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "1"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "ocr"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-09-30",
+        "dateStatus": "confirmed",
+        "source": "source:landingai/ade-changelog",
+        "sourceKind": "api_changelog",
+        "timezoneNote": "Introduced 2025-09-30; GA on 2025-11-10; all aliases and historical pinned snapshots migrated to dpt-2-20260903 by 2026-10-08."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "document",
+          "image"
+        ],
+        "output": [
+          "text",
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "pdf_input": true,
+        "vision": true,
+        "structured_output": true,
+        "batch_api": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "DPT-2 是 LandingAI 初代代理式文档提取（ADE Gen1）平台的闭源文档解析模型，用于将 PDF、图像及电子表格文档解析为带坐标块和定位字典的结构化文本与单元格级表格。该模型通过 ADE Gen1 的同步与异步解析接口提供，支持合并单元格、多层表头与自定义提示词参数；自 2026 年 10 月起所有旧快照与默认别名均已统一路由至 dpt-2-20260903，供尚未迁移至 DPT-3 的存量文档处理工作流继续使用。",
+        "en": "DPT-2 is LandingAI's first-generation proprietary document parsing model served on the legacy ADE Gen1 synchronous and asynchronous Parse APIs. Accepting PDF, image, and spreadsheet inputs, it converts multi-level headers, merged cells, and mixed document layouts into chunked Markdown and cell-aligned grounding dictionaries, and remains the only ADE model supporting legacy custom_prompts parameters. Since October 2026 all DPT-2 aliases and earlier pinned snapshot IDs route uniformly to dpt-2-20260903, giving existing production integrations a stable managed cloud endpoint while migrating to ADE Gen2 and DPT-3."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:landingai/ade-parse-models",
+        "source:landingai/ade-changelog",
+        "source:landingai/blog-dpt2"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:9c5c7de780e2191cbae9cf1c92a54caf75c5549323d600b9b52c73362c4a0adf",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:9c5c7de780e2191cbae9cf1c92a54caf75c5549323d600b9b52c73362c4a0adf",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "name": "LlamaParse Classify",
+  "owner": "org:llamaindex/llamaindex",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "LlamaParse Classify 根据规则或视觉特征对文档进行自动分类，Fast 文本分类消耗 1 积分/页叠加解析费（默认合计 2 积分/页），Multimodal 多模态分类消耗 2 积分/页叠加解析费。",
+    "en": "LlamaParse Classify categorizes documents using rule-based text or multimodal inspection: Fast classification consumes 1 credit/page plus parse (2 cr/page with Fast parse) and Multimodal consumes 2 credits/page plus parse."
+  },
+  "meter": "classified_page",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:llamaindex/llamacloud-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:llamaindex/pricing-docs",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "page": {
+          "price": "2.50",
+          "unit": "per_k_calls",
+          "meter": "1000_pages_fast_classify",
+          "note": "Fast classify (1 cr/pg) + Fast parse (1 cr/pg) = 2 cr/pg = $2.50/1,000 pages PAYG ($2.00 Pro). Multimodal classify is 2 cr/pg + parse."
+        }
+      },
+      "rules": {
+        "pro-plan": {
+          "kind": "service_tier",
+          "tier": "pro",
+          "effect": "multiplier",
+          "affects": [
+            "page"
+          ],
+          "multiplier": "0.8",
+          "source": "source:llamaindex/pricing-web",
+          "note": "Pro plan ($1.00/1,000 cr): $2.00/1,000 pages."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:llamaindex/pricing-docs",
+    "source:llamaindex/classify-docs"
+  ]
+}

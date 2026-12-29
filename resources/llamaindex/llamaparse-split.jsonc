@@ -1,0 +1,48 @@
+{
+  "name": "LlamaParse Split",
+  "owner": "org:llamaindex/llamaindex",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "LlamaParse Split 按类别描述将复合 PDF 切分为独立逻辑文档，消耗 3 积分/页拆分费叠加前置解析费（默认 Fast 解析 1 积分/页，合计 4 积分/页）。",
+    "en": "LlamaParse Split partitions bundled documents into logical sub-documents by category rules, metering 3 credits/page for splitting plus parsing credits (default Fast parse 1 cr/page = 4 cr/page total)."
+  },
+  "meter": "split_page",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:llamaindex/llamacloud-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:llamaindex/pricing-docs",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "page": {
+          "price": "5.00",
+          "unit": "per_k_calls",
+          "meter": "1000_pages_with_fast_parse",
+          "note": "3 cr/page split + 1 cr/page default Fast parse = 4 cr/page = $5.00/1,000 pages PAYG ($4.00/1,000 pages Pro)."
+        }
+      },
+      "rules": {
+        "pro-plan": {
+          "kind": "service_tier",
+          "tier": "pro",
+          "effect": "multiplier",
+          "affects": [
+            "page"
+          ],
+          "multiplier": "0.8",
+          "source": "source:llamaindex/pricing-web",
+          "note": "Pro plan ($1.00/1,000 cr): $4.00/1,000 pages."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:llamaindex/pricing-docs",
+    "source:llamaindex/split-docs"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "DeepL Voice Speech-to-Speech Translation",
+  "owner": "org:deepl/deepl",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "DeepL Voice STS 是 DeepL 实时语音接口启用译文语音输出时的实时语音到语音翻译计量档位，支持说话人声纹匹配与自动路由 Aure v2 模型，单会话可输出一路译文语音及最多五路译文字幕，按音频时长计费。",
+    "en": "DeepL Voice Speech-to-Speech meters real-time streaming voice translation sessions with live translated speech audio output alongside up to five simultaneous text caption targets, supporting speaker voice matching and Aure v2 routing on paid DeepL API plans."
+  },
+  "meter": "audio_hour",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:deepl/deepl-api/api"
+  ],
+  "quotes": {
+    "EUR": {
+      "source": "source:deepl/pricing",
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_session": {
+          "price": "3.93",
+          "unit": "per_hour",
+          "meter": "sts_audio_hour",
+          "note": "DeepL Voice API translated speech output (STS): €3.93/hour (393 EUR cents/hr) on API Growth and API Enterprise."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:deepl/pricing",
+    "source:deepl/voice-overview",
+    "source:deepl/voice-requirements"
+  ]
+}

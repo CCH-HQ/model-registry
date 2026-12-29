@@ -1,0 +1,160 @@
+{
+  "changeId": "landingai-model-dpt-3-verity-0001",
+  "subject": "model:landingai/dpt-3-verity",
+  "subjectPath": "models/landingai/dpt-3-verity/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T05:50:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of DPT-3 Verity for Q-115.",
+  "sources": [
+    "source:landingai/dpt3-parse-models",
+    "source:landingai/dpt3-changelog",
+    "source:landingai/blog-verity"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "DPT-3 Verity"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:landingai/dpt-3"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:landingai/landingai"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "1"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "ocr"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "fast",
+        "lightweight"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-08-21",
+        "dateStatus": "confirmed",
+        "source": "source:landingai/dpt3-changelog",
+        "sourceKind": "api_changelog",
+        "timezoneNote": "Preview launched 2026-08-21; GA on 2026-12-07 with default snapshot dpt-3-verity-20261125."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "document",
+          "image"
+        ],
+        "output": [
+          "text",
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "pdf_input": true,
+        "vision": true,
+        "structured_output": true,
+        "batch_api": true,
+        "fast_mode": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "DPT-3 Verity 是 LandingAI 在 ADE Gen2 平台发布的低延迟闭源文档解析模型，专为原生电子 PDF 与 Office 拉丁文字文档（含土耳其语）设计，不面向扫描件、手写体、非拉丁脚本或数学公式。该模型以 dpt-3-verity-20261125 为默认正式快照，对正文、表格与页边注中的每个转录词语输出逐词坐标定位及 0 至 1 区间的置信度评分，便于企业高吞吐流水线按阈值分流人工复核，同时支持同步优先档与异步标准档云端托管调用。",
+        "en": "DPT-3 Verity is LandingAI's low-latency proprietary document parsing model on the ADE Gen2 platform, tailored specifically for digitally created PDF and Office documents in Latin scripts including Turkish rather than scans, handwriting, non-Latin scripts, math formulas, or figure captions. Running on default snapshot dpt-3-verity-20261125, it emits structured Markdown alongside word-level visual grounding and per-word confidence scores between 0 and 1 across body text, tables, and marginalia so automated pipelines can route uncertain spans for human review. It is delivered exclusively via LandingAI's managed cloud API in Priority and Standard asynchronous tiers."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:landingai/dpt3-parse-models",
+        "source:landingai/dpt3-changelog",
+        "source:landingai/blog-verity"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0934c0be0b42894fc05cbc0dbb6c2c0bc4aaea1550e19268e25d43b4ee8be265",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0934c0be0b42894fc05cbc0dbb6c2c0bc4aaea1550e19268e25d43b4ee8be265",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

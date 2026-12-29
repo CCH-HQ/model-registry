@@ -1,0 +1,35 @@
+{
+  "name": "LandingAI ADE Classify",
+  "owner": "org:landingai/landingai",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "LandingAI ADE Classify 是 ADE Gen2 平台的同步文档分类资源（POST /v2/classify），依据用户定义的分类标签与说明识别单页或多页文档所属类别。默认运行 classify-20261111 快照，按已分类页数固定消耗积分，未能匹配任何类别的未分类页面不计费，适合作为大规模文档解析前的路由与过滤环节。",
+    "en": "LandingAI ADE Classify is the synchronous document classification endpoint on ADE Gen2 (POST /v2/classify), assigning custom document types from user-defined labels and descriptions. Running snapshot classify-20261111 by default, it meters credits per classified page while charging zero credits for unclassified pages, making it suitable for upstream document triage and routing."
+  },
+  "meter": "classified_page",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:landingai/landingai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:landingai/dpt3-credit-consumption",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "page": {
+          "price": "5.00",
+          "unit": "per_k_calls",
+          "meter": "1000_classified_pages",
+          "note": "0.5 credit per classified page at $0.01/credit = $0.005/page ($5.00/1,000 classified pages). Unclassified pages cost 0 credits."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:landingai/dpt3-credit-consumption",
+    "source:landingai/dpt3-classify"
+  ]
+}

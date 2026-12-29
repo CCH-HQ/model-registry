@@ -1,0 +1,48 @@
+{
+  "name": "LlamaParse Extract v2",
+  "owner": "org:llamaindex/llamaindex",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "LlamaParse Extract v2 按 JSON Schema 从文档中抽取结构化字段，提供 Turbo（10 积分/页，免解析费）、Cost-Effective（5+3=8 积分/页）、Agentic（15+10=25 积分/页）与 Agentic Plus（50+10=60 积分/页）四档组合计费。",
+    "en": "LlamaParse Extract v2 extracts schema-typed structured data from documents in four credit tiers combining extraction and parse charges: Turbo (10 cr/page, zero parse fee), Cost-Effective (5 extract + 3 parse = 8 cr/page), Agentic (15 + 10 = 25 cr/page), and Agentic Plus (50 + 10 = 60 cr/page)."
+  },
+  "meter": "extracted_page",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:llamaindex/llamacloud-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:llamaindex/pricing-docs",
+      "unit": "per_credit",
+      "pricingStatus": "public",
+      "charges": {
+        "credit": {
+          "price": "0.00125",
+          "unit": "per_credit",
+          "meter": "llamacloud_credit",
+          "note": "PAYG $0.00125/cr (Pro $0.001/cr). Extract v2 total rates: Turbo 10 cr/pg, Cost-Effective 8 cr/pg, Agentic 25 cr/pg, Agentic Plus 60 cr/pg."
+        }
+      },
+      "rules": {
+        "pro-plan": {
+          "kind": "service_tier",
+          "tier": "pro",
+          "effect": "multiplier",
+          "affects": [
+            "credit"
+          ],
+          "multiplier": "0.8",
+          "source": "source:llamaindex/pricing-web",
+          "note": "Pro plan credit rate: $0.001/credit."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:llamaindex/pricing-docs",
+    "source:llamaindex/extract-docs"
+  ]
+}

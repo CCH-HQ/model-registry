@@ -1,0 +1,36 @@
+{
+  "name": "DeepL Voice Speech-to-Text & Text Translation",
+  "owner": "org:deepl/deepl",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "DeepL Voice STT 是 DeepL 实时语音接口的纯语音转写与文本字幕翻译计量档位，支持单会话同时输出最多五种目标语言实时字幕以及术语表与口语词定制，按实时音频时长计费。",
+    "en": "DeepL Voice Speech-to-Text meters real-time streaming audio transcription and live translated text captions for up to five simultaneous target languages with custom glossaries and spoken terms, without translated speech audio synthesis, billed by streamed audio duration."
+  },
+  "meter": "audio_hour",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:deepl/deepl-api/api"
+  ],
+  "quotes": {
+    "EUR": {
+      "source": "source:deepl/pricing",
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_session": {
+          "price": "1.96",
+          "unit": "per_hour",
+          "meter": "stt_audio_hour",
+          "note": "DeepL Voice API transcription + text translation (STT): €1.96/hour (196 EUR cents/hr) on API Growth and API Enterprise."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:deepl/pricing",
+    "source:deepl/voice-overview",
+    "source:deepl/voice-sessions"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "name": "DeepL Translation (quality_optimized)",
+  "family": "family:deepl/deepl-translate",
+  "publisher": "org:deepl/deepl",
+  "revision": "1",
+  "tasks": [
+    "translation"
+  ],
+  "positioning": [
+    "specialized",
+    "workhorse"
+  ],
+  "stage": "ga",
+  "release": {
+    "dateStatus": "pending",
+    "source": "source:deepl/changelog",
+    "sourceKind": "api_changelog",
+    "timezoneNote": "DeepL API changelog records Q4 2024 introduction of the model_type parameter and LLM-powered quality_optimized translation models without a specific day of month; all language pairs gained full support as of December 2025."
+  },
+  "architecture": {
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {},
+  "description": {
+    "zh-CN": "DeepL Translation (quality_optimized) 是 DeepL SE 面向高准确度翻译推出的闭源大语言翻译模式，通过 /v2/translate 接口的 model_type=quality_optimized（或兼容别名 prefer_quality_optimized）显式调用。该模式全面支持全部语言对，兼容术语表、正式度、自定义指令、翻译记忆库与 XML/HTML 标签保护，并在响应中返回 model_type_used 标识，仅经云端按源文本码点托管提供。",
+    "en": "DeepL Translation (quality_optimized) is DeepL SE's proprietary quality-oriented LLM translation mode selected via model_type=quality_optimized (or legacy alias prefer_quality_optimized) on the /v2/translate text endpoint. Supporting every source and target language pair in the DeepL catalog since December 2025, it integrates glossaries, formality controls, custom instructions, style rules, translation memory matches, and XML/HTML tag handling while reporting model_type_used in responses. Offered solely via DeepL's managed cloud API across EU, US, and JP regional endpoints, it is metered by source Unicode code points."
+  },
+  "sources": [
+    "source:deepl/model-types",
+    "source:deepl/about",
+    "source:deepl/changelog"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:d05e9d82320a3efb1eb52c86d182f156950c3cb0ce08f407bb9f30e08c953bac",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:d05e9d82320a3efb1eb52c86d182f156950c3cb0ce08f407bb9f30e08c953bac",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "notes": "DeepL's next-generation LLM translation model family (model_type='quality_optimized') rolled out progressively by language pair starting in late 2024; DeepL's official developer changelog does not publish a single canonical API launch day."
+}
