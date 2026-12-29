@@ -1,0 +1,53 @@
+{
+  "id": "benchmark:arcprize/arc-agi-2",
+  "name": "ARC-AGI-2",
+  "maintainer": "org:arcprize/arcprize",
+  "version": "2.0",
+  "task": "reasoning",
+  "subsets": [
+    {
+      "key": "training",
+      "name": "Training Set",
+      "sampleCount": 1000
+    },
+    {
+      "key": "public-eval",
+      "name": "Public Evaluation",
+      "sampleCount": 120
+    },
+    {
+      "key": "semi-private-eval",
+      "name": "Semi-Private Evaluation",
+      "sampleCount": 120
+    },
+    {
+      "key": "private-eval",
+      "name": "Private Evaluation",
+      "sampleCount": 120
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://arcprize.org/arc-agi/2",
+  "kind": "static_dataset",
+  "tags": [
+    "abstract-reasoning",
+    "fluid-intelligence",
+    "generalization"
+  ],
+  "description": {
+    "zh-CN": "ARC-AGI-2 是由 ARC Prize 基金会发布的抽象与语境推理评测基准，通过二维网格符号变换任务考察模型在陌生规则上的少样本归纳与组合泛化能力。全集分为训练集（1000 题）、公开评测集（120 题）、半私有评测集（120 题）与私有评测集（120 题），每道任务均经人类双次尝试可解性校准，按严格网格完全匹配准确率（%）计分。",
+    "en": "ARC-AGI-2 is an abstract visual-symbolic reasoning benchmark developed by the ARC Prize Foundation to evaluate fluid intelligence and novel rule generalization from few input-output grid demonstrations. Comprising 1,000 training tasks plus 120 public, 120 semi-private, and 120 private evaluation tasks calibrated for human solvability, models are scored by exact grid-match accuracy percentage under pass@2 attempts."
+  },
+  "sources": [
+    "source:benchmarks/arc-agi-2-site",
+    "source:benchmarks/arc-agi-2-paper",
+    "source:benchmarks/arcprize-leaderboard"
+  ],
+  "notes": "Dataset distributed under Apache-2.0 license (training & public eval); semi-private and private splits are held out by ARC Prize Foundation for independent verification."
+}

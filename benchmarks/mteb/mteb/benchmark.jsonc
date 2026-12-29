@@ -1,0 +1,50 @@
+{
+  "id": "benchmark:mteb/mteb",
+  "name": "MTEB (Massive Text Embedding Benchmark)",
+  "maintainer": "org:mteb/mteb",
+  "version": "v2",
+  "task": "embedding",
+  "subsets": [
+    {
+      "key": "english-v2",
+      "name": "MTEB (English, v2)"
+    },
+    {
+      "key": "multilingual-v2",
+      "name": "MTEB (Multilingual, v2)"
+    },
+    {
+      "key": "chinese-cmteb",
+      "name": "C-MTEB (Chinese)"
+    },
+    {
+      "key": "code",
+      "name": "MTEB (Code)"
+    }
+  ],
+  "metric": "mean_score",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://huggingface.co/spaces/mteb/leaderboard",
+  "kind": "dynamic_leaderboard",
+  "tags": [
+    "embedding",
+    "retrieval",
+    "semantic-similarity",
+    "multilingual"
+  ],
+  "description": {
+    "zh-CN": "MTEB（大规模文本向量评测基准，含多语言扩展 MMTEB 与中文子集 C-MTEB）是评估向量表示模型综合检索与语义表征能力的公开基准与榜单体系。评测涵盖文本检索、重排、分类、聚类、语义相似度（STS）、句对分类、摘要与双语挖掘八大任务类别，按各任务主指标换算至 0–100 百分制后的加权或任务均值（%）计分。",
+    "en": "MTEB (Massive Text Embedding Benchmark, encompassing MMTEB and C-MTEB) is an open evaluation suite and public leaderboard measuring embedding model quality across eight task categories: retrieval, reranking, classification, clustering, semantic textual similarity, pair classification, summarization, and bitext mining. Aggregate scores are reported as mean task percentages on a 0–100 scale."
+  },
+  "sources": [
+    "source:benchmarks/mteb-paper",
+    "source:benchmarks/mteb-leaderboard",
+    "source:benchmarks/mteb-repo"
+  ],
+  "notes": "Evaluation package released under Apache-2.0 license; compare scores strictly within the same MTEB suite version (e.g., English v2, Multilingual v2, or C-MTEB)."
+}

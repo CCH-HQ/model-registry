@@ -1,0 +1,58 @@
+{
+  "id": "benchmark:video-mme/video-mme",
+  "name": "Video-MME",
+  "maintainer": "org:video-mme/video-mme",
+  "version": "1.0",
+  "task": "video-understanding",
+  "subsets": [
+    {
+      "key": "without-subtitles",
+      "name": "Without Subtitles",
+      "sampleCount": 2700
+    },
+    {
+      "key": "with-subtitles",
+      "name": "With Subtitles",
+      "sampleCount": 2700
+    },
+    {
+      "key": "short",
+      "name": "Short Videos (<2 min)",
+      "sampleCount": 900
+    },
+    {
+      "key": "medium",
+      "name": "Medium Videos (4–15 min)",
+      "sampleCount": 900
+    },
+    {
+      "key": "long",
+      "name": "Long Videos (30–60 min)",
+      "sampleCount": 900
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://video-mme.github.io/",
+  "kind": "static_dataset",
+  "tags": [
+    "video-understanding",
+    "multimodal",
+    "long-video"
+  ],
+  "description": {
+    "zh-CN": "Video-MME 是面向多模态大模型的综合视频理解评测基准，包含 900 段覆盖 6 大视觉领域、总时长 254 小时的手工精选视频（按短、中、长三档时长均匀分布）与 2,700 道专家标注单项选择题。评测支持无字幕与带字幕两种输入条件以区分纯视觉时序理解与音视频融合能力，按答题准确率（%）计分。",
+    "en": "Video-MME is a comprehensive video understanding benchmark for multimodal language models comprising 900 manually curated videos totaling 254 hours across six visual domains and 2,700 expert-annotated multiple-choice questions split evenly across short, medium, and long durations. Results report accuracy percentage with or without subtitle tracks."
+  },
+  "sources": [
+    "source:benchmarks/video-mme-site",
+    "source:benchmarks/video-mme-paper",
+    "source:benchmarks/video-mme-repo"
+  ],
+  "notes": "Benchmark metadata and evaluation code are publicly maintained by MME-Benchmarks; evaluation reports should specify frame sampling count and subtitle availability."
+}

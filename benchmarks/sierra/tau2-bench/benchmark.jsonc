@@ -1,0 +1,49 @@
+{
+  "id": "benchmark:sierra/tau2-bench",
+  "name": "τ²-bench",
+  "maintainer": "org:sierra/sierra",
+  "version": "2.0",
+  "task": "decision",
+  "subsets": [
+    {
+      "key": "airline",
+      "name": "Airline Domain"
+    },
+    {
+      "key": "retail",
+      "name": "Retail Domain"
+    },
+    {
+      "key": "telecom",
+      "name": "Telecom Dual-Control Domain"
+    },
+    {
+      "key": "average",
+      "name": "Cross-Domain Average"
+    }
+  ],
+  "metric": "pass_at_1",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://taubench.com/",
+  "kind": "static_dataset",
+  "tags": [
+    "tool-use",
+    "conversational-agent",
+    "policy-following"
+  ],
+  "description": {
+    "zh-CN": "τ²-bench 是由 Sierra 研究团队开发的双控多轮对话智能体评测基准，在 τ-bench 基础上扩展出航空、零售与电信三大真实客服与故障排查领域。智能体与模拟用户双方均可调用领域工具修改环境状态，评测要求模型严格遵守业务规范并达成目标数据库终态，按 pass@1 或 pass^k 成功率（%）计分。",
+    "en": "τ²-bench is a conversational agent benchmark maintained by Sierra Research evaluating policy adherence and multi-turn tool execution across Airline, Retail, and dual-control Telecom environments where both the agent and simulated user invoke tools. Episodes are graded deterministically against final environment database state and reported as pass@1 or pass^k percentage."
+  },
+  "sources": [
+    "source:benchmarks/tau2-bench-site",
+    "source:benchmarks/tau2-bench-paper",
+    "source:benchmarks/tau2-bench-repo"
+  ],
+  "notes": "Code and task environments released under the MIT license; report which user-simulator model and domain subset are used."
+}

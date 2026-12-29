@@ -1,0 +1,44 @@
+{
+  "id": "benchmark:osworld/osworld",
+  "name": "OSWorld",
+  "maintainer": "org:osworld/xlang-ai",
+  "version": "2025-verified",
+  "task": "decision",
+  "subsets": [
+    {
+      "key": "full",
+      "name": "OSWorld Full",
+      "sampleCount": 369
+    },
+    {
+      "key": "osworld-verified",
+      "name": "OSWorld-Verified",
+      "sampleCount": 369
+    }
+  ],
+  "metric": "success_rate",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://os-world.github.io/",
+  "kind": "static_dataset",
+  "tags": [
+    "computer-use",
+    "gui-agent",
+    "desktop",
+    "multimodal"
+  ],
+  "description": {
+    "zh-CN": "OSWorld 是由香港大学 XLANG 实验室维护的真实桌面操作系统计算机操控评测基准，包含 369 项跨浏览器、办公套件、代码编辑器、终端与多应用协作的端到端任务（含人工核验版 OSWorld-Verified）。智能体需通过屏幕视觉观察与键鼠或命令行动作在真实虚拟机中完成操作，由确定性执行脚本判定任务成功率（%）。",
+    "en": "OSWorld is an execution-based computer-use benchmark maintained by XLANG Lab featuring 369 open-ended desktop tasks across real Ubuntu, Windows, and macOS applications, including the human-audited OSWorld-Verified suite. Agents observe live desktop screens or accessibility trees and execute mouse, keyboard, or bash actions, scored by deterministic task completion success rate percentage."
+  },
+  "sources": [
+    "source:benchmarks/osworld-site",
+    "source:benchmarks/osworld-paper",
+    "source:benchmarks/osworld-repo"
+  ],
+  "notes": "Released under the Apache-2.0 license; evaluation reports should specify max step budget and observation mode (screenshot-only vs accessibility tree)."
+}

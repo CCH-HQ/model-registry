@@ -1,0 +1,48 @@
+{
+  "id": "benchmark:berkeley-gorilla/bfcl",
+  "name": "Berkeley Function Calling Leaderboard (BFCL)",
+  "maintainer": "org:berkeley-gorilla/gorilla",
+  "version": "v4",
+  "task": "decision",
+  "subsets": [
+    {
+      "key": "v1",
+      "name": "BFCL v1 (Single-Turn AST & Exec)"
+    },
+    {
+      "key": "v2",
+      "name": "BFCL v2 (Live User Functions)"
+    },
+    {
+      "key": "v3",
+      "name": "BFCL v3 (Multi-Turn & Multi-Step)"
+    },
+    {
+      "key": "v4",
+      "name": "BFCL v4 (Agentic Search, Memory & Format)"
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+  "kind": "static_dataset",
+  "tags": [
+    "function-calling",
+    "tool-use",
+    "agent"
+  ],
+  "description": {
+    "zh-CN": "伯克利函数调用排行榜（BFCL）是由加州大学伯克利分校 Gorilla 团队维护的函数调用与工具使用评测基准，现已演进至涵盖单轮语法树校验（v1）、真实用户函数（v2）、多轮多步交互（v3）及联网检索与记忆等智能体场景（v4）的完整评测集。成绩通过抽象语法树匹配与真实执行校验的综合准确率（%）衡量。",
+    "en": "The Berkeley Function Calling Leaderboard (BFCL), maintained by the UC Berkeley Gorilla team, evaluates structured function calling and agentic tool use across versioned suites from single-turn AST/execution tasks (v1–v2) and multi-turn stateful workflows (v3) to agentic search, memory, and format-sensitivity evaluations (v4). Models are scored by overall AST and execution accuracy percentage."
+  },
+  "sources": [
+    "source:benchmarks/bfcl-leaderboard",
+    "source:benchmarks/bfcl-repo"
+  ],
+  "notes": "Open-source evaluation harness (`bfcl-eval`) released under Apache-2.0 license; always specify BFCL version (v1/v2/v3/v4) as task composition differs across versions."
+}
