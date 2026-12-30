@@ -1,0 +1,169 @@
+{
+  "changeId": "chg-20261231-amazon-poiss-bge-m3-reranker-initial",
+  "subject": "model:amazon/poiss-bge-m3-reranker",
+  "subjectPath": "models/amazon/poiss-bge-m3-reranker/model.jsonc",
+  "revision": "2026-12-31.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-09-18"
+  },
+  "recordedAt": "2026-12-31T07:40:00Z",
+  "actor": {
+    "id": "agent:author-1",
+    "role": "trusted_agent",
+    "identity": "author-1@cch-hq.org"
+  },
+  "reason": "Add verified first-party open-weight model POISS BGE-M3 Reranker (amazon/poiss-bge-m3-reranker) from official Hugging Face release and primary technical report.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "POISS BGE-M3 Reranker"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:amazon/poiss"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:amazon/aws"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-31.1"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "rerank"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "domain-specific"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-09-18",
+        "dateStatus": "confirmed",
+        "source": "source:amazon/hf-poiss-bge-m3-reranker",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder-only",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/amazon/poiss-bge-m3-reranker",
+        "modelCardUrl": "https://huggingface.co/amazon/poiss-bge-m3-reranker",
+        "license": "Apache-2.0",
+        "parameters": {
+          "total": {
+            "raw": "568M",
+            "exact": 567755777
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "score"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/amazon/poiss-bge-m3-reranker"
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "POISS BGE-M3 Reranker 是亚马逊基于多语种重排主干（24 层、1024 隐藏维度、8,192 上下文序列分类架构）在地理空间兴趣点数据集上微调发布的 5.68 亿参数精排交叉编码器。模型覆盖英、西、法、葡、德、意、荷七种欧洲语言，针对带经纬度坐标的用户查询与候选地点地址执行细粒度相关性打分，以 Apache-2.0 许可开源，适合与双编码器协同构建高精度地点搜索排序流水线。",
+        "en": "POISS BGE-M3 Reranker is Amazon's 567.8M-parameter multilingual geospatial cross-encoder fine-tuned from BAAI/bge-reranker-v2-m3 on the POISS Point-of-Interest benchmark. Running a 24-layer, 1,024-hidden-dimension XLM-RoBERTa sequence-classification backbone up to 8,192 tokens across English, Spanish, French, Portuguese, German, Italian, and Dutch, it scores fine-grained semantic relevance between coordinate-anchored user queries and candidate POI names or street addresses. Released under the Apache-2.0 license on Hugging Face, it pairs with bi-encoder retrievers for precision location ranking."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:amazon/hf-poiss-bge-m3-reranker"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "revision": "2026-12-31.1",
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/stage",
+            "/release/date",
+            "/tasks",
+            "/positioning",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "factFingerprint": "sha256:ec0681ebd48f3a382e5f5d9b986ccc0132e6b93c54751a1ca6e9e36e51b4c4f1",
+          "reviewedAt": "2026-12-31"
+        },
+        "en": {
+          "revision": "2026-12-31.1",
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/stage",
+            "/release/date",
+            "/tasks",
+            "/positioning",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "factFingerprint": "sha256:ec0681ebd48f3a382e5f5d9b986ccc0132e6b93c54751a1ca6e9e36e51b4c4f1",
+          "reviewedAt": "2026-12-31"
+        }
+      }
+    }
+  ],
+  "sources": [
+    "source:amazon/hf-poiss-bge-m3-reranker"
+  ]
+}

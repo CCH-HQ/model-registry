@@ -1,0 +1,169 @@
+{
+  "changeId": "chg-20261231-amazon-poiss-bge-m3-retriever-initial",
+  "subject": "model:amazon/poiss-bge-m3-retriever",
+  "subjectPath": "models/amazon/poiss-bge-m3-retriever/model.jsonc",
+  "revision": "2026-12-31.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-09-18"
+  },
+  "recordedAt": "2026-12-31T07:40:00Z",
+  "actor": {
+    "id": "agent:author-1",
+    "role": "trusted_agent",
+    "identity": "author-1@cch-hq.org"
+  },
+  "reason": "Add verified first-party open-weight model POISS BGE-M3 Retriever (amazon/poiss-bge-m3-retriever) from official Hugging Face release and primary technical report.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "POISS BGE-M3 Retriever"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:amazon/poiss"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:amazon/aws"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-31.1"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "domain-specific"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-09-18",
+        "dateStatus": "confirmed",
+        "source": "source:amazon/hf-poiss-bge-m3-retriever",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder-only",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/amazon/poiss-bge-m3-retriever",
+        "modelCardUrl": "https://huggingface.co/amazon/poiss-bge-m3-retriever",
+        "license": "MIT",
+        "parameters": {
+          "total": {
+            "raw": "567M",
+            "exact": 566705152
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/amazon/poiss-bge-m3-retriever"
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "POISS BGE-M3 Retriever 是亚马逊基于 BGE-M3（24 层、1024 隐藏维度、8,192 上下文多语种编码器）在地理空间兴趣点数据集上微调发布的 5.67 亿参数双编码器检索模型。模型将自然语言地点查询与经纬度坐标联合编码为稠密向量，可从海量商户、景点与地址库中高效召回候选地点，原生兼容 Sentence Transformers。权重采用 MIT 许可开源，适合地图搜索与本地推荐初筛。",
+        "en": "POISS BGE-M3 Retriever is Amazon's 566.7M-parameter multilingual geospatial bi-encoder fine-tuned from BAAI/bge-m3 on the POISS Point-of-Interest dataset. Built on a 24-layer, 1,024-hidden-dimension XLM-RoBERTa encoder supporting up to 8,192 tokens, it embeds natural-language location queries alongside latitude-longitude coordinates to retrieve matching businesses, landmarks, and street addresses with Sentence Transformers compatibility. Open-sourced under the MIT license on Hugging Face, it provides first-stage recall for map search, navigation assistants, and local discovery indexes."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:amazon/hf-poiss-bge-m3-retriever"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "revision": "2026-12-31.1",
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/stage",
+            "/release/date",
+            "/tasks",
+            "/positioning",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "factFingerprint": "sha256:f0ab4d5dcbf750f1a9395ed937cf20e21618855e6d5aa5d214ef7d9362bbf670",
+          "reviewedAt": "2026-12-31"
+        },
+        "en": {
+          "revision": "2026-12-31.1",
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/stage",
+            "/release/date",
+            "/tasks",
+            "/positioning",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "factFingerprint": "sha256:f0ab4d5dcbf750f1a9395ed937cf20e21618855e6d5aa5d214ef7d9362bbf670",
+          "reviewedAt": "2026-12-31"
+        }
+      }
+    }
+  ],
+  "sources": [
+    "source:amazon/hf-poiss-bge-m3-retriever"
+  ]
+}
