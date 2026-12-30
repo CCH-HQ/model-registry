@@ -1,0 +1,159 @@
+{
+  "changeId": "model-cambridge-ml-sapbert-from-pubmedbert-fulltext-initial",
+  "subject": "model:cambridge-ml/sapbert-from-pubmedbert-fulltext",
+  "subjectPath": "models/cambridge-ml/sapbert-from-pubmedbert-fulltext/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-31T01:05:00Z",
+  "actor": {
+    "id": "author-3d",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of SapBERT PubMedBERT Fulltext model record (Round 29).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/cambridgeltl/SapBERT-from-PubMedBERT-fulltext",
+        "parameters": {
+          "total": {
+            "raw": "109M",
+            "exact": 109482752
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "SapBERT PubMedBERT Fulltext 是剑桥大学语言技术实验室基于 PubMedBERT 全文基座与 UMLS 医学同义词自对齐预训练的 1.09 亿参数开源生物医学文本嵌入模型。模型采用 12 层变换器编码器、768 维隐藏层与 512 词元上下文窗口，遵循 Apache-2.0 协议托管于 Hugging Face，用于临床术语规范化、生物医学实体链接与医学文献语义检索。",
+        "en": "SapBERT PubMedBERT Fulltext is a 109.5-million-parameter open-weight biomedical text embedding model developed by the Language Technology Lab at the University of Cambridge. Initialized from a PubMedBERT full-text backbone and trained via self-alignment over UMLS biomedical synonym pairs, it uses a 12-layer transformer encoder with 768-dimensional hidden representations and a 512-token context window. Released under the Apache-2.0 license on Hugging Face, it encodes medical mentions into dense vectors for clinical term normalization, entity linking, and biomedical retrieval."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:9b01fac4ff811624503a747c7fa54259b0b9d3f01440bac65bedc4efdf52bfe6",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:9b01fac4ff811624503a747c7fa54259b0b9d3f01440bac65bedc4efdf52bfe6",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/cambridgeltl/SapBERT-from-PubMedBERT-fulltext"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:cambridge-ml/sapbert"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 512
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "SapBERT PubMedBERT Fulltext"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "retrieval",
+        "scientific_discovery",
+        "open_weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:cambridge-ml/cambridge-ml"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2020-10-22",
+        "dateStatus": "confirmed",
+        "source": "source:cambridge-ml/paper-sapbert",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:cambridge-ml/hf-sapbert-pubmed",
+        "source:cambridge-ml/paper-sapbert",
+        "source:cambridge-ml/ltl-home"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    }
+  ],
+  "sources": [
+    "source:cambridge-ml/hf-sapbert-pubmed",
+    "source:cambridge-ml/paper-sapbert",
+    "source:cambridge-ml/ltl-home"
+  ]
+}
