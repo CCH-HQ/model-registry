@@ -1,0 +1,53 @@
+{
+  "offer": "vertex-1p-gemini-embedding-2",
+  "service": "service:google/vertex-ai/first-party",
+  "target": "model:google/gemini-embedding-2",
+  "seller": "org:google/deepmind",
+  "billingEntity": "org:google/deepmind",
+  "callIds": [
+    "gemini-embedding-2"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:google/vertex-pricing",
+      "sources": [
+        "source:google/vertex-pricing",
+        "source:google/vertex-batch"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.2",
+        "image_input": "0.45",
+        "video_input": "12",
+        "audio_input": "6.5"
+      },
+      "rules": {
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "image_input",
+            "video_input",
+            "audio_input"
+          ],
+          "multiplier": "0.5",
+          "source": "source:google/vertex-pricing",
+          "note": "Batch embedding requests are billed at 50% of online rates ($0.10 text, $0.225 image, $6.00 video, $3.25 audio per 1M tokens)."
+        }
+      },
+      "notes": "Unified multimodal embedding pricing on Vertex AI (text, image, video, and audio inputs; 50% Batch discount)."
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "offer": "vertex-1p-gemini-nano-banana-2-1",
+  "service": "service:google/vertex-ai/first-party",
+  "target": "model:google/gemini-nano-banana-2.1",
+  "seller": "org:google/deepmind",
+  "billingEntity": "org:google/deepmind",
+  "callIds": [
+    "gemini-nano-banana-2.1"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:google/vertex-pricing",
+      "sources": [
+        "source:google/vertex-pricing",
+        "source:google/vertex-priority",
+        "source:google/vertex-flex",
+        "source:google/vertex-batch"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.5",
+        "cache_read": "0.15",
+        "output": "7.5",
+        "image_output": "30"
+      },
+      "rules": {
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "output",
+            "image_output"
+          ],
+          "multiplier": "1.8",
+          "source": "source:google/vertex-pricing"
+        },
+        "flex": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "output",
+            "image_output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:google/vertex-pricing"
+        },
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "output",
+            "image_output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:google/vertex-pricing"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "priority",
+            "flex",
+            "batch"
+          ],
+          "charges": [
+            "input",
+            "cache_read",
+            "output",
+            "image_output"
+          ],
+          "source": "source:google/vertex-pricing"
+        }
+      ],
+      "notes": "Vertex AI multimodal image generation token pricing (input, cache read, text output, image output tokens); Priority 1.8x, Flex/Batch 0.5x."
+    }
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "changeId": "chg-vertex-partner-gpt-6-luna-0001",
+  "subject": "service:google/vertex-ai/partner-models#prices/gpt-6-luna",
+  "subjectPath": "providers/google/vertex-ai/services/partner-models/prices/gpt-6-luna.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial observed tariff record for vertex-partner-gpt-6-luna from live primary pricing documentation.",
+  "sources": [
+    "source:google/vertex-partner-openai",
+    "source:google/vertex-partner-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "gpt-6-luna"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "vertex-partner-gpt-6-luna"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:google/vertex-partner-pricing",
+          "sources": [
+            "source:google/vertex-partner-pricing",
+            "source:google/vertex-partner-openai"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.1",
+            "cache_read": "0.01",
+            "cache_write": "0.125",
+            "output": "0.5"
+          },
+          "rateTables": {
+            "regional_lte_272k": {
+              "input": "0.11",
+              "cache_read": "0.011",
+              "cache_write": "0.1375",
+              "output": "0.55"
+            },
+            "regional_gt_272k": {
+              "input": "0.22",
+              "cache_read": "0.022",
+              "cache_write": "0.275",
+              "output": "0.825"
+            }
+          },
+          "rules": {
+            "context-tiers": {
+              "kind": "volume",
+              "mode": "whole_request",
+              "basis": "input_tokens",
+              "affects": [
+                "input",
+                "cache_read",
+                "cache_write",
+                "output"
+              ],
+              "bands": {
+                "standard": {
+                  "lte": 272000,
+                  "charges": {
+                    "input": "0.1",
+                    "cache_read": "0.01",
+                    "cache_write": "0.125",
+                    "output": "0.5"
+                  }
+                },
+                "long_context": {
+                  "gt": 272000,
+                  "charges": {
+                    "input": "0.2",
+                    "cache_read": "0.02",
+                    "cache_write": "0.25",
+                    "output": "0.75"
+                  }
+                }
+              },
+              "source": "source:google/vertex-partner-pricing",
+              "note": "Prompts exceeding 272,000 input tokens bill the full request at the >272K band (2x input/cache, 1.5x output)."
+            },
+            "regional_endpoint": {
+              "kind": "region_adjustment",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "cache_read",
+                "cache_write",
+                "output"
+              ],
+              "multiplier": "1.1",
+              "region": "regional",
+              "source": "source:google/vertex-partner-pricing",
+              "note": "Regional and multi-region (US) endpoints add +10% over Global baseline rates."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "stack",
+              "order": [
+                "context-tiers",
+                "regional_endpoint"
+              ],
+              "charges": [
+                "input",
+                "cache_read",
+                "cache_write",
+                "output"
+              ],
+              "basis": "previous_result",
+              "source": "source:google/vertex-partner-pricing"
+            }
+          ],
+          "notes": "Vertex AI OpenAI GPT 6.0 Luna partner pricing with <=272K / >272K context tiers, prompt cache read/write, and +10% regional surcharge."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:google/vertex-ai/partner-models"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:openai/gpt-6-luna"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

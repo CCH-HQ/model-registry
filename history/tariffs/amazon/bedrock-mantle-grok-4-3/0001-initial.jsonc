@@ -1,0 +1,178 @@
+{
+  "changeId": "chg-bedrock-mantle-grok-4-3-0001",
+  "subject": "service:amazon/bedrock/mantle#prices/grok-4-3",
+  "subjectPath": "providers/amazon/bedrock/services/mantle/prices/grok-4-3.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial observed tariff record for bedrock-mantle-grok-4-3 from live primary pricing documentation.",
+  "sources": [
+    "source:amazon/bedrock-batch-inference",
+    "source:amazon/bedrock-endpoint-availability",
+    "source:amazon/bedrock-pricing",
+    "source:amazon/bedrock-pricing-json",
+    "source:amazon/bedrock-prompt-caching",
+    "source:amazon/bedrock-service-tiers"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:amazon/aws"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "xai.grok-4.3"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "bedrock-mantle-grok-4-3"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:amazon/bedrock-pricing-json",
+          "sources": [
+            "source:amazon/bedrock-pricing-json",
+            "source:amazon/bedrock-pricing",
+            "source:amazon/bedrock-endpoint-availability",
+            "source:amazon/bedrock-batch-inference",
+            "source:amazon/bedrock-service-tiers",
+            "source:amazon/bedrock-prompt-caching"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "1.25",
+            "output": "2.5",
+            "cache_read": "0.2"
+          },
+          "rules": {
+            "batch": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "absolute_replace",
+              "affects": [
+                "output",
+                "input",
+                "cache_read"
+              ],
+              "charges": {
+                "output": "1.25",
+                "input": "0.625",
+                "cache_read": "0.1"
+              },
+              "source": "source:amazon/bedrock-pricing-json",
+              "note": "AWS Bedrock batch inference tier rates from us-east-1 Price List JSON."
+            },
+            "flex": {
+              "kind": "service_tier",
+              "tier": "flex",
+              "effect": "absolute_replace",
+              "affects": [
+                "output",
+                "input",
+                "cache_read"
+              ],
+              "charges": {
+                "output": "1.25",
+                "input": "0.625",
+                "cache_read": "0.1"
+              },
+              "source": "source:amazon/bedrock-pricing-json",
+              "note": "AWS Bedrock flex inference tier rates from us-east-1 Price List JSON."
+            },
+            "priority": {
+              "kind": "service_tier",
+              "tier": "priority",
+              "effect": "absolute_replace",
+              "affects": [
+                "cache_read",
+                "output",
+                "input"
+              ],
+              "charges": {
+                "cache_read": "0.35",
+                "output": "4.375",
+                "input": "2.1875"
+              },
+              "source": "source:amazon/bedrock-pricing-json",
+              "note": "AWS Bedrock priority inference tier rates from us-east-1 Price List JSON."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "batch",
+                "flex",
+                "priority"
+              ],
+              "charges": [
+                "input",
+                "output"
+              ],
+              "source": "source:amazon/bedrock-pricing-json",
+              "note": "A Bedrock inference request uses at most one service tier (Standard, Batch, Flex, Priority, or Ultrafast)."
+            }
+          ],
+          "notes": "AWS Bedrock UNKNOWN || xai.grok-4.3 us-east-1 regional standard pricing parsed programmatically from official AWS Price List JSON (AmazonBedrock)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:amazon/aws"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:amazon/bedrock/mantle"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:xai/grok-4.3"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

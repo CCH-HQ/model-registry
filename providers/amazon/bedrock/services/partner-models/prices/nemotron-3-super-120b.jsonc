@@ -1,0 +1,101 @@
+{
+  "offer": "bedrock-partner-nemotron-3-super-120b",
+  "service": "service:amazon/bedrock/partner-models",
+  "target": "model:nvidia/nemotron-3-super-120b-a12b",
+  "seller": "org:amazon/aws",
+  "billingEntity": "org:amazon/aws",
+  "callIds": [
+    "nvidia.nemotron-super-3-120b"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:amazon/bedrock-pricing-json",
+      "sources": [
+        "source:amazon/bedrock-pricing-json",
+        "source:amazon/bedrock-pricing",
+        "source:amazon/bedrock-endpoint-availability",
+        "source:amazon/bedrock-batch-inference",
+        "source:amazon/bedrock-service-tiers"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "output": "0.65",
+        "input": "0.15"
+      },
+      "rules": {
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "charges": {
+            "input": "0.075",
+            "output": "0.325"
+          },
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "AWS Bedrock batch inference tier rates from us-east-1 Price List JSON."
+        },
+        "flex": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "absolute_replace",
+          "affects": [
+            "output",
+            "input"
+          ],
+          "charges": {
+            "output": "0.325",
+            "input": "0.075"
+          },
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "AWS Bedrock flex inference tier rates from us-east-1 Price List JSON."
+        },
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "charges": {
+            "input": "0.2625",
+            "output": "1.1375"
+          },
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "AWS Bedrock priority inference tier rates from us-east-1 Price List JSON."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch",
+            "flex",
+            "priority"
+          ],
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "A Bedrock inference request uses at most one service tier (Standard, Batch, Flex, Priority, or Ultrafast)."
+        }
+      ],
+      "notes": "AWS Bedrock Nvidia || NVIDIA Nemotron 3 Super 120B A12B us-east-1 regional standard pricing parsed programmatically from official AWS Price List JSON (AmazonBedrock)."
+    }
+  }
+}

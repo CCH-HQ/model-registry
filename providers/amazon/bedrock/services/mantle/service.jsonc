@@ -1,0 +1,38 @@
+{
+  "name": "Amazon Bedrock Mantle (OpenAI-Compatible Inference)",
+  "provider": "provider:amazon/bedrock",
+  "seller": "org:amazon/aws",
+  "operator": "org:amazon/aws",
+  "billingEntity": "org:amazon/aws",
+  "accessRegion": "global",
+  "processingScope": "us",
+  "channel": {
+    "origin": "partner",
+    "sale": "marketplace",
+    "operation": "managedPartner",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-responses",
+    "openai-compatible"
+  ],
+  "endpoints": [
+    {
+      "url": "https://bedrock-mantle.us-east-1.api.aws/v1",
+      "protocol": "openai-responses",
+      "accessRegion": "us",
+      "processingScope": "us",
+      "notes": "US East (N. Virginia) Bedrock Mantle endpoint supporting OpenAI Responses and Chat Completions APIs via AWS SigV4 or Bedrock API keys."
+    }
+  ],
+  "sources": [
+    "source:amazon/bedrock-endpoint-availability",
+    "source:amazon/bedrock-responses-api",
+    "source:amazon/bedrock-chat-completions",
+    "source:amazon/bedrock-pricing-json",
+    "source:amazon/bedrock-fm-pricing-json",
+    "source:amazon/bedrock-service-terms"
+  ],
+  "notes": "Models listed on Bedrock Mantle only (Runtime=No, Mantle=Yes in models-endpoint-availability.md) are bound here; partner models available on Bedrock Runtime (Converse/InvokeModel, with or without Mantle parity) are bound on service:amazon/bedrock/partner-models."
+}

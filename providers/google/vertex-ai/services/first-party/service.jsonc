@@ -1,0 +1,46 @@
+{
+  "name": "Vertex AI First-Party Models",
+  "provider": "provider:google/vertex-ai",
+  "seller": "org:google/deepmind",
+  "operator": "org:google/deepmind",
+  "billingEntity": "org:google/deepmind",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "google-gemini",
+    "openai-compatible"
+  ],
+  "endpoints": [
+    {
+      "url": "https://aiplatform.googleapis.com/v1/projects/{project}/locations/global/publishers/google/models/{model}",
+      "protocol": "google-gemini",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Global endpoint (baseline pricing) for Vertex AI first-party Google models."
+    },
+    {
+      "url": "https://{location}-aiplatform.googleapis.com/v1/projects/{project}/locations/{location}/publishers/google/models/{model}",
+      "protocol": "google-gemini",
+      "accessRegion": "global",
+      "processingScope": "regional",
+      "notes": "Regional and multi-region (us/eu) endpoints for data residency; non-global endpoints incur a +10% regional surcharge on supported Gemini 3/4 and image models."
+    }
+  ],
+  "sources": [
+    "source:google/vertex-pricing",
+    "source:google/vertex-google-models",
+    "source:google/vertex-locations",
+    "source:google/vertex-batch",
+    "source:google/vertex-priority",
+    "source:google/vertex-flex",
+    "source:google/vertex-context-caching"
+  ],
+  "notes": "Authenticated via Google Cloud IAM OAuth2 bearer tokens or Vertex AI Express API keys. Non-global regional/multi-region endpoints apply a 10% surcharge over global baseline rates on models offering both endpoint scopes."
+}

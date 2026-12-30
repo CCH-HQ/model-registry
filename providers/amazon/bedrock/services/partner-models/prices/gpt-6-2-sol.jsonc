@@ -1,0 +1,121 @@
+{
+  "offer": "bedrock-partner-gpt-6-2-sol",
+  "service": "service:amazon/bedrock/partner-models",
+  "target": "model:openai/gpt-6.2-sol",
+  "seller": "org:amazon/aws",
+  "billingEntity": "org:amazon/aws",
+  "callIds": [
+    "openai.gpt-6.2-sol"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:amazon/bedrock-fm-pricing-json",
+      "sources": [
+        "source:amazon/bedrock-fm-pricing-json",
+        "source:amazon/bedrock-pricing",
+        "source:amazon/bedrock-endpoint-availability",
+        "source:amazon/bedrock-cris-profiles",
+        "source:amazon/bedrock-prompt-caching"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2",
+        "output": "10",
+        "cache_read": "0.1"
+      },
+      "rateTables": {
+        "cache_write_30m": {
+          "global": "2.5",
+          "regional": "2.75"
+        },
+        "regional_standard": {
+          "cache_read": "0.11",
+          "output": "11",
+          "input": "2.2"
+        },
+        "regional_long_context": {
+          "cache_read": "0.22",
+          "input": "4.4",
+          "output": "16.5"
+        }
+      },
+      "rules": {
+        "regional_endpoint": {
+          "kind": "region_adjustment",
+          "effect": "absolute_replace",
+          "affects": [
+            "cache_read",
+            "output",
+            "input"
+          ],
+          "charges": {
+            "cache_read": "0.11",
+            "output": "11",
+            "input": "2.2"
+          },
+          "region": "us-east-1-regional",
+          "source": "source:amazon/bedrock-fm-pricing-json",
+          "note": "Regional / Geo Cross-Region Inference (us-east-1) rates (typically +10% over Global CRIS baseline)."
+        },
+        "context-tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "output",
+            "cache_read",
+            "input"
+          ],
+          "bands": {
+            "standard": {
+              "lte": 272000,
+              "charges": {
+                "output": "10",
+                "cache_read": "0.1",
+                "input": "2"
+              }
+            },
+            "long_context": {
+              "gt": 272000,
+              "charges": {
+                "output": "15",
+                "cache_read": "0.2",
+                "input": "4"
+              }
+            }
+          },
+          "source": "source:amazon/bedrock-fm-pricing-json",
+          "note": "Prompts exceeding 272,000 input tokens bill at the AWS Bedrock long_ctx rate band."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "stack",
+          "order": [
+            "context-tiers",
+            "regional_endpoint"
+          ],
+          "charges": [
+            "output",
+            "cache_read",
+            "input"
+          ],
+          "basis": "previous_result",
+          "source": "source:amazon/bedrock-fm-pricing-json",
+          "note": "Regional surcharge applies on top of long-context rates."
+        }
+      ],
+      "notes": "AWS Bedrock OpenAI || OpenAI GPT-6.2 Sol us-east-1 Global CRIS baseline pricing parsed programmatically from official AWS Price List JSON (AmazonBedrockFoundationModels). 30-minute cache write rate ($2.5/1M) recorded in rateTables.cache_write_30m."
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "offer": "vertex-1p-gemini-decision-2",
+  "service": "service:google/vertex-ai/first-party",
+  "target": "model:google/gemini-decision-2",
+  "seller": "org:google/deepmind",
+  "billingEntity": "org:google/deepmind",
+  "callIds": [
+    "gemini-decision-2"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:google/vertex-pricing",
+      "sources": [
+        "source:google/vertex-pricing",
+        "source:google/vertex-priority"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.1"
+      },
+      "rateTables": {
+        "by_endpoint_tier": {
+          "global_standard": "0.1",
+          "non_global_standard": "0.11",
+          "global_priority": "0.18",
+          "non_global_priority": "0.198"
+        }
+      },
+      "rules": {
+        "regional_endpoint": {
+          "kind": "region_adjustment",
+          "effect": "multiplier",
+          "affects": [
+            "input"
+          ],
+          "multiplier": "1.1",
+          "region": "non-global",
+          "source": "source:google/vertex-pricing"
+        },
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "affects": [
+            "input"
+          ],
+          "multiplier": "1.8",
+          "source": "source:google/vertex-pricing"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "stack",
+          "order": [
+            "regional_endpoint",
+            "priority"
+          ],
+          "charges": [
+            "input"
+          ],
+          "basis": "previous_result",
+          "source": "source:google/vertex-pricing"
+        }
+      ],
+      "notes": "Input-only decision classifier pricing on Vertex AI ($0.10/1M Global, $0.11/1M Non-global; Priority 1.8x -> $0.18/$0.198)."
+    }
+  }
+}

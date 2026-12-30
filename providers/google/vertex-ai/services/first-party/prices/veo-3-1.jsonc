@@ -1,0 +1,94 @@
+{
+  "offer": "vertex-1p-veo-3-1",
+  "service": "service:google/vertex-ai/first-party",
+  "target": "model:google/veo-3.1",
+  "seller": "org:google/deepmind",
+  "billingEntity": "org:google/deepmind",
+  "callIds": [
+    "veo-3.1-generate-001"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:google/vertex-pricing",
+      "sources": [
+        "source:google/vertex-pricing",
+        "source:google/vertex-google-models"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.4"
+      },
+      "rateTables": {
+        "by_mode_resolution": {
+          "video_audio_720p_1080p": "0.4",
+          "video_audio_4k": "0.6",
+          "video_only_720p_1080p": "0.2",
+          "video_only_4k": "0.4"
+        }
+      },
+      "rules": {
+        "video_only_hd": {
+          "kind": "service_tier",
+          "tier": "video_only_720p_1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.2"
+          },
+          "source": "source:google/vertex-pricing"
+        },
+        "video_audio_4k": {
+          "kind": "service_tier",
+          "tier": "video_audio_4k",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.6"
+          },
+          "source": "source:google/vertex-pricing"
+        },
+        "video_only_4k": {
+          "kind": "service_tier",
+          "tier": "video_only_4k",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.4"
+          },
+          "source": "source:google/vertex-pricing"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "video_only_hd",
+            "video_audio_4k",
+            "video_only_4k"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "source": "source:google/vertex-pricing"
+        }
+      ],
+      "notes": "Vertex AI Veo 3.1 per-second output pricing: Video+Audio $0.40/s (720p/1080p) or $0.60/s (4k); Video-only $0.20/s (720p/1080p) or $0.40/s (4k). Pricing page labels per-second count as '/ 1 count'."
+    }
+  }
+}

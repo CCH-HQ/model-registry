@@ -1,0 +1,143 @@
+{
+  "changeId": "chg-vertex-1p-gemini-decision-2-0001",
+  "subject": "service:google/vertex-ai/first-party#prices/gemini-decision-2",
+  "subjectPath": "providers/google/vertex-ai/services/first-party/prices/gemini-decision-2.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial observed tariff record for vertex-1p-gemini-decision-2 from live primary pricing documentation.",
+  "sources": [
+    "source:google/vertex-pricing",
+    "source:google/vertex-priority"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "gemini-decision-2"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "vertex-1p-gemini-decision-2"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:google/vertex-pricing",
+          "sources": [
+            "source:google/vertex-pricing",
+            "source:google/vertex-priority"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.1"
+          },
+          "rateTables": {
+            "by_endpoint_tier": {
+              "global_standard": "0.1",
+              "non_global_standard": "0.11",
+              "global_priority": "0.18",
+              "non_global_priority": "0.198"
+            }
+          },
+          "rules": {
+            "regional_endpoint": {
+              "kind": "region_adjustment",
+              "effect": "multiplier",
+              "affects": [
+                "input"
+              ],
+              "multiplier": "1.1",
+              "region": "non-global",
+              "source": "source:google/vertex-pricing"
+            },
+            "priority": {
+              "kind": "service_tier",
+              "tier": "priority",
+              "effect": "multiplier",
+              "affects": [
+                "input"
+              ],
+              "multiplier": "1.8",
+              "source": "source:google/vertex-pricing"
+            }
+          },
+          "combinations": [
+            {
+              "kind": "stack",
+              "order": [
+                "regional_endpoint",
+                "priority"
+              ],
+              "charges": [
+                "input"
+              ],
+              "basis": "previous_result",
+              "source": "source:google/vertex-pricing"
+            }
+          ],
+          "notes": "Input-only decision classifier pricing on Vertex AI ($0.10/1M Global, $0.11/1M Non-global; Priority 1.8x -> $0.18/$0.198)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:google/vertex-ai/first-party"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:google/gemini-decision-2"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

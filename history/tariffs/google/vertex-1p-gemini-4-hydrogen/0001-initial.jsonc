@@ -1,0 +1,244 @@
+{
+  "changeId": "chg-vertex-1p-gemini-4-hydrogen-0001",
+  "subject": "service:google/vertex-ai/first-party#prices/gemini-4-hydrogen",
+  "subjectPath": "providers/google/vertex-ai/services/first-party/prices/gemini-4-hydrogen.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial observed tariff record for vertex-1p-gemini-4-hydrogen from live primary pricing documentation.",
+  "sources": [
+    "source:google/vertex-batch",
+    "source:google/vertex-flex",
+    "source:google/vertex-locations",
+    "source:google/vertex-pricing",
+    "source:google/vertex-priority"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "gemini-4-hydrogen"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "vertex-1p-gemini-4-hydrogen"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:google/vertex-pricing",
+          "sources": [
+            "source:google/vertex-pricing",
+            "source:google/vertex-locations",
+            "source:google/vertex-priority",
+            "source:google/vertex-flex",
+            "source:google/vertex-batch"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "1.5",
+            "output": "7.5",
+            "cache_read": "0.075"
+          },
+          "rateTables": {
+            "non_global_standard": {
+              "input": "1.65",
+              "cache_read": "0.0825",
+              "output": "8.25"
+            },
+            "global_priority": {
+              "input": "2.7",
+              "cache_read": "0.135",
+              "output": "13.5"
+            },
+            "global_flex_batch": {
+              "input": "0.75",
+              "cache_read": "0.0375",
+              "output": "3.75"
+            },
+            "scheduled_2027_01_12_cache_write": {
+              "global": "1.875",
+              "non_global": "2.0625"
+            }
+          },
+          "rules": {
+            "regional_endpoint": {
+              "kind": "region_adjustment",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "multiplier": "1.1",
+              "region": "non-global",
+              "source": "source:google/vertex-pricing",
+              "note": "Non-global (regional/multi-region) endpoints incur a +10% surcharge over Global endpoint baseline rates."
+            },
+            "priority": {
+              "kind": "service_tier",
+              "tier": "priority",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "multiplier": "1.8",
+              "source": "source:google/vertex-pricing",
+              "note": "Priority PayGo tier is billed at 1.8x Standard rates."
+            },
+            "flex": {
+              "kind": "service_tier",
+              "tier": "flex",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "multiplier": "0.5",
+              "source": "source:google/vertex-pricing",
+              "note": "Flex PayGo tier is billed at 0.5x Standard rates."
+            },
+            "batch": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "multiplier": "0.5",
+              "source": "source:google/vertex-pricing",
+              "note": "Batch inference jobs are billed at 0.5x Standard rates."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "priority",
+                "flex",
+                "batch"
+              ],
+              "charges": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "source": "source:google/vertex-pricing",
+              "note": "A request uses at most one consumption tier (Standard, Priority, Flex, or Batch)."
+            },
+            {
+              "kind": "stack",
+              "order": [
+                "regional_endpoint",
+                "priority"
+              ],
+              "charges": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "basis": "previous_result",
+              "source": "source:google/vertex-pricing",
+              "note": "Non-global (+10%) compounds multiplicatively with Priority (1.8x -> 1.98x Global Standard)."
+            },
+            {
+              "kind": "stack",
+              "order": [
+                "regional_endpoint",
+                "flex"
+              ],
+              "charges": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "basis": "previous_result",
+              "source": "source:google/vertex-pricing",
+              "note": "Non-global (+10%) compounds multiplicatively with Flex (0.5x -> 0.55x Global Standard)."
+            },
+            {
+              "kind": "stack",
+              "order": [
+                "regional_endpoint",
+                "batch"
+              ],
+              "charges": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "basis": "previous_result",
+              "source": "source:google/vertex-pricing",
+              "note": "Non-global (+10%) compounds multiplicatively with Batch (0.5x -> 0.55x Global Standard)."
+            }
+          ],
+          "notes": "Standard Global baseline; Non-global regional endpoint +10%, Priority 1.8x, Flex and Batch 0.5x. Cache write ($1.875 Global / $2.0625 Non-global) scheduled effective 2027-01-12 per pricing footnote."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:google/vertex-ai/first-party"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:google/gemini-4-hydrogen"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

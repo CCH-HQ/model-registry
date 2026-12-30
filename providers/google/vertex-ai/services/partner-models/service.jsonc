@@ -1,0 +1,48 @@
+{
+  "name": "Vertex AI Partner Models (MaaS)",
+  "provider": "provider:google/vertex-ai",
+  "seller": "org:google/deepmind",
+  "operator": "org:google/deepmind",
+  "billingEntity": "org:google/deepmind",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "channel": {
+    "origin": "partner",
+    "sale": "marketplace",
+    "operation": "managedPartner",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "anthropic-messages",
+    "openai-compatible",
+    "openai-responses"
+  ],
+  "endpoints": [
+    {
+      "url": "https://aiplatform.googleapis.com/v1/projects/{project}/locations/global/publishers/{publisher}/models/{model}",
+      "protocol": "anthropic-messages",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Global Vertex AI Partner Models endpoint (Claude rawPredict, OpenAI, xAI Grok, and open-weight MaaS)."
+    },
+    {
+      "url": "https://aiplatform.us.rep.googleapis.com/v1/projects/{project}/locations/us/publishers/{publisher}/models/{model}",
+      "protocol": "anthropic-messages",
+      "accessRegion": "us",
+      "processingScope": "us",
+      "notes": "US multi-region (and EU/single-region) Partner Models endpoints; regional endpoints carry a +10% surcharge over Global rates on supported Claude and OpenAI partner models."
+    }
+  ],
+  "sources": [
+    "source:google/vertex-partner-pricing",
+    "source:google/vertex-partner-models",
+    "source:google/vertex-partner-claude",
+    "source:google/vertex-partner-claude-ids",
+    "source:google/vertex-partner-openai",
+    "source:google/vertex-partner-grok",
+    "source:google/vertex-maas-open",
+    "source:google/vertex-locations"
+  ],
+  "notes": "Google Cloud invoices partner model usage in USD (tax-exclusive). Regional/multi-region endpoints add 10% over Global endpoint rates for Claude and OpenAI frontier partner models."
+}

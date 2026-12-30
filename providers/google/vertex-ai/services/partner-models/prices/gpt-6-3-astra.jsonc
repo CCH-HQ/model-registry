@@ -1,0 +1,117 @@
+{
+  "offer": "vertex-partner-gpt-6-3-astra",
+  "service": "service:google/vertex-ai/partner-models",
+  "target": "model:openai/gpt-6.3-astra",
+  "seller": "org:google/deepmind",
+  "billingEntity": "org:google/deepmind",
+  "callIds": [
+    "gpt-6.3-astra"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:google/vertex-partner-pricing",
+      "sources": [
+        "source:google/vertex-partner-pricing",
+        "source:google/vertex-partner-openai"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "8",
+        "cache_read": "0.4",
+        "cache_write": "10",
+        "output": "40"
+      },
+      "rateTables": {
+        "regional_lte_272k": {
+          "input": "8.8",
+          "cache_read": "0.44",
+          "cache_write": "11",
+          "output": "44"
+        },
+        "regional_gt_272k": {
+          "input": "17.6",
+          "cache_read": "0.88",
+          "cache_write": "22",
+          "output": "66"
+        }
+      },
+      "rules": {
+        "context-tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "output"
+          ],
+          "bands": {
+            "standard": {
+              "lte": 272000,
+              "charges": {
+                "input": "8",
+                "cache_read": "0.4",
+                "cache_write": "10",
+                "output": "40"
+              }
+            },
+            "long_context": {
+              "gt": 272000,
+              "charges": {
+                "input": "16",
+                "cache_read": "0.8",
+                "cache_write": "20",
+                "output": "60"
+              }
+            }
+          },
+          "source": "source:google/vertex-partner-pricing",
+          "note": "Prompts exceeding 272,000 input tokens bill the full request at the >272K band (2x input/cache, 1.5x output)."
+        },
+        "regional_endpoint": {
+          "kind": "region_adjustment",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "output"
+          ],
+          "multiplier": "1.1",
+          "region": "regional",
+          "source": "source:google/vertex-partner-pricing",
+          "note": "Regional and multi-region (US) endpoints add +10% over Global baseline rates."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "stack",
+          "order": [
+            "context-tiers",
+            "regional_endpoint"
+          ],
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "output"
+          ],
+          "basis": "previous_result",
+          "source": "source:google/vertex-partner-pricing"
+        }
+      ],
+      "notes": "Vertex AI OpenAI GPT 6.3 Astra partner pricing with <=272K / >272K context tiers, prompt cache read/write, and +10% regional surcharge."
+    }
+  }
+}

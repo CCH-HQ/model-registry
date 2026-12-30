@@ -1,0 +1,171 @@
+{
+  "changeId": "chg-vertex-partner-claude-opus-5-6-0001",
+  "subject": "service:google/vertex-ai/partner-models#prices/claude-opus-5-6",
+  "subjectPath": "providers/google/vertex-ai/services/partner-models/prices/claude-opus-5-6.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial observed tariff record for vertex-partner-claude-opus-5-6 from live primary pricing documentation.",
+  "sources": [
+    "source:google/vertex-partner-claude",
+    "source:google/vertex-partner-claude-ids",
+    "source:google/vertex-partner-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "vertex-partner-claude-opus-5-6"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:google/vertex-partner-pricing",
+          "sources": [
+            "source:google/vertex-partner-pricing",
+            "source:google/vertex-partner-claude",
+            "source:google/vertex-partner-claude-ids"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "4",
+            "output": "20",
+            "cache_read": "0.2",
+            "cache_write": "5",
+            "cache_write_1h": "8"
+          },
+          "rateTables": {
+            "regional_endpoint": {
+              "input": "4.4",
+              "output": "22",
+              "cache_read": "0.22",
+              "cache_write": "5.5",
+              "cache_write_1h": "8.8"
+            }
+          },
+          "rules": {
+            "batch": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "output",
+                "cache_read",
+                "cache_write",
+                "cache_write_1h"
+              ],
+              "charges": {
+                "input": "2",
+                "output": "10",
+                "cache_read": "0.1",
+                "cache_write": "2.5",
+                "cache_write_1h": "4"
+              },
+              "source": "source:google/vertex-partner-pricing",
+              "note": "Vertex AI Batch prediction rates for Claude partner models (50% discount on Global baseline)."
+            },
+            "regional_endpoint": {
+              "kind": "region_adjustment",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "output",
+                "cache_read",
+                "cache_write",
+                "cache_write_1h"
+              ],
+              "multiplier": "1.1",
+              "region": "regional",
+              "source": "source:google/vertex-partner-pricing",
+              "note": "Regional and multi-region (US/EU) endpoints add a 10% surcharge over Global endpoint rates."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "stack",
+              "order": [
+                "batch",
+                "regional_endpoint"
+              ],
+              "charges": [
+                "input",
+                "output",
+                "cache_read",
+                "cache_write",
+                "cache_write_1h"
+              ],
+              "basis": "previous_result",
+              "source": "source:google/vertex-partner-pricing",
+              "note": "Regional +10% applies on top of Batch 50% discount."
+            }
+          ],
+          "notes": "Vertex AI Google-managed Anthropic Claude Opus 5.6 Global baseline pricing (+10% on Regional/US/EU endpoints); includes 5m/1h prompt cache write, cache read, and Batch rates."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:google/vertex-ai/partner-models"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:anthropic/claude-opus-5-6"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "offer": "bedrock-partner-kimi-k3",
+  "service": "service:amazon/bedrock/partner-models",
+  "target": "model:moonshot/kimi-k3",
+  "seller": "org:amazon/aws",
+  "billingEntity": "org:amazon/aws",
+  "callIds": [
+    "moonshotai.kimi-k3"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:amazon/bedrock-pricing-json",
+      "sources": [
+        "source:amazon/bedrock-pricing-json",
+        "source:amazon/bedrock-pricing",
+        "source:amazon/bedrock-endpoint-availability",
+        "source:amazon/bedrock-cris-profiles",
+        "source:amazon/bedrock-service-tiers",
+        "source:amazon/bedrock-prompt-caching"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "3",
+        "output": "15",
+        "cache_read": "0.3"
+      },
+      "rateTables": {
+        "cache_write_30m": {
+          "global": "3.75",
+          "regional": "4.125"
+        },
+        "regional_standard": {
+          "input": "3.3",
+          "output": "16.5",
+          "cache_read": "0.33"
+        },
+        "regional_flex": {
+          "input": "1.65",
+          "cache_read": "0.165",
+          "output": "8.25"
+        },
+        "regional_priority": {
+          "cache_read": "0.5775",
+          "input": "5.775",
+          "output": "28.875"
+        }
+      },
+      "rules": {
+        "regional_endpoint": {
+          "kind": "region_adjustment",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "charges": {
+            "input": "3.3",
+            "output": "16.5",
+            "cache_read": "0.33"
+          },
+          "region": "us-east-1-regional",
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "Regional / Geo Cross-Region Inference (us-east-1) rates (typically +10% over Global CRIS baseline)."
+        },
+        "flex": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "charges": {
+            "input": "1.5",
+            "output": "7.5",
+            "cache_read": "0.15"
+          },
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "AWS Bedrock flex inference tier rates from us-east-1 Price List JSON."
+        },
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "output",
+            "input",
+            "cache_read"
+          ],
+          "charges": {
+            "output": "26.25",
+            "input": "5.25",
+            "cache_read": "0.525"
+          },
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "AWS Bedrock priority inference tier rates from us-east-1 Price List JSON."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "flex",
+            "priority"
+          ],
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "A Bedrock inference request uses at most one service tier (Standard, Batch, Flex, Priority, or Ultrafast)."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "flex",
+            "regional_endpoint"
+          ],
+          "charges": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "basis": "previous_result",
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "Regional surcharge applies on top of flex tier rates."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "priority",
+            "regional_endpoint"
+          ],
+          "charges": [
+            "output",
+            "input",
+            "cache_read"
+          ],
+          "basis": "previous_result",
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "Regional surcharge applies on top of priority tier rates."
+        }
+      ],
+      "notes": "AWS Bedrock Moonshot AI || Kimi K3 us-east-1 Global CRIS baseline pricing parsed programmatically from official AWS Price List JSON (AmazonBedrock). 30-minute cache write rate ($3.75/1M) recorded in rateTables.cache_write_30m."
+    }
+  }
+}

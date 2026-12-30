@@ -1,0 +1,178 @@
+{
+  "changeId": "chg-bedrock-partner-claude-opus-5-0001",
+  "subject": "service:amazon/bedrock/partner-models#prices/claude-opus-5",
+  "subjectPath": "providers/amazon/bedrock/services/partner-models/prices/claude-opus-5.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial observed tariff record for bedrock-partner-claude-opus-5 from live primary pricing documentation.",
+  "sources": [
+    "source:amazon/bedrock-batch-inference",
+    "source:amazon/bedrock-cris-profiles",
+    "source:amazon/bedrock-endpoint-availability",
+    "source:amazon/bedrock-fm-pricing-json",
+    "source:amazon/bedrock-pricing",
+    "source:amazon/bedrock-prompt-caching"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:amazon/aws"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "anthropic.claude-opus-5"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "bedrock-partner-claude-opus-5"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:amazon/bedrock-fm-pricing-json",
+          "sources": [
+            "source:amazon/bedrock-fm-pricing-json",
+            "source:amazon/bedrock-pricing",
+            "source:amazon/bedrock-endpoint-availability",
+            "source:amazon/bedrock-cris-profiles",
+            "source:amazon/bedrock-batch-inference",
+            "source:amazon/bedrock-prompt-caching"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "cache_read": "0.5",
+            "cache_write_1h": "10",
+            "output": "25",
+            "cache_write": "6.25",
+            "input": "5"
+          },
+          "rateTables": {
+            "regional_standard": {
+              "cache_write_1h": "11",
+              "cache_write": "6.875",
+              "output": "27.5",
+              "cache_read": "0.55",
+              "input": "5.5"
+            },
+            "regional_batch": {
+              "input": "2.75",
+              "output": "13.75"
+            }
+          },
+          "rules": {
+            "regional_endpoint": {
+              "kind": "region_adjustment",
+              "effect": "absolute_replace",
+              "affects": [
+                "cache_write_1h",
+                "cache_write",
+                "output",
+                "cache_read",
+                "input"
+              ],
+              "charges": {
+                "cache_write_1h": "11",
+                "cache_write": "6.875",
+                "output": "27.5",
+                "cache_read": "0.55",
+                "input": "5.5"
+              },
+              "region": "us-east-1-regional",
+              "source": "source:amazon/bedrock-fm-pricing-json",
+              "note": "Regional / Geo Cross-Region Inference (us-east-1) rates (typically +10% over Global CRIS baseline)."
+            },
+            "batch": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "absolute_replace",
+              "affects": [
+                "output",
+                "input"
+              ],
+              "charges": {
+                "output": "12.5",
+                "input": "2.5"
+              },
+              "source": "source:amazon/bedrock-fm-pricing-json",
+              "note": "AWS Bedrock batch inference tier rates from us-east-1 Price List JSON."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "stack",
+              "order": [
+                "batch",
+                "regional_endpoint"
+              ],
+              "charges": [
+                "output",
+                "input"
+              ],
+              "basis": "previous_result",
+              "source": "source:amazon/bedrock-fm-pricing-json",
+              "note": "Regional surcharge applies on top of batch tier rates."
+            }
+          ],
+          "notes": "AWS Bedrock Anthropic || Claude Opus 5 us-east-1 Global CRIS baseline pricing parsed programmatically from official AWS Price List JSON (AmazonBedrockFoundationModels)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:amazon/aws"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:amazon/bedrock/partner-models"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:anthropic/claude-opus-5"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

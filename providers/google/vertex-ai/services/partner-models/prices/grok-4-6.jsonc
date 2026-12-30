@@ -1,0 +1,68 @@
+{
+  "offer": "vertex-partner-grok-4-6",
+  "service": "service:google/vertex-ai/partner-models",
+  "target": "model:xai/grok-4.6",
+  "seller": "org:google/deepmind",
+  "billingEntity": "org:google/deepmind",
+  "callIds": [
+    "grok-4.6"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:google/vertex-partner-pricing",
+      "sources": [
+        "source:google/vertex-partner-pricing",
+        "source:google/vertex-partner-grok"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2",
+        "output": "6",
+        "cache_read": "0.5"
+      },
+      "rules": {
+        "context-tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "bands": {
+            "standard": {
+              "lte": 200000,
+              "charges": {
+                "input": "2",
+                "output": "6",
+                "cache_read": "0.5"
+              }
+            },
+            "long_context": {
+              "gt": 200000,
+              "charges": {
+                "input": "4",
+                "output": "12",
+                "cache_read": "1"
+              }
+            }
+          },
+          "source": "source:google/vertex-partner-pricing",
+          "note": "Prompts >200,000 input tokens bill at 2x standard rates across input, output, and cache hit."
+        }
+      },
+      "notes": "Vertex AI xAI Grok 4.6 partner pricing with <=200K / >200K context tiers and prompt cache read."
+    }
+  }
+}

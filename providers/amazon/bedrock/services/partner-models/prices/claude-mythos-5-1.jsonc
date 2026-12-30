@@ -1,0 +1,73 @@
+{
+  "offer": "bedrock-partner-claude-mythos-5-1",
+  "service": "service:amazon/bedrock/partner-models",
+  "target": "model:anthropic/claude-mythos-5-1",
+  "seller": "org:amazon/aws",
+  "billingEntity": "org:amazon/aws",
+  "callIds": [
+    "anthropic.claude-mythos-5-1"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:amazon/bedrock-fm-pricing-json",
+      "sources": [
+        "source:amazon/bedrock-fm-pricing-json",
+        "source:amazon/bedrock-pricing",
+        "source:amazon/bedrock-endpoint-availability",
+        "source:amazon/bedrock-cris-profiles",
+        "source:amazon/bedrock-prompt-caching"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "cache_write_1h": "20",
+        "cache_read": "0.25",
+        "output": "50",
+        "input": "10",
+        "cache_write": "12.5"
+      },
+      "rateTables": {
+        "regional_standard": {
+          "input": "11",
+          "cache_read": "0.275",
+          "cache_write_1h": "22",
+          "output": "55",
+          "cache_write": "13.75"
+        }
+      },
+      "rules": {
+        "regional_endpoint": {
+          "kind": "region_adjustment",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write_1h",
+            "output",
+            "cache_write"
+          ],
+          "charges": {
+            "input": "11",
+            "cache_read": "0.275",
+            "cache_write_1h": "22",
+            "output": "55",
+            "cache_write": "13.75"
+          },
+          "region": "us-east-1-regional",
+          "source": "source:amazon/bedrock-fm-pricing-json",
+          "note": "Regional / Geo Cross-Region Inference (us-east-1) rates (typically +10% over Global CRIS baseline)."
+        }
+      },
+      "notes": "AWS Bedrock Anthropic || Claude Mythos 5.1 us-east-1 Global CRIS baseline pricing parsed programmatically from official AWS Price List JSON (AmazonBedrockFoundationModels)."
+    }
+  }
+}
