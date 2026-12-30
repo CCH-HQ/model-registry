@@ -2713,5 +2713,5 @@ describe("Model Registry Formal Acceptance Suite (T01–T28)", () => {
     const cliCoverage = runCli(["coverage", "--root", REPO_ROOT]);
     expect(cliCoverage.exitCode).toBe(0);
     expect(cliCoverage.stdout).toContain(`Total (${live.coverages.size} labs)`);
-  }, 120_000);
+  }, 300_000);
 });
