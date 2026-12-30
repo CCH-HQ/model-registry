@@ -1,0 +1,143 @@
+{
+  "changeId": "chg:models/openhands/openhands-critic-4b-v1-0/0001-initial",
+  "subject": "model:openhands/openhands-critic-4b-v1-0",
+  "subjectPath": "models/openhands/openhands-critic-4b-v1-0/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-03-02"
+  },
+  "recordedAt": "2026-12-30T11:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:openhands/openhands-critic-4b-v1-0 in Round 15 (EXT-L2/L3).",
+  "sources": [
+    "source:openhands/hf-critic-4b",
+    "source:openhands/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/OpenHands/openhands-critic-4b-v1.0",
+        "modelCardUrl": "https://huggingface.co/OpenHands/openhands-critic-4b-v1.0",
+        "parameters": {
+          "total": {
+            "raw": "4.4B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "OpenHands-Critic 4B v1.0 是 OpenHands 于 2026 年 3 月 2 日在 Hugging Face 发布的 44 亿参数开源软件工程智能体轨迹评审模型，归属 OpenHands-LM 家族并采用 MIT 许可协议。模型基于 Qwen3-4B 架构微调为文本分类判别器，专门用于评估编码智能体在修复软件缺陷过程中的多步轨迹质量与候选补丁成功概率，支持测试时扩展重排、多路径筛选及自动化失败诊断，可与各类开源或闭源编码智能体组合部署于自托管推理环境。",
+        "en": "OpenHands-Critic 4B v1.0 is a 4.4-billion-parameter MIT-licensed open-weight trajectory critic model published by OpenHands on March 2, 2026 within the OpenHands-LM family. Fine-tuned from Qwen3-4B as a sequence classification verifier, it evaluates multi-step coding agent trajectories and candidate patches to estimate task resolution likelihood, enabling test-time reranking, best-of-N selection, and automated failure triage. Distributed on Hugging Face for self-hosted execution, it pairs with both open and hosted coding agents in automated software engineering pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:05c448b35e40eec32873883d8d07124574866aa4e31ea7ff712918e271d1710f",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:05c448b35e40eec32873883d8d07124574866aa4e31ea7ff712918e271d1710f",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:openhands/openhands-lm"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "code"
+        ],
+        "output": [
+          "text",
+          "code"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "OpenHands-Critic 4B v1.0"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:openhands/openhands"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:openhands/hf-critic-4b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:openhands/hf-critic-4b",
+        "source:openhands/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification",
+        "code",
+        "reasoning"
+      ]
+    }
+  ]
+}

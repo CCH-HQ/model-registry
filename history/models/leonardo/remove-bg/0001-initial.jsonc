@@ -1,0 +1,130 @@
+{
+  "changeId": "chg:models/leonardo/remove-bg/0001-initial",
+  "subject": "model:leonardo/remove-bg",
+  "subjectPath": "models/leonardo/remove-bg/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:leonardo/remove-bg in Round 15 (EXT-L2/L3).",
+  "sources": [
+    "source:leonardo/doc-remove-bg",
+    "source:leonardo/docs-getting-started"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Remove bg 是 Leonardo.Ai 提供的闭源专有图像主体抠图与背景移除模型，归属 Aurora 工具家族并在 REST v2 接口中以 remove-bg 标识运行。模型同时提供低延迟同步直出接口（支持 Base64 与临时响应，单次超时上限约 27 秒）以及适合大图与高并发任务的异步队列接口，可在保留精细发丝与边缘透明度的前提下分离前景主体。该模型不开放权重且仅在 Leonardo.Ai 云端运行，适用于电商商品去底、人像贴纸制作与自动化设计合成流水线。",
+        "en": "Remove bg is a proprietary foreground segmentation and background removal model offered by Leonardo.Ai within the Aurora tools family under the REST v2 model identifier remove-bg. It exposes both a synchronous API returning processed images directly with optional base64 or ephemeral output (up to roughly 27 seconds per call) and an asynchronous queue endpoint suited to batch pipelines and oversized assets. Hosted exclusively without open weights on Leonardo.Ai's cloud API, it supports e-commerce catalog cutouts, portrait isolation, and automated compositing workflows."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:266b3b9dfcff1aab4cdbaa66227ef0eaed93aeda21f7c77f61ea2e12ba91ddd8",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:266b3b9dfcff1aab4cdbaa66227ef0eaed93aeda21f7c77f61ea2e12ba91ddd8",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:leonardo/aurora-tools"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Remove bg"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:leonardo/leonardo"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12",
+        "dateStatus": "pending",
+        "source": "source:leonardo/doc-remove-bg",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:leonardo/doc-remove-bg",
+        "source:leonardo/docs-getting-started"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-generation"
+      ]
+    }
+  ]
+}
