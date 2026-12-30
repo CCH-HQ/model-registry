@@ -1,0 +1,88 @@
+{
+  "offer": "aurora-2-0",
+  "service": "service:creatify/api/v1",
+  "target": "model:creatify/aurora-2-0",
+  "seller": "org:creatify/creatify",
+  "billingEntity": "org:creatify/creatify",
+  "callIds": [
+    "aurora_v2"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:creatify/api-billing",
+      "pricingStatus": "public",
+      "unit": "per_second",
+      "charges": {
+        "video_output": {
+          "price": "0.105",
+          "unit": "per_second",
+          "note": "720p resolution."
+        }
+      },
+      "rules": {
+        "480p": {
+          "kind": "service_tier",
+          "tier": "480p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.06"
+          },
+          "unit": "per_second",
+          "source": "source:creatify/api-billing"
+        },
+        "1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.21"
+          },
+          "unit": "per_second",
+          "source": "source:creatify/api-billing"
+        },
+        "2k": {
+          "kind": "service_tier",
+          "tier": "2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.42"
+          },
+          "unit": "per_second",
+          "source": "source:creatify/api-billing"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "480p",
+            "1080p",
+            "2k"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "source": "source:creatify/api-billing"
+        }
+      ]
+    }
+  }
+}

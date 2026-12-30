@@ -1,0 +1,116 @@
+{
+  "offer": "boreal-h3",
+  "service": "service:creatify/api/v1",
+  "target": "model:creatify/boreal-h3",
+  "seller": "org:creatify/creatify",
+  "billingEntity": "org:creatify/creatify",
+  "callIds": [
+    "boreal-h3"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:creatify/api-billing",
+      "pricingStatus": "public",
+      "unit": "per_second",
+      "charges": {
+        "video_output": {
+          "price": "0.0405",
+          "unit": "per_second",
+          "note": "768p without reference inputs."
+        }
+      },
+      "rules": {
+        "1088p_base": {
+          "kind": "service_tier",
+          "tier": "1088p_base",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.081"
+          },
+          "unit": "per_second",
+          "source": "source:creatify/api-billing"
+        },
+        "2k_base": {
+          "kind": "service_tier",
+          "tier": "2k_base",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.1605"
+          },
+          "unit": "per_second",
+          "source": "source:creatify/api-billing"
+        },
+        "768p_with_refs": {
+          "kind": "service_tier",
+          "tier": "768p_with_refs",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.081"
+          },
+          "unit": "per_second",
+          "source": "source:creatify/api-billing"
+        },
+        "1088p_with_refs": {
+          "kind": "service_tier",
+          "tier": "1088p_with_refs",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.1605"
+          },
+          "unit": "per_second",
+          "source": "source:creatify/api-billing"
+        },
+        "2k_with_refs": {
+          "kind": "service_tier",
+          "tier": "2k_with_refs",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.321"
+          },
+          "unit": "per_second",
+          "source": "source:creatify/api-billing"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "1088p_base",
+            "2k_base",
+            "768p_with_refs",
+            "1088p_with_refs",
+            "2k_with_refs"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "source": "source:creatify/api-billing"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "changeId": "chg:models/metavoice/metavoice-1b-v0-1/0001-initial",
+  "subject": "model:metavoice/metavoice-1b-v0-1",
+  "subjectPath": "models/metavoice/metavoice-1b-v0-1/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-02-06"
+  },
+  "recordedAt": "2026-12-30T15:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:metavoice/metavoice-1b-v0-1 in Round 18 (Q-R18-FrontierMultimodal20).",
+  "sources": [
+    "source:metavoice/hf-metavoice-1b",
+    "source:metavoice/github-repo"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/metavoiceio/metavoice-1B-v0.1",
+        "parameters": {
+          "total": {
+            "raw": "1.2B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "MetaVoice-1B v0.1（仓库 metavoiceio/metavoice-1B-v0-1）是 MetaVoice 于 2024 年 2 月以 Apache-2.0 协议开源的 12 亿参数情感英语语音合成基础模型，在约十万小时真实口语语料上完成预训练。架构将因果变换器预测粗粒度声学码本与非自回归扩散式细节补全有机结合，仅需约三十秒参考音频即可零样本克隆美英口音说话人，并支持少量样本微调适配多元口音与长文流式合成。",
+        "en": "MetaVoice-1B v0.1 (repository metavoiceio/metavoice-1B-v0-1) is MetaVoice's Apache-2.0-licensed 1.2-billion-parameter open-weight base text-to-speech model released in February 2024 after pretraining on roughly 100,000 hours of spoken English audio. Pairing a causal transformer that predicts coarse EnCodec acoustic tokens with a non-autoregressive acoustic refinement stage, it captures expressive English rhythm, performs zero-shot voice cloning for American and British speakers from 30-second references, supports rapid fine-tuning for additional regional accents, and streams long-form audio."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a3e6f33af076c48847d78b688b977163d05be5f8c454e19d98572fce07909b26",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a3e6f33af076c48847d78b688b977163d05be5f8c454e19d98572fce07909b26",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:metavoice/metavoice-1b"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "audio"
+        ],
+        "output": [
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "MetaVoice-1B v0.1"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:metavoice/metavoice"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-02-06",
+        "dateStatus": "confirmed",
+        "source": "source:metavoice/hf-metavoice-1b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:metavoice/hf-metavoice-1b",
+        "source:metavoice/github-repo"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "tts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Creatify Ad Clone Pipeline",
+  "owner": "org:creatify/creatify",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Creatify 广告创意复刻与镜头结构重组管线资源，按每五秒成品视频计费。",
+    "en": "Creatify's Ad Clone creative reconstruction pipeline billed in 5-second video increments."
+  },
+  "meter": "output_video_5s_block",
+  "applicableServices": [
+    "service:creatify/api/v1"
+  ],
+  "sources": [
+    "source:creatify/api-billing"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:creatify/api-billing",
+      "pricingStatus": "public",
+      "unit": "per_second",
+      "charges": {
+        "video_output": {
+          "price": "0.36",
+          "unit": "per_second",
+          "note": "Billed at $1.80 per 5 seconds of cloned ad video."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "changeId": "chg:tariffs/creatify/boreal-h3/0001-initial",
+  "subject": "service:creatify/api/v1#prices/boreal-h3",
+  "subjectPath": "providers/creatify/api/services/v1/prices/boreal-h3.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T15:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of tariff service:creatify/api/v1#prices/boreal-h3 in Round 18 (Q-R18-FrontierMultimodal20).",
+  "sources": [
+    "source:creatify/api-billing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:creatify/creatify"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "boreal-h3"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "boreal-h3"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:creatify/api-billing",
+          "pricingStatus": "public",
+          "unit": "per_second",
+          "charges": {
+            "video_output": {
+              "price": "0.0405",
+              "unit": "per_second",
+              "note": "768p without reference inputs."
+            }
+          },
+          "rules": {
+            "1088p_base": {
+              "kind": "service_tier",
+              "tier": "1088p_base",
+              "effect": "absolute_replace",
+              "affects": [
+                "video_output"
+              ],
+              "charges": {
+                "video_output": "0.081"
+              },
+              "unit": "per_second",
+              "source": "source:creatify/api-billing"
+            },
+            "2k_base": {
+              "kind": "service_tier",
+              "tier": "2k_base",
+              "effect": "absolute_replace",
+              "affects": [
+                "video_output"
+              ],
+              "charges": {
+                "video_output": "0.1605"
+              },
+              "unit": "per_second",
+              "source": "source:creatify/api-billing"
+            },
+            "768p_with_refs": {
+              "kind": "service_tier",
+              "tier": "768p_with_refs",
+              "effect": "absolute_replace",
+              "affects": [
+                "video_output"
+              ],
+              "charges": {
+                "video_output": "0.081"
+              },
+              "unit": "per_second",
+              "source": "source:creatify/api-billing"
+            },
+            "1088p_with_refs": {
+              "kind": "service_tier",
+              "tier": "1088p_with_refs",
+              "effect": "absolute_replace",
+              "affects": [
+                "video_output"
+              ],
+              "charges": {
+                "video_output": "0.1605"
+              },
+              "unit": "per_second",
+              "source": "source:creatify/api-billing"
+            },
+            "2k_with_refs": {
+              "kind": "service_tier",
+              "tier": "2k_with_refs",
+              "effect": "absolute_replace",
+              "affects": [
+                "video_output"
+              ],
+              "charges": {
+                "video_output": "0.321"
+              },
+              "unit": "per_second",
+              "source": "source:creatify/api-billing"
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "1088p_base",
+                "2k_base",
+                "768p_with_refs",
+                "1088p_with_refs",
+                "2k_with_refs"
+              ],
+              "charges": [
+                "video_output"
+              ],
+              "source": "source:creatify/api-billing"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:creatify/creatify"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:creatify/api/v1"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:creatify/boreal-h3"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_second"
+    }
+  ]
+}

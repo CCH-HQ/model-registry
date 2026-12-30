@@ -1,0 +1,76 @@
+{
+  "offer": "boreal",
+  "service": "service:creatify/api/v1",
+  "target": "model:creatify/boreal",
+  "seller": "org:creatify/creatify",
+  "billingEntity": "org:creatify/creatify",
+  "callIds": [
+    "boreal"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:creatify/api-billing",
+      "pricingStatus": "public",
+      "unit": "per_second",
+      "charges": {
+        "video_output": {
+          "price": "0.015",
+          "unit": "per_second",
+          "note": "720p ($0.15 per 10s clip per billing.md)."
+        }
+      },
+      "rules": {
+        "1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.045"
+          },
+          "unit": "per_second",
+          "source": "source:creatify/api-billing",
+          "note": "$0.45 per 10s clip."
+        },
+        "2k": {
+          "kind": "service_tier",
+          "tier": "2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.18"
+          },
+          "unit": "per_second",
+          "source": "source:creatify/api-billing",
+          "note": "$1.80 per 10s clip."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "1080p",
+            "2k"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "source": "source:creatify/api-billing"
+        }
+      ]
+    }
+  }
+}

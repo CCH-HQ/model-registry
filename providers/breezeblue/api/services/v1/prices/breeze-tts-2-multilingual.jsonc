@@ -1,0 +1,53 @@
+{
+  "offer": "breeze-tts-2-multilingual",
+  "service": "service:breezeblue/api/v1",
+  "target": "model:breezeblue/breeze-tts-2-multilingual",
+  "seller": "org:breezeblue/breezeblue",
+  "billingEntity": "org:breezeblue/breezeblue",
+  "callIds": [
+    "breeze-tts-2-multilingual"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_characters",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:breezeblue/pricing-doc",
+      "sources": [
+        "source:breezeblue/pricing-doc",
+        "source:breezeblue/tts-guide"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_M_characters",
+      "charges": {
+        "tts": {
+          "price": "30",
+          "unit": "per_M_characters",
+          "note": "Non-CJK text: 1 unit/char, 10 units=1 credit, $3 per 10,000 top-up credits."
+        }
+      },
+      "rules": {
+        "cjk_text": {
+          "kind": "service_tier",
+          "tier": "cjk_text",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "60"
+          },
+          "unit": "per_M_characters",
+          "source": "source:breezeblue/pricing-doc",
+          "note": "CJK characters count as 2 billable units per docs.breezeblue.ai/concepts/pricing.md."
+        }
+      }
+    }
+  }
+}

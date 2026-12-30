@@ -1,0 +1,76 @@
+{
+  "offer": "bland-voice-agent",
+  "service": "service:bland/api/v2",
+  "target": "model:bland/bland-voice-agent",
+  "seller": "org:bland/bland",
+  "billingEntity": "org:bland/bland",
+  "callIds": [
+    "bland-voice-agent"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:bland/platform-billing",
+      "pricingStatus": "public",
+      "unit": "per_minute",
+      "charges": {
+        "audio_output": {
+          "price": "0.14",
+          "unit": "per_minute",
+          "note": "Start plan connected call minute (transfer $0.05/min)."
+        }
+      },
+      "rules": {
+        "pro_plan": {
+          "kind": "service_tier",
+          "tier": "pro_plan",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_output"
+          ],
+          "charges": {
+            "audio_output": "0.12"
+          },
+          "unit": "per_minute",
+          "source": "source:bland/platform-billing",
+          "note": "Pro plan connected call minute (transfer $0.04/min)."
+        },
+        "max_plan": {
+          "kind": "service_tier",
+          "tier": "max_plan",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_output"
+          ],
+          "charges": {
+            "audio_output": "0.11"
+          },
+          "unit": "per_minute",
+          "source": "source:bland/platform-billing",
+          "note": "Max plan connected call minute (transfer $0.03/min)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "pro_plan",
+            "max_plan"
+          ],
+          "charges": [
+            "audio_output"
+          ],
+          "source": "source:bland/platform-billing"
+        }
+      ]
+    }
+  }
+}

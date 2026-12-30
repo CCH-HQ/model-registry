@@ -1,0 +1,75 @@
+{
+  "offer": "vivix-w1-2-auto",
+  "service": "service:vivix/api/v1",
+  "target": "model:vivix/vivix-w1-2-auto",
+  "seller": "org:vivix/vivix",
+  "billingEntity": "org:vivix/vivix",
+  "callIds": [
+    "vivix-w1.2-auto"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_second",
+  "coverage": "partial",
+  "quotes": {
+    "USD": {
+      "source": "source:vivix/w-video-generation",
+      "pricingStatus": "public",
+      "unit": "per_second",
+      "charges": {
+        "video_output": {
+          "price": "0.0090",
+          "unit": "per_second",
+          "note": "720p base generation (1 W credit = $0.0030)."
+        }
+      },
+      "rules": {
+        "1080p_1k": {
+          "kind": "service_tier",
+          "tier": "1080p_1k",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.0190"
+          },
+          "unit": "per_second",
+          "source": "source:vivix/w-video-generation"
+        },
+        "1440p_2k": {
+          "kind": "service_tier",
+          "tier": "1440p_2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.0285"
+          },
+          "unit": "per_second",
+          "source": "source:vivix/w-video-generation"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "1080p_1k",
+            "1440p_2k"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "source": "source:vivix/w-video-generation"
+        }
+      ]
+    }
+  },
+  "notes": "Base generation rates (Black Friday published schedule as of Dec 2026); optional ref_images ($0.015/1-5 imgs), ref_audios ($0.003/5s), and ref_videos ($0.06-$0.12/s) billed additively."
+}

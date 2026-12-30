@@ -1,0 +1,147 @@
+{
+  "changeId": "chg:models/spero/kuroko/0001-initial",
+  "subject": "model:spero/kuroko",
+  "subjectPath": "models/spero/kuroko/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-11-13"
+  },
+  "recordedAt": "2026-12-30T15:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:spero/kuroko in Round 18 (Q-R18-FrontierMultimodal20).",
+  "sources": [
+    "source:spero/hf-kuroko",
+    "source:spero/turn-taking"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/cloud0day3/kuroko",
+        "parameters": {
+          "total": {
+            "raw": "14.9M",
+            "exact": 14945451
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Kuroko 是 Spero Audio 于 2026 年 11 月在 Hugging Face 以 Apache-2.0 许可开源的 1490 万参数超轻量级语义话轮结束检测模型，提供跨平台 ONNX 推理权重。相较仅依赖静音时长阈值的传统语音活动检测，Kuroko 结合语言语义与停顿上下文在毫秒级判断说话人是否结束当前回合，帮助全双工语音代理大幅减少误打断与尴尬冷场，可零显卡开销直接运行在 CPU 端侧。",
+        "en": "Kuroko is Spero Audio's Apache-2.0-licensed 14.9-million-parameter semantic end-of-turn detection model released on Hugging Face in November 2026 with portable cross-platform ONNX inference weights. Moving beyond rigid silence-threshold voice activity detectors that interrupt speakers mid-thought, it evaluates conversational turn completion semantically in milliseconds directly on commodity CPU hardware without GPU overhead, helping real-time full-duplex telephony voice agents reduce premature barge-ins, avoid awkward response pauses, and maintain natural conversational pacing during spontaneous dialogue."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:eadd9142073950833efd40b64889a73605c4e1370863765c4cb5ad685d8102c0",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:eadd9142073950833efd40b64889a73605c4e1370863765c4cb5ad685d8102c0",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:spero/kuroko"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Kuroko"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:spero/spero"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-13",
+        "dateStatus": "confirmed",
+        "source": "source:spero/hf-kuroko",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:spero/hf-kuroko",
+        "source:spero/turn-taking"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification"
+      ]
+    }
+  ]
+}
