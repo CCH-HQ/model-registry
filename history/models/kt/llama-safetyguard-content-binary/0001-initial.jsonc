@@ -1,0 +1,156 @@
+{
+  "changeId": "chg:models/kt/llama-safetyguard-content-binary/0001-initial",
+  "subject": "model:kt/llama-safetyguard-content-binary",
+  "subjectPath": "models/kt/llama-safetyguard-content-binary/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-09-24"
+  },
+  "recordedAt": "2026-12-30T19:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:kt/llama-safetyguard-content-binary in Round 22 (Wave 15+17 Global Specialist Labs).",
+  "sources": [
+    "source:kt/hf-llama-safetyguard-content-binary",
+    "source:kt/paper-safetyguard"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Llama-3.1",
+        "weightsUrl": "https://huggingface.co/K-intelligence/Llama-SafetyGuard-Content-Binary",
+        "parameters": {
+          "total": {
+            "raw": "8.03B",
+            "exact": 8030277632
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "KT Llama-SafetyGuard Content Binary 是韩国电信研究团队于 2025 年 9 月配合学术技术论文发布、遵循 Llama 3.1 许可协议开源的八十点三亿参数内容安全二元分类护栏模型。模型采用 Llama 架构并支持 8,192 令牌输入窗口，针对韩语与英语对话中的有害诱导、越狱攻击、仇恨言论及违规生成执行前置与后置合规筛查，便于直接集成至企业大模型生产网关。",
+        "en": "KT Llama-SafetyGuard Content Binary is an 8.03B-parameter bilingual content moderation guardrail released by KT's K-intelligence team in September 2025 under the Llama 3.1 license alongside arXiv:2509.23381. Built on a Llama backbone with an 8,192-token input window, it classifies both Korean and English user prompts and model completions into binary safe or unsafe outcomes, giving enterprise LLM gateways a self-hostable safety filter against jailbreak attempts, hate speech, harmful requests, and compliance violations."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a8cb0625c1388cfad62832c262216b864245813e054763502cff3658d2518c6c",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a8cb0625c1388cfad62832c262216b864245813e054763502cff3658d2518c6c",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:kt/midm-2-0"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "KT Llama-SafetyGuard Content Binary"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:kt/kt"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-09-24",
+        "dateStatus": "confirmed",
+        "source": "source:kt/hf-llama-safetyguard-content-binary",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:kt/hf-llama-safetyguard-content-binary",
+        "source:kt/paper-safetyguard"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification",
+        "moderation"
+      ]
+    }
+  ]
+}

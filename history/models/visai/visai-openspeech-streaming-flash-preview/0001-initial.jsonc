@@ -1,0 +1,143 @@
+{
+  "changeId": "chg:models/visai/visai-openspeech-streaming-flash-preview/0001-initial",
+  "subject": "model:visai/visai-openspeech-streaming-flash-preview",
+  "subjectPath": "models/visai/visai-openspeech-streaming-flash-preview/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-11-24"
+  },
+  "recordedAt": "2026-12-30T19:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:visai/visai-openspeech-streaming-flash-preview in Round 22 (Wave 15+17 Global Specialist Labs).",
+  "sources": [
+    "source:visai/hf-visai-openspeech-streaming-flash-preview",
+    "source:visai/paper-openspeech"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": true,
+        "license": "CC-BY-SA-4.0",
+        "weightsUrl": "https://huggingface.co/VISAI-AI/visai-openspeech-streaming-flash-preview"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "VISAI OpenSpeech Streaming Flash Preview 是泰语开源语音识别系列中专为实时交互场景打造的低延迟流式转写版本，于 2026 年 11 月遵循相同开源协议公开发布。不同于依赖整段音频上下文的离线批处理版本，该模型采用因果流式七百六十八维声学编码器逐块实时输出泰语转写文本，面向在线电话客服系统、实时语音助手前端以及视频会议与直播实时字幕流水线。",
+        "en": "VISAI OpenSpeech Streaming Flash Preview is the causal, low-latency streaming counterpart in VISAI's November 2026 CC-BY-SA-4.0 OpenSpeech release published alongside technical paper arXiv:2611.41102. Unlike the Offline batch checkpoint that waits for complete utterance boundaries before finalizing output, its streaming 768-dimensional visai-openspeech encoder emits incremental Thai transcripts progressively as live audio chunks arrive, fitting live broadcast captioning, interactive Thai voice-assistant front ends, video conferencing subtitles, and real-time enterprise contact-center pipelines cleanly."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:e6f0325733ce95049003111f34b58360218b60a9da8097be278a5c3fd85a1fb1",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:e6f0325733ce95049003111f34b58360218b60a9da8097be278a5c3fd85a1fb1",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:visai/visai-openspeech"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "audio-input": true,
+        "stream": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "VISAI OpenSpeech Streaming Flash Preview"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:visai/visai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-24",
+        "dateStatus": "confirmed",
+        "source": "source:visai/hf-visai-openspeech-streaming-flash-preview",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:visai/hf-visai-openspeech-streaming-flash-preview",
+        "source:visai/paper-openspeech"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "asr",
+        "realtime"
+      ]
+    }
+  ]
+}

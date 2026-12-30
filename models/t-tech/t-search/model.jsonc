@@ -1,0 +1,88 @@
+{
+  "name": "T-Tech T-Search",
+  "family": "family:t-tech/t-decision-1",
+  "publisher": "org:t-tech/t-tech",
+  "tasks": [
+    "text-generation",
+    "reasoning"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-07-13",
+    "dateStatus": "confirmed",
+    "source": "source:t-tech/hf-t-search",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/t-tech/T-Search",
+    "parameters": {
+      "total": {
+        "raw": "35.95B",
+        "exact": 35951822704
+      },
+      "activePerToken": {
+        "raw": "3B"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 262144
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open-weights": true,
+    "reasoning": true,
+    "function-calling": true,
+    "web-search": true
+  },
+  "description": {
+    "zh-CN": "T-Tech T-Search 是于 2026 年 7 月遵循开源商用协议发布的智能体深度搜索大语言模型，基于稀疏混合专家架构（共 256 个路由专家、每令牌激活 8 个专家）深度微调，总权重参数三百五十九点五亿并支持 262,144 令牌超长上下文。配套开源检索执行框架，模型擅长多跳查询分解、网页与企业知识库交叉核验、证据链溯源以及带引文的长篇研究报告综合。",
+    "en": "T-Tech T-Search is an Apache-2.0 agentic search-reasoning Mixture-of-Experts LLM released in July 2026, fine-tuned from Qwen3.6-35B-A3B on the qwen3_5_moe architecture with 35.95B total parameters, 256 routed experts (8 active per token), and a 262,144-token context window. Paired closely with T-Tech's open-source t-search-harness execution framework, it excels at multi-hop query decomposition, iterative web and private enterprise knowledge-base cross-verification, evidence provenance tracking, and citation-grounded long-form research synthesis for self-hosted production agent stacks."
+  },
+  "sources": [
+    "source:t-tech/hf-t-search",
+    "source:t-tech/github-t-search"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:2dc7d8ed103a96516a03559e727fe60eef416dd2a963e8a34dca09329547cbfe",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:2dc7d8ed103a96516a03559e727fe60eef416dd2a963e8a34dca09329547cbfe",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

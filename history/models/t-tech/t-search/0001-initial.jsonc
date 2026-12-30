@@ -1,0 +1,162 @@
+{
+  "changeId": "chg:models/t-tech/t-search/0001-initial",
+  "subject": "model:t-tech/t-search",
+  "subjectPath": "models/t-tech/t-search/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-07-13"
+  },
+  "recordedAt": "2026-12-30T19:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:t-tech/t-search in Round 22 (Wave 15+17 Global Specialist Labs).",
+  "sources": [
+    "source:t-tech/hf-t-search",
+    "source:t-tech/github-t-search"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/t-tech/T-Search",
+        "parameters": {
+          "total": {
+            "raw": "35.95B",
+            "exact": 35951822704
+          },
+          "activePerToken": {
+            "raw": "3B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "T-Tech T-Search 是于 2026 年 7 月遵循开源商用协议发布的智能体深度搜索大语言模型，基于稀疏混合专家架构（共 256 个路由专家、每令牌激活 8 个专家）深度微调，总权重参数三百五十九点五亿并支持 262,144 令牌超长上下文。配套开源检索执行框架，模型擅长多跳查询分解、网页与企业知识库交叉核验、证据链溯源以及带引文的长篇研究报告综合。",
+        "en": "T-Tech T-Search is an Apache-2.0 agentic search-reasoning Mixture-of-Experts LLM released in July 2026, fine-tuned from Qwen3.6-35B-A3B on the qwen3_5_moe architecture with 35.95B total parameters, 256 routed experts (8 active per token), and a 262,144-token context window. Paired closely with T-Tech's open-source t-search-harness execution framework, it excels at multi-hop query decomposition, iterative web and private enterprise knowledge-base cross-verification, evidence provenance tracking, and citation-grounded long-form research synthesis for self-hosted production agent stacks."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:2dc7d8ed103a96516a03559e727fe60eef416dd2a963e8a34dca09329547cbfe",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:2dc7d8ed103a96516a03559e727fe60eef416dd2a963e8a34dca09329547cbfe",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:t-tech/t-decision-1"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "reasoning": true,
+        "function-calling": true,
+        "web-search": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 262144
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "T-Tech T-Search"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:t-tech/t-tech"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-07-13",
+        "dateStatus": "confirmed",
+        "source": "source:t-tech/hf-t-search",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:t-tech/hf-t-search",
+        "source:t-tech/github-t-search"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "changeId": "chg:models/esa-philab/terramind-1-0-tiny/0001-initial",
+  "subject": "model:esa-philab/terramind-1-0-tiny",
+  "subjectPath": "models/esa-philab/terramind-1-0-tiny/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-06-17"
+  },
+  "recordedAt": "2026-12-30T19:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:esa-philab/terramind-1-0-tiny in Round 22 (Wave 15+17 Global Specialist Labs).",
+  "sources": [
+    "source:esa-philab/hf-terramind-1-0-tiny",
+    "source:esa-philab/paper-terramind",
+    "source:esa-philab/terramind-site"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/ibm-esa-geospatial/TerraMind-1.0-tiny"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "TerraMind 1.0 Tiny 是由 ESA Φ-lab 与 IBM Research Europe 联合开源的多模态地球观测基础模型最小规格版本，基于 Apache-2.0 协议发布。模型在统一对称编码器—解码器架构中支持九类遥感与地理空间模态之间的任意互转与特征提取，包括哨兵一号雷达、哨兵二号光学影像、数字高程与土地利用标签。轻量参数规模便于单卡科研实验、边缘遥感预筛选与多任务快速微调。",
+        "en": "TerraMind 1.0 Tiny is the smallest open-weight checkpoint in the Apache-2.0 TerraMind 1.0 multimodal Earth observation family jointly created by ESA Φ-lab and IBM Research Europe. Built on a symmetric dual-scale Transformer architecture trained for any-to-any generation across nine geospatial modalities—including Sentinel-1 SAR radar, Sentinel-2 multispectral optical imagery, digital elevation models, NDVI, and land-cover maps—it enables rapid single-GPU experimentation, lightweight edge screening, and compute-conscious downstream fine-tuning natively inside the TerraTorch framework."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:c14fe081d8430ebafba1609366ae85db9c76a5821ec72143bd96f561d8a2e9bb",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:c14fe081d8430ebafba1609366ae85db9c76a5821ec72143bd96f561d8a2e9bb",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:esa-philab/terramind"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "vision": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "TerraMind 1.0 Tiny"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:esa-philab/esa-philab"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-06-17",
+        "dateStatus": "confirmed",
+        "source": "source:esa-philab/hf-terramind-1-0-tiny",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:esa-philab/hf-terramind-1-0-tiny",
+        "source:esa-philab/paper-terramind",
+        "source:esa-philab/terramind-site"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-segmentation",
+        "image-generation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "changeId": "chg:models/magic-hour/lip-sync/0001-initial",
+  "subject": "model:magic-hour/lip-sync",
+  "subjectPath": "models/magic-hour/lip-sync/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T19:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:magic-hour/lip-sync in Round 22 (Wave 15+17 Global Specialist Labs).",
+  "sources": [
+    "source:magic-hour/docs-lip-sync",
+    "source:magic-hour/docs-llms"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "diffusion",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Magic Hour Lip Sync 是通过统一视频接口调用的音画唇形同步模型，用于将已有实拍或生成视频中的人物口型与新配音音频精准重对齐。模型在保留原始面部神态、光线质感与镜头运动的前提下平滑重绘下颌及嘴唇动态，有效减少配音替换后的口型漂移与边缘伪影，适合跨语种视频配音本地化、广告台词后期修改、播客切片精修及创作者内容二次创作。",
+        "en": "Magic Hour Lip Sync is a video lip-synchronization model accessed through the `/v1/lip-sync` REST endpoint to realign an existing on-screen speaker's mouth movements with newly dubbed, re-recorded, or translated voice tracks. Preserving the source footage's upper-face expressions, ambient skin lighting, and camera motion while smoothly regenerating lower-jaw and lip articulation, it minimizes visual dubbing artifacts across multilingual video localization, post-production dialogue revisions, translated podcast clips, and automated creator editing pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:91a9cf8d3075850347057f361ff5e2ea13121d4bc88306807f8b01e108b2994a",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:91a9cf8d3075850347057f361ff5e2ea13121d4bc88306807f8b01e108b2994a",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:magic-hour/video-tools"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "video-input": true,
+        "audio-input": true,
+        "audio-output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "video",
+          "audio"
+        ],
+        "output": [
+          "video",
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Magic Hour Lip Sync"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:magic-hour/magic-hour"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:magic-hour/docs-lip-sync",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:magic-hour/docs-lip-sync",
+        "source:magic-hour/docs-llms"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "video-editing"
+      ]
+    }
+  ]
+}
