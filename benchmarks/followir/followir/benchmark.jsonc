@@ -1,0 +1,36 @@
+{
+  "id": "benchmark:followir/followir",
+  "name": "FollowIR",
+  "maintainer": "org:followir/followir",
+  "version": "v1",
+  "task": "instruction_following_retrieval",
+  "subsets": [
+    {
+      "key": "overall",
+      "name": "Overall (p-MRR)"
+    }
+  ],
+  "metric": "p_mrr",
+  "unit": "score",
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "FollowIR 是由约翰霍普金斯大学研究团队构建的指令遵循信息检索评测基准，基于 TREC 新闻与检索任务构造带细微约束修改的成对查询指令。基准使用成对平均倒数排名变化指标（p-MRR，可为正负值）量化向量检索器与重排模型在用户相关性标准改变时能否精准调整文档排序，而非仅依赖关键词表层匹配。",
+    "en": "FollowIR is an instruction-following information retrieval benchmark from Johns Hopkins University built from TREC topic narratives with paired instruction modifications that shift document relevance criteria. It evaluates dense retrievers and rerankers using pairwise Mean Reciprocal Rank change (p-MRR, a signed score where positive values indicate faithful ranking adaptation) to measure true instruction sensitivity beyond lexical matching."
+  },
+  "sources": [
+    "source:benchmarks/followir-paper",
+    "source:benchmarks/followir-repo"
+  ],
+  "homepage": "https://github.com/orionw/FollowIR",
+  "kind": "static_dataset",
+  "tags": [
+    "retrieval",
+    "reranking",
+    "instruction-following",
+    "embeddings"
+  ],
+  "range": {
+    "min": "-100",
+    "max": "100"
+  }
+}
