@@ -427,22 +427,83 @@ function resolveCoveragePricingStatus(params: {
 export function computeModelPricingSummary(
   catalog: RegistryCatalog,
   asOf?: string,
+  precomputedLifecycle?: Readonly<Record<string, LifecycleEvaluation>>,
 ): Record<string, ModelPricingSummary> {
   const summary: Record<string, ModelPricingSummary> = {};
   const sortedModelIds = [...catalog.models.keys()].sort(codePointCompare);
 
-  // Pre-index normalized service IDs for bindings and tariffs
+  const pushMap = <K, V>(map: Map<K, V[]>, key: K, val: V): void => {
+    let list = map.get(key);
+    if (!list) {
+      list = [];
+      map.set(key, list);
+    }
+    list.push(val);
+  };
+
+  // Pre-index normalized service IDs, bindings, tariffs, and coverages once in O(N)
+  const svcIdCache = new Map<string, string>();
+  const resolveSvcId = (ref: string): string => {
+    const cached = svcIdCache.get(ref);
+    if (cached !== undefined) return cached;
+    const resolved = findServiceRecord(catalog, ref)?.id ?? ref;
+    svcIdCache.set(ref, resolved);
+    return resolved;
+  };
+
   const bindingsByModel = new Map<string, LoadedRecord<Binding>[]>();
   for (const bRec of catalog.bindings.values()) {
     const baseModel = getBaseModelRef(bRec.data.target);
     if (!baseModel) continue;
-    const list = bindingsByModel.get(baseModel) ?? [];
-    list.push(bRec);
-    bindingsByModel.set(baseModel, list);
+    pushMap(bindingsByModel, baseModel, bRec);
   }
 
   const allTariffs = [...catalog.tariffs.values()].sort((a, b) => codePointCompare(a.id, b.id));
+  const tariffsByModel = new Map<string, LoadedRecord<Tariff>[]>();
+  const tariffsByOffer = new Map<string, LoadedRecord<Tariff>[]>();
+  const tariffsByCallId = new Map<string, LoadedRecord<Tariff>[]>();
+  const tariffSvcById = new Map<string, string | undefined>();
+  for (const tRec of allTariffs) {
+    const baseModel = getBaseModelRef(tRec.data.target);
+    if (baseModel) {
+      pushMap(tariffsByModel, baseModel, tRec);
+    }
+    const tSvc = tRec.data.service ? resolveSvcId(tRec.data.service) : tRec.parentId;
+    tariffSvcById.set(tRec.id, tSvc);
+    pushMap(tariffsByOffer, tRec.data.offer, tRec);
+    if (tRec.localKey && tRec.localKey !== tRec.data.offer) {
+      pushMap(tariffsByOffer, tRec.localKey, tRec);
+    }
+    for (const cid of tRec.data.callIds ?? []) {
+      pushMap(tariffsByCallId, cid, tRec);
+    }
+  }
+
   const allCoverages = [...catalog.coverages.values()].sort((a, b) => codePointCompare(a.id, b.id));
+  const coveragesByLab = new Map<string, LoadedRecord<Coverage>[]>();
+  const covEntriesByModel = new Map<
+    string,
+    Array<{ covRec: LoadedRecord<Coverage>; entry: Coverage["models"][number] }>
+  >();
+  const covModelEntryLookup = new Map<string, Map<string, Coverage["models"][number]>>();
+  const covNormUnits = new Map<string, string[]>();
+  for (const covRec of allCoverages) {
+    pushMap(coveragesByLab, covRec.data.lab, covRec);
+    const byModel = new Map<string, Coverage["models"][number]>();
+    for (const entry of covRec.data.models) {
+      if (entry.modelRef && !byModel.has(entry.modelRef)) {
+        byModel.set(entry.modelRef, entry);
+        pushMap(covEntriesByModel, entry.modelRef, { covRec, entry });
+      }
+    }
+    covModelEntryLookup.set(covRec.id, byModel);
+    covNormUnits.set(
+      covRec.id,
+      covRec.data.pricingUnits.map((pu) => normalizeToken(pu.unit)),
+    );
+  }
+
+  const effectiveAsOf = asOf ?? new Date().toISOString();
 
   for (const modelId of sortedModelIds) {
     const modelRec = catalog.models.get(modelId)!;
@@ -452,30 +513,26 @@ export function computeModelPricingSummary(
     const matchedTariffs = new Map<string, LoadedRecord<Tariff>>();
 
     // 1. Direct target match (model or snapshot)
-    for (const tRec of allTariffs) {
-      if (getBaseModelRef(tRec.data.target) === modelId) {
-        matchedTariffs.set(tRec.id, tRec);
-      }
+    for (const tRec of tariffsByModel.get(modelId) ?? []) {
+      matchedTariffs.set(tRec.id, tRec);
     }
 
     // 2. Binding-linked tariff match (same service + matching offer or callId)
     for (const bRec of modelBindings) {
-      const bSvc = bRec.data.service
-        ? (findServiceRecord(catalog, bRec.data.service)?.id ?? bRec.data.service)
-        : bRec.parentId;
-      for (const tRec of allTariffs) {
-        if (matchedTariffs.has(tRec.id)) continue;
-        const tSvc = tRec.data.service
-          ? (findServiceRecord(catalog, tRec.data.service)?.id ?? tRec.data.service)
-          : tRec.parentId;
-        if (bSvc && tSvc && bSvc !== tSvc) continue;
-        const offerMatched =
-          bRec.data.offers?.includes(tRec.data.offer) ||
-          (tRec.localKey !== undefined && bRec.data.offers?.includes(tRec.localKey));
-        const callIdMatched = tRec.data.callIds?.includes(bRec.data.callId);
-        if (offerMatched || callIdMatched) {
+      const bSvc = bRec.data.service ? resolveSvcId(bRec.data.service) : bRec.parentId;
+      for (const offer of bRec.data.offers ?? []) {
+        for (const tRec of tariffsByOffer.get(offer) ?? []) {
+          if (matchedTariffs.has(tRec.id)) continue;
+          const tSvc = tariffSvcById.get(tRec.id);
+          if (bSvc && tSvc && bSvc !== tSvc) continue;
           matchedTariffs.set(tRec.id, tRec);
         }
+      }
+      for (const tRec of tariffsByCallId.get(bRec.data.callId) ?? []) {
+        if (matchedTariffs.has(tRec.id)) continue;
+        const tSvc = tariffSvcById.get(tRec.id);
+        if (bSvc && tSvc && bSvc !== tSvc) continue;
+        matchedTariffs.set(tRec.id, tRec);
       }
     }
 
@@ -538,14 +595,22 @@ export function computeModelPricingSummary(
       if (normCid.length >= 3) candidateLabels.add(normCid);
     }
 
-    for (const covRec of allCoverages) {
+    const relevantCovs = new Set<LoadedRecord<Coverage>>();
+    if (publisherId) {
+      for (const covRec of coveragesByLab.get(publisherId) ?? []) {
+        relevantCovs.add(covRec);
+      }
+    }
+    for (const item of covEntriesByModel.get(modelId) ?? []) {
+      relevantCovs.add(item.covRec);
+    }
+
+    for (const covRec of relevantCovs) {
       const cov = covRec.data;
-      const modelCovEntry = cov.models.find((entry) => entry.modelRef === modelId);
+      const modelCovEntry = covModelEntryLookup.get(covRec.id)?.get(modelId);
       if (modelCovEntry) {
         matchedModelCoverageStatuses.push(modelCovEntry.status);
       }
-      const belongsToCov = cov.lab === publisherId || modelCovEntry !== undefined;
-      if (!belongsToCov) continue;
 
       const localLabels = new Set<string>(candidateLabels);
       if (modelCovEntry) {
@@ -557,7 +622,9 @@ export function computeModelPricingSummary(
         }
       }
 
-      for (const pu of cov.pricingUnits) {
+      const normUnits = covNormUnits.get(covRec.id)!;
+      for (let i = 0; i < cov.pricingUnits.length; i++) {
+        const pu = cov.pricingUnits[i]!;
         const puStatus: string = pu.status;
         const structuredPu = pu as { modelRef?: string; callId?: string };
         const directRefMatch =
@@ -573,7 +640,7 @@ export function computeModelPricingSummary(
 
         let labelMatch = false;
         if (!directRefMatch && !offerMatch) {
-          const normUnit = normalizeToken(pu.unit);
+          const normUnit = normUnits[i]!;
           for (const label of localLabels) {
             if (matchesNormalizedPhrase(normUnit, label)) {
               labelMatch = true;
@@ -589,8 +656,10 @@ export function computeModelPricingSummary(
     }
 
     const hasPublicTariff = publicTariffRefs.length > 0;
-    const effectiveAsOf = asOf ?? new Date().toISOString();
-    const lifecycleStatus = evaluateLifecycle(catalog, modelId, { asOf: effectiveAsOf }).status;
+    const lifecycleStatus = (
+      precomputedLifecycle?.[modelId] ??
+      evaluateLifecycle(catalog, modelId, { asOf: effectiveAsOf })
+    ).status;
     const coveragePricingStatus = resolveCoveragePricingStatus({
       matchedPricingUnitStatuses,
       matchedModelCoverageStatuses,
@@ -651,7 +720,7 @@ function buildComputedViews(
     }
   }
 
-  const modelPricingSummary = computeModelPricingSummary(catalog, asOf);
+  const modelPricingSummary = computeModelPricingSummary(catalog, asOf, modelLifecycle);
   const coverageSummary = computeCoverageReport(catalog);
 
   const computed: ReleaseSnapshot["computed"] = {
@@ -1488,15 +1557,44 @@ export function buildOfficialOnlyCatalog(catalog: RegistryCatalog): OfficialCata
     }
   }
 
-  // 10. Kept families (referenced by >= 1 kept model + transitive parent closure)
+  // 10. Kept families (referenced by >= 1 kept model, or historically referenced by kept
+  //     models/families in append-only histories, plus transitive parent closure)
   const keptFamilyIds = new Set<string>();
-  for (const modelId of keptModelIds) {
-    let familyId: string | undefined = catalog.models.get(modelId)?.data.family;
+  const addFamilyWithAncestors = (startId: string | undefined): boolean => {
+    let added = false;
+    let familyId: string | undefined = startId;
     const visited = new Set<string>();
     while (familyId && !visited.has(familyId) && catalog.families.has(familyId)) {
       visited.add(familyId);
-      keptFamilyIds.add(familyId);
+      if (!keptFamilyIds.has(familyId)) {
+        keptFamilyIds.add(familyId);
+        added = true;
+      }
       familyId = catalog.families.get(familyId)?.data.parent;
+    }
+    return added;
+  };
+  for (const modelId of keptModelIds) {
+    addFamilyWithAncestors(catalog.models.get(modelId)?.data.family);
+  }
+  let addedHistoricalFamily = true;
+  while (addedHistoricalFamily) {
+    addedHistoricalFamily = false;
+    for (const historyRec of catalog.histories.values()) {
+      const subject = historyRec.data.subject;
+      if (!keptModelIds.has(subject) && !keptFamilyIds.has(subject)) continue;
+      for (const patch of historyRec.data.patches) {
+        for (const val of [patch.oldValue, patch.newValue]) {
+          walkStringValues(val, (str) => {
+            if (str.startsWith("family:")) {
+              const famId = baseEntityRef(str);
+              if (addFamilyWithAncestors(famId)) {
+                addedHistoricalFamily = true;
+              }
+            }
+          });
+        }
+      }
     }
   }
   const families = new Map<string, LoadedRecord<Family>>();

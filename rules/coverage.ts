@@ -1,7 +1,7 @@
-import type { Tariff } from "../schemas/index.ts";
+import type { Binding, Icon, Result, Service, Tariff } from "../schemas/index.ts";
 import { resolveInheritance } from "./inheritance.ts";
 import { findServiceRecord } from "./loader.ts";
-import { parseFlexibleTimestamp, type RegistryCatalog } from "./types.ts";
+import { type LoadedRecord, parseFlexibleTimestamp, type RegistryCatalog } from "./types.ts";
 
 export interface CoverageFraction {
   numerator: number;
@@ -159,6 +159,107 @@ export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverag
     a.data.lab.localeCompare(b.data.lab),
   );
 
+  // Pre-index catalog maps once in O(N) to avoid O(coverages * catalogSize) linear scans.
+  const serviceRecCache = new Map<string, LoadedRecord<Service> | undefined>();
+  const resolveSvcRec = (ref: string): LoadedRecord<Service> | undefined => {
+    if (serviceRecCache.has(ref)) return serviceRecCache.get(ref);
+    const rec = findServiceRecord(catalog, ref);
+    serviceRecCache.set(ref, rec);
+    return rec;
+  };
+  const resolveSvcId = (ref: string): string => resolveSvcRec(ref)?.id ?? ref;
+
+  const modelsByLab = new Map<string, string[]>();
+  for (const [mId, mRec] of catalog.models.entries()) {
+    const famPub = catalog.families.get(mRec.data.family)?.data.publisher;
+    const directPub = mRec.data.publisher;
+    if (directPub) {
+      let list = modelsByLab.get(directPub);
+      if (!list) {
+        list = [];
+        modelsByLab.set(directPub, list);
+      }
+      list.push(mId);
+    }
+    if (famPub && famPub !== directPub) {
+      let list = modelsByLab.get(famPub);
+      if (!list) {
+        list = [];
+        modelsByLab.set(famPub, list);
+      }
+      list.push(mId);
+    }
+  }
+
+  const tariffsBySvc = new Map<string, LoadedRecord<Tariff>[]>();
+  const tariffsByOffer = new Map<string, LoadedRecord<Tariff>[]>();
+  const tariffsBySvcOffer = new Map<string, LoadedRecord<Tariff>[]>();
+  const pushMap = <K, V>(map: Map<K, V[]>, key: K, val: V): void => {
+    let list = map.get(key);
+    if (!list) {
+      list = [];
+      map.set(key, list);
+    }
+    list.push(val);
+  };
+  for (const t of catalog.tariffs.values()) {
+    const tSvc = t.data.service ? resolveSvcId(t.data.service) : t.parentId;
+    if (tSvc) {
+      pushMap(tariffsBySvc, tSvc, t);
+    }
+    pushMap(tariffsByOffer, t.data.offer, t);
+    if (t.localKey && t.localKey !== t.data.offer) {
+      pushMap(tariffsByOffer, t.localKey, t);
+    }
+    if (tSvc) {
+      pushMap(tariffsBySvcOffer, `${tSvc}\0${t.data.offer}`, t);
+      if (t.localKey && t.localKey !== t.data.offer) {
+        pushMap(tariffsBySvcOffer, `${tSvc}\0${t.localKey}`, t);
+      }
+    }
+  }
+
+  const bindingsByModel = new Map<string, LoadedRecord<Binding>[]>();
+  const bindingsByOrg = new Map<string, LoadedRecord<Binding>[]>();
+  for (const bRec of catalog.bindings.values()) {
+    const target = bRec.data.target;
+    const baseModel = target?.includes("#snapshots/")
+      ? target.slice(0, target.indexOf("#snapshots/"))
+      : target;
+    if (baseModel) {
+      pushMap(bindingsByModel, baseModel, bRec);
+    }
+    const svc = bRec.data.service
+      ? resolveSvcRec(bRec.data.service)
+      : bRec.parentId
+        ? catalog.services.get(bRec.parentId)
+        : undefined;
+    const op = svc?.data.operator;
+    const seller = svc?.data.seller;
+    if (op) pushMap(bindingsByOrg, op, bRec);
+    if (seller && seller !== op) pushMap(bindingsByOrg, seller, bRec);
+  }
+
+  const resultsByModel = new Map<string, LoadedRecord<Result>[]>();
+  for (const resRec of catalog.results.values()) {
+    pushMap(resultsByModel, resRec.data.target.model, resRec);
+  }
+
+  const providersByOrg = new Map<string, string[]>();
+  for (const [pId, pRec] of catalog.providers.entries()) {
+    const op = pRec.data.operator;
+    const owner = pRec.data.brandOwner;
+    if (op) pushMap(providersByOrg, op, pId);
+    if (owner && owner !== op) pushMap(providersByOrg, owner, pId);
+  }
+
+  const iconsByParent = new Map<string, LoadedRecord<Icon>[]>();
+  for (const ic of catalog.icons.values()) {
+    if (ic.parentId) {
+      pushMap(iconsByParent, ic.parentId, ic);
+    }
+  }
+
   let totalModelNum = 0;
   let totalModelDen = 0;
   let totalModelPend = 0;
@@ -221,11 +322,8 @@ export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverag
     }
 
     // Also include live models published by this lab (for release precision / inheritance metrics)
-    for (const [mId, mRec] of catalog.models.entries()) {
-      const fam = catalog.families.get(mRec.data.family)?.data;
-      if (mRec.data.publisher === labOrgId || fam?.publisher === labOrgId) {
-        labModelIds.add(mId);
-      }
+    for (const mId of modelsByLab.get(labOrgId) ?? []) {
+      labModelIds.add(mId);
     }
 
     const modelDen = modelCovered + modelPending;
@@ -260,18 +358,15 @@ export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverag
       // status === "covered": cross-check against live catalog tariffs when serviceRef/tariffOffer is given
       let tariffVerified = true;
       if (pu.serviceRef || pu.tariffOffer) {
-        const normSvc = pu.serviceRef
-          ? (findServiceRecord(catalog, pu.serviceRef)?.id ?? pu.serviceRef)
-          : undefined;
-        const matchingTariffs = [...catalog.tariffs.values()].filter((t) => {
-          const tSvc = t.data.service
-            ? (findServiceRecord(catalog, t.data.service)?.id ?? t.data.service)
-            : t.parentId;
-          const svcOk = !normSvc || tSvc === normSvc;
-          const offerOk =
-            !pu.tariffOffer || t.data.offer === pu.tariffOffer || t.localKey === pu.tariffOffer;
-          return svcOk && offerOk;
-        });
+        const normSvc = pu.serviceRef ? resolveSvcId(pu.serviceRef) : undefined;
+        const matchingTariffs =
+          normSvc && pu.tariffOffer
+            ? (tariffsBySvcOffer.get(`${normSvc}\0${pu.tariffOffer}`) ?? [])
+            : normSvc
+              ? (tariffsBySvc.get(normSvc) ?? [])
+              : pu.tariffOffer
+                ? (tariffsByOffer.get(pu.tariffOffer) ?? [])
+                : [];
 
         if (matchingTariffs.length === 0) {
           tariffVerified = false;
@@ -349,22 +444,16 @@ export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverag
     let bUndisclosed = 0;
     let bUnverified = 0;
     let bDisputed = 0;
-    for (const bRec of catalog.bindings.values()) {
-      const target = bRec.data.target;
-      const baseModel = target?.includes("#snapshots/")
-        ? target.slice(0, target.indexOf("#snapshots/"))
-        : target;
-      const svc = bRec.data.service
-        ? findServiceRecord(catalog, bRec.data.service)
-        : bRec.parentId
-          ? catalog.services.get(bRec.parentId)
-          : undefined;
-      const belongsToLab =
-        (baseModel !== undefined && labModelIds.has(baseModel)) ||
-        svc?.data.operator === labOrgId ||
-        svc?.data.seller === labOrgId;
-      if (!belongsToLab) continue;
-
+    const labBindings = new Set<LoadedRecord<Binding>>();
+    for (const mId of labModelIds) {
+      for (const bRec of bindingsByModel.get(mId) ?? []) {
+        labBindings.add(bRec);
+      }
+    }
+    for (const bRec of bindingsByOrg.get(labOrgId) ?? []) {
+      labBindings.add(bRec);
+    }
+    for (const bRec of labBindings) {
       switch (bRec.data.targetState) {
         case "verified":
           bVerified += 1;
@@ -406,13 +495,14 @@ export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverag
     // --- 6. Benchmark condition completeness ---
     let totalResults = 0;
     let completeConditionResults = 0;
-    for (const resRec of catalog.results.values()) {
-      if (!labModelIds.has(resRec.data.target.model)) continue;
-      totalResults += 1;
-      const cfg = resRec.data.config;
-      const hasConfig = Object.keys(cfg).length > 0;
-      if (hasConfig && resRec.data.executor && resRec.data.reporter && resRec.data.observedAt) {
-        completeConditionResults += 1;
+    for (const mId of labModelIds) {
+      for (const resRec of resultsByModel.get(mId) ?? []) {
+        totalResults += 1;
+        const cfg = resRec.data.config;
+        const hasConfig = Object.keys(cfg).length > 0;
+        if (hasConfig && resRec.data.executor && resRec.data.reporter && resRec.data.observedAt) {
+          completeConditionResults += 1;
+        }
       }
     }
     const benchFrac = formatCoverageFraction(
@@ -427,13 +517,11 @@ export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverag
       iconTargets.add(labOrgId);
     }
     const labParentOrgId = catalog.orgs.get(labOrgId)?.data.parentOrg;
-    for (const [pId, pRec] of catalog.providers.entries()) {
-      const matchesLab =
-        pRec.data.operator === labOrgId ||
-        pRec.data.brandOwner === labOrgId ||
-        (labParentOrgId !== undefined &&
-          (pRec.data.operator === labParentOrgId || pRec.data.brandOwner === labParentOrgId));
-      if (matchesLab) {
+    for (const pId of providersByOrg.get(labOrgId) ?? []) {
+      iconTargets.add(pId);
+    }
+    if (labParentOrgId !== undefined) {
+      for (const pId of providersByOrg.get(labParentOrgId) ?? []) {
         iconTargets.add(pId);
       }
     }
@@ -445,14 +533,12 @@ export function computeCoverageReport(catalog: RegistryCatalog): RegistryCoverag
     let iconMissing = 0;
 
     for (const targetId of iconTargets) {
-      const targetIcons = [...catalog.icons.values()].filter((ic) => ic.parentId === targetId);
+      const targetIcons = iconsByParent.get(targetId) ?? [];
       if (targetIcons.length === 0) {
         // Check provider iconFallbackOrg
         const prov = catalog.providers.get(targetId)?.data;
         if (prov?.iconFallbackOrg) {
-          const fallbackIcons = [...catalog.icons.values()].filter(
-            (ic) => ic.parentId === prov.iconFallbackOrg,
-          );
+          const fallbackIcons = iconsByParent.get(prov.iconFallbackOrg) ?? [];
           if (fallbackIcons.length > 0) {
             const hasRedistributableFallback = fallbackIcons.some(
               (ic) => ic.data.redistribution !== "linkOnly" && ic.data.redistribution !== "pending",
