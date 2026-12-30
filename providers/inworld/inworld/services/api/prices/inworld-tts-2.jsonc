@@ -1,0 +1,87 @@
+{
+  "offer": "inworld-tts-2",
+  "service": "service:inworld/inworld/api",
+  "target": "model:inworld/inworld-tts-2",
+  "seller": "org:inworld/inworld",
+  "billingEntity": "org:inworld/inworld",
+  "callIds": [
+    "inworld-tts-2"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30T08:30:00Z"
+  },
+  "unit": "per_M_characters",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:inworld/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "tts": {
+          "price": "20",
+          "unit": "per_M_characters",
+          "note": "On-Demand pay-as-you-go rate ($20 per 1M characters); discounted rates apply on Creator, Builder, Developer, and Growth monthly plans."
+        }
+      },
+      "rules": {
+        "creator_plan": {
+          "kind": "service_tier",
+          "tier": "creator",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "16"
+          },
+          "source": "source:inworld/pricing",
+          "note": "Creator plan ($25/month): $16 per 1M characters."
+        },
+        "builder_plan": {
+          "kind": "service_tier",
+          "tier": "builder",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "15"
+          },
+          "source": "source:inworld/pricing",
+          "note": "Builder plan ($100/month): $15 per 1M characters."
+        },
+        "developer_plan": {
+          "kind": "service_tier",
+          "tier": "developer",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "14"
+          },
+          "source": "source:inworld/pricing",
+          "note": "Developer plan ($300/month): $14 per 1M characters."
+        },
+        "growth_plan": {
+          "kind": "service_tier",
+          "tier": "growth",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "12"
+          },
+          "source": "source:inworld/pricing",
+          "note": "Growth plan ($1,500/month): $12 per 1M characters."
+        }
+      }
+    }
+  },
+  "notes": "Published Inworld AI pricing for inworld-tts-2 across On-Demand and monthly subscription plans (USD per 1M characters)."
+}

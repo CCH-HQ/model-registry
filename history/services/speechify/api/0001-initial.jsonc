@@ -1,0 +1,126 @@
+{
+  "changeId": "speechify-service-api-0001",
+  "subject": "service:speechify/speechify/api",
+  "subjectPath": "providers/speechify/speechify/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Speechify Speech API service (Q-111).",
+  "sources": [
+    "source:speechify/docs-tts-models",
+    "source:speechify/docs-dictation",
+    "source:speechify/docs-regions"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Speechify Speech API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:speechify/speechify"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:speechify/speechify"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:speechify/speechify"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:speechify/speechify"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "speechify-rest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.speechify.ai/v1",
+          "protocol": "speechify-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Global auto-routed REST base URL for TTS (/v1/audio/speech, /v1/audio/stream) and voice management; real-time WebSocket dictation uses wss://api.speechify.ai/v1/audio/dictation/ws."
+        },
+        {
+          "url": "https://us.api.speechify.ai/v1",
+          "protocol": "speechify-rest",
+          "accessRegion": "us",
+          "processingScope": "global",
+          "notes": "US regional TTS synthesis endpoint for reduced round-trip latency (docs explicitly note regional endpoints optimize latency rather than data residency)."
+        },
+        {
+          "url": "https://eu.api.speechify.ai/v1",
+          "protocol": "speechify-rest",
+          "accessRegion": "eu",
+          "processingScope": "global",
+          "notes": "EU regional TTS synthesis endpoint for reduced round-trip latency (latency routing only; non-residency)."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "global"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:speechify/docs-tts-models",
+        "source:speechify/docs-dictation",
+        "source:speechify/docs-regions"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Subscription plans on speechify.ai/pricing include Free ($0/mo trial credits), Starter ($10/mo), Pro ($99/mo), and Scale ($499/mo) with progressively lower per-million-character TTS and per-hour STT rates."
+    }
+  ]
+}

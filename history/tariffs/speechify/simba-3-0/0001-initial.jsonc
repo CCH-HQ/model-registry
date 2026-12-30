@@ -1,0 +1,134 @@
+{
+  "changeId": "speechify-tariff-simba-3-0-0001",
+  "subject": "service:speechify/speechify/api#prices/simba-3-0",
+  "subjectPath": "providers/speechify/speechify/services/api/prices/simba-3-0.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of simba-3-0 tariff on speechify/api (Q-111).",
+  "sources": [
+    "source:speechify/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "simba-3-0"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:speechify/speechify/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:speechify/simba-3-0"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:speechify/speechify"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:speechify/speechify"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "simba-3.0"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30T08:30:00Z"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_characters"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:speechify/pricing",
+          "pricingStatus": "public",
+          "charges": {
+            "tts": {
+              "price": "10",
+              "unit": "per_M_characters",
+              "note": "Starter plan ($10/month) rate: $10 per 1M characters; Pro $8/1M; Scale $6/1M."
+            }
+          },
+          "rules": {
+            "pro_plan": {
+              "kind": "service_tier",
+              "tier": "pro",
+              "effect": "absolute_replace",
+              "affects": [
+                "tts"
+              ],
+              "charges": {
+                "tts": "8"
+              },
+              "source": "source:speechify/pricing",
+              "note": "Pro plan ($99/month): $8 per 1M characters."
+            },
+            "scale_plan": {
+              "kind": "service_tier",
+              "tier": "scale",
+              "effect": "absolute_replace",
+              "affects": [
+                "tts"
+              ],
+              "charges": {
+                "tts": "6"
+              },
+              "source": "source:speechify/pricing",
+              "note": "Scale plan ($499/month): $6 per 1M characters."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Published Speechify AI API pricing for simba-3.0 across Starter, Pro, and Scale tiers (USD per 1M characters)."
+    }
+  ]
+}

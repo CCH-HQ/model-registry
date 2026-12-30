@@ -1,0 +1,48 @@
+{
+  "offer": "fibo-2-generate",
+  "service": "service:bria/bria/api",
+  "target": "model:bria/fibo-2",
+  "seller": "org:bria/bria",
+  "billingEntity": "org:bria/bria",
+  "callIds": [
+    "v2/image/generate"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30T08:30:00Z"
+  },
+  "unit": "per_image",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:bria/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "image_output": {
+          "price": "0.032",
+          "unit": "per_image",
+          "note": "Fibo 1MP image generation rate ($0.032/image); Fibo 2K (4MP) billed at $0.048/image."
+        }
+      },
+      "rules": {
+        "fibo_2k_4mp": {
+          "kind": "service_tier",
+          "tier": "fibo_2k_4mp",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.048"
+          },
+          "source": "source:bria/pricing",
+          "note": "Fibo 2K (4MP resolution) generation rate: $0.048 per image."
+        }
+      }
+    }
+  },
+  "notes": "Published Bria AI pricing for FIBO 2.0 text-to-image generation on POST /v2/image/generate (1MP base and 4MP 2K tier)."
+}

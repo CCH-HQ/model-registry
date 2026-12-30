@@ -1,0 +1,145 @@
+{
+  "changeId": "twelvelabs-tariff-marengo-3-0-0001",
+  "subject": "service:twelvelabs/twelvelabs/api#prices/marengo-3-0",
+  "subjectPath": "providers/twelvelabs/twelvelabs/services/api/prices/marengo-3-0.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of marengo-3-0 tariff on twelvelabs/api (TwelveLabs).",
+  "sources": [
+    "source:twelvelabs/list-price"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "marengo-3-0"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:twelvelabs/twelvelabs/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:twelvelabs/marengo-3-0"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:twelvelabs/twelvelabs"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:twelvelabs/twelvelabs"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "marengo3.0"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30T08:30:00Z"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_hour"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:twelvelabs/list-price",
+          "pricingStatus": "public",
+          "charges": {
+            "video_input": {
+              "price": "2.5",
+              "unit": "per_hour",
+              "note": "Video embedding/indexing: $2.50 per hour of video."
+            },
+            "audio_input": {
+              "price": "0.5",
+              "unit": "per_hour",
+              "note": "Audio embedding: $0.50 per hour of audio."
+            },
+            "image_input": {
+              "price": "0.1",
+              "unit": "per_k_calls",
+              "note": "Image embedding: $0.10 per 1,000 requests (composed text-image is $0.17/1K via rule)."
+            },
+            "input": {
+              "price": "0.07",
+              "unit": "per_k_calls",
+              "note": "Text embedding: $0.07 per 1,000 requests."
+            }
+          },
+          "rules": {
+            "text_image_embed": {
+              "kind": "service_tier",
+              "tier": "text_image_embed",
+              "effect": "absolute_replace",
+              "affects": [
+                "image_input"
+              ],
+              "unit": "per_k_calls",
+              "charges": {
+                "image_input": "0.17"
+              },
+              "source": "source:twelvelabs/list-price",
+              "note": "Composed text-image embedding request: $0.17 per 1,000 requests."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/resourceRefs",
+      "newValue": [
+        "resource:twelvelabs/asset-storage",
+        "resource:twelvelabs/index-search"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Published TwelveLabs list prices for marengo3.0 across video/audio duration billing and per-1K image/text/text-image embedding requests."
+    }
+  ]
+}

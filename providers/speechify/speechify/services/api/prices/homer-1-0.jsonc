@@ -1,0 +1,61 @@
+{
+  "offer": "homer-1-0",
+  "service": "service:speechify/speechify/api",
+  "target": "model:speechify/homer-1-0",
+  "seller": "org:speechify/speechify",
+  "billingEntity": "org:speechify/speechify",
+  "callIds": [
+    "homer-1.0"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30T08:30:00Z"
+  },
+  "unit": "per_hour",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:speechify/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.45",
+          "unit": "per_hour",
+          "note": "Free/Starter plan rate: $0.45 per hour of audio; Pro $0.36/hr; Scale $0.27/hr."
+        }
+      },
+      "rules": {
+        "pro_plan": {
+          "kind": "service_tier",
+          "tier": "pro",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.36"
+          },
+          "source": "source:speechify/pricing",
+          "note": "Pro plan ($99/month): $0.36 per hour of audio."
+        },
+        "scale_plan": {
+          "kind": "service_tier",
+          "tier": "scale",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.27"
+          },
+          "source": "source:speechify/pricing",
+          "note": "Scale plan ($499/month): $0.27 per hour of audio."
+        }
+      }
+    }
+  },
+  "notes": "Published Speechify AI API pricing for homer-1.0 real-time dictation across Starter, Pro, and Scale plans (USD per audio hour)."
+}

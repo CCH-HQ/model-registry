@@ -1,0 +1,51 @@
+{
+  "name": "Speechify Speech API",
+  "provider": "provider:speechify/speechify",
+  "seller": "org:speechify/speechify",
+  "operator": "org:speechify/speechify",
+  "billingEntity": "org:speechify/speechify",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "speechify-rest"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.speechify.ai/v1",
+      "protocol": "speechify-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Global auto-routed REST base URL for TTS (/v1/audio/speech, /v1/audio/stream) and voice management; real-time WebSocket dictation uses wss://api.speechify.ai/v1/audio/dictation/ws."
+    },
+    {
+      "url": "https://us.api.speechify.ai/v1",
+      "protocol": "speechify-rest",
+      "accessRegion": "us",
+      "processingScope": "global",
+      "notes": "US regional TTS synthesis endpoint for reduced round-trip latency (docs explicitly note regional endpoints optimize latency rather than data residency)."
+    },
+    {
+      "url": "https://eu.api.speechify.ai/v1",
+      "protocol": "speechify-rest",
+      "accessRegion": "eu",
+      "processingScope": "global",
+      "notes": "EU regional TTS synthesis endpoint for reduced round-trip latency (latency routing only; non-residency)."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:speechify/docs-tts-models",
+    "source:speechify/docs-dictation",
+    "source:speechify/docs-regions"
+  ],
+  "notes": "Subscription plans on speechify.ai/pricing include Free ($0/mo trial credits), Starter ($10/mo), Pro ($99/mo), and Scale ($499/mo) with progressively lower per-million-character TTS and per-hour STT rates."
+}

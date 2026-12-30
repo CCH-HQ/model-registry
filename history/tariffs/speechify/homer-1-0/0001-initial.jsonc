@@ -1,0 +1,134 @@
+{
+  "changeId": "speechify-tariff-homer-1-0-0001",
+  "subject": "service:speechify/speechify/api#prices/homer-1-0",
+  "subjectPath": "providers/speechify/speechify/services/api/prices/homer-1-0.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of homer-1-0 tariff on speechify/api (Q-111).",
+  "sources": [
+    "source:speechify/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "homer-1-0"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:speechify/speechify/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:speechify/homer-1-0"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:speechify/speechify"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:speechify/speechify"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "homer-1.0"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30T08:30:00Z"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_hour"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:speechify/pricing",
+          "pricingStatus": "public",
+          "charges": {
+            "transcription": {
+              "price": "0.45",
+              "unit": "per_hour",
+              "note": "Free/Starter plan rate: $0.45 per hour of audio; Pro $0.36/hr; Scale $0.27/hr."
+            }
+          },
+          "rules": {
+            "pro_plan": {
+              "kind": "service_tier",
+              "tier": "pro",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.36"
+              },
+              "source": "source:speechify/pricing",
+              "note": "Pro plan ($99/month): $0.36 per hour of audio."
+            },
+            "scale_plan": {
+              "kind": "service_tier",
+              "tier": "scale",
+              "effect": "absolute_replace",
+              "affects": [
+                "transcription"
+              ],
+              "charges": {
+                "transcription": "0.27"
+              },
+              "source": "source:speechify/pricing",
+              "note": "Scale plan ($499/month): $0.27 per hour of audio."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Published Speechify AI API pricing for homer-1.0 real-time dictation across Starter, Pro, and Scale plans (USD per audio hour)."
+    }
+  ]
+}

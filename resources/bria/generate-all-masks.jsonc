@@ -1,0 +1,33 @@
+{
+  "name": "Bria Generate All Masks",
+  "owner": "org:bria/bria",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Bria Generate All Masks 是 Bria Visual API v2 提供的全图实例分割与批量遮罩生成资源，可在单次调用中自动检测画面内全部显著物体与区域并输出对应二值或软边缘遮罩集合。该资源常作为交互式修图编辑器与下游局部生成填充的前置步骤，按输入图像张数计量。",
+    "en": "Bria Generate All Masks is a Bria Visual API v2 instance segmentation resource that automatically identifies all prominent objects and regions within an image and returns a complete mask set in a single call. Serving as a foundational preprocessing step for interactive editors and downstream inpainting, it is metered per image."
+  },
+  "meter": "mask_generation",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:bria/bria/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:bria/pricing",
+      "pricingStatus": "public",
+      "unit": "per_image",
+      "charges": {
+        "image_output": {
+          "price": "0.02",
+          "unit": "per_image"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:bria/pricing",
+    "source:bria/docs-llms"
+  ]
+}

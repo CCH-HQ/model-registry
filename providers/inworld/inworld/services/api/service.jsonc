@@ -1,0 +1,44 @@
+{
+  "name": "Inworld Speech API",
+  "provider": "provider:inworld/inworld",
+  "seller": "org:inworld/inworld",
+  "operator": "org:inworld/inworld",
+  "billingEntity": "org:inworld/inworld",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "inworld-rest"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.inworld.ai/tts/v1/voice",
+      "protocol": "inworld-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Synchronous and streaming text-to-speech synthesis endpoint (WebSocket also available at wss://api.inworld.ai/tts/v1/voice:streamBidirectional)."
+    },
+    {
+      "url": "https://api.inworld.ai/stt/v1/transcribe",
+      "protocol": "inworld-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Batch and streaming speech-to-text transcription endpoint (streaming WebSocket also available at wss://api.inworld.ai/stt/v1/transcribe:streamBidirectional)."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:inworld/docs-tts-models",
+    "source:inworld/docs-stt-quickstart",
+    "source:inworld/docs-billing"
+  ],
+  "notes": "Inworld Portal bills on-demand usage in USD and offers Creator ($25/mo), Builder ($100/mo), Developer ($300/mo), and Growth ($1,500/mo) monthly plans with lower per-million-character TTS rates and flat $0.10/hour STT rates."
+}

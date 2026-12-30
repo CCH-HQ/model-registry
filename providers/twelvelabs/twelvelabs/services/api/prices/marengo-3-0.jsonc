@@ -1,0 +1,68 @@
+{
+  "offer": "marengo-3-0",
+  "service": "service:twelvelabs/twelvelabs/api",
+  "target": "model:twelvelabs/marengo-3-0",
+  "seller": "org:twelvelabs/twelvelabs",
+  "billingEntity": "org:twelvelabs/twelvelabs",
+  "callIds": [
+    "marengo3.0"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30T08:30:00Z"
+  },
+  "unit": "per_hour",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:twelvelabs/list-price",
+      "pricingStatus": "public",
+      "charges": {
+        "video_input": {
+          "price": "2.5",
+          "unit": "per_hour",
+          "note": "Video embedding/indexing: $2.50 per hour of video."
+        },
+        "audio_input": {
+          "price": "0.5",
+          "unit": "per_hour",
+          "note": "Audio embedding: $0.50 per hour of audio."
+        },
+        "image_input": {
+          "price": "0.1",
+          "unit": "per_k_calls",
+          "note": "Image embedding: $0.10 per 1,000 requests (composed text-image is $0.17/1K via rule)."
+        },
+        "input": {
+          "price": "0.07",
+          "unit": "per_k_calls",
+          "note": "Text embedding: $0.07 per 1,000 requests."
+        }
+      },
+      "rules": {
+        "text_image_embed": {
+          "kind": "service_tier",
+          "tier": "text_image_embed",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_input"
+          ],
+          "unit": "per_k_calls",
+          "charges": {
+            "image_input": "0.17"
+          },
+          "source": "source:twelvelabs/list-price",
+          "note": "Composed text-image embedding request: $0.17 per 1,000 requests."
+        }
+      }
+    }
+  },
+  "resourceRefs": [
+    "resource:twelvelabs/asset-storage",
+    "resource:twelvelabs/index-search"
+  ],
+  "notes": "Published TwelveLabs list prices for marengo3.0 across video/audio duration billing and per-1K image/text/text-image embedding requests."
+}

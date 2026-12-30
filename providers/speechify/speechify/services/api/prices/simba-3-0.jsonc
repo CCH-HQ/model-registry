@@ -1,0 +1,61 @@
+{
+  "offer": "simba-3-0",
+  "service": "service:speechify/speechify/api",
+  "target": "model:speechify/simba-3-0",
+  "seller": "org:speechify/speechify",
+  "billingEntity": "org:speechify/speechify",
+  "callIds": [
+    "simba-3.0"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30T08:30:00Z"
+  },
+  "unit": "per_M_characters",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:speechify/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "tts": {
+          "price": "10",
+          "unit": "per_M_characters",
+          "note": "Starter plan ($10/month) rate: $10 per 1M characters; Pro $8/1M; Scale $6/1M."
+        }
+      },
+      "rules": {
+        "pro_plan": {
+          "kind": "service_tier",
+          "tier": "pro",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "8"
+          },
+          "source": "source:speechify/pricing",
+          "note": "Pro plan ($99/month): $8 per 1M characters."
+        },
+        "scale_plan": {
+          "kind": "service_tier",
+          "tier": "scale",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "6"
+          },
+          "source": "source:speechify/pricing",
+          "note": "Scale plan ($499/month): $6 per 1M characters."
+        }
+      }
+    }
+  },
+  "notes": "Published Speechify AI API pricing for simba-3.0 across Starter, Pro, and Scale tiers (USD per 1M characters)."
+}

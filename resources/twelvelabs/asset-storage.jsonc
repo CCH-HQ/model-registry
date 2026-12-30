@@ -1,0 +1,41 @@
+{
+  "name": "TwelveLabs Asset Storage",
+  "owner": "org:twelvelabs/twelvelabs",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "TwelveLabs Asset Storage 是 TwelveLabs API 平台用于持久化托管视频、音频、图像及文档素材与索引向量的云端存储资源，支撑 Marengo 检索索引、Pegasus 视频分析与 Jockey 智能体重复访问已上传媒体。该资源按每日实际占用的存储容量以 GB-天计量并按月汇总账单。",
+    "en": "TwelveLabs Asset Storage is the platform-managed cloud storage resource holding uploaded video, audio, image, and document assets alongside vector indexes for repeated access across Marengo search, Pegasus analysis, and Jockey agent runs. Usage is metered per gigabyte-day of stored media and aggregated monthly."
+  },
+  "meter": "storage_gb_day",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:twelvelabs/twelvelabs/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:twelvelabs/list-price",
+      "pricingStatus": "public",
+      "unit": "per_GB_day",
+      "charges": {
+        "cache_storage": {
+          "price": "0.0022",
+          "unit": "per_GB_day",
+          "note": "Published list price: $0.0022 per GB per day (billed monthly at $0.065 per GB per month per twelvelabs.io/list-price)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:twelvelabs/list-price",
+    "source:twelvelabs/pricing"
+  ],
+  "applicableModels": [
+    "model:twelvelabs/marengo-3-5",
+    "model:twelvelabs/marengo-3-0",
+    "model:twelvelabs/pegasus-1-6",
+    "model:twelvelabs/pegasus-1-5",
+    "model:twelvelabs/jockey"
+  ]
+}

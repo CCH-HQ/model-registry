@@ -1,0 +1,39 @@
+{
+  "name": "TwelveLabs Index Search",
+  "owner": "org:twelvelabs/twelvelabs",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "TwelveLabs Index Search 是 TwelveLabs v1.3 平台在 Marengo 视频索引库上执行跨模态语义检索的独立计量查询资源（POST /v1.3/search）。开发者可使用自然语言、参考图像或组合条件在已建立索引的视频集合中精准定位起止时间戳片段，按每千次检索请求计量。",
+    "en": "TwelveLabs Index Search is the independently metered semantic query resource executing POST /v1.3/search across Marengo-indexed video libraries. Supporting natural-language, image, and composed cross-modal queries to pinpoint timestamped video segments, usage is billed per thousand search queries."
+  },
+  "meter": "search_queries",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:twelvelabs/twelvelabs/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:twelvelabs/list-price",
+      "pricingStatus": "public",
+      "unit": "per_k_calls",
+      "charges": {
+        "file_search": {
+          "price": "4",
+          "unit": "per_k_calls",
+          "note": "Published list price: $4.00 per 1,000 search queries (POST /search on Marengo indexes) per twelvelabs.io/list-price."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:twelvelabs/list-price",
+    "source:twelvelabs/pricing",
+    "source:twelvelabs/docs-marengo-3-0"
+  ],
+  "applicableModels": [
+    "model:twelvelabs/marengo-3-0",
+    "model:twelvelabs/marengo-3-5"
+  ]
+}

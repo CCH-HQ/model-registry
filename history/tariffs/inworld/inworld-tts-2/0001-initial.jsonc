@@ -1,0 +1,160 @@
+{
+  "changeId": "inworld-tariff-inworld-tts-2-0001",
+  "subject": "service:inworld/inworld/api#prices/inworld-tts-2",
+  "subjectPath": "providers/inworld/inworld/services/api/prices/inworld-tts-2.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of inworld-tts-2 tariff on inworld/api (Q-119).",
+  "sources": [
+    "source:inworld/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "inworld-tts-2"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:inworld/inworld/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:inworld/inworld-tts-2"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:inworld/inworld"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:inworld/inworld"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "inworld-tts-2"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30T08:30:00Z"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_characters"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:inworld/pricing",
+          "pricingStatus": "public",
+          "charges": {
+            "tts": {
+              "price": "20",
+              "unit": "per_M_characters",
+              "note": "On-Demand pay-as-you-go rate ($20 per 1M characters); discounted rates apply on Creator, Builder, Developer, and Growth monthly plans."
+            }
+          },
+          "rules": {
+            "creator_plan": {
+              "kind": "service_tier",
+              "tier": "creator",
+              "effect": "absolute_replace",
+              "affects": [
+                "tts"
+              ],
+              "charges": {
+                "tts": "16"
+              },
+              "source": "source:inworld/pricing",
+              "note": "Creator plan ($25/month): $16 per 1M characters."
+            },
+            "builder_plan": {
+              "kind": "service_tier",
+              "tier": "builder",
+              "effect": "absolute_replace",
+              "affects": [
+                "tts"
+              ],
+              "charges": {
+                "tts": "15"
+              },
+              "source": "source:inworld/pricing",
+              "note": "Builder plan ($100/month): $15 per 1M characters."
+            },
+            "developer_plan": {
+              "kind": "service_tier",
+              "tier": "developer",
+              "effect": "absolute_replace",
+              "affects": [
+                "tts"
+              ],
+              "charges": {
+                "tts": "14"
+              },
+              "source": "source:inworld/pricing",
+              "note": "Developer plan ($300/month): $14 per 1M characters."
+            },
+            "growth_plan": {
+              "kind": "service_tier",
+              "tier": "growth",
+              "effect": "absolute_replace",
+              "affects": [
+                "tts"
+              ],
+              "charges": {
+                "tts": "12"
+              },
+              "source": "source:inworld/pricing",
+              "note": "Growth plan ($1,500/month): $12 per 1M characters."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Published Inworld AI pricing for inworld-tts-2 across On-Demand and monthly subscription plans (USD per 1M characters)."
+    }
+  ]
+}

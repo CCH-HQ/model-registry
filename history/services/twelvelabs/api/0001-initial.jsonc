@@ -1,0 +1,122 @@
+{
+  "changeId": "twelvelabs-service-api-0001",
+  "subject": "service:twelvelabs/twelvelabs/api",
+  "subjectPath": "providers/twelvelabs/twelvelabs/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of TwelveLabs Platform API v1.3 service (TwelveLabs).",
+  "sources": [
+    "source:twelvelabs/docs-marengo-3-5",
+    "source:twelvelabs/docs-pegasus-1-6",
+    "source:twelvelabs/docs-responses",
+    "source:twelvelabs/list-price"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "TwelveLabs Platform API v1.3"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:twelvelabs/twelvelabs"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:twelvelabs/twelvelabs"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:twelvelabs/twelvelabs"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:twelvelabs/twelvelabs"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "twelvelabs-rest",
+        "openai-responses"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.twelvelabs.io/v1.3",
+          "protocol": "twelvelabs-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Primary TwelveLabs v1.3 REST API base covering /embed-v2 (Marengo 3.5/3.0), /analyze (Pegasus 1.6/1.5), /indexes, /search, and /assets."
+        },
+        {
+          "url": "https://api.twelvelabs.io/v1.3/responses",
+          "protocol": "openai-responses",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Open Responses compatible endpoint serving the Jockey autonomous video agent across indexed video libraries."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "global"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:twelvelabs/docs-marengo-3-5",
+        "source:twelvelabs/docs-pegasus-1-6",
+        "source:twelvelabs/docs-responses",
+        "source:twelvelabs/list-price"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Direct API pricing is published in USD on twelvelabs.io/list-price and twelvelabs.io/pricing; legacy Marengo 2.7 and Pegasus 1.2 remain referenced in Amazon Bedrock integration documentation."
+    }
+  ]
+}

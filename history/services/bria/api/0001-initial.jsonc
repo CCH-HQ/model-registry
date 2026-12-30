@@ -1,0 +1,112 @@
+{
+  "changeId": "bria-service-api-0001",
+  "subject": "service:bria/bria/api",
+  "subjectPath": "providers/bria/bria/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Bria Visual API v2 service (Bria).",
+  "sources": [
+    "source:bria/docs-image-gen",
+    "source:bria/docs-rmbg",
+    "source:bria/docs-video-edit"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Bria Visual API v2"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:bria/bria"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:bria/bria"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:bria/bria"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:bria/bria"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "bria-rest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://engine.prod.bria-api.com/v2",
+          "protocol": "bria-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Unified Bria v2 REST API base URL authenticated via api_token header, covering image generation, structured prompts, RMBG background removal, image editing, and video editing endpoints."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "global"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:bria/docs-image-gen",
+        "source:bria/docs-rmbg",
+        "source:bria/docs-video-edit"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Bria v2 endpoints bill per image, per request, or per video second in USD per bria.ai/pricing."
+    }
+  ]
+}

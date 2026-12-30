@@ -1,0 +1,119 @@
+{
+  "changeId": "inworld-service-api-0001",
+  "subject": "service:inworld/inworld/api",
+  "subjectPath": "providers/inworld/inworld/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Inworld Speech API service (Q-119).",
+  "sources": [
+    "source:inworld/docs-tts-models",
+    "source:inworld/docs-stt-quickstart",
+    "source:inworld/docs-billing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Inworld Speech API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:inworld/inworld"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:inworld/inworld"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:inworld/inworld"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:inworld/inworld"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "inworld-rest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.inworld.ai/tts/v1/voice",
+          "protocol": "inworld-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Synchronous and streaming text-to-speech synthesis endpoint (WebSocket also available at wss://api.inworld.ai/tts/v1/voice:streamBidirectional)."
+        },
+        {
+          "url": "https://api.inworld.ai/stt/v1/transcribe",
+          "protocol": "inworld-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Batch and streaming speech-to-text transcription endpoint (streaming WebSocket also available at wss://api.inworld.ai/stt/v1/transcribe:streamBidirectional)."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "global"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:inworld/docs-tts-models",
+        "source:inworld/docs-stt-quickstart",
+        "source:inworld/docs-billing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Inworld Portal bills on-demand usage in USD and offers Creator ($25/mo), Builder ($100/mo), Developer ($300/mo), and Growth ($1,500/mo) monthly plans with lower per-million-character TTS rates and flat $0.10/hour STT rates."
+    }
+  ]
+}

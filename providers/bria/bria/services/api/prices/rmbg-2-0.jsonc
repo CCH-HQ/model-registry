@@ -1,0 +1,48 @@
+{
+  "offer": "rmbg-2-0",
+  "service": "service:bria/bria/api",
+  "target": "model:bria/rmbg-2-0",
+  "seller": "org:bria/bria",
+  "billingEntity": "org:bria/bria",
+  "callIds": [
+    "RMBG2"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30T08:30:00Z"
+  },
+  "unit": "per_image",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:bria/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "image_output": {
+          "price": "0.018",
+          "unit": "per_image",
+          "note": "Standard Background Removal (RMBG2) $0.018/image; Guided Background Removal with prompt $0.025/image."
+        }
+      },
+      "rules": {
+        "guided_prompt": {
+          "kind": "service_tier",
+          "tier": "guided_prompt",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.025"
+          },
+          "source": "source:bria/pricing",
+          "note": "Guided Background Removal with text prompt: $0.025 per image."
+        }
+      }
+    }
+  },
+  "notes": "Published Bria AI pricing for RMBG 2.0 standard and prompt-guided background removal on POST /v2/image/edit/remove_background."
+}
