@@ -1,0 +1,77 @@
+{
+  "offer": "gpt-6.2-cyber",
+  "service": "service:openai/openai-api/api",
+  "target": "model:openai/gpt-6.2-cyber",
+  "seller": "org:openai/openai",
+  "billingEntity": "org:openai/openai",
+  "callIds": [
+    "gpt-6.2-cyber"
+  ],
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:openai/docs-gpt-6-2-cyber",
+      "sources": [
+        "source:openai/platform-pricing"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_M_tokens",
+      "charges": {
+        "input": "40",
+        "cache_read": "2",
+        "cache_write": "50",
+        "output": "200"
+      },
+      "rules": {
+        "longContext": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "includesCacheRead": true,
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "short_context_le_272k": {
+              "lte": 272000,
+              "charges": {
+                "input": "40",
+                "cache_read": "2",
+                "cache_write": "50",
+                "output": "200"
+              }
+            },
+            "long_context_gt_272k": {
+              "gt": 272000,
+              "charges": {
+                "input": "80",
+                "cache_read": "4",
+                "cache_write": "100",
+                "output": "300"
+              }
+            }
+          },
+          "note": "Above 272,000 input tokens, Standard rates double for input/cached-input/cache-write ($80/$4/$100) and rise 1.5x for output ($300) across the whole request."
+        }
+      },
+      "rateTables": {
+        "cache_write_12h_usd_per_M_tokens": {
+          "short_context_le_272k": "100",
+          "long_context_gt_272k": "200"
+        }
+      },
+      "notes": "30-minute prompt cache writes are modeled in cache_write ($50 short / $100 long); 12-hour extended cache writes are $100/1M (<=272K) and $200/1M (>272K) per developers.openai.com/api/docs/models/gpt-6.2-cyber."
+    }
+  }
+}

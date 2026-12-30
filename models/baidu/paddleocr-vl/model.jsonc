@@ -1,0 +1,67 @@
+{
+  "name": "PaddleOCR-VL",
+  "family": "family:baidu/paddleocr",
+  "publisher": "org:baidu/baidu",
+  "revision": "2026-12-30.1",
+  "release": {
+    "date": "2025-10-16",
+    "dateStatus": "confirmed",
+    "source": "source:baidu/hf-paddleocr-vl",
+    "sourceKind": "model_card"
+  },
+  "tasks": [
+    "ocr",
+    "image-understanding"
+  ],
+  "positioning": [
+    "fast",
+    "specialized",
+    "open-weight"
+  ],
+  "stage": "open_weights_only",
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL",
+    "parameters": {
+      "total": {
+        "raw": "0.96B",
+        "exact": 958588736
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 131072
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "document",
+      "text"
+    ],
+    "output": [
+      "text",
+      "structured-data"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "document": "native"
+    }
+  },
+  "features": {
+    "vision": true,
+    "structured_output": true,
+    "open_weights": true
+  },
+  "docsUrl": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL",
+  "sources": [
+    "source:baidu/hf-paddleocr-vl",
+    "source:baidu/arxiv-2510-14528",
+    "source:baidu/github-paddleocr"
+  ],
+  "description": {
+    "zh-CN": "PaddleOCR-VL 是百度飞桨团队于二零二五年十月发布的 9.59 亿参数（0.9B 级）超紧凑多语言文档解析视觉语言模型，遵循 Apache-2.0 开源协议。该模型在 ERNIE-4.5-0.3B 语言主干上结合动态分辨率视觉编码器，支持十三万一千零七十二词元上下文窗口，面向中英及多语种复杂版面文档，精准解析印刷体文本、嵌套表格、数学公式与统计图表，适用于高吞吐端到端文档数字化与知识库入库流程。",
+    "en": "PaddleOCR-VL is a 959M-parameter (0.9B-class) ultra-compact open-weight vision-language document parsing model released by Baidu's PaddlePaddle team in October 2025 under the Apache-2.0 license. Pairing a NaViT-style dynamic-resolution visual encoder with an ERNIE-4.5-0.3B language model backbone and a 131,072-token context window, it parses multilingual printed text, complex nested tables, mathematical formulas, statistical charts, and intricate page reading orders across diverse global scripts for high-throughput OCR digitization and enterprise RAG ingestion pipelines."
+  }
+}

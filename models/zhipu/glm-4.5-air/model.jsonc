@@ -1,0 +1,71 @@
+{
+  "name": "GLM-4.5-Air",
+  "family": "family:zhipu/glm",
+  "publisher": "org:zhipu/zhipu",
+  "revision": "2026-12-30.1",
+  "release": {
+    "date": "2025-07-20",
+    "dateStatus": "confirmed",
+    "source": "source:zhipu/hf-glm-4-5-air",
+    "sourceKind": "model_card"
+  },
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "code"
+  ],
+  "positioning": [
+    "fast",
+    "open-weight"
+  ],
+  "stage": "open_weights_only",
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/zai-org/GLM-4.5-Air",
+    "parameters": {
+      "total": {
+        "raw": "106B",
+        "exact": 110468824832
+      },
+      "activePerToken": {
+        "raw": "12B",
+        "exact": 12000000000,
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 131072
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true
+  },
+  "features": {
+    "stream": true,
+    "function_calling": true,
+    "structured_output": true,
+    "reasoning": true,
+    "open_weights": true
+  },
+  "docsUrl": "https://huggingface.co/zai-org/GLM-4.5-Air",
+  "sources": [
+    "source:zhipu/hf-glm-4-5-air",
+    "source:zhipu/arxiv-2508-06471"
+  ],
+  "description": {
+    "zh-CN": "GLM-4.5-Air 是智谱 AI 面向高性价比与高并发智能体场景发布的紧凑型混合专家开放权重模型，总参数 1105 亿（标称 106B）、每词元激活 120 亿参数，采用 MIT 协议开源。该模型配置一百二十八路稀疏专家与十三万一千零七十二词元上下文窗口，完整保留 GLM-4.5 系列的思考与非思考双模式混合推理、函数工具调用及代码工程能力，大幅降低硬件显存门槛，适合多云推理路由与私有化生产服务。",
+    "en": "GLM-4.5-Air is a compact MIT-licensed open-weight Mixture-of-Experts foundation model released by Zhipu AI in July 2025 featuring 110.5B total parameters (106B-class) and 12B active parameters per token across 128 routed experts. Retaining the 131,072-token context window, toggleable thinking and non-thinking hybrid reasoning modes, function tool calling, structured outputs, and agentic coding capabilities of the GLM-4.5 series at substantially lower hardware memory footprints, it serves third-party serverless routers and enterprise GPU clusters."
+  }
+}
