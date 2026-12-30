@@ -1,0 +1,36 @@
+{
+  "id": "benchmark:lmarena/image-edit-arena",
+  "name": "LMArena Image Edit Arena",
+  "maintainer": "org:lmarena/lmarena",
+  "version": "rolling",
+  "task": "Instruction-guided image editing human preference evaluation across blind user comparisons",
+  "subsets": [
+    {
+      "key": "overall",
+      "name": "Image Edit Arena Overall"
+    }
+  ],
+  "metric": "elo_rating",
+  "unit": "elo",
+  "range": {
+    "min": "0"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "LMArena Image Edit Arena 是由 LMArena 维护的指令式图像编辑人类偏好双盲评测榜单。用户上传原始图像并输入局部增删、风格迁移、光影调整、文字替换或背景重绘等编辑指令，系统调用两个匿名图像编辑模型并行生成结果。投票者对照原图评估指令遵循精度、主体一致性保持与边缘融合自然度后完成盲测投票，平台通过布拉德利-特里模型拟合公开 Elo 评分与置信区间。",
+    "en": "LMArena Image Edit Arena is a crowdsourced blind human-preference leaderboard maintained by LMArena for evaluating instruction-guided image editing models. Users upload a source image alongside natural-language edit requests such as object insertion, removal, style transfer, relighting, or text replacement, then compare edited outputs from two anonymous models side by side. Blind preference votes assessing instruction fidelity, subject preservation, and visual consistency are aggregated via a Bradley-Terry model into rolling Elo ratings."
+  },
+  "sources": [
+    "source:benchmarks/chatbot-arena-paper",
+    "source:benchmarks/lmarena-hf-dataset",
+    "source:benchmarks/lmarena-hf-image-edit"
+  ],
+  "homepage": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/main/image_edit",
+  "kind": "arena",
+  "tags": [
+    "arena",
+    "human-preference",
+    "image-editing",
+    "multimodal"
+  ]
+}

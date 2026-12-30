@@ -1,0 +1,37 @@
+{
+  "id": "benchmark:epoch-ai/chess-puzzles",
+  "name": "Epoch Chess Puzzles",
+  "maintainer": "org:epoch-ai/epoch-ai",
+  "version": "1.0",
+  "task": "100 programmatically generated novel chess positions each having a unique single best next move",
+  "subsets": [
+    {
+      "key": "full",
+      "name": "Epoch Chess Puzzles (100 positions)",
+      "sampleCount": 100
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "Epoch Chess Puzzles 是由 Epoch AI 构建并维护的国际象棋战术规划推理基准，包含一百道通过国际象棋引擎程序化生成的全新残局与中局局面。每道题目均经过引擎验证存在唯一最优下一步着法，且为未在公开棋谱库中出现的新颖局面，可有效规避训练数据记忆。模型需在纯文本棋盘表示下完成深层战术计算并输出精确着法，以答对百分比衡量抽象状态空间规划能力。",
+    "en": "Epoch Chess Puzzles is a symbolic planning and tactical reasoning benchmark built and evaluated by Epoch AI, containing 100 novel chess positions generated programmatically with a chess engine. Each position is verified to admit a single unique best next move while avoiding memorization from public game archives. Presented in text board notation, models must perform multi-ply tactical search and output the exact optimal move, scored by percentage accuracy across all 100 positions."
+  },
+  "sources": [
+    "source:benchmarks/epoch-chess-puzzles",
+    "source:benchmarks/epoch-chess-puzzles-repo",
+    "source:benchmarks/epoch-benchmark-data-zip"
+  ],
+  "homepage": "https://epoch.ai/benchmarks/chess-puzzles",
+  "kind": "static_dataset",
+  "tags": [
+    "reasoning",
+    "planning",
+    "games"
+  ]
+}
