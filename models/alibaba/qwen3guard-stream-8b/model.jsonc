@@ -1,0 +1,102 @@
+{
+  "name": "Qwen3Guard-Stream-8B",
+  "family": "family:alibaba/qwen-guard",
+  "publisher": "org:alibaba/qwen",
+  "revision": "2026-12-31.1",
+  "release": {
+    "date": "2025-09-23",
+    "dateStatus": "confirmed",
+    "source": "source:alibaba/hf-qwen3guard-stream-8b",
+    "sourceKind": "model_card"
+  },
+  "tasks": [
+    "moderation",
+    "classification"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/Qwen/Qwen3Guard-Stream-8B",
+    "modelCardUrl": "https://huggingface.co/Qwen/Qwen3Guard-Stream-8B",
+    "license": "Apache-2.0",
+    "parameters": {
+      "total": {
+        "raw": "8B",
+        "exact": 7572612608
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 8192
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "stream": true
+  },
+  "docsUrl": "https://huggingface.co/Qwen/Qwen3Guard-Stream-8B",
+  "description": {
+    "zh-CN": "通义千问基于 Qwen3 八十亿级主干构建的流式安全审核护栏模型，精确参数约七十五点七亿，配备八千余词元上下文与专用词元级安全分类头。该模型在逾百万条多语种安全标注对话数据上训练，可在大语言模型逐词元生成过程中同步监测潜在风险并及时截断，覆盖提示词审查与实时输出治理两大环节。权重以 Apache-2.0 协议开放，适合高准确度要求的核心业务安全网关部署。",
+    "en": "Qwen3Guard-Stream-8B is Alibaba Qwen's 7.57B-parameter streaming safety moderation model built on a 36-layer Qwen3 backbone with an 8,192-token context window and a token-level classification head. Trained on 1.19 million safety-labeled multilingual prompts and responses, it evaluates risk incrementally during live text generation rather than waiting for full completions, enabling low-latency policy intervention and prompt-response auditing in production chat pipelines. Released under the Apache-2.0 license alongside its technical report, it serves high-assurance self-hosted moderation gateways."
+  },
+  "sources": [
+    "source:alibaba/hf-qwen3guard-stream-8b",
+    "source:alibaba/arxiv-2510-14276"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "revision": "2026-12-31.1",
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/stage",
+        "/tasks",
+        "/positioning",
+        "/release/date",
+        "/architecture/kind",
+        "/architecture/openWeights",
+        "/architecture/license",
+        "/architecture/parameters/total/exact",
+        "/limits/contextWindow",
+        "/modalities/input",
+        "/modalities/output"
+      ],
+      "factFingerprint": "sha256:daa5bd6e95ea5c335062cd27c2c4ea99cce0673f639a0a9a1eaa518f6b989061",
+      "reviewedAt": "2026-12-31"
+    },
+    "en": {
+      "revision": "2026-12-31.1",
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/stage",
+        "/tasks",
+        "/positioning",
+        "/release/date",
+        "/architecture/kind",
+        "/architecture/openWeights",
+        "/architecture/license",
+        "/architecture/parameters/total/exact",
+        "/limits/contextWindow",
+        "/modalities/input",
+        "/modalities/output"
+      ],
+      "factFingerprint": "sha256:daa5bd6e95ea5c335062cd27c2c4ea99cce0673f639a0a9a1eaa518f6b989061",
+      "reviewedAt": "2026-12-31"
+    }
+  }
+}
