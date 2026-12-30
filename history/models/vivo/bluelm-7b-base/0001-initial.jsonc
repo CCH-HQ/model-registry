@@ -1,0 +1,136 @@
+{
+  "changeId": "chg-2026-12-30-models-vivo-bluelm-7b-base-0001",
+  "subject": "model:vivo/bluelm-7b-base",
+  "subjectPath": "models/vivo/bluelm-7b-base/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:55:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified model record for BlueLM-7B-Base.",
+  "sources": [
+    "source:vivo/hf-bluelm-7b-base",
+    "source:vivo/github-bluelm"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "BlueLM-License",
+        "weightsUrl": "https://huggingface.co/vivo-ai/BlueLM-7B-Base",
+        "parameters": {
+          "total": {
+            "raw": "7B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "BlueLM-7B-Base 是 vivo 于 2023 年 10 月 26 日在 Hugging Face 发布的 70 亿参数开源预训练基座语言模型，支持 4,096 词元上下文窗口。该基座在包含中文、英文及部分多语种数据的 2.6 万亿词元高质量语料上从零预训练，未施加对话模板约束，适合研究团队与企业作为下游持续预训练、领域微调和对齐实验的起点。",
+        "en": "BlueLM-7B-Base is a 7-billion-parameter open-weights foundation base language model published by vivo on Hugging Face on October 26, 2023 with a 4,096-token context window. Pretrained from scratch across 2.6 trillion tokens of Chinese, English, and multilingual text without baked-in conversational formatting templates, it gives academic researchers and enterprise engineering teams an unaligned, transparent starting checkpoint for continued pretraining, specialized vertical domain adaptation, bilingual tokenizer studies, and custom preference-alignment fine-tuning experiments."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:85ab8fdfcaf1cf14dfd003286e0271a27bc042f3ba4c7937da6c9b9d07045f92",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:85ab8fdfcaf1cf14dfd003286e0271a27bc042f3ba4c7937da6c9b9d07045f92",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:vivo/bluelm"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 4096
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "BlueLM-7B-Base"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:vivo/vivo"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-10-26",
+        "dateStatus": "confirmed",
+        "source": "source:vivo/hf-bluelm-7b-base",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:vivo/hf-bluelm-7b-base",
+        "source:vivo/github-bluelm"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    }
+  ]
+}

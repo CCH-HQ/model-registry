@@ -1,0 +1,139 @@
+{
+  "changeId": "chg-2026-12-30-models-novasky-sky-t1-32b-flash-0001",
+  "subject": "model:novasky/sky-t1-32b-flash",
+  "subjectPath": "models/novasky/sky-t1-32b-flash/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:55:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified model record for Sky-T1-32B-Flash.",
+  "sources": [
+    "source:novasky/blog-flash",
+    "source:novasky/hf-sky-t1-flash"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/NovaSky-AI/Sky-T1-32B-Flash",
+        "parameters": {
+          "total": {
+            "raw": "32.76B",
+            "approximate": false
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Sky-T1-32B-Flash 是伯克利 NovaSky 团队于 2025 年 1 月 23 日发布的 327.6 亿参数开放权重高效推理模型，采用 Apache-2.0 许可协议。该模型在 Sky-T1-32B-Preview 基础上应用基于长度偏好对比的强化微调配方，显著抑制简单问题上的冗余思考步骤，在保持多步推理能力的同时缩短生成思维链长度，适用于本地化低延迟推理部署与偏好优化研究。",
+        "en": "Sky-T1-32B-Flash is a 32.76-billion-parameter open-weights reasoning model released by UC Berkeley's NovaSky team on January 23, 2025 under the permissive Apache-2.0 license to directly tackle reasoning-model overthinking and excessive token verbosity. Post-trained from Sky-T1-32B-Preview using preference optimization pairs contrasting concise versus meandering reasoning traces, it trims redundant intermediate tokens on straightforward questions while preserving structured multi-step deduction on hard mathematics, science, and coding problems—supporting snappier self-hosted chain-of-thought inference and open RLHF research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:5b827f1d7cd72e0d0b51e88a325a189e568fdccdcd372f846063c23f412a6790",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:5b827f1d7cd72e0d0b51e88a325a189e568fdccdcd372f846063c23f412a6790",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:novasky/sky-t1"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "reasoning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Sky-T1-32B-Flash"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Exact safetensors parameter count: 32,763,876,352. Preference-optimized variant reducing overthinking token length."
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:novasky/novasky"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-01-23",
+        "dateStatus": "confirmed",
+        "source": "source:novasky/blog-flash",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:novasky/blog-flash",
+        "source:novasky/hf-sky-t1-flash"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    }
+  ]
+}

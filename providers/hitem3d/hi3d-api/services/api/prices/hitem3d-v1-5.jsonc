@@ -1,0 +1,90 @@
+{
+  "offer": "hitem3d-v1-5",
+  "service": "service:hitem3d/hi3d-api/api",
+  "target": "model:hitem3d/hitem3d-v1-5",
+  "seller": "org:hitem3d/hitem3d",
+  "billingEntity": "org:hitem3d/hitem3d",
+  "callIds": [
+    "hitem3dv1.5"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "unknown",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_request",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:hitem3d/docs-pricing",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "output": {
+          "price": "0.6"
+        }
+      },
+      "rules": {
+        "resolution_512": {
+          "kind": "service_tier",
+          "tier": "512",
+          "effect": "absolute_replace",
+          "affects": [
+            "output"
+          ],
+          "when": {
+            "kind": "body_matches",
+            "field": "resolution",
+            "op": "eq",
+            "value": "512"
+          },
+          "charges": {
+            "output": "0.3"
+          },
+          "note": "512 geometry + texture (15 credits = $0.30; geometry 5 cr + texture 10 cr; PBR unsupported)."
+        },
+        "resolution_1024": {
+          "kind": "service_tier",
+          "tier": "1024",
+          "effect": "absolute_replace",
+          "affects": [
+            "output"
+          ],
+          "when": {
+            "kind": "body_matches",
+            "field": "resolution",
+            "op": "eq",
+            "value": "1024"
+          },
+          "charges": {
+            "output": "0.4"
+          },
+          "note": "1024 geometry + texture (20 credits = $0.40; geometry 10 cr + texture 10 cr)."
+        },
+        "resolution_1536pro": {
+          "kind": "service_tier",
+          "tier": "1536pro",
+          "effect": "absolute_replace",
+          "affects": [
+            "output"
+          ],
+          "when": {
+            "kind": "body_matches",
+            "field": "resolution",
+            "op": "eq",
+            "value": "1536pro"
+          },
+          "charges": {
+            "output": "0.8"
+          },
+          "note": "1536pro geometry + texture (40 credits = $0.80; geometry 30 cr + texture 10 cr)."
+        }
+      },
+      "notes": "1536 geometry + texture = 30 credits ($0.60 at $0.020/credit; geometry 20 cr + texture 10 cr; PBR unsupported)."
+    }
+  }
+}

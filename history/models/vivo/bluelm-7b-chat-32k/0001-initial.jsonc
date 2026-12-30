@@ -1,0 +1,136 @@
+{
+  "changeId": "chg-2026-12-30-models-vivo-bluelm-7b-chat-32k-0001",
+  "subject": "model:vivo/bluelm-7b-chat-32k",
+  "subjectPath": "models/vivo/bluelm-7b-chat-32k/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:55:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified model record for BlueLM-7B-Chat-32K.",
+  "sources": [
+    "source:vivo/hf-bluelm-7b-32k",
+    "source:vivo/github-bluelm"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "BlueLM-License",
+        "weightsUrl": "https://huggingface.co/vivo-ai/BlueLM-7B-Chat-32K",
+        "parameters": {
+          "total": {
+            "raw": "7B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "BlueLM-7B-Chat-32K 是 vivo 于 2023 年 10 月 17 日在 Hugging Face 开源的 70 亿参数长上下文中英双语对话大语言模型，支持最长 32,768 词元输入窗口。该模型在 2.6 万亿词元语料预训练的 BlueLM-7B 基础上完成长上下文位置编码扩展与多轮指令微调，支持单卡自主部署，面向长文档阅读摘要与对话应用。",
+        "en": "BlueLM-7B-Chat-32K is a 7-billion-parameter open-weights Chinese-English conversational model released by vivo on Hugging Face on October 17, 2023 with an expanded 32,768-token context window. Extending the BlueLM-7B foundation pretrained on 2.6 trillion tokens through long-context positional adaptation and multi-turn conversational instruction tuning, it brings long-document synthesis, multi-file question answering, and sustained bilingual dialogue to single-GPU local servers using vivo's open GitHub inference, quantization, and deployment toolkit for academic and enterprise self-hosting."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0e798cd53800a4f3fd47082e6a7c81293aa71a86f4da05b357a0b800a78df334",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0e798cd53800a4f3fd47082e6a7c81293aa71a86f4da05b357a0b800a78df334",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:vivo/bluelm"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "BlueLM-7B-Chat-32K"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:vivo/vivo"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-10-17",
+        "dateStatus": "confirmed",
+        "source": "source:vivo/hf-bluelm-7b-32k",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:vivo/hf-bluelm-7b-32k",
+        "source:vivo/github-bluelm"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    }
+  ]
+}

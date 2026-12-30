@@ -1,0 +1,82 @@
+{
+  "name": "Iris",
+  "family": "family:oumi/iris",
+  "publisher": "org:oumi/oumi",
+  "stage": "ga",
+  "release": {
+    "date": "2026-12-17",
+    "dateStatus": "confirmed",
+    "source": "source:oumi/blog-iris",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": false,
+    "parameters": {
+      "total": {
+        "raw": "31B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 262144
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "structuredOutputs": {
+      "state": "supported",
+      "note": "Returns calibrated probabilities per question option via POST /v1/systemone."
+    },
+    "vision": {
+      "state": "supported",
+      "note": "Accepts PNG and JPEG images alongside text documents."
+    }
+  },
+  "description": {
+    "zh-CN": "Iris 是 Oumi 于 2026 年 12 月 17 日发布的多模态单次前向决策模型，基于 Gemma 4 31B 架构面向结构化判断任务训练。该模型支持最高 262,144 个词元的输入上下文，可同时处理文本与 PNG、JPEG 图像，并在单次推理中针对多选、是非与分档评分问题返回校准概率分布。Iris 采用专有托管接口形式提供，面向幻觉事实核查、内容审核、工单路由及智能体行动前护栏校验，兼容标准决策请求格式。",
+    "en": "Iris is a multimodal single-pass decision model released by Oumi on December 17, 2026, built on the Gemma 4 31B architecture and specialized for structured judgment tasks. Supporting up to 262,144 input tokens across text and PNG or JPEG images, Iris evaluates a supplied state against multiple-choice, binary yes/no, and ordinal score questions in parallel, returning calibrated probability distributions without free-form text generation. Delivered strictly as a hosted proprietary API, it targets claim verification, routing, content moderation, and agent guardrail checks."
+  },
+  "sources": [
+    "source:oumi/blog-iris",
+    "source:oumi/docs-iris",
+    "source:oumi/docs-decision-models"
+  ],
+  "notes": "Fine-tuned on Gemma 4 31B for single-pass decision probability scoring over Choice (2-255 options), Yes/No (noul), and ordinal Score (2-10 levels) questions; reads PNG and JPEG images.",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:4bb70782e82fede71b2a9edbf2faa706ceea1a540b4dcfe85a720229b43fb5d6",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:4bb70782e82fede71b2a9edbf2faa706ceea1a540b4dcfe85a720229b43fb5d6",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

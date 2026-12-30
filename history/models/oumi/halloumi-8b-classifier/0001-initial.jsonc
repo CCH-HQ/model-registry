@@ -1,0 +1,130 @@
+{
+  "changeId": "chg-2026-12-30-models-oumi-halloumi-8b-classifier-0001",
+  "subject": "model:oumi/halloumi-8b-classifier",
+  "subjectPath": "models/oumi/halloumi-8b-classifier/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:55:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified model record for HallOumi-8B-Classifier.",
+  "sources": [
+    "source:oumi/hf-halloumi-8b-classifier"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "CC-BY-NC-4.0",
+        "weightsUrl": "https://huggingface.co/oumi-ai/HallOumi-8B-classifier",
+        "parameters": {
+          "total": {
+            "raw": "7.50B",
+            "approximate": false
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "HallOumi-8B-Classifier 是 Oumi 于 2025 年 3 月 27 日在 Hugging Face 发布的 75.0 亿参数开放权重序列分类模型，采用 CC-BY-NC-4.0 非商业许可协议。作为 HallOumi 系列的单次前向分类变体，它省去自由文本解释生成步骤，直接针对给定源文档与待检声明输出支持性分类结果与置信概率。该模型适用于高吞吐量本地幻觉过滤、批量检索问答校验以及低延迟研究基准测试。",
+        "en": "HallOumi-8B-Classifier is a 7.50-billion-parameter open-weights sequence classification model released by Oumi on Hugging Face on March 27, 2025 under the CC-BY-NC-4.0 non-commercial license. Engineered as the fast single-pass sibling to generative HallOumi-8B, it skips token-by-token rationale decoding and outputs direct groundedness probabilities measuring whether reference evidence entails a target claim. Self-hostable on a single GPU, it anchors high-throughput hallucination filtering, batch RAG document auditing, and low-latency research evaluation pipelines where speed outweighs prose explanations."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:fc8d8b141044cc6a370c5317a0087711e3f7c879518ebd307bf869ffacc987f3",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:fc8d8b141044cc6a370c5317a0087711e3f7c879518ebd307bf869ffacc987f3",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:oumi/halloumi"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "HallOumi-8B-Classifier"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Exact safetensors parameter count: 7,504,932,864. Sequence-classification head variant of HallOumi-8B for single-pass groundedness scoring."
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:oumi/oumi"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-03-27",
+        "dateStatus": "confirmed",
+        "source": "source:oumi/hf-halloumi-8b-classifier",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:oumi/hf-halloumi-8b-classifier"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "offer": "hi3d-v3-0",
+  "service": "service:hitem3d/hi3d-api/api",
+  "target": "model:hitem3d/hi3d-v3-0",
+  "seller": "org:hitem3d/hitem3d",
+  "billingEntity": "org:hitem3d/hitem3d",
+  "callIds": [
+    "hi3dv3.0"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "unknown",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_request",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:hitem3d/docs-pricing",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "output": {
+          "price": "0.9"
+        }
+      },
+      "rules": {
+        "resolution_2048flash": {
+          "kind": "service_tier",
+          "tier": "2048flash",
+          "effect": "absolute_replace",
+          "affects": [
+            "output"
+          ],
+          "when": {
+            "kind": "body_matches",
+            "field": "resolution",
+            "op": "eq",
+            "value": "2048flash"
+          },
+          "charges": {
+            "output": "0.3"
+          },
+          "note": "2048flash full geometry + texture + PBR (15 credits = $0.30; geometry only 5 cr = $0.10, +texture 5 cr = $0.10, +PBR 5 cr = $0.10)."
+        },
+        "resolution_2048master": {
+          "kind": "service_tier",
+          "tier": "2048master",
+          "effect": "absolute_replace",
+          "affects": [
+            "output"
+          ],
+          "when": {
+            "kind": "body_matches",
+            "field": "resolution",
+            "op": "eq",
+            "value": "2048master"
+          },
+          "charges": {
+            "output": "2.9"
+          },
+          "note": "2048master full geometry + texture + PBR (145 credits = $2.90; geometry only 130 cr = $2.60, +texture 10 cr = $0.20, +PBR 5 cr = $0.10)."
+        }
+      },
+      "notes": "Default resolution 2048quality full geometry + texture + PBR = 45 credits ($0.90 at $0.020/credit; geometry-only 30 cr = $0.60, +texture 10 cr = $0.20, +PBR 5 cr = $0.10)."
+    }
+  }
+}

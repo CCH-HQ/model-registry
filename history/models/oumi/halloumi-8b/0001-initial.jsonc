@@ -1,0 +1,130 @@
+{
+  "changeId": "chg-2026-12-30-models-oumi-halloumi-8b-0001",
+  "subject": "model:oumi/halloumi-8b",
+  "subjectPath": "models/oumi/halloumi-8b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:55:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified model record for HallOumi-8B.",
+  "sources": [
+    "source:oumi/hf-halloumi-8b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "CC-BY-NC-4.0",
+        "weightsUrl": "https://huggingface.co/oumi-ai/HallOumi-8B",
+        "parameters": {
+          "total": {
+            "raw": "8.03B",
+            "approximate": false
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "HallOumi-8B 是 Oumi 于 2025 年 3 月 11 日在 Hugging Face 发布的 80.3 亿参数开放权重声明核查与幻觉检测模型，采用 CC-BY-NC-4.0 非商业许可协议。该模型以纯文本方式接收参考上下文与待校验陈述，通过生成式输出给出逐句支持判定、出处引文和理由说明。HallOumi-8B 面向检索增强生成系统的事实性审查、长文档摘要核对以及研究环境中的本地化评估管线，不依赖托管接口即可自行部署。",
+        "en": "HallOumi-8B is an 8.03-billion-parameter open-weights claim verification and hallucination detection model published by Oumi on Hugging Face on March 11, 2025 under the CC-BY-NC-4.0 non-commercial license. Rather than returning an opaque pass-or-fail bit, it reads source passages alongside candidate claims and generates sentence-level support verdicts complete with inline citations and grounded rationales. Teams self-host HallOumi-8B to audit retrieval-augmented generation pipelines, inspect automated summaries, and run transparent factuality evaluations without relying on closed verification APIs."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:3bb39a15923cd6b0a16becf5b489ba2500bfb2f6462a143861a3d0a17be0dbbc",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:3bb39a15923cd6b0a16becf5b489ba2500bfb2f6462a143861a3d0a17be0dbbc",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:oumi/halloumi"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "HallOumi-8B"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Exact safetensors parameter count: 8,030,261,248. Generative claim-level hallucination detection and source citation model."
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:oumi/oumi"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-03-11",
+        "dateStatus": "confirmed",
+        "source": "source:oumi/hf-halloumi-8b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:oumi/hf-halloumi-8b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    }
+  ]
+}

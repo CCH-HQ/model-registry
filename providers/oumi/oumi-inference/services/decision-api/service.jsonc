@@ -1,0 +1,34 @@
+{
+  "name": "Oumi Decision Model API",
+  "provider": "provider:oumi/oumi-inference",
+  "seller": "org:oumi/oumi",
+  "operator": "org:oumi/oumi",
+  "billingEntity": "org:oumi/oumi",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "protocol:core/custom-http"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "endpoints": [
+    {
+      "url": "https://inference.oumi.ai/v1/systemone",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Authenticated via X-API-Key header; accepts JSON state, Choice/noul/Score questions, and optional PNG/JPEG images."
+    }
+  ],
+  "sources": [
+    "source:oumi/docs-iris",
+    "source:oumi/docs-decision-models",
+    "source:oumi/blog-iris"
+  ],
+  "notes": "Supports project-scoped moving alias `projects/{project_id}/models/iris-latest` as well as pinned model version identifiers."
+}

@@ -1,0 +1,56 @@
+{
+  "name": "PlotWeaver Speech & Language API",
+  "provider": "provider:plotweaver/plotweaver-api",
+  "seller": "org:plotweaver/plotweaver",
+  "operator": "org:plotweaver/plotweaver",
+  "billingEntity": "org:plotweaver/plotweaver",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "protocol:core/custom-http"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "endpoints": [
+    {
+      "url": "https://api.plotweaver.app/v1/speech",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Text-to-speech synthesis via X-API-Key."
+    },
+    {
+      "url": "https://api.plotweaver.app/v1/speech/stream",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Low-latency streaming TTS."
+    },
+    {
+      "url": "https://api.plotweaver.app/v1/transcriptions",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Speech-to-text transcription (multipart/form-data, up to 25 MB)."
+    },
+    {
+      "url": "https://api.plotweaver.app/v1/translations",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Direct 20-direction Nigerian language translation."
+    }
+  ],
+  "sources": [
+    "source:plotweaver/docs-tts",
+    "source:plotweaver/docs-stt",
+    "source:plotweaver/docs-translation",
+    "source:plotweaver/docs-dubbing"
+  ],
+  "notes": "Authenticated via X-API-Key header. Prepaid USD pool credits (excluding taxes); subscription plans also include monthly pool minutes."
+}

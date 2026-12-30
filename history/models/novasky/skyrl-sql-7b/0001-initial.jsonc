@@ -1,0 +1,138 @@
+{
+  "changeId": "chg-2026-12-30-models-novasky-skyrl-sql-7b-0001",
+  "subject": "model:novasky/skyrl-sql-7b",
+  "subjectPath": "models/novasky/skyrl-sql-7b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:55:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified model record for SkyRL-SQL-7B.",
+  "sources": [
+    "source:novasky/hf-skyrl-sql-7b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/NovaSky-AI/SkyRL-SQL-7B",
+        "parameters": {
+          "total": {
+            "raw": "7.62B",
+            "approximate": false
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "SkyRL-SQL-7B 是 NovaSky 团队于 2025 年 5 月 20 日在 Hugging Face 发布的 76.2 亿参数多轮强化学习 Text-to-SQL 开放权重模型，采用 Apache-2.0 许可协议。该模型借助 SkyRL 框架在可执行数据库环境中进行多轮交互式强化学习训练，能够根据数据库模式检查结果和执行报错迭代修正查询语句，面向本地化数据分析与多轮工具调用研究。",
+        "en": "SkyRL-SQL-7B is a 7.62-billion-parameter open-weights multi-turn reinforcement learning Text-to-SQL agent published by UC Berkeley's NovaSky group on Hugging Face on May 20, 2025 under the permissive Apache-2.0 license. Trained through the open SkyRL framework inside live database execution loops, it actively inspects relational table schemas, issues exploratory queries, and repairs syntax or join errors using live engine feedback—bringing interactive database reasoning to compact self-hosted analytics assistants and open multi-turn RL research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:76ec1a4d268015c3082e353e9a23de71b98aba57afce46285eeda08676fa1272",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:76ec1a4d268015c3082e353e9a23de71b98aba57afce46285eeda08676fa1272",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:novasky/sky-t1"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "toolUse": true,
+        "reasoning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "SkyRL-SQL-7B"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Exact safetensors parameter count: 7,615,616,512. Multi-turn RL-trained Text-to-SQL model."
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:novasky/novasky"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-05-20",
+        "dateStatus": "confirmed",
+        "source": "source:novasky/hf-skyrl-sql-7b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:novasky/hf-skyrl-sql-7b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    }
+  ]
+}
