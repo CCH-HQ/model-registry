@@ -1,0 +1,36 @@
+{
+  "id": "benchmark:medcalc-bench/medcalc-bench",
+  "name": "MedCalc-Bench",
+  "maintainer": "org:medcalc-bench/medcalc-bench",
+  "version": "1.0",
+  "task": "Clinical Medical Calculation & Formula Reasoning",
+  "subsets": [
+    {
+      "key": "full",
+      "name": "Full Clinical Calculators Split"
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "1"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "MedCalc-Bench 是专门面向临床医学数值与评分计算的评测基准，涵盖 55 种临床一线高频使用的方程与评分量表（如肾小球滤过率、阴离子间隙、CHA2DS2-VASc 评分及体重指数等）。每道评测题由真实病例摘要与临床计算问题构成，要求模型准确提取化验数值、完成单位换算并严格代入临床公式求解，以精确或容差范围内准确率（0 至 1，越高越优）评估医疗计算可靠性。",
+    "en": "MedCalc-Bench evaluates large language models on real-world clinical calculations across 55 widely used medical equations and rule-based risk scores, including creatinine clearance, anion gap, and clinical severity indices. Given a patient note and calculation query, models must extract relevant clinical parameters, convert units, and execute accurate arithmetic, with performance measured by standardized clinical calculation accuracy between 0 and 1."
+  },
+  "sources": [
+    "source:benchmarks/medcalc-bench-paper",
+    "source:benchmarks/helm-medhelm-json"
+  ],
+  "homepage": "https://arxiv.org/abs/2406.12036",
+  "kind": "static_dataset",
+  "tags": [
+    "medical",
+    "math",
+    "clinical",
+    "reasoning"
+  ]
+}

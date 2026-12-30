@@ -1,0 +1,35 @@
+{
+  "id": "benchmark:codesearchnet/codesearchnet",
+  "name": "CodeSearchNet",
+  "maintainer": "org:codesearchnet/codesearchnet",
+  "version": "1.0",
+  "task": "Semantic Code Retrieval",
+  "subsets": [
+    {
+      "key": "average",
+      "name": "6-Language Semantic Code Retrieval Average"
+    }
+  ],
+  "metric": "mrr",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "CodeSearchNet 是由 GitHub 与 Weights & Biases 联合构建的跨语言语义代码检索评测基准，涵盖 Python、Java、JavaScript、Go、PHP 与 Ruby 六种主流编程语言的函数实现及自然语言文档配对语料。给定自然语言功能描述或查询词，检索模型需从大规模候选代码库中准确排定目标实现函数的名次，通常采用百分制平均倒数排名（MRR，0 至 100，越高越优）衡量代码向量表征与双塔编码器的检索精度。",
+    "en": "CodeSearchNet is a cross-language semantic code search benchmark developed by GitHub and Weights & Biases spanning Python, Java, JavaScript, Go, PHP, and Ruby function-documentation pairs. Given natural-language queries or docstrings, retrieval encoders must rank the matching code implementation among large distractor pools, scored via Mean Reciprocal Rank on a 0 to 100 scale where higher scores reflect stronger code-text semantic alignment."
+  },
+  "sources": [
+    "source:benchmarks/codesearchnet-paper"
+  ],
+  "homepage": "https://arxiv.org/abs/1909.09436",
+  "kind": "static_dataset",
+  "tags": [
+    "code",
+    "retrieval",
+    "embedding",
+    "search"
+  ]
+}

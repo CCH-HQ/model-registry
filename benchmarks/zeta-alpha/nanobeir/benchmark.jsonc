@@ -1,0 +1,40 @@
+{
+  "id": "benchmark:zeta-alpha/nanobeir",
+  "name": "NanoBEIR",
+  "maintainer": "org:zeta-alpha/zeta-alpha",
+  "version": "1.0",
+  "task": "Lightweight Multi-Domain Information Retrieval",
+  "subsets": [
+    {
+      "key": "en",
+      "name": "NanoBEIR English (13 Datasets)"
+    },
+    {
+      "key": "multilingual-extended",
+      "name": "NanoBEIR Multilingual Extended (11 Languages)"
+    }
+  ],
+  "metric": "ndcg_at_10",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "1"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "NanoBEIR 是由 Zeta Alpha 研究团队构建的轻量化跨领域信息检索基准，从经典 BEIR 套件的 13 个异构英文检索数据集（覆盖气候事实核查、金融问答、生物医学检索、科学引文与维基百科问答等）中精简抽样构造而成，并已扩展出多语种检索版本。该基准在大幅降低语料库编码算力成本的同时保持与完整 BEIR 高度一致的模型排序相关性，采用平均 nDCG@10（0 至 1，越高越优）评测密集向量与晚期交互多向量检索模型。",
+    "en": "NanoBEIR is a lightweight multi-domain information retrieval benchmark constructed by Zeta Alpha as a compact 13-dataset subset of BEIR spanning fact verification, finance QA, biomedical search, scientific retrieval, and entity search, alongside multilingual extended splits. Designed to preserve strong rank correlation with full BEIR at a fraction of indexing cost, NanoBEIR evaluates dense and late-interaction retrieval models via mean nDCG@10 on a 0 to 1 scale."
+  },
+  "sources": [
+    "source:benchmarks/nanobeir-dataset",
+    "source:benchmarks/beir-paper"
+  ],
+  "homepage": "https://huggingface.co/datasets/sentence-transformers/NanoBEIR-en",
+  "kind": "static_dataset",
+  "tags": [
+    "retrieval",
+    "embedding",
+    "search",
+    "ir"
+  ]
+}

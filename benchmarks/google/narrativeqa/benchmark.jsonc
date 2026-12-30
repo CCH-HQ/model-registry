@@ -1,0 +1,36 @@
+{
+  "id": "benchmark:google/narrativeqa",
+  "name": "NarrativeQA",
+  "maintainer": "org:google/deepmind",
+  "version": "1.0",
+  "task": "Long-Document Reading Comprehension",
+  "subsets": [
+    {
+      "key": "summary",
+      "name": "Summary Reading Comprehension Split"
+    }
+  ],
+  "metric": "f1",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "1"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "NarrativeQA 是由 DeepMind 推出的经典长篇叙事阅读理解基准，基于超过一千五百部完整英文小说与电影剧本构造高质量人工问答对。不同于局部片段抽取式问答，问题作者仅根据剧情摘要出题，因此回答需要真正理解人物关系、情节转折与跨越全篇的叙事因果，而非简单关键词复制。评测通常采用词元级 F1 分数（0 至 1，越高代表语义回答越准确完整）。",
+    "en": "NarrativeQA is a classic reading comprehension benchmark from DeepMind built over 1,500 full-length books and movie scripts with human-written questions and free-form answers. Because annotators write questions from plot summaries without directly copying source text spans, models must synthesize character relationships, events, and narrative causality rather than perform shallow surface matching. Performance is commonly scored using token-level F1 between 0 and 1."
+  },
+  "sources": [
+    "source:benchmarks/narrativeqa-paper",
+    "source:benchmarks/helm-lite-json"
+  ],
+  "homepage": "https://arxiv.org/abs/1712.07040",
+  "kind": "static_dataset",
+  "tags": [
+    "reading-comprehension",
+    "qa",
+    "long-context",
+    "nlp"
+  ]
+}

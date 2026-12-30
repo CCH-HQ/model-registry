@@ -1,0 +1,43 @@
+{
+  "id": "benchmark:baai/mldr",
+  "name": "MLDR (Multilingual Long-Document Retrieval)",
+  "maintainer": "org:baai/baai",
+  "version": "1.0",
+  "task": "Multilingual Long-Document Retrieval",
+  "subsets": [
+    {
+      "key": "average",
+      "name": "13-Language Average"
+    },
+    {
+      "key": "in-domain",
+      "name": "In-Domain Fine-Tuned Split"
+    },
+    {
+      "key": "out-of-domain",
+      "name": "Out-of-Domain Zero-Shot Split"
+    }
+  ],
+  "metric": "ndcg_at_10",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "MLDR（Multilingual Long-Document Retrieval）是由北京智源人工智能研究院（BAAI）伴随 BGE-M3 研究推出的多语种长文档检索基准，覆盖阿拉伯语、中文、英语、法语、德语、印地语、日语、韩语、俄语与西班牙语等 13 种语言。其候选文档普遍长达数千词元，旨在弥补短段落检索基准难以考察长上下文编码与跨语种信息定位能力的不足，以百分制 nDCG@10（0 至 100，越高越优）评估多语种嵌入及晚期交互检索模型。",
+    "en": "MLDR (Multilingual Long-Document Retrieval) is a 13-language long-document retrieval benchmark introduced by BAAI alongside BGE-M3, covering languages including English, Chinese, Arabic, French, German, Hindi, Japanese, Korean, Russian, and Spanish. Featuring multi-thousand-token candidate documents sourced from encyclopedic and web corpora, MLDR evaluates long-context dense and late-interaction retrievers via nDCG@10 on a 0 to 100 scale across zero-shot and in-domain splits."
+  },
+  "sources": [
+    "source:baai/arxiv-bge-m3"
+  ],
+  "homepage": "https://arxiv.org/abs/2402.03216",
+  "kind": "static_dataset",
+  "tags": [
+    "retrieval",
+    "multilingual",
+    "long-context",
+    "embedding"
+  ]
+}

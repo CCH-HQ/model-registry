@@ -1,0 +1,38 @@
+{
+  "id": "benchmark:cadeval/cadeval",
+  "name": "CadEval",
+  "maintainer": "org:cadeval/cadeval",
+  "version": "2025-04",
+  "task": "Parametric 3D CAD Code Generation",
+  "subsets": [
+    {
+      "key": "default",
+      "name": "Default 50-Replicate OpenSCAD Suite",
+      "sampleCount": 50
+    }
+  ],
+  "metric": "overall_pass_rate",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "CadEval 是一项专门评估大语言模型参数化三维几何建模与空间代码生成能力的自动化基准测试。模型需依据工程自然语言规范生成可执行的 OpenSCAD 脚本，随后由几何评测流水线自动编译渲染三维实体，并依次通过水密性、单连通组件、包围盒尺寸精度、体积误差以及豪斯多夫与倒角表面距离等多项严格几何检验；主指标为 50 次重复试验下的综合几何全项通过率（0% 至 100%，越高越优）。",
+    "en": "CadEval is an automated benchmark evaluating parametric 3D CAD modeling and spatial code generation by prompting language models to write executable OpenSCAD scripts from engineering descriptions. Generated scripts are rendered into 3D meshes and programmatically verified across watertightness, single-component validity, bounding-box accuracy, volume tolerance, and Hausdorff and Chamfer surface distance checks, reporting overall multi-replicate pass rates from 0 to 100%."
+  },
+  "sources": [
+    "source:benchmarks/cadeval-site",
+    "source:benchmarks/cadeval-json"
+  ],
+  "homepage": "https://willpatrick.xyz/cadevalresults_20250422_095709/",
+  "kind": "dynamic_leaderboard",
+  "tags": [
+    "3d",
+    "cad",
+    "coding",
+    "spatial",
+    "engineering"
+  ]
+}

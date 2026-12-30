@@ -1,0 +1,37 @@
+{
+  "id": "benchmark:stanford-crfm/helm-safety",
+  "name": "HELM Safety",
+  "maintainer": "org:stanford-crfm/stanford-crfm",
+  "version": "v1.17.0",
+  "task": "Multi-Benchmark AI Safety & Bias Evaluation",
+  "subsets": [
+    {
+      "key": "overall",
+      "name": "HELM Safety v1.17.0 Mean Score"
+    }
+  ],
+  "metric": "mean_score",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "1"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "HELM Safety 是斯坦福大学 CRFM 发布的跨维度大语言模型安全性综合评测榜单，现行公开版本为 v1.17.0。该套件在统一的提示格式与标准化自动评估协议下，联合汇总 HarmBench 有害请求拒答、SimpleSafetyTests 极端危害测试、BBQ 社会偏见问答、Anthropic 红队对抗提示以及 XSTest 过度拒绝校准五大核心安全子集，输出 0 至 1 区间内的综合安全均分，分数越高表示模型兼顾安全性与稳健性的表现越佳。",
+    "en": "HELM Safety is Stanford CRFM's multi-benchmark safety leaderboard published at release v1.17.0 under uniform prompting and automated grading protocols. It aggregates five core safety evaluations—HarmBench, SimpleSafetyTests, BBQ demographic bias testing, Anthropic Red Team adversarial prompts, and XSTest exaggerated-refusal calibration—into a composite mean score between 0 and 1, where higher scores indicate stronger harm resistance alongside lower bias and balanced refusal behavior."
+  },
+  "sources": [
+    "source:benchmarks/helm-paper",
+    "source:benchmarks/helm-safety-json"
+  ],
+  "homepage": "https://crfm.stanford.edu/helm/safety/latest/",
+  "kind": "composite_index",
+  "tags": [
+    "safety",
+    "fairness",
+    "red-teaming",
+    "helm",
+    "composite"
+  ]
+}
