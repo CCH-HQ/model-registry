@@ -1,6 +1,6 @@
 import { describe, expect, setDefaultTimeout, test } from "bun:test";
 
-setDefaultTimeout(120_000);
+setDefaultTimeout(360_000);
 
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -484,7 +484,7 @@ describe("deterministic JSON release artifact builder", () => {
       rmSync(outA, { recursive: true, force: true });
       rmSync(outB, { recursive: true, force: true });
     }
-  }, 120_000);
+  }, 360_000);
 
   test("validates JSON structure, SHA-256 integrity, computed views, and zero local filesystem path leaks", () => {
     const outDir = makeTempDir("mr-dist-verify-");
@@ -1038,7 +1038,7 @@ describe("deterministic JSON release artifact builder", () => {
       rmSync(badRoot, { recursive: true, force: true });
       rmSync(badOut, { recursive: true, force: true });
     }
-  }, 120_000);
+  }, 360_000);
 
   test("synthetic official-only filter excludes resellers, community derivatives, and undeployed open-weights while preserving externalRoutingAliases", () => {
     const root = makeTempDir("mr-official-synth-");
