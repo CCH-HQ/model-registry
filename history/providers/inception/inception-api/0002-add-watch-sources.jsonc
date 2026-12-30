@@ -1,0 +1,97 @@
+{
+  "changeId": "chg-2026-12-30-provider-inception-inception-api-watch-sources",
+  "subject": "provider:inception/inception-api",
+  "subjectPath": "providers/inception/inception-api/provider.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "fact_update",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "agent:cch-hq-registry-bot",
+    "role": "trusted_agent",
+    "identity": "bot@cch-hq.org"
+  },
+  "reason": "Add verified watchSources update-monitoring URLs (5 source(s)) for provider:inception/inception-api.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/watchSources",
+      "newValue": [
+        {
+          "url": "https://api.inceptionlabs.ai/v1/models",
+          "kind": "models_api",
+          "format": "json",
+          "scope": [
+            "new_models",
+            "model_specs"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "Inception /v1/models (zero-auth)",
+          "notes": "note: wind-down 2026-12-28"
+        },
+        {
+          "url": "https://docs.inceptionlabs.ai/llms.txt",
+          "kind": "llms_txt",
+          "format": "markdown",
+          "scope": [
+            "new_models",
+            "model_specs",
+            "pricing",
+            "deprecations",
+            "changelog"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "Inception Platform llms.txt"
+        },
+        {
+          "url": "https://docs.inceptionlabs.ai/support/wind-down",
+          "kind": "deprecations",
+          "format": "html",
+          "scope": [
+            "deprecations"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "Inception Platform — Mercury API Wind-Down Notice"
+        },
+        {
+          "url": "https://docs.inceptionlabs.ai/get-started/models",
+          "kind": "models_docs",
+          "format": "html",
+          "scope": [
+            "new_models",
+            "model_specs"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "Inception Platform pricing"
+        },
+        {
+          "url": "https://www.inceptionlabs.ai/",
+          "kind": "other",
+          "format": "html",
+          "scope": [
+            "new_models",
+            "changelog"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "Inception Platform homepage"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "source:inception/docs-models",
+    "source:inception/docs-rate-limits",
+    "source:inception/api-openapi",
+    "source:inception/docs-wind-down"
+  ]
+}

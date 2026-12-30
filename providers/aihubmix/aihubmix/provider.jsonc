@@ -3,6 +3,10 @@
   "operator": "org:aihubmix/aihubmix",
   "brandOwner": "org:aihubmix/aihubmix",
   "iconFallbackOrg": "org:aihubmix/aihubmix",
+  "description": {
+    "zh-CN": "AIHubMix API 网关聚合全球主流大模型厂商接口，提供 OpenAI 兼容、Anthropic Messages 与 Google Gemini 原生三套协议入口，并在公开模型列表中直接披露美元每百万 Token 计费标准、提示缓存读写费率与长上下文阶梯定价。",
+    "en": "AIHubMix is a multi-provider model routing gateway exposing OpenAI-compatible, Anthropic Messages, and Google Gemini native endpoints, publishing USD per-million-token pricing, prompt cache read/write rates, and long-context pricing tiers via its live models API."
+  },
   "homepage": "https://aihubmix.com/models",
   "billingEntities": [
     "org:aihubmix/aihubmix"
@@ -10,10 +14,34 @@
   "supportedCurrencies": [
     "USD"
   ],
-  "description": {
-    "zh-CN": "AIHubMix API 网关聚合全球主流大模型厂商接口，提供 OpenAI 兼容、Anthropic Messages 与 Google Gemini 原生三套协议入口，并在公开模型列表中直接披露美元每百万 Token 计费标准、提示缓存读写费率与长上下文阶梯定价。",
-    "en": "AIHubMix is a multi-provider model routing gateway exposing OpenAI-compatible, Anthropic Messages, and Google Gemini native endpoints, publishing USD per-million-token pricing, prompt cache read/write rates, and long-context pricing tiers via its live models API."
-  },
+  "watchSources": [
+    {
+      "url": "https://aihubmix.com/api/v1/models",
+      "kind": "models_api",
+      "format": "json",
+      "scope": [
+        "new_models",
+        "model_specs",
+        "pricing"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "AIHubMix /api/v1/models (zero-auth)",
+      "notes": "USD/1M"
+    },
+    {
+      "url": "https://aihubmix.com/models",
+      "kind": "cloud_catalog",
+      "format": "html",
+      "scope": [
+        "new_models",
+        "model_specs"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "AIHubMix homepage"
+    }
+  ],
   "sources": [
     "source:aihubmix/models-catalog",
     "source:aihubmix/quick-start"

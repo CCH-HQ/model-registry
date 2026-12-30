@@ -29,13 +29,131 @@
     "huggingface": [
       "https://huggingface.co/deepseek-ai"
     ],
-    "modelscope": [
-      "https://modelscope.cn/organization/deepseek-ai"
-    ],
     "x": [
       "https://x.com/deepseek_ai"
+    ],
+    "modelscope": [
+      "https://modelscope.cn/organization/deepseek-ai"
     ]
   },
+  "watchSources": [
+    {
+      "url": "https://api.deepseek.com/v1/models",
+      "kind": "models_api",
+      "format": "json",
+      "scope": [
+        "new_models",
+        "model_specs"
+      ],
+      "authRequired": true,
+      "official": true,
+      "label": "DeepSeek /v1/models API",
+      "notes": "requires API key (HTTP 401 unauthenticated)"
+    },
+    {
+      "url": "https://huggingface.co/api/models?author=deepseek-ai&sort=lastModified&direction=-1&limit=20",
+      "kind": "model_hub",
+      "format": "json",
+      "scope": [
+        "new_models",
+        "weights"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "DeepSeek HF Models API",
+      "notes": "zero-auth JSON"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/sitemap.xml",
+      "kind": "other",
+      "format": "xml",
+      "scope": [
+        "new_models",
+        "model_specs",
+        "pricing",
+        "deprecations",
+        "changelog"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "DeepSeek Docs sitemap.xml",
+      "notes": "lists all /news/newsYYMMDD/ pages automatically"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/updates/",
+      "kind": "changelog",
+      "format": "html",
+      "scope": [
+        "new_models",
+        "changelog"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "DeepSeek Updates / News Index",
+      "notes": "redirects to /updates/; throttle requests gently (burst triggers timeout)"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "kind": "pricing_page",
+      "format": "html",
+      "scope": [
+        "pricing"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "DeepSeek API Pricing",
+      "notes": "trailing slash required; non-trailing times out"
+    },
+    {
+      "url": "https://modelscope.cn/organization/deepseek-ai",
+      "kind": "model_hub",
+      "format": "html",
+      "scope": [
+        "new_models",
+        "weights"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "DeepSeek ModelScope Org"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/news/news261214/",
+      "kind": "news_blog",
+      "format": "html",
+      "scope": [
+        "new_models",
+        "changelog"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "DeepSeek Latest News (V4.1-Flash-1214)",
+      "notes": "example dated news page; discover newer via sitemap.xml"
+    },
+    {
+      "url": "https://api-docs.deepseek.com",
+      "kind": "models_docs",
+      "format": "html",
+      "scope": [
+        "new_models",
+        "model_specs"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "DeepSeek docs"
+    },
+    {
+      "url": "https://www.deepseek.com",
+      "kind": "other",
+      "format": "html",
+      "scope": [
+        "new_models",
+        "changelog"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "DeepSeek homepage"
+    }
+  ],
   "sources": [
     "source:deepseek/pricing-zh",
     "source:deepseek/pricing-en",

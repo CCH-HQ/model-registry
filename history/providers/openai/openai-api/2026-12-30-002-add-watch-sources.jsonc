@@ -1,0 +1,158 @@
+{
+  "changeId": "chg-2026-12-30-provider-openai-openai-api-watch-sources",
+  "subject": "provider:openai/openai-api",
+  "subjectPath": "providers/openai/openai-api/provider.jsonc",
+  "revision": "2",
+  "previousRevision": "1",
+  "changeKind": "fact_update",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "agent:cch-hq-registry-bot",
+    "role": "trusted_agent",
+    "identity": "bot@cch-hq.org"
+  },
+  "reason": "Add verified watchSources update-monitoring URLs (10 source(s)) for provider:openai/openai-api.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/watchSources",
+      "newValue": [
+        {
+          "url": "https://api.openai.com/v1/models",
+          "kind": "models_api",
+          "format": "json",
+          "scope": [
+            "new_models",
+            "model_specs"
+          ],
+          "authRequired": true,
+          "official": true,
+          "label": "OpenAI /v1/models API",
+          "notes": "requires API key (HTTP 401 unauthenticated)"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/llms.txt",
+          "kind": "llms_txt",
+          "format": "markdown",
+          "scope": [
+            "new_models",
+            "model_specs",
+            "pricing",
+            "deprecations",
+            "changelog"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "OpenAI API docs llms.txt",
+          "notes": "redirected from https://platform.openai.com/docs/llms.txt"
+        },
+        {
+          "url": "https://developers.openai.com/llms.txt",
+          "kind": "llms_txt",
+          "format": "markdown",
+          "scope": [
+            "new_models",
+            "model_specs",
+            "pricing",
+            "deprecations",
+            "changelog"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "OpenAI Developers llms.txt"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/changelog",
+          "kind": "changelog",
+          "format": "html",
+          "scope": [
+            "new_models",
+            "changelog"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "OpenAI API Changelog"
+        },
+        {
+          "url": "https://openai.com/index/new-embedding-models-and-api-updates/",
+          "kind": "changelog",
+          "format": "html",
+          "scope": [
+            "new_models",
+            "changelog"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "New embedding models and API updates"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/deprecations",
+          "kind": "deprecations",
+          "format": "html",
+          "scope": [
+            "deprecations"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "OpenAI API Deprecations"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "kind": "pricing_page",
+          "format": "html",
+          "scope": [
+            "pricing"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "OpenAI API Pricing"
+        },
+        {
+          "url": "https://openai.com/business/pricing/#api",
+          "kind": "pricing_page",
+          "format": "html",
+          "scope": [
+            "pricing"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "OpenAI API pricing",
+          "notes": "redirected from https://openai.com/api/pricing/"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models",
+          "kind": "models_docs",
+          "format": "html",
+          "scope": [
+            "new_models",
+            "model_specs"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "OpenAI API Models"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+          "kind": "models_docs",
+          "format": "html",
+          "scope": [
+            "new_models",
+            "model_specs"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "OpenAI API Model Reference: GPT-4o mini"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "source:openai/api-models",
+    "source:openai/api-pricing"
+  ]
+}
