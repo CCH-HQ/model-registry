@@ -1,0 +1,45 @@
+{
+  "offer": "together-whisper-large-v3",
+  "service": "service:together/together-api/serverless",
+  "target": "model:openai/whisper-large-v3",
+  "seller": "org:together/together",
+  "billingEntity": "org:together/together",
+  "callIds": [
+    "openai/whisper-large-v3"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:together/docs-serverless-models",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_input": "0.0015"
+      },
+      "notes": "Together AI Serverless Speech-to-Text pricing from docs.together.ai/docs/serverless/models ($0.0015 per audio minute standard, $0.0035 per audio minute realtime).",
+      "rules": {
+        "realtime": {
+          "kind": "service_tier",
+          "tier": "realtime",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_input"
+          ],
+          "charges": {
+            "audio_input": "0.0035"
+          },
+          "source": "source:together/docs-serverless-models",
+          "note": "Realtime streaming audio transcription rate on Together AI Serverless ($0.0035 per audio minute)."
+        }
+      }
+    }
+  }
+}

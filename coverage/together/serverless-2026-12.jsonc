@@ -144,8 +144,8 @@
     {
       "officialName": "NVIDIA Nemotron 3.5 Super VL",
       "callId": "nvidia/NVIDIA-Nemotron-3.5-Super-VL",
-      "status": "pending",
-      "reason": "Canonical upstream model record does not yet exist in the registry; bind once upstream publisher namespace onboards it."
+      "modelRef": "model:nvidia/nemotron-3-5-super-vl-120b-a12b",
+      "status": "covered"
     },
     {
       "officialName": "Prism ML Ternary Bonsai 27B",
@@ -156,8 +156,8 @@
     {
       "officialName": "Qwen3.5 9B",
       "callId": "Qwen/Qwen3.5-9B",
-      "status": "pending",
-      "reason": "Canonical upstream model record does not yet exist in the registry; bind once upstream publisher namespace onboards it."
+      "modelRef": "model:alibaba/qwen3.5-9b",
+      "status": "covered"
     },
     {
       "officialName": "Ricursive Ripple 65B Preview",
@@ -168,14 +168,14 @@
     {
       "officialName": "Thinking Machines Inkling 2 Small",
       "callId": "thinkingmachines/Inkling-2-Small",
-      "status": "pending",
-      "reason": "Canonical upstream model record does not yet exist in the registry; bind once upstream publisher namespace onboards it."
+      "modelRef": "model:thinkingmachines/inkling-2-small",
+      "status": "covered"
     },
     {
       "officialName": "Z.ai GLM-5.2",
       "callId": "zai-org/GLM-5.2",
-      "status": "pending",
-      "reason": "Canonical upstream model record does not yet exist in the registry; bind once upstream publisher namespace onboards it."
+      "modelRef": "model:zhipu/glm-5.2",
+      "status": "covered"
     },
     {
       "officialName": "Cartesia Sonic",
@@ -192,8 +192,8 @@
     {
       "officialName": "Kokoro 82M",
       "callId": "hexgrad/Kokoro-82M",
-      "status": "pending",
-      "reason": "Canonical upstream model record does not yet exist in the registry; bind once upstream publisher namespace onboards it."
+      "modelRef": "model:hexgrad/kokoro-82m",
+      "status": "covered"
     },
     {
       "officialName": "NVIDIA Nemotron 3 ASR Streaming 0.6B",
@@ -204,14 +204,14 @@
     {
       "officialName": "NVIDIA Nemotron 3.5 ASR Streaming 0.6B",
       "callId": "nvidia/nemotron-3.5-asr-streaming-0.6b",
-      "status": "pending",
-      "reason": "Canonical upstream model record does not yet exist in the registry; bind once upstream publisher namespace onboards it."
+      "modelRef": "model:nvidia/nemotron-3-5-asr-streaming-0-6b",
+      "status": "covered"
     },
     {
       "officialName": "OpenAI Whisper large-v3",
       "callId": "openai/whisper-large-v3",
-      "status": "pending",
-      "reason": "Canonical upstream model record does not yet exist in the registry; bind once upstream publisher namespace onboards it."
+      "modelRef": "model:openai/whisper-large-v3",
+      "status": "covered"
     },
     {
       "officialName": "Qwen3 TTS 12Hz 1.7B",
@@ -351,6 +351,48 @@
       "unit": "Dedicated GPU Endpoints & Dedicated Containers",
       "status": "excluded",
       "reason": "Dedicated hardware hourly GPU rentals and custom container deployments are outside per-model serverless API tariff scope."
+    },
+    {
+      "unit": "thinkingmachines/Inkling-2-Small",
+      "serviceRef": "service:together/together-api/serverless",
+      "tariffOffer": "together-inkling-2-small",
+      "status": "covered"
+    },
+    {
+      "unit": "nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+      "serviceRef": "service:together/together-api/serverless",
+      "tariffOffer": "together-nemotron-3-5-super-vl",
+      "status": "covered"
+    },
+    {
+      "unit": "zai-org/GLM-5.2",
+      "serviceRef": "service:together/together-api/serverless",
+      "tariffOffer": "together-glm-5-2",
+      "status": "covered"
+    },
+    {
+      "unit": "Qwen/Qwen3.5-9B",
+      "serviceRef": "service:together/together-api/serverless",
+      "tariffOffer": "together-qwen3-5-9b",
+      "status": "covered"
+    },
+    {
+      "unit": "hexgrad/Kokoro-82M",
+      "serviceRef": "service:together/together-api/serverless",
+      "tariffOffer": "together-kokoro-82m",
+      "status": "covered"
+    },
+    {
+      "unit": "openai/whisper-large-v3",
+      "serviceRef": "service:together/together-api/serverless",
+      "tariffOffer": "together-whisper-large-v3",
+      "status": "covered"
+    },
+    {
+      "unit": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+      "serviceRef": "service:together/together-api/serverless",
+      "tariffOffer": "together-nemotron-3-5-asr-streaming-0-6b",
+      "status": "covered"
     }
   ],
   "pendingItems": [
@@ -360,5 +402,6 @@
       "reason": "Canonical upstream model entries are outside the together/** namespace lock and will be bound once their upstream publishers add them to models/**.",
       "source": "source:together/docs-serverless-models"
     }
-  ]
+  ],
+  "notes": "undefined Updated 2026-12-30: bound 7 newly-unblocked canonical models (Inkling 2 Small, Nemotron 3.5 Super VL, GLM-5.2, Qwen3.5 9B, Kokoro 82M, Whisper Large V3, Nemotron 3.5 ASR Streaming 0.6B)."
 }

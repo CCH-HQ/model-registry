@@ -1,0 +1,55 @@
+{
+  "offer": "databricks-glm-5-3-flash",
+  "service": "service:databricks/mosaic-ai/foundation-model-apis",
+  "target": "model:zhipu/glm-5.3-flash",
+  "seller": "org:databricks/databricks",
+  "billingEntity": "org:databricks/databricks",
+  "callIds": [
+    "databricks-glm-5-3-flash"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:databricks/open-weights-pricing",
+      "sources": [
+        "source:databricks/open-weights-pricing",
+        "source:databricks/mcsa"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.15",
+        "output": "0.5",
+        "cache_read": "0.03"
+      },
+      "notes": "Converted from Databricks published DBU list rates (2.143 DBU input / 7.143 DBU output / 0.429 DBU cache read per 1M tokens) at the official $0.07/DBU baseline (AWS us-east-1, Azure East US, GCP us-central1; tax-exclusive per MCSA Section 5).",
+      "rules": {
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "charges": {
+            "input": "0.2625",
+            "output": "0.875",
+            "cache_read": "0.0525"
+          },
+          "source": "source:databricks/open-weights-pricing",
+          "note": "Priority Pay Per Token: 3.750 DBU input / 12.500 DBU output / 0.750 DBU cache read per 1M tokens."
+        }
+      }
+    }
+  }
+}

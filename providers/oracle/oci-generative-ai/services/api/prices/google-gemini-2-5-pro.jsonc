@@ -1,0 +1,66 @@
+{
+  "offer": "oci-google-gemini-2-5-pro",
+  "service": "service:oracle/oci-generative-ai/api",
+  "target": "model:google/gemini-2.5-pro",
+  "seller": "org:oracle/oracle",
+  "billingEntity": "org:oracle/oracle",
+  "callIds": [
+    "google.gemini-2.5-pro"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:oracle/price-list-api",
+      "sources": [
+        "source:oracle/price-list-api",
+        "source:oracle/cloud-contracts"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.25",
+        "output": "10"
+      },
+      "notes": "Verified directly from Oracle Cloud Price List API SKUs B111847–B111850 (<=200K and >200K bands).",
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 200000,
+              "charges": {
+                "input": "1.25",
+                "output": "10"
+              }
+            },
+            "extended_context": {
+              "gt": 200000,
+              "charges": {
+                "input": "2.5",
+                "output": "15"
+              }
+            }
+          },
+          "source": "source:oracle/price-list-api",
+          "note": "OCI SKUs B111847/B111849 (<=200K: $1.25 input / $10 output) and B111848/B111850 (>200K: $2.50 input / $15 output) per 1M tokens."
+        }
+      }
+    }
+  }
+}

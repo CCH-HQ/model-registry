@@ -1,0 +1,49 @@
+{
+  "offer": "databricks-bge-large-en",
+  "service": "service:databricks/mosaic-ai/foundation-model-apis",
+  "target": "model:baai/bge-large-en-v1-5",
+  "seller": "org:databricks/databricks",
+  "billingEntity": "org:databricks/databricks",
+  "callIds": [
+    "databricks-bge-large-en"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:databricks/open-weights-pricing",
+      "sources": [
+        "source:databricks/open-weights-pricing",
+        "source:databricks/mcsa"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.1"
+      },
+      "notes": "Converted from Databricks published DBU list rates (1.429 DBU input per 1M tokens) at the official $0.07/DBU baseline (AWS us-east-1, Azure East US, GCP us-central1; tax-exclusive per MCSA Section 5).",
+      "rules": {
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input"
+          ],
+          "charges": {
+            "input": "0.175"
+          },
+          "source": "source:databricks/open-weights-pricing",
+          "note": "Priority Pay Per Token: 2.500 DBU input per 1M tokens."
+        }
+      }
+    }
+  }
+}

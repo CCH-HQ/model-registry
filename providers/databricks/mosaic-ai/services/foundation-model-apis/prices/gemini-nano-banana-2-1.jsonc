@@ -1,0 +1,65 @@
+{
+  "offer": "databricks-gemini-nano-banana-2-1",
+  "service": "service:databricks/mosaic-ai/foundation-model-apis",
+  "target": "model:google/gemini-nano-banana-2.1",
+  "seller": "org:databricks/databricks",
+  "billingEntity": "org:databricks/databricks",
+  "callIds": [
+    "databricks-gemini-nano-banana-2-1"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:databricks/proprietary-pricing",
+      "sources": [
+        "source:databricks/proprietary-pricing",
+        "source:databricks/open-weights-pricing",
+        "source:databricks/mcsa"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.875",
+        "image_input": "1.875",
+        "output": "9.375",
+        "image_output": "37.5",
+        "cache_read": "0.1875",
+        "image_cache_read": "0.1875"
+      },
+      "notes": "Converted from Databricks published DBU list rates (Text/Image input 26.786 DBU / cache read 2.679 DBU; Text output 133.929 DBU; Image output 535.714 DBU per 1M tokens) at the official $0.07/DBU baseline (AWS us-east-1, Azure East US, GCP us-central1; tax-exclusive per MCSA Section 5).",
+      "rules": {
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "image_input",
+            "output",
+            "image_output",
+            "cache_read",
+            "image_cache_read"
+          ],
+          "charges": {
+            "input": "3.375",
+            "image_input": "3.375",
+            "output": "16.875",
+            "image_output": "67.5",
+            "cache_read": "0.3375",
+            "image_cache_read": "0.3375"
+          },
+          "source": "source:databricks/proprietary-pricing",
+          "note": "Priority Pay Per Token (1.8x): Text/Image input 48.214 DBU / cache read 4.821 DBU / Text output 241.071 DBU / Image output 964.286 DBU per 1M tokens."
+        }
+      }
+    }
+  }
+}

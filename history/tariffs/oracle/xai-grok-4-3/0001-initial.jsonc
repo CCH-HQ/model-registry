@@ -1,0 +1,169 @@
+{
+  "changeId": "chg-oracle-tariff-xai-grok-4-3-init",
+  "subject": "service:oracle/oci-generative-ai/api#prices/xai-grok-4-3",
+  "subjectPath": "providers/oracle/oci-generative-ai/services/api/prices/xai-grok-4-3.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:35:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified oracle tariff record for oci-xai-grok-4-3.",
+  "sources": [
+    "source:oracle/price-list-api",
+    "source:oracle/cloud-contracts"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:oracle/oracle"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "xai.grok-4.3"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "oci-xai-grok-4-3"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:oracle/price-list-api",
+          "sources": [
+            "source:oracle/price-list-api",
+            "source:oracle/cloud-contracts"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "1.25",
+            "cache_read": "0.2",
+            "output": "2.5"
+          },
+          "notes": "Verified directly from Oracle Cloud Price List API SKUs B112080–B112085, B112599–B112601, and B112739–B112741.",
+          "rules": {
+            "long_context": {
+              "kind": "volume",
+              "mode": "whole_request",
+              "basis": "input_tokens",
+              "period": "per_request",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "unit": "per_M_tokens",
+              "bands": {
+                "short_context": {
+                  "lte": 199999,
+                  "charges": {
+                    "input": "1.25",
+                    "cache_read": "0.2",
+                    "output": "2.5"
+                  }
+                },
+                "long_context": {
+                  "gt": 199999,
+                  "charges": {
+                    "input": "2.5",
+                    "cache_read": "0.4",
+                    "output": "5"
+                  }
+                }
+              },
+              "source": "source:oracle/price-list-api",
+              "note": "OCI SKUs split at <200K vs >=200K context window ($1.25/$0.20/$2.50 vs $2.50/$0.40/$5.00 per 1M tokens)."
+            },
+            "priority": {
+              "kind": "service_tier",
+              "tier": "priority",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "charges": {
+                "input": "2.5",
+                "cache_read": "0.4",
+                "output": "5"
+              },
+              "source": "source:oracle/price-list-api",
+              "note": "OCI Priority tier (<200K context): $2.50 input / $0.40 cached input / $5.00 output per 1M tokens."
+            },
+            "priority_long_context": {
+              "kind": "service_tier",
+              "tier": "priority_long_context",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "charges": {
+                "input": "5",
+                "cache_read": "0.8",
+                "output": "10"
+              },
+              "source": "source:oracle/price-list-api",
+              "note": "OCI Priority tier (>=200K context): $5.00 input / $0.80 cached input / $10.00 output per 1M tokens."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:oracle/oracle"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:oracle/oci-generative-ai/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:xai/grok-4.3"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

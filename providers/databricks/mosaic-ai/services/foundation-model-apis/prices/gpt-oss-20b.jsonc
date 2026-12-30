@@ -1,0 +1,52 @@
+{
+  "offer": "databricks-gpt-oss-20b",
+  "service": "service:databricks/mosaic-ai/foundation-model-apis",
+  "target": "model:openai/gpt-oss-20b",
+  "seller": "org:databricks/databricks",
+  "billingEntity": "org:databricks/databricks",
+  "callIds": [
+    "databricks-gpt-oss-20b"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:databricks/open-weights-pricing",
+      "sources": [
+        "source:databricks/open-weights-pricing",
+        "source:databricks/mcsa"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.07",
+        "output": "0.3"
+      },
+      "notes": "Converted from Databricks published DBU list rates (1.000 DBU input / 4.286 DBU output per 1M tokens) at the official $0.07/DBU baseline (AWS us-east-1, Azure East US, GCP us-central1; tax-exclusive per MCSA Section 5).",
+      "rules": {
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "charges": {
+            "input": "0.1225",
+            "output": "0.525"
+          },
+          "source": "source:databricks/open-weights-pricing",
+          "note": "Priority Pay Per Token: 1.750 DBU input / 7.500 DBU output per 1M tokens."
+        }
+      }
+    }
+  }
+}

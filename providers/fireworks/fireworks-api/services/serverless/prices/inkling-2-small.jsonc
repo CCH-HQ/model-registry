@@ -1,0 +1,51 @@
+{
+  "offer": "fireworks-inkling-2-small",
+  "service": "service:fireworks/fireworks-api/serverless",
+  "target": "model:thinkingmachines/inkling-2-small",
+  "seller": "org:fireworks/fireworks",
+  "billingEntity": "org:fireworks/fireworks",
+  "callIds": [
+    "accounts/fireworks/models/inkling-2-small"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fireworks/pricing-page",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.30",
+        "cache_read": "0.03",
+        "output": "1.00"
+      },
+      "notes": "Fireworks AI Serverless Inkling 2 Small: Standard ($0.30/$0.03/$1.00) and Priority ($0.375/$0.0375/$1.25) per 1M tokens.",
+      "rules": {
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "0.375",
+            "cache_read": "0.0375",
+            "output": "1.25"
+          },
+          "source": "source:fireworks/pricing-page",
+          "note": "Fireworks Priority Serverless mode for Inkling 2 Small ($0.375 input / $0.0375 cached input / $1.25 output per 1M tokens)."
+        }
+      }
+    }
+  }
+}

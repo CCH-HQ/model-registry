@@ -1,0 +1,115 @@
+{
+  "changeId": "chg-fireworks-tariff-inkling-2-mini-init",
+  "subject": "service:fireworks/fireworks-api/serverless#prices/inkling-2-mini",
+  "subjectPath": "providers/fireworks/fireworks-api/services/serverless/prices/inkling-2-mini.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:35:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified fireworks tariff record for fireworks-inkling-2-mini.",
+  "sources": [
+    "source:fireworks/pricing-page"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:fireworks/fireworks"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "accounts/fireworks/models/inkling-2-mini"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "fireworks-inkling-2-mini"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:fireworks/pricing-page",
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.15",
+            "cache_read": "0.015",
+            "output": "0.50"
+          },
+          "notes": "Fireworks AI Serverless Inkling 2 Mini: Standard ($0.15/$0.015/$0.50) and Spot ($0.075/$0.0075/$0.25) per 1M tokens.",
+          "rules": {
+            "spot": {
+              "kind": "service_tier",
+              "tier": "spot",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "charges": {
+                "input": "0.075",
+                "cache_read": "0.0075",
+                "output": "0.25"
+              },
+              "source": "source:fireworks/pricing-page",
+              "note": "Fireworks Spot Serverless mode for Inkling 2 Mini ($0.075 input / $0.0075 cached input / $0.25 output per 1M tokens)."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:fireworks/fireworks"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:fireworks/fireworks-api/serverless"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:thinkingmachines/inkling-2-mini"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

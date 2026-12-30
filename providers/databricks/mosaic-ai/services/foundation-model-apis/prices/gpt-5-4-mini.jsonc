@@ -1,0 +1,69 @@
+{
+  "offer": "databricks-gpt-5-4-mini",
+  "service": "service:databricks/mosaic-ai/foundation-model-apis",
+  "target": "model:openai/gpt-5.4-mini",
+  "seller": "org:databricks/databricks",
+  "billingEntity": "org:databricks/databricks",
+  "callIds": [
+    "databricks-gpt-5-4-mini"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:databricks/proprietary-pricing",
+      "sources": [
+        "source:databricks/proprietary-pricing",
+        "source:databricks/open-weights-pricing",
+        "source:databricks/mcsa"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.75",
+        "output": "4.5",
+        "cache_read": "0.075"
+      },
+      "notes": "Converted from Databricks published DBU list rates (10.714 DBU input / 64.286 DBU output / 1.071 DBU cache read per 1M tokens) at the official $0.07/DBU baseline (AWS us-east-1, Azure East US, GCP us-central1; tax-exclusive per MCSA Section 5).",
+      "rules": {
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "charges": {
+            "input": "1.5",
+            "output": "9",
+            "cache_read": "0.15"
+          },
+          "source": "source:databricks/proprietary-pricing",
+          "note": "Priority Pay Per Token: 21.429 DBU input / 128.571 DBU output / 2.143 DBU cache read per 1M tokens."
+        },
+        "regional_residency": {
+          "kind": "region_adjustment",
+          "region": "regional_residency",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "multiplier": "1.1",
+          "source": "source:databricks/proprietary-pricing",
+          "note": "Official footnote (⌖): Enabling US or EU regional data residency adds a 10% (1.1x) DBU uplift across token charges."
+        }
+      }
+    }
+  }
+}

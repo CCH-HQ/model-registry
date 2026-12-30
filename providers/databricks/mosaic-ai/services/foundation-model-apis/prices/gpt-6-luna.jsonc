@@ -1,0 +1,127 @@
+{
+  "offer": "databricks-gpt-6-luna",
+  "service": "service:databricks/mosaic-ai/foundation-model-apis",
+  "target": "model:openai/gpt-6-luna",
+  "seller": "org:databricks/databricks",
+  "billingEntity": "org:databricks/databricks",
+  "callIds": [
+    "databricks-gpt-6-luna"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:databricks/proprietary-pricing",
+      "sources": [
+        "source:databricks/proprietary-pricing",
+        "source:databricks/open-weights-pricing",
+        "source:databricks/mcsa"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.1",
+        "output": "0.5",
+        "cache_read": "0.01",
+        "cache_write": "0.125"
+      },
+      "notes": "Converted from Databricks published DBU list rates (Short (<=272K): 1.429/7.143/0.143/1.786 DBU; Long (>272K): 2.857/10.714/0.286/3.571 DBU per 1M; Priority Pay Per Token is 2x) at the official $0.07/DBU baseline (AWS us-east-1, Azure East US, GCP us-central1; tax-exclusive per MCSA Section 5).",
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "short_context": {
+              "lte": 272000,
+              "charges": {
+                "input": "0.1",
+                "output": "0.5",
+                "cache_read": "0.01",
+                "cache_write": "0.125"
+              }
+            },
+            "long_context": {
+              "gt": 272000,
+              "charges": {
+                "input": "0.2",
+                "output": "0.75",
+                "cache_read": "0.02",
+                "cache_write": "0.25"
+              }
+            }
+          },
+          "source": "source:databricks/proprietary-pricing",
+          "note": "Whole-request long-context tier above 272,000 input tokens."
+        },
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "charges": {
+            "input": "0.2",
+            "output": "1",
+            "cache_read": "0.02",
+            "cache_write": "0.25"
+          },
+          "source": "source:databricks/proprietary-pricing",
+          "note": "Priority Pay Per Token (2x): Short 2.857/14.286/0.286/3.571 DBU; Long 5.714/21.429/0.571/7.143 DBU per 1M."
+        },
+        "priority_long_context": {
+          "kind": "service_tier",
+          "tier": "priority_long_context",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "charges": {
+            "input": "0.4",
+            "output": "1.5",
+            "cache_read": "0.04",
+            "cache_write": "0.5"
+          },
+          "source": "source:databricks/proprietary-pricing",
+          "note": "Priority Pay Per Token long-context band (> 272,000 input tokens)."
+        },
+        "regional_residency": {
+          "kind": "region_adjustment",
+          "region": "regional_residency",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "multiplier": "1.1",
+          "source": "source:databricks/proprietary-pricing",
+          "note": "Official footnote (⌖): Enabling US or EU regional data residency adds a 10% (1.1x) DBU uplift across token charges."
+        }
+      }
+    }
+  }
+}

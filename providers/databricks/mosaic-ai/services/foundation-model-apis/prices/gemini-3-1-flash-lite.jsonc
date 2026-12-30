@@ -1,0 +1,108 @@
+{
+  "offer": "databricks-gemini-3-1-flash-lite",
+  "service": "service:databricks/mosaic-ai/foundation-model-apis",
+  "target": "model:google/gemini-3.1-flash-lite",
+  "seller": "org:databricks/databricks",
+  "billingEntity": "org:databricks/databricks",
+  "callIds": [
+    "databricks-gemini-3-1-flash-lite"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:databricks/proprietary-pricing",
+      "sources": [
+        "source:databricks/proprietary-pricing",
+        "source:databricks/open-weights-pricing",
+        "source:databricks/mcsa"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.3125",
+        "image_input": "0.3125",
+        "audio_input": "0.625",
+        "output": "1.875",
+        "cache_read": "0.03125",
+        "image_cache_read": "0.03125",
+        "audio_cache_read": "0.0625"
+      },
+      "notes": "Converted from Databricks published DBU list rates (Text/Image 4.464 DBU input / 26.786 DBU output / 0.446 DBU cache read; Audio 8.929 DBU input / 0.893 DBU cache read per 1M tokens) at the official $0.07/DBU baseline (AWS us-east-1, Azure East US, GCP us-central1; tax-exclusive per MCSA Section 5).",
+      "rules": {
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "image_input",
+            "audio_input",
+            "output",
+            "cache_read",
+            "image_cache_read",
+            "audio_cache_read"
+          ],
+          "charges": {
+            "input": "0.5625",
+            "image_input": "0.5625",
+            "audio_input": "1.125",
+            "output": "3.375",
+            "cache_read": "0.05625",
+            "image_cache_read": "0.05625",
+            "audio_cache_read": "0.1125"
+          },
+          "source": "source:databricks/proprietary-pricing",
+          "note": "Priority Pay Per Token (1.8x): Text/Image 8.036/48.214/0.804 DBU; Audio 16.071/1.607 DBU per 1M tokens."
+        },
+        "launch_promotion": {
+          "kind": "promotion",
+          "name": "Databricks 20% Promotional Discount",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "image_input",
+            "audio_input",
+            "output",
+            "cache_read",
+            "image_cache_read",
+            "audio_cache_read"
+          ],
+          "multiplier": "0.8",
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "effectiveUntil": "2027-01-31",
+            "checkedAt": "2026-12-30"
+          },
+          "source": "source:databricks/proprietary-pricing",
+          "note": "Official footnote (*): Published DBU list rates exclude the 20% promotional discount valid through 2027-01-31."
+        },
+        "regional_residency": {
+          "kind": "region_adjustment",
+          "region": "regional_residency",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "image_input",
+            "audio_input",
+            "output",
+            "cache_read",
+            "image_cache_read",
+            "audio_cache_read"
+          ],
+          "multiplier": "1.1",
+          "source": "source:databricks/proprietary-pricing",
+          "note": "Official footnote (⌖): Enabling US or EU regional data residency adds a 10% (1.1x) DBU uplift across token charges."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "offer": "databricks-gpt-5-4",
+  "service": "service:databricks/mosaic-ai/foundation-model-apis",
+  "target": "model:openai/gpt-5.4",
+  "seller": "org:databricks/databricks",
+  "billingEntity": "org:databricks/databricks",
+  "callIds": [
+    "databricks-gpt-5-4"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:databricks/proprietary-pricing",
+      "sources": [
+        "source:databricks/proprietary-pricing",
+        "source:databricks/open-weights-pricing",
+        "source:databricks/mcsa"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2.5",
+        "output": "15",
+        "cache_read": "0.25"
+      },
+      "notes": "Converted from Databricks published DBU list rates (Short (<=272K): 35.714/214.286/3.571 DBU; Long (>272K): 71.429/321.429/7.143 DBU per 1M; Priority Pay Per Token: 71.429/428.571/7.143 DBU) at the official $0.07/DBU baseline (AWS us-east-1, Azure East US, GCP us-central1; tax-exclusive per MCSA Section 5).",
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "short_context": {
+              "lte": 272000,
+              "charges": {
+                "input": "2.5",
+                "output": "15",
+                "cache_read": "0.25"
+              }
+            },
+            "long_context": {
+              "gt": 272000,
+              "charges": {
+                "input": "5",
+                "output": "22.5",
+                "cache_read": "0.5"
+              }
+            }
+          },
+          "source": "source:databricks/proprietary-pricing",
+          "note": "Whole-request long-context tier above 272,000 input tokens."
+        },
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "charges": {
+            "input": "5",
+            "output": "30",
+            "cache_read": "0.5"
+          },
+          "source": "source:databricks/proprietary-pricing",
+          "note": "Priority Pay Per Token: 71.429 DBU input / 428.571 DBU output / 7.143 DBU cache read per 1M tokens."
+        },
+        "regional_residency": {
+          "kind": "region_adjustment",
+          "region": "regional_residency",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "multiplier": "1.1",
+          "source": "source:databricks/proprietary-pricing",
+          "note": "Official footnote (⌖): Enabling US or EU regional data residency adds a 10% (1.1x) DBU uplift across token charges."
+        }
+      }
+    }
+  }
+}

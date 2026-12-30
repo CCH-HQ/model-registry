@@ -1,0 +1,36 @@
+{
+  "name": "Databricks Foundation Model APIs",
+  "provider": "provider:databricks/mosaic-ai",
+  "seller": "org:databricks/databricks",
+  "operator": "org:databricks/databricks",
+  "billingEntity": "org:databricks/databricks",
+  "accessRegion": "global",
+  "processingScope": "multi_region",
+  "channel": {
+    "origin": "external",
+    "sale": "direct",
+    "operation": "mixed",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-compatible"
+  ],
+  "endpoints": [
+    {
+      "url": "https://{workspace-domain}/serving-endpoints",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "multi_region",
+      "notes": "Workspace-scoped OpenAI-compatible serving base URL (/serving-endpoints/chat/completions, /serving-endpoints/embeddings, and /serving-endpoints/{endpoint-name}/invocations) authenticated with Databricks personal access tokens or OAuth service principals; supports optional US/EU regional data residency (+10% DBU uplift on eligible models)."
+    }
+  ],
+  "sources": [
+    "source:databricks/fmapi-overview",
+    "source:databricks/supported-models",
+    "source:databricks/open-weights-pricing",
+    "source:databricks/proprietary-pricing",
+    "source:databricks/mcsa"
+  ],
+  "notes": "Pay-per-token Foundation Model APIs span self-hosted open-weights models and authorized partner proprietary models (Anthropic, OpenAI, Google, xAI). Public list rates are published in DBU per 1M tokens at a $0.07/DBU baseline in AWS US East (us-east-1), Azure East US, and GCP US Central (us-central1) (tax-exclusive per Databricks MCSA Section 5); regional cloud DBU multipliers vary by region."
+}

@@ -1,0 +1,157 @@
+{
+  "changeId": "chg-databricks-tariff-gemini-3-flash-init",
+  "subject": "service:databricks/mosaic-ai/foundation-model-apis#prices/gemini-3-flash",
+  "subjectPath": "providers/databricks/mosaic-ai/services/foundation-model-apis/prices/gemini-3-flash.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:35:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified databricks tariff record for databricks-gemini-3-flash.",
+  "sources": [
+    "source:databricks/proprietary-pricing",
+    "source:databricks/open-weights-pricing",
+    "source:databricks/mcsa"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:databricks/databricks"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "databricks-gemini-3-flash"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "databricks-gemini-3-flash"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:databricks/proprietary-pricing",
+          "sources": [
+            "source:databricks/proprietary-pricing",
+            "source:databricks/open-weights-pricing",
+            "source:databricks/mcsa"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.625",
+            "image_input": "0.625",
+            "audio_input": "1.25",
+            "output": "3.75",
+            "cache_read": "0.0625",
+            "image_cache_read": "0.0625",
+            "audio_cache_read": "0.125"
+          },
+          "notes": "Converted from Databricks published DBU list rates (Text/Image 8.929 DBU input / 53.571 DBU output / 0.893 DBU cache read; Audio 17.857 DBU input / 1.786 DBU cache read per 1M tokens) at the official $0.07/DBU baseline (AWS us-east-1, Azure East US, GCP us-central1; tax-exclusive per MCSA Section 5).",
+          "rules": {
+            "priority": {
+              "kind": "service_tier",
+              "tier": "priority",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "image_input",
+                "audio_input",
+                "output",
+                "cache_read",
+                "image_cache_read",
+                "audio_cache_read"
+              ],
+              "charges": {
+                "input": "1.125",
+                "image_input": "1.125",
+                "audio_input": "2.25",
+                "output": "6.75",
+                "cache_read": "0.1125",
+                "image_cache_read": "0.1125",
+                "audio_cache_read": "0.225"
+              },
+              "source": "source:databricks/proprietary-pricing",
+              "note": "Priority Pay Per Token (1.8x): Text/Image 16.071/96.429/1.607 DBU; Audio 32.143/3.214 DBU per 1M tokens."
+            },
+            "launch_promotion": {
+              "kind": "promotion",
+              "name": "Databricks 20% Promotional Discount",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "image_input",
+                "audio_input",
+                "output",
+                "cache_read",
+                "image_cache_read",
+                "audio_cache_read"
+              ],
+              "multiplier": "0.8",
+              "term": {
+                "kind": "observed_snapshot",
+                "observedOn": "2026-12-30",
+                "effectiveUntil": "2027-01-31",
+                "checkedAt": "2026-12-30"
+              },
+              "source": "source:databricks/proprietary-pricing",
+              "note": "Official footnote (*): Published DBU list rates exclude the 20% promotional discount valid through 2027-01-31."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:databricks/databricks"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:databricks/mosaic-ai/foundation-model-apis"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:google/gemini-3-flash"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

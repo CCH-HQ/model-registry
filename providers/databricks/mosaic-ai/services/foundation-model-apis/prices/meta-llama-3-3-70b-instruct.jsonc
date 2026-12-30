@@ -1,0 +1,52 @@
+{
+  "offer": "databricks-meta-llama-3-3-70b-instruct",
+  "service": "service:databricks/mosaic-ai/foundation-model-apis",
+  "target": "model:meta/llama-3-3-70b-instruct",
+  "seller": "org:databricks/databricks",
+  "billingEntity": "org:databricks/databricks",
+  "callIds": [
+    "databricks-meta-llama-3-3-70b-instruct"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:databricks/open-weights-pricing",
+      "sources": [
+        "source:databricks/open-weights-pricing",
+        "source:databricks/mcsa"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.5",
+        "output": "1.5"
+      },
+      "notes": "Converted from Databricks published DBU list rates (7.143 DBU input / 21.429 DBU output per 1M tokens) at the official $0.07/DBU baseline (AWS us-east-1, Azure East US, GCP us-central1; tax-exclusive per MCSA Section 5).",
+      "rules": {
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "charges": {
+            "input": "0.875",
+            "output": "2.625"
+          },
+          "source": "source:databricks/open-weights-pricing",
+          "note": "Priority Pay Per Token: 12.500 DBU input / 37.500 DBU output per 1M tokens."
+        }
+      }
+    }
+  }
+}
