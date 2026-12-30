@@ -1,0 +1,42 @@
+{
+  "name": "Gemini API File Search (Managed RAG)",
+  "owner": "provider:google/gemini-api",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Google Gemini API 托管文件检索（File Search）提供端到端文档切分、向量化入库与语义检索流水线，支持将私有文档库直接接入 Gemini 生成请求并自动返回带出处的依据片段。托管索引存储与查询期嵌入本身不另收存储月租，开发者仅在首次构建文档索引时按索引令牌数支付 Gemini Embedding 嵌入费用，并在生成调用时按常规输入令牌费率结算召回的文档上下文。",
+    "en": "Google Gemini API File Search provides a fully managed RAG pipeline handling document chunking, vector indexing, and grounded semantic retrieval with inline citations directly inside Gemini requests. Managed index storage and query-time embedding incur no recurring storage rental fee; developers pay solely for initial document indexing tokens using Gemini Embedding rates, while retrieved document passages entering generation prompts bill as regular model input tokens."
+  },
+  "meter": "Indexing embedding tokens (storage and query-time embeddings free; retrieved context billed as regular model input tokens)",
+  "invocationModes": [
+    "builtin_tool"
+  ],
+  "applicableServices": [
+    "service:google/gemini-api/generativelanguage"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:google/gemini-api-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "indexing_embedding": {
+          "price": "0.15",
+          "status": "priced",
+          "unit": "per_M_tokens",
+          "meter": "indexing_tokens",
+          "source": "source:google/gemini-api-pricing",
+          "note": "Initial File Search corpus indexing billed at $0.15 USD per 1M tokens (Gemini Embedding rate); managed index storage and query embeddings are free, and retrieved document tokens bill as standard model input tokens."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:google/gemini-api-pricing",
+    "source:google/gemini-api-file-search"
+  ]
+}

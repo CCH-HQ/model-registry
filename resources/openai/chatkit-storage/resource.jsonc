@@ -1,0 +1,48 @@
+{
+  "name": "OpenAI ChatKit File & Image Storage",
+  "owner": "provider:openai/openai-api",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "OpenAI ChatKit 文件与图像托管存储资源用于持久化保存嵌入式对话组件上传的文档、截图与会话附件，支持在多轮托管对话流中直接引用并向模型提供上下文材料。每个账户每月包含基础免费存储额度，超出配额部分按每 GB 每天的存储用量独立计费，与向量存储和常规模型令牌用量分开核算，方便团队快速搭建带附件管理能力的对话式前端应用。",
+    "en": "OpenAI ChatKit File and Image Storage provides managed persistence for user-uploaded documents, screenshots, and conversation attachments inside embedded ChatKit interfaces so multi-turn agent sessions can reliably retrieve media context. Accounts receive a monthly free storage allowance of 1 GB before metered per-GB-day storage charges apply separately from model tokens and vector stores, simplifying turnkey conversational UI deployments with durable file handling."
+  },
+  "meter": "GB-days of hosted ChatKit file and image uploads (1 GB free per account per month)",
+  "invocationModes": [
+    "managed_platform_storage"
+  ],
+  "applicableServices": [
+    "service:openai/openai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:openai/platform-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_gb_day",
+      "pricingStatus": "public",
+      "charges": {
+        "storage": {
+          "price": "0.10",
+          "status": "priced",
+          "unit": "per_gb_day",
+          "meter": "gb_days",
+          "freeAllowance": {
+            "quantity": 1,
+            "unit": "gb",
+            "resetPeriod": "monthly",
+            "scope": "account"
+          },
+          "source": "source:openai/platform-pricing",
+          "note": "First 1 GB of ChatKit file and image uploads per account per month is free; excess storage is billed at $0.10 USD per GB-day."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:openai/platform-pricing",
+    "source:openai/docs-chatkit"
+  ]
+}

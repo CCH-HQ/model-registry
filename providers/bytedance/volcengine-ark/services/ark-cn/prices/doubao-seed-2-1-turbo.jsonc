@@ -1,0 +1,82 @@
+{
+  "offer": "doubao-seed-2-1-turbo",
+  "service": "service:bytedance/volcengine-ark/ark-cn",
+  "target": "model:bytedance/dola-seed-2-1-turbo",
+  "seller": "org:bytedance/seed",
+  "billingEntity": "org:bytedance/seed",
+  "callIds": [
+    "doubao-seed-2-1-turbo",
+    "doubao-seed-2-1-turbo-260628"
+  ],
+  "accessRegion": "cn-beijing",
+  "processingScope": "cn-mainland",
+  "market": "CN",
+  "taxBehavior": "tax_inclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:bytedance/ark-pricing",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "3.00",
+        "cache_read": "0.60",
+        "output": "15.00"
+      },
+      "rules": {
+        "priority_tier": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "6.00",
+            "cache_read": "1.20",
+            "output": "30.00"
+          },
+          "source": "source:bytedance/ark-pricing",
+          "note": "Volcengine Ark Priority tier (CNY 6.00 input / 1.20 cache read / 30.00 output per 1M tokens for [0, 256k] input)."
+        },
+        "batch_api": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "1.50",
+            "cache_read": "0.60",
+            "output": "7.50"
+          },
+          "source": "source:bytedance/ark-pricing",
+          "note": "Volcengine Ark Batch inference tier (CNY 1.50 input / 0.60 cache read / 7.50 output per 1M tokens)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "priority_tier",
+            "batch_api"
+          ],
+          "note": "Priority and Batch service tiers are mutually exclusive."
+        }
+      ],
+      "notes": "Volcengine Ark CN [0, 256k] schedule for doubao-seed-2-1-turbo (doubao-seed-2-1-turbo-260628): Standard CNY 3.00 input / 0.60 cached input / 15.00 output per 1M tokens; explicit context cache storage billed separately at CNY 0.017 per 1M tokens per hour."
+    }
+  }
+}

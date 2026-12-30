@@ -1,0 +1,42 @@
+{
+  "name": "Claude Managed Agents Active Session Runtime",
+  "owner": "provider:anthropic/anthropic",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Claude Managed Agents 托管智能体活跃会话运行时由 Anthropic 全托管运行长周期智能体循环、隔离容器执行环境与状态持久化，支持跨轮次任务编排、工具调用及断点恢复。运行时费用仅在会话处于运行状态期间按活跃会话小时累计计费，处于空闲或等待外部事件挂起期间不产生运行时费用，并在托管智能体会话内替代原有的独立代码执行容器小时计费，模型令牌与联网搜索仍按各自标价核算。",
+    "en": "Claude Managed Agents Active Session Runtime provides Anthropic-hosted orchestration, sandboxed execution environments, and durable session state for long-running autonomous agent workflows. Runtime metering accrues strictly while a managed session is in the running state (billed per active session-hour with zero idle charges) and supersedes standalone code-execution container-hour charges inside managed sessions, while underlying model tokens and web search queries continue to bill at standard rates."
+  },
+  "meter": "active_session_hours (accrued only while session status is running; idle time is not billed)",
+  "invocationModes": [
+    "managed_agent_session"
+  ],
+  "applicableServices": [
+    "service:anthropic/anthropic/messages-api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:anthropic/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "active_session_runtime": {
+          "price": "0.08",
+          "status": "priced",
+          "unit": "per_hour",
+          "meter": "active_session_hours",
+          "source": "source:anthropic/pricing",
+          "note": "Billed at $0.08 USD per active session-hour (1,000 session-hours = $80 USD) only while session status is running; replaces separate code-execution container-hour billing inside Managed Agents sessions."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:anthropic/pricing",
+    "source:anthropic/managed-agents-overview"
+  ]
+}

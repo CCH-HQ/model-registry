@@ -1,0 +1,41 @@
+{
+  "name": "Claude API Web Fetch Server Tool",
+  "owner": "provider:anthropic/anthropic",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Claude API 网页抓取（Web Fetch）服务端内置工具允许模型按需直接获取指定 URL 的完整网页正文与 PDF 文档内容，用于深度资料核验、合同审阅与研究综述，无需开发者自建爬虫基础设施。该工具不收取额外按次调用费用，抓取返回并进入上下文的网页内容仅按所选 Claude 模型的标准输入与输出令牌费率计费；搭配动态过滤版本使用时还可联动托管代码执行环境筛选关键片段。",
+    "en": "The Claude API Web Fetch server tool retrieves full web page text and PDF document content from explicitly provided URLs on Anthropic's servers, eliminating custom scraper infrastructure for citation verification, policy review, and deep research workflows. Anthropic charges no separate per-fetch tool fee; retrieved page content entering the model context is billed strictly at standard input and output token rates for the active Claude model, and dynamic-filtering variants bundle sandboxed filtering."
+  },
+  "meter": "No separate per-fetch fee; fetched web and PDF content is billed as standard model input tokens",
+  "invocationModes": [
+    "server_tool"
+  ],
+  "applicableServices": [
+    "service:anthropic/anthropic/messages-api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:anthropic/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "web_fetch": {
+          "price": "0",
+          "status": "free",
+          "unit": "per_request",
+          "source": "source:anthropic/pricing",
+          "note": "No additional per-fetch tool charge; fetched page and document tokens are billed at standard Claude model token rates."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:anthropic/pricing",
+    "source:anthropic/web-fetch-tool"
+  ]
+}

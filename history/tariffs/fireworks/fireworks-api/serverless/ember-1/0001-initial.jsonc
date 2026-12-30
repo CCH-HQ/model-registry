@@ -1,0 +1,157 @@
+{
+  "changeId": "chg:2026-12-30:author-2:tariffs:fireworks:fireworks-api:serverless:ember-1:0001",
+  "subject": "service:fireworks/fireworks-api/serverless#prices/ember-1",
+  "subjectPath": "providers/fireworks/fireworks-api/services/serverless/prices/ember-1.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial tariff record for fireworks-ember-1 on service:fireworks/fireworks-api/serverless verified from official pricing page.",
+  "sources": [
+    "source:fireworks/docs-serverless-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "fireworks-ember-1"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:fireworks/fireworks-api/serverless"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:fireworks/ember-1"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:fireworks/fireworks"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:fireworks/fireworks"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "accounts/fireworks/models/ember-1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/market",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:fireworks/docs-serverless-pricing",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "3.00",
+            "cache_read": "0.30",
+            "output": "15.00"
+          },
+          "rules": {
+            "priority_tier": {
+              "kind": "service_tier",
+              "tier": "priority",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "charges": {
+                "input": "3.75",
+                "cache_read": "0.375",
+                "output": "18.75"
+              },
+              "source": "source:fireworks/docs-serverless-pricing",
+              "note": "Serverless Priority tier published on Fireworks pricing page ($3.75 input / $0.375 cached input / $18.75 output per 1M tokens)."
+            },
+            "spot_tier": {
+              "kind": "service_tier",
+              "tier": "spot",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "charges": {
+                "input": "1.50",
+                "cache_read": "0.15",
+                "output": "7.50"
+              },
+              "source": "source:fireworks/docs-serverless-pricing",
+              "note": "Serverless Spot tier published on Fireworks pricing page ($1.50 input / $0.15 cached input / $7.50 output per 1M tokens)."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "priority_tier",
+                "spot_tier"
+              ],
+              "note": "Priority and Spot serverless tiers are mutually exclusive."
+            }
+          ],
+          "notes": "Standard Serverless tier: $3.00 input / $0.30 cached input / $15.00 output per 1M tokens."
+        }
+      }
+    }
+  ]
+}

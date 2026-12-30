@@ -1,0 +1,77 @@
+{
+  "offer": "gpt-4o",
+  "service": "service:openai/openai-api/api",
+  "target": "model:openai/gpt-4o",
+  "seller": "org:openai/openai",
+  "billingEntity": "org:openai/openai",
+  "callIds": [
+    "gpt-4o",
+    "gpt-4o-2024-08-06",
+    "gpt-4o-2024-11-20"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:openai/platform-pricing",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2.50",
+        "cache_read": "1.25",
+        "output": "10.00"
+      },
+      "rules": {
+        "fast_mode": {
+          "kind": "service_tier",
+          "tier": "fast",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "4.25",
+            "cache_read": "2.125",
+            "output": "17.00"
+          },
+          "source": "source:openai/platform-pricing",
+          "note": "Priority/Fast processing tier published on OpenAI pricing ($4.25 input / $2.125 cached input / $17.00 output per 1M tokens)."
+        },
+        "batch_api": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "multiplier": "0.5",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "OpenAI Batch API 50% discount on input and output tokens ($1.25 input / $5.00 output per 1M tokens)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "fast_mode",
+            "batch_api"
+          ],
+          "note": "Fast priority and Batch API tiers are mutually exclusive."
+        }
+      ],
+      "notes": "Standard API pricing for gpt-4o (gpt-4o-2024-08-06 and gpt-4o-2024-11-20): $2.50 input / $1.25 cached input / $10.00 output per 1M tokens."
+    }
+  }
+}

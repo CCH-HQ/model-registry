@@ -1,0 +1,39 @@
+{
+  "name": "OpenAI Hosted Shell Containers",
+  "owner": "provider:openai/openai-api",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "OpenAI Responses API 托管 Shell 容器运行时为智能体提供按内存规格分级（1 GB、4 GB、16 GB 与 64 GB）的 Linux 隔离命令行沙箱，用于软件包安装、编译构建、自动化测试与多步骤文件操作。计费按每 20 分钟活跃容器会话分段核算，单次容器启动设 5 分钟最低计费时长，超出 20 分钟则按下一个会话周期递进，适合需要完整 Shell 环境而非单一 Python 沙箱的工程智能体任务。",
+    "en": "OpenAI Hosted Shell Containers provide managed, memory-tiered Linux shell sandboxes (1 GB, 4 GB, 16 GB, and 64 GB RAM) inside the Responses API for package installation, repository builds, test execution, and persistent multi-step shell workflows. Usage is billed per 20-minute active container session according to selected RAM tier with a five-minute minimum session charge, scaling cleanly beyond Python-only Code Interpreter workspaces for full software engineering and systems automation agents."
+  },
+  "meter": "20-minute container session per memory tier (1 GB / 4 GB / 16 GB / 64 GB, 5-minute minimum)",
+  "invocationModes": [
+    "responses_builtin_tool"
+  ],
+  "applicableServices": [
+    "service:openai/openai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:openai/platform-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_session",
+      "pricingStatus": "public",
+      "charges": {
+        "shell_container_1gb": "0.03",
+        "shell_container_4gb": "0.12",
+        "shell_container_16gb": "0.48",
+        "shell_container_64gb": "1.92"
+      },
+      "notes": "Billed per 20-minute hosted shell session (5-minute minimum) by memory tier: 1 GB $0.03, 4 GB $0.12, 16 GB $0.48, and 64 GB $1.92 USD."
+    }
+  },
+  "sources": [
+    "source:openai/platform-pricing",
+    "source:openai/docs-tools-shell"
+  ]
+}
