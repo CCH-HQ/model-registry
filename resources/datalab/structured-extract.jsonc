@@ -1,0 +1,57 @@
+{
+  "name": "Datalab Structured Extract",
+  "owner": "org:datalab/datalab",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Datalab 云端结构化信息抽取处理器，依据用户自定义 JSON Schema 从复杂文档中提取带来源引用与置信度标识的结构化字段，支持 Fast、Balanced 与 Accurate 三档抽取模式。",
+    "en": "Datalab's managed structured document extraction processor returning schema-aligned JSON fields with citations and confidence metadata across Fast, Balanced, and Accurate modes."
+  },
+  "meter": "1000_pages",
+  "invocationModes": [
+    "rest_api",
+    "batch",
+    "mcp"
+  ],
+  "applicableModels": [
+    "model:datalab/lumen-extract-flash",
+    "model:datalab/chandra-2-6"
+  ],
+  "applicableServices": [
+    "service:datalab/api/v1"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:datalab/pricing",
+      "sources": [
+        "source:datalab/docs-billing"
+      ],
+      "unit": "per_k_pages",
+      "pricingStatus": "public",
+      "charges": {
+        "extract_fast": {
+          "price": "2",
+          "unit": "per_k_pages",
+          "meter": "1000_pages",
+          "note": "Fast extraction mode (Lumen Extract Flash): $2.00 per 1,000 pages."
+        },
+        "extract_balanced": {
+          "price": "7.5",
+          "unit": "per_k_pages",
+          "meter": "1000_pages",
+          "note": "Balanced agentic extraction (US flat all-in): $7.50 per 1,000 pages."
+        },
+        "extract_accurate": {
+          "price": "15",
+          "unit": "per_k_pages",
+          "meter": "1000_pages",
+          "note": "Accurate agentic extraction (US flat all-in): $15.00 per 1,000 pages."
+        }
+      },
+      "notes": "US balanced and accurate modes use flat all-in per-page pricing including parsing; EU residency uses legacy compute-based fallback."
+    }
+  },
+  "sources": [
+    "source:datalab/pricing",
+    "source:datalab/docs-billing"
+  ]
+}

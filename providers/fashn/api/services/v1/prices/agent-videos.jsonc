@@ -1,0 +1,90 @@
+{
+  "offer": "agent-videos",
+  "service": "service:fashn/api/v1",
+  "target": "model:fashn/agent-videos",
+  "seller": "org:fashn/fashn",
+  "billingEntity": "org:fashn/fashn",
+  "callIds": [
+    "/v1/agent/videos"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fashn/docs-agent-videos",
+      "sources": [
+        "source:fashn/api-pricing"
+      ],
+      "unit": "per_second",
+      "coverage": "complete",
+      "pricingStatus": "public",
+      "charges": {
+        "video_second": {
+          "price": "0.075",
+          "unit": "per_second",
+          "meter": "generated_video_second",
+          "requestScope": "successful_only",
+          "note": "480p with sound included: 1 credit/s ($0.075/s; 5s=5 cr, 10s=10 cr, 15s=15 cr). Max 8 videos per run."
+        }
+      },
+      "rules": {
+        "resolution_720p": {
+          "kind": "surcharge",
+          "name": "720p output resolution (2 credits/s)",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_second"
+          ],
+          "charges": {
+            "video_second": "0.15"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "resolution",
+            "op": "eq",
+            "value": "720p"
+          },
+          "source": "source:fashn/docs-agent-videos",
+          "note": "2 credits/s at $0.075/credit = $0.15/s."
+        },
+        "resolution_1080p": {
+          "kind": "surcharge",
+          "name": "1080p output resolution (4 credits/s)",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_second"
+          ],
+          "charges": {
+            "video_second": "0.3"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "resolution",
+            "op": "eq",
+            "value": "1080p"
+          },
+          "source": "source:fashn/docs-agent-videos",
+          "note": "4 credits/s at $0.075/credit = $0.30/s."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "resolution_720p",
+            "resolution_1080p"
+          ],
+          "charges": [
+            "video_second"
+          ],
+          "source": "source:fashn/docs-agent-videos",
+          "note": "A request selects one video resolution (480p base, 720p, or 1080p)."
+        }
+      ]
+    }
+  }
+}

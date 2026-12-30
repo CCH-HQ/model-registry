@@ -1,0 +1,163 @@
+{
+  "changeId": "chg-2026-12-30-tariff-fashn-image-to-video-initial",
+  "subject": "service:fashn/api/v1#prices/image-to-video",
+  "subjectPath": "providers/fashn/api/services/v1/prices/image-to-video.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:20:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified first-party tariff for image-to-video (Round 16 EXT-L1a).",
+  "sources": [
+    "source:fashn/docs-image-to-video",
+    "source:fashn/api-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:fashn/fashn"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "image-to-video"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "image-to-video"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:fashn/docs-image-to-video",
+          "sources": [
+            "source:fashn/api-pricing"
+          ],
+          "unit": "per_second",
+          "coverage": "complete",
+          "pricingStatus": "public",
+          "charges": {
+            "video_second": {
+              "price": "0.015",
+              "unit": "per_second",
+              "meter": "output_video_second",
+              "requestScope": "successful_only",
+              "note": "480p: 1 credit per 5s (2 credits per 10s) at $0.075/credit = $0.015/s."
+            }
+          },
+          "rules": {
+            "resolution_720p": {
+              "kind": "surcharge",
+              "name": "720p output resolution (3 credits/5s, 6 credits/10s)",
+              "effect": "absolute_replace",
+              "affects": [
+                "video_second"
+              ],
+              "charges": {
+                "video_second": "0.045"
+              },
+              "when": {
+                "kind": "body_matches",
+                "field": "resolution",
+                "op": "eq",
+                "value": "720p"
+              },
+              "source": "source:fashn/docs-image-to-video",
+              "note": "720p: 3 credits per 5s = $0.225/5s = $0.045/s."
+            },
+            "resolution_1080p": {
+              "kind": "surcharge",
+              "name": "1080p output resolution (6 credits/5s, 12 credits/10s)",
+              "effect": "absolute_replace",
+              "affects": [
+                "video_second"
+              ],
+              "charges": {
+                "video_second": "0.09"
+              },
+              "when": {
+                "kind": "body_matches",
+                "field": "resolution",
+                "op": "eq",
+                "value": "1080p"
+              },
+              "source": "source:fashn/docs-image-to-video",
+              "note": "1080p: 6 credits per 5s = $0.45/5s = $0.09/s."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "resolution_720p",
+                "resolution_1080p"
+              ],
+              "charges": [
+                "video_second"
+              ],
+              "source": "source:fashn/docs-image-to-video",
+              "note": "A video generation request selects one output resolution (480p base, 720p, or 1080p)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:fashn/fashn"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:fashn/api/v1"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:fashn/image-to-video"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_second"
+    }
+  ]
+}

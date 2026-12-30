@@ -1,0 +1,87 @@
+{
+  "name": "Datalab Document Convert",
+  "owner": "org:datalab/datalab",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Datalab 云端文档转换处理器，支持将 PDF、Office 文档与扫描图像转换为保留版面、表格与公式结构的 Markdown、HTML 或 JSON 输出，提供 Lite、Fast、Balanced 与 Accurate 四档模式。",
+    "en": "Datalab's managed cloud document conversion processor transforming PDFs, Office files, and scanned images into layout-preserving Markdown, HTML, or JSON across Lite, Fast, Balanced, and Accurate modes."
+  },
+  "meter": "1000_pages",
+  "invocationModes": [
+    "rest_api",
+    "batch",
+    "mcp"
+  ],
+  "applicableModels": [
+    "model:datalab/chandra-2-6",
+    "model:datalab/lumen-parse-flash"
+  ],
+  "applicableServices": [
+    "service:datalab/api/v1"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:datalab/pricing",
+      "sources": [
+        "source:datalab/docs-billing"
+      ],
+      "unit": "per_k_pages",
+      "pricingStatus": "public",
+      "charges": {
+        "convert_lite": {
+          "price": "0.5",
+          "unit": "per_k_pages",
+          "meter": "1000_pages",
+          "note": "Lite mode: $0.50 per 1,000 pages."
+        },
+        "convert_fast": {
+          "price": "1.33",
+          "unit": "per_k_pages",
+          "meter": "1000_pages",
+          "note": "Fast mode (Lumen Parse Flash): $1.33 per 1,000 pages."
+        },
+        "convert_balanced": {
+          "price": "4",
+          "unit": "per_k_pages",
+          "meter": "1000_pages",
+          "note": "Balanced mode (default, Chandra 2.6): $4.00 per 1,000 pages."
+        },
+        "convert_accurate": {
+          "price": "10",
+          "unit": "per_k_pages",
+          "meter": "1000_pages",
+          "note": "Accurate mode (Chandra 2.6): $10.00 per 1,000 pages."
+        },
+        "addon_word_bboxes": {
+          "price": "2",
+          "unit": "per_k_pages",
+          "meter": "1000_pages",
+          "note": "Word bounding-box add-on: +$2.00 per 1,000 pages."
+        },
+        "addon_chart": {
+          "price": "3",
+          "unit": "per_k_pages",
+          "meter": "1000_pages",
+          "note": "Chart understanding add-on: +$3.00 per 1,000 pages."
+        },
+        "addon_infographic": {
+          "price": "4",
+          "unit": "per_k_pages",
+          "meter": "1000_pages",
+          "note": "Infographic understanding add-on: +$4.00 per 1,000 pages."
+        },
+        "addon_track_changes": {
+          "price": "6",
+          "unit": "per_k_pages",
+          "meter": "1000_pages",
+          "note": "DOCX track-changes add-on: +$6.00 per 1,000 pages."
+        }
+      },
+      "notes": "EU data residency adds +25%; optional non-EU data-sharing discount -25%; startup discount -33% (mutually exclusive)."
+    }
+  },
+  "sources": [
+    "source:datalab/pricing",
+    "source:datalab/docs-billing"
+  ]
+}

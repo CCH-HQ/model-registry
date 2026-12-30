@@ -1,0 +1,93 @@
+{
+  "offer": "agent-images",
+  "service": "service:fashn/api/v1",
+  "target": "model:fashn/agent-images",
+  "seller": "org:fashn/fashn",
+  "billingEntity": "org:fashn/fashn",
+  "callIds": [
+    "/v1/agent/images"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_image",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fashn/docs-agent-images",
+      "sources": [
+        "source:fashn/api-pricing"
+      ],
+      "unit": "per_image",
+      "coverage": "complete",
+      "pricingStatus": "public",
+      "charges": {
+        "image": {
+          "price": "0.075",
+          "unit": "per_image",
+          "meter": "generated_image",
+          "requestScope": "successful_only",
+          "note": "1K image: 1 credit ($0.075). Up to 8 operations (max 24 credits) per run; upscale or background removal = 1 credit."
+        }
+      },
+      "rules": {
+        "resolution_2k": {
+          "kind": "surcharge",
+          "name": "2K output resolution (2 credits/image)",
+          "effect": "absolute_replace",
+          "affects": [
+            "image"
+          ],
+          "charges": {
+            "image": "0.15"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "resolution",
+            "op": "eq",
+            "value": "2k"
+          },
+          "source": "source:fashn/docs-agent-images",
+          "note": "2 credits at $0.075/credit = $0.15 per generated image."
+        },
+        "resolution_3k_4k": {
+          "kind": "surcharge",
+          "name": "3K or 4K output resolution (3 credits/image)",
+          "effect": "absolute_replace",
+          "affects": [
+            "image"
+          ],
+          "charges": {
+            "image": "0.225"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "resolution",
+            "op": "in",
+            "values": [
+              "3k",
+              "4k"
+            ]
+          },
+          "source": "source:fashn/docs-agent-images",
+          "note": "3 credits at $0.075/credit = $0.225 per generated image."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "resolution_2k",
+            "resolution_3k_4k"
+          ],
+          "charges": [
+            "image"
+          ],
+          "source": "source:fashn/docs-agent-images",
+          "note": "A request selects a single output resolution (1k base, 2k, or 3k/4k)."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "changeId": "chg-2026-12-30-tariff-fashn-model-swap-initial",
+  "subject": "service:fashn/api/v1#prices/model-swap",
+  "subjectPath": "providers/fashn/api/services/v1/prices/model-swap.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:20:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified first-party tariff for model-swap (Round 16 EXT-L1a).",
+  "sources": [
+    "source:fashn/docs-model-swap",
+    "source:fashn/api-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:fashn/fashn"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "model-swap"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "model-swap"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:fashn/docs-model-swap",
+          "sources": [
+            "source:fashn/api-pricing"
+          ],
+          "unit": "per_image",
+          "coverage": "complete",
+          "pricingStatus": "public",
+          "charges": {
+            "image": {
+              "price": "0.075",
+              "unit": "per_image",
+              "meter": "output_image",
+              "requestScope": "successful_only",
+              "note": "Base 1 credit ($0.075) for fast (1k/2k/4k) and balanced (1k/2k); higher mode/resolution combinations priced via rules."
+            }
+          },
+          "rules": {
+            "balanced_4k": {
+              "kind": "surcharge",
+              "name": "Balanced mode at 4K resolution (2 credits)",
+              "effect": "absolute_replace",
+              "affects": [
+                "image"
+              ],
+              "charges": {
+                "image": "0.15"
+              },
+              "when": {
+                "all": [
+                  {
+                    "kind": "body_matches",
+                    "field": "generation_mode",
+                    "op": "eq",
+                    "value": "balanced"
+                  },
+                  {
+                    "kind": "body_matches",
+                    "field": "resolution",
+                    "op": "eq",
+                    "value": "4k"
+                  }
+                ]
+              },
+              "source": "source:fashn/docs-model-swap",
+              "note": "2 credits at $0.075/credit = $0.15 per output image."
+            },
+            "quality_1k_2k": {
+              "kind": "surcharge",
+              "name": "Quality mode at 1K or 2K resolution (2 credits)",
+              "effect": "absolute_replace",
+              "affects": [
+                "image"
+              ],
+              "charges": {
+                "image": "0.15"
+              },
+              "when": {
+                "all": [
+                  {
+                    "kind": "body_matches",
+                    "field": "generation_mode",
+                    "op": "eq",
+                    "value": "quality"
+                  },
+                  {
+                    "kind": "body_matches",
+                    "field": "resolution",
+                    "op": "in",
+                    "values": [
+                      "1k",
+                      "2k"
+                    ]
+                  }
+                ]
+              },
+              "source": "source:fashn/docs-model-swap",
+              "note": "2 credits at $0.075/credit = $0.15 per output image."
+            },
+            "quality_4k": {
+              "kind": "surcharge",
+              "name": "Quality mode at 4K resolution (3 credits)",
+              "effect": "absolute_replace",
+              "affects": [
+                "image"
+              ],
+              "charges": {
+                "image": "0.225"
+              },
+              "when": {
+                "all": [
+                  {
+                    "kind": "body_matches",
+                    "field": "generation_mode",
+                    "op": "eq",
+                    "value": "quality"
+                  },
+                  {
+                    "kind": "body_matches",
+                    "field": "resolution",
+                    "op": "eq",
+                    "value": "4k"
+                  }
+                ]
+              },
+              "source": "source:fashn/docs-model-swap",
+              "note": "3 credits at $0.075/credit = $0.225 per output image."
+            },
+            "face_reference": {
+              "kind": "surcharge",
+              "name": "Face reference identity preservation (+2 credits)",
+              "effect": "surcharge",
+              "affects": [
+                "image"
+              ],
+              "charges": {
+                "image": "0.15"
+              },
+              "when": {
+                "kind": "body_matches",
+                "field": "face_reference",
+                "op": "exists"
+              },
+              "source": "source:fashn/docs-model-swap",
+              "note": "Adds +2 credits (+$0.15) per output image when face_reference is supplied."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "balanced_4k",
+                "quality_1k_2k",
+                "quality_4k"
+              ],
+              "charges": [
+                "image"
+              ],
+              "source": "source:fashn/docs-model-swap",
+              "note": "A request selects a single (generation_mode, resolution) matrix cell; fast (all sizes) and balanced (1k/2k) stay at base 1 credit ($0.075)."
+            },
+            {
+              "kind": "stack",
+              "order": [
+                "quality_4k",
+                "face_reference"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "image"
+              ],
+              "source": "source:fashn/docs-model-swap",
+              "note": "face_reference (+2 credits) stacks additively on top of the selected mode/resolution base rate."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:fashn/fashn"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:fashn/api/v1"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:fashn/model-swap"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_image"
+    }
+  ]
+}

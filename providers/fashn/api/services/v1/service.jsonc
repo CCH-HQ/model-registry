@@ -1,0 +1,40 @@
+{
+  "name": "FASHN API v1",
+  "provider": "provider:fashn/api",
+  "seller": "org:fashn/fashn",
+  "operator": "org:fashn/fashn",
+  "billingEntity": "org:fashn/fashn",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "typesafe"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "endpoints": [
+    {
+      "url": "https://api.fashn.ai/v1/run",
+      "protocol": "typesafe",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Bearer API key authentication for model_name-routed async jobs."
+    },
+    {
+      "url": "https://api.fashn.ai/v1/agent",
+      "protocol": "typesafe",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Dedicated agent endpoints /v1/agent/images and /v1/agent/videos."
+    }
+  ],
+  "sources": [
+    "source:fashn/docs-lifecycle",
+    "source:fashn/api-pricing"
+  ],
+  "notes": "On-demand USD credit rate is $0.075/credit (minimum 100-credit / $7.50 purchase, tax_exclusive); failed operations do not consume credits."
+}

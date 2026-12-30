@@ -1,0 +1,166 @@
+{
+  "changeId": "chg-2026-12-30-tariff-fashn-agent-images-initial",
+  "subject": "service:fashn/api/v1#prices/agent-images",
+  "subjectPath": "providers/fashn/api/services/v1/prices/agent-images.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:20:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified first-party tariff for /v1/agent/images (Round 16 EXT-L1a).",
+  "sources": [
+    "source:fashn/docs-agent-images",
+    "source:fashn/api-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:fashn/fashn"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "/v1/agent/images"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "agent-images"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:fashn/docs-agent-images",
+          "sources": [
+            "source:fashn/api-pricing"
+          ],
+          "unit": "per_image",
+          "coverage": "complete",
+          "pricingStatus": "public",
+          "charges": {
+            "image": {
+              "price": "0.075",
+              "unit": "per_image",
+              "meter": "generated_image",
+              "requestScope": "successful_only",
+              "note": "1K image: 1 credit ($0.075). Up to 8 operations (max 24 credits) per run; upscale or background removal = 1 credit."
+            }
+          },
+          "rules": {
+            "resolution_2k": {
+              "kind": "surcharge",
+              "name": "2K output resolution (2 credits/image)",
+              "effect": "absolute_replace",
+              "affects": [
+                "image"
+              ],
+              "charges": {
+                "image": "0.15"
+              },
+              "when": {
+                "kind": "body_matches",
+                "field": "resolution",
+                "op": "eq",
+                "value": "2k"
+              },
+              "source": "source:fashn/docs-agent-images",
+              "note": "2 credits at $0.075/credit = $0.15 per generated image."
+            },
+            "resolution_3k_4k": {
+              "kind": "surcharge",
+              "name": "3K or 4K output resolution (3 credits/image)",
+              "effect": "absolute_replace",
+              "affects": [
+                "image"
+              ],
+              "charges": {
+                "image": "0.225"
+              },
+              "when": {
+                "kind": "body_matches",
+                "field": "resolution",
+                "op": "in",
+                "values": [
+                  "3k",
+                  "4k"
+                ]
+              },
+              "source": "source:fashn/docs-agent-images",
+              "note": "3 credits at $0.075/credit = $0.225 per generated image."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "resolution_2k",
+                "resolution_3k_4k"
+              ],
+              "charges": [
+                "image"
+              ],
+              "source": "source:fashn/docs-agent-images",
+              "note": "A request selects a single output resolution (1k base, 2k, or 3k/4k)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:fashn/fashn"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:fashn/api/v1"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:fashn/agent-images"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_image"
+    }
+  ]
+}

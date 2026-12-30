@@ -1,0 +1,42 @@
+{
+  "name": "Boson AI Higgs API v1",
+  "provider": "provider:bosonai/api",
+  "seller": "org:bosonai/bosonai",
+  "operator": "org:bosonai/bosonai",
+  "billingEntity": "org:bosonai/bosonai",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-compatible",
+    "openai-realtime",
+    "typesafe"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "endpoints": [
+    {
+      "url": "https://api.boson.ai/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Bearer token authentication for /v1/audio/speech, /v1/avatar/sessions, and /v1/videos."
+    },
+    {
+      "url": "https://api.boson.ai/v1/realtime",
+      "protocol": "openai-realtime",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Bidirectional WebSocket realtime session endpoint (connect via wss://api.boson.ai/v1/realtime) for higgs-realtime-1.5 and higgs-realtime."
+    }
+  ],
+  "sources": [
+    "source:bosonai/docs-overview",
+    "source:bosonai/pricing-docs"
+  ],
+  "notes": "Prepaid USD usage accounts; usage estimates exclude applicable taxes (tax_exclusive)."
+}

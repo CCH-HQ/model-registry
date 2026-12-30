@@ -1,0 +1,90 @@
+{
+  "offer": "image-to-video",
+  "service": "service:fashn/api/v1",
+  "target": "model:fashn/image-to-video",
+  "seller": "org:fashn/fashn",
+  "billingEntity": "org:fashn/fashn",
+  "callIds": [
+    "image-to-video"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fashn/docs-image-to-video",
+      "sources": [
+        "source:fashn/api-pricing"
+      ],
+      "unit": "per_second",
+      "coverage": "complete",
+      "pricingStatus": "public",
+      "charges": {
+        "video_second": {
+          "price": "0.015",
+          "unit": "per_second",
+          "meter": "output_video_second",
+          "requestScope": "successful_only",
+          "note": "480p: 1 credit per 5s (2 credits per 10s) at $0.075/credit = $0.015/s."
+        }
+      },
+      "rules": {
+        "resolution_720p": {
+          "kind": "surcharge",
+          "name": "720p output resolution (3 credits/5s, 6 credits/10s)",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_second"
+          ],
+          "charges": {
+            "video_second": "0.045"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "resolution",
+            "op": "eq",
+            "value": "720p"
+          },
+          "source": "source:fashn/docs-image-to-video",
+          "note": "720p: 3 credits per 5s = $0.225/5s = $0.045/s."
+        },
+        "resolution_1080p": {
+          "kind": "surcharge",
+          "name": "1080p output resolution (6 credits/5s, 12 credits/10s)",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_second"
+          ],
+          "charges": {
+            "video_second": "0.09"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "resolution",
+            "op": "eq",
+            "value": "1080p"
+          },
+          "source": "source:fashn/docs-image-to-video",
+          "note": "1080p: 6 credits per 5s = $0.45/5s = $0.09/s."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "resolution_720p",
+            "resolution_1080p"
+          ],
+          "charges": [
+            "video_second"
+          ],
+          "source": "source:fashn/docs-image-to-video",
+          "note": "A video generation request selects one output resolution (480p base, 720p, or 1080p)."
+        }
+      ]
+    }
+  }
+}

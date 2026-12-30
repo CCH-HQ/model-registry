@@ -1,0 +1,62 @@
+{
+  "name": "Datalab Document Workflow Processors",
+  "owner": "org:datalab/datalab",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Datalab 云端文档工作流辅助处理器集合，包含文档切分、可填表单字段检测、自动填表、敏感信息脱敏与文档对比端点。",
+    "en": "Datalab's suite of specialized cloud document processors covering multi-document segmentation, fillable form-field detection, automated form filling, redaction, and document comparison."
+  },
+  "meter": "1000_pages",
+  "invocationModes": [
+    "rest_api"
+  ],
+  "applicableServices": [
+    "service:datalab/api/v1"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:datalab/pricing",
+      "sources": [
+        "source:datalab/docs-billing"
+      ],
+      "unit": "per_k_pages",
+      "pricingStatus": "public",
+      "charges": {
+        "segment": {
+          "price": "0.5",
+          "unit": "per_k_pages",
+          "meter": "1000_pages",
+          "note": "Document segmentation: $0.50 per 1,000 pages."
+        },
+        "form_fields": {
+          "price": "4",
+          "unit": "per_k_pages",
+          "meter": "1000_pages",
+          "note": "Form field detection: $4.00 per 1,000 pages."
+        },
+        "form_fill": {
+          "price": "10",
+          "unit": "per_k_pages",
+          "meter": "1000_pages",
+          "note": "Form filling floor rate: $10.00 per 1,000 pages."
+        },
+        "redaction": {
+          "price": "10",
+          "unit": "per_k_pages",
+          "meter": "1000_pages",
+          "note": "Document redaction floor rate: $10.00 per 1,000 pages."
+        },
+        "compare": {
+          "price": "20",
+          "unit": "per_k_pages",
+          "meter": "1000_pages",
+          "note": "Document comparison / custom pipelines: $20.00 per 1,000 pages."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:datalab/pricing",
+    "source:datalab/docs-billing"
+  ]
+}

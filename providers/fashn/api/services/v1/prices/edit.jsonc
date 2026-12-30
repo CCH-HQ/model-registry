@@ -1,0 +1,143 @@
+{
+  "offer": "edit",
+  "service": "service:fashn/api/v1",
+  "target": "model:fashn/edit",
+  "seller": "org:fashn/fashn",
+  "billingEntity": "org:fashn/fashn",
+  "callIds": [
+    "edit"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_image",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fashn/docs-edit",
+      "sources": [
+        "source:fashn/api-pricing"
+      ],
+      "unit": "per_image",
+      "coverage": "complete",
+      "pricingStatus": "public",
+      "charges": {
+        "image": {
+          "price": "0.075",
+          "unit": "per_image",
+          "meter": "output_image",
+          "requestScope": "successful_only",
+          "note": "Base 1 credit ($0.075) for fast (1k/2k/4k) and balanced (1k/2k); higher mode/resolution combinations priced via rules."
+        }
+      },
+      "rules": {
+        "balanced_4k": {
+          "kind": "surcharge",
+          "name": "Balanced mode at 4K resolution (2 credits)",
+          "effect": "absolute_replace",
+          "affects": [
+            "image"
+          ],
+          "charges": {
+            "image": "0.15"
+          },
+          "when": {
+            "all": [
+              {
+                "kind": "body_matches",
+                "field": "generation_mode",
+                "op": "eq",
+                "value": "balanced"
+              },
+              {
+                "kind": "body_matches",
+                "field": "resolution",
+                "op": "eq",
+                "value": "4k"
+              }
+            ]
+          },
+          "source": "source:fashn/docs-edit",
+          "note": "2 credits at $0.075/credit = $0.15 per output image."
+        },
+        "quality_1k_2k": {
+          "kind": "surcharge",
+          "name": "Quality mode at 1K or 2K resolution (2 credits)",
+          "effect": "absolute_replace",
+          "affects": [
+            "image"
+          ],
+          "charges": {
+            "image": "0.15"
+          },
+          "when": {
+            "all": [
+              {
+                "kind": "body_matches",
+                "field": "generation_mode",
+                "op": "eq",
+                "value": "quality"
+              },
+              {
+                "kind": "body_matches",
+                "field": "resolution",
+                "op": "in",
+                "values": [
+                  "1k",
+                  "2k"
+                ]
+              }
+            ]
+          },
+          "source": "source:fashn/docs-edit",
+          "note": "2 credits at $0.075/credit = $0.15 per output image."
+        },
+        "quality_4k": {
+          "kind": "surcharge",
+          "name": "Quality mode at 4K resolution (3 credits)",
+          "effect": "absolute_replace",
+          "affects": [
+            "image"
+          ],
+          "charges": {
+            "image": "0.225"
+          },
+          "when": {
+            "all": [
+              {
+                "kind": "body_matches",
+                "field": "generation_mode",
+                "op": "eq",
+                "value": "quality"
+              },
+              {
+                "kind": "body_matches",
+                "field": "resolution",
+                "op": "eq",
+                "value": "4k"
+              }
+            ]
+          },
+          "source": "source:fashn/docs-edit",
+          "note": "3 credits at $0.075/credit = $0.225 per output image."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "balanced_4k",
+            "quality_1k_2k",
+            "quality_4k"
+          ],
+          "charges": [
+            "image"
+          ],
+          "source": "source:fashn/docs-edit",
+          "note": "A request selects a single (generation_mode, resolution) matrix cell; fast (all sizes) and balanced (1k/2k) stay at base 1 credit ($0.075)."
+        }
+      ]
+    }
+  }
+}

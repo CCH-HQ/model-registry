@@ -1,0 +1,94 @@
+{
+  "offer": "higgs-avatar-2",
+  "service": "service:bosonai/api/v1",
+  "target": "model:bosonai/higgs-avatar-2",
+  "seller": "org:bosonai/bosonai",
+  "billingEntity": "org:bosonai/bosonai",
+  "callIds": [
+    "higgs-avatar"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:bosonai/pricing-docs",
+      "sources": [
+        "source:bosonai/pricing-web"
+      ],
+      "unit": "per_minute",
+      "coverage": "complete",
+      "pricingStatus": "public",
+      "charges": {
+        "video_minute": {
+          "price": "0.025",
+          "unit": "per_minute",
+          "meter": "avatar_video_minute",
+          "note": "Lite size (320x576 or 576x320, 24 fps): $0.025/min ($1.50/hr), billed by the second without rounding up to the minute."
+        },
+        "audio_input": {
+          "status": "free",
+          "note": "Direct audio input is free; text-driven videos (input_tts) separately incur Higgs TTS character charges."
+        }
+      },
+      "rules": {
+        "size_standard": {
+          "kind": "surcharge",
+          "name": "Standard output size (448x768 or 768x448)",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_minute"
+          ],
+          "charges": {
+            "video_minute": "0.035"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "size",
+            "op": "eq",
+            "value": "standard"
+          },
+          "source": "source:bosonai/pricing-docs",
+          "note": "Standard size renders 448x768 or 768x448 at $0.035/min ($2.10/hr)."
+        },
+        "size_hd": {
+          "kind": "surcharge",
+          "name": "HD output size (640x1152 or 1152x640)",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_minute"
+          ],
+          "charges": {
+            "video_minute": "0.075"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "size",
+            "op": "eq",
+            "value": "hd"
+          },
+          "source": "source:bosonai/pricing-docs",
+          "note": "HD size renders 640x1152 or 1152x640 at $0.075/min ($4.50/hr)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "size_standard",
+            "size_hd"
+          ],
+          "charges": [
+            "video_minute"
+          ],
+          "source": "source:bosonai/pricing-docs",
+          "note": "A request selects a single output size tier (lite default, standard, or hd)."
+        }
+      ],
+      "notes": "Billed per second at 24 fps; LiveKit room transport for realtime sessions is billed separately by LiveKit."
+    }
+  }
+}

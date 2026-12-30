@@ -1,0 +1,85 @@
+{
+  "name": "Moonshine Base",
+  "family": "family:moonshine-ai/moonshine",
+  "publisher": "org:moonshine-ai/moonshine-ai",
+  "tasks": [
+    "asr"
+  ],
+  "positioning": [
+    "asr",
+    "edge",
+    "open_weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-11-02",
+    "dateStatus": "confirmed",
+    "source": "source:moonshine-ai/hf-base",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "encoder_decoder_transformer",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/moonshine-ai/moonshine-base",
+    "modelCardUrl": "https://huggingface.co/moonshine-ai/moonshine-base",
+    "parameters": {
+      "total": {
+        "raw": "61.5M",
+        "exact": 61513920
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "Moonshine Base 是 Moonshine AI 初代开源端侧语音识别系列中的 61.5M 参数标准规格模型，采用 MIT 许可协议并与技术论文同步生态发布。不同于需将短语音补零至 30 秒的固定窗口编码器，它依据实际语音长度按比例消耗算力并引入旋转位置编码，大幅降低了短句命令与实时分段听写的推理开销。模型权重托管于 Hugging Face 供本地离线部署，不提供官方托管商业接口。",
+    "en": "Moonshine Base is the 61.5M-parameter MIT-licensed standard checkpoint from Moonshine AI's original on-device ASR series introduced alongside the Moonshine research paper. Unlike fixed 30-second-window encoders that pad short utterances, it scales compute proportionally to input audio length using rotary position embeddings, cutting latency on short voice commands and segmented live dictation. Published on Hugging Face for local PyTorch, ONNX, and C++ deployment, Moonshine Base is open-weights only without a hosted API."
+  },
+  "docsUrl": "https://arxiv.org/abs/2410.15608",
+  "tags": [
+    "asr",
+    "edge",
+    "mit",
+    "open-weights"
+  ],
+  "sources": [
+    "source:moonshine-ai/hf-base",
+    "source:moonshine-ai/paper-moonshine",
+    "source:moonshine-ai/github-license"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:9e28133cd6fc261d6609f47950be9ba6582e648197c2a225f39ba0d074e88159",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:9e28133cd6fc261d6609f47950be9ba6582e648197c2a225f39ba0d074e88159",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "changeId": "chg-2026-12-30-model-cognition-swe-2-flash-initial",
+  "subject": "model:cognition/swe-2-flash",
+  "subjectPath": "models/cognition/swe-2-flash/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:20:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified first-party model record for SWE-2 Flash (Round 16 EXT-L1a).",
+  "sources": [
+    "source:cognition/blog-swe-2-flash",
+    "source:cognition/home"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": false,
+        "parameters": {
+          "total": {
+            "raw": "276B",
+            "approximate": true
+          },
+          "activePerToken": {
+            "raw": "12B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "SWE-2 Flash 是 Cognition 面向交互式软件工程智能体推出的高吞吐闭源混合专家编程模型，承接 SWE-2 的工程任务训练体系并面向延迟敏感场景优化。该模型具备约 276B 总参数与 12B 激活参数，基于开源稀疏基座通过大规模软件工程强化学习微调，支持长链路代码阅读、补丁生成、终端命令调度与工具调用。它主要部署于 Devin 与 Windsurf 产品环境中，未对外开放独立的公开按量编程接口，适合高频互动开发与并行子任务协作。",
+        "en": "SWE-2 Flash is a high-throughput proprietary mixture-of-experts coding agent model developed by Cognition within the SWE family for latency-sensitive interactive software engineering. Built with approximately 276B total parameters and 12B active parameters via large-scale reinforcement learning over an open-weights sparse base, it handles multi-step repository navigation, code editing, shell command orchestration, and structured tool calls. Deployed inside Cognition's Devin and Windsurf products without a standalone public token REST endpoint, it targets interactive pair programming, rapid code review, and parallel sub-agent execution."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0317832e6e3302270af41826d5246b21a410e8e8e7b8f12d896960ba21eaa43a",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0317832e6e3302270af41826d5246b21a410e8e8e7b8f12d896960ba21eaa43a",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://cognition.com/blog/swe-2-flash"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:cognition/swe"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "code"
+        ],
+        "output": [
+          "text",
+          "code",
+          "tool-call"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "SWE-2 Flash"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "code",
+        "agentic",
+        "low_latency"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:cognition/cognition"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-04",
+        "dateStatus": "confirmed",
+        "source": "source:cognition/blog-swe-2-flash",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:cognition/blog-swe-2-flash",
+        "source:cognition/home"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "coding-agent",
+        "moe",
+        "fast"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "code",
+        "text-generation",
+        "reasoning"
+      ]
+    }
+  ]
+}
