@@ -1,0 +1,165 @@
+{
+  "changeId": "redhatai-model-phi-4-fp8-dynamic-0001",
+  "subject": "model:redhatai/phi-4-fp8-dynamic",
+  "subjectPath": "models/redhatai/phi-4-fp8-dynamic/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of phi-4-FP8-dynamic (Red Hat AI) model for Q-039.",
+  "sources": [
+    "source:redhatai/hf-phi-4-fp8-dynamic",
+    "source:redhatai/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "phi-4-FP8-dynamic (Red Hat AI)"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:redhatai/redhatai"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:redhatai/enterprise-quants"
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "lightweight",
+        "open-weights",
+        "workhorse",
+        "open_weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "phi-4-FP8-dynamic (Red Hat AI) 是 Red Hat AI 在 Hugging Face 发布的社区量化衍生模型（14.7B），基于 Phi-4 转换生成（FP8-dynamic (W8A8)）。该权重支持文本输入与文本输出，支持 16,384 上下文，按 MIT 许可开放分发，适用于本地与自托管推理。",
+        "en": "phi-4-FP8-dynamic (Red Hat AI) is a community quantized derivative published by Red Hat AI on Hugging Face, converted from upstream Phi-4 via compressed-tensors FP8 dynamic quantization (FP8-dynamic (W8A8)) (14.7B stored parameters). Preserving text inputs and text outputs with a 16,384-token context window, this open-weights-only release is distributed under MIT for self-hosted local, Apple Silicon, or enterprise vLLM inference runtimes without first-party hosted API billing, and maintains explicit lineage attribution to the original lab base model."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-03-03",
+        "dateStatus": "confirmed",
+        "source": "source:redhatai/hf-phi-4-fp8-dynamic"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "MIT",
+        "parameters": {
+          "total": {
+            "raw": "14.7B",
+            "exact": 14659507200
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/derivedFrom",
+      "newValue": [
+        {
+          "baseModel": "model:microsoft/phi-4",
+          "method": "compressed-tensors FP8 dynamic quantization",
+          "author": "org:redhatai/redhatai",
+          "modelCard": "https://huggingface.co/RedHatAI/phi-4-FP8-dynamic",
+          "weightsUrl": "https://huggingface.co/RedHatAI/phi-4-FP8-dynamic",
+          "license": "MIT",
+          "quantization": "FP8-dynamic (W8A8)",
+          "note": "Red Hat AI llm-compressor FP8-dynamic quantization of Microsoft Phi-4 for vLLM serving."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:redhatai/hf-phi-4-fp8-dynamic",
+        "source:redhatai/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 16384
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits",
+            "/derivedFrom"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:372070c548af00d63a9b80f787566ee442a9c93cc02216aef9d9976f008852f5",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits",
+            "/derivedFrom"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:372070c548af00d63a9b80f787566ee442a9c93cc02216aef9d9976f008852f5",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}
