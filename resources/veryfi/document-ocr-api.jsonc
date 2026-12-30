@@ -1,0 +1,33 @@
+{
+  "name": "Veryfi Per-Document OCR Extraction",
+  "owner": "org:veryfi/veryfi",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Veryfi 按单份文档（最高 15 页算 1 次调用）计费的实时文档解析接口，区分收据、发票与表单、银行支票与对账单三档单价。",
+    "en": "Veryfi per-document OCR extraction API (up to 15 pages per document billed as one request) with published Starter rates for receipts, invoices/forms, and bank checks/statements."
+  },
+  "meter": "per_request",
+  "applicableServices": [
+    "service:veryfi/veryfi/ocr-api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "unit": "per_request",
+      "charges": {
+        "receipt": "0.08",
+        "invoice_or_form": "0.16",
+        "bank_check_or_statement": "0.25"
+      },
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      },
+      "source": "source:veryfi/pricing"
+    }
+  },
+  "notes": "Starter plan ($500/mo in document credits, up to 10,000 docs/mo); overages bill at the same per-document rates; annual commitment saves $0.01/doc (e.g. $0.07/receipt).",
+  "sources": [
+    "source:veryfi/pricing"
+  ]
+}

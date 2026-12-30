@@ -1,0 +1,37 @@
+{
+  "name": "Crawlbase Graduated Per-1,000 Successful Requests",
+  "owner": "org:crawlbase/crawlbase",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Crawlbase 按成功请求量分段递减计费的每千次抓取费率（前 1K 至超 1B 阶梯），启用 JavaScript 渲染按双倍请求权重计费，失败请求免费。",
+    "en": "Crawlbase graduated pay-as-you-go rate card per 1,000 successful requests from First 1K down to Next 1B tiers; JavaScript rendering bills at 2x credit weight and failed or blocked requests incur no charge."
+  },
+  "meter": "per_1000_requests",
+  "applicableServices": [
+    "service:crawlbase/crawlbase/crawling-api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "unit": "per_1000_requests",
+      "charges": {
+        "first_1k": "3.00",
+        "next_10k": "2.00",
+        "next_100k": "0.60",
+        "next_1m": "0.50",
+        "next_10m": "0.10",
+        "next_100m": "0.05",
+        "next_1b": "0.04"
+      },
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      },
+      "source": "source:crawlbase/pricing"
+    }
+  },
+  "notes": "Up to 5,000 free requests to start; JavaScript-rendered requests consume 2x credits; rates drop to $0.02/1k at highest volume.",
+  "sources": [
+    "source:crawlbase/pricing"
+  ]
+}

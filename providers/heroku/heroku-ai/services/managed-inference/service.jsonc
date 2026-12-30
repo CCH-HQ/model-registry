@@ -1,0 +1,39 @@
+{
+  "name": "Heroku Managed Inference and Agents API",
+  "provider": "provider:heroku/heroku-ai",
+  "seller": "org:heroku/heroku",
+  "operator": "org:heroku/heroku",
+  "billingEntity": "org:heroku/heroku",
+  "channel": {
+    "origin": "external",
+    "sale": "resale",
+    "operation": "managedPartner",
+    "routing": "relay",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-chat",
+    "openai-embeddings",
+    "heroku-agents",
+    "heroku-rerank"
+  ],
+  "endpoints": [
+    {
+      "url": "https://us.inference.heroku.com/v1",
+      "protocol": "openai-chat",
+      "accessRegion": "us",
+      "processingScope": "us_only"
+    },
+    {
+      "url": "https://eu.inference.heroku.com/v1",
+      "protocol": "openai-chat",
+      "accessRegion": "eu",
+      "processingScope": "eu_only"
+    }
+  ],
+  "sources": [
+    "source:heroku/inference-pricing",
+    "source:heroku/inference-docs"
+  ],
+  "notes": "US and EU regional endpoints; supports standard multi-model add-on (heroku-inference:standard) and per-model add-on plans."
+}

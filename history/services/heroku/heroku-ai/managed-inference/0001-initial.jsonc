@@ -1,0 +1,101 @@
+{
+  "changeId": "service-heroku-heroku-ai-managed-inference-0001",
+  "subject": "service:heroku/heroku-ai/managed-inference",
+  "subjectPath": "providers/heroku/heroku-ai/services/managed-inference/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T00:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial verified record onboarded in Round 30.",
+  "sources": [
+    "source:heroku/inference-pricing",
+    "source:heroku/inference-docs"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Heroku Managed Inference and Agents API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:heroku/heroku-ai"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:heroku/heroku"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:heroku/heroku"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:heroku/heroku"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "external",
+        "sale": "resale",
+        "operation": "managedPartner",
+        "routing": "relay",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-chat",
+        "openai-embeddings",
+        "heroku-agents",
+        "heroku-rerank"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://us.inference.heroku.com/v1",
+          "protocol": "openai-chat",
+          "accessRegion": "us",
+          "processingScope": "us_only"
+        },
+        {
+          "url": "https://eu.inference.heroku.com/v1",
+          "protocol": "openai-chat",
+          "accessRegion": "eu",
+          "processingScope": "eu_only"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:heroku/inference-pricing",
+        "source:heroku/inference-docs"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "US and EU regional endpoints; supports standard multi-model add-on (heroku-inference:standard) and per-model add-on plans."
+    }
+  ]
+}

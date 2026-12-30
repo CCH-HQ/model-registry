@@ -1,0 +1,36 @@
+{
+  "name": "Tensorlake Agent Sandbox Compute",
+  "owner": "org:tensorlake/tensorlake",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Tensorlake 智能体沙箱按活跃核心小时、内存 GB 小时与磁盘 GB 小时计费的隔离运行算力，Usage Credits 按标准单价扣费，Pro 订阅享受四成算力折扣。",
+    "en": "Tensorlake isolated agent sandbox compute metered per active CPU core-hour (20% minimum allocation), RAM GB-hour, and disk GB-hour, with Pro plan offering 40% lower compute rates."
+  },
+  "meter": "per_hour",
+  "applicableServices": [
+    "service:tensorlake/tensorlake/cloud-api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "unit": "per_hour",
+      "charges": {
+        "active_cpu_core_ondemand": "0.07",
+        "active_cpu_core_pro": "0.042",
+        "ram_gb_ondemand": "0.015",
+        "ram_gb_pro": "0.009",
+        "disk_gb_ondemand": "0.0002",
+        "disk_gb_pro": "0.0001"
+      },
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      },
+      "source": "source:tensorlake/pricing"
+    }
+  },
+  "notes": "1 Compute Unit (CU) = $0.01 prepaid ($5/500 CUs, $10/1,000 CUs, $20/2,000 CUs); Snapshot storage is $0.07/GB-month on both Usage Credits and Pro.",
+  "sources": [
+    "source:tensorlake/pricing"
+  ]
+}

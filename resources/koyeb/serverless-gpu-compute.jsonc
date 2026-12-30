@@ -1,0 +1,40 @@
+{
+  "name": "Koyeb Serverless GPU Instances",
+  "owner": "org:koyeb/koyeb",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Koyeb 按秒计费的无服务器 NVIDIA GPU 计算实例，覆盖 RTX 4000 SFF Ada、L4、RTX A6000、L40S、A100、A100 SXM、RTX PRO 6000、H100、H200 与 B200 单卡及多卡规格，支持缩容至零。",
+    "en": "Koyeb per-second metered serverless NVIDIA GPU instances covering RTX-4000-SFF-ADA, L4, RTX-A6000, L40S, A100, A100 SXM, RTX-PRO-6000, H100, H200, and B200 single- and multi-GPU deployments with scale-to-zero."
+  },
+  "meter": "per_hour",
+  "applicableServices": [
+    "service:koyeb/koyeb/cloud-api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "unit": "per_hour",
+      "charges": {
+        "rtx_4000_sff_ada_20gb": "0.50",
+        "l4_24gb": "0.70",
+        "rtx_a6000_48gb": "0.75",
+        "l40s_48gb": "1.20",
+        "a100_80gb": "1.60",
+        "a100_sxm_80gb": "2.15",
+        "rtx_pro_6000": "2.20",
+        "h100_80gb": "2.50",
+        "h200_141gb": "3.00",
+        "b200": "5.50"
+      },
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      },
+      "source": "source:koyeb/pricing"
+    }
+  },
+  "notes": "Per-second billing; multi-GPU 2x/4x/8x tiers scale linearly (e.g., 8x H100 $20.00/hr, 8x H200 $24.00/hr).",
+  "sources": [
+    "source:koyeb/pricing"
+  ]
+}
