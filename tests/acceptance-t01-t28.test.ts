@@ -2095,12 +2095,19 @@ describe("Model Registry Formal Acceptance Suite (T01–T28)", () => {
   });
 
   test("T22: Icon pipeline — deterministic check, strict XML allowlist, brand rights, and iconFallbackOrg provenance", async () => {
-    // 1. Live repo: deterministic, 0 unauthorized brand SVGs
+    // 1. Live repo: deterministic, redistributable open-licensed SVGs build cleanly with 0 unauthorized brand SVGs
     const liveCheck = await checkIcons({ rootDir: REPO_ROOT });
     expect(liveCheck.ok).toBe(true);
     expect(liveCheck.deterministic).toBe(true);
-    expect(liveCheck.generatedFileCount).toBe(0);
+    expect(liveCheck.generatedFileCount).toBeGreaterThan(0);
     expect(liveCheck.violations).toEqual([]);
+    for (const ent of Object.values(liveCheck.manifest.entities)) {
+      for (const v of Object.values(ent.variants)) {
+        if (v.status === "link_only" || v.status.startsWith("restricted_")) {
+          expect(v.outputFile).toBeUndefined();
+        }
+      }
+    }
 
     // 2. Fixtures repo: deterministic, 13 generated files covering mono/color/square-bg/custom + fallback provenance
     const fixtureCheck = await checkIcons({ rootDir: ICONS_FIXTURES_ROOT });
