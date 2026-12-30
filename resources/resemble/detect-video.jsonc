@@ -1,0 +1,45 @@
+{
+  "name": "Resemble Detect for Video",
+  "owner": "provider:resemble/resemble-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Resemble AI 视频深度伪造检测 API 资源，按视频时长每秒计费，分析音视频多模态伪造与人脸合成痕迹。",
+    "en": "Resemble AI multimodal video deepfake detection API resource metered per video second, analyzing synthetic faces, video frames, and accompanying audio tracks."
+  },
+  "meter": "per_second",
+  "applicableServices": [
+    "service:resemble/resemble-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:resemble/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "0.07",
+          "unit": "per_second"
+        }
+      },
+      "notes": "Published verbatim on www.resemble.ai/pricing: Flex $0.07000/second; Team and Business $0.03000/second.",
+      "rules": {
+        "team-business-plan": {
+          "kind": "service_tier",
+          "tier": "team_or_business",
+          "effect": "absolute_replace",
+          "affects": [
+            "usage"
+          ],
+          "charges": {
+            "usage": "0.03"
+          },
+          "source": "source:resemble/pricing",
+          "note": "Discounted processing rate on Team ($350/mo) and Business ($1,000/mo) plans per www.resemble.ai/pricing."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:resemble/pricing",
+    "source:resemble/docs-detect"
+  ]
+}

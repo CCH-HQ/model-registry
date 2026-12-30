@@ -1,0 +1,85 @@
+{
+  "changeId": "resemble-service-api-0001",
+  "subject": "service:resemble/resemble-api/api",
+  "subjectPath": "providers/resemble/resemble-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Resemble Detect & Security API service (Q-086).",
+  "sources": [
+    "source:resemble/docs-detect-create",
+    "source:resemble/docs-agent-detection",
+    "source:resemble/docs-welcome"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Resemble Detect & Security API"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:resemble/resemble"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:resemble/resemble"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:resemble/resemble"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "resemble-rest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://app.resemble.ai/api/v2",
+          "protocol": "resemble-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "REST detection endpoints under /api/v2/detect, /api/v2/agent_detection/telemetry, and /api/v2/secure_uploads, plus real-time streaming audio detection over WebSocket."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:resemble/docs-detect-create",
+        "source:resemble/docs-agent-detection",
+        "source:resemble/docs-welcome"
+      ]
+    }
+  ]
+}

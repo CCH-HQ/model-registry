@@ -1,0 +1,51 @@
+{
+  "offer": "pulse",
+  "service": "service:smallest/waves/api",
+  "target": "model:smallest/pulse",
+  "seller": "org:smallest/smallest",
+  "billingEntity": "org:smallest/smallest",
+  "callIds": [
+    "pulse"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:smallest/pricing",
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "transcription": {
+          "price": "0.003",
+          "unit": "per_minute"
+        }
+      },
+      "rules": {
+        "pulse-realtime": {
+          "kind": "service_tier",
+          "tier": "realtime",
+          "effect": "absolute_replace",
+          "affects": [
+            "transcription"
+          ],
+          "charges": {
+            "transcription": "0.004"
+          },
+          "source": "source:smallest/pricing",
+          "note": "Realtime streaming WebSocket STT rate published verbatim as ~$0.004/minute on smallest.ai/pricing (vs ~$0.003/minute pre-recorded batch)."
+        }
+      },
+      "notes": "Base rate covers Pulse pre-recorded batch transcription (~$0.003/minute); realtime WebSocket streaming bills at ~$0.004/minute per smallest.ai/pricing."
+    }
+  }
+}

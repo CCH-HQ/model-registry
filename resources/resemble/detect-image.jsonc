@@ -1,0 +1,45 @@
+{
+  "name": "Resemble Detect for Images",
+  "owner": "provider:resemble/resemble-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Resemble AI 图像深度伪造与合成篡改检测 API 资源，按图像张数计量，区分 Flex 与 Team/Business 阶梯单价。",
+    "en": "Resemble AI synthetic and manipulated image detection API resource metered per image with Flex pay-as-you-go and discounted Team/Business plan rates."
+  },
+  "meter": "per_image",
+  "applicableServices": [
+    "service:resemble/resemble-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:resemble/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "0.035",
+          "unit": "per_image"
+        }
+      },
+      "notes": "Published verbatim on www.resemble.ai/pricing: Flex $0.03500/image; Team and Business $0.01500/image.",
+      "rules": {
+        "team-business-plan": {
+          "kind": "service_tier",
+          "tier": "team_or_business",
+          "effect": "absolute_replace",
+          "affects": [
+            "usage"
+          ],
+          "charges": {
+            "usage": "0.015"
+          },
+          "source": "source:resemble/pricing",
+          "note": "Discounted processing rate on Team ($350/mo) and Business ($1,000/mo) plans per www.resemble.ai/pricing."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:resemble/pricing",
+    "source:resemble/docs-detect"
+  ]
+}

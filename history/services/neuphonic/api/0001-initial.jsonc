@@ -1,0 +1,88 @@
+{
+  "changeId": "neuphonic-service-api-0001",
+  "subject": "service:neuphonic/neuphonic-api/api",
+  "subjectPath": "providers/neuphonic/neuphonic-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Neuphonic Streaming TTS API service (Q-111).",
+  "sources": [
+    "source:neuphonic/docs-llms",
+    "source:neuphonic/docs-tts"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Neuphonic Streaming TTS API"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:neuphonic/neuphonic"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:neuphonic/neuphonic"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:neuphonic/neuphonic"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "neuphonic-sse"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.neuphonic.com",
+          "protocol": "neuphonic-sse",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "SSE synthesis at POST https://api.neuphonic.com/sse/speak/{lang_code}, voice listing at GET /voices, and WebSocket streaming at wss://api.neuphonic.com/speak/{lang_code}."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:neuphonic/docs-llms",
+        "source:neuphonic/docs-tts"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Monthly plans published on www.neuphonic.com/pricing: Ramen ($0/mo, 25k chars), Onigiri ($5/mo, 250k chars), Omakase ($499/mo, 30M chars), and Enterprise (custom), with no standalone pay-as-you-go per-character overage tariff."
+    }
+  ]
+}

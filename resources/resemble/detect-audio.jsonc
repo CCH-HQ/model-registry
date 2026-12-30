@@ -1,0 +1,45 @@
+{
+  "name": "Resemble Detect for Audio",
+  "owner": "provider:resemble/resemble-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Resemble AI 音频深度伪造检测 API 资源，按被检音频秒数计费，支持 Flex 按量及 Team/Business 优惠阶梯。",
+    "en": "Resemble AI deepfake audio detection API resource metered per analyzed audio second, with Flex pay-as-you-go and lower Team/Business plan processing rates."
+  },
+  "meter": "per_second",
+  "applicableServices": [
+    "service:resemble/resemble-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:resemble/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "0.035",
+          "unit": "per_second"
+        }
+      },
+      "notes": "Published verbatim on www.resemble.ai/pricing: Flex $0.03500/second; Team ($350/mo) and Business ($1,000/mo) $0.01500/second.",
+      "rules": {
+        "team-business-plan": {
+          "kind": "service_tier",
+          "tier": "team_or_business",
+          "effect": "absolute_replace",
+          "affects": [
+            "usage"
+          ],
+          "charges": {
+            "usage": "0.015"
+          },
+          "source": "source:resemble/pricing",
+          "note": "Discounted processing rate on Team ($350/mo) and Business ($1,000/mo) plans per www.resemble.ai/pricing."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:resemble/pricing",
+    "source:resemble/docs-detect"
+  ]
+}

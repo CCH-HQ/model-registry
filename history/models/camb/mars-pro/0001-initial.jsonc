@@ -1,0 +1,151 @@
+{
+  "changeId": "camb-model-mars-pro-0001",
+  "subject": "model:camb/mars-pro",
+  "subjectPath": "models/camb/mars-pro/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of MARS-Pro (Legacy) model (Q-120).",
+  "sources": [
+    "source:camb/docs-models",
+    "source:camb/docs-choosing",
+    "source:camb/docs-tts-api"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "MARS-Pro (Legacy)"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:camb/camb"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:camb/mars-8"
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "tts",
+        "legacy"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "MARS-Pro 是 CAMB.AI 初代 MARS 8 系列的高保真文本转语音模型，支持 48 kHz 采样率与 33 种语言区域设置，目前已被官方标记为弃用并由 MARS 8.1 Pro 替代。为保持存量集成向后兼容，该标识仍在流式文本转语音接口中作为省略 speech_model 参数时的服务端默认路由保留，新项目建议迁移至覆盖 314 种区域设置的 mars-8.1-pro。",
+        "en": "MARS-Pro is CAMB.AI's legacy MARS 8 high-fidelity text-to-speech model supporting 48 kHz output across 33 locales and is officially deprecated in favor of MARS 8.1 Pro. Retained for backward compatibility as the server fallback when speech_model is omitted on POST /apis/tts-stream, it lacks inline phoneme overrides and non-verbal tags, and new deployments should migrate to mars-8.1-pro for 314-locale coverage. It targets production deployment and research evaluation workflows, with technical specifications, supported modalities, and licensing terms documented in primary vendor model cards and official documentation."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:camb/docs-models"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "proprietary"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "audio"
+        ],
+        "output": [
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:camb/docs-models",
+        "source:camb/docs-choosing",
+        "source:camb/docs-tts-api"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Official CAMB.AI documentation does not publish a day-level release date for this MARS API model; zero-shot voice cloning accepts reference audio."
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "deprecated"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:25a7024f9cc1ebfd3f6ccf9cc76a5e39523362b3a555b53c59dce93428557f32",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:25a7024f9cc1ebfd3f6ccf9cc76a5e39523362b3a555b53c59dce93428557f32",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

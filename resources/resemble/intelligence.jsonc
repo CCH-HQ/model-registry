@@ -1,0 +1,45 @@
+{
+  "name": "Resemble Intelligence",
+  "owner": "provider:resemble/resemble-api",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Resemble AI 媒体情报分析 API 资源，按媒体秒数计费，从提交的音视频中提取主张、实体、上下文与风险信号。",
+    "en": "Resemble Intelligence API resource metered per media second to extract claims, entities, contextual summaries, and threat risk signals from submitted media."
+  },
+  "meter": "per_second",
+  "applicableServices": [
+    "service:resemble/resemble-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:resemble/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "0.025",
+          "unit": "per_second"
+        }
+      },
+      "notes": "Published verbatim on www.resemble.ai/pricing: Flex $0.02500/second; Team and Business $0.01500/second.",
+      "rules": {
+        "team-business-plan": {
+          "kind": "service_tier",
+          "tier": "team_or_business",
+          "effect": "absolute_replace",
+          "affects": [
+            "usage"
+          ],
+          "charges": {
+            "usage": "0.015"
+          },
+          "source": "source:resemble/pricing",
+          "note": "Discounted processing rate on Team ($350/mo) and Business ($1,000/mo) plans per www.resemble.ai/pricing."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:resemble/pricing",
+    "source:resemble/docs-intelligence"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "changeId": "smallest-service-api-0001",
+  "subject": "service:smallest/waves/api",
+  "subjectPath": "providers/smallest/waves/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Waves Speech & Voice API service (Q-120).",
+  "sources": [
+    "source:smallest/docs-models-overview",
+    "source:smallest/docs-compare"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Waves Speech & Voice API"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:smallest/smallest"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:smallest/smallest"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:smallest/smallest"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "smallest-rest",
+        "openai-chat-completions"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.smallest.ai/waves/v1",
+          "protocol": "smallest-rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Unified Waves base URL covering HTTP/SSE TTS (/waves/v1/tts), HTTP STT (/waves/v1/stt/), OpenAI-compatible Electron chat completions, plus WebSocket streaming at wss://api.smallest.ai/waves/v1/stt/live and wss://api.smallest.ai/waves/v1/s2s."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:smallest/docs-models-overview",
+        "source:smallest/docs-compare"
+      ]
+    }
+  ]
+}
