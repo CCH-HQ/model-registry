@@ -1,0 +1,172 @@
+name: Sync Model Icons
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "org/**/icons/**"
+      - "providers/**/icons/**"
+      - "families/**/icons/**"
+      - "models/**/icons/**"
+      - "tools/icons/**"
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Semver bump level for @cch-hq/model-icons release"
+        required: false
+        default: "patch"
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+      force:
+        description: "Force syncing catalog matching tables and releasing even if SVGs did not change"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-model-icons
+  cancel-in-progress: false
+
+jobs:
+  sync-model-icons:
+    name: Sync Icons & Release @cch-hq/model-icons
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify MODEL_ICONS_SYNC_TOKEN secret is configured
+        env:
+          HAS_SYNC_TOKEN: ${{ secrets.MODEL_ICONS_SYNC_TOKEN != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${HAS_SYNC_TOKEN}" != "true" ]; then
+            echo "::error::Missing required secret MODEL_ICONS_SYNC_TOKEN. Configure a Fine-grained PAT with 'Contents: Read and write' on CCH-HQ/model-icons in CCH-HQ/model-registry Actions secrets."
+            exit 1
+          fi
+
+      - name: Checkout CCH-HQ/model-registry
+        uses: actions/checkout@v7
+        with:
+          path: registry
+
+      - name: Checkout CCH-HQ/model-icons
+        uses: actions/checkout@v7
+        with:
+          repository: CCH-HQ/model-icons
+          ref: main
+          path: icons-repo
+          token: ${{ secrets.MODEL_ICONS_SYNC_TOKEN }}
+          persist-credentials: true
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.5.0"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Install dependencies in registry and icons-repo
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd registry && bun install --frozen-lockfile)
+          (cd icons-repo && bun install --frozen-lockfile)
+
+      - name: Export and sync generated icons into icons-repo
+        working-directory: registry
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun run icons:export-pkg --sync --out ../icons-repo
+
+      - name: Detect icon asset or catalog diff
+        id: diff
+        working-directory: icons-repo
+        env:
+          FORCE_SYNC: ${{ inputs.force == true }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHANGED="$(git status --porcelain svg/ src/generated/ src/icons/ package.json)"
+          if [ -z "${CHANGED}" ] && [ "${FORCE_SYNC}" != "true" ]; then
+            echo "No icon asset or catalog diff detected; skipping patch release."
+            echo "has_changes=false" >> "${GITHUB_OUTPUT}"
+            {
+              echo "## Model Icons Sync Skipped"
+              echo ""
+              echo "No icon asset or catalog diff detected in \`CCH-HQ/model-icons\`; skipping release."
+            } >> "${GITHUB_STEP_SUMMARY}"
+            exit 0
+          fi
+
+          echo "has_changes=true" >> "${GITHUB_OUTPUT}"
+          if [ -n "${CHANGED}" ]; then
+            echo "Detected changes in icons-repo:"
+            echo "${CHANGED}"
+          else
+            echo "No file diff detected; proceeding because inputs.force=true."
+          fi
+
+      - name: Bump version, verify, commit, tag & push CCH-HQ/model-icons
+        if: steps.diff.outputs.has_changes == 'true'
+        working-directory: icons-repo
+        env:
+          BUMP: ${{ inputs.bump || 'patch' }}
+          SOURCE_SHA: ${{ github.sha }}
+          SOURCE_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${BUMP}" in
+            patch|minor|major) ;;
+            *)
+              echo "::error::Invalid bump value '${BUMP}'. Expected patch, minor, or major."
+              exit 1
+              ;;
+          esac
+
+          SHORT_SHA="$(git -C ../registry rev-parse --short "${SOURCE_SHA}")"
+
+          npm version "${BUMP}" --no-git-tag-version
+          NEW_VERSION="$(node -p "require('./package.json').version")"
+          echo "Bumped @cch-hq/model-icons to v${NEW_VERSION}"
+
+          # Synchronize svg/manifest.json packageVersion with the bumped package.json version
+          bun -e '
+            import { readFileSync, writeFileSync } from "node:fs";
+            const version = process.argv[1];
+            const manifestPath = "svg/manifest.json";
+            const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+            manifest.packageVersion = version;
+            writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
+          ' "${NEW_VERSION}"
+
+          bun test && bun run typecheck && bun run build
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A -- svg/ src/generated/ src/icons/ package.json
+          git commit -m "chore(sync): sync icons from model-registry@${SHORT_SHA} (v${NEW_VERSION})"
+          git tag -a "v${NEW_VERSION}" -m "Release v${NEW_VERSION} (synced from ${SOURCE_REPO}@${SHORT_SHA})"
+
+          git push origin main
+          git push origin "v${NEW_VERSION}"
+
+          {
+            echo "## Synced & Tagged \`@cch-hq/model-icons\` v${NEW_VERSION}"
+            echo ""
+            echo "- **Source commit**: \`${SOURCE_REPO}@${SHORT_SHA}\` (\`${SOURCE_SHA}\`)"
+            echo "- **Version bump**: \`${BUMP}\` -> \`v${NEW_VERSION}\`"
+            echo "- **Pushed refs**: \`CCH-HQ/model-icons\` \`main\` and tag \`v${NEW_VERSION}\`"
+            echo "- **Downstream publish**: Pushing tag \`v${NEW_VERSION}\` with \`MODEL_ICONS_SYNC_TOKEN\` automatically triggers \`CCH-HQ/model-icons\`'s \`publish.yml\` (npm OIDC Trusted Publishing + GitHub Release)."
+          } >> "${GITHUB_STEP_SUMMARY}"

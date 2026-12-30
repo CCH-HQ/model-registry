@@ -334,6 +334,7 @@ function collectInheritedGroupAttrs(
 function buildComposedSvg(options: {
   canvas: number;
   background?: string;
+  backgroundShape?: "rect" | "circle";
   cornerRadius?: number;
   geometry: RecipeGeometry;
   sourceSvg: string;
@@ -371,18 +372,31 @@ function buildComposedSvg(options: {
     options.background.toLowerCase() !== "transparent" &&
     options.background.toLowerCase() !== "none"
   ) {
-    const rectAttrs: Record<string, string> = {
-      "@_width": formatNum(options.canvas),
-      "@_height": formatNum(options.canvas),
-      "@_fill": options.background,
-    };
-    if (options.cornerRadius && options.cornerRadius > 0) {
-      rectAttrs["@_rx"] = formatNum(options.cornerRadius);
+    if (options.backgroundShape === "circle") {
+      const r = options.canvas / 2;
+      svgChildren.push({
+        circle: [],
+        ":@": {
+          "@_cx": formatNum(r),
+          "@_cy": formatNum(r),
+          "@_r": formatNum(r),
+          "@_fill": options.background,
+        },
+      });
+    } else {
+      const rectAttrs: Record<string, string> = {
+        "@_width": formatNum(options.canvas),
+        "@_height": formatNum(options.canvas),
+        "@_fill": options.background,
+      };
+      if (options.cornerRadius && options.cornerRadius > 0) {
+        rectAttrs["@_rx"] = formatNum(options.cornerRadius);
+      }
+      svgChildren.push({
+        rect: [],
+        ":@": rectAttrs,
+      });
     }
-    svgChildren.push({
-      rect: [],
-      ":@": rectAttrs,
-    });
   }
 
   svgChildren.push({
@@ -558,10 +572,71 @@ export function synthesizeSquareBgSvg(
   return buildComposedSvg({
     canvas: options.recipe.canvas,
     background: bg,
+    backgroundShape: "rect",
     cornerRadius: options.recipe.cornerRadius ?? 0,
     geometry: geom.geometry,
     sourceSvg,
     monoColor: options.recipe.monoColor,
+    entityId: options.entityId,
+    variant,
+    file: options.file,
+  });
+}
+
+export function synthesizeCircleBgSvg(
+  sourceSvg: string,
+  sourceViewBox: ViewBox,
+  options: {
+    entityId: string;
+    variant?: string;
+    recipe: IconRecipe;
+    file?: string;
+  },
+): {
+  svg?: string;
+  digest?: string;
+  analysis?: SvgVisualAnalysis;
+  viewBox?: ViewBox;
+  violations: IconViolation[];
+} {
+  const variant = options.variant ?? "circle-bg";
+  const bg = options.recipe.background;
+  if (!bg || !parseCssColor(bg)) {
+    return {
+      violations: [
+        {
+          code: "INVALID_RECIPE_BACKGROUND",
+          severity: "error",
+          entityId: options.entityId,
+          variant,
+          file: options.file,
+          message: `circle-bg recipe must define a valid CSS color in "background" (got ${JSON.stringify(bg)}).`,
+        },
+      ],
+    };
+  }
+
+  const circleRecipe: IconRecipe = {
+    ...options.recipe,
+    cornerRadius: 0,
+  };
+  const geom = evaluateRecipeGeometry(sourceViewBox, circleRecipe, {
+    entityId: options.entityId,
+    variant,
+    file: options.file,
+  });
+  if (geom.violations.length > 0) {
+    return { violations: geom.violations };
+  }
+
+  return buildComposedSvg({
+    canvas: circleRecipe.canvas,
+    background: bg,
+    backgroundShape: "circle",
+    cornerRadius: 0,
+    geometry: geom.geometry,
+    sourceSvg,
+    monoColor: circleRecipe.monoColor,
     entityId: options.entityId,
     variant,
     file: options.file,

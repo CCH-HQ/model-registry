@@ -1,8 +1,13 @@
 import { describe, expect, test } from "bun:test";
-import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { runCli } from "../tools/icons/cli.ts";
+import {
+  exportModelIconsPackage,
+  parseArgs as parseExportArgs,
+  syncPackageJsonExports,
+} from "../tools/icons/export-package.ts";
 import { parseStrictJsonc, validateIconMetadata } from "../tools/icons/jsonc.ts";
 import {
   computeAssetIdPrefix,
@@ -549,5 +554,274 @@ describe("Phase-1 SVG Icon Pipeline", () => {
       file: "feimage.svg",
     });
     expect(feImageRes.violations.some((v) => v.code === "FORBIDDEN_ELEMENT")).toBe(true);
+  });
+
+  test("10. export-package --sync preserves hand-maintained files & package.json version while updating generated assets, pruning stale files, and syncing package.json exports", async () => {
+    const outDir = await mkdtemp(path.join(os.tmpdir(), "mr-icons-sync-test-"));
+    try {
+      // Seed a simulated existing CCH-HQ/model-icons repository with hand-maintained files
+      await mkdir(path.join(outDir, "assets"), { recursive: true });
+      await mkdir(path.join(outDir, "demo"), { recursive: true });
+      await mkdir(path.join(outDir, ".github/workflows"), { recursive: true });
+      await mkdir(path.join(outDir, "src/core"), { recursive: true });
+      await mkdir(path.join(outDir, "src/react"), { recursive: true });
+      await mkdir(path.join(outDir, "scripts"), { recursive: true });
+      await mkdir(path.join(outDir, "tests"), { recursive: true });
+      for (const variant of ["color", "mono", "square-bg", "circle-bg"]) {
+        await mkdir(path.join(outDir, "svg", variant), { recursive: true });
+        await writeFile(
+          path.join(outDir, "svg", variant, "stale-deleted.svg"),
+          "<svg viewBox='0 0 24 24'/>\n",
+          "utf8",
+        );
+      }
+      await mkdir(path.join(outDir, "src/icons"), { recursive: true });
+      await writeFile(
+        path.join(outDir, "src/icons/stale-deleted.ts"),
+        "export default null;\n",
+        "utf8",
+      );
+
+      const handMaintained: Record<string, string> = {
+        "README.md": "# @cch-hq/model-icons\nHand-maintained README\n",
+        "README.zh-CN.md": "# @cch-hq/model-icons\n中文说明\n",
+        "assets/preview-card.png": "FAKE_PNG_BYTES_V1",
+        "demo/index.html": "<!doctype html><title>Model Icons Demo</title>\n",
+        ".github/workflows/publish.yml": "name: Publish Package\non:\n  push:\n    tags: ['v*']\n",
+        "src/core/match.ts": "export const handMaintainedCore = true;\n",
+        "src/react/components.tsx": "export const handMaintainedReact = true;\n",
+        "scripts/build.ts": "console.log('hand-maintained build');\n",
+        "tests/matching.test.ts": "// hand-maintained test\n",
+      };
+      for (const [relPath, content] of Object.entries(handMaintained)) {
+        await writeFile(path.join(outDir, relPath), content, "utf8");
+      }
+
+      const wildcardPkgText = `${JSON.stringify(
+        {
+          name: "@cch-hq/model-icons",
+          version: "1.4.2",
+          files: ["dist", "svg", "LICENSE", "README.md"],
+          repository: {
+            type: "git",
+            url: "git+https://github.com/CCH-HQ/model-icons.git",
+          },
+          scripts: {
+            build: "bun run scripts/build.ts",
+            prepublishOnly: "bun run build",
+            typecheck: "tsc --noEmit",
+            test: "bun test",
+          },
+          exports: {
+            ".": {
+              types: "./dist/index.d.ts",
+              import: "./dist/index.mjs",
+              require: "./dist/index.cjs",
+            },
+            "./icons/*": {
+              types: "./dist/icons/*.d.ts",
+              import: "./dist/icons/*.mjs",
+              require: "./dist/icons/*.cjs",
+            },
+            "./svg/*": "./svg/*",
+            "./manifest.json": "./svg/manifest.json",
+          },
+        },
+        null,
+        2,
+      )}\n`;
+      await writeFile(path.join(outDir, "package.json"), wildcardPkgText, "utf8");
+
+      // 1. Run --sync against wildcard package.json repo
+      const firstRun = await exportModelIconsPackage({
+        registryRoot: FIXTURES_ROOT,
+        outDir,
+        sync: true,
+        silent: true,
+      });
+      expect(firstRun.syncMode).toBe(true);
+      expect(firstRun.version).toBe("1.4.2");
+      expect(firstRun.iconCount).toBe(5); // acme, color-only-lab, nova, prism, spark-pro
+      expect(firstRun.staleFilesRemoved).toBe(5); // 4 SVG variants + 1 src/icons module
+      expect(firstRun.packageJsonUpdated).toBe(false);
+
+      // Every hand-maintained file and package.json must remain byte-for-byte untouched
+      expect(await readFile(path.join(outDir, "package.json"), "utf8")).toBe(wildcardPkgText);
+      for (const [relPath, expectedContent] of Object.entries(handMaintained)) {
+        expect(await readFile(path.join(outDir, relPath), "utf8")).toBe(expectedContent);
+      }
+
+      // Stale deleted icon files must be cleanly pruned
+      for (const variant of ["color", "mono", "square-bg", "circle-bg"]) {
+        expect(await pathExists(path.join(outDir, "svg", variant, "stale-deleted.svg"))).toBe(
+          false,
+        );
+      }
+      expect(await pathExists(path.join(outDir, "src/icons/stale-deleted.ts"))).toBe(false);
+
+      // Generated svg/, manifest.json, src/generated/, and src/icons/ must be accurate
+      const manifest = JSON.parse(
+        await readFile(path.join(outDir, "svg/manifest.json"), "utf8"),
+      ) as {
+        packageVersion: string;
+        iconCount: number;
+        icons: Array<{ slug: string }>;
+      };
+      expect(manifest.packageVersion).toBe("1.4.2");
+      expect(manifest.iconCount).toBe(5);
+      expect(manifest.icons.map((i) => i.slug)).toEqual([
+        "acme",
+        "color-only-lab",
+        "nova",
+        "prism",
+        "spark-pro",
+      ]);
+
+      for (const slug of ["acme", "color-only-lab", "nova", "prism", "spark-pro"]) {
+        for (const variant of ["color", "mono", "square-bg", "circle-bg"]) {
+          expect(await pathExists(path.join(outDir, "svg", variant, `${slug}.svg`))).toBe(true);
+        }
+        expect(await pathExists(path.join(outDir, "src/icons", `${slug}.ts`))).toBe(true);
+      }
+      const catalogTs = await readFile(path.join(outDir, "src/generated/catalog-data.ts"), "utf8");
+      const svgDataTs = await readFile(path.join(outDir, "src/generated/svg-data.ts"), "utf8");
+      const iconsIndexTs = await readFile(path.join(outDir, "src/icons/index.ts"), "utf8");
+      expect(catalogTs).toContain("org:strict-brand/strict-brand");
+      expect(catalogTs).toContain("org:link-only-lab/link-only-lab");
+      expect(svgDataTs).toContain('"acme"');
+      expect(iconsIndexTs).toContain("./acme.js");
+      expect(iconsIndexTs).not.toContain("stale-deleted");
+
+      // Idempotent second run produces zero diff and zero stale removals
+      const secondRun = await exportModelIconsPackage({
+        registryRoot: FIXTURES_ROOT,
+        outDir,
+        sync: true,
+        silent: true,
+      });
+      expect(secondRun.staleFilesRemoved).toBe(0);
+      expect(secondRun.packageJsonUpdated).toBe(false);
+      expect(await readFile(path.join(outDir, "src/generated/catalog-data.ts"), "utf8")).toBe(
+        catalogTs,
+      );
+
+      // 2. Test explicit per-icon package.json "exports" synchronization (updates ONLY exports)
+      const explicitPkg = {
+        name: "@cch-hq/model-icons",
+        version: "2.3.4",
+        files: ["dist", "svg", "README.md"],
+        repository: {
+          type: "git",
+          url: "git+https://github.com/CCH-HQ/model-icons.git",
+        },
+        scripts: {
+          build: "bun run scripts/build.ts",
+          prepublishOnly: "bun run build",
+        },
+        exports: {
+          ".": {
+            types: "./dist/index.d.ts",
+            import: "./dist/index.mjs",
+            require: "./dist/index.cjs",
+          },
+          "./icons/stale-deleted": {
+            types: "./dist/icons/stale-deleted.d.ts",
+            import: "./dist/icons/stale-deleted.mjs",
+            require: "./dist/icons/stale-deleted.cjs",
+          },
+          "./icons/acme": {
+            types: "./dist/icons/acme.d.ts",
+            import: "./dist/icons/acme.mjs",
+            require: "./dist/icons/acme.cjs",
+          },
+          "./styles.css": "./dist/styles.css",
+        },
+      };
+      await writeFile(
+        path.join(outDir, "package.json"),
+        `${JSON.stringify(explicitPkg, null, 2)}\n`,
+        "utf8",
+      );
+
+      const explicitRun = await exportModelIconsPackage({
+        registryRoot: FIXTURES_ROOT,
+        outDir,
+        sync: true,
+        silent: true,
+      });
+      expect(explicitRun.version).toBe("2.3.4");
+      expect(explicitRun.packageJsonUpdated).toBe(true);
+
+      const updatedPkg = JSON.parse(
+        await readFile(path.join(outDir, "package.json"), "utf8"),
+      ) as typeof explicitPkg & { exports: Record<string, unknown> };
+      expect(updatedPkg.version).toBe("2.3.4");
+      expect(updatedPkg.scripts).toEqual(explicitPkg.scripts);
+      expect(updatedPkg.files).toEqual(explicitPkg.files);
+      expect(updatedPkg.repository).toEqual(explicitPkg.repository);
+      expect(updatedPkg.exports["."]).toEqual(explicitPkg.exports["."]);
+      expect(updatedPkg.exports["./styles.css"]).toBe("./dist/styles.css");
+      expect(updatedPkg.exports["./icons/stale-deleted"]).toBeUndefined();
+      expect(updatedPkg.exports["./icons/acme"]).toEqual({
+        types: "./dist/icons/acme.d.ts",
+        import: "./dist/icons/acme.mjs",
+        require: "./dist/icons/acme.cjs",
+      });
+      expect(updatedPkg.exports["./icons/spark-pro"]).toEqual({
+        types: "./dist/icons/spark-pro.d.ts",
+        import: "./dist/icons/spark-pro.mjs",
+        require: "./dist/icons/spark-pro.cjs",
+      });
+
+      // Second explicit-exports run must be idempotent (no further writes)
+      const explicitRepeat = syncPackageJsonExports(outDir, [
+        "acme",
+        "color-only-lab",
+        "nova",
+        "prism",
+        "spark-pro",
+      ]);
+      expect(explicitRepeat.updated).toBe(false);
+      expect(explicitRepeat.preservedVersion).toBe("2.3.4");
+
+      // 3. Test minimal package.json missing "./icons/*" receives standard icon subpaths only
+      const minimalPkg = {
+        name: "@cch-hq/model-icons",
+        version: "3.0.0",
+        scripts: { prepublishOnly: "bun run build" },
+        exports: { ".": "./dist/index.mjs" },
+      };
+      await writeFile(
+        path.join(outDir, "package.json"),
+        `${JSON.stringify(minimalPkg, null, 2)}\n`,
+        "utf8",
+      );
+      const minimalSync = syncPackageJsonExports(outDir, ["acme"]);
+      expect(minimalSync.updated).toBe(true);
+      expect(minimalSync.preservedVersion).toBe("3.0.0");
+      const minimalUpdated = JSON.parse(
+        await readFile(path.join(outDir, "package.json"), "utf8"),
+      ) as { version: string; scripts: Record<string, string>; exports: Record<string, unknown> };
+      expect(minimalUpdated.version).toBe("3.0.0");
+      expect(minimalUpdated.scripts).toEqual({ prepublishOnly: "bun run build" });
+      expect(minimalUpdated.exports["."]).toBe("./dist/index.mjs");
+      expect(minimalUpdated.exports["./icons/*"]).toEqual({
+        types: "./dist/icons/*.d.ts",
+        import: "./dist/icons/*.mjs",
+        require: "./dist/icons/*.cjs",
+      });
+      expect(minimalUpdated.exports["./svg/*"]).toBe("./svg/*");
+      expect(minimalUpdated.exports["./manifest.json"]).toBe("./svg/manifest.json");
+
+      // 4. Verify CLI argument parsing for --sync and --version
+      const parsedSync = parseExportArgs(["--out", outDir, "--sync"]);
+      expect(parsedSync.sync).toBe(true);
+      expect(parsedSync.version).toBeUndefined();
+      const parsedVer = parseExportArgs(["--out", outDir, "--version", "9.8.7"]);
+      expect(parsedVer.sync).toBe(false);
+      expect(parsedVer.version).toBe("9.8.7");
+    } finally {
+      await rm(outDir, { recursive: true, force: true });
+    }
   });
 });

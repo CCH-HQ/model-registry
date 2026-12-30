@@ -933,6 +933,7 @@ function analyzeSvgVisualsFromAst(rootSvg: OrderedXmlNode, viewBox: ViewBox): Sv
     inheritedStroke: string,
     inheritedOpacity: number,
     inDefs: boolean,
+    inClippedOrTransformed: boolean,
   ) => {
     for (const node of nodes) {
       const tagName = getElementTagName(node);
@@ -970,10 +971,19 @@ function analyzeSvgVisualsFromAst(rootSvg: OrderedXmlNode, viewBox: ViewBox): Sv
       const effectiveStroke =
         strokeAttr && strokeAttr.toLowerCase() !== "inherit" ? strokeAttr : inheritedStroke;
       const effectiveOpacity = inheritedOpacity * (opacityAttr !== null ? opacityAttr : 1);
+      const nodeClippedOrTransformed =
+        inClippedOrTransformed ||
+        Boolean(
+          attrs["@_clip-path"] ||
+            st["clip-path"] ||
+            attrs["@_mask"] ||
+            st.mask ||
+            attrs["@_transform"],
+        );
 
       if (SHAPE_ELEMENTS.has(local)) {
         let isFullBleedBgRect = false;
-        if (!seenFirstShape && local === "rect") {
+        if (!seenFirstShape && local === "rect" && !nodeClippedOrTransformed) {
           const rx = parseNumericAttr(attrs["@_x"]) ?? 0;
           const ry = parseNumericAttr(attrs["@_y"]) ?? 0;
           const rw = parseNumericAttr(attrs["@_width"]);
@@ -1008,7 +1018,14 @@ function analyzeSvgVisualsFromAst(rootSvg: OrderedXmlNode, viewBox: ViewBox): Sv
         );
       }
 
-      walkRender(children, effectiveFill, effectiveStroke, effectiveOpacity, false);
+      walkRender(
+        children,
+        effectiveFill,
+        effectiveStroke,
+        effectiveOpacity,
+        false,
+        nodeClippedOrTransformed,
+      );
     }
   };
 
@@ -1022,6 +1039,7 @@ function analyzeSvgVisualsFromAst(rootSvg: OrderedXmlNode, viewBox: ViewBox): Sv
     rootFill,
     rootStroke,
     1,
+    false,
     false,
   );
 
