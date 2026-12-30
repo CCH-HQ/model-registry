@@ -1,0 +1,64 @@
+{
+  "offer": "nous-minimax-minimax-m3-1-flash",
+  "service": "service:nousresearch/inference-api/router",
+  "target": "model:minimax/minimax-m3.1-flash",
+  "seller": "org:nousresearch/nousresearch",
+  "billingEntity": "org:nousresearch/nousresearch",
+  "callIds": [
+    "minimax/minimax-m3.1-flash"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:nousresearch/v1-models-api",
+      "sources": [
+        "source:nousresearch/v1-models-api",
+        "source:nousresearch/portal-terms"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.15",
+        "cache_read": "0.015",
+        "output": "0.6"
+      },
+      "peak": {
+        "input": "0.15",
+        "cache_read": "0.015",
+        "output": "0.6"
+      },
+      "offPeak": {
+        "input": "0.075",
+        "cache_read": "0.0075",
+        "output": "0.3"
+      },
+      "rules": {
+        "peak_offpeak": {
+          "kind": "schedule",
+          "timezone": "UTC",
+          "timeBasis": "request_start",
+          "defaultRate": "peak",
+          "windows": [
+            {
+              "start": "15:00",
+              "end": "01:00",
+              "rate": "offPeak",
+              "label": "Daily off-peak window (15:00-01:00 UTC, 0.5x of peak rates)"
+            }
+          ],
+          "source": "source:nousresearch/v1-models-api",
+          "note": "Nous /v1/models pricing.overrides defines peak 01:00-15:00 UTC ($0.15/$0.015/$0.60 per 1M tokens) and off-peak 15:00-01:00 UTC ($0.075/$0.0075/$0.30 per 1M tokens)."
+        }
+      },
+      "notes": "Programmatically parsed from https://inference-api.nousresearch.com/v1/models (USD per single token × 1,000,000) for minimax/minimax-m3.1-flash; base peak pricing ($0.15 input / $0.015 cache_read / $0.60 output) applies 01:00-15:00 UTC with daily 0.5x off-peak pricing ($0.075 / $0.0075 / $0.30) during 15:00-01:00 UTC."
+    }
+  }
+}

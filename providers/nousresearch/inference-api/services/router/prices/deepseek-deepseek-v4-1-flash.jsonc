@@ -1,0 +1,102 @@
+{
+  "offer": "nous-deepseek-deepseek-v4-1-flash",
+  "service": "service:nousresearch/inference-api/router",
+  "target": "model:deepseek/deepseek-v4.1-flash",
+  "seller": "org:nousresearch/nousresearch",
+  "billingEntity": "org:nousresearch/nousresearch",
+  "callIds": [
+    "deepseek/deepseek-v4.1-flash",
+    "deepseek/deepseek-v4.1-flash:US",
+    "deepseek/deepseek-v4.1-flash:batch"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:nousresearch/v1-models-api",
+      "sources": [
+        "source:nousresearch/v1-models-api",
+        "source:nousresearch/portal-terms"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.106",
+        "cache_read": "0.004",
+        "output": "0.513"
+      },
+      "rules": {
+        "variant-us": {
+          "kind": "region_adjustment",
+          "region": "us",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "0.363",
+            "cache_read": "0.0115",
+            "output": "1.089"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "model",
+            "op": "eq",
+            "value": "deepseek/deepseek-v4.1-flash:US"
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "US-routed variant (deepseek/deepseek-v4.1-flash:US) exact per-1M USD rates from /v1/models."
+        },
+        "variant-batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "0.05",
+            "cache_read": "0.004",
+            "output": "0.15"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "model",
+            "op": "eq",
+            "value": "deepseek/deepseek-v4.1-flash:batch"
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "Nous Inference API :batch variant (deepseek/deepseek-v4.1-flash:batch) exact per-1M USD rates from /v1/models."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "variant-us",
+            "variant-batch"
+          ],
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:nousresearch/v1-models-api",
+          "note": "A request selects a single model variant suffix (:batch, :tee, or :US) via the model parameter."
+        }
+      ],
+      "notes": "Programmatically parsed from https://inference-api.nousresearch.com/v1/models (USD per single token × 1,000,000) for deepseek/deepseek-v4.1-flash."
+    }
+  }
+}

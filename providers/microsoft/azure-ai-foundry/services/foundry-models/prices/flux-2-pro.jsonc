@@ -1,0 +1,57 @@
+{
+  "offer": "foundry-flux-2-pro",
+  "service": "service:microsoft/azure-ai-foundry/foundry-models",
+  "target": "model:bfl/flux-2-pro",
+  "seller": "org:microsoft/microsoft",
+  "billingEntity": "org:microsoft/microsoft",
+  "callIds": [
+    "FLUX.2-pro"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_megapixel",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:microsoft/azure-retail-prices-api",
+      "sources": [
+        "source:microsoft/azure-retail-prices-api",
+        "source:microsoft/learn-models-sold-by-azure",
+        "source:microsoft/foundry-deployment-types"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_megapixel",
+      "pricingStatus": "public",
+      "charges": {
+        "image_output": "0.03",
+        "image_input": "0.015"
+      },
+      "rateTables": {
+        "output_megapixel_tiers": {
+          "first_megapixel": "0.03",
+          "additional_megapixel": "0.015",
+          "reference_megapixel": "0.015"
+        }
+      },
+      "rules": {
+        "data-zone": {
+          "kind": "region_adjustment",
+          "region": "data_zone",
+          "effect": "multiplier",
+          "multiplier": "1.1",
+          "affects": [
+            "image_output",
+            "image_input"
+          ],
+          "source": "source:microsoft/foundry-deployment-types",
+          "note": "Data Zone Standard deployment incurs a +10% surcharge over Global Standard rates across input, cached input, cache write, and output meters."
+        }
+      },
+      "notes": "Programmatically parsed from Azure Retail Prices API (eastus2 / Global baseline) meters: Flux 2 Pro Initial MP Megapixel, Flux 2 Pro MP Megapixel, Flux 2 Ref MP Megapixel. FLUX.2-pro bills $0.03 for the first output megapixel, $0.015 per additional output megapixel, and $0.015 per reference input megapixel (Data Zone +10%)."
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "offer": "nous-x-ai-grok-4-6",
+  "service": "service:nousresearch/inference-api/router",
+  "target": "model:xai/grok-4.6",
+  "seller": "org:nousresearch/nousresearch",
+  "billingEntity": "org:nousresearch/nousresearch",
+  "callIds": [
+    "x-ai/grok-4.6",
+    "x-ai/grok-4.6:batch"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:nousresearch/v1-models-api",
+      "sources": [
+        "source:nousresearch/v1-models-api",
+        "source:nousresearch/portal-terms"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2",
+        "cache_read": "0.5",
+        "output": "6"
+      },
+      "rateTables": {
+        "batch_extended_context_gt_200000": {
+          "input": "3.2",
+          "cache_read": "0.8",
+          "output": "9.6"
+        }
+      },
+      "rules": {
+        "variant-batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "1.6",
+            "cache_read": "0.4",
+            "output": "4.8"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "model",
+            "op": "eq",
+            "value": "x-ai/grok-4.6:batch"
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "Nous Inference API :batch variant (x-ai/grok-4.6:batch) exact per-1M USD rates from /v1/models."
+        }
+      },
+      "notes": "Programmatically parsed from https://inference-api.nousresearch.com/v1/models (USD per single token × 1,000,000) for x-ai/grok-4.6."
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "changeId": "foundry-kling-v3-pro-fal-initial-2026-12-30",
+  "subject": "service:microsoft/azure-ai-foundry/foundry-models#prices/kling-v3-pro-fal",
+  "subjectPath": "providers/microsoft/azure-ai-foundry/services/foundry-models/prices/kling-v3-pro-fal.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T01:15:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial observed USD tariff snapshot for foundry-kling-v3-pro-fal.",
+  "sources": [
+    "source:microsoft/azure-retail-prices-api",
+    "source:microsoft/learn-models-sold-by-azure"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:microsoft/microsoft"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "Kling-V3-Pro"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "foundry-kling-v3-pro-fal"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:microsoft/azure-retail-prices-api",
+          "sources": [
+            "source:microsoft/azure-retail-prices-api",
+            "source:microsoft/learn-models-sold-by-azure"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_second",
+          "pricingStatus": "public",
+          "charges": {
+            "video_output": "0.1232"
+          },
+          "rateTables": {
+            "video_tiers": {
+              "audio_off": "0.1232",
+              "audio_on": "0.1848",
+              "audio_with_voice_control": "0.2156"
+            }
+          },
+          "rules": {
+            "tier-audio-off": {
+              "kind": "service_tier",
+              "tier": "audio_off",
+              "effect": "absolute_replace",
+              "affects": [
+                "video_output"
+              ],
+              "charges": {
+                "video_output": "0.1232"
+              },
+              "source": "source:microsoft/azure-retail-prices-api",
+              "note": "Azure Fal Kling-V3-Pro audio_off video tier ($0.1232 per output second)."
+            },
+            "tier-audio-on": {
+              "kind": "service_tier",
+              "tier": "audio_on",
+              "effect": "absolute_replace",
+              "affects": [
+                "video_output"
+              ],
+              "charges": {
+                "video_output": "0.1848"
+              },
+              "source": "source:microsoft/azure-retail-prices-api",
+              "note": "Azure Fal Kling-V3-Pro audio_on video tier ($0.1848 per output second)."
+            },
+            "tier-audio-with-voice-control": {
+              "kind": "service_tier",
+              "tier": "audio_with_voice_control",
+              "effect": "absolute_replace",
+              "affects": [
+                "video_output"
+              ],
+              "charges": {
+                "video_output": "0.2156"
+              },
+              "source": "source:microsoft/azure-retail-prices-api",
+              "note": "Azure Fal Kling-V3-Pro audio_with_voice_control video tier ($0.2156 per output second)."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "tier-audio-off",
+                "tier-audio-on",
+                "tier-audio-with-voice-control"
+              ],
+              "charges": [
+                "video_output"
+              ],
+              "source": "source:microsoft/azure-retail-prices-api",
+              "note": "Each video generation request selects one output tier."
+            }
+          ],
+          "notes": "Programmatically parsed from Azure Retail Prices API (eastus2 / Global baseline) meters: Fal Kling V3 Pro Txt to Vd Aud Off Video, Fal Kling V3 Pro Txt to Vd Aud On Video, Fal Kling V3 Pro Txt to Vd Aud + VC Video."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:microsoft/microsoft"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:microsoft/azure-ai-foundry/foundry-models"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:kling/kling-v3"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_second"
+    }
+  ]
+}

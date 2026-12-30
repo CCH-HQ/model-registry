@@ -1,0 +1,62 @@
+{
+  "offer": "nous-deepseek-deepseek-v3-2",
+  "service": "service:nousresearch/inference-api/router",
+  "target": "model:deepseek/deepseek-v3.2",
+  "seller": "org:nousresearch/nousresearch",
+  "billingEntity": "org:nousresearch/nousresearch",
+  "callIds": [
+    "deepseek/deepseek-v3.2",
+    "deepseek/deepseek-v3.2:tee"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:nousresearch/v1-models-api",
+      "sources": [
+        "source:nousresearch/v1-models-api",
+        "source:nousresearch/portal-terms"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.26",
+        "cache_read": "0.13",
+        "output": "0.38"
+      },
+      "rules": {
+        "variant-tee": {
+          "kind": "service_tier",
+          "tier": "tee",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "1.42",
+            "cache_read": "0.2982",
+            "output": "4.7"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "model",
+            "op": "eq",
+            "value": "deepseek/deepseek-v3.2:tee"
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "Nous Inference API :tee variant (deepseek/deepseek-v3.2:tee) exact per-1M USD rates from /v1/models."
+        }
+      },
+      "notes": "Programmatically parsed from https://inference-api.nousresearch.com/v1/models (USD per single token × 1,000,000) for deepseek/deepseek-v3.2."
+    }
+  }
+}

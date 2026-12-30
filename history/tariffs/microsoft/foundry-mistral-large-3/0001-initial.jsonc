@@ -1,0 +1,116 @@
+{
+  "changeId": "foundry-mistral-large-3-initial-2026-12-30",
+  "subject": "service:microsoft/azure-ai-foundry/foundry-models#prices/mistral-large-3",
+  "subjectPath": "providers/microsoft/azure-ai-foundry/services/foundry-models/prices/mistral-large-3.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T01:15:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial observed USD tariff snapshot for foundry-mistral-large-3.",
+  "sources": [
+    "source:microsoft/azure-retail-prices-api",
+    "source:microsoft/learn-models-sold-by-azure",
+    "source:microsoft/foundry-deployment-types"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:microsoft/microsoft"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "Mistral-Large-3"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "foundry-mistral-large-3"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:microsoft/azure-retail-prices-api",
+          "sources": [
+            "source:microsoft/azure-retail-prices-api",
+            "source:microsoft/learn-models-sold-by-azure",
+            "source:microsoft/foundry-deployment-types"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.5",
+            "output": "1.5"
+          },
+          "rules": {
+            "data-zone": {
+              "kind": "region_adjustment",
+              "region": "data_zone",
+              "effect": "multiplier",
+              "multiplier": "1.1",
+              "affects": [
+                "input",
+                "output"
+              ],
+              "source": "source:microsoft/foundry-deployment-types",
+              "note": "Data Zone Standard deployment incurs a +10% surcharge over Global Standard rates across input, cached input, cache write, and output meters."
+            }
+          },
+          "notes": "Programmatically parsed from Azure Retail Prices API (eastus2 / Global baseline) meters: Large 3 Inp glbl Tokens, Large 3 Outp glbl Tokens."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:microsoft/microsoft"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:microsoft/azure-ai-foundry/foundry-models"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:mistral/mistral-large-3"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

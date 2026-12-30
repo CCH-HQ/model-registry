@@ -1,0 +1,61 @@
+{
+  "offer": "nous-thinkingmachines-inkling-2-small",
+  "service": "service:nousresearch/inference-api/router",
+  "target": "model:thinkingmachines/inkling-2-small",
+  "seller": "org:nousresearch/nousresearch",
+  "billingEntity": "org:nousresearch/nousresearch",
+  "callIds": [
+    "thinkingmachines/inkling-2-small",
+    "thinkingmachines/inkling-2-small:tee"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:nousresearch/v1-models-api",
+      "sources": [
+        "source:nousresearch/v1-models-api",
+        "source:nousresearch/portal-terms"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.19",
+        "output": "1.5"
+      },
+      "rules": {
+        "variant-tee": {
+          "kind": "service_tier",
+          "tier": "tee",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "0.3",
+            "cache_read": "0.03",
+            "output": "1"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "model",
+            "op": "eq",
+            "value": "thinkingmachines/inkling-2-small:tee"
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "Nous Inference API :tee variant (thinkingmachines/inkling-2-small:tee) exact per-1M USD rates from /v1/models."
+        }
+      },
+      "notes": "Programmatically parsed from https://inference-api.nousresearch.com/v1/models (USD per single token × 1,000,000) for thinkingmachines/inkling-2-small."
+    }
+  }
+}

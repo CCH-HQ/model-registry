@@ -1,0 +1,97 @@
+{
+  "offer": "foundry-minimax-h3-fal",
+  "service": "service:microsoft/azure-ai-foundry/foundry-models",
+  "target": "model:minimax/minimax-h3",
+  "seller": "org:microsoft/microsoft",
+  "billingEntity": "org:microsoft/microsoft",
+  "callIds": [
+    "MiniMax-H3"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:microsoft/azure-retail-prices-api",
+      "sources": [
+        "source:microsoft/azure-retail-prices-api",
+        "source:microsoft/learn-models-sold-by-azure"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.08"
+      },
+      "rateTables": {
+        "video_tiers": {
+          "480p": "0.05",
+          "768p": "0.08",
+          "1080p": "0.16"
+        }
+      },
+      "rules": {
+        "tier-480p": {
+          "kind": "service_tier",
+          "tier": "480p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.05"
+          },
+          "source": "source:microsoft/azure-retail-prices-api",
+          "note": "Azure Fal MiniMax-H3 480p video tier ($0.05 per output second)."
+        },
+        "tier-768p": {
+          "kind": "service_tier",
+          "tier": "768p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.08"
+          },
+          "source": "source:microsoft/azure-retail-prices-api",
+          "note": "Azure Fal MiniMax-H3 768p video tier ($0.08 per output second)."
+        },
+        "tier-1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.16"
+          },
+          "source": "source:microsoft/azure-retail-prices-api",
+          "note": "Azure Fal MiniMax-H3 1080p video tier ($0.16 per output second)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "tier-480p",
+            "tier-768p",
+            "tier-1080p"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "source": "source:microsoft/azure-retail-prices-api",
+          "note": "Each video generation request selects one output tier."
+        }
+      ],
+      "notes": "Programmatically parsed from Azure Retail Prices API (eastus2 / Global baseline) meters: Fal MM H3 Mx Txt-Vd 480 Video, Fal MM H3 Mx Txt-Vd 768 Video, Fal MM H3 Mx Txt-Vd 1080 Video (meter label 'Fal MM H3 Mx' corresponds to MiniMax H3 Max; bound to canonical model:minimax/minimax-h3 since no separate h3-max model record exists)."
+    }
+  }
+}

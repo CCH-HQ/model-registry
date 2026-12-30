@@ -1,0 +1,102 @@
+{
+  "offer": "nous-x-ai-grok-4-3",
+  "service": "service:nousresearch/inference-api/router",
+  "target": "model:xai/grok-4.3",
+  "seller": "org:nousresearch/nousresearch",
+  "billingEntity": "org:nousresearch/nousresearch",
+  "callIds": [
+    "x-ai/grok-4.3",
+    "x-ai/grok-4.3:batch"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:nousresearch/v1-models-api",
+      "sources": [
+        "source:nousresearch/v1-models-api",
+        "source:nousresearch/portal-terms"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.25",
+        "cache_read": "0.2",
+        "output": "2.5"
+      },
+      "rateTables": {
+        "batch_extended_context_gt_200000": {
+          "input": "2",
+          "cache_read": "0.32",
+          "output": "4"
+        },
+        "web_search_addon": {
+          "per_request_usd": "0.005"
+        }
+      },
+      "rules": {
+        "context-tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "bands": {
+            "standard": {
+              "lte": 200000,
+              "charges": {
+                "input": "1.25",
+                "cache_read": "0.2",
+                "output": "2.5"
+              }
+            },
+            "extended": {
+              "gt": 200000,
+              "charges": {
+                "input": "2.5",
+                "cache_read": "0.4",
+                "output": "5"
+              }
+            }
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "Extended context pricing when prompt tokens exceed 200,000 (per pricing.overrides in /v1/models)."
+        },
+        "variant-batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "1",
+            "cache_read": "0.16",
+            "output": "2"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "model",
+            "op": "eq",
+            "value": "x-ai/grok-4.3:batch"
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "Nous Inference API :batch variant (x-ai/grok-4.3:batch) exact per-1M USD rates from /v1/models."
+        }
+      },
+      "notes": "Programmatically parsed from https://inference-api.nousresearch.com/v1/models (USD per single token × 1,000,000) for x-ai/grok-4.3. Optional web_search add-on: $0.005 per request."
+    }
+  }
+}

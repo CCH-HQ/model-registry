@@ -1,0 +1,50 @@
+{
+  "offer": "foundry-grok-code-fast-1",
+  "service": "service:microsoft/azure-ai-foundry/foundry-models",
+  "target": "model:xai/grok-code-fast-1",
+  "seller": "org:microsoft/microsoft",
+  "billingEntity": "org:microsoft/microsoft",
+  "callIds": [
+    "grok-code-fast-1"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:microsoft/azure-retail-prices-api",
+      "sources": [
+        "source:microsoft/azure-retail-prices-api",
+        "source:microsoft/learn-models-sold-by-azure",
+        "source:microsoft/foundry-deployment-types"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.2",
+        "output": "1.5"
+      },
+      "rules": {
+        "data-zone": {
+          "kind": "region_adjustment",
+          "region": "data_zone",
+          "effect": "multiplier",
+          "multiplier": "1.1",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "source": "source:microsoft/foundry-deployment-types",
+          "note": "Data Zone Standard deployment incurs a +10% surcharge over Global Standard rates across input, cached input, cache write, and output meters."
+        }
+      },
+      "notes": "Programmatically parsed from Azure Retail Prices API (eastus2 / Global baseline) meters: Code Fast 1 Inp glbl Tokens, Code Fast 1 Outp glbl Tokens."
+    }
+  }
+}

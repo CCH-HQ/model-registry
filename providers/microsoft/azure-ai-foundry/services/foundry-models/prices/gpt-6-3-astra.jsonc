@@ -1,0 +1,124 @@
+{
+  "offer": "foundry-gpt-6-3-astra",
+  "service": "service:microsoft/azure-ai-foundry/foundry-models",
+  "target": "model:openai/gpt-6.3-astra",
+  "seller": "org:microsoft/microsoft",
+  "billingEntity": "org:microsoft/microsoft",
+  "callIds": [
+    "gpt-6.3-astra"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:microsoft/azure-retail-prices-api",
+      "sources": [
+        "source:microsoft/azure-retail-prices-api",
+        "source:microsoft/learn-models-sold-by-azure",
+        "source:microsoft/foundry-openai-pricing",
+        "source:microsoft/foundry-deployment-types",
+        "source:microsoft/foundry-prompt-caching"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "8",
+        "cache_read": "0.4",
+        "cache_write": "10",
+        "output": "40"
+      },
+      "rateTables": {
+        "cache_write_12h": {
+          "short_context_global": "20",
+          "long_context_global": "40"
+        }
+      },
+      "rules": {
+        "context-tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "output"
+          ],
+          "bands": {
+            "standard": {
+              "lte": 272000,
+              "charges": {
+                "input": "8",
+                "cache_read": "0.4",
+                "cache_write": "10",
+                "output": "40"
+              }
+            },
+            "long_context": {
+              "gt": 272000,
+              "charges": {
+                "input": "16",
+                "cache_read": "0.8",
+                "cache_write": "20",
+                "output": "60"
+              }
+            }
+          },
+          "source": "source:microsoft/azure-retail-prices-api",
+          "note": "Azure Foundry long-context pricing applies when prompt input exceeds 272,000 tokens."
+        },
+        "data-zone": {
+          "kind": "region_adjustment",
+          "region": "data_zone",
+          "effect": "multiplier",
+          "multiplier": "1.1",
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "output"
+          ],
+          "source": "source:microsoft/foundry-deployment-types",
+          "note": "Data Zone Standard deployment incurs a +10% surcharge over Global Standard rates across input, cached input, cache write, and output meters."
+        },
+        "flex": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "multiplier",
+          "multiplier": "0.5",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:microsoft/azure-retail-prices-api",
+          "note": "Global Flex tier bills at 50% of Global Standard rates (including 50% on cache write meters where published in Azure Retail Prices)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "flex",
+            "data-zone"
+          ],
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:microsoft/foundry-deployment-types",
+          "note": "Global Flex applies on Global endpoints rather than Data Zone Standard deployments."
+        }
+      ],
+      "notes": "Programmatically parsed from Azure Retail Prices API (eastus2 / Global baseline) meters: 6.3 astra ShortCo Inp Std Gl 1M Tokens, 6.3 astra ShortCo Opt Std Gl 1M Tokens, 6.3 astra ShortCo Cd Inp Std Gl 1M Tokens, 6.3 astra ShortCo Cd Wr Std Gl 1M Tokens, 6.3 astra LongCo Inp Std Gl 1M Tokens, 6.3 astra LongCo Opt Std Gl 1M Tokens. 12-hour prompt cache write meters: $20/1M (short context) and $40/1M (long context)."
+    }
+  }
+}

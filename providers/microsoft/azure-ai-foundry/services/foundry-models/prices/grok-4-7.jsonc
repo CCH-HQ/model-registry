@@ -1,0 +1,83 @@
+{
+  "offer": "foundry-grok-4-7",
+  "service": "service:microsoft/azure-ai-foundry/foundry-models",
+  "target": "model:xai/grok-4.7",
+  "seller": "org:microsoft/microsoft",
+  "billingEntity": "org:microsoft/microsoft",
+  "callIds": [
+    "grok-4.7"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:microsoft/azure-retail-prices-api",
+      "sources": [
+        "source:microsoft/azure-retail-prices-api",
+        "source:microsoft/learn-models-sold-by-azure",
+        "source:microsoft/foundry-deployment-types",
+        "source:microsoft/foundry-prompt-caching"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2",
+        "output": "6",
+        "cache_read": "0.5"
+      },
+      "rules": {
+        "context-tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "bands": {
+            "standard": {
+              "lte": 128000,
+              "charges": {
+                "input": "2",
+                "output": "6",
+                "cache_read": "0.5"
+              }
+            },
+            "long_context": {
+              "gt": 128000,
+              "charges": {
+                "input": "4",
+                "cache_read": "1",
+                "output": "12"
+              }
+            }
+          },
+          "source": "source:microsoft/azure-retail-prices-api",
+          "note": "Azure Foundry long-context pricing applies when prompt input exceeds 128,000 tokens."
+        },
+        "data-zone": {
+          "kind": "region_adjustment",
+          "region": "data_zone",
+          "effect": "multiplier",
+          "multiplier": "1.1",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "source": "source:microsoft/foundry-deployment-types",
+          "note": "Data Zone Standard deployment incurs a +10% surcharge over Global Standard rates across input, cached input, cache write, and output meters."
+        }
+      },
+      "notes": "Programmatically parsed from Azure Retail Prices API (eastus2 / Global baseline) meters: 4.7 Inp glbl 1M Tokens, 4.7 Outp glbl 1M Tokens."
+    }
+  }
+}

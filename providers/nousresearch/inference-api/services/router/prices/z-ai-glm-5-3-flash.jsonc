@@ -1,0 +1,127 @@
+{
+  "offer": "nous-z-ai-glm-5-3-flash",
+  "service": "service:nousresearch/inference-api/router",
+  "target": "model:zhipu/glm-5.3-flash",
+  "seller": "org:nousresearch/nousresearch",
+  "billingEntity": "org:nousresearch/nousresearch",
+  "callIds": [
+    "z-ai/glm-5.3-flash",
+    "z-ai/glm-5.3-flash:US",
+    "z-ai/glm-5.3-flash:batch",
+    "z-ai/glm-5.3-flash:tee"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:nousresearch/v1-models-api",
+      "sources": [
+        "source:nousresearch/v1-models-api",
+        "source:nousresearch/portal-terms"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.12",
+        "cache_read": "0.024",
+        "output": "0.4"
+      },
+      "rules": {
+        "variant-us": {
+          "kind": "region_adjustment",
+          "region": "us",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "0.2475",
+            "cache_read": "0.0495",
+            "output": "0.825"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "model",
+            "op": "eq",
+            "value": "z-ai/glm-5.3-flash:US"
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "US-routed variant (z-ai/glm-5.3-flash:US) exact per-1M USD rates from /v1/models."
+        },
+        "variant-batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "0.023",
+            "cache_read": "0.009",
+            "output": "0.068"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "model",
+            "op": "eq",
+            "value": "z-ai/glm-5.3-flash:batch"
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "Nous Inference API :batch variant (z-ai/glm-5.3-flash:batch) exact per-1M USD rates from /v1/models."
+        },
+        "variant-tee": {
+          "kind": "service_tier",
+          "tier": "tee",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "0.08",
+            "cache_read": "0.012",
+            "output": "0.5"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "model",
+            "op": "eq",
+            "value": "z-ai/glm-5.3-flash:tee"
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "Nous Inference API :tee variant (z-ai/glm-5.3-flash:tee) exact per-1M USD rates from /v1/models."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "variant-us",
+            "variant-batch",
+            "variant-tee"
+          ],
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:nousresearch/v1-models-api",
+          "note": "A request selects a single model variant suffix (:batch, :tee, or :US) via the model parameter."
+        }
+      ],
+      "notes": "Programmatically parsed from https://inference-api.nousresearch.com/v1/models (USD per single token × 1,000,000) for z-ai/glm-5.3-flash."
+    }
+  }
+}

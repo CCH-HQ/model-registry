@@ -1,0 +1,46 @@
+{
+  "name": "Azure AI Foundry Partner & OpenAI Models",
+  "provider": "provider:microsoft/azure-ai-foundry",
+  "seller": "org:microsoft/microsoft",
+  "operator": "org:microsoft/microsoft",
+  "billingEntity": "org:microsoft/microsoft",
+  "channel": {
+    "origin": "partner",
+    "sale": "marketplace",
+    "operation": "managedPartner",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-compatible",
+    "openai-responses"
+  ],
+  "endpoints": [
+    {
+      "url": "https://{resource-name}.services.ai.azure.com/models",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Microsoft Foundry Models unified inference endpoint supporting Global Standard, Data Zone Standard (+10%), Regional, Global Batch, and Flex deployments billed via Azure Retail Prices."
+    },
+    {
+      "url": "https://{resource-name}.openai.azure.com/openai/v1",
+      "protocol": "openai-responses",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Azure OpenAI v1 endpoint in Microsoft Foundry supporting Responses API, Chat Completions, Embeddings, and Global Batch."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "notes": "Models sold directly by Azure (OpenAI, DeepSeek, xAI, Moonshot, Cohere, Mistral, Meta, BFL) and Microsoft Foundry partner deployments (Baseten, Fireworks, Fal) priced in USD (tax-exclusive) via the official Azure Retail Prices API (eastus2 / global baseline). Global Standard is the base tier; Data Zone Standard adds a +10% surcharge; Global Batch and Flex provide 50% discounts on eligible models.",
+  "sources": [
+    "source:microsoft/azure-retail-prices-api",
+    "source:microsoft/azure-ai-foundry-pricing",
+    "source:microsoft/learn-models-sold-by-azure",
+    "source:microsoft/foundry-openai-pricing",
+    "source:microsoft/foundry-deployment-types",
+    "source:microsoft/foundry-batch-docs",
+    "source:microsoft/foundry-prompt-caching"
+  ]
+}

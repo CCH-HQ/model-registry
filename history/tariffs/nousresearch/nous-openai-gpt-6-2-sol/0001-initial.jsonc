@@ -1,0 +1,138 @@
+{
+  "changeId": "nous-openai-gpt-6-2-sol-initial-2026-12-30",
+  "subject": "service:nousresearch/inference-api/router#prices/openai-gpt-6-2-sol",
+  "subjectPath": "providers/nousresearch/inference-api/services/router/prices/openai-gpt-6-2-sol.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T01:15:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial observed USD tariff snapshot for nous-openai-gpt-6-2-sol.",
+  "sources": [
+    "source:nousresearch/v1-models-api",
+    "source:nousresearch/portal-terms"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:nousresearch/nousresearch"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "openai/gpt-6.2-sol",
+        "openai/gpt-6.2-sol:batch"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "nous-openai-gpt-6-2-sol"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:nousresearch/v1-models-api",
+          "sources": [
+            "source:nousresearch/v1-models-api",
+            "source:nousresearch/portal-terms"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "2",
+            "cache_read": "0.1",
+            "cache_write": "2.5",
+            "output": "10"
+          },
+          "rateTables": {
+            "batch_extended_context_gt_272000": {
+              "input": "2",
+              "cache_read": "0.1",
+              "cache_write": "2.5",
+              "output": "7.5"
+            }
+          },
+          "rules": {
+            "variant-batch": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "cache_read",
+                "cache_write",
+                "output"
+              ],
+              "charges": {
+                "input": "1",
+                "cache_read": "0.05",
+                "cache_write": "1.25",
+                "output": "5"
+              },
+              "when": {
+                "kind": "body_matches",
+                "field": "model",
+                "op": "eq",
+                "value": "openai/gpt-6.2-sol:batch"
+              },
+              "source": "source:nousresearch/v1-models-api",
+              "note": "Nous Inference API :batch variant (openai/gpt-6.2-sol:batch) exact per-1M USD rates from /v1/models."
+            }
+          },
+          "notes": "Programmatically parsed from https://inference-api.nousresearch.com/v1/models (USD per single token × 1,000,000) for openai/gpt-6.2-sol."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:nousresearch/nousresearch"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:nousresearch/inference-api/router"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:openai/gpt-6.2-sol"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

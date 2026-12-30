@@ -1,0 +1,35 @@
+{
+  "name": "Nous Portal Unified Inference Router",
+  "provider": "provider:nousresearch/inference-api",
+  "seller": "org:nousresearch/nousresearch",
+  "operator": "org:nousresearch/nousresearch",
+  "billingEntity": "org:nousresearch/nousresearch",
+  "channel": {
+    "origin": "external",
+    "sale": "resale",
+    "operation": "upstream",
+    "routing": "relay",
+    "authorization": "unverified"
+  },
+  "protocols": [
+    "openai-compatible"
+  ],
+  "endpoints": [
+    {
+      "url": "https://inference-api.nousresearch.com/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "OpenAI-compatible unified router API billed in USD (tax-exclusive per Nous Portal Terms of Service). Supports standard model IDs plus :batch, :tee, :US, and :free variant suffixes."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "notes": "Public zero-auth catalog at https://inference-api.nousresearch.com/v1/models publishes real-time per-token USD rates (multiplied by 1,000,000 for per-1M-token tariffs) across 436 endpoints including :batch, :tee, :US, and :free variants. All fees are exclusive of taxes per portal.nousresearch.com/terms.",
+  "sources": [
+    "source:nousresearch/portal-api-docs",
+    "source:nousresearch/v1-models-api",
+    "source:nousresearch/portal-terms",
+    "source:nousresearch/portal-privacy"
+  ]
+}

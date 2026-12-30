@@ -1,0 +1,102 @@
+{
+  "offer": "nous-qwen-qwen4-35b-a3b",
+  "service": "service:nousresearch/inference-api/router",
+  "target": "model:alibaba/qwen4-35b-a3b",
+  "seller": "org:nousresearch/nousresearch",
+  "billingEntity": "org:nousresearch/nousresearch",
+  "callIds": [
+    "qwen/qwen4-35b-a3b",
+    "qwen/qwen4-35b-a3b:batch",
+    "qwen/qwen4-35b-a3b:tee"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:nousresearch/v1-models-api",
+      "sources": [
+        "source:nousresearch/v1-models-api",
+        "source:nousresearch/portal-terms"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.06",
+        "cache_read": "0.003",
+        "output": "0.36"
+      },
+      "rules": {
+        "variant-batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "0.03",
+            "cache_read": "0.002",
+            "output": "0.18"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "model",
+            "op": "eq",
+            "value": "qwen/qwen4-35b-a3b:batch"
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "Nous Inference API :batch variant (qwen/qwen4-35b-a3b:batch) exact per-1M USD rates from /v1/models."
+        },
+        "variant-tee": {
+          "kind": "service_tier",
+          "tier": "tee",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "0.029",
+            "cache_read": "0.0014",
+            "output": "0.175"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "model",
+            "op": "eq",
+            "value": "qwen/qwen4-35b-a3b:tee"
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "Nous Inference API :tee variant (qwen/qwen4-35b-a3b:tee) exact per-1M USD rates from /v1/models."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "variant-batch",
+            "variant-tee"
+          ],
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:nousresearch/v1-models-api",
+          "note": "A request selects a single model variant suffix (:batch, :tee, or :US) via the model parameter."
+        }
+      ],
+      "notes": "Programmatically parsed from https://inference-api.nousresearch.com/v1/models (USD per single token × 1,000,000) for qwen/qwen4-35b-a3b."
+    }
+  }
+}

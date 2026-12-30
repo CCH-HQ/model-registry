@@ -1,0 +1,85 @@
+{
+  "offer": "foundry-o4-mini",
+  "service": "service:microsoft/azure-ai-foundry/foundry-models",
+  "target": "model:openai/o4-mini",
+  "seller": "org:microsoft/microsoft",
+  "billingEntity": "org:microsoft/microsoft",
+  "callIds": [
+    "o4-mini"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:microsoft/azure-retail-prices-api",
+      "sources": [
+        "source:microsoft/azure-retail-prices-api",
+        "source:microsoft/learn-models-sold-by-azure",
+        "source:microsoft/foundry-openai-pricing",
+        "source:microsoft/foundry-deployment-types",
+        "source:microsoft/foundry-batch-docs",
+        "source:microsoft/foundry-prompt-caching"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.1",
+        "output": "4.4",
+        "cache_read": "0.275"
+      },
+      "rules": {
+        "data-zone": {
+          "kind": "region_adjustment",
+          "region": "data_zone",
+          "effect": "multiplier",
+          "multiplier": "1.1",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "source": "source:microsoft/foundry-deployment-types",
+          "note": "Data Zone Standard deployment incurs a +10% surcharge over Global Standard rates across input, cached input, cache write, and output meters."
+        },
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "multiplier": "0.5",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "source": "source:microsoft/foundry-batch-docs",
+          "note": "Global Batch / Data Zone Batch API processes asynchronous requests within 24 hours at a 50% discount off Standard rates."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "stack",
+          "order": [
+            "data-zone",
+            "batch"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "source": "source:microsoft/foundry-batch-docs",
+          "note": "Data Zone Batch applies the 50% Batch discount on top of the +10% Data Zone baseline (0.55x Global Standard)."
+        }
+      ],
+      "notes": "Programmatically parsed from Azure Retail Prices API (eastus2 / Global baseline) meters: o4-mini 0416 Inp glbl Tokens."
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "offer": "foundry-deepseek-v4-pro",
+  "service": "service:microsoft/azure-ai-foundry/foundry-models",
+  "target": "model:deepseek/deepseek-v4-pro",
+  "seller": "org:microsoft/microsoft",
+  "billingEntity": "org:microsoft/microsoft",
+  "callIds": [
+    "DeepSeek-V4-Pro"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:microsoft/azure-retail-prices-api",
+      "sources": [
+        "source:microsoft/azure-retail-prices-api",
+        "source:microsoft/learn-models-sold-by-azure",
+        "source:microsoft/foundry-deployment-types",
+        "source:microsoft/foundry-prompt-caching"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.74",
+        "output": "3.48",
+        "cache_read": "0.145"
+      },
+      "rules": {
+        "data-zone": {
+          "kind": "region_adjustment",
+          "region": "data_zone",
+          "effect": "multiplier",
+          "multiplier": "1.1",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "source": "source:microsoft/foundry-deployment-types",
+          "note": "Data Zone Standard deployment incurs a +10% surcharge over Global Standard rates across input, cached input, cache write, and output meters."
+        }
+      },
+      "notes": "Programmatically parsed from Azure Retail Prices API (eastus2 / Global baseline) meters: V4 Pro Inp glbl Tokens, V4 Pro Outp glbl Tokens."
+    }
+  }
+}

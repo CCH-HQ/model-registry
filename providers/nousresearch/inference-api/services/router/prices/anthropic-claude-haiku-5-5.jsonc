@@ -1,0 +1,76 @@
+{
+  "offer": "nous-anthropic-claude-haiku-5-5",
+  "service": "service:nousresearch/inference-api/router",
+  "target": "model:anthropic/claude-haiku-5-5",
+  "seller": "org:nousresearch/nousresearch",
+  "billingEntity": "org:nousresearch/nousresearch",
+  "callIds": [
+    "anthropic/claude-haiku-5.5",
+    "anthropic/claude-haiku-5.5:batch"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:nousresearch/v1-models-api",
+      "sources": [
+        "source:nousresearch/v1-models-api",
+        "source:nousresearch/portal-terms"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.1",
+        "cache_read": "0.01",
+        "cache_write": "0.125",
+        "output": "0.5"
+      },
+      "rateTables": {
+        "batch_extended_context_gt_100000": {
+          "input": "0.25",
+          "cache_read": "0.025",
+          "cache_write": "0.3125",
+          "cache_write_1h": "0.5",
+          "output": "1.25"
+        }
+      },
+      "rules": {
+        "variant-batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_1h",
+            "output"
+          ],
+          "charges": {
+            "input": "0.05",
+            "cache_read": "0.005",
+            "cache_write": "0.0625",
+            "cache_write_1h": "0.1",
+            "output": "0.25"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "model",
+            "op": "eq",
+            "value": "anthropic/claude-haiku-5.5:batch"
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "Nous Inference API :batch variant (anthropic/claude-haiku-5.5:batch) exact per-1M USD rates from /v1/models."
+        }
+      },
+      "notes": "Programmatically parsed from https://inference-api.nousresearch.com/v1/models (USD per single token × 1,000,000) for anthropic/claude-haiku-5.5."
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "offer": "nous-anthropic-claude-fable-5-2",
+  "service": "service:nousresearch/inference-api/router",
+  "target": "model:anthropic/claude-fable-5-2",
+  "seller": "org:nousresearch/nousresearch",
+  "billingEntity": "org:nousresearch/nousresearch",
+  "callIds": [
+    "anthropic/claude-fable-5.2",
+    "anthropic/claude-fable-5.2:batch"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:nousresearch/v1-models-api",
+      "sources": [
+        "source:nousresearch/v1-models-api",
+        "source:nousresearch/portal-terms"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "8",
+        "cache_read": "0.2",
+        "cache_write": "10",
+        "output": "40"
+      },
+      "rules": {
+        "variant-batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_1h",
+            "output"
+          ],
+          "charges": {
+            "input": "4",
+            "cache_read": "0.1",
+            "cache_write": "5",
+            "cache_write_1h": "8",
+            "output": "20"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "model",
+            "op": "eq",
+            "value": "anthropic/claude-fable-5.2:batch"
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "Nous Inference API :batch variant (anthropic/claude-fable-5.2:batch) exact per-1M USD rates from /v1/models."
+        }
+      },
+      "notes": "Programmatically parsed from https://inference-api.nousresearch.com/v1/models (USD per single token × 1,000,000) for anthropic/claude-fable-5.2."
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "offer": "nous-google-gemma-4-31b-it",
+  "service": "service:nousresearch/inference-api/router",
+  "target": "model:google/gemma-4-31b-it",
+  "seller": "org:nousresearch/nousresearch",
+  "billingEntity": "org:nousresearch/nousresearch",
+  "callIds": [
+    "google/gemma-4-31b-it",
+    "google/gemma-4-31b-it:tee"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:nousresearch/v1-models-api",
+      "sources": [
+        "source:nousresearch/v1-models-api",
+        "source:nousresearch/portal-terms"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.083",
+        "cache_read": "0.042",
+        "output": "0.139"
+      },
+      "rules": {
+        "variant-tee": {
+          "kind": "service_tier",
+          "tier": "tee",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "0.095",
+            "cache_read": "0.0561",
+            "output": "0.29"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "model",
+            "op": "eq",
+            "value": "google/gemma-4-31b-it:tee"
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "Nous Inference API :tee variant (google/gemma-4-31b-it:tee) exact per-1M USD rates from /v1/models."
+        }
+      },
+      "notes": "Programmatically parsed from https://inference-api.nousresearch.com/v1/models (USD per single token × 1,000,000) for google/gemma-4-31b-it."
+    }
+  }
+}

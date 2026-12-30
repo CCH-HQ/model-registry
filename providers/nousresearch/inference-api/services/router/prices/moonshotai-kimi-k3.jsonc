@@ -1,0 +1,102 @@
+{
+  "offer": "nous-moonshotai-kimi-k3",
+  "service": "service:nousresearch/inference-api/router",
+  "target": "model:moonshot/kimi-k3",
+  "seller": "org:nousresearch/nousresearch",
+  "billingEntity": "org:nousresearch/nousresearch",
+  "callIds": [
+    "moonshotai/kimi-k3",
+    "moonshotai/kimi-k3:US",
+    "moonshotai/kimi-k3:batch"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:nousresearch/v1-models-api",
+      "sources": [
+        "source:nousresearch/v1-models-api",
+        "source:nousresearch/portal-terms"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.99",
+        "cache_read": "0.2",
+        "output": "8.99"
+      },
+      "rules": {
+        "variant-us": {
+          "kind": "region_adjustment",
+          "region": "us",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "3.63",
+            "cache_read": "0.363",
+            "output": "18.15"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "model",
+            "op": "eq",
+            "value": "moonshotai/kimi-k3:US"
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "US-routed variant (moonshotai/kimi-k3:US) exact per-1M USD rates from /v1/models."
+        },
+        "variant-batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "2.28",
+            "cache_read": "0.228",
+            "output": "11.4"
+          },
+          "when": {
+            "kind": "body_matches",
+            "field": "model",
+            "op": "eq",
+            "value": "moonshotai/kimi-k3:batch"
+          },
+          "source": "source:nousresearch/v1-models-api",
+          "note": "Nous Inference API :batch variant (moonshotai/kimi-k3:batch) exact per-1M USD rates from /v1/models."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "variant-us",
+            "variant-batch"
+          ],
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:nousresearch/v1-models-api",
+          "note": "A request selects a single model variant suffix (:batch, :tee, or :US) via the model parameter."
+        }
+      ],
+      "notes": "Programmatically parsed from https://inference-api.nousresearch.com/v1/models (USD per single token × 1,000,000) for moonshotai/kimi-k3."
+    }
+  }
+}

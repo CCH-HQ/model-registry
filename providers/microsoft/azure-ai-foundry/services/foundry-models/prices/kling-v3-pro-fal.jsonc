@@ -1,0 +1,97 @@
+{
+  "offer": "foundry-kling-v3-pro-fal",
+  "service": "service:microsoft/azure-ai-foundry/foundry-models",
+  "target": "model:kling/kling-v3",
+  "seller": "org:microsoft/microsoft",
+  "billingEntity": "org:microsoft/microsoft",
+  "callIds": [
+    "Kling-V3-Pro"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:microsoft/azure-retail-prices-api",
+      "sources": [
+        "source:microsoft/azure-retail-prices-api",
+        "source:microsoft/learn-models-sold-by-azure"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.1232"
+      },
+      "rateTables": {
+        "video_tiers": {
+          "audio_off": "0.1232",
+          "audio_on": "0.1848",
+          "audio_with_voice_control": "0.2156"
+        }
+      },
+      "rules": {
+        "tier-audio-off": {
+          "kind": "service_tier",
+          "tier": "audio_off",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.1232"
+          },
+          "source": "source:microsoft/azure-retail-prices-api",
+          "note": "Azure Fal Kling-V3-Pro audio_off video tier ($0.1232 per output second)."
+        },
+        "tier-audio-on": {
+          "kind": "service_tier",
+          "tier": "audio_on",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.1848"
+          },
+          "source": "source:microsoft/azure-retail-prices-api",
+          "note": "Azure Fal Kling-V3-Pro audio_on video tier ($0.1848 per output second)."
+        },
+        "tier-audio-with-voice-control": {
+          "kind": "service_tier",
+          "tier": "audio_with_voice_control",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.2156"
+          },
+          "source": "source:microsoft/azure-retail-prices-api",
+          "note": "Azure Fal Kling-V3-Pro audio_with_voice_control video tier ($0.2156 per output second)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "tier-audio-off",
+            "tier-audio-on",
+            "tier-audio-with-voice-control"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "source": "source:microsoft/azure-retail-prices-api",
+          "note": "Each video generation request selects one output tier."
+        }
+      ],
+      "notes": "Programmatically parsed from Azure Retail Prices API (eastus2 / Global baseline) meters: Fal Kling V3 Pro Txt to Vd Aud Off Video, Fal Kling V3 Pro Txt to Vd Aud On Video, Fal Kling V3 Pro Txt to Vd Aud + VC Video."
+    }
+  }
+}
