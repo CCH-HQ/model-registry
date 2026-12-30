@@ -1,0 +1,34 @@
+{
+  "name": "Novita Agent Sandbox Template & Snapshot Storage",
+  "owner": "org:novita/novita",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Novita AI Agent Sandbox 模板与快照持久化存储服务，用于保存自定义沙箱启动模板及暂停后的环境快照。每个账户共享 60 GiB 免费存储额度，超出部分按每 GiB 每小时计费。",
+    "en": "Novita AI Agent Sandbox Storage persists custom sandbox templates and paused runtime snapshots, sharing one 60 GiB free allowance per account before hourly per-GiB storage billing applies."
+  },
+  "meter": "storage_gib_hour",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:novita/novita-ai/serverless"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:novita/sandbox-pricing",
+      "unit": "per_GB_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "storage": {
+          "price": "0.00009",
+          "unit": "per_GB_hour",
+          "note": "$0.00009 / GiB / hour for combined template + snapshot storage beyond 60 GiB free account allowance."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:novita/sandbox-pricing",
+    "source:novita/pricing"
+  ]
+}

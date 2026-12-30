@@ -1,0 +1,68 @@
+{
+  "name": "Baseten On-Demand GPU Training Compute",
+  "owner": "org:baseten/baseten",
+  "category": "fine_tuning",
+  "description": {
+    "zh-CN": "Baseten 平台按需 GPU 微调与模型训练算力服务，覆盖 L4、A10G、H100 MIG、RTX PRO 6000、H100、B200、B300 与 GB300 八档显存规格，按分钟精确计量。",
+    "en": "Baseten On-Demand Training Compute provisions dedicated GPU capacity for model fine-tuning and training across eight accelerator tiers from 24 GiB L4 and A10G up to 288 GiB B300 and GB300, metered per GPU minute."
+  },
+  "meter": "gpu_minute",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:baseten/baseten/model-apis"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:baseten/pricing",
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "gpu_a10g_24g": {
+          "price": "0.02012",
+          "unit": "per_minute",
+          "note": "A10G 24 GiB VRAM: $0.02012/min (~$1.2072/hr)."
+        },
+        "gpu_l4_24g": {
+          "price": "0.02833",
+          "unit": "per_minute",
+          "note": "L4 24 GiB VRAM: $0.02833/min (~$1.70/hr)."
+        },
+        "gpu_h100_mig_40g": {
+          "price": "0.0625",
+          "unit": "per_minute",
+          "note": "H100 MIG 40 GiB VRAM: $0.0625/min (~$3.75/hr)."
+        },
+        "gpu_rtx_pro_6000_96g": {
+          "price": "0.08333",
+          "unit": "per_minute",
+          "note": "RTX-PRO-6000 96 GiB VRAM: $0.08333/min (~$5.00/hr)."
+        },
+        "gpu_h100_80g": {
+          "price": "0.10833",
+          "unit": "per_minute",
+          "note": "H100 80 GiB VRAM: $0.10833/min (~$6.50/hr)."
+        },
+        "gpu_b200_192g": {
+          "price": "0.16633",
+          "unit": "per_minute",
+          "note": "B200 192 GiB VRAM: $0.16633/min (~$9.98/hr)."
+        },
+        "gpu_b300_288g": {
+          "price": "0.25",
+          "unit": "per_minute",
+          "note": "B300 288 GiB VRAM: $0.25/min (~$15.00/hr)."
+        },
+        "gpu_gb300_288g": {
+          "price": "0.31667",
+          "unit": "per_minute",
+          "note": "GB300 288 GiB VRAM: $0.31667/min (~$19.00/hr)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:baseten/pricing"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "Sarvam Language Identification",
+  "owner": "org:sarvam/sarvam",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Sarvam AI 文本语种识别接口，面向印度及多语种混合文本输入自动检测源语言与脚本类别。按每千字符以印度卢比原生计费，Growth 与 Business 套餐享有阶梯折扣。",
+    "en": "Sarvam AI's Language Identification API detects language and script across Indian and multilingual text inputs, billed natively in INR per 1,000 characters with volume-tier discounts on Growth and Business plans."
+  },
+  "meter": "input_1k_characters",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:sarvam/sarvam-api/speech-and-language"
+  ],
+  "quotes": {
+    "INR": {
+      "source": "source:sarvam/pricing",
+      "unit": "per_k_characters",
+      "pricingStatus": "public",
+      "charges": {
+        "input_characters": {
+          "price": "0.35",
+          "unit": "per_k_characters",
+          "note": "Pay as you go & Pro: ₹0.35 / 1,000 characters."
+        }
+      },
+      "rules": {
+        "growth-plan": {
+          "kind": "service_tier",
+          "tier": "growth",
+          "effect": "absolute_replace",
+          "affects": [
+            "input_characters"
+          ],
+          "charges": {
+            "input_characters": "0.31"
+          },
+          "source": "source:sarvam/pricing",
+          "note": "Growth plan: ₹0.31 / 1,000 characters."
+        },
+        "business-plan": {
+          "kind": "service_tier",
+          "tier": "business",
+          "effect": "absolute_replace",
+          "affects": [
+            "input_characters"
+          ],
+          "charges": {
+            "input_characters": "0.29"
+          },
+          "source": "source:sarvam/pricing",
+          "note": "Business plan: ₹0.29 / 1,000 characters."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:sarvam/pricing"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Baseten Sandboxes Snapshot Storage",
+  "owner": "org:baseten/baseten",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Baseten Sandboxes 沙箱快照持久化存储服务，用于保存暂停后的代理运行环境状态以便快速恢复复现。按每月每 GiB 计费。",
+    "en": "Baseten Sandboxes Snapshot Storage persists paused agent sandbox state for fast restoration and replay, metered per GiB per month."
+  },
+  "meter": "snapshot_gib_month",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:baseten/baseten/model-apis"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:baseten/pricing",
+      "unit": "per_month",
+      "pricingStatus": "public",
+      "charges": {
+        "storage": {
+          "price": "0.20",
+          "unit": "per_month",
+          "note": "$0.20 / GiB / month for Sandbox Snapshots."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:baseten/pricing"
+  ]
+}

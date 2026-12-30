@@ -1,0 +1,33 @@
+{
+  "name": "Pinecone Index Backups Storage",
+  "owner": "org:pinecone/pinecone",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Pinecone 索引快照备份存储服务，为生产向量与文档索引提供持久化时间点备份以支持灾备恢复。按每月每 GB 计费。",
+    "en": "Pinecone Index Backups Storage retains durable snapshots of vector and document indexes for disaster recovery and compliance, billed per GB per month on Standard and Enterprise plans."
+  },
+  "meter": "backup_gb_month",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:pinecone/inference/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:pinecone/pricing-page",
+      "unit": "per_month",
+      "pricingStatus": "public",
+      "charges": {
+        "storage": {
+          "price": "0.10",
+          "unit": "per_month",
+          "note": "$0.10 / GB / month on Standard and Enterprise plans."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:pinecone/pricing-page"
+  ]
+}

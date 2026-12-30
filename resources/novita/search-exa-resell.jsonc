@@ -1,0 +1,53 @@
+{
+  "name": "Novita AI Search (Exa Resold Endpoints)",
+  "owner": "org:novita/novita",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Novita AI 平台统一账单转售的 Exa 语义搜索与网页内容提取接口，覆盖 neuralSearch、deepSearch、deepReasoningSearch、answer 问答以及正文/高亮/摘要提取。按每次请求或每条结果项以美元计费。",
+    "en": "Novita AI resells Exa semantic search, answer, and content extraction endpoints under unified Novita billing, metered per request across neural, deep, and deep-reasoning modes plus per-item content extraction."
+  },
+  "meter": "search_request",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:novita/novita-ai/serverless"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:novita/pricing",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "neural_search": {
+          "price": "0.007",
+          "unit": "per_request",
+          "note": "EXA neuralSearch: $0.007 / request (additional_result beyond 10 results: $0.001 / result)."
+        },
+        "deep_search": {
+          "price": "0.012",
+          "unit": "per_request",
+          "note": "EXA deepSearch: $0.012 / request."
+        },
+        "deep_reasoning_search": {
+          "price": "0.015",
+          "unit": "per_request",
+          "note": "EXA deepReasoningSearch: $0.015 / request."
+        },
+        "answer": {
+          "price": "0.005",
+          "unit": "per_request",
+          "note": "EXA answer: $0.005 / request."
+        },
+        "content_item": {
+          "price": "0.001",
+          "unit": "per_request",
+          "note": "EXA contentText / contentHighlight / contentSummary: $0.001 / item."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:novita/pricing"
+  ]
+}

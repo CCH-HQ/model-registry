@@ -1,0 +1,33 @@
+{
+  "name": "Pinecone Serverless Database Storage",
+  "owner": "org:pinecone/pinecone",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Pinecone 无服务器向量与文档索引数据存储服务，统计所有记录的向量、文本、元数据及记录 ID 占用的 GB 容量。Standard 与 Enterprise 套餐按每月每 GB 计费。",
+    "en": "Pinecone Serverless Database Storage meters total gigabytes stored across vector and document index records (including vectors, text, metadata, and record IDs) per GB per month on Standard and Enterprise plans."
+  },
+  "meter": "stored_gb_month",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:pinecone/inference/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:pinecone/pricing-page",
+      "unit": "per_month",
+      "pricingStatus": "public",
+      "charges": {
+        "storage": {
+          "price": "0.33",
+          "unit": "per_month",
+          "note": "$0.33 / GB / month on Standard ($50/mo min spend) and Enterprise ($500/mo min spend); Starter includes up to 2 GB, Builder up to 10 GB."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:pinecone/pricing-page"
+  ]
+}

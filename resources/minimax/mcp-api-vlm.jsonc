@@ -1,0 +1,47 @@
+{
+  "name": "MiniMax MCP Visual Understanding (API-vlm)",
+  "owner": "org:minimax/minimax",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "MiniMax M Plan MCP 视觉理解接口（API-vlm），通过 MCP 插件或工具链内置视觉调用实现图像内容分析与理解。按次以美元或人民币原生计费，通过 M Plan 调用时优先扣减套餐内额度。",
+    "en": "MiniMax's API-vlm MCP visual endpoint provides image understanding through M Plan MCP plugins and built-in visual tooling, billed per request in USD or CNY (deducting from included M Plan quotas first when applicable)."
+  },
+  "meter": "mcp_vlm_request",
+  "invocationModes": [
+    "mcp",
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:minimax/platform/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:minimax/pricing-en",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "0.01",
+          "unit": "per_request",
+          "note": "$0.01 / request via MiniMax MCP API-vlm (deducts from M Plan quota first when enrolled)."
+        }
+      }
+    },
+    "CNY": {
+      "source": "source:minimax/pricing-zh",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "0.025",
+          "unit": "per_request",
+          "note": "¥0.025 / 次（通过 M Plan MCP 插件调用时优先扣减套餐额度）。"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:minimax/pricing-en",
+    "source:minimax/pricing-zh"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "name": "Pinecone Serverless Write Units",
+  "owner": "org:pinecone/pinecone",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Pinecone 无服务器数据库写入单元（Write Units），每次写入按请求体每 KB 消耗 1 个写入单元（单次请求最低 5 单元，覆盖更新计入原记录大小）。按百万写入单元计费，Standard 与 Enterprise 套餐按云厂商与区域分档。",
+    "en": "Pinecone Serverless Write Units meter upsert and update traffic at 1 write unit per KB of request payload (minimum 5 per request, including existing record size on overwrites), billed per million write units by plan and cloud region."
+  },
+  "meter": "million_write_units",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:pinecone/inference/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:pinecone/pricing-page",
+      "unit": "per_1000000_write_units",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "4.00",
+          "unit": "per_1000000_write_units",
+          "note": "Standard plan: $4.00–$4.50 per million write units (varies by cloud and region; Starter includes 2M/mo, Builder 5M/mo)."
+        }
+      },
+      "rules": {
+        "enterprise-plan": {
+          "kind": "service_tier",
+          "tier": "enterprise",
+          "effect": "absolute_replace",
+          "affects": [
+            "usage"
+          ],
+          "charges": {
+            "usage": "6.00"
+          },
+          "source": "source:pinecone/pricing-page",
+          "note": "Enterprise plan: $6.00–$6.75 per million write units (varies by cloud and region)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:pinecone/pricing-page"
+  ]
+}

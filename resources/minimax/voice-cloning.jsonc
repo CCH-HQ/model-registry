@@ -1,0 +1,46 @@
+{
+  "name": "MiniMax Voice Cloning",
+  "owner": "org:minimax/minimax",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "MiniMax 快速音色复刻（Voice Cloning）API，支持基于参考音频样本克隆目标声线用于后续语音合成。音色费用在首次用于语音合成时扣费，可选的复刻试听文本按所选合成模型费率计费。",
+    "en": "MiniMax Voice Cloning creates a custom cloned voice from reference audio for Text-to-Speech generation. The per-voice charge is incurred upon first TTS use, while optional audition text is billed at the chosen speech model rate."
+  },
+  "meter": "cloned_voice",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:minimax/platform/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:minimax/pricing-en",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "1.50",
+          "unit": "per_request",
+          "note": "$1.50 / voice (charged on first TTS use); optional preview text billed at selected TTS model rate."
+        }
+      }
+    },
+    "CNY": {
+      "source": "source:minimax/pricing-zh",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "9.90",
+          "unit": "per_request",
+          "note": "¥9.90 / 音色（首次用于语音合成时扣费）；可选试听文本按所选模型单价计费。"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:minimax/pricing-en",
+    "source:minimax/pricing-zh"
+  ]
+}

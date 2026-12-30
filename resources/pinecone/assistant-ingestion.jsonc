@@ -1,0 +1,48 @@
+{
+  "name": "Pinecone Assistant Ingestion Units",
+  "owner": "org:pinecone/pinecone",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Pinecone Assistant 文档摄入解析服务，将上传文本与多模态文件切分并构建知识图谱索引。每个摄入单元约对应 400 Token（约 300 词），标准文本与多模态摄入分别采用独立单价。",
+    "en": "Pinecone Assistant Ingestion Units process uploaded documents into searchable RAG chunks (~400 tokens / ~300 words per ingestion unit), offering distinct per-unit rates for standard text versus multimodal document parsing."
+  },
+  "meter": "ingestion_unit",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:pinecone/inference/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:pinecone/pricing-page",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "0.0005",
+          "unit": "per_request",
+          "note": "$0.0005 per standard ingestion unit (~400 tokens / ~300 words; Starter 1,000/mo, Builder 10,000/mo included)."
+        }
+      },
+      "rules": {
+        "multimodal": {
+          "kind": "service_tier",
+          "tier": "multimodal",
+          "effect": "absolute_replace",
+          "affects": [
+            "usage"
+          ],
+          "charges": {
+            "usage": "0.001"
+          },
+          "source": "source:pinecone/pricing-page",
+          "note": "$0.001 per multimodal ingestion unit."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:pinecone/pricing-page"
+  ]
+}

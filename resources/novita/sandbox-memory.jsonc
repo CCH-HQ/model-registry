@@ -1,0 +1,34 @@
+{
+  "name": "Novita Agent Sandbox Memory",
+  "owner": "org:novita/novita",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Novita AI Agent Sandbox 隔离云沙箱的内存（RAM）算力资源，支持独立配置 1 至 8 GiB 内存，按实际运行秒数精确计费，沙箱暂停或停止后立即停止计费。",
+    "en": "Novita AI Agent Sandbox Memory compute allocates 1–8 GiB RAM independently from CPU for cloud agent sandboxes, billed per second of active runtime."
+  },
+  "meter": "gib_ram_hour",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:novita/novita-ai/serverless"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:novita/sandbox-pricing",
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "compute": {
+          "price": "0.01152",
+          "unit": "per_hour",
+          "note": "$0.01152 / GiB / hour ($0.0000032 / GiB / second; 1–8 GiB configurable)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:novita/sandbox-pricing",
+    "source:novita/pricing"
+  ]
+}

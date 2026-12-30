@@ -1,0 +1,48 @@
+{
+  "name": "Sarvam Document AI Extraction API",
+  "owner": "org:sarvam/sarvam",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Sarvam AI Document AI Extraction 结构化字段抽取接口，用于从表单、发票与业务单据中按模式提取键值对数据。按页以印度卢比原生计费，Business 套餐提供优惠费率。",
+    "en": "Sarvam AI's Document AI Extraction API extracts structured schema fields from forms, invoices, and business records, billed natively in INR per page with Business-tier discounts."
+  },
+  "meter": "extracted_page",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:sarvam/sarvam-api/speech-and-language"
+  ],
+  "quotes": {
+    "INR": {
+      "source": "source:sarvam/pricing",
+      "unit": "per_page",
+      "pricingStatus": "public",
+      "charges": {
+        "page": {
+          "price": "1.00",
+          "unit": "per_page",
+          "note": "Pay as you go, Pro, & Growth: ₹1.00 / page."
+        }
+      },
+      "rules": {
+        "business-plan": {
+          "kind": "service_tier",
+          "tier": "business",
+          "effect": "absolute_replace",
+          "affects": [
+            "page"
+          ],
+          "charges": {
+            "page": "0.80"
+          },
+          "source": "source:sarvam/pricing",
+          "note": "Business plan: ₹0.80 / page."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:sarvam/pricing"
+  ]
+}

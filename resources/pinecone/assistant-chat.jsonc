@@ -1,0 +1,43 @@
+{
+  "name": "Pinecone Assistant Chat & Context Processing",
+  "owner": "org:pinecone/pinecone",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Pinecone Assistant 托管检索问答与评测 Token 计费服务，分别计量对话输入 Token、生成输出 Token、上下文检索处理 Token 以及评测输入输出 Token。按百万 Token 计费。",
+    "en": "Pinecone Assistant Chat and Context Processing meters managed RAG chat turns, retrieved context processing, and answer evaluation pipelines by token volume across input, output, and context dimensions."
+  },
+  "meter": "assistant_million_tokens",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:pinecone/inference/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:pinecone/pricing-page",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "8.00",
+          "unit": "per_M_tokens",
+          "note": "Assistant input tokens & evaluation processed tokens: $8.00 / 1M tokens (Starter 500k/mo, Builder 2M/mo included)."
+        },
+        "output": {
+          "price": "15.00",
+          "unit": "per_M_tokens",
+          "note": "Assistant output tokens & evaluation output tokens: $15.00 / 1M tokens (Starter 300k/mo, Builder 1M/mo included)."
+        },
+        "context_processed": {
+          "price": "5.00",
+          "unit": "per_M_tokens",
+          "note": "Assistant context processed tokens: $5.00 / 1M tokens (Starter 500k/mo, Builder 2M/mo included)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:pinecone/pricing-page"
+  ]
+}

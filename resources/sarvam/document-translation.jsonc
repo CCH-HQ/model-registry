@@ -1,0 +1,61 @@
+{
+  "name": "Sarvam Document Translation",
+  "owner": "org:sarvam/sarvam",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Sarvam AI 文档翻译（Doc translation）服务，面向整篇多语种文档执行版面保留翻译与音译处理。按每千字符以印度卢比原生计费，Growth 与 Business 套餐提供更低单价。",
+    "en": "Sarvam AI's Document Translation service translates full multilingual documents while preserving structure, metered natively in INR per 1,000 characters across Pay-as-you-go, Pro, Growth, and Business tiers."
+  },
+  "meter": "input_1k_characters",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:sarvam/sarvam-api/speech-and-language"
+  ],
+  "quotes": {
+    "INR": {
+      "source": "source:sarvam/pricing",
+      "unit": "per_k_characters",
+      "pricingStatus": "public",
+      "charges": {
+        "input_characters": {
+          "price": "5.00",
+          "unit": "per_k_characters",
+          "note": "Pay as you go & Pro: ₹5.00 / 1,000 characters."
+        }
+      },
+      "rules": {
+        "growth-plan": {
+          "kind": "service_tier",
+          "tier": "growth",
+          "effect": "absolute_replace",
+          "affects": [
+            "input_characters"
+          ],
+          "charges": {
+            "input_characters": "4.50"
+          },
+          "source": "source:sarvam/pricing",
+          "note": "Growth plan: ₹4.50 / 1,000 characters."
+        },
+        "business-plan": {
+          "kind": "service_tier",
+          "tier": "business",
+          "effect": "absolute_replace",
+          "affects": [
+            "input_characters"
+          ],
+          "charges": {
+            "input_characters": "4.00"
+          },
+          "source": "source:sarvam/pricing",
+          "note": "Business plan: ₹4.00 / 1,000 characters."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:sarvam/pricing"
+  ]
+}

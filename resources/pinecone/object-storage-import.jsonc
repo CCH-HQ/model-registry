@@ -1,0 +1,33 @@
+{
+  "name": "Pinecone Import from Object Storage",
+  "owner": "org:pinecone/pinecone",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Pinecone 对象存储批量导入（Import from Object Storage）服务，支持直接从云对象存储桶批量装载大规模向量与文档数据集至无服务器索引。按导入数据每 GB 计费。",
+    "en": "Pinecone Import from Object Storage bulk-loads large vector and document datasets directly from cloud object storage buckets into serverless indexes, billed per imported gigabyte."
+  },
+  "meter": "imported_gb",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:pinecone/inference/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:pinecone/pricing-page",
+      "unit": "per_1_gb",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "0.25",
+          "unit": "per_1_gb",
+          "note": "$0.25 per GB imported on Standard and Enterprise plans."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:pinecone/pricing-page"
+  ]
+}

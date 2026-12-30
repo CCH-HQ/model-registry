@@ -1,0 +1,33 @@
+{
+  "name": "Baseten Sandboxes Container Images Storage",
+  "owner": "org:baseten/baseten",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Baseten Sandboxes 自定义容器镜像仓储存储服务，用于托管代理沙箱启动所需的定制环境镜像。按每月每 GiB 计费，镜像构建时长按沙箱运行时同等费率计费。",
+    "en": "Baseten Sandboxes Images Storage hosts custom container images used to launch agent sandboxes, metered per GiB per month (with image builds billed at standard sandbox compute rates)."
+  },
+  "meter": "image_gib_month",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:baseten/baseten/model-apis"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:baseten/pricing",
+      "unit": "per_month",
+      "pricingStatus": "public",
+      "charges": {
+        "storage": {
+          "price": "0.045",
+          "unit": "per_month",
+          "note": "$0.045 / GiB / month for stored sandbox images; builds billed at same price as a sandbox."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:baseten/pricing"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "name": "Sarvam Audio & Video Dubbing API",
+  "owner": "org:sarvam/sarvam",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Sarvam AI 音视频配音（Dubbing API）管线，面向印度多语种视频与音频内容执行自动转写、翻译与自然语音重配。按处理音视频分钟数以印度卢比原生计费，按套餐等级递减。",
+    "en": "Sarvam AI's Dubbing API performs end-to-end audio and video dubbing across Indian languages, billed natively in INR per minute with tiered discounts on Pro, Growth, and Business plans."
+  },
+  "meter": "dubbed_media_minute",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:sarvam/sarvam-api/speech-and-language"
+  ],
+  "quotes": {
+    "INR": {
+      "source": "source:sarvam/pricing",
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "duration": {
+          "price": "40.00",
+          "unit": "per_minute",
+          "note": "Pay as you go: ₹40.00 / minute."
+        }
+      },
+      "rules": {
+        "pro-plan": {
+          "kind": "service_tier",
+          "tier": "pro",
+          "effect": "absolute_replace",
+          "affects": [
+            "duration"
+          ],
+          "charges": {
+            "duration": "36.00"
+          },
+          "source": "source:sarvam/pricing",
+          "note": "Pro plan: ₹36.00 / minute."
+        },
+        "growth-plan": {
+          "kind": "service_tier",
+          "tier": "growth",
+          "effect": "absolute_replace",
+          "affects": [
+            "duration"
+          ],
+          "charges": {
+            "duration": "31.98"
+          },
+          "source": "source:sarvam/pricing",
+          "note": "Growth plan: ₹31.98 / minute."
+        },
+        "business-plan": {
+          "kind": "service_tier",
+          "tier": "business",
+          "effect": "absolute_replace",
+          "affects": [
+            "duration"
+          ],
+          "charges": {
+            "duration": "30.00"
+          },
+          "source": "source:sarvam/pricing",
+          "note": "Business plan: ₹30.00 / minute."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:sarvam/pricing"
+  ]
+}

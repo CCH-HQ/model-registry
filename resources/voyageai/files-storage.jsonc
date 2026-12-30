@@ -1,0 +1,34 @@
+{
+  "name": "Voyage AI Files API Batch Storage",
+  "owner": "org:voyageai/voyageai",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Voyage AI Files API 轻量级文件存储服务，用于托管批处理嵌入与重排序作业的输入输出文件。文件默认保留 30 天后自动清理，按每月每 GB 计费。",
+    "en": "Voyage AI's Files API hosts uploaded input files and result artifacts for asynchronous Batch API embedding and reranking jobs, retaining files for 30 days before automatic deletion and billing per GB per month."
+  },
+  "meter": "stored_gb_month",
+  "invocationModes": [
+    "api_endpoint",
+    "batch"
+  ],
+  "applicableServices": [
+    "service:voyageai/voyageai-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:voyageai/docs-pricing",
+      "unit": "per_month",
+      "pricingStatus": "public",
+      "charges": {
+        "storage": {
+          "price": "0.05",
+          "unit": "per_month",
+          "note": "$0.05 per GB per month (files retained 30 days before automatic deletion)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:voyageai/docs-pricing"
+  ]
+}

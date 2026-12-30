@@ -1,0 +1,116 @@
+{
+  "name": "Cohere Model Vault Dedicated GPU Compute",
+  "owner": "org:cohere/cohere",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Cohere Model Vault 专属全托管推理算力平台，支持以无多租户争抢的隔离实例运行 Cohere 专有模型及主流开源权重模型，并提供支持机密计算的加密 GPU 实例。按单张 GPU 每小时以美元计费，并公布有效期至 2027 年 3 月 31 日的促销小时费率。",
+    "en": "Cohere Model Vault is Cohere's dedicated, single-tenant managed inference platform running Cohere and open-weight models on isolated standard or Confidential Compute GPUs, billed hourly per GPU with promotional rates published through March 31, 2027."
+  },
+  "meter": "dedicated_gpu_hour",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:cohere/cohere-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:cohere/pricing",
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "l4_24gb": {
+          "price": "3.00",
+          "unit": "per_hour",
+          "note": "L4 24GB on-demand: $3.00/GPU-hr (promo $1.00 through 2027-03-31)."
+        },
+        "a100_40gb": {
+          "price": "3.25",
+          "unit": "per_hour",
+          "note": "A100 40GB on-demand: $3.25/GPU-hr (promo $2.25 through 2027-03-31)."
+        },
+        "a100_80gb": {
+          "price": "3.50",
+          "unit": "per_hour",
+          "note": "A100 80GB on-demand: $3.50/GPU-hr (promo $2.25 through 2027-03-31)."
+        },
+        "mi300x_192gb": {
+          "price": "6.00",
+          "unit": "per_hour",
+          "note": "MI300X 192GB on-demand: $6.00/GPU-hr (promo $4.00 through 2027-03-31)."
+        },
+        "h100_80gb": {
+          "price": "6.25",
+          "unit": "per_hour",
+          "note": "H100 80GB on-demand: $6.25/GPU-hr (promo $4.25 through 2027-03-31)."
+        },
+        "h200_141gb": {
+          "price": "7.25",
+          "unit": "per_hour",
+          "note": "H200 141GB on-demand: $7.25/GPU-hr (promo $5.50 through 2027-03-31)."
+        },
+        "h100_80gb_encrypted": {
+          "price": "9.00",
+          "unit": "per_hour",
+          "note": "H100 80GB Encrypted (Confidential Compute): $9.00/GPU-hr (promo $4.25 through 2027-03-31)."
+        },
+        "b200_192gb": {
+          "price": "9.75",
+          "unit": "per_hour",
+          "note": "B200 192GB on-demand: $9.75/GPU-hr (promo $8.00 through 2027-03-31)."
+        },
+        "b200_192gb_encrypted": {
+          "price": "12.00",
+          "unit": "per_hour",
+          "note": "B200 192GB Encrypted (Confidential Compute): $12.00/GPU-hr (promo $8.00 through 2027-03-31)."
+        },
+        "gb200_192gb": {
+          "price": "12.50",
+          "unit": "per_hour",
+          "note": "GB200 192GB on-demand: $12.50/GPU-hr (promo $10.00 through 2027-03-31)."
+        }
+      },
+      "rules": {
+        "promo-mar-2027": {
+          "kind": "promotion",
+          "name": "Model Vault GPU Promotional Hourly Pricing (through March 31, 2027)",
+          "effect": "absolute_replace",
+          "affects": [
+            "l4_24gb",
+            "a100_40gb",
+            "a100_80gb",
+            "mi300x_192gb",
+            "h100_80gb",
+            "h200_141gb",
+            "h100_80gb_encrypted",
+            "b200_192gb",
+            "b200_192gb_encrypted",
+            "gb200_192gb"
+          ],
+          "charges": {
+            "l4_24gb": "1.00",
+            "a100_40gb": "2.25",
+            "a100_80gb": "2.25",
+            "mi300x_192gb": "4.00",
+            "h100_80gb": "4.25",
+            "h200_141gb": "5.50",
+            "h100_80gb_encrypted": "4.25",
+            "b200_192gb": "8.00",
+            "b200_192gb_encrypted": "8.00",
+            "gb200_192gb": "10.00"
+          },
+          "term": {
+            "kind": "effective",
+            "effectiveUntil": "2027-03-31",
+            "checkedAt": "2026-12-30"
+          },
+          "source": "source:cohere/pricing",
+          "note": "Promotional hourly GPU rates valid through March 31, 2027 across all Model Vault hardware tiers."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:cohere/pricing"
+  ]
+}

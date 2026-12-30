@@ -1,0 +1,58 @@
+{
+  "name": "Novita AI Search (Tavily Resold Endpoints)",
+  "owner": "org:novita/novita",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Novita AI 平台统一账单转售的 Tavily 网页搜索、内容抽取与站点地图测绘接口，支持基础/高级搜索、单址内容抽取及站点页面映射。按次、按网址或按页面以美元计费。",
+    "en": "Novita AI resells Tavily web search, URL content extraction, and site mapping endpoints under unified billing, metered per search request, extracted URL, or mapped page."
+  },
+  "meter": "search_request",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:novita/novita-ai/serverless"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:novita/pricing",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "basic_search": {
+          "price": "0.008",
+          "unit": "per_request",
+          "note": "Tavily basicSearch: $0.008 / request."
+        },
+        "advanced_search": {
+          "price": "0.016",
+          "unit": "per_request",
+          "note": "Tavily advancedSearch: $0.016 / request."
+        },
+        "basic_extract": {
+          "price": "0.0016",
+          "unit": "per_request",
+          "note": "Tavily basicExtract: $0.0016 / url."
+        },
+        "advanced_extract": {
+          "price": "0.0032",
+          "unit": "per_request",
+          "note": "Tavily advancedExtract: $0.0032 / url."
+        },
+        "regular_mapping": {
+          "price": "0.0008",
+          "unit": "per_page",
+          "note": "Tavily regularMapping: $0.0008 / page."
+        },
+        "instructed_mapping": {
+          "price": "0.0016",
+          "unit": "per_page",
+          "note": "Tavily instructedMapping: $0.0016 / page."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:novita/pricing"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "name": "Pinecone Serverless Read Units",
+  "owner": "org:pinecone/pinecone",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Pinecone 无服务器数据库读取单元（Read Units），每次向量或全文检索按所查询命名空间每 GB 消耗 1 个读取单元（单次最低 0.25 单元，返回条数不影响消耗）。按百万读取单元按套餐与区域计费。",
+    "en": "Pinecone Serverless Read Units meter vector and full-text queries at 1 read unit per GB of searched namespace (minimum 0.25 per query, independent of top-k returned), billed per million read units across Standard and Enterprise plans."
+  },
+  "meter": "million_read_units",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:pinecone/inference/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:pinecone/pricing-page",
+      "unit": "per_1000000_read_units",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "16.00",
+          "unit": "per_1000000_read_units",
+          "note": "Standard plan: $16.00–$18.00 per million read units (varies by cloud and region; Starter includes 1M/mo, Builder 2M/mo)."
+        }
+      },
+      "rules": {
+        "enterprise-plan": {
+          "kind": "service_tier",
+          "tier": "enterprise",
+          "effect": "absolute_replace",
+          "affects": [
+            "usage"
+          ],
+          "charges": {
+            "usage": "24.00"
+          },
+          "source": "source:pinecone/pricing-page",
+          "note": "Enterprise plan: $24.00–$27.00 per million read units (varies by cloud and region)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:pinecone/pricing-page"
+  ]
+}

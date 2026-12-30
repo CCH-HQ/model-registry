@@ -1,0 +1,65 @@
+{
+  "name": "Amazon Bedrock Guardrails",
+  "owner": "org:amazon/aws",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Amazon Bedrock Guardrails 多维安全护栏服务，支持文本与图像内容过滤、禁止主题拦截、敏感信息（PII）检测、上下文接地校验以及自动推理策略校验（正则与词表过滤免费）。各过滤器可独立按需启用并按千个文本单元或单张图像计费。",
+    "en": "Amazon Bedrock Guardrails enforces configurable safety policies across text and image content filters, denied topics, sensitive information (PII) redaction, contextual grounding checks, and automated reasoning policies (regex and word filters are free), billed per enabled filter in US East."
+  },
+  "meter": "guardrail_1k_text_units",
+  "invocationModes": [
+    "api_endpoint",
+    "api_parameter"
+  ],
+  "applicableServices": [
+    "service:amazon/bedrock/nova-first-party",
+    "service:amazon/bedrock/partner-models"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:amazon/bedrock-pricing",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "content_filters_text": {
+          "price": "0.15",
+          "unit": "per_k_calls",
+          "note": "Content filters (text, standard & classic tiers): $0.15 per 1,000 text units (InvokeGuardrailChecks API: $0.07/1k text units; prompt attack: $0.08/1k)."
+        },
+        "denied_topics": {
+          "price": "0.15",
+          "unit": "per_k_calls",
+          "note": "Denied topics (standard & classic tiers): $0.15 per 1,000 text units."
+        },
+        "sensitive_info_filters": {
+          "price": "0.10",
+          "unit": "per_k_calls",
+          "note": "Sensitive information filters (PII): $0.10 per 1,000 text units (regex & word filters free)."
+        },
+        "contextual_grounding": {
+          "price": "0.10",
+          "unit": "per_k_calls",
+          "note": "Contextual grounding checks: $0.10 per 1,000 text units."
+        },
+        "automated_reasoning": {
+          "price": "0.17",
+          "unit": "per_k_calls",
+          "note": "Automated Reasoning checks: $0.17 per 1,000 text units per policy."
+        },
+        "content_filters_image": {
+          "price": "0.00075",
+          "unit": "per_image",
+          "note": "Content filters (image): $0.00075 per image processed."
+        }
+      },
+      "sources": [
+        "source:amazon/bedrock-pricing",
+        "source:amazon/bedrock-metered-unit-maps"
+      ]
+    }
+  },
+  "sources": [
+    "source:amazon/bedrock-pricing",
+    "source:amazon/bedrock-metered-unit-maps"
+  ]
+}

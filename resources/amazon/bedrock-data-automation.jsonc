@@ -1,0 +1,74 @@
+{
+  "name": "Amazon Bedrock Data Automation (BDA)",
+  "owner": "org:amazon/aws",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Amazon Bedrock Data Automation 多模态数据自动化解析管线，可将文档、图像、音频与视频内容转换为标准结构化输出或基于自定义蓝图（Custom Output）的业务字段。按文档页数、图像张数或音视频分钟数在美东基准计费。",
+    "en": "Amazon Bedrock Data Automation (BDA) transforms unstructured documents, images, audio, and video into standard insights or blueprint-driven custom structured outputs (1–30 fields), billed per page, image, or media minute in US East."
+  },
+  "meter": "bda_media_unit",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:amazon/bedrock/nova-first-party",
+    "service:amazon/bedrock/partner-models"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:amazon/bedrock-pricing",
+      "unit": "per_page",
+      "pricingStatus": "public",
+      "charges": {
+        "documents_standard": {
+          "price": "0.01",
+          "unit": "per_page",
+          "note": "Standard Output Documents: $0.01 / page."
+        },
+        "images_standard": {
+          "price": "0.003",
+          "unit": "per_image",
+          "note": "Standard Output Images: $0.003 / image."
+        },
+        "audio_standard": {
+          "price": "0.006",
+          "unit": "per_minute",
+          "note": "Standard Output Audio: $0.006 / minute."
+        },
+        "video_standard": {
+          "price": "0.05",
+          "unit": "per_minute",
+          "note": "Standard Output Video: $0.05 / minute."
+        },
+        "documents_custom": {
+          "price": "0.04",
+          "unit": "per_page",
+          "note": "Custom Output Documents (1–30 blueprint fields, includes standard): $0.04 / page."
+        },
+        "images_custom": {
+          "price": "0.005",
+          "unit": "per_image",
+          "note": "Custom Output Images (1–30 blueprint fields): $0.005 / image (+$0.0005 per extra field >30)."
+        },
+        "audio_custom": {
+          "price": "0.009",
+          "unit": "per_minute",
+          "note": "Custom Output Audio (1–30 blueprint fields): $0.009 / minute."
+        },
+        "video_custom": {
+          "price": "0.084",
+          "unit": "per_minute",
+          "note": "Custom Output Video: $0.084 / minute."
+        }
+      },
+      "sources": [
+        "source:amazon/bedrock-pricing",
+        "source:amazon/bedrock-metered-unit-maps"
+      ]
+    }
+  },
+  "sources": [
+    "source:amazon/bedrock-pricing",
+    "source:amazon/bedrock-metered-unit-maps"
+  ]
+}

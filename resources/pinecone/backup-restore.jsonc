@@ -1,0 +1,33 @@
+{
+  "name": "Pinecone Restore from Backup",
+  "owner": "org:pinecone/pinecone",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Pinecone 备份恢复（Restore from Backup）服务，从已保存的索引备份重建可用无服务器索引（跨区域恢复另行适用跨区传输费率）。按恢复数据每 GB 计费。",
+    "en": "Pinecone Restore from Backup reconstructs a live index from a stored snapshot, billed per gigabyte restored on Standard and Enterprise plans (cross-region transfer charges apply separately for cross-region restores)."
+  },
+  "meter": "restored_gb",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:pinecone/inference/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:pinecone/pricing-page",
+      "unit": "per_1_gb",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "0.15",
+          "unit": "per_1_gb",
+          "note": "$0.15 per GB restored on Standard and Enterprise plans."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:pinecone/pricing-page"
+  ]
+}

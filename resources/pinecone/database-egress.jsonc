@@ -1,0 +1,33 @@
+{
+  "name": "Pinecone Database Egress",
+  "owner": "org:pinecone/pinecone",
+  "category": "other",
+  "description": {
+    "zh-CN": "Pinecone 数据库读取出站流量（Egress），统计 query、fetch、list 与 search 返回给客户端的数据量（写入与管理调用不计入）。Standard 与 Enterprise 每月包含 100 GB 免费流量，超出后按每 GB 计费。",
+    "en": "Pinecone Database Egress measures outbound gigabytes returned by query, fetch, list, and search operations (excluding writes and admin stats), billing per GB beyond the 100 GB monthly allowance on Standard and Enterprise plans."
+  },
+  "meter": "egress_gb",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:pinecone/inference/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:pinecone/pricing-page",
+      "unit": "per_1_gb",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "0.10",
+          "unit": "per_1_gb",
+          "note": "$0.10 / GB beyond 100 GB/mo included on Standard and Enterprise (Starter 1 GB/mo, Builder 10 GB/mo)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:pinecone/pricing-page"
+  ]
+}

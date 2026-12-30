@@ -1,0 +1,33 @@
+{
+  "name": "Pinecone Assistant File Storage",
+  "owner": "org:pinecone/pinecone",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Pinecone Assistant 托管知识文件存储服务，用于持久保存上传至 RAG 助手的文档及索引表示。Starter 包含 1 GB、Builder 包含 3 GB，Standard 与 Enterprise 按每月每 GB 计费。",
+    "en": "Pinecone Assistant File Storage persists uploaded documents and managed RAG index state for Pinecone Assistant instances, billed per GB per month on Standard and Enterprise plans."
+  },
+  "meter": "assistant_gb_month",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:pinecone/inference/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:pinecone/pricing-page",
+      "unit": "per_month",
+      "pricingStatus": "public",
+      "charges": {
+        "storage": {
+          "price": "3.00",
+          "unit": "per_month",
+          "note": "$3.00 / GB / month on Standard and Enterprise (Starter includes 1 GB, Builder includes 3 GB)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:pinecone/pricing-page"
+  ]
+}

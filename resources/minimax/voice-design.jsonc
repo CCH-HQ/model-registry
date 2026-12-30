@@ -1,0 +1,46 @@
+{
+  "name": "MiniMax Voice Design",
+  "owner": "org:minimax/minimax",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "MiniMax 音色设计（Voice Design）API，允许开发者通过自然语言提示词定制全新专属合成音色并生成试听片段。音色本体费用在首次用于语音合成时扣费，创建时的试听文本另按字符费率计费。",
+    "en": "MiniMax Voice Design generates custom synthetic voices from natural-language prompts along with audition previews. The per-voice fee is charged on first Text-to-Speech use, while preview synthesis is metered separately by character count."
+  },
+  "meter": "designed_voice",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:minimax/platform/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:minimax/pricing-en",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "3.00",
+          "unit": "per_request",
+          "note": "$3.00 / voice (charged on first TTS use); preview text charged at creation at $30 / 1M characters."
+        }
+      }
+    },
+    "CNY": {
+      "source": "source:minimax/pricing-zh",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "9.90",
+          "unit": "per_request",
+          "note": "¥9.90 / 音色（首次用于语音合成时扣费）；试听文本在创建时按 ¥2.00 / 万字符计费。"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:minimax/pricing-en",
+    "source:minimax/pricing-zh"
+  ]
+}

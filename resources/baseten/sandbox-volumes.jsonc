@@ -1,0 +1,33 @@
+{
+  "name": "Baseten Sandboxes Volume Storage",
+  "owner": "org:baseten/baseten",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Baseten Sandboxes 持久化数据卷（Sandbox Volumes）存储服务，为跨会话代理工作流提供可挂载的文件系统空间。按每月每 GiB 计费。",
+    "en": "Baseten Sandbox Volumes provide persistent mountable filesystem storage across agent sandbox sessions, metered per GiB per month."
+  },
+  "meter": "volume_gib_month",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:baseten/baseten/model-apis"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:baseten/pricing",
+      "unit": "per_month",
+      "pricingStatus": "public",
+      "charges": {
+        "storage": {
+          "price": "0.16",
+          "unit": "per_month",
+          "note": "$0.16 / GiB / month for Sandbox Volumes."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:baseten/pricing"
+  ]
+}

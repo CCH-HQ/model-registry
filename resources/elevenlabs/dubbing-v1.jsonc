@@ -1,0 +1,38 @@
+{
+  "name": "ElevenLabs Dubbing v1",
+  "owner": "org:elevenlabs/elevenlabs",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "ElevenLabs Dubbing v1 音视频配音管线，支持自动说话人检测并将 MP3、MP4、WAV 与 MOV 内容配音至 29 种语言，提供带水印与去水印两档输出，按每条目标语言的源音视频分钟数计费。",
+    "en": "ElevenLabs Dubbing v1 automatically detects speakers and dubs MP3, MP4, WAV, and MOV audio or video tracks across 29 supported languages, offering watermarked and watermark-free output metered per source minute per target language."
+  },
+  "meter": "dubbed_media_minute",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:elevenlabs/eleven-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:elevenlabs/api-pricing",
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "duration": {
+          "price": "0.33",
+          "unit": "per_minute",
+          "note": "$0.33 per source minute per target language with watermark (29 languages, automatic speaker detection)."
+        },
+        "duration_no_watermark": {
+          "price": "0.50",
+          "unit": "per_minute",
+          "note": "$0.50 per source minute per target language without watermark."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:elevenlabs/api-pricing"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Amazon Bedrock Simple Prompt Optimizer",
+  "owner": "org:amazon/aws",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Amazon Bedrock 提示词优化器（OptimizePrompt API），通过一键自动改写将原始提示词针对目标基础模型优化为更高指令遵循度的结构化版本。按输入提示词与优化后输出的总 Token 数量以每千 Token 计费。",
+    "en": "Amazon Bedrock's Simple Prompt Optimizer (OptimizePrompt API) automatically rewrites prompts for target foundation models, billed per 1,000 total input and optimized output prompt tokens."
+  },
+  "meter": "optimized_1k_tokens",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:amazon/bedrock/nova-first-party",
+    "service:amazon/bedrock/partner-models"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:amazon/bedrock-pricing",
+      "unit": "per_k_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "tokens": {
+          "price": "0.03",
+          "unit": "per_k_tokens",
+          "note": "$0.03 per 1,000 tokens (total input prompt tokens plus resulting optimized prompt tokens)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:amazon/bedrock-pricing"
+  ]
+}
