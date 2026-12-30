@@ -1,0 +1,139 @@
+{
+  "changeId": "chg-service-openai-openai-api-api-prices-gpt-5-6-luna-0001",
+  "subject": "service:openai/openai-api/api#prices/gpt-5.6-luna",
+  "subjectPath": "providers/openai/openai-api/services/api/prices/gpt-5.6-luna.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T12:00:00Z",
+  "observedAt": "2026-12-30T12:00:00Z",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial verified tariff record for gpt-5.6-luna (Round 17 EXT-M1a).",
+  "sources": [
+    "source:openai/docs-gpt-5-6-luna",
+    "source:openai/platform-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "gpt-5.6-luna"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:openai/openai-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:openai/gpt-5.6-luna"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "gpt-5.6-luna"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:openai/docs-gpt-5-6-luna",
+          "sources": [
+            "source:openai/platform-pricing"
+          ],
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.2",
+            "cache_read": "0.02",
+            "cache_write": "0.25",
+            "output": "1.2"
+          },
+          "rules": {
+            "longContext": {
+              "kind": "volume",
+              "mode": "whole_request",
+              "basis": "input_tokens",
+              "includesCacheRead": true,
+              "affects": [
+                "input",
+                "cache_read",
+                "cache_write",
+                "output"
+              ],
+              "unit": "per_M_tokens",
+              "bands": {
+                "short_context_le_272k": {
+                  "lte": 272000,
+                  "charges": {
+                    "input": "0.2",
+                    "cache_read": "0.02",
+                    "cache_write": "0.25",
+                    "output": "1.2"
+                  }
+                },
+                "long_context_gt_272k": {
+                  "gt": 272000,
+                  "charges": {
+                    "input": "0.4",
+                    "cache_read": "0.04",
+                    "cache_write": "0.5",
+                    "output": "1.8"
+                  }
+                }
+              },
+              "note": "Prompts with >272K input tokens are priced at 2x input/cache and 1.5x output for the full request."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Cache writes are billed at 1.25x uncached input token rate ($0.25/1M <=272K)."
+    }
+  ]
+}

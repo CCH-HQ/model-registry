@@ -1,0 +1,116 @@
+{
+  "changeId": "chg-service-openai-openai-api-api-prices-gpt-image-2-5-flare-0001",
+  "subject": "service:openai/openai-api/api#prices/gpt-image-2.5-flare",
+  "subjectPath": "providers/openai/openai-api/services/api/prices/gpt-image-2.5-flare.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T12:00:00Z",
+  "observedAt": "2026-12-30T12:00:00Z",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial verified tariff record for gpt-image-2.5-flare (Round 17 EXT-M1a).",
+  "sources": [
+    "source:openai/docs-gpt-image-2-5-flare",
+    "source:openai/platform-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "gpt-image-2.5-flare"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:openai/openai-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:openai/gpt-image-2.5-flare"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "gpt-image-2.5-flare",
+        "gpt-image-2.5-flare-2026-09-08"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:openai/docs-gpt-image-2-5-flare",
+          "sources": [
+            "source:openai/platform-pricing"
+          ],
+          "pricingStatus": "public",
+          "charges": {
+            "input": "5",
+            "cache_read": "1.25",
+            "image_input": "8",
+            "image_cache_read": "2",
+            "image_output": "30"
+          },
+          "rules": {
+            "batch": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "cache_read",
+                "image_input",
+                "image_cache_read",
+                "image_output"
+              ],
+              "multiplier": "0.5",
+              "note": "OpenAI Batch API 24-hour asynchronous tier (0.5x standard token rates; $15/1M image output)."
+            }
+          }
+        }
+      }
+    }
+  ]
+}

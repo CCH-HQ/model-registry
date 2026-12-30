@@ -1,0 +1,50 @@
+{
+  "offer": "gpt-image-2.5-sunburst",
+  "service": "service:openai/openai-api/api",
+  "target": "model:openai/gpt-image-2.5-sunburst",
+  "seller": "org:openai/openai",
+  "billingEntity": "org:openai/openai",
+  "callIds": [
+    "gpt-image-2.5-sunburst",
+    "gpt-image-2.5-sunburst-2026-09-08"
+  ],
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:openai/docs-gpt-image-2-5-sunburst",
+      "sources": [
+        "source:openai/platform-pricing"
+      ],
+      "pricingStatus": "public",
+      "charges": {
+        "input": "5",
+        "cache_read": "1.25",
+        "image_input": "8",
+        "image_cache_read": "2",
+        "image_output": "30"
+      },
+      "rules": {
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "image_input",
+            "image_cache_read",
+            "image_output"
+          ],
+          "multiplier": "0.5",
+          "note": "OpenAI Batch API 24-hour asynchronous tier (0.5x standard token rates; $15/1M image output)."
+        }
+      }
+    }
+  }
+}

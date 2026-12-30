@@ -1,0 +1,53 @@
+{
+  "offer": "bedrock-mantle-amazon-ergo-1-0",
+  "service": "service:amazon/bedrock/mantle",
+  "target": "model:amazon/ergo-1-0",
+  "seller": "org:amazon/aws",
+  "billingEntity": "org:amazon/aws",
+  "callIds": [
+    "amazon.ergo-1.0",
+    "global.amazon.ergo-1.0",
+    "us.amazon.ergo-1.0"
+  ],
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:amazon/bedrock-pricing-json",
+      "sources": [
+        "source:amazon/bedrock-pricing",
+        "source:amazon/card-ergo-1-0"
+      ],
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1",
+        "cache_read": "0.03",
+        "cache_write": "1.25",
+        "output": "3"
+      },
+      "rules": {
+        "regional_us_east_1": {
+          "kind": "service_tier",
+          "tier": "regional_us_east_1",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "output"
+          ],
+          "multiplier": "1.1",
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "In-Region / US Geo Cross-Region (1.1x over Global: $1.10/$0.033/$1.375/$3.30)."
+        }
+      }
+    }
+  },
+  "taxBehavior": "tax_exclusive",
+  "notes": "Global Cross-Region Standard/Flex/Batch base rate ($1/$0.03/$1.25 30m cache write/$3); US regional rates are 1.1x ($1.10/$0.033/$1.375/$3.30)."
+}

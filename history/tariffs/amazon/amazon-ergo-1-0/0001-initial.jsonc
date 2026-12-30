@@ -1,0 +1,128 @@
+{
+  "changeId": "chg-service-amazon-bedrock-mantle-prices-amazon-ergo-1-0-0001",
+  "subject": "service:amazon/bedrock/mantle#prices/amazon-ergo-1-0",
+  "subjectPath": "providers/amazon/bedrock/services/mantle/prices/amazon-ergo-1-0.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T12:00:00Z",
+  "observedAt": "2026-12-30T12:00:00Z",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial verified tariff record for bedrock-mantle-amazon-ergo-1-0 (Round 17 EXT-M1a).",
+  "sources": [
+    "source:amazon/bedrock-pricing-json",
+    "source:amazon/bedrock-pricing",
+    "source:amazon/card-ergo-1-0"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "bedrock-mantle-amazon-ergo-1-0"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:amazon/bedrock/mantle"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:amazon/ergo-1-0"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:amazon/aws"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:amazon/aws"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "amazon.ergo-1.0",
+        "global.amazon.ergo-1.0",
+        "us.amazon.ergo-1.0"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:amazon/bedrock-pricing-json",
+          "sources": [
+            "source:amazon/bedrock-pricing",
+            "source:amazon/card-ergo-1-0"
+          ],
+          "pricingStatus": "public",
+          "charges": {
+            "input": "1",
+            "cache_read": "0.03",
+            "cache_write": "1.25",
+            "output": "3"
+          },
+          "rules": {
+            "regional_us_east_1": {
+              "kind": "service_tier",
+              "tier": "regional_us_east_1",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "cache_read",
+                "cache_write",
+                "output"
+              ],
+              "multiplier": "1.1",
+              "source": "source:amazon/bedrock-pricing-json",
+              "note": "In-Region / US Geo Cross-Region (1.1x over Global: $1.10/$0.033/$1.375/$3.30)."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Global Cross-Region Standard/Flex/Batch base rate ($1/$0.03/$1.25 30m cache write/$3); US regional rates are 1.1x ($1.10/$0.033/$1.375/$3.30)."
+    }
+  ]
+}

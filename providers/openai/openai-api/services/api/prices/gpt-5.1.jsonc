@@ -1,0 +1,46 @@
+{
+  "offer": "gpt-5.1",
+  "service": "service:openai/openai-api/api",
+  "target": "model:openai/gpt-5.1",
+  "seller": "org:openai/openai",
+  "billingEntity": "org:openai/openai",
+  "callIds": [
+    "gpt-5.1",
+    "gpt-5.1-2025-11-13"
+  ],
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:openai/docs-gpt-5-1",
+      "sources": [
+        "source:openai/platform-pricing"
+      ],
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.25",
+        "cache_read": "0.125",
+        "output": "10"
+      },
+      "rules": {
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "note": "OpenAI Batch API 24-hour asynchronous tier (0.5x standard token rates)."
+        }
+      }
+    }
+  }
+}

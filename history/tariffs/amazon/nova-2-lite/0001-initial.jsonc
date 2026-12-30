@@ -1,0 +1,165 @@
+{
+  "changeId": "chg-service-amazon-bedrock-nova-first-party-prices-nova-2-lite-0001",
+  "subject": "service:amazon/bedrock/nova-first-party#prices/nova-2-lite",
+  "subjectPath": "providers/amazon/bedrock/services/nova-first-party/prices/nova-2-lite.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T12:00:00Z",
+  "observedAt": "2026-12-30T12:00:00Z",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial verified tariff record for bedrock-nova-2-lite (Round 17 EXT-M1a).",
+  "sources": [
+    "source:amazon/bedrock-pricing-json",
+    "source:amazon/bedrock-pricing",
+    "source:amazon/card-nova-2-lite"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "bedrock-nova-2-lite"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:amazon/bedrock/nova-first-party"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:amazon/nova-2-lite"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:amazon/aws"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:amazon/aws"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "amazon.nova-2-lite-v1:0",
+        "global.amazon.nova-2-lite-v1:0",
+        "us.amazon.nova-2-lite-v1:0"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:amazon/bedrock-pricing-json",
+          "sources": [
+            "source:amazon/bedrock-pricing",
+            "source:amazon/card-nova-2-lite"
+          ],
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.3",
+            "cache_read": "0.075",
+            "cache_write": "0",
+            "output": "2.5"
+          },
+          "rules": {
+            "regional_us_east_1": {
+              "kind": "service_tier",
+              "tier": "regional_us_east_1",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "multiplier": "1.1",
+              "source": "source:amazon/bedrock-pricing-json",
+              "note": "In-Region us-east-1 (1.1x over Global: $0.33/$0.0825/$0/$2.75)."
+            },
+            "batch": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "output"
+              ],
+              "multiplier": "0.5",
+              "source": "source:amazon/bedrock-pricing-json",
+              "note": "Batch inference (50% discount on input and output; no batch cache-read SKU published)."
+            },
+            "flex": {
+              "kind": "service_tier",
+              "tier": "flex",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "multiplier": "0.5",
+              "source": "source:amazon/bedrock-pricing-json",
+              "note": "Flex service tier (50% discount on input, cache_read, and output: Global $0.15/$0.0375/$0/$1.25; us-east-1 in-region 1.1x = $0.165/$0.04125/$0/$1.375)."
+            },
+            "priority_tier": {
+              "kind": "service_tier",
+              "tier": "priority",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "multiplier": "1.75",
+              "source": "source:amazon/bedrock-pricing-json",
+              "note": "Priority service tier (1.75x on input, cache_read, and output: Global $0.525/$0.13125/$0/$4.375; us-east-1 in-region 1.1x = $0.5775/$0.144375/$0/$4.8125)."
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Global Cross-Region base ($0.30/$0.075/$0/$2.50); us-east-1 in-region is 1.1x ($0.33/$0.0825/$0/$2.75); Batch is 0.5x on input/output; Flex is 0.5x and Priority is 1.75x on input, cache_read, and output (cache_write is $0 across all SKUs)."
+    }
+  ]
+}
