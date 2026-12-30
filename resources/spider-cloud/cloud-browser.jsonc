@@ -1,0 +1,37 @@
+{
+  "name": "Spider Cloud Browser (Rust CDP Engine)",
+  "owner": "org:spider-cloud/spider-cloud",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Spider 云端浏览器通过 CDP WebSocket 接入自研 Rust 浏览器引擎，按会话分钟数叠加带宽流量计费。",
+    "en": "Spider Cloud Browser exposing a custom Rust browser engine over CDP WebSocket, billed per minute of active session time plus data transfer bandwidth."
+  },
+  "meter": "session_minute",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableServices": [
+    "service:spider-cloud/spider-cloud/api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "unit": "per_minute",
+      "charges": {
+        "browser_session_minute": {
+          "price": "0.0005"
+        }
+      },
+      "coverage": "complete",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      },
+      "source": "source:spider-cloud/pricing"
+    }
+  },
+  "notes": "Verbatim from spider.cloud/pricing/: browser.spider.cloud billed at $0.0005/minute plus bandwidth from $1/GB.",
+  "sources": [
+    "source:spider-cloud/pricing"
+  ]
+}

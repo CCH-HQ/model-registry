@@ -1,0 +1,40 @@
+{
+  "name": "Diffbot API Credit Overage Metering",
+  "owner": "org:diffbot/diffbot",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Diffbot 四大核心接口按统一信用点数消耗计费，网页提取、文本分析与搜索消耗基础点数，知识图谱实体导出与增强消耗更高点数，超出套餐后按点计费。",
+    "en": "Diffbot unified API credit overage rates across Extract (1 cr/page, 2 cr proxy), Natural Language (1 cr/doc), Web Search (1 cr/search), and Knowledge Graph/Enhance (25–100 cr/record)."
+  },
+  "meter": "credit",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableServices": [
+    "service:diffbot/diffbot/api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "unit": "per_credit",
+      "charges": {
+        "startup_overage_credit": {
+          "price": "0.001"
+        },
+        "plus_overage_credit": {
+          "price": "0.0009"
+        }
+      },
+      "coverage": "complete",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      },
+      "source": "source:diffbot/pricing"
+    }
+  },
+  "notes": "Verbatim from diffbot.com/pricing: Startup overage $0.001/credit; Plus overage $0.0009/credit. Consumption: Extract 1 cr/page (2 cr w/ datacenter proxy), NLP 1 cr/doc (<=10k chars), Web Search 1 cr, KG Export/Enhance 25 cr/entity (100 cr facet/refresh), Crawl spidering 0 cr.",
+  "sources": [
+    "source:diffbot/pricing"
+  ]
+}

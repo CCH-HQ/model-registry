@@ -1,0 +1,40 @@
+{
+  "name": "Browserless Usage Units & Overages",
+  "owner": "org:browserless/browserless",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Browserless 将浏览器运行时间、住宅与数据中心代理流量及智能体任务折算为统一单位计费，超出套餐额度后按单价阶梯计费。",
+    "en": "Browserless meters browser runtime, residential and datacenter proxy bandwidth, and agent runs in standardized usage units with per-unit overage billing on paid plans."
+  },
+  "meter": "unit",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableServices": [
+    "service:browserless/browserless/api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "unit": "per_credit",
+      "charges": {
+        "prototyping_overage_unit": {
+          "price": "0.002"
+        },
+        "scale_overage_unit": {
+          "price": "0.0017"
+        }
+      },
+      "coverage": "complete",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      },
+      "source": "source:browserless/pricing"
+    }
+  },
+  "notes": "Verbatim from browserless.io/pricing: Prototyping overages $0.0020/unit (~$0.15/hr effective); Scale overages $0.0017/unit (~$0.09/hr effective); Residential proxies 6 units/MB; Datacenter proxies 2 units/MB.",
+  "sources": [
+    "source:browserless/pricing"
+  ]
+}

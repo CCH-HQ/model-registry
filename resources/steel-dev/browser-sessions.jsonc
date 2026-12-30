@@ -1,0 +1,40 @@
+{
+  "name": "Steel Cloud Browser Hours & Automation Tools",
+  "owner": "org:steel-dev/steel-dev",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Steel 云端浏览器运行时按浏览器小时计费，并在 Launch 与 Scale 方案下分别提供梯度化的代理带宽、验证码求解及页面抓取工具单价。",
+    "en": "Steel cloud browser runtime metered per browser-hour with plan-tiered rates for Launch and Scale, complemented by proxy bandwidth, CAPTCHA solves, and /scrape browser tools."
+  },
+  "meter": "browser_hour",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableServices": [
+    "service:steel-dev/steel-dev/api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "unit": "per_hour",
+      "charges": {
+        "launch_browser_hour": {
+          "price": "0.1"
+        },
+        "scale_browser_hour": {
+          "price": "0.08"
+        }
+      },
+      "coverage": "complete",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      },
+      "source": "source:steel-dev/pricing"
+    }
+  },
+  "notes": "Verbatim from steel.dev/pricing: Browser hours $0.10/hr (Launch) / $0.08/hr (Scale); Proxy bandwidth $10/GB (Launch) / $6/GB (Scale); CAPTCHA solves $3/1k (Launch) / $1/1k (Scale); Browser tools (/scrape) $5/1k; Dedicated IPs $5/IP on Scale.",
+  "sources": [
+    "source:steel-dev/pricing"
+  ]
+}

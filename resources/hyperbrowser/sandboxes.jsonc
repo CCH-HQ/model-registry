@@ -1,0 +1,40 @@
+{
+  "name": "Hyperbrowser Sandboxes (vCPU & Memory)",
+  "owner": "org:hyperbrowser/hyperbrowser",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Hyperbrowser 云端隔离沙箱虚拟机在运行期间同时按虚拟处理器小时和已分配内存吉字节小时计费。",
+    "en": "Hyperbrowser isolated cloud VM sandboxes metering both vCPU-hours and allocated memory GiB-hours while active."
+  },
+  "meter": "vcpu_hour",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableServices": [
+    "service:hyperbrowser/hyperbrowser/api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "unit": "per_hour",
+      "charges": {
+        "vcpu_hour": {
+          "price": "0.045"
+        },
+        "memory_gib_hour": {
+          "price": "0.015"
+        }
+      },
+      "coverage": "complete",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      },
+      "source": "source:hyperbrowser/pricing"
+    }
+  },
+  "notes": "Verbatim from hyperbrowser.ai/pricing: vCPU 45 credits/vCPU-hr ($0.045/vCPU-hr); memory 15 credits/GiB-hr ($0.015/GiB-hr).",
+  "sources": [
+    "source:hyperbrowser/pricing"
+  ]
+}

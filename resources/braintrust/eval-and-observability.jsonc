@@ -1,0 +1,40 @@
+{
+  "name": "Braintrust Evals, Processed Data & Credits Metering",
+  "owner": "org:braintrust/braintrust",
+  "category": "other",
+  "description": {
+    "zh-CN": "Braintrust 对超出套餐包含配额的内置信用额度、追踪数据处理量、大模型裁判评分次数以及扩展数据留存按用量阶梯计费。",
+    "en": "Braintrust usage-based overage metering for built-in Loop/Patterns credits, processed trace data volume, automated evaluation scores, and extended data retention."
+  },
+  "meter": "usage_overage",
+  "invocationModes": [
+    "standalone_api"
+  ],
+  "applicableServices": [
+    "service:braintrust/braintrust/api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "unit": "per_1000_requests",
+      "charges": {
+        "starter_scores_per_1k": {
+          "price": "2.5"
+        },
+        "pro_scores_per_1k": {
+          "price": "1.5"
+        }
+      },
+      "coverage": "complete",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30"
+      },
+      "source": "source:braintrust/pricing"
+    }
+  },
+  "notes": "Verbatim from braintrust.dev/pricing: Scores overage $2.50/1k (Starter, after 10k/mo) / $1.50/1k (Pro, after 50k/mo); Processed data +$4/GB (Starter, after 1 GB) / +$3/GB (Pro, after 5 GB); Braintrust credits +$1/credit (after 10 on Starter / 100 on Pro); Pro retention overage +$0.50/GB/mo.",
+  "sources": [
+    "source:braintrust/pricing"
+  ]
+}
