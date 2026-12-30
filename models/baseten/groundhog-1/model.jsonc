@@ -1,0 +1,92 @@
+{
+  "name": "Groundhog 1",
+  "family": "family:baseten/systemone",
+  "publisher": "org:baseten/baseten",
+  "tasks": [
+    "decision",
+    "classification",
+    "moderation",
+    "rerank"
+  ],
+  "positioning": [
+    "fast",
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-11-20T04:50:20Z",
+    "dateStatus": "confirmed",
+    "source": "source:baseten/hf-groundhog-1",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "MIT AND Apache-2.0",
+    "parameters": {
+      "total": {
+        "raw": "26B",
+        "exact": 26000000000
+      },
+      "activePerToken": {
+        "raw": "4B",
+        "exact": 4000000000
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 131072
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "features": {
+    "structuredOutput": true,
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "Groundhog 1 是 Baseten 旗下 Base Labs 基于 Gemma 4 26B-A4B 稀疏混合专家底座构建的高吞吐开源多模态决策模型，总参数二百六十亿而单次推理仅激活四十亿参数，同时保留十三万一千令牌长上下文窗口与视觉理解能力。模型面向高频线上请求路由、内容审核护栏、工单分类与检索文档重排，兼顾长上下文多模态判断准确度与极低的单次决策算力延迟。",
+    "en": "Groundhog 1 is a sparse mixture-of-experts multimodal decision model built by Baseten's Base Labs on Gemma 4 26B-A4B, pairing 26 billion total parameters with 4 billion active parameters per pass and a 131,072-token context window. Processing both text and visual inputs under the System One decision protocol, it delivers calibrated routing, guardrail enforcement, document classification, and retrieval reranking for high-throughput production pipelines requiring long context and low compute latency. Combining open-weight availability on Hugging Face with managed hosting on Baseten's System One API, it fits high-concurrency routing, real-time visual triage, and latency-sensitive classification workloads."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "factFingerprint": "sha256:ec8d8d20c64c8f977798b79bbf9690eff8c208d2715201deaf3619cd3cdce61a",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "factFingerprint": "sha256:ec8d8d20c64c8f977798b79bbf9690eff8c208d2715201deaf3619cd3cdce61a",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:baseten/lib-groundhog-1",
+    "source:baseten/hf-groundhog-1"
+  ]
+}

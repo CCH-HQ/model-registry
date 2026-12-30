@@ -1,0 +1,41 @@
+{
+  "name": "Sference Serverless API",
+  "provider": "provider:sference/sference",
+  "seller": "org:sference/sference",
+  "operator": "org:sference/sference",
+  "billingEntity": "org:sference/sference",
+  "channel": {
+    "origin": "external",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "openai-compatible",
+    "protocol:core/custom-http"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "endpoints": [
+    {
+      "url": "https://api.sference.com/v1/chat/completions",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "OpenAI-compatible Chat Completions serverless endpoint."
+    },
+    {
+      "url": "https://api.sference.com/v1/decisions",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Structured Decisions API endpoint for Mammoth-1 and Clef."
+    }
+  ],
+  "sources": [
+    "source:sference/models-md",
+    "source:sference/docs"
+  ],
+  "notes": "Standard serverless rates listed; Sference also documents Priority (1.3x), Flex (0.7x), and Batch (0.5x) modes."
+}

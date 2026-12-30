@@ -1,0 +1,156 @@
+{
+  "changeId": "model-celeris-celeris-1-1-decision-initial",
+  "subject": "model:celeris/celeris-1-1-decision",
+  "subjectPath": "models/celeris/celeris-1-1-decision/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Celeris 1.1 Decision model record (Round 20).",
+  "sources": [
+    "source:celeris/docs-models",
+    "source:celeris/docs-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "diffusion-lm",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Celeris 1.1 Decision 是 Celeris 专为 Decisions API 打造的多模态结构化决策模型，面向需要确定性分类、风险审核、路由分发与相关性打分的高频后台管道。模型支持十三万一千令牌上下文窗口与图文混合输入，直接输出结构化判定结果而无需生成自由长文本，能够在极低响应时间内返回严格遵循模式定义的分类标签，适合大规模数据过滤与在线策略评估。",
+        "en": "Celeris 1.1 Decision is Celeris's dedicated multimodal decision model built exclusively for the Decisions API. Supporting a 131,072-token context window across text and image inputs with prompt caching support, it returns schema-bound classifications, routing choices, moderation verdicts, and calibrated scores without autoregressive text generation. Engineered for high-volume backend filtering, online policy evaluation, and automated triage pipelines, it minimizes response latency and token overhead for structured machine decisions. Exposed on Celeris's dedicated Decisions API endpoint, it targets high-volume automated guardrails, content moderation, support routing, and large-scale structured labeling pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:bb3afa54a6eb778974c49d147823a3aed1c2d7e3055fdf124ed116a977d30c5f",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:bb3afa54a6eb778974c49d147823a3aed1c2d7e3055fdf124ed116a977d30c5f",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:celeris/celeris-1"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "structuredOutput": true,
+        "vision": true,
+        "promptCaching": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 131072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Celeris 1.1 Decision"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "fast",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:celeris/celeris"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:celeris/docs-models",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:celeris/docs-models",
+        "source:celeris/docs-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "classification",
+        "rerank"
+      ]
+    }
+  ]
+}

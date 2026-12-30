@@ -1,0 +1,142 @@
+{
+  "changeId": "model-gradium-gradium-stt-translate-initial",
+  "subject": "model:gradium/gradium-stt-translate",
+  "subjectPath": "models/gradium/gradium-stt-translate/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Gradium STT Translate model record (Round 20).",
+  "sources": [
+    "source:gradium/docs-stt",
+    "source:gradium/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "speech-translation",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Gradium STT Translate 是 Gradium 面向跨语种实时沟通打造的流式语音转译文本模型，能够在单条流式音频处理链路中同步完成源语言语音识别与目标语言文本翻译。该一体化架构避免了先转写再机器翻译带来的级联延迟累积与上下文断裂，适合国际线上会议双语字幕、跨国客服实时辅助阅读与多语种直播现场同传文字输出等高时效业务场景。",
+        "en": "Gradium STT Translate is Gradium's streaming speech-to-text translation model that converts live spoken audio directly into translated target-language text within a single low-latency pipeline. By unifying recognition and translation instead of cascading separate batch stages, it reduces end-to-end latency and preserves conversational context across clause boundaries, fitting international meeting captions, multilingual customer support consoles, and live broadcast text interpretation. Combining automatic speech recognition and cross-lingual translation in one streaming pass reduces cumulative pipeline delay for live international broadcasts, cross-border customer desks, and multilingual conference interpretation."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:c29439762f2c1046eed7499a9698204b5cc4e043cb35467c50ba316a0c04107d",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:c29439762f2c1046eed7499a9698204b5cc4e043cb35467c50ba316a0c04107d",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:gradium/gradium-speech"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Gradium STT Translate"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:gradium/gradium"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:gradium/docs-stt",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:gradium/docs-stt",
+        "source:gradium/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "asr",
+        "realtime"
+      ]
+    }
+  ]
+}

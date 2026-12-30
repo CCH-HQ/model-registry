@@ -1,0 +1,152 @@
+{
+  "changeId": "model-x2robot-x2streaming-tts-1-7b-initial",
+  "subject": "model:x2robot/x2streaming-tts-1-7b",
+  "subjectPath": "models/x2robot/x2streaming-tts-1-7b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of X2Streaming-TTS 1.7B model record (Round 20).",
+  "sources": [
+    "source:x2robot/hf-x2-tts",
+    "source:x2robot/home"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "neural-tts",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "parameters": {
+          "total": {
+            "raw": "1.7B",
+            "exact": 1700000000
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "X2Streaming-TTS 1.7B 是自变量机器人基于 Qwen3-TTS 架构优化并以 Apache-2.0 协议开源的十七亿参数实时流式文本转语音模型，原生提供面向 TensorRT 引擎的推理加速支持。模型专为具身机器人端侧实时口语播报与自然多轮交互打造，能够在边缘显卡上以极低首包延迟连续合成自然流畅的人声回复，与 X2Streaming-ASR 共同构成完整机载离线语音闭环。",
+        "en": "X2Streaming-TTS 1.7B is X Square Robot's 1.7B-parameter Apache-2.0 open-weight streaming text-to-speech model built on Qwen3-TTS with native TensorRT acceleration readiness. Engineered for onboard physical robot speech output and responsive interactive dialogue, it generates natural low-latency streaming audio on edge GPUs, pairing directly with X2Streaming-ASR to form a self-contained offline human-robot voice loop. Released under Apache-2.0 on Hugging Face with TensorRT deployment support, it enables physical robots and edge devices to deliver fluid real-time spoken responses completely offline."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:1afa7789e95e4bda6ce02e2f46a2fe41934d00e4fbbe596d272fd68ef2f53a9e",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:1afa7789e95e4bda6ce02e2f46a2fe41934d00e4fbbe596d272fd68ef2f53a9e",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:x2robot/x2streaming"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "X2Streaming-TTS 1.7B"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "fast",
+        "edge",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:x2robot/x2robot"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-09-10T10:43:02Z",
+        "dateStatus": "confirmed",
+        "source": "source:x2robot/hf-x2-tts",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:x2robot/hf-x2-tts",
+        "source:x2robot/home"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "tts",
+        "realtime"
+      ]
+    }
+  ]
+}

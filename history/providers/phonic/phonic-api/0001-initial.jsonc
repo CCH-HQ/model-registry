@@ -1,0 +1,73 @@
+{
+  "changeId": "provider-phonic-phonic-api-initial",
+  "subject": "provider:phonic/phonic-api",
+  "subjectPath": "providers/phonic/phonic-api/provider.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Phonic API provider record (Round 20).",
+  "sources": [
+    "source:phonic/pricing",
+    "source:phonic/openapi",
+    "source:phonic/asyncapi"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Phonic API 是 Phonic 运营的实时语音到语音托管平台，通过 REST 管理接口与 WebSocket 音频流通道按对话分钟计费提供端到端语音代理能力。",
+        "en": "Phonic API is Phonic's managed speech-to-speech platform providing REST control endpoints and real-time WebSocket audio sessions billed per active conversation minute in USD."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/homepage",
+      "newValue": "https://phonic.ai/pricing"
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Phonic API"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:phonic/phonic"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:phonic/pricing",
+        "source:phonic/openapi",
+        "source:phonic/asyncapi"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/watchSources",
+      "newValue": [
+        {
+          "url": "https://docs.phonic.ai/openapi.json",
+          "kind": "models_api",
+          "format": "json",
+          "scope": [
+            "new_models",
+            "model_specs"
+          ],
+          "official": true,
+          "label": "Phonic OpenAPI"
+        }
+      ]
+    }
+  ]
+}

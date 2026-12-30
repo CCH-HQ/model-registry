@@ -1,0 +1,120 @@
+{
+  "changeId": "service-subquadratic-subq-api-api-initial",
+  "subject": "service:subquadratic/subq-api/api",
+  "subjectPath": "providers/subquadratic/subq-api/services/api/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Subquadratic Inference API service record (Round 20).",
+  "sources": [
+    "source:subquadratic/docs-models",
+    "source:subquadratic/docs-plans",
+    "source:subquadratic/docs-faq"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:subquadratic/subquadratic"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.subq.ai/v1/systemone",
+          "protocol": "protocol:core/custom-http",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "System One structured decision endpoint for SubQ Snap models."
+        },
+        {
+          "url": "https://api.subq.ai/v1/chat/completions",
+          "protocol": "openai-compatible",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "OpenAI-compatible Chat Completions endpoint for SubQ Savant models."
+        },
+        {
+          "url": "https://api.subq.ai/v1/responses",
+          "protocol": "openai-responses",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "OpenAI Responses endpoint for SubQ Savant models."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Subquadratic Inference API"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Bearer token authentication. Free tier, Pro, and Enterprise plans documented in plans.md; pay-per-token USD billing."
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:subquadratic/subquadratic"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-compatible",
+        "openai-responses",
+        "protocol:core/custom-http"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:subquadratic/subq-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:subquadratic/subquadratic"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:subquadratic/docs-models",
+        "source:subquadratic/docs-plans",
+        "source:subquadratic/docs-faq"
+      ]
+    }
+  ]
+}

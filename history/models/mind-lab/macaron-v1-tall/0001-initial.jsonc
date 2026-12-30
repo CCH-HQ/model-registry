@@ -1,0 +1,167 @@
+{
+  "changeId": "model-mind-lab-macaron-v1-tall-initial",
+  "subject": "model:mind-lab/macaron-v1-tall",
+  "subjectPath": "models/mind-lab/macaron-v1-tall/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Macaron V1 Tall model record (Round 20).",
+  "sources": [
+    "source:mind-lab/hf-tall",
+    "source:mind-lab/blog-macaron-v1"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "MIT",
+        "parameters": {
+          "total": {
+            "raw": "35B",
+            "exact": 35000000000
+          },
+          "activePerToken": {
+            "raw": "3B",
+            "exact": 3000000000
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Macaron V1 Tall 是 Mind Lab 面向轻量级私有化部署推出的紧凑型混合专家智能体模型，基于 Qwen3.6-35B-A3B 底座构建，总参数规模三百五十亿且单次仅激活三十亿参数，并以 MIT 协议全面开源。模型将混合低秩适配器强化学习范式引入中小算力环境，在保持低显存占用和高解码速度的同时提供可靠的工具调用、代码生成与多步推理能力，适合单机多卡工作站与高并发智能体微服务。",
+        "en": "Macaron V1 Tall is Mind Lab's compact MIT-licensed open-weight agent model built on the Qwen3.6-35B-A3B mixture-of-experts architecture with 35 billion total parameters and 3 billion active parameters per token. Bringing Mixture-of-LoRA reinforcement-learning specialization to modest GPU footprints, it delivers low-latency tool calling, software coding, and structured reasoning suitable for single-node workstations, cost-sensitive self-hosted clusters, and high-concurrency agent microservices. Distributed under the MIT license on Hugging Face, it lowers hardware barriers for developers adopting Mixture-of-LoRA specialization on workstation clusters, private cloud nodes, and interactive coding assistants."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "factFingerprint": "sha256:9a79828bbd2a00ea1c4c397d748442cced4cb0ba6ddde25a5d75e4596bcbe2af",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "factFingerprint": "sha256:9a79828bbd2a00ea1c4c397d748442cced4cb0ba6ddde25a5d75e4596bcbe2af",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:mind-lab/macaron-v1"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "toolCalling": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text",
+          "tool-call"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Macaron V1 Tall"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "lightweight",
+        "open-weights",
+        "reasoning"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:mind-lab/mind-lab"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-07-22T15:55:45Z",
+        "dateStatus": "confirmed",
+        "source": "source:mind-lab/hf-tall",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:mind-lab/hf-tall",
+        "source:mind-lab/blog-macaron-v1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "code"
+      ]
+    }
+  ]
+}

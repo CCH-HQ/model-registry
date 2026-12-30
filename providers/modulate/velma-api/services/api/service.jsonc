@@ -1,0 +1,56 @@
+{
+  "name": "Modulate Velma 2 API",
+  "provider": "provider:modulate/velma-api",
+  "seller": "org:modulate/modulate",
+  "operator": "org:modulate/modulate",
+  "billingEntity": "org:modulate/modulate",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "protocol:core/custom-http"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "endpoints": [
+    {
+      "url": "https://platform.modulate.ai/api/velma-2-stt-batch",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Batch multilingual STT multipart upload endpoint."
+    },
+    {
+      "url": "https://platform.modulate.ai/api/velma-2-stt-streaming",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Streaming multilingual STT WebSocket endpoint. WebSocket URI: wss://platform.modulate.ai/api/velma-2-stt-streaming"
+    },
+    {
+      "url": "https://platform.modulate.ai/api/velma-2-synthetic-voice-detection-batch",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Batch synthetic voice / deepfake detection endpoint."
+    },
+    {
+      "url": "https://platform.modulate.ai/api/velma-2-batch",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Whole-conversation analysis endpoint."
+    }
+  ],
+  "sources": [
+    "source:modulate/docs-stt-batch",
+    "source:modulate/docs-svd-batch",
+    "source:modulate/docs-velma-batch",
+    "source:modulate/pricing"
+  ],
+  "notes": "Authenticated via X-API-Key header. Per-hour USD rates with per-call minimums ($0.00009 batch STT, $0.00017 streaming STT, $0.05 synthetic voice detection)."
+}

@@ -1,0 +1,111 @@
+{
+  "changeId": "service-async-async-api-api-initial",
+  "subject": "service:async/async-api/api",
+  "subjectPath": "providers/async/async-api/services/api/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Async Voice API service record (Round 20).",
+  "sources": [
+    "source:async/docs-models",
+    "source:async/docs-pricing",
+    "source:async/docs-ws"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:async/async"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.async.com",
+          "protocol": "protocol:core/custom-http",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "REST HTTP base URL for Async TTS, streaming TTS, voice cloning, and batch ASR."
+        },
+        {
+          "url": "https://api.async.com/text_to_speech/websocket/ws",
+          "protocol": "protocol:core/custom-http",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Real-time WebSocket incremental text-to-speech streaming endpoint. WebSocket URI: wss://api.async.com/text_to_speech/websocket/ws"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Async Voice API"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Billed per hour of generated TTS audio or processed ASR audio in USD via pay-as-you-go usage."
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:async/async"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "protocol:core/custom-http"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:async/async-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:async/async"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:async/docs-models",
+        "source:async/docs-pricing",
+        "source:async/docs-ws"
+      ]
+    }
+  ]
+}

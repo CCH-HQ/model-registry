@@ -1,0 +1,33 @@
+{
+  "name": "Baseten Model APIs",
+  "provider": "provider:baseten/baseten",
+  "seller": "org:baseten/baseten",
+  "operator": "org:baseten/baseten",
+  "billingEntity": "org:baseten/baseten",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "protocol:core/custom-http"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "endpoints": [
+    {
+      "url": "https://inference.baseten.co/v1/systemone",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "System One structured decision endpoint authenticated via Authorization: Api-Key."
+    }
+  ],
+  "sources": [
+    "source:baseten/library-baselabs",
+    "source:baseten/lib-bison-1"
+  ],
+  "notes": "Input-only per-million-token USD billing for Base Labs System One decision models (output is free)."
+}

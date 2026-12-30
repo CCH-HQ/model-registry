@@ -1,0 +1,148 @@
+{
+  "changeId": "model-phonic-phonic-0-5-initial",
+  "subject": "model:phonic/phonic-0-5",
+  "subjectPath": "models/phonic/phonic-0-5/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Phonic 0.5 model record (Round 20).",
+  "sources": [
+    "source:phonic/openapi",
+    "source:phonic/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "speech-to-speech",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Phonic 0.5 是 Phonic 在开放接口规范中提供的早期轻量级语音到语音对话版本，支持实时音频输入理解、流式口语回复生成与外部工具调用功能。作为 Phonic 1 系列之前的兼容版本，它在官方接口中继续支持既有语音代理配置与低复杂度实时对话流程，方便开发者在迁移至 Phonic 1.1 期间维持平滑过渡与对照评测。",
+        "en": "Phonic 0.5 is an earlier lightweight speech-to-speech release preserved in Phonic's official API schema alongside the Phonic 1 series. Supporting real-time streaming audio conversations, voice turn detection, and tool invocation over WebSocket sessions, it remains available for legacy agent deployments, baseline comparisons, and gradual migrations toward Phonic 1.1 in low-complexity interactive voice workflows. Continuing to operate inside Phonic's managed API specification, it provides a lightweight reference point for simple conversational trees and backward-compatible voice agent configurations."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:c1dc99d01a020e833e1b963f106d2f7fd8a320f07a9f65723ea56a17aa9a2971",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:c1dc99d01a020e833e1b963f106d2f7fd8a320f07a9f65723ea56a17aa9a2971",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:phonic/phonic-s2s"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": true,
+        "toolCalling": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio",
+          "text"
+        ],
+        "output": [
+          "audio",
+          "text",
+          "tool-call"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Phonic 0.5"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "lightweight",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:phonic/phonic"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:phonic/openapi",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:phonic/openapi",
+        "source:phonic/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-generation",
+        "audio-understanding",
+        "realtime"
+      ]
+    }
+  ]
+}

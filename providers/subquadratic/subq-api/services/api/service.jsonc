@@ -1,0 +1,50 @@
+{
+  "name": "Subquadratic Inference API",
+  "provider": "provider:subquadratic/subq-api",
+  "seller": "org:subquadratic/subquadratic",
+  "operator": "org:subquadratic/subquadratic",
+  "billingEntity": "org:subquadratic/subquadratic",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-compatible",
+    "openai-responses",
+    "protocol:core/custom-http"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "endpoints": [
+    {
+      "url": "https://api.subq.ai/v1/systemone",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "System One structured decision endpoint for SubQ Snap models."
+    },
+    {
+      "url": "https://api.subq.ai/v1/chat/completions",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "OpenAI-compatible Chat Completions endpoint for SubQ Savant models."
+    },
+    {
+      "url": "https://api.subq.ai/v1/responses",
+      "protocol": "openai-responses",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "OpenAI Responses endpoint for SubQ Savant models."
+    }
+  ],
+  "sources": [
+    "source:subquadratic/docs-models",
+    "source:subquadratic/docs-plans",
+    "source:subquadratic/docs-faq"
+  ],
+  "notes": "Bearer token authentication. Free tier, Pro, and Enterprise plans documented in plans.md; pay-per-token USD billing."
+}

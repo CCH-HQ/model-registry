@@ -1,0 +1,145 @@
+{
+  "changeId": "model-modulate-velma-2-triage-initial",
+  "subject": "model:modulate/velma-2-triage",
+  "subjectPath": "models/modulate/velma-2-triage/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Velma 2 Conversation Analysis model record (Round 20).",
+  "sources": [
+    "source:modulate/docs-velma-batch",
+    "source:modulate/docs-index"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "audio-native",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Velma 2 Conversation Analysis 是 Modulate 推出的端到端整段对话音频分析模型，在单次批量音频上传调用中同步产出完整文字转写、对话场景分类、参与者角色归属、特定行为检测、主题抽取、情感倾向以及结构化摘要。模型直接结合声学副语言线索与对话语境，支持调用方通过自定义配置定义关注行为与分类体系，面向游戏语音审核、信任与安全分诊及企业通话质量分析。",
+        "en": "Velma 2 Conversation Analysis is Modulate's end-to-end whole-conversation audio intelligence model exposed on the velma-2-batch endpoint. From a single uploaded recording and caller-supplied configuration schema, it jointly produces transcription, conversation-type classification, participant role assignments, behavioral flags, topic extraction, sentiment, and structured summaries using acoustic paralinguistic cues alongside spoken content for gaming moderation, trust-and-safety triage, and enterprise call review. By collapsing transcription, behavioral taxonomy scoring, and structured JSON reporting into one audio-native API request, it simplifies trust-and-safety review across high-volume voice communities and call centers."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:6c04cd3ffdc4612a1e0f4a45c0de179bd24fbf28e32f94e17a7e285c547f2597",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:6c04cd3ffdc4612a1e0f4a45c0de179bd24fbf28e32f94e17a7e285c547f2597",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:modulate/velma-2"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "structuredOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "structured-data",
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Velma 2 Conversation Analysis"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:modulate/modulate"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:modulate/docs-velma-batch",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:modulate/docs-velma-batch",
+        "source:modulate/docs-index"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-understanding",
+        "moderation",
+        "classification"
+      ]
+    }
+  ]
+}

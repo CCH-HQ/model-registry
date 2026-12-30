@@ -1,0 +1,144 @@
+{
+  "changeId": "model-modulate-velma-2-stt-batch-initial",
+  "subject": "model:modulate/velma-2-stt-batch",
+  "subjectPath": "models/modulate/velma-2-stt-batch/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Velma 2 STT Batch model record (Round 20).",
+  "sources": [
+    "source:modulate/docs-stt-batch",
+    "source:modulate/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "audio-native",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Velma 2 STT Batch 是 Modulate 面向预录音频文件打造的多语种批量语音转写与声学富信息标注模型，覆盖七十余种语言并支持逐句自动语种识别与说话人分离。除高精度文字转写外，模型还可在同一次接口请求中按需叠加情绪识别、说话人口音标注以及敏感个人信息标记等音频原生扩展字段，广泛服务于客服质检归档、合规审计与多语种媒体内容索引。",
+        "en": "Velma 2 STT Batch is Modulate's batch multilingual speech-to-text and audio enrichment model covering more than seventy languages with automatic per-utterance language identification and speaker diarization. Beyond verbatim transcripts over HTTP file uploads, callers can enable optional audio-native add-ons for speaker emotion detection, accent labeling, and PII/PHI tagging within the same pass, supporting call-center quality assurance, compliance archiving, and media indexing. Authenticated over HTTPS multipart uploads on Modulate's platform, it eliminates assembling separate transcription, diarization, emotion, and redaction vendors when processing archival voice recordings."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:086a50ee1a3657376da9c47801213a4e820282a83ad3aa745c5da71c67edc3f1",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:086a50ee1a3657376da9c47801213a4e820282a83ad3aa745c5da71c67edc3f1",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:modulate/velma-2"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "structuredOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text",
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Velma 2 STT Batch"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:modulate/modulate"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:modulate/docs-stt-batch",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:modulate/docs-stt-batch",
+        "source:modulate/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "asr",
+        "audio-understanding"
+      ]
+    }
+  ]
+}

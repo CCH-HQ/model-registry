@@ -1,0 +1,165 @@
+{
+  "changeId": "model-baseten-joey-1-initial",
+  "subject": "model:baseten/joey-1",
+  "subjectPath": "models/baseten/joey-1/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Joey 1 model record (Round 20).",
+  "sources": [
+    "source:baseten/lib-joey-1",
+    "source:baseten/hf-joey-1"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "MIT AND Apache-2.0",
+        "parameters": {
+          "total": {
+            "raw": "2B",
+            "exact": 2000000000
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Joey 1 是 Baseten 旗下 Base Labs 基于 Qwen3.5-2B 后训练构建的二十亿参数超轻量开源多模态决策模型，支持一万六千三百八十四令牌上下文与文本图像双模态输入。模型专为毫秒级前置分流、高频垃圾内容过滤、轻量安全护栏与边缘侧结构化分类而设计，可在极低计算资源下输出概率校准后的决策结果，满足超大规模流量入口的实时过滤需求。",
+        "en": "Joey 1 is a compact 2B-parameter open-weight multimodal decision model post-trained by Baseten's Base Labs on Qwen3.5-2B with a 16,384-token context window across text and image inputs. Purpose-built for ultra-low-latency request triage, spam filtering, front-door safety guardrails, and edge classification, it generates calibrated System One structured decisions at minimal compute cost for massive-volume traffic pipelines and resource-constrained environments. Distributed as open weights on Hugging Face and served over Baseten's System One endpoint, it enables lightweight inline guardrails, ultra-fast routing, and self-hosted edge decision filters."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:2f6efa7110d76b5d72c73066e223c29faac133c1fedd13d46b4bfad059819562",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:2f6efa7110d76b5d72c73066e223c29faac133c1fedd13d46b4bfad059819562",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:baseten/systemone"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "structuredOutput": true,
+        "vision": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 16384
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Joey 1"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "edge",
+        "lightweight",
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:baseten/baseten"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-27T20:18:02Z",
+        "dateStatus": "confirmed",
+        "source": "source:baseten/hf-joey-1",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:baseten/lib-joey-1",
+        "source:baseten/hf-joey-1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "classification",
+        "moderation"
+      ]
+    }
+  ]
+}

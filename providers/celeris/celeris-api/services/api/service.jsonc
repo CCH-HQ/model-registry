@@ -1,0 +1,55 @@
+{
+  "name": "Celeris API",
+  "provider": "provider:celeris/celeris-api",
+  "seller": "org:celeris/celeris",
+  "operator": "org:celeris/celeris",
+  "billingEntity": "org:celeris/celeris",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-compatible",
+    "protocol:core/custom-http"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "endpoints": [
+    {
+      "url": "https://inference.celeris.ai/celeris-1/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Global OpenAI-compatible endpoint for Celeris 1."
+    },
+    {
+      "url": "https://us-east-1.aws.inference.celeris.ai/celeris-1/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "us-east-1",
+      "processingScope": "us",
+      "notes": "AWS US East regional endpoint for Celeris 1."
+    },
+    {
+      "url": "https://inference.celeris.ai/celeris-1-magnus/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Global OpenAI-compatible endpoint for Celeris 1 Magnus."
+    },
+    {
+      "url": "https://inference.celeris.ai/celeris-1.1-decision/v1",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Decisions API endpoint for Celeris 1.1 Decision."
+    }
+  ],
+  "sources": [
+    "source:celeris/docs-models",
+    "source:celeris/docs-pricing"
+  ],
+  "notes": "Bearer API key authentication. Pay-per-token USD pricing with automatic prompt caching."
+}

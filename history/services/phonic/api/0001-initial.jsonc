@@ -1,0 +1,111 @@
+{
+  "changeId": "service-phonic-phonic-api-api-initial",
+  "subject": "service:phonic/phonic-api/api",
+  "subjectPath": "providers/phonic/phonic-api/services/api/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Phonic Speech-to-Speech API service record (Round 20).",
+  "sources": [
+    "source:phonic/openapi",
+    "source:phonic/asyncapi",
+    "source:phonic/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:phonic/phonic"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.phonic.ai/v1",
+          "protocol": "protocol:core/custom-http",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "REST API base URL for managing agents, voices, tools, and calls."
+        },
+        {
+          "url": "https://api.phonic.ai/",
+          "protocol": "protocol:core/custom-http",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Real-time bidirectional speech-to-speech WebSocket endpoint. WebSocket URI: wss://api.phonic.ai/"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Phonic Speech-to-Speech API"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Starter pay-as-you-go billed at $0.07/minute in USD; Pro plan offers $0.065/minute with $200/month minimum commitment."
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:phonic/phonic"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "protocol:core/custom-http"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:phonic/phonic-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:phonic/phonic"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:phonic/openapi",
+        "source:phonic/asyncapi",
+        "source:phonic/pricing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "changeId": "service-gradium-gradium-api-api-initial",
+  "subject": "service:gradium/gradium-api/api",
+  "subjectPath": "providers/gradium/gradium-api/services/api/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Gradium Speech API service record (Round 20).",
+  "sources": [
+    "source:gradium/docs-tts",
+    "source:gradium/docs-stt",
+    "source:gradium/docs-full-duplex",
+    "source:gradium/docs-s2s",
+    "source:gradium/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:gradium/gradium"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.gradium.ai/api/speech/tts",
+          "protocol": "protocol:core/custom-http",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "REST HTTP text-to-speech synthesis endpoint."
+        },
+        {
+          "url": "https://eu.api.gradium.ai/api/speech/tts",
+          "protocol": "protocol:core/custom-http",
+          "accessRegion": "eu",
+          "processingScope": "eu",
+          "notes": "EU WebSocket streaming TTS endpoint. WebSocket URI: wss://eu.api.gradium.ai/api/speech/tts"
+        },
+        {
+          "url": "https://us.api.gradium.ai/api/speech/tts",
+          "protocol": "protocol:core/custom-http",
+          "accessRegion": "us",
+          "processingScope": "us",
+          "notes": "US WebSocket streaming TTS endpoint. WebSocket URI: wss://us.api.gradium.ai/api/speech/tts"
+        },
+        {
+          "url": "https://eu.api.gradium.ai/api/speech/asr",
+          "protocol": "protocol:core/custom-http",
+          "accessRegion": "eu",
+          "processingScope": "eu",
+          "notes": "EU WebSocket streaming STT endpoint. WebSocket URI: wss://eu.api.gradium.ai/api/speech/asr"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Gradium Speech API"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Credit-based subscription billing (XS $8/mo for 180k credits up to L $667/mo for 22M credits). Credit burn rates: TTS 1 credit/char, Full-Duplex TTS 1 credit/char/speaker (free promo until 2026-12-31), STT 2 credits/sec, STT Translate 3 credits/sec, S2S Translate 15 credits/sec."
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:gradium/gradium"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "protocol:core/custom-http"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:gradium/gradium-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:gradium/gradium"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:gradium/docs-tts",
+        "source:gradium/docs-stt",
+        "source:gradium/docs-full-duplex",
+        "source:gradium/docs-s2s",
+        "source:gradium/pricing"
+      ]
+    }
+  ]
+}

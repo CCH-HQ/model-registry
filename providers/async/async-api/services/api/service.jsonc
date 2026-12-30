@@ -1,0 +1,41 @@
+{
+  "name": "Async Voice API",
+  "provider": "provider:async/async-api",
+  "seller": "org:async/async",
+  "operator": "org:async/async",
+  "billingEntity": "org:async/async",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "protocol:core/custom-http"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "endpoints": [
+    {
+      "url": "https://api.async.com",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "REST HTTP base URL for Async TTS, streaming TTS, voice cloning, and batch ASR."
+    },
+    {
+      "url": "https://api.async.com/text_to_speech/websocket/ws",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Real-time WebSocket incremental text-to-speech streaming endpoint. WebSocket URI: wss://api.async.com/text_to_speech/websocket/ws"
+    }
+  ],
+  "sources": [
+    "source:async/docs-models",
+    "source:async/docs-pricing",
+    "source:async/docs-ws"
+  ],
+  "notes": "Billed per hour of generated TTS audio or processed ASR audio in USD via pay-as-you-go usage."
+}

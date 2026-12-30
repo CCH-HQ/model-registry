@@ -1,0 +1,110 @@
+{
+  "changeId": "service-sference-sference-api-initial",
+  "subject": "service:sference/sference/api",
+  "subjectPath": "providers/sference/sference/services/api/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Sference Serverless API service record (Round 20).",
+  "sources": [
+    "source:sference/models-md",
+    "source:sference/docs"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:sference/sference"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "external",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "notApplicable"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.sference.com/v1/chat/completions",
+          "protocol": "openai-compatible",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "OpenAI-compatible Chat Completions serverless endpoint."
+        },
+        {
+          "url": "https://api.sference.com/v1/decisions",
+          "protocol": "protocol:core/custom-http",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Structured Decisions API endpoint for Mammoth-1 and Clef."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Sference Serverless API"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Standard serverless rates listed; Sference also documents Priority (1.3x), Flex (0.7x), and Batch (0.5x) modes."
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:sference/sference"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-compatible",
+        "protocol:core/custom-http"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:sference/sference"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:sference/sference"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:sference/models-md",
+        "source:sference/docs"
+      ]
+    }
+  ]
+}

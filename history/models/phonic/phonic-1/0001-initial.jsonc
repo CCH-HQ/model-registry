@@ -1,0 +1,150 @@
+{
+  "changeId": "model-phonic-phonic-1-initial",
+  "subject": "model:phonic/phonic-1",
+  "subjectPath": "models/phonic/phonic-1/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T07:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Phonic 1 model record (Round 20).",
+  "sources": [
+    "source:phonic/openapi",
+    "source:phonic/asyncapi",
+    "source:phonic/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "speech-to-speech",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Phonic 1 是 Phonic 第一代正式版原生语音到语音对话模型，在官方接口规范中作为稳定固定版本保留以保障存量生产语音代理的行为一致性。模型直接对输入语音流进行联合声学与语义建模，支持实时流式音频输出、对话轮次切换、函数工具调用以及多渠道电话接入，为需要长期锁定声学风格与指令遵从表现的企业语音应用提供稳定基础。",
+        "en": "Phonic 1 is Phonic's first general-availability native speech-to-speech model, retained in the official API specification as a pinned production version for deployments requiring consistent vocal behavior across upgrades. Modeling acoustic cues and conversational semantics jointly over real-time streams, it supports streaming audio responses, natural turn handling, tool execution, and telephony integration for stable enterprise voice agents. Retained as a versioned call identifier alongside Phonic 1.1, it lets enterprise teams validate audio prompts and tool integrations carefully before scheduling production migrations."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:fdcd80f6033b1223f1c52f67c963715940472ebe80f1be0f91350663844ab1e2",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:fdcd80f6033b1223f1c52f67c963715940472ebe80f1be0f91350663844ab1e2",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:phonic/phonic-s2s"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": true,
+        "toolCalling": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio",
+          "text"
+        ],
+        "output": [
+          "audio",
+          "text",
+          "tool-call"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Phonic 1"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:phonic/phonic"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:phonic/openapi",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:phonic/openapi",
+        "source:phonic/asyncapi",
+        "source:phonic/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-generation",
+        "audio-understanding",
+        "realtime"
+      ]
+    }
+  ]
+}

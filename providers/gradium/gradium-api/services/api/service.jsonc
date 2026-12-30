@@ -1,0 +1,57 @@
+{
+  "name": "Gradium Speech API",
+  "provider": "provider:gradium/gradium-api",
+  "seller": "org:gradium/gradium",
+  "operator": "org:gradium/gradium",
+  "billingEntity": "org:gradium/gradium",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "protocol:core/custom-http"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "endpoints": [
+    {
+      "url": "https://api.gradium.ai/api/speech/tts",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "REST HTTP text-to-speech synthesis endpoint."
+    },
+    {
+      "url": "https://eu.api.gradium.ai/api/speech/tts",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "eu",
+      "processingScope": "eu",
+      "notes": "EU WebSocket streaming TTS endpoint. WebSocket URI: wss://eu.api.gradium.ai/api/speech/tts"
+    },
+    {
+      "url": "https://us.api.gradium.ai/api/speech/tts",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "us",
+      "processingScope": "us",
+      "notes": "US WebSocket streaming TTS endpoint. WebSocket URI: wss://us.api.gradium.ai/api/speech/tts"
+    },
+    {
+      "url": "https://eu.api.gradium.ai/api/speech/asr",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "eu",
+      "processingScope": "eu",
+      "notes": "EU WebSocket streaming STT endpoint. WebSocket URI: wss://eu.api.gradium.ai/api/speech/asr"
+    }
+  ],
+  "sources": [
+    "source:gradium/docs-tts",
+    "source:gradium/docs-stt",
+    "source:gradium/docs-full-duplex",
+    "source:gradium/docs-s2s",
+    "source:gradium/pricing"
+  ],
+  "notes": "Credit-based subscription billing (XS $8/mo for 180k credits up to L $667/mo for 22M credits). Credit burn rates: TTS 1 credit/char, Full-Duplex TTS 1 credit/char/speaker (free promo until 2026-12-31), STT 2 credits/sec, STT Translate 3 credits/sec, S2S Translate 15 credits/sec."
+}

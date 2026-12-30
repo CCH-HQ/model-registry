@@ -1,0 +1,34 @@
+{
+  "name": "MachineFi Trio Platform API",
+  "provider": "provider:machinefi/trio-api",
+  "seller": "org:machinefi/machinefi",
+  "operator": "org:machinefi/machinefi",
+  "billingEntity": "org:machinefi/machinefi",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "protocol:core/custom-http"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "endpoints": [
+    {
+      "url": "https://platform.machinefi.com",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "MachineFi Trio platform base URL hosting Trio Spark Decisions and Trio Lumen annotation endpoints."
+    }
+  ],
+  "sources": [
+    "source:machinefi/openapi-spark",
+    "source:machinefi/openapi-lumen",
+    "source:machinefi/pricing"
+  ],
+  "notes": "USD pay-as-you-go billing: Trio Spark bills per million input tokens (output free); Trio Lumen bills $5.00/hour of video prorated per minute with a 2-minute minimum."
+}
