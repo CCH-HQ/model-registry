@@ -1,0 +1,156 @@
+{
+  "changeId": "voyageai-model-rerank-2-0001",
+  "subject": "model:voyageai/rerank-2",
+  "subjectPath": "models/voyageai/rerank-2/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-09-30"
+  },
+  "recordedAt": "2026-12-30T16:30:00Z",
+  "actor": {
+    "id": "agent:author-1",
+    "role": "trusted_agent",
+    "identity": "author-1@cch-hq.org"
+  },
+  "reason": "Initial verified model record for Rerank 2 (Wave 42).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Rerank 2 是 Voyage AI 于 2024 年 9 月推出的第二代通用多语种交叉编码重排序模型，用于在向量召回或混合检索之后对候选文档进行深度语义精排。该模型支持高达 16,000 词元的查询与文档联合上下文窗口，能够细粒度建模查询意图与长段落内容之间的跨词元交互关系，并面向代码与多语种文本做了专项强化。通过将高相关文档前置至生成上下文顶端，它有效提升问答准确性并减少冗余上下文开销。",
+        "en": "Rerank 2 is Voyage AI's second-generation general-purpose multilingual cross-encoder reranker released in September 2024 to refine candidate results after dense or hybrid retrieval. Supporting up to 16,000 tokens across combined query-document inputs, it performs full cross-attention scoring to capture fine-grained semantic relevance across long passages, technical code snippets, and multilingual text. By promoting the most pertinent passages to the top of a generation prompt, Rerank 2 improves downstream RAG grounding accuracy and reduces irrelevant context passed to language models."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "revision": "r1",
+          "factPaths": [
+            "/name",
+            "/family",
+            "/tasks",
+            "/stage",
+            "/modalities",
+            "/release/date",
+            "/architecture",
+            "/limits"
+          ],
+          "factFingerprint": "sha256:737d7684ba045aaa23614b3b18598f52c28186f424c339016709fdc87b79c387",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "revision": "r1",
+          "factPaths": [
+            "/name",
+            "/family",
+            "/tasks",
+            "/stage",
+            "/modalities",
+            "/release/date",
+            "/architecture",
+            "/limits"
+          ],
+          "factFingerprint": "sha256:737d7684ba045aaa23614b3b18598f52c28186f424c339016709fdc87b79c387",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.voyageai.com/docs/reranker"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:voyageai/rerank"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 16000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Rerank 2"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:voyageai/voyageai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-09-30",
+        "dateStatus": "confirmed",
+        "source": "source:voyageai/blog-rerank-2",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:voyageai/blog-rerank-2",
+        "source:voyageai/docs-reranker"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "rerank"
+      ]
+    }
+  ],
+  "sources": [
+    "source:voyageai/blog-rerank-2",
+    "source:voyageai/docs-reranker"
+  ]
+}
