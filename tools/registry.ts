@@ -10,6 +10,7 @@ import {
   computeImpactClosure,
   evaluateLifecycle,
   findServiceRecord,
+  findVendorsMissingWatchSources,
   formatCoverageReport,
   lintMarkdownLinks,
   loadRegistry,
@@ -768,7 +769,17 @@ function buildScaffoldTemplate(kind: string, canonicalId: string, localKey: stri
     "en": "Write an original English description of this organization."
   },
   "homepage": "https://${localKey}.example.org",
-  "verifiedDomains": ["${localKey}.example.org"]
+  "verifiedDomains": ["${localKey}.example.org"],
+  "watchSources": [
+    {
+      "url": "https://${localKey}.example.org/news/",
+      "kind": "news_blog",
+      "format": "html",
+      "scope": ["new_models", "changelog"],
+      "authRequired": false,
+      "official": true
+    }
+  ]
 }
 `;
     case "family":
@@ -824,7 +835,17 @@ function buildScaffoldTemplate(kind: string, canonicalId: string, localKey: stri
     "en": "Write an original English description of this provider."
   },
   "homepage": "https://${localKey}.example.org",
-  "supportedCurrencies": ["USD"]
+  "supportedCurrencies": ["USD"],
+  "watchSources": [
+    {
+      "url": "https://${localKey}.example.org/pricing",
+      "kind": "pricing_page",
+      "format": "html",
+      "scope": ["pricing", "new_models"],
+      "authRequired": false,
+      "official": true
+    }
+  ]
 }
 `;
     case "service":
@@ -1409,6 +1430,9 @@ Commands:
 
   coverage [--root <dir>] [--json]
       Generate per-lab model, pricing, binding, benchmark, and SVG icon coverage report.
+
+  stats [--root <dir>] [--json]
+      Print concise catalog entity totals and watchSources coverage counts.
 `;
 
 /** Programmatic CLI entrypoint for `tools/registry.ts` (cleanly testable without spawning shells). */
@@ -1757,6 +1781,51 @@ export function runCli(argv: readonly string[]): CliResult {
           stdout: formatCoverageReport(report),
           stderr: "",
         };
+      }
+
+      case "stats": {
+        const catalog = loadRegistry(rootDir, { includeCoverage: true });
+        const watchCoverage = findVendorsMissingWatchSources(catalog);
+        const payload = {
+          totalRecords: catalog.allRecords.size,
+          orgs: catalog.orgs.size,
+          families: catalog.families.size,
+          models: catalog.models.size,
+          snapshots: catalog.snapshots.size,
+          providers: catalog.providers.size,
+          services: catalog.services.size,
+          bindings: catalog.bindings.size,
+          tariffs: catalog.tariffs.size,
+          resources: catalog.resources.size,
+          benchmarks: catalog.benchmarks.size,
+          results: catalog.results.size,
+          sources: catalog.sources.size,
+          events: catalog.events.size,
+          icons: catalog.icons.size,
+          vocabs: catalog.vocabs.size,
+          histories: catalog.histories.size,
+          coverages: catalog.coverages.size,
+          watchSources: {
+            coveredVendorOrgs: watchCoverage.coveredVendorOrgs,
+            totalVendorOrgs: watchCoverage.totalVendorOrgs,
+            coveredProviders: watchCoverage.coveredProviders,
+            totalProviders: watchCoverage.totalProviders,
+            totalUrls: watchCoverage.totalWatchSourceUrls,
+            missingVendorOrgs: watchCoverage.missingVendorOrgs.map((e) => e.id),
+            missingProviders: watchCoverage.missingProviders.map((e) => e.id),
+          },
+        };
+        if (asJson) {
+          return { exitCode: 0, stdout: `${JSON.stringify(payload, null, 2)}\n`, stderr: "" };
+        }
+        const lines = [
+          `Registry Stats (${catalog.allRecords.size} total records):`,
+          `  orgs: ${catalog.orgs.size} | families: ${catalog.families.size} | models: ${catalog.models.size} | snapshots: ${catalog.snapshots.size}`,
+          `  providers: ${catalog.providers.size} | services: ${catalog.services.size} | bindings: ${catalog.bindings.size} | tariffs: ${catalog.tariffs.size} | resources: ${catalog.resources.size}`,
+          `  benchmarks: ${catalog.benchmarks.size} | results: ${catalog.results.size} | sources: ${catalog.sources.size} | events: ${catalog.events.size} | icons: ${catalog.icons.size} | vocabs: ${catalog.vocabs.size} | histories: ${catalog.histories.size} | coverages: ${catalog.coverages.size}`,
+          `  watchSources: ${watchCoverage.coveredVendorOrgs}/${watchCoverage.totalVendorOrgs} vendor orgs, ${watchCoverage.coveredProviders}/${watchCoverage.totalProviders} providers, ${watchCoverage.totalWatchSourceUrls} total URLs`,
+        ];
+        return { exitCode: 0, stdout: `${lines.join("\n")}\n`, stderr: "" };
       }
 
       default:

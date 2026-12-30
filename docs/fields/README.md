@@ -10,11 +10,11 @@ This directory is auto-generated from the strict Zod 4 input schemas in `schemas
 
 | 模式 / Schema | 名称 / Title | 标准路径 / Path Pattern | 顶层字段 / Top-Level | 必填 / Required | 关键嵌套 / Nested | JSON Schema |
 | --- | --- | --- | :---: | :---: | :---: | --- |
-| [`org`](./org.md) | 组织（Organization） / Organization | `org/<ns>/<id>/org.jsonc` | 17 | 4 | 0 | [`org.schema.json`](../../editor/org.schema.json) |
+| [`org`](./org.md) | 组织（Organization） / Organization | `org/<ns>/<id>/org.jsonc` | 18 | 4 | 9 | [`org.schema.json`](../../editor/org.schema.json) |
 | [`family`](./family.md) | 产品家族（Family） / Product Family | `families/<ns>/<id>/family.jsonc` | 13 | 3 | 0 | [`family.schema.json`](../../editor/family.schema.json) |
 | [`model`](./model.md) | 公开模型（Model） / Public AI Model | `models/<ns>/<id>/model.jsonc` | 26 | 4 | 4 | [`model.schema.json`](../../editor/model.schema.json) |
 | [`snapshot`](./snapshot.md) | 模型快照（Snapshot） / Model Snapshot | `models/<ns>/<id>/snapshots/<key>.jsonc` | 18 | 3 | 0 | [`snapshot.schema.json`](../../editor/snapshot.schema.json) |
-| [`provider`](./provider.md) | API 提供商 / 平台品牌（Provider） / API Provider | `providers/<ns>/<id>/provider.jsonc` | 15 | 4 | 0 | [`provider.schema.json`](../../editor/provider.schema.json) |
+| [`provider`](./provider.md) | API 提供商 / 平台品牌（Provider） / API Provider | `providers/<ns>/<id>/provider.jsonc` | 16 | 4 | 9 | [`provider.schema.json`](../../editor/provider.schema.json) |
 | [`service`](./service.md) | 提供商服务（Service） / Provider Service | `providers/<ns>/<id>/services/<key>/service.jsonc` | 20 | 6 | 2 | [`service.schema.json`](../../editor/service.schema.json) |
 | [`binding`](./binding.md) | 调用 ID 绑定（Binding） / Call-ID Binding | `providers/<ns>/<id>/services/<key>/bindings/<key>.jsonc` | 20 | 2 | 0 | [`binding.schema.json`](../../editor/binding.schema.json) |
 | [`tariff`](./tariff.md) | 价目表（Tariff） / Pricing Tariff | `providers/<ns>/<id>/tariffs/<offer>.jsonc` | 21 | 2 | 4 | [`tariff.schema.json`](../../editor/tariff.schema.json) |
@@ -30,7 +30,7 @@ This directory is auto-generated from the strict Zod 4 input schemas in `schemas
 | [`coverage`](./coverage.md) | 厂商覆盖清单（Coverage） / Lab Coverage Manifest | `coverage/<ns>/<lab>.jsonc` | 11 | 7 | 2 | [`coverage.schema.json`](../../editor/coverage.schema.json) |
 | [`trust-policy`](./trust-policy.md) | 仓库治理信任策略（Trust Policy） / Repository Governance Trust Policy | `governance/trust-policy.jsonc` | 5 | 3 | 3 | [`trust-policy.schema.json`](../../editor/trust-policy.schema.json) |
 
-> 共计 / Total: **19** schemas, **307** documented top-level fields, **26** documented nested fields.
+> 共计 / Total: **19** schemas, **309** documented top-level fields, **44** documented nested fields.
 
 ## 全局输入与格式规范 / Global Input Invariants
 

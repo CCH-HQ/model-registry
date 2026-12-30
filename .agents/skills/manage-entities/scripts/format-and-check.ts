@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { applyEdits, format as formatJsonc } from "jsonc-parser";
+import { normalizeUrlForDedup } from "../../../../rules/data-lint.ts";
 import { validateEntityDescription } from "../../../../rules/descriptions.ts";
 import {
   collectJsoncDiagnostics,
@@ -227,7 +228,27 @@ function main(): number {
         }
       }
 
-      // 7. Coverage-specific sanity check: flag duplicate officialCatalogs URLs
+      // 7. WatchSources duplicate URL check on org/provider
+      if (kind === "org" || kind === "provider") {
+        const wsEntity = entity as {
+          watchSources?: Array<{ url: string }>;
+        };
+        const seenWatchUrls = new Map<string, number>();
+        for (let i = 0; i < (wsEntity.watchSources?.length ?? 0); i++) {
+          const entry = wsEntity.watchSources![i]!;
+          const normUrl = normalizeUrlForDedup(entry.url);
+          const firstIdx = seenWatchUrls.get(normUrl);
+          if (firstIdx !== undefined) {
+            errors.push(
+              `[WATCH_SOURCE_DUPLICATE_URL] /watchSources/${i}/url: Duplicate watchSources URL '${entry.url}' (already listed at index ${firstIdx}).`,
+            );
+          } else {
+            seenWatchUrls.set(normUrl, i);
+          }
+        }
+      }
+
+      // 8. Coverage-specific sanity check: flag duplicate officialCatalogs URLs
       if (kind === "coverage") {
         const cov = entity as {
           officialCatalogs?: Array<{ url: string }>;

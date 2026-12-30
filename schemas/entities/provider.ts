@@ -9,6 +9,7 @@ import {
   refSchema,
   sourceRefOrUrl,
 } from "../primitives.ts";
+import { watchSourceSchema } from "./shared.ts";
 
 /**
  * API provider / platform brand schema (`providers/<ns>/<id>/provider.jsonc`).
@@ -32,6 +33,11 @@ export const providerSchema = z
       z.array(currencyCode),
     ).optional(),
     verifiedDomains: docField("provider", "verifiedDomains", z.array(nonEmptyString)).optional(),
+    watchSources: docField(
+      "provider",
+      "watchSources",
+      z.array(watchSourceSchema).min(1),
+    ).optional(),
     sources: docField("provider", "sources", z.array(sourceRefOrUrl)).optional(),
     evidence: docField("provider", "evidence", evidencePointerMap).optional(),
     notes: docField("provider", "notes", nonEmptyString).optional(),

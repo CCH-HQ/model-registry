@@ -454,4 +454,91 @@ export const quotesMapSchema = z
   .record(currencyCode, quoteSchema)
   .refine((q) => Object.keys(q).length > 0, "quotes must contain at least one ISO 4217 currency");
 
+/** Classification of a monitored URL that changes on model launches, updates, repricings, or deprecations. */
+export const watchSourceKindSchema = z.enum([
+  "models_api",
+  "pricing_page",
+  "models_docs",
+  "changelog",
+  "news_blog",
+  "rss_atom",
+  "llms_txt",
+  "sdk_config",
+  "model_hub",
+  "cloud_catalog",
+  "deprecations",
+  "other",
+]);
+
+/** Expected payload format returned by a watch source URL. */
+export const watchSourceFormatSchema = z.enum([
+  "json",
+  "markdown",
+  "html",
+  "rss",
+  "atom",
+  "xml",
+  "yaml",
+  "text",
+  "unknown",
+]);
+
+/** Update signal categories surfaced by a watch source URL. */
+export const watchSourceScopeSchema = z.enum([
+  "new_models",
+  "model_specs",
+  "pricing",
+  "deprecations",
+  "benchmarks",
+  "changelog",
+  "weights",
+]);
+
+/**
+ * Structured monitoring directory entry (`watchSources[]`) recorded on model vendor orgs
+ * (`org/<ns>/<id>/org.jsonc`) and API providers (`providers/<ns>/<id>/provider.jsonc`)
+ * for external update-detection tooling.
+ */
+export const watchSourceSchema = z.strictObject({
+  url: httpsUrl.meta({
+    description:
+      "HTTPS URL polled by external watchers when models are released, updated, repriced, or deprecated.",
+  }),
+  kind: watchSourceKindSchema.meta({
+    description:
+      "Category of the monitored resource (models_api, pricing_page, models_docs, changelog, news_blog, rss_atom, llms_txt, sdk_config, model_hub, cloud_catalog, deprecations, other).",
+  }),
+  format: watchSourceFormatSchema.optional().meta({
+    description:
+      "Expected response/document format (json, markdown, html, rss, atom, xml, yaml, text, unknown).",
+  }),
+  scope: z.array(watchSourceScopeSchema).min(1).optional().meta({
+    description:
+      "Update signals covered by this URL (new_models, model_specs, pricing, deprecations, benchmarks, changelog, weights).",
+  }),
+  authRequired: z.boolean().optional().meta({
+    description:
+      "Whether reading this URL requires authentication (false = public zero-auth endpoint/page; true = API key or login required).",
+  }),
+  official: z.boolean().optional().meta({
+    description:
+      "Whether this URL is published first-party by the lab/vendor/SDK (true) or a third-party cloud/router/reseller catalog watching the vendor (false).",
+  }),
+  provider: refSchema("provider").optional().meta({
+    description:
+      "Optional provider reference (`provider:<ns>/<id>`) when this watch source belongs to a specific API provider, cloud, or reseller.",
+  }),
+  label: nonEmptyString.optional().meta({
+    description: "Short human-readable label identifying the watch source.",
+  }),
+  notes: nonEmptyString.optional().meta({
+    description: "Hints for external watchers (e.g. URL pattern, index structure, or caveats).",
+  }),
+});
+
+export type WatchSourceKind = z.infer<typeof watchSourceKindSchema>;
+export type WatchSourceFormat = z.infer<typeof watchSourceFormatSchema>;
+export type WatchSourceScope = z.infer<typeof watchSourceScopeSchema>;
+export type WatchSource = z.infer<typeof watchSourceSchema>;
+
 export { decimalString, featureEntrySchema, httpsUrl };

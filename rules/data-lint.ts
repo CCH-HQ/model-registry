@@ -300,7 +300,7 @@ function targetsMatchForReconciliation(
   return stripFragment(bindingTarget) === stripFragment(tariffTarget);
 }
 
-function normalizeUrlForDedup(raw: string): string {
+export function normalizeUrlForDedup(raw: string): string {
   const trimmed = raw.trim();
   try {
     const u = new URL(trimmed);
@@ -317,6 +317,109 @@ function normalizeUrlForDedup(raw: string): string {
   } catch {
     return trimmed.replace(/\/+$/, "");
   }
+}
+
+export interface WatchSourceCoverageEntity {
+  id: string;
+  file: string;
+  name: string;
+}
+
+export interface WatchSourcesCoverageSummary {
+  /** Model vendor orgs (publishing >=1 model/family or holding role `"lab"`) missing `watchSources`. */
+  missingVendorOrgs: WatchSourceCoverageEntity[];
+  /** API providers (`providers/<ns>/<id>/provider.jsonc`) missing `watchSources`. */
+  missingProviders: WatchSourceCoverageEntity[];
+  /** Total model vendor orgs counted in the catalog. */
+  totalVendorOrgs: number;
+  /** Vendor orgs that define at least one `watchSources` entry. */
+  coveredVendorOrgs: number;
+  /** Total API providers counted in the catalog. */
+  totalProviders: number;
+  /** Providers that define at least one `watchSources` entry. */
+  coveredProviders: number;
+  /** Total `watchSources` URL entries across all orgs and providers. */
+  totalWatchSourceUrls: number;
+}
+
+/**
+ * Audit `watchSources` coverage across model vendor organizations (any org publishing
+ * >=1 model or family, or holding role `"lab"`) and all API providers.
+ */
+export function findVendorsMissingWatchSources(
+  catalog: RegistryCatalog,
+): WatchSourcesCoverageSummary {
+  const vendorOrgIds = new Set<string>();
+  for (const modelRec of catalog.models.values()) {
+    const pub =
+      modelRec.data.publisher ?? catalog.families.get(modelRec.data.family)?.data.publisher;
+    if (pub) {
+      vendorOrgIds.add(pub);
+    }
+  }
+  for (const familyRec of catalog.families.values()) {
+    vendorOrgIds.add(familyRec.data.publisher);
+  }
+  for (const [orgId, orgRec] of catalog.orgs.entries()) {
+    if (orgRec.data.roles.includes("lab")) {
+      vendorOrgIds.add(orgId);
+    }
+  }
+
+  const missingVendorOrgs: WatchSourceCoverageEntity[] = [];
+  let totalVendorOrgs = 0;
+  let coveredVendorOrgs = 0;
+  let totalWatchSourceUrls = 0;
+
+  for (const [orgId, orgRec] of catalog.orgs.entries()) {
+    const count = orgRec.data.watchSources?.length ?? 0;
+    totalWatchSourceUrls += count;
+    if (!vendorOrgIds.has(orgId)) {
+      continue;
+    }
+    totalVendorOrgs += 1;
+    if (count > 0) {
+      coveredVendorOrgs += 1;
+    } else {
+      missingVendorOrgs.push({
+        id: orgRec.id,
+        file: orgRec.file,
+        name: orgRec.data.name,
+      });
+    }
+  }
+
+  const missingProviders: WatchSourceCoverageEntity[] = [];
+  let totalProviders = 0;
+  let coveredProviders = 0;
+
+  for (const provRec of catalog.providers.values()) {
+    const count = provRec.data.watchSources?.length ?? 0;
+    totalWatchSourceUrls += count;
+    totalProviders += 1;
+    if (count > 0) {
+      coveredProviders += 1;
+    } else {
+      missingProviders.push({
+        id: provRec.id,
+        file: provRec.file,
+        name: provRec.data.name,
+      });
+    }
+  }
+
+  missingVendorOrgs.sort((a, b) => a.id.localeCompare(b.id));
+  missingProviders.sort((a, b) => a.id.localeCompare(b.id));
+
+  return {
+    missingVendorOrgs,
+    missingProviders,
+    totalVendorOrgs,
+    coveredVendorOrgs,
+    totalProviders,
+    coveredProviders,
+    totalWatchSourceUrls,
+  };
 }
 
 function expandOrgLineage(catalog: RegistryCatalog, seedOrgs: Iterable<string>): Set<string> {

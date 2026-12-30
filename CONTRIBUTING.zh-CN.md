@@ -30,7 +30,7 @@
 | 类别 | 收录范围（Include） | 不收录范围（Exclude） | 原因说明（Why） |
 |---|---|---|---|
 | **AI 模型** | 全部 AI 模型类别与模态（大语言模型、多模态、推理、生图、视频、音频、实时语音、ASR、TTS、向量嵌入、重排、OCR、世界模型、3D 等）；公开商用 GA 模型、开源权重模型、经核验的社区衍生模型（须具独立作者、模型卡链接、开源协议与可追溯基座模型），以及**尚未公布价格的公开宣布 / 邀请制 / 研究预览模型**（如 `GPT-Ada`、`SeedWorld 1.0 Preview`）。 | NDA 保密协议或企业定制私下报价；未经核实的爆料、传闻或匿名截图；缺少模型卡或无法追溯基座模型的社区二次搬运产物。 | 提前收录已公开宣布但尚未定价的预览模型，可第一时间沉淀技术、发布与安全事实；拒绝传闻与私下协议则保证全部条目公开可审计。 |
-| **API 平台与渠道** | 全部公开 API 平台——模型厂官方直连、托管云伙伴、开源权重托管商、代理转售商、中转站与聚合平台——按每个服务独立标注五维渠道属性（`origin`、`sale`、`operation`、`routing`、`authorization`）。 | 将代理商或聚合平台页面当作模型厂官方发布日期、原生能力或退役停服证据；给整家公司贴单一永久的“官方/代理”标签。 | 同一平台往往同时运营官方直连、开源自托管与第三方转售服务；按服务隔离权限才能防止跨平台事实污染。 |
+| **API 平台、组织与监控目录** | 全部公开 API 平台——模型厂官方直连、托管云伙伴、开源权重托管商、代理转售商、中转站与聚合平台——按每个服务独立标注五维渠道属性（`origin`、`sale`、`operation`、`routing`、`authorization`），并在每个模型厂商组织与 API 提供商上维护结构化 `watchSources[]` 更新追踪地址。 | 将代理商或聚合平台页面当作模型厂官方发布日期、原生能力或退役停服证据；给整家公司贴单一永久的“官方/代理”标签；在本仓库内实现网页爬虫或轮询执行代码。 | 同一平台往往同时运营官方直连、开源自托管与第三方转售服务；按服务隔离权限可防事实污染，纯声明式 `watchSources` 目录让外部更新监控工具与数据仓库清晰解耦。 |
 | **定价与计费资源** | 独立核算的官方原生币种价目表（`CNY`、`USD`、`EUR` 等）、独立计量计费资源（联网搜索、代码容器、文件/向量存储、微调等）、整单换档（`whole_request`）与分段累进（`graduated`）阶梯价、法定节假日峰谷分时规则与显式折扣组合规则。 | 经汇率换算得出的价格；为未定价、候补名单或需商务询价的模型编造 `"0"` / `$0` 假价格；抄录其他卖家或渠道报价。 | 静默汇率换算与虚假 `"0"` 价格会直接破坏下游计费核算，掩盖真实的商业计价规则。 |
 | **模型描述** | 基于结构化事实原创撰写、按 `descriptionBasis` 数值指纹追踪的简体中文（`zh-CN`）与英文（`en`）双语描述。 | 原文抄袭厂商营销文案；写入当前价格、折扣、评测分数/排名、实时可用性/开放状态，或会随时间失效的最高级宣传词（`最新`、`最先进`、`最强`、`SOTA`、`latest`、`state-of-the-art`）。 | 保障文案符合 CC0-1.0 版权洁净要求、长期有效，且永不与结构化字段冲突。 |
 | **评测与生命周期** | 严格三层隔离的评测成绩（`self_reported`、`third_party_independent`、`benchmark_maintainer`）、带观测日期的排行榜快照，以及作用域明确的官方生命周期事件。 | 将不同思考预算或脚手架混算为一个均分；把竞技场偏好分标成静态数据集成绩；仅凭新模型发布、`legacy` 标识、页面 404 或聚合站状态推断退役。 | 维护评测方法论的可比性，杜绝误报停服与下线。 |
@@ -118,6 +118,7 @@ bun run build:json
 | `bun run registry check --changed --base origin/main` | 对变更文件及其反向依赖执行增量 L1/L2/L3 校验（支持 `--as-of` 与 `--known-at`）。 |
 | `bun run registry history replay <entityRef>` | 从 `history/` 重放指定实体在 `(--as-of, --known-at)` 时刻的双时态状态。 |
 | `bun run registry coverage` | 打印各厂商模型、定价（`covered`/`unpriced`/`inquiry_only`/`pending`）、发布日期精度、绑定核验与图标覆盖率报告。 |
+| `bun run registry stats` | 打印目录实体总数与 `watchSources` 覆盖统计（`X/Y vendor orgs, A/B providers, Z total URLs`）。 |
 | `bun run compat:cchp` | 运行独立的 CCHP CPT 兼容审计（记录下游差异，不阻断合规的新增公开词表项）。 |
 | `bun test` | 运行全部单元测试（`schemas`、`rules`、`icons`、`compat-cchp`）及 T01–T28 验收测试套件。 |
 | `actionlint` *（可选）* | GitHub Actions 工作流静态检查工具——凡修改 `.github/workflows/*.yml` 时务必运行。 |
@@ -145,6 +146,12 @@ bun run build:json
    ```
 3. 补全一手来源（`sources/<ns>/<key>.jsonc`）及中英双语字段：
    - 严格区分研发/维护主体（`org`）、API 平台品牌（`provider`）与实际运营主体（`operator`）。
+   - **为每个模型厂商 `org` 与每个 API `provider` 填写 `watchSources[]`**：至少录入 1 条可访问的 `https://` 更新监控地址，供外部工具监测模型发布、规格变更、调价或弃用（本仓库仅维护结构化目录，不内置爬虫逻辑）。
+     - `kind`：`models_api` | `pricing_page` | `models_docs` | `changelog` | `news_blog` | `rss_atom` | `llms_txt` | `sdk_config` | `model_hub` | `cloud_catalog` | `deprecations` | `other`
+     - `format`：`json` | `markdown` | `html` | `rss` | `atom` | `xml` | `yaml` | `text` | `unknown`
+     - `scope`：`new_models` | `model_specs` | `pricing` | `deprecations` | `benchmarks` | `changelog` | `weights`
+     - 可选限定字段：`authRequired`（`false` 免鉴权公开访问，`true` 需 API Key/登录）、`official`（`true` 一手官方/SDK/文档，`false` 监控该厂商的第三方云/路由目录）、`provider`（`provider:<ns>/<id>`）、`label`、`notes`。
+     - 真实参考示例：OpenAI Codex `models.json`（`https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json`，`sdk_config`）、`https://openai.com/news/`（`news_blog`）、DeepSeek 更新/动态（`https://api-docs.deepseek.com/updates`、`https://api-docs.deepseek.com/news`）、Z.AI 发布说明（`https://docs.z.ai/release-notes/new-released`，`changelog`）、Kimi/MiniMax 定价页（`https://platform.kimi.com/docs/pricing/chat`、`https://platform.minimax.io/docs/pricing/overview`，`pricing_page`）、OpenRouter 公开模型列表接口（`https://openrouter.ai/api/v1/models`，`models_api`、`json`、`authRequired: false`）。
    - `family.parent` 必须保持单主父节点且无环（支持任意层级；跨主题归类请使用 `tags`）。
    - 开放词表 `vocab/<domain>/<ns>/<key>.jsonc` 的文件名 `key` 使用小写 kebab-case，同时原样保留规范 `code` 字面量（如 `key: "per-m-tokens"`、`code: "per_M_tokens"`、`denominator: "1000000"`）。
 4. 校验：`bun run registry impact --base origin/main && bun run registry check --changed --base origin/main`。
@@ -286,7 +293,7 @@ bun run build:json
 
 - [ ] **已完成查重**：运行 `bun run registry find` 确认不存在重复实体或别名。
 - [ ] **符合收录与删改边界**：确认符合第 2 节收录范围与第 3 节 `ADD` / `UPDATE` / `DELETE` 规则，未删除任何退役实体或 `history/**` 日志。
-- [ ] **一手来源齐全**：每条新增或修改的事实均关联权威一手 URL 并保留原始日期精度（无代理商充当官方证据、无伪造 `T00:00:00Z`）。
+- [ ] **一手来源与监控目录齐全**：每条新增或修改的事实均关联权威一手 URL 并保留原始日期精度（无代理商充当官方证据、无伪造 `T00:00:00Z`），且每个模型厂商 `org` 与 API `provider` 均已配置至少 1 条不重复的可访问 `watchSources` URL。
 - [ ] **定价诚实合规**：仅使用官方原生币种、零汇率换算，未对未定价预览模型或商务询价模型编造 `"0"` 价格。
 - [ ] **JSONC 规范无误**：UTF-8、2 空格缩进、末尾换行、无尾逗号、无重复键、金额与倍率采用十进制字符串、保留原有注释且最小化 diff。
 - [ ] **双语描述合格**：`zh-CN` 与 `en` 均为 CC0-1.0 原创文案，覆盖 7 项核对清单，零价格/分数/可用性/营销最高级，且 `descriptionBasis` 已同步。
@@ -314,7 +321,7 @@ bun run build:json
 | **管理品牌图标 (`manage-icons`)** | [`SKILL.md`](.agents/skills/manage-icons/SKILL.md) | [`rules.md`](.agents/skills/manage-icons/references/rules.md) · [`good`](.agents/skills/manage-icons/examples/good.jsonc) · [`bad`](.agents/skills/manage-icons/examples/bad.jsonc) | `bun run icons:build`、`bun run icons:check`、[`docs/fields/icon.md`](docs/fields/icon.md)、[`TRADEMARKS.md`](TRADEMARKS.md) |
 
 **仓库核心工具与格式化/生成脚本（`package.json` / `tools/`）：**
-- [`tools/registry.ts`](tools/registry.ts) — `find`、`new`、`impact`、`check`、`history replay`、`coverage`
+- [`tools/registry.ts`](tools/registry.ts) — `find`、`new`、`impact`、`check`、`lint`、`history replay`、`coverage`、`stats`
 - [`tools/schema-gen.ts`](tools/schema-gen.ts) — `bun run schema` / `bun run schema:check`
 - [`tools/fields-gen.ts`](tools/fields-gen.ts) — `bun run fields:gen` / `bun run fields:check`
 - [`tools/icons/cli.ts`](tools/icons/cli.ts) — `bun run icons:build` / `bun run icons:check`

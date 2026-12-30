@@ -88,6 +88,99 @@
       },
       "description": "平台经核验的官方域名列表。 | Verified official hostnames controlled by this provider. [PRV-012]"
     },
+    "watchSources": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "HTTPS URL polled by external watchers when models are released, updated, repriced, or deprecated."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "models_api",
+              "pricing_page",
+              "models_docs",
+              "changelog",
+              "news_blog",
+              "rss_atom",
+              "llms_txt",
+              "sdk_config",
+              "model_hub",
+              "cloud_catalog",
+              "deprecations",
+              "other"
+            ],
+            "description": "Category of the monitored resource (models_api, pricing_page, models_docs, changelog, news_blog, rss_atom, llms_txt, sdk_config, model_hub, cloud_catalog, deprecations, other)."
+          },
+          "format": {
+            "description": "Expected response/document format (json, markdown, html, rss, atom, xml, yaml, text, unknown).",
+            "type": "string",
+            "enum": [
+              "json",
+              "markdown",
+              "html",
+              "rss",
+              "atom",
+              "xml",
+              "yaml",
+              "text",
+              "unknown"
+            ]
+          },
+          "scope": {
+            "description": "Update signals covered by this URL (new_models, model_specs, pricing, deprecations, benchmarks, changelog, weights).",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "new_models",
+                "model_specs",
+                "pricing",
+                "deprecations",
+                "benchmarks",
+                "changelog",
+                "weights"
+              ]
+            }
+          },
+          "authRequired": {
+            "description": "Whether reading this URL requires authentication (false = public zero-auth endpoint/page; true = API key or login required).",
+            "type": "boolean"
+          },
+          "official": {
+            "description": "Whether this URL is published first-party by the lab/vendor/SDK (true) or a third-party cloud/router/reseller catalog watching the vendor (false).",
+            "type": "boolean"
+          },
+          "provider": {
+            "description": "Optional provider reference (`provider:<ns>/<id>`) when this watch source belongs to a specific API provider, cloud, or reseller.",
+            "type": "string",
+            "pattern": "^provider:[a-z0-9][a-z0-9-]*\\/[a-z0-9][a-z0-9._-]*(?:#[A-Za-z0-9._:/-]+)?$"
+          },
+          "label": {
+            "description": "Short human-readable label identifying the watch source.",
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "notes": {
+            "description": "Hints for external watchers (e.g. URL pattern, index structure, or caveats).",
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "url",
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "description": "面向外部更新监控工具的结构化追踪地址清单，记录该 API 提供商新增模型、变更规格、调整定价或发布弃用通知时会更新的模型接口、定价页或变更日志（每个 API 提供商均应配置至少 1 条可访问地址）。 | Structured update-monitoring URL directory polled by external tooling when this API provider adds, updates, reprices, or deprecates models (every API provider should record at least 1 reachable URL). [PRV-016]"
+    },
     "sources": {
       "type": "array",
       "items": {

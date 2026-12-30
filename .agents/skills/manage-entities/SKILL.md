@@ -11,7 +11,7 @@ Canonical maintainer playbook for `org`, `family`, `provider`, `service`, `resou
 
 | Included (收录) | Excluded (不收录) | WHY (原因) |
 | --- | --- | --- |
-| Official labs, cloud/API providers, legal billing entities, benchmark operators, and verified community packaging authors (`org`) | Unverified mirror domains, personal blogs, or resellers masquerading as upstream labs | Authority & channel resolution depend on trustworthy `org` roots and `verifiedDomains`. |
+| Official labs, cloud/API providers, legal billing entities, benchmark operators, verified community packaging authors (`org`), and structured `watchSources[]` update-monitoring URLs on every model vendor org & API provider | Unverified mirror domains, personal blogs, resellers masquerading as upstream labs, or crawler/polling code committed into this repo | Authority & channel resolution depend on trustworthy `org` roots and `verifiedDomains`; `watchSources` provides a declarative update directory for external tooling without embedding scrapers. |
 | Stable product lineages (`family`), 5-axis API deployments (`service`), and separately metered tools/runtimes (`resource`) | Marketing landing pages with no concrete product, or unconfirmed rumor endpoints | Keeps canonical IDs stable and prevents cross-file link rot. |
 | Authoritative primary evidence (`source`), official holiday schedules (`calendar`), controlled terms (`vocab`), and lab audit baselines (`coverage`) | Duplicate generic landing URLs reused across multiple sources (e.g., `https://openai.com/news/`), local `file://` links, or live prices embedded inside `resource.description` | Every claim must resolve to a specific primary document; price copy in descriptions rots immediately when tariffs change. |
 | Announced unpriced / invite-only previews tracked in `coverage` (`models[].status: "covered"` paired with `pricingUnits[].status: "unpriced"` or `"pending"`) without fabricating tariffs | Fake `"0"` prices or speculative `covered` pricing entries for unpriced previews (e.g., `GPT-Ada`, `SeedWorld 1.0 Preview`) | Distinguishes genuinely free services from commercial previews whose pricing has not been published yet. |
@@ -21,8 +21,8 @@ Canonical maintainer playbook for `org`, `family`, `provider`, `service`, `resou
 ## Step 1: Primary Source Web Verification (从来源网页核实开始)
 
 1. **Locate primary official pages first** — verify the publisher's root domain before recording any entity:
-   - `org`: official homepage, docs portal, pricing index, brand guidelines (`brandGuide`), and verified official social/repo handles.
-   - `provider` / `service`: API product docs, billing/terms page (confirm legal `billingEntity` and `seller`), endpoint regions, and supported protocols.
+   - `org`: official homepage, docs portal, pricing index, brand guidelines (`brandGuide`), verified official social/repo handles, and reachable `watchSources[]` monitoring URLs (official news/blog, release notes/changelog, SDK model config files, RSS/Atom, `llms.txt`, model hubs, pricing pages).
+   - `provider` / `service`: API product docs, billing/terms page (confirm legal `billingEntity` and `seller`), endpoint regions, supported protocols, and `watchSources[]` monitoring URLs (e.g., public `/v1/models` catalog API, pricing page, changelog, deprecations page).
    - `resource`: official tool/runtime billing docs (e.g. web search, code execution container, storage cache) separating native billing currencies (`CNY`, `USD`, etc.).
    - `calendar`: official government holiday notice (e.g., State Council statutory holiday schedule for `calendar:cn/statutory-2026`).
    - `coverage`: official model catalog page + official pricing page + deprecation schedule.
@@ -58,9 +58,19 @@ bun run registry new <kind> <path-or-id>   # scaffold minimal valid JSONC when a
 ## Step 3: Field-by-Field Matrix (`MUST` / `SHOULD & MAY` / `MUST NOT`)
 
 ### `org` (`org/<ns>/<id>/org.jsonc`) & `provider` (`providers/<ns>/<id>/provider.jsonc`)
-- **MUST**: `name`, `description` (`zh-CN` + `en`), `homepage` (`https://`); `org` MUST include `roles` (min 1 from `lab|provider|company|research_team|benchmark_org|community_author|reseller|aggregator|standards_body`); `provider` MUST include `operator` (`org:<ns>/<id>`). **WHY**: anchors authority checks, channel billing attribution, and bilingual catalog display.
-- **SHOULD & MAY**: `localizedNames`, `docs`, `pricingPage`, `brandGuide`, `verifiedDomains`, `parentOrg`, `accounts`, `aliases`, `sources`, `evidence`; on `provider`: `brandOwner`, `iconFallbackOrg` (ONLY when brand-authorized), `billingEntities`, `supportedCurrencies`.
-- **MUST NOT**: assign `lab` to a pure aggregator/reseller; set `iconFallbackOrg` without brand authorization; embed prices or local `file://` links.
+- **MUST**: `name`, `description` (`zh-CN` + `en`), `homepage` (`https://`); `org` MUST include `roles` (min 1 from `lab|provider|company|research_team|benchmark_org|community_author|reseller|aggregator|standards_body`); `provider` MUST include `operator` (`org:<ns>/<id>`). Every model vendor `org` (publishing models/families or holding role `lab`) and every API `provider` **MUST** include at least 1 reachable update-monitoring URL in `watchSources[]`. **WHY**: anchors authority checks, channel billing attribution, bilingual catalog display, and external update monitoring.
+- **SHOULD & MAY**: `localizedNames`, `docs`, `pricingPage`, `brandGuide`, `verifiedDomains`, `parentOrg`, `accounts`, `aliases`, `watchSources`, `sources`, `evidence`; on `provider`: `brandOwner`, `iconFallbackOrg` (ONLY when brand-authorized), `billingEntities`, `supportedCurrencies`.
+- **`watchSources[]` structure** *(directory only — never add crawler logic to this repo)*:
+  - `url` *(required)*: `https://` URL, unique per entity after normalization (`WATCH_SOURCE_DUPLICATE_URL`).
+  - `kind` *(required)*: `models_api | pricing_page | models_docs | changelog | news_blog | rss_atom | llms_txt | sdk_config | model_hub | cloud_catalog | deprecations | other`.
+  - `format` *(optional)*: `json | markdown | html | rss | atom | xml | yaml | text | unknown`.
+  - `scope` *(optional, min 1)*: `new_models | model_specs | pricing | deprecations | benchmarks | changelog | weights`.
+  - `authRequired` *(optional)*: `false` (public zero-auth endpoint/page) or `true` (API key/login required).
+  - `official` *(optional)*: `true` (1P lab/SDK/docs/platform) or `false` (3P cloud/router/reseller catalog watching this vendor).
+  - `provider` *(optional)*: existing `provider:<ns>/<id>` reference when tied to a specific API provider/cloud/reseller (`REF_MISSING_PROVIDER`).
+  - `label` / `notes` *(optional)*: short label and parser/watcher hints.
+  - Real examples: OpenAI Codex `models.json` (`https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json`, `sdk_config`, `json`), OpenAI News (`https://openai.com/news/`, `news_blog`, `html`), DeepSeek updates & news (`https://api-docs.deepseek.com/updates`, `https://api-docs.deepseek.com/news`), Z.AI release notes (`https://docs.z.ai/release-notes/new-released`, `changelog`), Kimi & MiniMax pricing pages (`https://platform.kimi.com/docs/pricing/chat`, `https://platform.minimax.io/docs/pricing/overview`, `pricing_page`), OpenRouter models API (`https://openrouter.ai/api/v1/models`, `models_api`, `json`, `authRequired: false`).
+- **MUST NOT**: assign `lab` to a pure aggregator/reseller; set `iconFallbackOrg` without brand authorization; leave `watchSources` as an empty array `[]`; duplicate normalized URLs inside `watchSources`; reference a non-existent `watchSources[].provider`; embed prices or local `file://` links.
 
 ### `family` (`families/<ns>/<id>/family.jsonc`)
 - **MUST**: `name`, `publisher` (`org:<ns>/<id>`), `description` (`zh-CN` + `en`). **WHY**: groups model generations and drives family lineage pointers.
@@ -96,6 +106,8 @@ bun run registry new <kind> <path-or-id>   # scaffold minimal valid JSONC when a
 | Example File | Entity Kind | Verdict & Real-Repo Lesson (WHY) |
 | --- | --- | --- |
 | [examples/good.jsonc](examples/good.jsonc) | `vocab` | **PASS** — clean open-vocab `context_caching_implicit` entry citing live repo examples (`models/deepseek/deepseek-v4.1-flash/model.jsonc`). |
+| [examples/good-org.jsonc](examples/good-org.jsonc) | `org` | **PASS** — vendor org with multi-entry `watchSources[]` covering `news_blog`, `sdk_config` (OpenAI Codex `models.json`), `pricing_page`, and `changelog`. |
+| [examples/good-provider.jsonc](examples/good-provider.jsonc) | `provider` | **PASS** — API provider with public zero-auth `models_api` (`https://openrouter.ai/api/v1/models`) and `models_docs` `watchSources[]`. |
 | [examples/good-resource.jsonc](examples/good-resource.jsonc) | `resource` | **PASS** — modeled on [resources/minimax/web-search/resource.jsonc](../../../resources/minimax/web-search/resource.jsonc): price-free bilingual `description` with native `CNY` (`0.03`) and `USD` (`0.01`) inside `quotes`. |
 | [examples/good-coverage.jsonc](examples/good-coverage.jsonc) | `coverage` | **PASS** — modeled on [coverage/openai/api-2026-12.jsonc](../../../coverage/openai/api-2026-12.jsonc): retired model marked `retired_historical`; unpriced preview (`GPT-Ada`) tracked explicitly without fake tariffs. |
 | [examples/bad.jsonc](examples/bad.jsonc) | `resource` | **FAIL** — reproduces real MiniMax/Zhipu `web-search` price leak (`0.03 元/次`, `CNY (0.03)` -> `DESC_BANNED_PRICE`) + hardcoded `file://` URI (`LINT_NO_HARDCODED_LOCAL_LINKS`). |
@@ -137,6 +149,7 @@ bun run lint
 
 Manual diff self-audit:
 - [ ] Every new `source` points to a specific primary URL (no duplicated generic landing pages).
+- [ ] Every model vendor `org` and API `provider` includes at least 1 unique, reachable `watchSources` URL with accurate `kind`, `format`, `scope`, `authRequired`, and `official` metadata.
 - [ ] No live price numbers, superlatives, or availability claims appear in any `description`.
 - [ ] Retired entities keep their canonical IDs; `coverage` marks retired models `retired_historical`.
 - [ ] Unpriced previews have no fabricated `"0"` tariffs.

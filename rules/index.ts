@@ -1,5 +1,5 @@
 import { validateAuthority, validateBenchmarkResults } from "./authority.ts";
-import { validateDataLint } from "./data-lint.ts";
+import { normalizeUrlForDedup, validateDataLint } from "./data-lint.ts";
 import { validateDescriptions } from "./descriptions.ts";
 import { validateFamilies } from "./families.ts";
 import { validateHistory } from "./history.ts";
@@ -13,7 +13,13 @@ import {
 } from "./loader.ts";
 import { validatePricing } from "./pricing.ts";
 import { validateTrustPolicy } from "./trust.ts";
-import type { LoadRegistryOptions, RegistryCatalog, RuleDiagnostic } from "./types.ts";
+import {
+  encodeJsonPointer,
+  type LoadRegistryOptions,
+  makeDiagnostic,
+  type RegistryCatalog,
+  type RuleDiagnostic,
+} from "./types.ts";
 
 export * from "./authority.ts";
 export * from "./coverage.ts";
@@ -349,6 +355,75 @@ export interface ValidationReport {
 }
 
 /**
+ * Validate `watchSources` referential integrity (`REF_MISSING_PROVIDER`) and per-entity
+ * normalized URL uniqueness (`WATCH_SOURCE_DUPLICATE_URL`) across all orgs and providers.
+ */
+export function validateWatchSources(catalog: RegistryCatalog): RuleDiagnostic[] {
+  const diagnostics: RuleDiagnostic[] = [];
+
+  const checkEntity = (
+    entityId: string,
+    file: string,
+    raw: string,
+    watchSources:
+      | ReadonlyArray<{
+          url: string;
+          provider?: string;
+        }>
+      | undefined,
+  ): void => {
+    if (!watchSources || watchSources.length === 0) {
+      return;
+    }
+
+    const seenUrls = new Map<string, number>();
+    for (let i = 0; i < watchSources.length; i++) {
+      const entry = watchSources[i]!;
+      const normUrl = normalizeUrlForDedup(entry.url);
+      const firstIndex = seenUrls.get(normUrl);
+      if (firstIndex !== undefined) {
+        diagnostics.push(
+          makeDiagnostic({
+            ruleId: "WATCH_SOURCE_DUPLICATE_URL",
+            severity: "error",
+            file,
+            raw,
+            pointer: encodeJsonPointer(["watchSources", String(i), "url"]),
+            message: `Entity '${entityId}' has duplicate watchSources URL '${entry.url}' (normalizes to '${normUrl}', already listed at watchSources[${firstIndex}]).`,
+            fix: "Remove the duplicate watchSources entry or merge its scope/notes into the existing entry.",
+          }),
+        );
+      } else {
+        seenUrls.set(normUrl, i);
+      }
+
+      if (entry.provider !== undefined && !catalog.providers.has(entry.provider)) {
+        diagnostics.push(
+          makeDiagnostic({
+            ruleId: "REF_MISSING_PROVIDER",
+            severity: "error",
+            file,
+            raw,
+            pointer: encodeJsonPointer(["watchSources", String(i), "provider"]),
+            message: `watchSources[${i}].provider on '${entityId}' references missing provider '${entry.provider}'.`,
+            fix: `Create '${entry.provider}' under providers/ or fix the provider reference typo.`,
+          }),
+        );
+      }
+    }
+  };
+
+  for (const orgRec of catalog.orgs.values()) {
+    checkEntity(orgRec.id, orgRec.file, orgRec.raw, orgRec.data.watchSources);
+  }
+  for (const provRec of catalog.providers.values()) {
+    checkEntity(provRec.id, provRec.file, provRec.raw, provRec.data.watchSources);
+  }
+
+  return diagnostics;
+}
+
+/**
  * Run the full L1 + L2 + L3 cross-file validation pipeline over an already-loaded `RegistryCatalog`.
  * When `options.changedFiles` or `options.removedFiles` is provided, computes the exact union
  * reverse-dependency closure (recovering deleted/renamed targets) and filters diagnostics to the
@@ -360,6 +435,7 @@ export function validateCatalog(
 ): ValidationReport {
   const allDiagnostics: RuleDiagnostic[] = [
     ...catalog.diagnostics,
+    ...validateWatchSources(catalog),
     ...validateFamilies(catalog),
     ...validateInheritance(catalog, options.inheritanceOptions),
     ...validateAuthority(catalog),

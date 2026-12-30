@@ -44,6 +44,10 @@ import {
   tariffSchema,
   trustPolicySchema,
   vocabSchema,
+  watchSourceFormatSchema,
+  watchSourceKindSchema,
+  watchSourceSchema,
+  watchSourceScopeSchema,
 } from "../schemas/index.ts";
 import { SCHEMA_FIELD_DOCS as PRIMITIVES_FIELD_DOCS } from "../schemas/primitives.ts";
 import { runFieldsGen, validateFieldDocsCoverage } from "../tools/fields-gen.ts";
@@ -1140,5 +1144,219 @@ describe("JSON Schema Draft 2020-12 export & bilingual field dictionary invarian
     expect(checkResult.ok).toBe(true);
     expect(checkResult.drifted).toEqual([]);
     expect(checkResult.extra).toEqual([]);
+  });
+});
+
+describe("watchSourceSchema, org.watchSources & provider.watchSources", () => {
+  const baseOrg = {
+    name: "OpenAI",
+    roles: ["lab", "provider"],
+    description: {
+      "zh-CN": "OpenAI 是专注基础语言、推理与多模态模型研发的研究实验室与开发者 API 提供商。",
+      en: "OpenAI is a research lab and developer API provider building language, reasoning, and multimodal foundation models.",
+    },
+    homepage: "https://openai.com/",
+  };
+
+  const baseProvider = {
+    name: "OpenRouter",
+    operator: "org:openrouter/openrouter",
+    description: {
+      "zh-CN": "OpenRouter 提供多上游模型聚合与统一美元结算的兼容 API 路由平台。",
+      en: "OpenRouter operates a multi-upstream aggregation API gateway with unified USD billing.",
+    },
+    homepage: "https://openrouter.ai/",
+  };
+
+  test("accepts valid org.watchSources and provider.watchSources covering all kinds, formats, scopes, and real examples", () => {
+    const allKinds = watchSourceKindSchema.options;
+    const allFormats = watchSourceFormatSchema.options;
+    const allScopes = watchSourceScopeSchema.options;
+    const allKindEntries = allKinds.map((kind, i) => ({
+      url: `https://example.com/watch/${kind}`,
+      kind,
+      format: allFormats[i % allFormats.length],
+      scope: [allScopes[i % allScopes.length]],
+      authRequired: kind === "models_api",
+      official: kind !== "cloud_catalog",
+      provider: "provider:openai/openai",
+      label: `Watch ${kind}`,
+      notes: `Watcher note for ${kind}`,
+    }));
+
+    const parsedOrgAllKinds = orgSchema.parse({
+      ...baseOrg,
+      watchSources: allKindEntries,
+    });
+    expect(parsedOrgAllKinds.watchSources?.length).toBe(allKinds.length);
+
+    // Real-world examples across vendors & providers
+    const realOrg = orgSchema.parse({
+      ...baseOrg,
+      watchSources: [
+        {
+          url: "https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json",
+          kind: "sdk_config",
+          format: "json",
+          scope: ["new_models", "model_specs"],
+          authRequired: false,
+          official: true,
+          label: "OpenAI Codex CLI models.json",
+        },
+        {
+          url: "https://openai.com/news/",
+          kind: "news_blog",
+          format: "html",
+          scope: ["new_models", "changelog"],
+          authRequired: false,
+          official: true,
+          label: "OpenAI News",
+        },
+        {
+          url: "https://api-docs.deepseek.com/updates",
+          kind: "changelog",
+          format: "html",
+          scope: ["new_models", "changelog"],
+          authRequired: false,
+          official: true,
+        },
+        {
+          url: "https://docs.z.ai/release-notes/new-released",
+          kind: "changelog",
+          format: "html",
+          scope: ["new_models", "changelog"],
+        },
+        {
+          url: "https://platform.kimi.com/docs/pricing/chat",
+          kind: "pricing_page",
+          format: "html",
+          scope: ["pricing"],
+        },
+        {
+          url: "https://platform.minimax.io/docs/pricing/overview",
+          kind: "pricing_page",
+          format: "html",
+          scope: ["pricing"],
+        },
+      ],
+    });
+    expect(realOrg.watchSources?.length).toBe(6);
+
+    const realProvider = providerSchema.parse({
+      ...baseProvider,
+      watchSources: [
+        {
+          url: "https://openrouter.ai/api/v1/models",
+          kind: "models_api",
+          format: "json",
+          scope: ["new_models", "model_specs", "pricing"],
+          authRequired: false,
+          official: true,
+          provider: "provider:openrouter/openrouter",
+          label: "OpenRouter Public Models API",
+          notes: "Returns active model catalog with pricing and context lengths.",
+        },
+        {
+          url: "https://openrouter.ai/docs/llms.txt",
+          kind: "llms_txt",
+          format: "markdown",
+          scope: ["new_models", "model_specs"],
+          authRequired: false,
+          official: true,
+        },
+      ],
+    });
+    expect(realProvider.watchSources?.length).toBe(2);
+
+    // Minimal entry (only required url + kind) is valid
+    const minimal = watchSourceSchema.parse({
+      url: "https://example.com/feed.xml",
+      kind: "rss_atom",
+    });
+    expect(minimal.kind).toBe("rss_atom");
+    expect(minimal.format).toBeUndefined();
+    expect(minimal.scope).toBeUndefined();
+  });
+
+  test("strictly rejects unknown properties, empty arrays, non-HTTPS URLs, and invalid enums/refs", () => {
+    // Unknown property on watchSourceSchema
+    expect(() =>
+      watchSourceSchema.parse({
+        url: "https://openai.com/news/",
+        kind: "news_blog",
+        pollIntervalSeconds: 300,
+      }),
+    ).toThrow();
+
+    // Empty watchSources array on org and provider
+    expect(() => orgSchema.parse({ ...baseOrg, watchSources: [] })).toThrow();
+    expect(() => providerSchema.parse({ ...baseProvider, watchSources: [] })).toThrow();
+
+    // Non-HTTPS URLs
+    for (const badUrl of [
+      "http://openai.com/news/",
+      "ftp://openai.com/models.json",
+      "file:///etc/hosts",
+      "not-a-url",
+      "",
+    ]) {
+      expect(() => watchSourceSchema.parse({ url: badUrl, kind: "news_blog" })).toThrow();
+    }
+
+    // Invalid kind, format, scope, empty scope
+    expect(() =>
+      watchSourceSchema.parse({ url: "https://openai.com/news/", kind: "scraper" }),
+    ).toThrow();
+    expect(() =>
+      watchSourceSchema.parse({
+        url: "https://openai.com/news/",
+        kind: "news_blog",
+        format: "pdf",
+      }),
+    ).toThrow();
+    expect(() =>
+      watchSourceSchema.parse({
+        url: "https://openai.com/news/",
+        kind: "news_blog",
+        scope: [],
+      }),
+    ).toThrow();
+    expect(() =>
+      watchSourceSchema.parse({
+        url: "https://openai.com/news/",
+        kind: "news_blog",
+        scope: ["unknown_scope"],
+      }),
+    ).toThrow();
+
+    // Invalid provider ref & empty label/notes & wrong boolean types
+    expect(() =>
+      watchSourceSchema.parse({
+        url: "https://openai.com/news/",
+        kind: "news_blog",
+        provider: "org:openai/openai",
+      }),
+    ).toThrow();
+    expect(() =>
+      watchSourceSchema.parse({
+        url: "https://openai.com/news/",
+        kind: "news_blog",
+        label: "   ",
+      }),
+    ).toThrow();
+    expect(() =>
+      watchSourceSchema.parse({
+        url: "https://openai.com/news/",
+        kind: "news_blog",
+        notes: "",
+      }),
+    ).toThrow();
+    expect(() =>
+      watchSourceSchema.parse({
+        url: "https://openai.com/news/",
+        kind: "news_blog",
+        authRequired: "false",
+      }),
+    ).toThrow();
   });
 });

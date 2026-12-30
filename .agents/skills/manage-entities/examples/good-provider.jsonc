@@ -1,0 +1,59 @@
+// Good provider example: API provider with public zero-auth `models_api` and documentation `watchSources[]`.
+// - Every API provider MUST include at least 1 reachable update-monitoring URL in `watchSources[]`.
+{
+  "name": "OpenRouter",
+  "operator": "org:openrouter/openrouter",
+  "brandOwner": "org:openrouter/openrouter",
+  "iconFallbackOrg": "org:openrouter/openrouter",
+  "description": {
+    "zh-CN": "OpenRouter API 平台提供多上游聚合转售路由服务，兼容 OpenAI 与 Anthropic 协议，并以美元统一结算。",
+    "en": "OpenRouter operates a multi-upstream aggregation and resale API gateway supporting OpenAI and Anthropic wire protocols with unified USD billing."
+  },
+  "homepage": "https://openrouter.ai/",
+  "docs": "https://openrouter.ai/docs/api-reference/overview",
+  "pricingPage": "https://openrouter.ai/models",
+  "catalogUrl": "https://openrouter.ai/api/v1/models",
+  "billingEntities": [
+    "org:openrouter/openrouter"
+  ],
+  "supportedCurrencies": [
+    "USD"
+  ],
+  "verifiedDomains": [
+    "openrouter.ai"
+  ],
+  "watchSources": [
+    {
+      "url": "https://openrouter.ai/api/v1/models",
+      "kind": "models_api",
+      "format": "json",
+      "scope": [
+        "new_models",
+        "model_specs",
+        "pricing"
+      ],
+      "authRequired": false,
+      "official": true,
+      "provider": "provider:openrouter/openrouter",
+      "label": "OpenRouter Public Models API",
+      "notes": "Public zero-auth JSON catalog listing active model IDs, context lengths, modalities, and per-token pricing."
+    },
+    {
+      "url": "https://openrouter.ai/docs/llms.txt",
+      "kind": "llms_txt",
+      "format": "markdown",
+      "scope": [
+        "new_models",
+        "model_specs",
+        "changelog"
+      ],
+      "authRequired": false,
+      "official": true,
+      "provider": "provider:openrouter/openrouter",
+      "label": "OpenRouter Docs llms.txt"
+    }
+  ],
+  "sources": [
+    "source:openrouter/api-docs"
+  ]
+}

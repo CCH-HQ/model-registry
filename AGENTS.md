@@ -16,11 +16,11 @@ Every canonical object's identity is determined by its file path. Do **NOT** dup
 
 | Path Pattern | Maintained Unit | Typed Reference Format |
 |---|---|---|
-| `org/<ns>/<id>/org.jsonc` | Labs, companies, research teams, benchmark orgs, community authors | `org:<ns>/<id>` |
+| `org/<ns>/<id>/org.jsonc` | Labs, companies, research teams, benchmark orgs, community authors, vendor `watchSources` | `org:<ns>/<id>` |
 | `families/<ns>/<id>/family.jsonc` | Arbitrary-depth product-line tree (single primary parent, acyclic) | `family:<ns>/<id>` |
 | `models/<ns>/<id>/model.jsonc` | One public product model (specs, inheritance, `zh-CN`+`en` descriptions) | `model:<ns>/<id>` |
 | `models/<ns>/<id>/snapshots/<key>.jsonc` | Fixed weight/date snapshot belonging to a public model | `model:<ns>/<id>#snapshots/<key>` |
-| `providers/<ns>/<id>/provider.jsonc` | API product brand, operator org, official catalog, brand assets | `provider:<ns>/<id>` |
+| `providers/<ns>/<id>/provider.jsonc` | API product brand, operator org, official catalog, brand assets, provider `watchSources` | `provider:<ns>/<id>` |
 | `providers/<ns>/<id>/services/<key>/service.jsonc` | Technical scope: deployment, 5-axis channel, protocols, limits, inline offers | `service:<ns>/<id>/<key>` (or `#offers/<key>`) |
 | `providers/<ns>/<id>/services/<key>/bindings/<key>.jsonc` | Split-out call-ID bindings (`pricingStatus`: `published` \| `unpriced` \| `inquiry_only` \| `free_preview`) | `service:<ns>/<id>/<key>#bindings/<key>` |
 | `providers/<ns>/<id>/services/<key>/prices/<key>.jsonc` | Native-currency tariff quotes & billing rules for a service scope | `service:<ns>/<id>/<key>#prices/<key>` |
@@ -156,6 +156,26 @@ Every formal model record (and major org, provider, family, resource, and benchm
 - **MUST NOT** recolor, redraw, or synthesize derived variants when `modification` is `prohibited` or `pending`.
 - Manual official `.svg` files always take precedence over generated variants and **MUST NOT** be overwritten.
 
+### 6.7 Structured Update-Monitoring Directory (`watchSources`)
+- Every model vendor organization (`org/<ns>/<id>/org.jsonc` publishing models/families or holding role `lab`) and every API provider (`providers/<ns>/<id>/provider.jsonc`) **MUST** include at least 1 reachable update-monitoring URL in `watchSources[]` so external monitoring tooling knows where to detect new releases, spec changes, repricings, and deprecations.
+- **Directory only**: This repository stores structured `watchSources` metadata only — **MUST NOT** add crawler, scraper, or polling execution logic inside this repository.
+- **Fields**:
+  - `url` *(required)*: `https://` URL; normalized URLs **MUST** be unique within the same entity (`WATCH_SOURCE_DUPLICATE_URL`).
+  - `kind` *(required)*: `models_api` | `pricing_page` | `models_docs` | `changelog` | `news_blog` | `rss_atom` | `llms_txt` | `sdk_config` | `model_hub` | `cloud_catalog` | `deprecations` | `other`.
+  - `format` *(optional)*: `json` | `markdown` | `html` | `rss` | `atom` | `xml` | `yaml` | `text` | `unknown`.
+  - `scope` *(optional, min 1)*: `new_models` | `model_specs` | `pricing` | `deprecations` | `benchmarks` | `changelog` | `weights`.
+  - `authRequired` *(optional)*: `false` = public zero-auth access; `true` = API key or login required.
+  - `official` *(optional)*: `true` = first-party lab/SDK/docs/platform; `false` = third-party cloud/router/reseller catalog watching this vendor.
+  - `provider` *(optional)*: `provider:<ns>/<id>` reference when scoped to a specific API provider/cloud/reseller (must exist in `providers/`; `REF_MISSING_PROVIDER`).
+  - `label` / `notes` *(optional)*: concise human label and watcher hints (e.g., index layout or response schema caveats).
+- **Concrete examples**:
+  - OpenAI SDK model registry (`sdk_config`, `json`): `https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json`
+  - OpenAI newsroom (`news_blog`, `html`): `https://openai.com/news/`
+  - DeepSeek updates/news (`changelog` / `news_blog`): `https://api-docs.deepseek.com/updates` and `https://api-docs.deepseek.com/news`
+  - Z.AI release notes (`changelog`): `https://docs.z.ai/release-notes/new-released`
+  - Kimi / MiniMax pricing pages (`pricing_page`): `https://platform.kimi.com/docs/pricing/chat` and `https://platform.minimax.io/docs/pricing/overview`
+  - OpenRouter public catalog API (`models_api`, `json`, `authRequired: false`): `https://openrouter.ai/api/v1/models`
+
 ---
 
 ## 7. Write Paths & Authorization Boundary
@@ -202,8 +222,8 @@ bun run icons:build && bun run icons:check
 # 6. Validate changed files, reverse dependencies, authority, history replay, and trust scope
 bun run registry check --changed --base origin/main
 
-# 7. Run the full verification gate, lint, and compiled JSON bundle check
-bun run check && bun run lint && bun run build:json
+# 7. Run the full verification gate, lint, stats, and compiled JSON bundle check
+bun run check && bun run lint && bun run registry stats && bun run build:json
 
 # 8. If you edited any .github/workflows/*.yml file, lint workflows with actionlint
 actionlint

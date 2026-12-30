@@ -13,6 +13,8 @@ Normative reference for `org`, `family`, `provider`, `service`, `resource`, `sou
 | `LOAD_ID_PATH_MISMATCH` | Explicit `id` inside file disagrees with file path | Prevents broken reverse lookups across `sources/`, `calendars/`, `benchmarks/`. | Align `id` field with `<dir>/<ns>/<key>.jsonc`. |
 | `LOAD_INLINE_SIDECAR_CONFLICT` | Same `binding`/`offer`/`snapshot` defined both inline and as sidecar | Ambiguous source of truth during merge and history replay. | Keep only the canonical sidecar file or inline block, never both. |
 | `REF_MISSING_PARENT` / `REF_UNRESOLVED` | Reference (`org:`, `family:`, `service:`, `source:`, `calendar:`) does not exist | Dangling references break downstream joins and SDK bundles. | Add the target entity first or correct the ref typo. |
+| `REF_MISSING_PROVIDER` | `watchSources[].provider` references a `provider:<ns>/<id>` not found in `providers/` | External watchers and join queries rely on valid provider links. | Add the referenced provider first or fix the provider ref typo. |
+| `WATCH_SOURCE_DUPLICATE_URL` | Two `watchSources[]` entries on the same `org` or `provider` normalize to the same URL (case/default-port/trailing-slash insensitive) | Duplicate entries cause redundant polling and ambiguous scope/notes ownership. | Remove the duplicate entry or merge its `scope` and `notes` into one entry. |
 | `VOCAB_CYCLE` | `vocab.parent` points back to itself or forms a loop | Taxonomy walks must terminate deterministically. | Break the cycle so every `parent` strictly ascends. |
 
 ## Family, Description, Coverage & Governance Lint Codes

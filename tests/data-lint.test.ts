@@ -5,6 +5,7 @@ import path from "node:path";
 import {
   computeCoverageReport,
   computeFactFingerprint,
+  findVendorsMissingWatchSources,
   formatCoverageReport,
   lintMarkdownLinks,
   loadRegistry,
@@ -1065,5 +1066,24 @@ describe("Deliverable B: automated real-world data-lint rules", () => {
     expect(checkFailPayload.diagnostics.map((d) => d.ruleId)).toContain(
       "LINT_TARIFF_MISSING_COVERAGE",
     );
+  });
+
+  test("findVendorsMissingWatchSources reports uncovered vendors & providers while Phase 1 validateDataLint stays warning-free", () => {
+    const dir = createTempRegistry(makeBaseFixtures());
+    const catalog = loadRegistry(dir);
+
+    // Phase 1 keeps validateDataLint warning-free until Phase 2 backfill completes
+    const lintDiags = validateDataLint(catalog);
+    expect(lintDiags).toEqual([]);
+
+    // Helper still accurately detects org:acme/acme (lab + publisher) and provider:acme/api, excluding org:arena/arena (benchmark_org)
+    const missing = findVendorsMissingWatchSources(catalog);
+    expect(missing.totalVendorOrgs).toBe(1);
+    expect(missing.coveredVendorOrgs).toBe(0);
+    expect(missing.missingVendorOrgs.map((o) => o.id)).toEqual(["org:acme/acme"]);
+    expect(missing.totalProviders).toBe(1);
+    expect(missing.coveredProviders).toBe(0);
+    expect(missing.missingProviders.map((p) => p.id)).toEqual(["provider:acme/api"]);
+    expect(missing.totalWatchSourceUrls).toBe(0);
   });
 });

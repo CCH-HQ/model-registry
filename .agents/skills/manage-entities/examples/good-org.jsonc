@@ -1,0 +1,85 @@
+// Good org example: model vendor organization with structured `watchSources[]` monitoring directory.
+// - Every model vendor org MUST include at least 1 reachable update-monitoring URL in `watchSources[]`.
+// - Combines official newsroom, SDK model config (`models.json`), pricing page, and changelog endpoints.
+{
+  "name": "OpenAI",
+  "localizedNames": {
+    "zh-CN": "OpenAI",
+    "en": "OpenAI"
+  },
+  "roles": [
+    "lab",
+    "provider",
+    "company"
+  ],
+  "description": {
+    "zh-CN": "OpenAI 是专注通用语言、推理、图像、视频与实时语音基础模型研发的人工智能研究实验室与开发者 API 提供商。",
+    "en": "OpenAI is an artificial intelligence research laboratory and developer API provider building general-purpose language, reasoning, image, video, and realtime voice foundation models."
+  },
+  "homepage": "https://openai.com/",
+  "blog": "https://openai.com/news/",
+  "docs": "https://platform.openai.com/docs",
+  "pricingPage": "https://openai.com/api/pricing/",
+  "country": "US",
+  "verifiedDomains": [
+    "openai.com",
+    "platform.openai.com",
+    "developers.openai.com"
+  ],
+  "watchSources": [
+    {
+      "url": "https://openai.com/news/",
+      "kind": "news_blog",
+      "format": "html",
+      "scope": [
+        "new_models",
+        "changelog"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "OpenAI News"
+    },
+    {
+      "url": "https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json",
+      "kind": "sdk_config",
+      "format": "json",
+      "scope": [
+        "new_models",
+        "model_specs"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "OpenAI Codex CLI models.json",
+      "notes": "Official CLI model registry containing model slugs, context limits, and capability flags."
+    },
+    {
+      "url": "https://openai.com/api/pricing/",
+      "kind": "pricing_page",
+      "format": "html",
+      "scope": [
+        "pricing"
+      ],
+      "authRequired": false,
+      "official": true,
+      "provider": "provider:openai/openai",
+      "label": "OpenAI API Pricing"
+    },
+    {
+      "url": "https://platform.openai.com/docs/changelog",
+      "kind": "changelog",
+      "format": "html",
+      "scope": [
+        "new_models",
+        "deprecations",
+        "changelog"
+      ],
+      "authRequired": false,
+      "official": true,
+      "provider": "provider:openai/openai",
+      "label": "OpenAI API Changelog"
+    }
+  ],
+  "sources": [
+    "source:openai/api-models"
+  ]
+}

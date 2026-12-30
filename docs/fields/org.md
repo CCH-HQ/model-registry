@@ -26,6 +26,7 @@
 | [`verifiedDomains`](#verifieddomains) | `ORG-012` | 可选 / No | `array<string (pattern)>` | — | 该组织经核验的官方域名列表，供来源权威校验规则使用。<br>List of verified official hostnames used by evidence authority checks. |
 | [`accounts`](#accounts) | `ORG-013` | 可选 / No | `object{github, huggingface, x, weibo, …}` | — | 组织经核验的官方代码托管与社媒账号（GitHub、Hugging Face、X 等）。<br>Verified official code-hosting and social accounts (GitHub, Hugging Face, X, etc.). |
 | [`aliases`](#aliases) | `ORG-014` | 可选 / No | `array<string (pattern)>` | — | 组织常见别名、缩写或历史曾用名，便于检索与归并。<br>Known aliases, acronyms, or former names for lookup and deduplication. |
+| [`watchSources`](#watchsources) | `ORG-018` | 可选 / No | `array<object{url, kind, format, scope, …}> (min 1)` | — | 面向外部更新监控工具的结构化追踪地址清单，记录模型发布、规格变更、调价或弃用时会更新的官方或平台页面/接口（每个模型厂商组织均应配置至少 1 条可访问地址）。<br>Structured update-monitoring URL directory polled by external tooling when this vendor releases, updates, reprices, or deprecates models (every model vendor org should record at least 1 reachable URL). |
 | [`sources`](#sources) | `ORG-015.sources` | 可选 / No | `array<string (pattern) \| string (uri)>` | — | 支撑本实体记录的一手来源列表（推荐引用 `source:<ns>/<key>`，也可填完整 HTTPS URL）。<br>Primary source references supporting this record (`source:<ns>/<key>` preferred, or direct HTTPS URLs). |
 | [`evidence`](#evidence) | `ORG-016.evidence` | 可选 / No | `record<string, string (pattern) \| string (uri) \| object{source, locator, publisher, publishedAt, …} \| array<string (pattern) \| string (uri) \| object{source, locator, publisher, publishedAt, …}> (min 1)>` | — | 按 JSON Pointer 映射的字段级证据列表，用于标明事实出处、权威等级、原文摘录或定位器。<br>Field-level evidence map keyed by JSON Pointer, linking individual facts to sources, authority levels, and locators. |
 | [`notes`](#notes) | `ORG-017.notes` | 可选 / No | `string (pattern)` | — | 维护者补充备注，用于记录边界说明或上下文，不得替代结构化事实字段。<br>Maintainer editorial note for contextual caveats; must not replace structured fact fields. |
@@ -237,6 +238,21 @@
 - **错误示例 / Bad Examples**:
   - `[""]`
 
+### `watchSources`
+
+- **规则编号 / Rule ID**: `ORG-018`
+- **是否必填 / Required**: 可选 / Optional
+- **输入类型 / Input Type**: `array<object{url, kind, format, scope, …}> (min 1)`
+- **中文定义**: 面向外部更新监控工具的结构化追踪地址清单，记录模型发布、规格变更、调价或弃用时会更新的官方或平台页面/接口（每个模型厂商组织均应配置至少 1 条可访问地址）。
+- **English Definition**: Structured update-monitoring URL directory polled by external tooling when this vendor releases, updates, reprices, or deprecates models (every model vendor org should record at least 1 reachable URL).
+- **证据与约束 / Evidence Rule**: 每条 URL 必须为真实可访问的 HTTPS 地址，同实体内不得出现归一化后重复的 URL（`WATCH_SOURCE_DUPLICATE_URL`）；本仓库仅维护结构化目录，不内置爬虫逻辑。
+- **修复提示 / Fix Hint**: 至少填写 1 条包含合法 `https://` `url` 与允许 `kind` 枚举的对象；若省略则不写空数组 `[]`。
+- **正确示例 / Good Examples**:
+  - `[{ "url": "https://openai.com/news/", "kind": "news_blog", "format": "html", "scope": ["new_models"], "authRequired": false, "official": true, "label": "OpenAI News" }, { "url": "https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json", "kind": "sdk_config", "format": "json", "scope": ["new_models", "model_specs"], "authRequired": false, "official": true, "label": "OpenAI Codex CLI models.json" }]`
+- **错误示例 / Bad Examples**:
+  - `[]`
+  - `[{ "url": "http://example.com/models", "kind": "invalid_kind" }]`
+
 ### `sources`
 
 - **规则编号 / Rule ID**: `ORG-015.sources`
@@ -276,5 +292,143 @@
 - **修复提示 / Fix Hint**: 提供非空字符串说明，或省略该字段。
 - **正确示例 / Good Examples**:
   - `"Official pricing table updated after 2026-04 regional split."`
+- **错误示例 / Bad Examples**:
+  - `""`
+
+## 关键嵌套字段 / Key Nested Fields
+
+### `watchSources[].url`
+
+- **规则编号 / Rule ID**: `ORG-018a`
+- **是否必填 / Required**: 必填 / Required
+- **中文定义**: 供外部监控工具轮询或比对变更的 HTTPS URL，同一实体下不可重复。
+- **English Definition**: HTTPS URL monitored by external tooling for updates; must be unique (after URL normalization) within the same entity.
+- **证据与约束 / Evidence Rule**: 必须指向真实存在的官方接口、文档、博客、订阅源、SDK 配置文件或云目录页面。
+- **修复提示 / Fix Hint**: 填写完整的 `https://` URL，并移除同实体内归一化重复项。
+- **正确示例 / Good Examples**:
+  - `"https://openrouter.ai/api/v1/models"`
+  - `"https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json"`
+- **错误示例 / Bad Examples**:
+  - `"http://api.example.com/models"`
+  - `"not-a-url"`
+
+### `watchSources[].kind`
+
+- **规则编号 / Rule ID**: `ORG-018b`
+- **是否必填 / Required**: 必填 / Required
+- **中文定义**: 监控源类别枚举：`models_api`、`pricing_page`、`models_docs`、`changelog`、`news_blog`、`rss_atom`、`llms_txt`、`sdk_config`、`model_hub`、`cloud_catalog`、`deprecations`、`other`。
+- **English Definition**: Watch source category enum: `models_api`, `pricing_page`, `models_docs`, `changelog`, `news_blog`, `rss_atom`, `llms_txt`, `sdk_config`, `model_hub`, `cloud_catalog`, `deprecations`, or `other`.
+- **证据与约束 / Evidence Rule**: 按该 URL 承载的主变更内容选择最精准的类别。
+- **修复提示 / Fix Hint**: 使用 12 个允许的 `kind` 枚举值之一。
+- **正确示例 / Good Examples**:
+  - `"models_api"`
+  - `"sdk_config"`
+  - `"pricing_page"`
+  - `"news_blog"`
+- **错误示例 / Bad Examples**:
+  - `"blog"`
+  - `"api"`
+
+### `watchSources[].format`
+
+- **规则编号 / Rule ID**: `ORG-018c`
+- **是否必填 / Required**: 可选 / Optional
+- **中文定义**: 该 URL 返回内容的预期格式：`json`、`markdown`、`html`、`rss`、`atom`、`xml`、`yaml`、`text`、`unknown`。
+- **English Definition**: Expected payload/document format at the URL: `json`, `markdown`, `html`, `rss`, `atom`, `xml`, `yaml`, `text`, or `unknown`.
+- **证据与约束 / Evidence Rule**: 按实际 HTTP 响应或托管文件类型标注，不确定时用 `unknown`。
+- **修复提示 / Fix Hint**: 使用允许的 `format` 枚举值之一或省略。
+- **正确示例 / Good Examples**:
+  - `"json"`
+  - `"markdown"`
+  - `"html"`
+  - `"rss"`
+- **错误示例 / Bad Examples**:
+  - `"pdf"`
+  - `"csv"`
+
+### `watchSources[].scope`
+
+- **规则编号 / Rule ID**: `ORG-018d`
+- **是否必填 / Required**: 可选 / Optional
+- **中文定义**: 该监控源覆盖的变更信号范围（至少 1 项）：`new_models`、`model_specs`、`pricing`、`deprecations`、`benchmarks`、`changelog`、`weights`。
+- **English Definition**: Update signals covered by this URL (min 1 item): `new_models`, `model_specs`, `pricing`, `deprecations`, `benchmarks`, `changelog`, or `weights`.
+- **证据与约束 / Evidence Rule**: 仅勾选该页面或接口实际会更新的信号类别。
+- **修复提示 / Fix Hint**: 提供至少 1 个合法 `scope` 枚举值的数组，或省略该字段。
+- **正确示例 / Good Examples**:
+  - `["new_models", "model_specs", "pricing"]`
+  - `["deprecations", "changelog"]`
+- **错误示例 / Bad Examples**:
+  - `[]`
+  - `["prices"]`
+
+### `watchSources[].authRequired`
+
+- **规则编号 / Rule ID**: `ORG-018e`
+- **是否必填 / Required**: 可选 / Optional
+- **中文定义**: 读取该 URL 是否需要鉴权：`false` 表示公开免鉴权即可访问，`true` 表示需要 API Key 或登录态。
+- **English Definition**: Whether polling this URL requires authentication (`false` = public zero-auth access; `true` = API key or login required).
+- **证据与约束 / Evidence Rule**: 优先收录 `authRequired: false` 的公开端点或页面，需 Bearer Key 的 `/v1/models` 须如实标 `true`。
+- **修复提示 / Fix Hint**: 使用布尔值 `true` 或 `false`，或省略。
+- **正确示例 / Good Examples**:
+  - `false`
+  - `true`
+- **错误示例 / Bad Examples**:
+  - `"no"`
+  - `0`
+
+### `watchSources[].official`
+
+- **规则编号 / Rule ID**: `ORG-018f`
+- **是否必填 / Required**: 可选 / Optional
+- **中文定义**: 是否由该厂商或平台一手官方发布：`true` 表示一手实验室/SDK/官方文档，`false` 表示监控该厂商的第三方云平台、路由或转售商目录。
+- **English Definition**: Whether this source is first-party (`true` = official lab/SDK/docs/platform) or third-party (`false` = 3P cloud/router/reseller catalog watching this vendor).
+- **证据与约束 / Evidence Rule**: 云平台、OpenRouter 等第三方目录挂在模型厂商下时必须标注 `official: false`。
+- **修复提示 / Fix Hint**: 使用布尔值 `true` 或 `false`，或省略。
+- **正确示例 / Good Examples**:
+  - `true`
+  - `false`
+- **错误示例 / Bad Examples**:
+  - `"official"`
+
+### `watchSources[].provider`
+
+- **规则编号 / Rule ID**: `ORG-018g`
+- **是否必填 / Required**: 可选 / Optional
+- **中文定义**: 可选提供商引用（`provider:<ns>/<id>`），当该监控源归属于特定 API 提供商、云平台或转售商时填写。
+- **English Definition**: Optional provider reference (`provider:<ns>/<id>`) when this watch source belongs to a specific API provider, cloud, or reseller.
+- **证据与约束 / Evidence Rule**: 所引用的 `provider:<ns>/<id>` 必须已在 `providers/` 目录中存在（否则触发 `REF_MISSING_PROVIDER`）。
+- **修复提示 / Fix Hint**: 填写已存在的 `provider:<ns>/<id>` 引用或省略。
+- **正确示例 / Good Examples**:
+  - `"provider:openrouter/openrouter"`
+  - `"provider:openai/openai"`
+- **错误示例 / Bad Examples**:
+  - `"openrouter"`
+  - `"provider:nonexistent/missing"`
+
+### `watchSources[].label`
+
+- **规则编号 / Rule ID**: `ORG-018h`
+- **是否必填 / Required**: 可选 / Optional
+- **中文定义**: 面向人类与监控面板的简短可读名称。
+- **English Definition**: Short human-readable label identifying the watch source.
+- **证据与约束 / Evidence Rule**: 清晰概括来源归属与用途，避免冗长正文。
+- **修复提示 / Fix Hint**: 填写非空字符串或省略。
+- **正确示例 / Good Examples**:
+  - `"OpenAI Codex CLI models.json"`
+  - `"DeepSeek API News & Updates"`
+- **错误示例 / Bad Examples**:
+  - `""`
+
+### `watchSources[].notes`
+
+- **规则编号 / Rule ID**: `ORG-018i`
+- **是否必填 / Required**: 可选 / Optional
+- **中文定义**: 给外部监控工具的解析提示或注意事项（如索引页路径模式、需传请求头或已知限制）。
+- **English Definition**: Hints for external watchers (e.g. index structure, path pattern, header notes, or caveats).
+- **证据与约束 / Evidence Rule**: 仅记录客观解析提示，避免写入易过期的价格数字。
+- **修复提示 / Fix Hint**: 填写非空字符串或省略。
+- **正确示例 / Good Examples**:
+  - `"Directory index of newsYYYYMMDD posts"`
+  - `"Returns JSON model catalog with context_length and per-token pricing"`
 - **错误示例 / Bad Examples**:
   - `""`

@@ -9,6 +9,7 @@ import {
   refSchema,
   sourceRefOrUrl,
 } from "../primitives.ts";
+import { watchSourceSchema } from "./shared.ts";
 
 const orgAccountsSchema = z.strictObject({
   github: z.array(nonEmptyString).optional(),
@@ -63,6 +64,7 @@ export const orgSchema = z
     verifiedDomains: docField("org", "verifiedDomains", z.array(nonEmptyString)).optional(),
     accounts: docField("org", "accounts", orgAccountsSchema).optional(),
     aliases: docField("org", "aliases", z.array(nonEmptyString)).optional(),
+    watchSources: docField("org", "watchSources", z.array(watchSourceSchema).min(1)).optional(),
     sources: docField("org", "sources", z.array(sourceRefOrUrl)).optional(),
     evidence: docField("org", "evidence", evidencePointerMap).optional(),
     notes: docField("org", "notes", nonEmptyString).optional(),

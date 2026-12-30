@@ -15,6 +15,7 @@ import {
   evaluateSchedule,
   evaluateTariff,
   evaluateTrustPolicy,
+  findVendorsMissingWatchSources,
   formatCoverageFraction,
   generateHistoryEntry,
   getReleaseEvidencePriority,
@@ -37,6 +38,7 @@ import {
   validatePricing,
   validateRegistry,
   validateVolumeBands,
+  validateWatchSources,
 } from "../rules/index.ts";
 import {
   type Calendar,
@@ -2125,5 +2127,217 @@ describe("12. Wave 3 audit regression fixes (pricing, authority, descriptions, c
     expect(subLab.icons.coverage.percentage).toBe("0%");
     expect(subLab.icons.restricted).toBe(1);
     expect(subLab.icons.fallback).toBe(0);
+  });
+});
+
+describe("watchSources validation, coverage helper & registry stats CLI", () => {
+  test("passes valid org & provider watchSources and catches WATCH_SOURCE_DUPLICATE_URL and REF_MISSING_PROVIDER", () => {
+    const validFiles = makeBaseFixtures();
+    (validFiles["org/acme/acme/org.jsonc"] as Record<string, unknown>).watchSources = [
+      {
+        url: "https://acme.ai/news/",
+        kind: "news_blog",
+        format: "html",
+        scope: ["new_models", "changelog"],
+        authRequired: false,
+        official: true,
+        label: "Acme Newsroom",
+      },
+      {
+        url: "https://acme.ai/news?page=2",
+        kind: "news_blog",
+        format: "html",
+        scope: ["new_models"],
+      },
+      {
+        url: "https://api.acme.ai/v1/models",
+        kind: "models_api",
+        format: "json",
+        scope: ["new_models", "model_specs"],
+        authRequired: true,
+        official: true,
+        provider: "provider:acme/api",
+      },
+    ];
+    (validFiles["providers/acme/api/provider.jsonc"] as Record<string, unknown>).watchSources = [
+      {
+        url: "https://api.acme.ai/v1/models",
+        kind: "models_api",
+        format: "json",
+        scope: ["new_models", "pricing"],
+        authRequired: false,
+        official: true,
+        provider: "provider:acme/api",
+      },
+    ];
+
+    const validDir = createTempRegistry(validFiles);
+    const validCatalog = loadRegistry(validDir);
+    expect(validateWatchSources(validCatalog)).toEqual([]);
+
+    // Now inject normalized duplicate URLs + missing provider refs on both org and provider
+    const badFiles = makeBaseFixtures();
+    (badFiles["org/acme/acme/org.jsonc"] as Record<string, unknown>).watchSources = [
+      {
+        url: "https://acme.ai/news",
+        kind: "news_blog",
+      },
+      {
+        url: "https://ACME.AI:443/news/",
+        kind: "changelog",
+        provider: "provider:acme/does-not-exist",
+      },
+    ];
+    (badFiles["providers/acme/api/provider.jsonc"] as Record<string, unknown>).watchSources = [
+      {
+        url: "https://api.acme.ai/v1/models/",
+        kind: "models_api",
+      },
+      {
+        url: "https://api.acme.ai/v1/models",
+        kind: "cloud_catalog",
+        provider: "provider:ghost/api",
+      },
+    ];
+
+    const badDir = createTempRegistry(badFiles);
+    const badCatalog = loadRegistry(badDir);
+    const diags = validateWatchSources(badCatalog);
+
+    const orgDup = diags.filter(
+      (d) => d.file === "org/acme/acme/org.jsonc" && d.ruleId === "WATCH_SOURCE_DUPLICATE_URL",
+    );
+    const orgMissingProv = diags.filter(
+      (d) => d.file === "org/acme/acme/org.jsonc" && d.ruleId === "REF_MISSING_PROVIDER",
+    );
+    const provDup = diags.filter(
+      (d) =>
+        d.file === "providers/acme/api/provider.jsonc" && d.ruleId === "WATCH_SOURCE_DUPLICATE_URL",
+    );
+    const provMissingProv = diags.filter(
+      (d) => d.file === "providers/acme/api/provider.jsonc" && d.ruleId === "REF_MISSING_PROVIDER",
+    );
+
+    expect(orgDup.length).toBe(1);
+    expect(orgDup[0]?.severity).toBe("error");
+    expect(orgDup[0]?.pointer).toBe("/watchSources/1/url");
+
+    expect(orgMissingProv.length).toBe(1);
+    expect(orgMissingProv[0]?.severity).toBe("error");
+    expect(orgMissingProv[0]?.pointer).toBe("/watchSources/1/provider");
+
+    expect(provDup.length).toBe(1);
+    expect(provDup[0]?.severity).toBe("error");
+    expect(provDup[0]?.pointer).toBe("/watchSources/1/url");
+
+    expect(provMissingProv.length).toBe(1);
+    expect(provMissingProv[0]?.severity).toBe("error");
+    expect(provMissingProv[0]?.pointer).toBe("/watchSources/1/provider");
+
+    // Ensure validateCatalog surfaces these diagnostics too
+    const fullReport = validateCatalog(badCatalog);
+    expect(fullReport.diagnostics.some((d) => d.ruleId === "WATCH_SOURCE_DUPLICATE_URL")).toBe(
+      true,
+    );
+    expect(fullReport.diagnostics.some((d) => d.ruleId === "REF_MISSING_PROVIDER")).toBe(true);
+  });
+
+  test("findVendorsMissingWatchSources accurately distinguishes vendor orgs, non-vendor orgs, and providers, and wires into `registry stats`", () => {
+    const dir = createTempRegistry({
+      // Vendor org #1 (lab role + has watchSources)
+      "org/alpha/alpha/org.jsonc": {
+        name: "Alpha AI",
+        roles: ["lab", "provider"],
+        description: GOOD_DESC,
+        homepage: "https://alpha.example/",
+        watchSources: [
+          { url: "https://alpha.example/news", kind: "news_blog" },
+          { url: "https://alpha.example/pricing", kind: "pricing_page" },
+        ],
+      },
+      // Vendor org #2 (lab role, MISSING watchSources)
+      "org/beta/beta/org.jsonc": {
+        name: "Beta Labs",
+        roles: ["lab"],
+        description: GOOD_DESC,
+        homepage: "https://beta.example/",
+      },
+      // Vendor org #3 (company role only, NO lab role, but publishes a family -> IS a vendor org, MISSING watchSources)
+      "org/gamma/gamma/org.jsonc": {
+        name: "Gamma Corp",
+        roles: ["company"],
+        description: GOOD_DESC,
+        homepage: "https://gamma.example/",
+      },
+      "families/gamma/gamma-1/family.jsonc": {
+        name: "Gamma 1",
+        publisher: "org:gamma/gamma",
+        description: GOOD_DESC,
+      },
+      // Non-vendor org (benchmark_org, publishes no models/families -> NOT required)
+      "org/arena/arena/org.jsonc": {
+        name: "Arena Eval",
+        roles: ["benchmark_org"],
+        description: GOOD_DESC,
+        homepage: "https://arena.example/",
+      },
+      // Provider #1 (has watchSources)
+      "providers/alpha/api/provider.jsonc": {
+        name: "Alpha API",
+        operator: "org:alpha/alpha",
+        description: GOOD_DESC,
+        homepage: "https://api.alpha.example/",
+        watchSources: [{ url: "https://api.alpha.example/v1/models", kind: "models_api" }],
+      },
+      // Provider #2 (MISSING watchSources)
+      "providers/beta/api/provider.jsonc": {
+        name: "Beta API",
+        operator: "org:beta/beta",
+        description: GOOD_DESC,
+        homepage: "https://api.beta.example/",
+      },
+    });
+
+    const catalog = loadRegistry(dir);
+    expect(catalog.diagnostics).toEqual([]);
+
+    const report = findVendorsMissingWatchSources(catalog);
+    expect(report.totalVendorOrgs).toBe(3);
+    expect(report.coveredVendorOrgs).toBe(1);
+    expect(report.missingVendorOrgs.map((x) => x.id)).toEqual(["org:beta/beta", "org:gamma/gamma"]);
+    expect(report.totalProviders).toBe(2);
+    expect(report.coveredProviders).toBe(1);
+    expect(report.missingProviders.map((x) => x.id)).toEqual(["provider:beta/api"]);
+    expect(report.totalWatchSourceUrls).toBe(3);
+
+    // CLI `registry stats` text & json output
+    const statsText = runCli(["stats", "--root", dir]);
+    expect(statsText.exitCode).toBe(0);
+    expect(statsText.stdout).toContain(
+      "watchSources: 1/3 vendor orgs, 1/2 providers, 3 total URLs",
+    );
+
+    const statsJson = runCli(["stats", "--root", dir, "--json"]);
+    expect(statsJson.exitCode).toBe(0);
+    const parsed = JSON.parse(statsJson.stdout) as {
+      watchSources: {
+        coveredVendorOrgs: number;
+        totalVendorOrgs: number;
+        coveredProviders: number;
+        totalProviders: number;
+        totalUrls: number;
+        missingVendorOrgs: string[];
+        missingProviders: string[];
+      };
+    };
+    expect(parsed.watchSources).toEqual({
+      coveredVendorOrgs: 1,
+      totalVendorOrgs: 3,
+      coveredProviders: 1,
+      totalProviders: 2,
+      totalUrls: 3,
+      missingVendorOrgs: ["org:beta/beta", "org:gamma/gamma"],
+      missingProviders: ["provider:beta/api"],
+    });
   });
 });

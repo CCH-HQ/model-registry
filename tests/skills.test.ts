@@ -29,6 +29,8 @@ const EXPECTED_SKILLS = [
 
 const GOOD_EXAMPLE_SCHEMAS: Record<string, SchemaName> = {
   "manage-entities/examples/good.jsonc": "vocab",
+  "manage-entities/examples/good-org.jsonc": "org",
+  "manage-entities/examples/good-provider.jsonc": "provider",
   "manage-entities/examples/good-resource.jsonc": "resource",
   "manage-entities/examples/good-coverage.jsonc": "coverage",
   "record-model/examples/good.jsonc": "model",
@@ -281,6 +283,22 @@ describe("skill scripts execution on good and bad examples", () => {
       ".agents/skills/manage-entities/examples/good.jsonc",
     ]);
     expect(goodVocab.exitCode, goodVocab.output).toBe(0);
+
+    const goodOrg = runSkillScript(script, [
+      "--check",
+      "--kind",
+      "org",
+      ".agents/skills/manage-entities/examples/good-org.jsonc",
+    ]);
+    expect(goodOrg.exitCode, goodOrg.output).toBe(0);
+
+    const goodProvider = runSkillScript(script, [
+      "--check",
+      "--kind",
+      "provider",
+      ".agents/skills/manage-entities/examples/good-provider.jsonc",
+    ]);
+    expect(goodProvider.exitCode, goodProvider.output).toBe(0);
 
     const goodResource = runSkillScript(script, [
       "--check",

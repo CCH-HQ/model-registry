@@ -80,6 +80,135 @@ const commonSourcesDoc = (prefix: string, required = false): FieldDocMeta => ({
   fixHint: "使用合法的 `source:<ns>/<key>` 引用或 `https://` URL，且数组内不得含空字符串。",
 });
 
+const commonWatchSourcesDocs = (
+  rulePrefix: string,
+  entityKind: "org" | "provider",
+): Record<string, FieldDocMeta> => ({
+  watchSources: {
+    ruleId: rulePrefix,
+    zh:
+      entityKind === "org"
+        ? "面向外部更新监控工具的结构化追踪地址清单，记录模型发布、规格变更、调价或弃用时会更新的官方或平台页面/接口（每个模型厂商组织均应配置至少 1 条可访问地址）。"
+        : "面向外部更新监控工具的结构化追踪地址清单，记录该 API 提供商新增模型、变更规格、调整定价或发布弃用通知时会更新的模型接口、定价页或变更日志（每个 API 提供商均应配置至少 1 条可访问地址）。",
+    en:
+      entityKind === "org"
+        ? "Structured update-monitoring URL directory polled by external tooling when this vendor releases, updates, reprices, or deprecates models (every model vendor org should record at least 1 reachable URL)."
+        : "Structured update-monitoring URL directory polled by external tooling when this API provider adds, updates, reprices, or deprecates models (every API provider should record at least 1 reachable URL).",
+    required: false,
+    goodExamples:
+      entityKind === "org"
+        ? [
+            '[{ "url": "https://openai.com/news/", "kind": "news_blog", "format": "html", "scope": ["new_models"], "authRequired": false, "official": true, "label": "OpenAI News" }, { "url": "https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json", "kind": "sdk_config", "format": "json", "scope": ["new_models", "model_specs"], "authRequired": false, "official": true, "label": "OpenAI Codex CLI models.json" }]',
+          ]
+        : [
+            '[{ "url": "https://openrouter.ai/api/v1/models", "kind": "models_api", "format": "json", "scope": ["new_models", "model_specs", "pricing"], "authRequired": false, "official": true, "provider": "provider:openrouter/openrouter", "label": "OpenRouter Public Models API" }]',
+          ],
+    badExamples: ["[]", '[{ "url": "http://example.com/models", "kind": "invalid_kind" }]'],
+    evidenceRule:
+      "每条 URL 必须为真实可访问的 HTTPS 地址，同实体内不得出现归一化后重复的 URL（`WATCH_SOURCE_DUPLICATE_URL`）；本仓库仅维护结构化目录，不内置爬虫逻辑。",
+    fixHint:
+      "至少填写 1 条包含合法 `https://` `url` 与允许 `kind` 枚举的对象；若省略则不写空数组 `[]`。",
+  },
+  "watchSources[].url": {
+    ruleId: `${rulePrefix}a`,
+    zh: "供外部监控工具轮询或比对变更的 HTTPS URL，同一实体下不可重复。",
+    en: "HTTPS URL monitored by external tooling for updates; must be unique (after URL normalization) within the same entity.",
+    required: true,
+    goodExamples: [
+      '"https://openrouter.ai/api/v1/models"',
+      '"https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json"',
+    ],
+    badExamples: ['"http://api.example.com/models"', '"not-a-url"'],
+    evidenceRule: "必须指向真实存在的官方接口、文档、博客、订阅源、SDK 配置文件或云目录页面。",
+    fixHint: "填写完整的 `https://` URL，并移除同实体内归一化重复项。",
+  },
+  "watchSources[].kind": {
+    ruleId: `${rulePrefix}b`,
+    zh: "监控源类别枚举：`models_api`、`pricing_page`、`models_docs`、`changelog`、`news_blog`、`rss_atom`、`llms_txt`、`sdk_config`、`model_hub`、`cloud_catalog`、`deprecations`、`other`。",
+    en: "Watch source category enum: `models_api`, `pricing_page`, `models_docs`, `changelog`, `news_blog`, `rss_atom`, `llms_txt`, `sdk_config`, `model_hub`, `cloud_catalog`, `deprecations`, or `other`.",
+    required: true,
+    goodExamples: ['"models_api"', '"sdk_config"', '"pricing_page"', '"news_blog"'],
+    badExamples: ['"blog"', '"api"'],
+    evidenceRule: "按该 URL 承载的主变更内容选择最精准的类别。",
+    fixHint: "使用 12 个允许的 `kind` 枚举值之一。",
+  },
+  "watchSources[].format": {
+    ruleId: `${rulePrefix}c`,
+    zh: "该 URL 返回内容的预期格式：`json`、`markdown`、`html`、`rss`、`atom`、`xml`、`yaml`、`text`、`unknown`。",
+    en: "Expected payload/document format at the URL: `json`, `markdown`, `html`, `rss`, `atom`, `xml`, `yaml`, `text`, or `unknown`.",
+    required: false,
+    goodExamples: ['"json"', '"markdown"', '"html"', '"rss"'],
+    badExamples: ['"pdf"', '"csv"'],
+    evidenceRule: "按实际 HTTP 响应或托管文件类型标注，不确定时用 `unknown`。",
+    fixHint: "使用允许的 `format` 枚举值之一或省略。",
+  },
+  "watchSources[].scope": {
+    ruleId: `${rulePrefix}d`,
+    zh: "该监控源覆盖的变更信号范围（至少 1 项）：`new_models`、`model_specs`、`pricing`、`deprecations`、`benchmarks`、`changelog`、`weights`。",
+    en: "Update signals covered by this URL (min 1 item): `new_models`, `model_specs`, `pricing`, `deprecations`, `benchmarks`, `changelog`, or `weights`.",
+    required: false,
+    goodExamples: ['["new_models", "model_specs", "pricing"]', '["deprecations", "changelog"]'],
+    badExamples: ["[]", '["prices"]'],
+    evidenceRule: "仅勾选该页面或接口实际会更新的信号类别。",
+    fixHint: "提供至少 1 个合法 `scope` 枚举值的数组，或省略该字段。",
+  },
+  "watchSources[].authRequired": {
+    ruleId: `${rulePrefix}e`,
+    zh: "读取该 URL 是否需要鉴权：`false` 表示公开免鉴权即可访问，`true` 表示需要 API Key 或登录态。",
+    en: "Whether polling this URL requires authentication (`false` = public zero-auth access; `true` = API key or login required).",
+    required: false,
+    goodExamples: ["false", "true"],
+    badExamples: ['"no"', "0"],
+    evidenceRule:
+      "优先收录 `authRequired: false` 的公开端点或页面，需 Bearer Key 的 `/v1/models` 须如实标 `true`。",
+    fixHint: "使用布尔值 `true` 或 `false`，或省略。",
+  },
+  "watchSources[].official": {
+    ruleId: `${rulePrefix}f`,
+    zh: "是否由该厂商或平台一手官方发布：`true` 表示一手实验室/SDK/官方文档，`false` 表示监控该厂商的第三方云平台、路由或转售商目录。",
+    en: "Whether this source is first-party (`true` = official lab/SDK/docs/platform) or third-party (`false` = 3P cloud/router/reseller catalog watching this vendor).",
+    required: false,
+    goodExamples: ["true", "false"],
+    badExamples: ['"official"'],
+    evidenceRule: "云平台、OpenRouter 等第三方目录挂在模型厂商下时必须标注 `official: false`。",
+    fixHint: "使用布尔值 `true` 或 `false`，或省略。",
+  },
+  "watchSources[].provider": {
+    ruleId: `${rulePrefix}g`,
+    zh: "可选提供商引用（`provider:<ns>/<id>`），当该监控源归属于特定 API 提供商、云平台或转售商时填写。",
+    en: "Optional provider reference (`provider:<ns>/<id>`) when this watch source belongs to a specific API provider, cloud, or reseller.",
+    required: false,
+    goodExamples: ['"provider:openrouter/openrouter"', '"provider:openai/openai"'],
+    badExamples: ['"openrouter"', '"provider:nonexistent/missing"'],
+    evidenceRule:
+      "所引用的 `provider:<ns>/<id>` 必须已在 `providers/` 目录中存在（否则触发 `REF_MISSING_PROVIDER`）。",
+    fixHint: "填写已存在的 `provider:<ns>/<id>` 引用或省略。",
+  },
+  "watchSources[].label": {
+    ruleId: `${rulePrefix}h`,
+    zh: "面向人类与监控面板的简短可读名称。",
+    en: "Short human-readable label identifying the watch source.",
+    required: false,
+    goodExamples: ['"OpenAI Codex CLI models.json"', '"DeepSeek API News & Updates"'],
+    badExamples: ['""'],
+    evidenceRule: "清晰概括来源归属与用途，避免冗长正文。",
+    fixHint: "填写非空字符串或省略。",
+  },
+  "watchSources[].notes": {
+    ruleId: `${rulePrefix}i`,
+    zh: "给外部监控工具的解析提示或注意事项（如索引页路径模式、需传请求头或已知限制）。",
+    en: "Hints for external watchers (e.g. index structure, path pattern, header notes, or caveats).",
+    required: false,
+    goodExamples: [
+      '"Directory index of newsYYYYMMDD posts"',
+      '"Returns JSON model catalog with context_length and per-token pricing"',
+    ],
+    badExamples: ['""'],
+    evidenceRule: "仅记录客观解析提示，避免写入易过期的价格数字。",
+    fixHint: "填写非空字符串或省略。",
+  },
+});
+
 export const CORE_FIELD_DOCS: Pick<
   Record<SchemaName, SchemaDocBundle>,
   | "org"
@@ -246,6 +375,7 @@ export const CORE_FIELD_DOCS: Pick<
         evidenceRule: "仅收录公开可查的官方别名或曾用名。",
         fixHint: "确保每个别名均为非空字符串。",
       },
+      ...commonWatchSourcesDocs("ORG-018", "org"),
       sources: commonSourcesDoc("ORG-015"),
       evidence: commonEvidenceDoc("ORG-016"),
       notes: commonNotesDoc("ORG-017"),
@@ -1008,6 +1138,7 @@ export const CORE_FIELD_DOCS: Pick<
         evidenceRule: "仅填纯主机名。",
         fixHint: "移除 `https://` 与路径部分。",
       },
+      ...commonWatchSourcesDocs("PRV-016", "provider"),
       sources: commonSourcesDoc("PRV-013"),
       evidence: commonEvidenceDoc("PRV-014"),
       notes: commonNotesDoc("PRV-015"),
