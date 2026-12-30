@@ -1,0 +1,50 @@
+{
+  "name": "LTX Video Upscale",
+  "owner": "org:lightricks/lightricks",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "LTX API 提供的视频超分辨率放大管线（POST /v2/video-upscale），可将输入视频放大至 1080p、4K 或 8K 分辨率，并完整保留原始宽高比与音轨，按目标分辨率与输入时长每秒计费。",
+    "en": "LTX API's hosted video super-resolution pipeline (POST /v2/video-upscale) upscaling footage to 1080p, 4K, or 8K while preserving aspect ratio and audio, billed per input second by target output resolution."
+  },
+  "meter": "input_video_second",
+  "invocationModes": [
+    "api_v2_video_upscale"
+  ],
+  "applicableServices": [
+    "service:lightricks/ltx/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:lightricks/pricing",
+      "sources": [
+        "source:lightricks/pricing",
+        "source:lightricks/changelog-alpha-upscale"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_second": {
+          "price": "0.08",
+          "minimumQuantity": 2
+        }
+      },
+      "rateTables": {
+        "target_resolution_usd_per_input_second": {
+          "1080p": "0.08",
+          "4K": "0.30",
+          "8K": "1.20"
+        }
+      },
+      "notes": "Target resolution 1080p $0.08/s, 4K $0.30/s, 8K $1.20/s per input second; minimum 2-second billing applies."
+    }
+  },
+  "sources": [
+    "source:lightricks/pricing",
+    "source:lightricks/changelog-alpha-upscale"
+  ]
+}

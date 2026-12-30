@@ -1,0 +1,75 @@
+{
+  "name": "Moirai 2.0-R-Small",
+  "family": "family:salesforce/moirai",
+  "publisher": "org:salesforce/salesforce",
+  "tasks": [
+    "time-series-forecasting"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-08-06",
+    "source": "source:salesforce/hf-moirai-2-0-r-small",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "decoder-time-series-transformer",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://huggingface.co/Salesforce/moirai-2.0-R-small",
+    "modelCardUrl": "https://huggingface.co/Salesforce/moirai-2.0-R-small",
+    "parameters": {
+      "total": {
+        "raw": "11.4M",
+        "exact": 11387208
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "time-series"
+    ],
+    "output": [
+      "time-series"
+    ]
+  },
+  "description": {
+    "zh-CN": "Moirai 2.0-R-Small 是 Salesforce AI Research 于 2025 年 8 月按 CC BY-NC 4.0 研究许可发布的 1139 万参数通用时间序列预测基础模型，作为初代 Moirai 的第二代演进版本通过 uni2ts 开源库提供推理。模型改用纯解码器架构、分位数损失函数与多词元联合预测，引入缺失值感知补丁嵌入、随机补丁掩码与不可预测序列过滤机制，在 GIFT-Eval、Chronos 与合成数据上预训练，面向跨领域零样本概率时序预测研究。",
+    "en": "Moirai 2.0-R-Small is an 11.39-million-parameter decoder-only universal time-series forecasting foundation model released by Salesforce AI Research in August 2025 under CC BY-NC 4.0 alongside technical paper arXiv:2511.11698 and the uni2ts open library. Upgrading the original Moirai architecture with a quantile loss formulation, multi-token prediction, missing-value-aware patch embeddings, random patch masking, and pre-training data filtering over GIFT-Eval, Chronos, KernelSynth, and operational series, it enables compact zero-shot probabilistic forecasting across diverse sampling frequencies."
+  },
+  "docsUrl": "https://huggingface.co/Salesforce/moirai-2.0-R-small",
+  "sources": [
+    "source:salesforce/hf-moirai-2-0-r-small",
+    "source:salesforce/paper-moirai-2",
+    "source:salesforce/gh-uni2ts"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/modalities",
+        "/tasks"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:7817a2074981aa88f22872ccab7bf01a981c999f0f64ed177792d1856121a2e3",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/modalities",
+        "/tasks"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:7817a2074981aa88f22872ccab7bf01a981c999f0f64ed177792d1856121a2e3",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

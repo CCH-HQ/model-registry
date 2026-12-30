@@ -1,0 +1,47 @@
+{
+  "name": "LTX Video Reframe",
+  "owner": "org:lightricks/lightricks",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "LTX API 提供的智能视频构图重构与幅面适配管线（POST /v2/video-to-video-reframe），可将源视频重新构图并补全画面至目标横竖屏比例，按 720p 与 1080p 输出分辨率每秒计费。",
+    "en": "LTX API's hosted video reframing and aspect-ratio adaptation pipeline (POST /v2/video-to-video-reframe) for converting source footage across target aspect ratios, billed per second at 720p and 1080p."
+  },
+  "meter": "input_video_second",
+  "invocationModes": [
+    "api_v2_video_to_video_reframe"
+  ],
+  "applicableServices": [
+    "service:lightricks/ltx/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:lightricks/pricing",
+      "sources": [
+        "source:lightricks/pricing"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_second": {
+          "price": "0.10",
+          "minimumQuantity": 2
+        }
+      },
+      "rateTables": {
+        "resolution_usd_per_second": {
+          "720p": "0.10",
+          "1080p": "0.20"
+        }
+      },
+      "notes": "Billed per second of input video. 720p $0.10/s, 1080p $0.20/s; minimum 2-second billing applies."
+    }
+  },
+  "sources": [
+    "source:lightricks/pricing"
+  ]
+}

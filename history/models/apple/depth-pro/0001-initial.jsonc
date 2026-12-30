@@ -1,0 +1,142 @@
+{
+  "changeId": "chg:models/apple/depth-pro/0001-initial",
+  "subject": "model:apple/depth-pro",
+  "subjectPath": "models/apple/depth-pro/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:apple/depth-pro in Round 11.",
+  "sources": [
+    "source:apple/hf-depth-pro",
+    "source:apple/research-depth-pro",
+    "source:apple/paper-depth-pro",
+    "source:apple/gh-depth-pro"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "multiscale-vision-transformer",
+        "openWeights": true,
+        "license": "apple-amlr",
+        "weightsUrl": "https://huggingface.co/apple/DepthPro",
+        "modelCardUrl": "https://huggingface.co/apple/DepthPro"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Depth Pro 是 Apple 机器学习研究团队于 2024 年 10 月依据 Apple AMLR 许可公开的零样本单目度量深度估计基础模型，采用高效多尺度视觉变换器架构，无需相机内参或 EXIF 元数据即可从单张图像同时回归绝对尺度深度图与镜头焦距。模型在标准 GPU 上约 0.3 秒即可输出 225 万像素高锐度深度图，能够精确勾勒发丝与复杂遮挡边界，为三维摄影、增强现实与空间重建提供高速基础感知能力，也是 Depth Pro 2 系列的前代版本。",
+        "en": "Depth Pro is Apple's zero-shot metric monocular depth estimation foundation model released in October 2024 under the Apple AMLR license alongside arXiv:2410.02073. Built on an efficient multi-scale Vision Transformer trained across real and synthetic datasets, it predicts absolute metric depth and camera focal length from a single image without requiring EXIF metadata or camera intrinsics, synthesizing a 2.25-megapixel depth map in 0.3 seconds on a standard GPU with fine boundary detail. It serves as the direct predecessor to Depth Pro 2."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:0341f6d86cc8cd61e79ed23a2b102ff812b3d8c3e7f15cf2f9352253e168d8cf",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:0341f6d86cc8cd61e79ed23a2b102ff812b3d8c3e7f15cf2f9352253e168d8cf",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/apple/DepthPro"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:apple/depth-pro"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "depth"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Depth Pro"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:apple/apple"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-10-03",
+        "source": "source:apple/hf-depth-pro",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:apple/hf-depth-pro",
+        "source:apple/research-depth-pro",
+        "source:apple/paper-depth-pro",
+        "source:apple/gh-depth-pro"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "depth-estimation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "lab": "org:lightricks/lightricks",
+  "group": "vertical",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": true,
+    "includeOpenWeightsOnly": true,
+    "includePreview": true,
+    "regions": [
+      "global"
+    ],
+    "notes": "Covers all active LTX Video API V2 models (LTX-2.5 Fast/Pro, LTX-2.3 Fast/Pro), all 8 hosted video transformation pipelines (SDR-to-HDR including scheduled 2027-01-01 rate increase, Video Translation, Reframe, Layout to Render, Alpha Gen, Video Upscale, Video Compositing, Shot Edit), and flagship open-weight LTX-2.5 / LTX-2.3 / LTX-2 / LTX-Video checkpoints."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://docs.ltx.io/pricing.md",
+      "kind": "pricing_page",
+      "label": "LTX API Pricing",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.ltx.io/models/ltx-2-5.md",
+      "kind": "models_docs",
+      "label": "LTX-2.5 Model Docs",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.ltx.io/models/ltx-2-3.md",
+      "kind": "models_docs",
+      "label": "LTX-2.3 Model Docs",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://huggingface.co/Lightricks",
+      "kind": "model_hub",
+      "label": "Lightricks Hugging Face Hub",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "LTX-2.5 Fast",
+      "callId": "ltx-2-5-fast",
+      "modelRef": "model:lightricks/ltx-2-5-fast",
+      "status": "covered"
+    },
+    {
+      "officialName": "LTX-2.5 Pro",
+      "callId": "ltx-2-5-pro",
+      "modelRef": "model:lightricks/ltx-2-5-pro",
+      "status": "covered"
+    },
+    {
+      "officialName": "LTX-2.3 Fast",
+      "callId": "ltx-2-3-fast",
+      "modelRef": "model:lightricks/ltx-2-3-fast",
+      "status": "covered"
+    },
+    {
+      "officialName": "LTX-2.3 Pro",
+      "callId": "ltx-2-3-pro",
+      "modelRef": "model:lightricks/ltx-2-3-pro",
+      "status": "covered"
+    },
+    {
+      "officialName": "LTX-2.5 (Open Weights)",
+      "modelRef": "model:lightricks/ltx-2.5",
+      "status": "covered"
+    },
+    {
+      "officialName": "LTX-2.3 (Open Weights)",
+      "modelRef": "model:lightricks/ltx-2.3",
+      "status": "covered"
+    },
+    {
+      "officialName": "LTX-2 (Open Weights)",
+      "modelRef": "model:lightricks/ltx-2",
+      "status": "covered"
+    },
+    {
+      "officialName": "LTX-Video 0.9.8 13B Distilled",
+      "modelRef": "model:lightricks/ltx-video-0.9.8-13b-distilled",
+      "status": "covered"
+    },
+    {
+      "officialName": "LTX-Video",
+      "modelRef": "model:lightricks/ltx-video",
+      "status": "covered"
+    },
+    {
+      "officialName": "Lightricks/LTX-2.5-Diffusers",
+      "status": "excluded",
+      "reason": "Format-specific Diffusers packaging of Lightricks/LTX-2.5 weights rather than a separate model family member."
+    },
+    {
+      "officialName": "Lightricks/LTX-2.5-Pre-Trained",
+      "status": "excluded",
+      "reason": "Intermediate pre-trained checkpoint variant of Lightricks/LTX-2.5."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "ltx-2-5-fast (per_second USD: $0.09/$0.13/$0.19/$0.30)",
+      "serviceRef": "service:lightricks/ltx/api",
+      "tariffOffer": "lightricks-ltx-2-5-fast",
+      "status": "covered"
+    },
+    {
+      "unit": "ltx-2-5-pro (per_second USD: $0.12/$0.17/$0.25/$0.39)",
+      "serviceRef": "service:lightricks/ltx/api",
+      "tariffOffer": "lightricks-ltx-2-5-pro",
+      "status": "covered"
+    },
+    {
+      "unit": "ltx-2-3-fast (per_second USD: $0.03/$0.06/$0.12/$0.24)",
+      "serviceRef": "service:lightricks/ltx/api",
+      "tariffOffer": "lightricks-ltx-2-3-fast",
+      "status": "covered"
+    },
+    {
+      "unit": "ltx-2-3-pro (per_second USD: T2V/I2V, A2V, Retake, Extend)",
+      "serviceRef": "service:lightricks/ltx/api",
+      "tariffOffer": "lightricks-ltx-2-3-pro",
+      "status": "covered"
+    },
+    {
+      "unit": "SDR-to-HDR (/v2/video-to-video-hdr)",
+      "serviceRef": "service:lightricks/ltx/api",
+      "status": "covered",
+      "reason": "Covered by resource:lightricks/sdr-to-hdr ($0.20/$0.40/$0.80/s through 2026-12-31; $0.40/$0.80/$1.60/s from 2027-01-01)."
+    },
+    {
+      "unit": "Video Translation (/v2/video-translation)",
+      "serviceRef": "service:lightricks/ltx/api",
+      "status": "covered",
+      "reason": "Covered by resource:lightricks/video-translation ($0.025-$0.0667/s/lang one-shot + project workflow rates)."
+    },
+    {
+      "unit": "Video Reframe (/v2/video-to-video-reframe)",
+      "serviceRef": "service:lightricks/ltx/api",
+      "status": "covered",
+      "reason": "Covered by resource:lightricks/video-reframe ($0.10/s 720p, $0.20/s 1080p)."
+    },
+    {
+      "unit": "Layout to Render (/v2/video-layout-to-render)",
+      "serviceRef": "service:lightricks/ltx/api",
+      "status": "covered",
+      "reason": "Covered by resource:lightricks/layout-to-render ($0.15/$0.20/$0.30/s)."
+    },
+    {
+      "unit": "Alpha Gen (/v2/video-alpha-gen)",
+      "serviceRef": "service:lightricks/ltx/api",
+      "status": "covered",
+      "reason": "Covered by resource:lightricks/alpha-gen ($0.10/$0.25/$1.00/s)."
+    },
+    {
+      "unit": "Video Upscale (/v2/video-upscale)",
+      "serviceRef": "service:lightricks/ltx/api",
+      "status": "covered",
+      "reason": "Covered by resource:lightricks/video-upscale ($0.08/$0.30/$1.20/s)."
+    },
+    {
+      "unit": "Video Compositing (/v2/video-compositing)",
+      "serviceRef": "service:lightricks/ltx/api",
+      "status": "covered",
+      "reason": "Covered by resource:lightricks/video-compositing ($0.20/$0.40/$0.80/$1.60/s)."
+    },
+    {
+      "unit": "Shot Edit (/v2/video-shot-edit)",
+      "serviceRef": "service:lightricks/ltx/api",
+      "status": "covered",
+      "reason": "Covered by resource:lightricks/shot-edit ($0.12/$0.17/s)."
+    }
+  ]
+}

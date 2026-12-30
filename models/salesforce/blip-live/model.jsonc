@@ -1,0 +1,86 @@
+{
+  "name": "BLIP-Live",
+  "family": "family:salesforce/blip-live",
+  "publisher": "org:salesforce/salesforce",
+  "tasks": [
+    "video-understanding",
+    "multimodal-understanding"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-11-19",
+    "source": "source:salesforce/hf-blip-live",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "moe-multimodal-transformer",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://huggingface.co/Salesforce/BLIP-Live",
+    "modelCardUrl": "https://huggingface.co/Salesforce/BLIP-Live",
+    "parameters": {
+      "total": {
+        "raw": "36.0B",
+        "exact": 35951822704
+      },
+      "activePerToken": {
+        "raw": "3B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 262144
+  },
+  "modalities": {
+    "input": [
+      "video",
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "BLIP-Live（BLIP-Live-Qwen）是 Salesforce AI Research 于 2026 年 11 月按 CC BY-NC 4.0 非商业研究许可发布的 359.5 亿参数主动流式视频多模态智能体，以 Qwen3.5-35B-A3B 混合专家模型为底座并将 LoRA 权重完整合并导出，具备 262,144 上下文窗口。模型按每秒 1 帧、32 帧滑动窗口与每帧 144 视觉词元协议持续监听视频流，结合上次回复记忆与沉默负样本训练，在及时响应与精准触发之间取得平衡，面向流式视觉辅助研究。",
+    "en": "BLIP-Live (BLIP-Live-Qwen) is a 35.95-billion-parameter (3B active) proactive streaming video multimodal agent released by Salesforce AI Research in November 2026 under CC BY-NC 4.0 alongside arXiv:2611.21553. Shipped as a fully merged Safetensors fine-tune of Qwen3.5-35B-A3B with a 262,144-token context window, it operates on a 1 FPS, 32-frame sliding window with 144 vision tokens per frame and last-response memory. Trained with trailing silence and post-response negatives, it balances response timeliness against firing precision for non-commercial streaming assistant research."
+  },
+  "docsUrl": "https://huggingface.co/Salesforce/BLIP-Live",
+  "sources": [
+    "source:salesforce/hf-blip-live",
+    "source:salesforce/paper-blip-live"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:947fae1d269baa1cdafdd295ff72836cc49e0c0c62fdac50cafa86d066a1cacf",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:947fae1d269baa1cdafdd295ff72836cc49e0c0c62fdac50cafa86d066a1cacf",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

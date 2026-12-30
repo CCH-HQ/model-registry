@@ -1,0 +1,83 @@
+{
+  "name": "FastVLM-7B",
+  "family": "family:apple/fastvlm",
+  "publisher": "org:apple/apple",
+  "tasks": [
+    "multimodal-understanding",
+    "visual-question-answering",
+    "ocr"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-08-25",
+    "source": "source:apple/hf-fastvlm-7b",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "hybrid-vision-language-transformer",
+    "openWeights": true,
+    "license": "apple-amlr",
+    "weightsUrl": "https://huggingface.co/apple/FastVLM-7B",
+    "modelCardUrl": "https://huggingface.co/apple/FastVLM-7B",
+    "parameters": {
+      "total": {
+        "raw": "7.76B",
+        "exact": 7764588000
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 32768
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "FastVLM-7B 是 Apple 机器学习研究团队按 Apple AMLR 许可发布的 77.6 亿参数旗舰高分辨率视觉语言模型，对应 CVPR 2025 论文并将 FastViTHD 混合卷积-注意力视觉编码器与 Qwen2-7B 语言骨干相结合，支持 32,768 上下文长度。凭借单一图像编码器即可大幅压缩高分辨率输入产生的视觉词元数量并降低首词元响应延迟，适合文档解析、图表理解、光学字符识别与高分辨率视觉问答等本地及端侧多模态场景。",
+    "en": "FastVLM-7B is Apple Machine Learning Research's 7.76-billion-parameter flagship vision-language model released under the Apple AMLR license alongside CVPR 2025 paper arXiv:2412.13303. Pairing the custom FastViTHD hybrid vision encoder with a Qwen2-7B language backbone and a 32,768-token context window, it drastically lowers visual token count and time-to-first-token latency on high-resolution imagery using a single encoder. It targets high-resolution document understanding, chart reasoning, OCR, and visual question answering in local PyTorch, Transformers, and Apple Silicon deployments."
+  },
+  "docsUrl": "https://huggingface.co/apple/FastVLM-7B",
+  "sources": [
+    "source:apple/hf-fastvlm-7b",
+    "source:apple/paper-fastvlm",
+    "source:apple/gh-fastvlm"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:bbcd941f1f33b0574bbeb90cb1c9b54b3a90b3a75a6e1fcdc48fd79c17467b4c",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:bbcd941f1f33b0574bbeb90cb1c9b54b3a90b3a75a6e1fcdc48fd79c17467b4c",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

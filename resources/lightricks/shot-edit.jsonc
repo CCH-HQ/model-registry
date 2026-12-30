@@ -1,0 +1,49 @@
+{
+  "name": "LTX Shot Edit",
+  "owner": "org:lightricks/lightricks",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "LTX API 提供的基于关键帧编辑的视频镜头修改管线（POST /v2/video-shot-edit），接收源视频、带时间戳的已修改静帧与文字说明并将改动连贯传播至整个镜头，按短边分辨率每秒计费。",
+    "en": "LTX API's hosted Shot Edit pipeline (POST /v2/video-shot-edit) propagating edits from one or more modified timestamped still frames consistently across an entire video clip, billed per second by short-side resolution."
+  },
+  "meter": "input_video_second",
+  "invocationModes": [
+    "api_v2_video_shot_edit"
+  ],
+  "applicableServices": [
+    "service:lightricks/ltx/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:lightricks/pricing",
+      "sources": [
+        "source:lightricks/pricing",
+        "source:lightricks/changelog-shot-edit"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_second": {
+          "price": "0.12",
+          "minimumQuantity": 2
+        }
+      },
+      "rateTables": {
+        "short_side_usd_per_second": {
+          "lte_720px": "0.12",
+          "lte_1080px": "0.17"
+        }
+      },
+      "notes": "Billed per second of input video. Short side <=720px $0.12/s, <=1080px $0.17/s; minimum 2-second billing applies."
+    }
+  },
+  "sources": [
+    "source:lightricks/pricing",
+    "source:lightricks/changelog-shot-edit"
+  ]
+}

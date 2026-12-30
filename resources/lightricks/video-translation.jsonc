@@ -1,0 +1,58 @@
+{
+  "name": "LTX Video Translation",
+  "owner": "org:lightricks/lightricks",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "LTX API 提供的多语种视频配音与口型同步翻译管线（POST /v2/video-translation），可在保留原配乐与音效的同时完成人物唇形同步，支持单次直出与分步项目审校两种工作流。",
+    "en": "LTX API's hosted multilingual video dubbing and lip-sync translation pipeline (POST /v2/video-translation), preserving background music and sound effects across one-shot and project-based review workflows."
+  },
+  "meter": "input_video_second_per_language",
+  "invocationModes": [
+    "api_v2_video_translation"
+  ],
+  "applicableServices": [
+    "service:lightricks/ltx/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:lightricks/pricing",
+      "sources": [
+        "source:lightricks/pricing",
+        "source:lightricks/docs-video-translation",
+        "source:lightricks/changelog-translation"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_second": {
+          "price": "0.025",
+          "minimumQuantity": 2
+        }
+      },
+      "rateTables": {
+        "one_shot_usd_per_second_per_language": {
+          "audio_only": "0.025",
+          "audio_and_faces": "0.025",
+          "audio_and_full_video": "0.0667"
+        },
+        "project_workflow_usd": {
+          "create_project_flat": "0.10",
+          "transcript_per_second": "0.0075",
+          "generate_audio_only_or_faces_per_second": "0.0158",
+          "generate_audio_and_full_video_per_second": "0.0575"
+        }
+      },
+      "notes": "Billed per second of source video. One-shot: $0.025/s/lang (audio_only or audio_and_faces), $0.0667/s/lang (audio_and_full_video). Project workflow: $0.10 flat project creation + $0.0075/s transcript + $0.0158/s (audio_only/audio_and_faces) or $0.0575/s (audio_and_full_video) generation."
+    }
+  },
+  "sources": [
+    "source:lightricks/pricing",
+    "source:lightricks/docs-video-translation",
+    "source:lightricks/changelog-translation"
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "changeId": "chg:models/apple/openelm-3b-instruct/0001-initial",
+  "subject": "model:apple/openelm-3b-instruct",
+  "subjectPath": "models/apple/openelm-3b-instruct/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:apple/openelm-3b-instruct in Round 11.",
+  "sources": [
+    "source:apple/hf-openelm-3b-instruct",
+    "source:apple/research-openelm",
+    "source:apple/paper-openelm",
+    "source:apple/gh-corenet"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "layerwise-scaled-decoder-transformer",
+        "openWeights": true,
+        "license": "apple-sample-code-license",
+        "weightsUrl": "https://huggingface.co/apple/OpenELM-3B-Instruct",
+        "modelCardUrl": "https://huggingface.co/apple/OpenELM-3B-Instruct",
+        "parameters": {
+          "total": {
+            "raw": "3.04B",
+            "exact": 3036647424
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "OpenELM-3B-Instruct 是 Apple 于 2024 年 4 月依托开源 CoreNet 框架发布的 30.4 亿参数旗舰指令微调端侧语言模型，支持 2,048 上下文窗口。模型采用逐层非均匀参数缩放策略动态分配各层注意力头数与前馈网络宽度，在约 1.8 万亿词元公开语料上预训练后完成指令微调，并完整公开训练代码、数据处理配方与中间检查点，适用于端侧设备本地推理、推测解码加速实验与完全可复现的小模型学术研究。",
+        "en": "OpenELM-3B-Instruct is the flagship 3.04-billion-parameter instruction-tuned model in Apple's OpenELM family, released in April 2024 via the open CoreNet framework with a 2,048-token context window. Utilizing a layer-wise scaling strategy that varies attention heads and FFN widths across transformer layers, it was pre-trained on roughly 1.8 trillion public tokens (RefinedWeb, deduplicated PILE, RedPajama, and Dolma v1.6) before instruction tuning. Published with full training recipes, logs, and checkpoints, it supports reproducible on-device and speculative-decoding research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:7cfb3d3f688d9fd1a5cc4fbdd25a25c21e3bbe088db3fb0307a2927c25d1cf73",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:7cfb3d3f688d9fd1a5cc4fbdd25a25c21e3bbe088db3fb0307a2927c25d1cf73",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/apple/OpenELM-3B-Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:apple/openelm"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 2048
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "OpenELM-3B-Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:apple/apple"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-04-12",
+        "source": "source:apple/hf-openelm-3b-instruct",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:apple/hf-openelm-3b-instruct",
+        "source:apple/research-openelm",
+        "source:apple/paper-openelm",
+        "source:apple/gh-corenet"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    }
+  ]
+}

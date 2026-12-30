@@ -1,0 +1,55 @@
+{
+  "name": "LTX SDR-to-HDR Video Conversion",
+  "owner": "org:lightricks/lightricks",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "LTX API 提供的标准动态范围转高动态范围（SDR-to-HDR）视频转换管线（POST /v2/video-to-video-hdr），输出 HLG 视频与 EXR 序列，按分辨率档位以每秒计费并自 2027 年 1 月 1 日起执行标准价目。",
+    "en": "LTX API's hosted SDR-to-HDR video conversion pipeline (POST /v2/video-to-video-hdr) outputting HLG video and EXR sequences, billed per second by resolution tier with a scheduled standard rate adjustment effective January 1, 2027."
+  },
+  "meter": "input_video_second",
+  "invocationModes": [
+    "api_v2_video_to_video_hdr"
+  ],
+  "applicableServices": [
+    "service:lightricks/ltx/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:lightricks/pricing",
+      "sources": [
+        "source:lightricks/pricing",
+        "source:lightricks/changelog-hdr"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_second": {
+          "price": "0.20",
+          "minimumQuantity": 2
+        }
+      },
+      "rateTables": {
+        "until_2026_12_31_usd_per_second": {
+          "lte_1080p": "0.20",
+          "lte_1440p": "0.40",
+          "lte_2160p": "0.80"
+        },
+        "from_2027_01_01_usd_per_second": {
+          "lte_1080p": "0.40",
+          "lte_1440p": "0.80",
+          "lte_2160p": "1.60"
+        }
+      },
+      "notes": "Billed per second of input video. Through 2026-12-31: <=1080p $0.20/s, <=1440p $0.40/s, <=2160p $0.80/s. Scheduled increase from 2027-01-01: <=1080p $0.40/s, <=1440p $0.80/s, <=2160p $1.60/s. Minimum 2-second billing."
+    }
+  },
+  "sources": [
+    "source:lightricks/pricing",
+    "source:lightricks/changelog-hdr"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "name": "OpenELM-1.1B-Instruct",
+  "family": "family:apple/openelm",
+  "publisher": "org:apple/apple",
+  "tasks": [
+    "text-generation"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-04-12",
+    "source": "source:apple/hf-openelm-1-1b-instruct",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "layerwise-scaled-decoder-transformer",
+    "openWeights": true,
+    "license": "apple-sample-code-license",
+    "weightsUrl": "https://huggingface.co/apple/OpenELM-1_1B-Instruct",
+    "modelCardUrl": "https://huggingface.co/apple/OpenELM-1_1B-Instruct",
+    "parameters": {
+      "total": {
+        "raw": "1.08B",
+        "exact": 1079891456
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 2048
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "OpenELM-1.1B-Instruct 是 Apple 于 2024 年 4 月通过 CoreNet 开源训练框架发布的 10.8 亿参数指令微调语言模型，定位于 3B 与 450M 档位之间，具备 2,048 上下文窗口。模型采用逐层参数分配机制在约 1.8 万亿公开词元上预训练并经指令微调，既兼顾端侧手机与笔记本内存限制，又提供透明可复现的预训练配置与评估脚本，常用于轻量化本地对话原型、边缘端微调实验以及辅助推测生成草稿模型研究。",
+    "en": "OpenELM-1.1B-Instruct is the 1.08-billion-parameter instruction-tuned language model in Apple's OpenELM series, published in April 2024 via CoreNet with a 2,048-token context window between the 450M and 3B tiers. Applying layer-wise non-uniform parameter allocation across transformer blocks on roughly 1.8 trillion public pre-training tokens followed by instruction tuning, it fits comfortably on consumer phones and laptops while providing open training configurations, logs, and checkpoints for reproducible small-model research, fine-tuning, and assisted generation."
+  },
+  "docsUrl": "https://huggingface.co/apple/OpenELM-1_1B-Instruct",
+  "sources": [
+    "source:apple/hf-openelm-1-1b-instruct",
+    "source:apple/research-openelm",
+    "source:apple/paper-openelm"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:318a78bf0e241d664f052b1943bd6eb7277cbff50d8e2e9c6842b6c22e87ae69",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:318a78bf0e241d664f052b1943bd6eb7277cbff50d8e2e9c6842b6c22e87ae69",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "LTX Layout to Render",
+  "owner": "org:lightricks/lightricks",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "LTX API 提供的三维预览动画转成片渲染管线（POST /v2/video-layout-to-render），根据参考静帧风格将 3D 粗模或 Playblast 序列渲染为成品镜头，按输出短边分辨率每秒计费。",
+    "en": "LTX API's hosted Layout to Render pipeline (POST /v2/video-layout-to-render) converting 3D layouts or playblasts into finished shots guided by a reference still, billed per output second by short-side resolution."
+  },
+  "meter": "output_video_second",
+  "invocationModes": [
+    "api_v2_video_layout_to_render"
+  ],
+  "applicableServices": [
+    "service:lightricks/ltx/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:lightricks/pricing",
+      "sources": [
+        "source:lightricks/pricing",
+        "source:lightricks/changelog-layout"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_second": {
+          "price": "0.15",
+          "minimumQuantity": 2
+        }
+      },
+      "rateTables": {
+        "output_short_side_usd_per_second": {
+          "lte_720px": "0.15",
+          "lte_1080px": "0.20",
+          "lte_1920px": "0.30"
+        }
+      },
+      "notes": "Output short side <=720px $0.15/s, <=1080px $0.20/s, <=1920px $0.30/s; minimum 2-second billing applies."
+    }
+  },
+  "sources": [
+    "source:lightricks/pricing",
+    "source:lightricks/changelog-layout"
+  ]
+}

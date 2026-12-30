@@ -1,0 +1,86 @@
+{
+  "name": "FastFrames-L",
+  "family": "family:apple/fastframes",
+  "publisher": "org:apple/apple",
+  "tasks": [
+    "text-to-video"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-11-16",
+    "source": "source:apple/hf-fastframes-l",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "autoregressive-video-diffusion",
+    "openWeights": true,
+    "license": "apple-amlr",
+    "weightsUrl": "https://huggingface.co/apple/FastFrames-L",
+    "modelCardUrl": "https://huggingface.co/apple/FastFrames-L",
+    "parameters": {
+      "total": {
+        "raw": "14B"
+      }
+    }
+  },
+  "limits": {
+    "resolutions": [
+      "480p"
+    ]
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "video"
+    ]
+  },
+  "features": {
+    "textToVideo": true
+  },
+  "description": {
+    "zh-CN": "FastFrames-L 是 Apple 于 2026 年 11 月依据 Apple AMLR 许可公开的 140 亿参数交互级低延迟自回归视频扩散模型，基于 Wan2.1-T2V-14B 骨干微调并作为小型版本 FastFrames-S 的高容量旗舰档位。模型采用两步扩散采样结合 KV 缓存细化机制逐帧自回归合成 480p 视频，显著压缩首帧与逐帧生成延迟，在多卡 GPU 环境下支持交互式文本生成视频及相机条件化流式控制实验，适用于实时视频合成与世界交互研究。",
+    "en": "FastFrames-L is Apple's 14-billion-parameter interactive-latency text-to-video diffusion model released in November 2026 under the Apple AMLR license alongside arXiv:2611.23226 as the high-capacity counterpart to FastFrames-S. Fine-tuned from Wan2.1-T2V-14B into an autoregressive two-step video diffusion framework with KV-cache refinement, it synthesizes 480p video streams at interactive frame latency on multi-GPU servers. Supporting prompt-driven video generation and fluid camera-conditioned control research, it enables real-time video generation benchmarking without full multi-step bidirectional denoising."
+  },
+  "docsUrl": "https://huggingface.co/apple/FastFrames-L",
+  "sources": [
+    "source:apple/hf-fastframes-l",
+    "source:apple/paper-fastframes",
+    "source:apple/gh-fastframes"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks",
+        "/features"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:b01c8de31624d4ff6fce43e850152ea9075185ed3fe2dbf0d1d7a34ff21313cd",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks",
+        "/features"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:b01c8de31624d4ff6fce43e850152ea9075185ed3fe2dbf0d1d7a34ff21313cd",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

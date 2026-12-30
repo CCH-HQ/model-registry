@@ -1,0 +1,51 @@
+{
+  "name": "LTX Video Compositing",
+  "owner": "org:lightricks/lightricks",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "LTX API 提供的智能视频前景合成管线（POST /v2/video-compositing），将粗合成视频中的前景主体自然融入目标场景的光照、阴影与反射环境，按输入短边分辨率每秒计费。",
+    "en": "LTX API's hosted video compositing pipeline (POST /v2/video-compositing) harmonizing foreground elements in a rough composite with scene lighting, shadows, and reflections, billed per input second by short-side resolution."
+  },
+  "meter": "input_video_second",
+  "invocationModes": [
+    "api_v2_video_compositing"
+  ],
+  "applicableServices": [
+    "service:lightricks/ltx/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:lightricks/pricing",
+      "sources": [
+        "source:lightricks/pricing",
+        "source:lightricks/changelog-compositing"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_second": {
+          "price": "0.20",
+          "minimumQuantity": 2
+        }
+      },
+      "rateTables": {
+        "input_short_side_usd_per_second": {
+          "lte_720px": "0.20",
+          "lte_1080px": "0.40",
+          "lte_1440px": "0.80",
+          "lte_2176px": "1.60"
+        }
+      },
+      "notes": "Input short side <=720px $0.20/s, <=1080px $0.40/s, <=1440px $0.80/s, <=2176px $1.60/s (up to 2 GB video inputs); minimum 2-second billing applies."
+    }
+  },
+  "sources": [
+    "source:lightricks/pricing",
+    "source:lightricks/changelog-compositing"
+  ]
+}

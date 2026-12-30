@@ -1,0 +1,160 @@
+{
+  "changeId": "chg:models/salesforce/blip-live/0001-initial",
+  "subject": "model:salesforce/blip-live",
+  "subjectPath": "models/salesforce/blip-live/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:salesforce/blip-live in Round 11.",
+  "sources": [
+    "source:salesforce/hf-blip-live",
+    "source:salesforce/paper-blip-live"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe-multimodal-transformer",
+        "openWeights": true,
+        "license": "CC-BY-NC-4.0",
+        "weightsUrl": "https://huggingface.co/Salesforce/BLIP-Live",
+        "modelCardUrl": "https://huggingface.co/Salesforce/BLIP-Live",
+        "parameters": {
+          "total": {
+            "raw": "36.0B",
+            "exact": 35951822704
+          },
+          "activePerToken": {
+            "raw": "3B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "BLIP-Live（BLIP-Live-Qwen）是 Salesforce AI Research 于 2026 年 11 月按 CC BY-NC 4.0 非商业研究许可发布的 359.5 亿参数主动流式视频多模态智能体，以 Qwen3.5-35B-A3B 混合专家模型为底座并将 LoRA 权重完整合并导出，具备 262,144 上下文窗口。模型按每秒 1 帧、32 帧滑动窗口与每帧 144 视觉词元协议持续监听视频流，结合上次回复记忆与沉默负样本训练，在及时响应与精准触发之间取得平衡，面向流式视觉辅助研究。",
+        "en": "BLIP-Live (BLIP-Live-Qwen) is a 35.95-billion-parameter (3B active) proactive streaming video multimodal agent released by Salesforce AI Research in November 2026 under CC BY-NC 4.0 alongside arXiv:2611.21553. Shipped as a fully merged Safetensors fine-tune of Qwen3.5-35B-A3B with a 262,144-token context window, it operates on a 1 FPS, 32-frame sliding window with 144 vision tokens per frame and last-response memory. Trained with trailing silence and post-response negatives, it balances response timeliness against firing precision for non-commercial streaming assistant research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:947fae1d269baa1cdafdd295ff72836cc49e0c0c62fdac50cafa86d066a1cacf",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:947fae1d269baa1cdafdd295ff72836cc49e0c0c62fdac50cafa86d066a1cacf",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/Salesforce/BLIP-Live"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:salesforce/blip-live"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 262144
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "video",
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "BLIP-Live"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:salesforce/salesforce"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-19",
+        "source": "source:salesforce/hf-blip-live",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:salesforce/hf-blip-live",
+        "source:salesforce/paper-blip-live"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "video-understanding",
+        "multimodal-understanding"
+      ]
+    }
+  ]
+}

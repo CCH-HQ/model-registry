@@ -1,0 +1,156 @@
+{
+  "changeId": "chg:models/salesforce/coda-v0-instruct/0001-initial",
+  "subject": "model:salesforce/coda-v0-instruct",
+  "subjectPath": "models/salesforce/coda-v0-instruct/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:salesforce/coda-v0-instruct in Round 11.",
+  "sources": [
+    "source:salesforce/hf-coda-v0-instruct",
+    "source:salesforce/paper-coda",
+    "source:salesforce/gh-coda"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "discrete-text-diffusion-transformer",
+        "openWeights": true,
+        "license": "CC-BY-NC-4.0",
+        "weightsUrl": "https://huggingface.co/Salesforce/CoDA-v0-Instruct",
+        "modelCardUrl": "https://huggingface.co/Salesforce/CoDA-v0-Instruct",
+        "parameters": {
+          "total": {
+            "raw": "2.03B",
+            "exact": 2031739904
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "CoDA-v0-Instruct 是 Salesforce AI Research 于 2025 年 9 月按 CC BY-NC 4.0 研究许可发布的指令微调离散文本扩散编程模型，权重总计约 20.3 亿参数（模型卡简称 1.7B 级），支持 40,960 词元上下文窗口。不同于传统单向自回归代码模型，CoDA 借助双向离散扩散建模同时理解前文与后文代码结构，并配合置信度引导并行采样平衡生成速度与质量，专为代码中间填充、双向补全与非自回归代码生成研究打造。",
+        "en": "CoDA-v0-Instruct is an instruction-tuned discrete text diffusion coding language model released by Salesforce AI Research in September 2025 under CC BY-NC 4.0 alongside arXiv:2510.03270. Containing 2.03 billion safetensors parameters (referred to as 1.7B on the model card) with a 40,960-token context window, it adapts discrete diffusion modeling for bidirectional understanding of both preceding and following code context. Combined with confidence-guided parallel sampling atop CoDA-v0-Base, it targets non-autoregressive code generation and fill-in-the-middle completion research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:f6a7f4924844a297e7473b2e0aa89b8ed0ae5604af9a87cfc8cb8ed48b3ba714",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:f6a7f4924844a297e7473b2e0aa89b8ed0ae5604af9a87cfc8cb8ed48b3ba714",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/Salesforce/CoDA-v0-Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:salesforce/coda"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 40960
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "CoDA-v0-Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:salesforce/salesforce"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-09-25",
+        "source": "source:salesforce/hf-coda-v0-instruct",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:salesforce/hf-coda-v0-instruct",
+        "source:salesforce/paper-coda",
+        "source:salesforce/gh-coda"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "code-generation",
+        "text-generation"
+      ]
+    }
+  ]
+}

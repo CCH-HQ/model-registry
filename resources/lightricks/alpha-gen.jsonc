@@ -1,0 +1,52 @@
+{
+  "name": "LTX Alpha Gen Video Matting",
+  "owner": "org:lightricks/lightricks",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "LTX API 提供的影视级视频前景抠像与透明通道生成管线（POST /v2/video-alpha-gen），支持最多 5 帧关键帧粗掩码引导，输出 10-bit 灰度 Alpha 遮罩与带透明通道的 ProRes 4444 成片。",
+    "en": "LTX API's hosted foreground video matting pipeline (POST /v2/video-alpha-gen) with optional 5-frame keyframe guidance, outputting 10-bit alpha mattes and ProRes 4444 cutouts while preserving HDR metadata and input frame timing."
+  },
+  "meter": "input_video_second",
+  "invocationModes": [
+    "api_v2_video_alpha_gen"
+  ],
+  "applicableServices": [
+    "service:lightricks/ltx/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:lightricks/pricing",
+      "sources": [
+        "source:lightricks/pricing",
+        "source:lightricks/changelog-alpha-upscale",
+        "source:lightricks/changelog-alpha-10bit"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_second": {
+          "price": "0.10",
+          "minimumQuantity": 2
+        }
+      },
+      "rateTables": {
+        "input_short_side_usd_per_second": {
+          "lte_1080px": "0.10",
+          "lte_1440px": "0.25",
+          "lte_2160px": "1.00"
+        }
+      },
+      "notes": "Input short side <=1080px $0.10/s, <=1440px $0.25/s, <=2160px $1.00/s (up to 2 GB video inputs); minimum 2-second billing applies."
+    }
+  },
+  "sources": [
+    "source:lightricks/pricing",
+    "source:lightricks/changelog-alpha-upscale",
+    "source:lightricks/changelog-alpha-10bit"
+  ]
+}

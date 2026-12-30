@@ -1,0 +1,78 @@
+{
+  "name": "SuperApriel-15b-Base",
+  "family": "family:servicenow/superapriel",
+  "publisher": "org:servicenow/servicenow",
+  "tasks": [
+    "text-generation"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-04-07",
+    "source": "source:servicenow/hf-superapriel-15b-base",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "token-mixer-supernet-transformer",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/ServiceNow-AI/SuperApriel-15b-Base",
+    "modelCardUrl": "https://huggingface.co/ServiceNow-AI/SuperApriel-15b-Base",
+    "parameters": {
+      "total": {
+        "raw": "15B"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 262144
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "SuperApriel-15b-Base 是 ServiceNow 于 2026 年 4 月按 MIT 许可公开的 150 亿参数第一阶段随机蒸馏超网络基础检查点，冻结复用 Apriel-1.6 教师模型的前馈网络、词嵌入、归一化层与 Pixtral 视觉编码器，并在 2660 亿词元上同步训练 48 层解码器各自对应的四种词元混合器权重。模型支持 262K 位置上下文，为研究人员提供涵盖全注意力、滑动窗口与线性状态空间算子的统一微调与架构搜索底座，是 SuperApriel-15B-Instruct 的前驱。",
+    "en": "SuperApriel-15b-Base is ServiceNow's MIT-licensed Stage-1 distillation checkpoint of the 15B SuperApriel token-mixer supernet, published in April 2026 with a 262K context window. Trained over 266 billion tokens via stochastic local sampling from a frozen Apriel-1.6 teacher while preserving shared FFNs, embeddings, norms, and Pixtral vision weights, every one of its 48 decoder layers holds trained weights for Full Attention, Sliding Window Attention, Gated DeltaNet, and Kimi Delta Attention. It serves as the foundation checkpoint for custom placement search and downstream fine-tuning."
+  },
+  "docsUrl": "https://huggingface.co/ServiceNow-AI/SuperApriel-15b-Base",
+  "sources": [
+    "source:servicenow/hf-superapriel-15b-base",
+    "source:servicenow/paper-superapriel"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:d5ee814c3cdf3d81671feb4f580c40ee105f453652b54d74bd80f2314791945c",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:d5ee814c3cdf3d81671feb4f580c40ee105f453652b54d74bd80f2314791945c",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

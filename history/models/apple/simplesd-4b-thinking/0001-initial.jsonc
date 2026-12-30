@@ -1,0 +1,165 @@
+{
+  "changeId": "chg:models/apple/simplesd-4b-thinking/0001-initial",
+  "subject": "model:apple/simplesd-4b-thinking",
+  "subjectPath": "models/apple/simplesd-4b-thinking/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:apple/simplesd-4b-thinking in Round 11.",
+  "sources": [
+    "source:apple/hf-simplesd-4b-thinking",
+    "source:apple/paper-simplesd",
+    "source:apple/gh-ssd"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense-decoder-transformer",
+        "openWeights": true,
+        "license": "apple-amlr",
+        "weightsUrl": "https://huggingface.co/apple/SimpleSD-4B-thinking",
+        "modelCardUrl": "https://huggingface.co/apple/SimpleSD-4B-thinking",
+        "parameters": {
+          "total": {
+            "raw": "4.02B",
+            "exact": 4022468096
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "SimpleSD-4B-thinking 是 Apple 于 2026 年 3 月按 Apple AMLR 许可公开的 40.2 亿参数思考型代码自蒸馏研究模型，基于 Qwen3-4B-Thinking-2507 初始化并具备 262,144 词元上下文窗口。作为 SimpleSD-4B-instruct 的长思考推理对照版本，它在无需外部验证器或强化学习奖励的情况下通过自身采样轨迹的监督微调提升复杂算法推理与代码求解能力，供学术界分析自蒸馏对显式思维链模型输出分布的影响。",
+        "en": "SimpleSD-4B-thinking is a 4.02-billion-parameter reasoning-oriented code-generation research checkpoint released by Apple in March 2026 under the Apple AMLR license alongside technical paper arXiv:2604.01193. Initialized from Qwen3-4B-Thinking-2507 with a 262,144-token context window as the explicit reasoning counterpart to SimpleSD-4B-instruct, it applies verifier-free, teacher-free, and reward-free Simple Self-Distillation over the model's own sampled reasoning traces and code solutions to support reproducible empirical research studies of how self-distillation interacts with explicit chain-of-thought decoding."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks",
+            "/reasoning"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:dd4b0a7fff9e6c3214db0f97916e793b21399bbb626c26af2ba82d25ec8868bd",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks",
+            "/reasoning"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:dd4b0a7fff9e6c3214db0f97916e793b21399bbb626c26af2ba82d25ec8868bd",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/apple/SimpleSD-4B-thinking"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:apple/simplesd"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 262144
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "SimpleSD-4B-thinking"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:apple/apple"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-03-17",
+        "source": "source:apple/hf-simplesd-4b-thinking",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:apple/hf-simplesd-4b-thinking",
+        "source:apple/paper-simplesd",
+        "source:apple/gh-ssd"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "code-generation",
+        "reasoning"
+      ]
+    }
+  ]
+}

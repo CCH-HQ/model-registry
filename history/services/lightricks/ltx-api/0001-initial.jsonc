@@ -1,0 +1,115 @@
+{
+  "changeId": "chg:services/lightricks/ltx-api/0001-initial",
+  "subject": "service:lightricks/ltx/api",
+  "subjectPath": "providers/lightricks/ltx/services/api/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of service:lightricks/ltx/api in Round 11.",
+  "sources": [
+    "source:lightricks/docs-index",
+    "source:lightricks/pricing",
+    "source:lightricks/rate-limits",
+    "source:lightricks/migrate-v1-to-v2",
+    "source:lightricks/changelog-v1-retired"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:lightricks/lightricks"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.ltx.io",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "ltx-rest-v2"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/markets",
+      "newValue": [
+        "global"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LTX Video API"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Official LTX Video API at api.ltx.io using asynchronous V2 job submission with Idempotency-Key support (default 2 concurrent jobs, queue depth 100). V1 video generation endpoints (/v1/text-to-video, /v1/image-to-video, /v1/audio-to-video, /v1/retake, /v1/extend) were permanently retired on 2026-10-26 (documented 2026-10-28); media upload remains on /v1/upload (up to 2 GB). Per-second endpoints enforce a 2-second minimum billable duration."
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:lightricks/lightricks"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "ltx-rest-v2"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:lightricks/ltx"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:lightricks/lightricks"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:lightricks/docs-index",
+        "source:lightricks/pricing",
+        "source:lightricks/rate-limits",
+        "source:lightricks/migrate-v1-to-v2",
+        "source:lightricks/changelog-v1-retired"
+      ]
+    }
+  ]
+}

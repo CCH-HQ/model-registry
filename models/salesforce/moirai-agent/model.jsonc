@@ -1,0 +1,80 @@
+{
+  "name": "MoiraiAgent",
+  "family": "family:salesforce/moirai",
+  "publisher": "org:salesforce/salesforce",
+  "tasks": [
+    "time-series-forecasting"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-12-29",
+    "source": "source:salesforce/hf-moirai-agent",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense-decoder-transformer",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://huggingface.co/Salesforce/moirai-agent",
+    "modelCardUrl": "https://huggingface.co/Salesforce/moirai-agent",
+    "parameters": {
+      "total": {
+        "raw": "3.40B",
+        "exact": 3397103616
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 32768
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "time-series"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "MoiraiAgent 是 Salesforce AI Research 于 2025 年 12 月按 CC BY-NC 4.0 研究许可公开的 34.0 亿参数时间序列预测专家选择智能体模型，基于 Qwen2 架构并支持 32,768 上下文长度，与 Moirai 2.0 共同集成于 uni2ts 工具链。针对不同预测模型在各行业与周期特征上的差异化优势，MoiraiAgent 能够根据输入序列模式动态分析并从多个候选预测器中挑选最优预测结果，用于研究语言模型驱动的自适应集成时序预测。",
+    "en": "MoiraiAgent is a 3.40-billion-parameter time-series expert-selection model released by Salesforce AI Research in December 2025 under CC BY-NC 4.0 within the uni2ts ecosystem. Built on a Qwen2 decoder architecture with a 32,768-token context window, it complements specialized forecasters such as Moirai 2.0 by evaluating domain characteristics and temporal patterns to choose the strongest candidate forecast from an ensemble of models. It supports academic research on LLM-guided model selection and adaptive time-series forecasting workflows."
+  },
+  "docsUrl": "https://huggingface.co/Salesforce/moirai-agent",
+  "sources": [
+    "source:salesforce/hf-moirai-agent",
+    "source:salesforce/gh-uni2ts"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:d5a328d17bb3d1860e74b0a820534ed6e62d899928af96f9bb6c707e184b262e",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:d5a328d17bb3d1860e74b0a820534ed6e62d899928af96f9bb6c707e184b262e",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

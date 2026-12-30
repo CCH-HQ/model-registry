@@ -1,0 +1,87 @@
+{
+  "name": "AprielGuard",
+  "family": "family:servicenow/aprielguard",
+  "publisher": "org:servicenow/servicenow",
+  "tasks": [
+    "content-moderation",
+    "safety-classification"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-12-23",
+    "source": "source:servicenow/blog-aprielguard",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "dense-decoder-transformer",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/ServiceNow-AI/AprielGuard",
+    "modelCardUrl": "https://huggingface.co/ServiceNow-AI/AprielGuard",
+    "parameters": {
+      "total": {
+        "raw": "7.89B",
+        "exact": 7885542400
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 131072
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true
+  },
+  "description": {
+    "zh-CN": "AprielGuard 是 ServiceNow 于 2025 年 12 月正式公开的 78.9 亿参数 MIT 许可开放权重安全与对抗防护审核模型，基于 Mistral 解码器架构并支持 131,072 上下文长度。不同于将内容安全与系统安全拆分的传统方案，AprielGuard 通过统一风险分类体系同时检测毒性、隐私侵害等安全风险以及提示词注入、越狱与间接攻击等安全威胁，覆盖单轮提示、多轮对话与智能体工具执行轨迹，并支持按需开启或关闭可解释推理轨迹模式。",
+    "en": "AprielGuard is a 7.89-billion-parameter MIT-licensed safeguard model published by ServiceNow in December 2025 on a Mistral decoder architecture supporting a 131,072-token context window. Rather than separating content moderation from adversarial defense, it unifies safety risks—such as toxicity, privacy violations, and fraud—with security threats including prompt injections, jailbreaks, and indirect attacks under a single taxonomy. Designed for standalone prompts, multi-turn chats, and agentic tool execution traces, it supports toggleable reasoning-on and reasoning-off modes for interpretable production guardrails."
+  },
+  "docsUrl": "https://huggingface.co/ServiceNow-AI/AprielGuard",
+  "sources": [
+    "source:servicenow/blog-aprielguard",
+    "source:servicenow/paper-aprielguard",
+    "source:servicenow/hf-aprielguard"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks",
+        "/reasoning"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:0b0fad16c9b4ec83bd7e7f1b520c8288ccdcdc9aed09522018fd219e66168128",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks",
+        "/reasoning"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:0b0fad16c9b4ec83bd7e7f1b520c8288ccdcdc9aed09522018fd219e66168128",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

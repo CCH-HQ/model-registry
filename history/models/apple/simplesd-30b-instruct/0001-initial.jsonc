@@ -1,0 +1,160 @@
+{
+  "changeId": "chg:models/apple/simplesd-30b-instruct/0001-initial",
+  "subject": "model:apple/simplesd-30b-instruct",
+  "subjectPath": "models/apple/simplesd-30b-instruct/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:apple/simplesd-30b-instruct in Round 11.",
+  "sources": [
+    "source:apple/hf-simplesd-30b-instruct",
+    "source:apple/paper-simplesd",
+    "source:apple/gh-ssd"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe-decoder-transformer",
+        "openWeights": true,
+        "license": "apple-amlr",
+        "weightsUrl": "https://huggingface.co/apple/SimpleSD-30B-instruct",
+        "modelCardUrl": "https://huggingface.co/apple/SimpleSD-30B-instruct",
+        "parameters": {
+          "total": {
+            "raw": "30.5B",
+            "exact": 30532122624
+          },
+          "activePerToken": {
+            "raw": "3B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "SimpleSD-30B-instruct 是 Apple 研究团队于 2026 年 3 月按 Apple AMLR 许可公开的 305.3 亿参数混合专家代码自蒸馏研究检查点，基于 Qwen3-30B-A3B-Instruct-2507 初始化并支持 262,144 上下文窗口。模型无需奖励模型、单元测试验证器、外部教师或强化学习，仅使用高温截断采样自身的解答并进行标准监督微调，即可重塑条件词元分布以化解精度与探索冲突，专为算法编程自蒸馏方法复现与研究提供开放权重。",
+        "en": "SimpleSD-30B-instruct is a 30.53-billion-parameter (3B active) MoE code-generation research checkpoint published by Apple in March 2026 under the Apple AMLR license alongside technical paper arXiv:2604.01193. Initialized from Qwen3-30B-A3B-Instruct-2507 with a 262,144-token context window, it applies Simple Self-Distillation—sampling solutions from the model itself at elevated temperature with top-k and top-p truncation and fine-tuning via standard supervised learning without verifiers, rewards, teachers, or RL—to resolve precision-exploration conflicts in competitive programming for reproducibility research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:ca84c523a9ffade667eae7bc950ac48b2a96cd3ae7540d399e0e9c534f10d21c",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:ca84c523a9ffade667eae7bc950ac48b2a96cd3ae7540d399e0e9c534f10d21c",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/apple/SimpleSD-30B-instruct"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:apple/simplesd"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 262144
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "SimpleSD-30B-instruct"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:apple/apple"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-03-17",
+        "source": "source:apple/hf-simplesd-30b-instruct",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:apple/hf-simplesd-30b-instruct",
+        "source:apple/paper-simplesd",
+        "source:apple/gh-ssd"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "code-generation",
+        "text-generation"
+      ]
+    }
+  ]
+}

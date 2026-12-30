@@ -1,0 +1,161 @@
+{
+  "changeId": "chg:models/apple/depth-pro-2-h/0001-initial",
+  "subject": "model:apple/depth-pro-2-h",
+  "subjectPath": "models/apple/depth-pro-2-h/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:apple/depth-pro-2-h in Round 11.",
+  "sources": [
+    "source:apple/hf-depth-pro-2-h",
+    "source:apple/paper-depth-pro-2",
+    "source:apple/gh-depth-pro-2"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "multiscale-video-depth-transformer",
+        "openWeights": true,
+        "license": "apple-amlr",
+        "weightsUrl": "https://huggingface.co/apple/DepthPro2-H",
+        "modelCardUrl": "https://huggingface.co/apple/DepthPro2-H",
+        "parameters": {
+          "total": {
+            "raw": "872M",
+            "exact": 872108865
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Depth Pro 2 H 是 Apple 于 2026 年 11 月按 Apple AMLR 许可发布的 Depth Pro 2 系列最大规模（H+）旗舰单目图像与视频度量深度估计模型，参数规模约 8.72 亿，承接初代 Depth Pro 并重点拓展至时序一致的视频深度估计。模型配合独立 2350 万参数焦距估计器在原生 VGA 至 4K 分辨率下联合处理 32 帧视频片段，兼具极高边缘锐度、绝对度量尺度与跨帧稳定性，适用于影视后期深度图提取与高精度空间感知研究。",
+        "en": "Depth Pro 2 H is the flagship 872-million-parameter (H+ tier) metric monocular image and video depth estimation model released by Apple in November 2026 under the Apple AMLR license alongside arXiv:2611.26603. Expanding the original image-only Depth Pro to temporally consistent video depth across native VGA, 720p, 1080p, and 4K inputs, it processes 32-frame clips alongside a companion 23.5M focal-length estimator while maintaining sharp object boundaries and absolute metric scale for studio post-production, robotics, and 3D reconstruction research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:4e76b4950fa19f30920777a6d8944ec6a05716dd5a217d79dfaf35e15659bfaf",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:4e76b4950fa19f30920777a6d8944ec6a05716dd5a217d79dfaf35e15659bfaf",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/apple/DepthPro2-H"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:apple/depth-pro"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "resolutions": [
+          "VGA",
+          "720p",
+          "1080p",
+          "4K"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "video"
+        ],
+        "output": [
+          "depth"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Depth Pro 2 H"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:apple/apple"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-05",
+        "source": "source:apple/hf-depth-pro-2-h",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:apple/hf-depth-pro-2-h",
+        "source:apple/paper-depth-pro-2",
+        "source:apple/gh-depth-pro-2"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "depth-estimation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "changeId": "chg:models/apple/fastvlm-1.5b/0001-initial",
+  "subject": "model:apple/fastvlm-1.5b",
+  "subjectPath": "models/apple/fastvlm-1.5b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:apple/fastvlm-1.5b in Round 11.",
+  "sources": [
+    "source:apple/hf-fastvlm-1-5b",
+    "source:apple/paper-fastvlm",
+    "source:apple/gh-fastvlm"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "hybrid-vision-language-transformer",
+        "openWeights": true,
+        "license": "apple-amlr",
+        "weightsUrl": "https://huggingface.co/apple/FastVLM-1.5B",
+        "modelCardUrl": "https://huggingface.co/apple/FastVLM-1.5B",
+        "parameters": {
+          "total": {
+            "raw": "1.91B",
+            "exact": 1909278176
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "FastVLM-1.5B 是 Apple 按 Apple AMLR 许可公开的 19.1 亿参数中档视觉语言模型，位列 FastVLM-0.5B 与 FastVLM-7B 之间，结合 FastViTHD 混合视觉编码器与 Qwen2-1.5B 语言骨干并提供 32,768 上下文窗口。该模型通过缩减高分辨率图像的视觉词元序列显著优化首词元延迟与显存占用，兼顾图表理解、文档文本识别与通用视觉问答精度，非常适合笔记本电脑、移动设备与轻量级本地多模态应用部署。",
+        "en": "FastVLM-1.5B is the mid-sized 1.91-billion-parameter member of Apple's CVPR 2025 FastVLM family, released under the Apple AMLR license between FastVLM-0.5B and FastVLM-7B. Combining the FastViTHD hybrid vision encoder with a Qwen2-1.5B language decoder and a 32,768-token context window, it minimizes visual token overhead and time-to-first-token latency when encoding high-resolution images. It balances OCR, document analysis, chart QA, and general visual reasoning for compact laptops, edge devices, and efficient local inference stacks."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:450a992c1f7b3b4860d0b921ef751dc22d2729f58a45a0c1b8a69946bd606a37",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:450a992c1f7b3b4860d0b921ef751dc22d2729f58a45a0c1b8a69946bd606a37",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/apple/FastVLM-1.5B"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:apple/fastvlm"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "FastVLM-1.5B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:apple/apple"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-08-25",
+        "source": "source:apple/hf-fastvlm-1-5b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:apple/hf-fastvlm-1-5b",
+        "source:apple/paper-fastvlm",
+        "source:apple/gh-fastvlm"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "multimodal-understanding",
+        "visual-question-answering",
+        "ocr"
+      ]
+    }
+  ]
+}

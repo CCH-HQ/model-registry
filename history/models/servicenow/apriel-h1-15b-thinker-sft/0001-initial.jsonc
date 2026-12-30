@@ -1,0 +1,164 @@
+{
+  "changeId": "chg:models/servicenow/apriel-h1-15b-thinker-sft/0001-initial",
+  "subject": "model:servicenow/apriel-h1-15b-thinker-sft",
+  "subjectPath": "models/servicenow/apriel-h1-15b-thinker-sft/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:servicenow/apriel-h1-15b-thinker-sft in Round 11.",
+  "sources": [
+    "source:servicenow/hf-apriel-h1-15b-thinker-sft",
+    "source:servicenow/gh-apriel"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "hybrid-transformer-mamba",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/ServiceNow-AI/Apriel-H1-15b-Thinker-SFT",
+        "modelCardUrl": "https://huggingface.co/ServiceNow-AI/Apriel-H1-15b-Thinker-SFT",
+        "parameters": {
+          "total": {
+            "raw": "15.7B",
+            "exact": 15694627840
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Apriel-H1-15B-Thinker-SFT 是 ServiceNow 于 2025 年 10 月以 MIT 许可发布的 156.9 亿参数混合 Transformer 与 Mamba 状态空间推理模型，支持 65,536 上下文窗口。该模型以 Apriel-Nemotron-15B-Thinker 为教师通过渐进式蒸馏将部分自注意力层替换为线性复杂度的 Mamba 块，无需从零预训练即可在 vLLM 服务中实现超过两倍的推理吞吐提升，同时保留先思考后回答的思维链推理模式，面向高并发企业智能体、数学与代码辅助场景。",
+        "en": "Apriel-H1-15B-Thinker-SFT is a 15.69-billion-parameter MIT-licensed hybrid Transformer-Mamba reasoning model released by ServiceNow in October 2025 with a 65,536-token context window. Constructed via progressive distillation from Apriel-Nemotron-15B-Thinker rather than training from scratch, it replaces selected attention layers with linear-time Mamba state-space blocks to deliver over twice the vLLM inference throughput while preserving reasoning, math, and coding capabilities. Adopting a think-then-answer response structure, it targets latency-sensitive agentic workflows and high-throughput enterprise code assistance."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks",
+            "/reasoning"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:c17851d84fe49fe83f204fc446dfbd6f9b6fa37fcf035b86fb7a51da8b6fe0c3",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks",
+            "/reasoning"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:c17851d84fe49fe83f204fc446dfbd6f9b6fa37fcf035b86fb7a51da8b6fe0c3",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/ServiceNow-AI/Apriel-H1-15b-Thinker-SFT"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:servicenow/apriel"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 65536
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Apriel-H1-15B-Thinker-SFT"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:servicenow/servicenow"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-10-28",
+        "source": "source:servicenow/hf-apriel-h1-15b-thinker-sft",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:servicenow/hf-apriel-h1-15b-thinker-sft",
+        "source:servicenow/gh-apriel"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "code-generation"
+      ]
+    }
+  ]
+}

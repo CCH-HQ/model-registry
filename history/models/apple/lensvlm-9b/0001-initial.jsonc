@@ -1,0 +1,166 @@
+{
+  "changeId": "chg:models/apple/lensvlm-9b/0001-initial",
+  "subject": "model:apple/lensvlm-9b",
+  "subjectPath": "models/apple/lensvlm-9b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:apple/lensvlm-9b in Round 11.",
+  "sources": [
+    "source:apple/hf-lensvlm-9b",
+    "source:apple/paper-lensvlm",
+    "source:apple/gh-lensvlm"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense-multimodal-transformer",
+        "openWeights": true,
+        "license": "apple-amlr",
+        "weightsUrl": "https://huggingface.co/apple/LensVLM-9B",
+        "modelCardUrl": "https://huggingface.co/apple/LensVLM-9B",
+        "parameters": {
+          "total": {
+            "raw": "9.41B",
+            "exact": 9409813744
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "LensVLM-9B 是 Apple 机器学习研究团队于 2026 年 9 月按 Apple AMLR 许可发布的 94.1 亿参数长文档视觉语言模型，基于 Qwen3.5-9B 骨干微调并具备 262,144 上下文窗口。针对超长文档的词元消耗瓶颈，模型能够直接浏览按 5 倍、10 倍或 15 倍压缩渲染的文本页面图像，再通过习得的工具调用策略仅将与问题相关的关键页面选择性还原为未压缩文本进行精读，为高效长文档检索与多页证据问答提供了全新的视觉压缩范式。",
+        "en": "LensVLM-9B is a 9.41-billion-parameter vision-language model released by Apple in September 2026 under the Apple AMLR license alongside arXiv:2605.07019, fine-tuned from Qwen3.5-9B with a 262,144-token context window. Rather than ingesting every token of long documents verbatim, LensVLM scans compressed visual renderings of text pages at 5x, 10x, or 15x compression and uses learned tool calls to selectively expand only question-relevant pages back to uncompressed form. This coarse-to-fine workflow targets efficient long-document QA and multi-page evidence extraction."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:f2b81e7965721873364733ad738d5537ee7c38d87bab7aefafac5d7ab025eda9",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:f2b81e7965721873364733ad738d5537ee7c38d87bab7aefafac5d7ab025eda9",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/apple/LensVLM-9B"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:apple/lensvlm"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "toolCalling": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 262144
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LensVLM-9B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:apple/apple"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-09-21",
+        "source": "source:apple/hf-lensvlm-9b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:apple/hf-lensvlm-9b",
+        "source:apple/paper-lensvlm",
+        "source:apple/gh-lensvlm"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "multimodal-understanding",
+        "document-understanding"
+      ]
+    }
+  ]
+}

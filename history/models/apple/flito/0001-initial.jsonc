@@ -1,0 +1,151 @@
+{
+  "changeId": "chg:models/apple/flito/0001-initial",
+  "subject": "model:apple/flito",
+  "subjectPath": "models/apple/flito/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:apple/flito in Round 11.",
+  "sources": [
+    "source:apple/hf-flito",
+    "source:apple/paper-flito",
+    "source:apple/gh-flito"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "distilled-3d-latent-generator",
+        "openWeights": true,
+        "license": "apple-amlr",
+        "weightsUrl": "https://huggingface.co/apple/FLiTo",
+        "modelCardUrl": "https://huggingface.co/apple/FLiTo"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "FLiTo 是 Apple 机器学习研究团队于 2026 年 12 月按 Apple AMLR 许可发布的单步高保真图像转三维生成模型（被 ICLR 2027 录用），在 LiTo 表面光场词元化框架基础上引入图像监督蒸馏损失以保留细节质量。模型接收 518×518 单张物体图像，在 B200/H100 GPU 上约 0.2 秒、在 M5 Max MacBook 上约 3.2 秒即可生成潜在词元并解码为具视角相关外观的三维高斯与网格，配套提供 1 步、4 步与教师检查点以及 MLX 支持。",
+        "en": "FLiTo is Apple's one-step high-fidelity image-to-3D model released in December 2026 under the Apple AMLR license (accepted to ICLR 2027, arXiv:2612.29504). Distilling the LiTo Surface Light Field Tokenization flow-matching teacher via image-supervised losses, it maps a 518x518 input image to latent tokens decoded into view-dependent 3D Gaussians and SDF or PBR meshes in 0.2 seconds on H100/B200 GPUs and 3.2 seconds on M5 Max MacBooks. The repository publishes 1-step, 4-step, teacher, and voxel-decoder checkpoints with GPU and MLX support."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:432df1312fa1131d350a7a4762ff99a66f896083cde5debe7bab4d2e4ef63a15",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:432df1312fa1131d350a7a4762ff99a66f896083cde5debe7bab4d2e4ef63a15",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/apple/FLiTo"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:apple/flito"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "resolutions": [
+          "518x518"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "3d"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "FLiTo"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:apple/apple"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-14",
+        "source": "source:apple/hf-flito",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:apple/hf-flito",
+        "source:apple/paper-flito",
+        "source:apple/gh-flito"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-to-3d"
+      ]
+    }
+  ]
+}

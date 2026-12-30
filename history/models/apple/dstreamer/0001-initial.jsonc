@@ -1,0 +1,140 @@
+{
+  "changeId": "chg:models/apple/dstreamer/0001-initial",
+  "subject": "model:apple/dstreamer",
+  "subjectPath": "models/apple/dstreamer/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:apple/dstreamer in Round 11.",
+  "sources": [
+    "source:apple/hf-dstreamer",
+    "source:apple/paper-dstreamer",
+    "source:apple/gh-dstreamer"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "diffusion-speculative-drafter",
+        "openWeights": true,
+        "license": "apple-amlr",
+        "weightsUrl": "https://huggingface.co/apple/dStreamer",
+        "modelCardUrl": "https://huggingface.co/apple/dStreamer"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "DStreamer 是 Apple 于 2026 年 12 月按 Apple AMLR 许可公开的无损扩散推测解码草稿适配器模型（被 ICLR 2027 录用），以 Qwen3-4B 为目标模型构建。其轻量级适配器直接读取目标模型自身的 KV 缓存并在单次前向中并行起草整段词元窗口，无需额外维护草稿 KV 缓存，同时严格保证输出与目标模型自回归解码分布完全一致；该设计结合扩散初始化、一致性蒸馏与接收率对齐强化学习，显著提升 vLLM 高并发服务吞吐与在线 RLVR 训练速度。",
+        "en": "DStreamer is Apple's lossless diffusion-based speculative decoding drafter released on December 3, 2026 under the Apple AMLR license (ICLR 2027, arXiv:2612.04814) targeting Qwen3-4B. Its compact adapter reads the target model's KV cache directly to draft an entire token window in one pass with zero draft KV cache while guaranteeing mathematically identical outputs to standard autoregressive decoding. Trained with diffusion initialization, consistency distillation, and acceptance-aligned RL, it accelerates continuous-batching vLLM serving and supports online drafter adaptation (DStreamer++) during RLVR training."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:937276d6130ca62091109d01c54cec13f67ad3e8dd8077f564d3a6d21f3f052a",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:937276d6130ca62091109d01c54cec13f67ad3e8dd8077f564d3a6d21f3f052a",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/apple/dStreamer"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:apple/dstreamer"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "DStreamer"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:apple/apple"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-03",
+        "source": "source:apple/hf-dstreamer",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:apple/hf-dstreamer",
+        "source:apple/paper-dstreamer",
+        "source:apple/gh-dstreamer"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    }
+  ]
+}

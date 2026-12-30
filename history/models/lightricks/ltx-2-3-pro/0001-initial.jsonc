@@ -1,0 +1,184 @@
+{
+  "changeId": "chg:models/lightricks/ltx-2-3-pro/0001-initial",
+  "subject": "model:lightricks/ltx-2-3-pro",
+  "subjectPath": "models/lightricks/ltx-2-3-pro/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:lightricks/ltx-2-3-pro in Round 11.",
+  "sources": [
+    "source:lightricks/changelog-ltx-2-3",
+    "source:lightricks/docs-ltx-2-3",
+    "source:lightricks/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "audio-visual-diffusion-transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "LTX-2.3 Pro 是 Lightricks 于 2026 年 3 月推出的全功能专业托管音视频生成模型，承接初代 LTX-2 架构并升级潜在自编码器与文本条件对齐。模型完整支持文本生成视频、图像生成视频、音频驱动视频、局部重拍（Retake）与视频延展（Extend）五类核心接口，可在 16:9 与 9:16 幅面下输出 720p 至 4K 同步音画视频，重拍与延展均支持 1080p 输出。该版本显著降低了音频底噪并提升了复杂镜头与首尾帧插值的运动自然度，适合精细视频编辑工作流。",
+        "en": "LTX-2.3 Pro is a full-featured hosted audio-visual generation and editing model released by Lightricks on the LTX Video API in March 2026, upgrading LTX-2 with a refined latent VAE and stronger text conditioning. It supports text-to-video, image-to-video, audio-to-video, targeted clip Retake, and video Extend endpoints in 16:9 and 9:16 aspect ratios from 720p to 4K with synchronized audio, with 1080p output on Retake and Extend. Key improvements include cleaner audio synthesis, reduced static-clip artifacts in image-to-video, and accurate first-to-last frame interpolation for iterative post-production."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:9cee3c53f41b762e18e47853f5cf3a1112464adc8b799b0747bf033f1aa929f4",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:9cee3c53f41b762e18e47853f5cf3a1112464adc8b799b0747bf033f1aa929f4",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.ltx.io/models/ltx-2-3.md"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:lightricks/ltx-2"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "textToVideo": true,
+        "imageToVideo": true,
+        "audioToVideo": true,
+        "synchronizedAudio": true,
+        "videoRetake": true,
+        "videoExtend": true,
+        "lastFrameInterpolation": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "resolutions": [
+          "720p",
+          "1080p",
+          "1440p",
+          "4K"
+        ],
+        "aspectRatios": [
+          "16:9",
+          "9:16"
+        ],
+        "maxDurationSeconds": "10",
+        "frameRates": [
+          "24",
+          "25",
+          "48",
+          "50"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "video",
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LTX-2.3 Pro"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:lightricks/lightricks"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-03-05",
+        "source": "source:lightricks/changelog-ltx-2-3",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:lightricks/changelog-ltx-2-3",
+        "source:lightricks/docs-ltx-2-3",
+        "source:lightricks/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-to-video",
+        "image-to-video",
+        "audio-to-video",
+        "video-editing"
+      ]
+    }
+  ]
+}

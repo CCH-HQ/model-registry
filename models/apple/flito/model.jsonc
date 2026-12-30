@@ -1,0 +1,76 @@
+{
+  "name": "FLiTo",
+  "family": "family:apple/flito",
+  "publisher": "org:apple/apple",
+  "tasks": [
+    "image-to-3d"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-14",
+    "source": "source:apple/hf-flito",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "distilled-3d-latent-generator",
+    "openWeights": true,
+    "license": "apple-amlr",
+    "weightsUrl": "https://huggingface.co/apple/FLiTo",
+    "modelCardUrl": "https://huggingface.co/apple/FLiTo"
+  },
+  "limits": {
+    "resolutions": [
+      "518x518"
+    ]
+  },
+  "modalities": {
+    "input": [
+      "image"
+    ],
+    "output": [
+      "3d"
+    ]
+  },
+  "description": {
+    "zh-CN": "FLiTo 是 Apple 机器学习研究团队于 2026 年 12 月按 Apple AMLR 许可发布的单步高保真图像转三维生成模型（被 ICLR 2027 录用），在 LiTo 表面光场词元化框架基础上引入图像监督蒸馏损失以保留细节质量。模型接收 518×518 单张物体图像，在 B200/H100 GPU 上约 0.2 秒、在 M5 Max MacBook 上约 3.2 秒即可生成潜在词元并解码为具视角相关外观的三维高斯与网格，配套提供 1 步、4 步与教师检查点以及 MLX 支持。",
+    "en": "FLiTo is Apple's one-step high-fidelity image-to-3D model released in December 2026 under the Apple AMLR license (accepted to ICLR 2027, arXiv:2612.29504). Distilling the LiTo Surface Light Field Tokenization flow-matching teacher via image-supervised losses, it maps a 518x518 input image to latent tokens decoded into view-dependent 3D Gaussians and SDF or PBR meshes in 0.2 seconds on H100/B200 GPUs and 3.2 seconds on M5 Max MacBooks. The repository publishes 1-step, 4-step, teacher, and voxel-decoder checkpoints with GPU and MLX support."
+  },
+  "docsUrl": "https://huggingface.co/apple/FLiTo",
+  "sources": [
+    "source:apple/hf-flito",
+    "source:apple/paper-flito",
+    "source:apple/gh-flito"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:432df1312fa1131d350a7a4762ff99a66f896083cde5debe7bab4d2e4ef63a15",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:432df1312fa1131d350a7a4762ff99a66f896083cde5debe7bab4d2e4ef63a15",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

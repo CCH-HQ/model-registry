@@ -1,0 +1,160 @@
+{
+  "changeId": "chg:models/salesforce/blip-live-gemma/0001-initial",
+  "subject": "model:salesforce/blip-live-gemma",
+  "subjectPath": "models/salesforce/blip-live-gemma/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:salesforce/blip-live-gemma in Round 11.",
+  "sources": [
+    "source:salesforce/hf-blip-live-gemma",
+    "source:salesforce/paper-blip-live"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe-multimodal-transformer",
+        "openWeights": true,
+        "license": "CC-BY-NC-4.0",
+        "weightsUrl": "https://huggingface.co/Salesforce/BLIP-Live-Gemma",
+        "modelCardUrl": "https://huggingface.co/Salesforce/BLIP-Live-Gemma",
+        "parameters": {
+          "total": {
+            "raw": "25.8B",
+            "exact": 25805936206
+          },
+          "activePerToken": {
+            "raw": "4B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "BLIP-Live-Gemma 是 Salesforce 人工智能研究团队于 2026 年 11 月按非商业研究许可公开的 258.1 亿参数主动流式视频多模态模型，作为千问版本的平行架构实现，基于 Gemma 4 26B 混合专家模型完整合并微调权重并提供 262K 上下文窗口。模型在近 26 万段全量流式视频片段上完成训练，支持 32 帧流式窗口与每帧 256 视觉词元输入，面向实时流式视频监控、主动提醒与多模态响应精准度评估研究。",
+        "en": "BLIP-Live-Gemma is a 25.81-billion-parameter (4B active) proactive streaming video agent released by Salesforce AI Research in November 2026 under CC BY-NC 4.0 alongside BLIP-Live and arXiv:2611.21553. Shipped as a fully merged fine-tune of google/gemma-4-26B-A4B-it with a 262,144-token context window, it was trained over 259,938 full-stride streaming video episodes combining response context with trailing silence. Operating on 32-frame windows at 256 vision tokens per frame, it provides an alternative Gemma 4 backbone for non-commercial streaming video assistance research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:2eccc1e27f932bebf070237a6c743da6571f492674dee996be7691cff8869a08",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:2eccc1e27f932bebf070237a6c743da6571f492674dee996be7691cff8869a08",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/Salesforce/BLIP-Live-Gemma"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:salesforce/blip-live"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 262144
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "video",
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "BLIP-Live-Gemma"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:salesforce/salesforce"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-20",
+        "source": "source:salesforce/hf-blip-live-gemma",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:salesforce/hf-blip-live-gemma",
+        "source:salesforce/paper-blip-live"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "video-understanding",
+        "multimodal-understanding"
+      ]
+    }
+  ]
+}

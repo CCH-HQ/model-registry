@@ -1,0 +1,158 @@
+{
+  "changeId": "chg:models/salesforce/sfr-embedding-code-400m-r/0001-initial",
+  "subject": "model:salesforce/sfr-embedding-code-400m-r",
+  "subjectPath": "models/salesforce/sfr-embedding-code-400m-r/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T09:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:salesforce/sfr-embedding-code-400m-r in Round 11.",
+  "sources": [
+    "source:salesforce/hf-sfr-embedding-code-400m-r",
+    "source:salesforce/paper-codexembed"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder-code-embedding-transformer",
+        "openWeights": true,
+        "license": "CC-BY-NC-4.0",
+        "weightsUrl": "https://huggingface.co/Salesforce/SFR-Embedding-Code-400M_R",
+        "modelCardUrl": "https://huggingface.co/Salesforce/SFR-Embedding-Code-400M_R",
+        "parameters": {
+          "total": {
+            "raw": "434M",
+            "exact": 434139136
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "SFR-Embedding-Code-400M_R 是 Salesforce 研究团队于 2025 年 1 月按非商业研究许可公开的 4.34 亿参数轻量级多语种代码检索嵌入模型，与二十六亿参数版本同属代码嵌入研究系列，采用双向编码器架构，支持 8,192 词元输入并输出 1,024 维稠密向量。其紧凑的参数体量与更低向量维度显著降低了海量代码仓库索引与本地检索内存成本，适合高吞吐代码搜索与多任务代码检索研究。",
+        "en": "SFR-Embedding-Code-400M_R is the compact 434-million-parameter multilingual code and text retrieval embedding model in Salesforce AI Research's CodeXEmbed series, released in January 2025 under CC BY-NC 4.0 alongside technical paper arXiv:2411.12644. Built on an 8,192-token GTE-large bidirectional encoder architecture producing 1,024-dimensional dense vector representations, it offers substantially lower indexing latency and vector storage overhead than its 2.61B sibling for high-throughput source-code search, SQL and text retrieval, and local repository RAG research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:3bf3c3c85cf4486975fb39f73eeb32c4fd282daa0d58ca68c400291912be5794",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:3bf3c3c85cf4486975fb39f73eeb32c4fd282daa0d58ca68c400291912be5794",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/Salesforce/SFR-Embedding-Code-400M_R"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:salesforce/sfr-embedding"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192,
+        "embeddingDimensions": [
+          1024
+        ],
+        "defaultEmbeddingDimension": 1024
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "SFR-Embedding-Code-400M_R"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:salesforce/salesforce"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-01-16",
+        "source": "source:salesforce/hf-sfr-embedding-code-400m-r",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:salesforce/hf-sfr-embedding-code-400m-r",
+        "source:salesforce/paper-codexembed"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-embedding",
+        "code-retrieval"
+      ]
+    }
+  ]
+}

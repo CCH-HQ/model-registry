@@ -1,0 +1,84 @@
+{
+  "name": "SuperApriel-15B-Instruct",
+  "family": "family:servicenow/superapriel",
+  "publisher": "org:servicenow/servicenow",
+  "tasks": [
+    "text-generation",
+    "reasoning"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-04-07",
+    "source": "source:servicenow/hf-superapriel-15b-instruct",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "token-mixer-supernet-transformer",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/ServiceNow-AI/SuperApriel-15B-Instruct",
+    "modelCardUrl": "https://huggingface.co/ServiceNow-AI/SuperApriel-15B-Instruct",
+    "parameters": {
+      "total": {
+        "raw": "15B"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 262144
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true
+  },
+  "description": {
+    "zh-CN": "SuperApriel-15B-Instruct 是 ServiceNow 于 2026 年 4 月按 MIT 许可发布的 150 亿参数指令微调词元混合器超网络模型，由教师推理模型蒸馏而来并承接基础阶段权重。该模型具备 48 层解码器与 262K 上下文窗口，每层均可灵活选用全注意力、滑动窗口注意力、门控线性注意力或增量注意力算子，单份权重即可按需切换多组帕累托优化吞吐预设，并支持同权重自推测解码与高效企业推理部署。",
+    "en": "SuperApriel-15B-Instruct is a 15-billion-parameter MIT-licensed instruction-tuned token-mixer supernet released by ServiceNow in April 2026, distilled from Apriel-1.6-15B-Thinker and refined via targeted supervised fine-tuning on top of SuperApriel-15b-Base. Spanning 48 decoder layers and a 262K-token context window, each layer offers four trained mixers—Full Attention, Sliding Window Attention, Gated DeltaNet, and Kimi Delta Attention—allowing operators to select among eight throughput-versus-quality deployment presets or run same-checkpoint speculative decoding from a single model weight set."
+  },
+  "docsUrl": "https://huggingface.co/ServiceNow-AI/SuperApriel-15B-Instruct",
+  "sources": [
+    "source:servicenow/hf-superapriel-15b-instruct",
+    "source:servicenow/paper-superapriel"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks",
+        "/reasoning"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:948464a5eaa684c18491cba46953a6f66526d8ca4418c629b7fed08570f70e2e",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks",
+        "/reasoning"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:948464a5eaa684c18491cba46953a6f66526d8ca4418c629b7fed08570f70e2e",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}
