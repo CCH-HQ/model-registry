@@ -1,0 +1,61 @@
+{
+  "offer": "cecil",
+  "service": "service:kagi/api/v0",
+  "target": "model:kagi/cecil",
+  "seller": "org:kagi/kagi",
+  "billingEntity": "org:kagi/kagi",
+  "callIds": [
+    "cecil"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:kagi/api-pricing",
+      "sources": [
+        "source:kagi/api-pricing",
+        "source:kagi/summarizer-docs"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_M_tokens",
+      "charges": {
+        "input": {
+          "price": "30.00",
+          "unit": "per_M_tokens",
+          "note": "Kagi Cecil bills $0.030 per 1K tokens ($30/1M) across input and output tokens; cached hits are free."
+        },
+        "output": {
+          "price": "30.00",
+          "unit": "per_M_tokens",
+          "note": "Kagi Cecil output tokens included in the unified $0.030/1K token ($30/1M) summarizer meter."
+        }
+      },
+      "rules": {
+        "ultimate_plan": {
+          "kind": "service_tier",
+          "tier": "ultimate_subscriber",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "charges": {
+            "input": "25.00",
+            "output": "25.00"
+          },
+          "unit": "per_M_tokens",
+          "source": "source:kagi/api-pricing",
+          "note": "Kagi Ultimate subscribers receive a discounted $0.025 per 1K token ($25/1M) rate on Cecil."
+        }
+      }
+    }
+  },
+  "notes": "Kagi Universal Summarizer engine=cecil bills $0.030/1K tokens ($30/1M) standard or $0.025/1K ($25/1M) for Kagi Ultimate subscribers, capped at 10,000 tokens per request."
+}

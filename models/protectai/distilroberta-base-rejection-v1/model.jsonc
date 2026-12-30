@@ -1,0 +1,82 @@
+{
+  "name": "DistilRoBERTa-base Rejection v1",
+  "family": "family:protectai/llm-guard-scanners",
+  "publisher": "org:protectai/protectai",
+  "tasks": [
+    "classification",
+    "moderation"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-01-20",
+    "dateStatus": "confirmed",
+    "source": "source:protectai/distilroberta-rejection-v1",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/protectai/distilroberta-base-rejection-v1",
+    "parameters": {
+      "total": {
+        "raw": "82.12M",
+        "exact": 82119938
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 514
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open-weights": true
+  },
+  "description": {
+    "zh-CN": "DistilRoBERTa-base Rejection v1 是 Protect AI 于 2024 年 1 月以 Apache-2.0 许可开源的 8212 万参数大语言模型拒答行为检测模型，采用紧凑 DistilRoBERTa 编码器与 514 词元输入长度。模型能够实时识别生成式回复中显性或委婉的“无法提供协助”及安全策略拒答表述，帮助工程团队在生产质量监控、自动化红队评测以及多模型降级路由体系中精准捕捉不必要的过度拒答事件并及时干预。",
+    "en": "DistilRoBERTa-base Rejection v1 is an 82.12M-parameter Apache-2.0 refusal detection classifier published by Protect AI in January 2024 on a compact DistilRoBERTa backbone with a 514-token sequence limit. Trained to spot both direct and subtle policy-refusal language inside generated assistant replies, it separates genuine helpful answers from boilerplate declines at low CPU compute cost. Teams integrate it inside LLM Guard output scanners to track over-refusal telemetry, grade red-team evaluations, and trigger automated fallback routing when an upstream model declines benign requests."
+  },
+  "sources": [
+    "source:protectai/distilroberta-rejection-v1",
+    "source:protectai/hf-org"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:75cacb69a73969f485b5dd162efc5fb6aed0832e470e224387c6efa570cfda0c",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:75cacb69a73969f485b5dd162efc5fb6aed0832e470e224387c6efa570cfda0c",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

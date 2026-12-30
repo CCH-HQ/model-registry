@@ -1,0 +1,85 @@
+{
+  "name": "Docling CodeFormulaV2",
+  "family": "family:docling-project/docling-models",
+  "publisher": "org:docling-project/docling-project",
+  "tasks": [
+    "ocr",
+    "code",
+    "image-understanding"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-08-11",
+    "dateStatus": "confirmed",
+    "source": "source:docling-project/codeformula-v2",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "CDLA-Permissive-2.0",
+    "weightsUrl": "https://huggingface.co/docling-project/CodeFormulaV2",
+    "parameters": {
+      "total": {
+        "raw": "315.47M",
+        "exact": 315467328
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 8192
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open-weights": true,
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "Docling CodeFormulaV2 是 Docling 项目于 2025 年 8 月开源的 3.15 亿参数专用代码与数学公式视觉转译模型，基于 Idefics3 架构、8K 上下文窗口并以 CDLA-Permissive-2.0 许可发布。在 Docling 版面分析模块定位并裁剪代码清单或行间公式图像后，该模型可将像素高保真还原为带编程语言标识与缩进层级的源码文本或规范 LaTeX 公式，专门克服通用字符识别对缩进与数学符号易错乱的难题。",
+    "en": "Docling CodeFormulaV2 is a 315.47M-parameter specialized vision-language model published by the Docling Project in August 2025 under CDLA-Permissive-2.0 on the Idefics3 backbone with an 8,192-token context window. Invoked selectively on cropped code listings and mathematical formula regions detected earlier in a Docling layout pipeline, it transcribes raster snippets into indentation-preserving source code with language annotations or clean LaTeX equations. By handling syntax-sensitive regions separately from body prose, it rescues technical papers and developer manuals where generic OCR corrupts symbols."
+  },
+  "sources": [
+    "source:docling-project/codeformula-v2",
+    "source:docling-project/hf-org"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:0fc1770d9f21697a76fdac08e48e0c43084cf278607398a71f211f3d0fb52d0c",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:0fc1770d9f21697a76fdac08e48e0c43084cf278607398a71f211f3d0fb52d0c",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

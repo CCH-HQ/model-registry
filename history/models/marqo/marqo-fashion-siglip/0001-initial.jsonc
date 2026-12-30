@@ -1,0 +1,149 @@
+{
+  "changeId": "chg:models/marqo/marqo-fashion-siglip/0001-initial",
+  "subject": "model:marqo/marqo-fashion-siglip",
+  "subjectPath": "models/marqo/marqo-fashion-siglip/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-08-09"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:marqo/marqo-fashion-siglip in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:marqo/marqo-fashion-siglip",
+    "source:marqo/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/Marqo/marqo-fashionSigLIP",
+        "parameters": {
+          "total": {
+            "raw": "203.16M",
+            "exact": 203155968
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Marqo-FashionSigLIP 是 Marqo 于 2024 年 8 月以 Apache-2.0 许可开源的 2.03 亿参数时尚垂直领域多模态图文检索模型，基于 ViT-B-16-SigLIP 骨干采用广义对比学习在细粒度服饰品类、版型、面料与款式数据上深度微调。模型将自然语言导购描述与商品实拍图映射到统一向量空间，精准支撑以文搜图、以图找同款与零样本服饰标签分类，广泛服务服饰电商搜索、买手选品与个性化穿搭推荐系统。",
+        "en": "Marqo-FashionSigLIP is a 203.16M-parameter Apache-2.0 multimodal retrieval model published by Marqo in August 2024, fine-tuned from ViT-B-16-SigLIP through Generalized Contrastive Learning over fine-grained apparel attributes, silhouettes, fabrics, and product descriptions. Mapping retail photography and nuanced natural-language shopping queries into a shared vector space, it outperforms generic CLIP backbones on subtle clothing details such as collars, textures, and patterns. Fashion marketplaces deploy it for text-to-image discovery, visual look-alike lookup, and zero-shot catalog enrichment at scale."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a37c814067626baa412b162066ad6d96d1bc42371a14623ea772f7431b8b8087",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a37c814067626baa412b162066ad6d96d1bc42371a14623ea772f7431b8b8087",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:marqo/marqo-multimodal-embeddings"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "vision": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Marqo-FashionSigLIP"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:marqo/marqo"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-08-09",
+        "dateStatus": "confirmed",
+        "source": "source:marqo/marqo-fashion-siglip",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:marqo/marqo-fashion-siglip",
+        "source:marqo/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "classification"
+      ]
+    }
+  ]
+}

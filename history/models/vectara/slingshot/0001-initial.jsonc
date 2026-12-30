@@ -1,0 +1,126 @@
+{
+  "changeId": "chg:models/vectara/slingshot/0001-initial",
+  "subject": "model:vectara/slingshot",
+  "subjectPath": "models/vectara/slingshot/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:vectara/slingshot in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:vectara/slingshot-docs",
+    "source:vectara/platform-models"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Slingshot（调用标识 Rerank_Multilingual_v1）是 Vectara 推出的多语言神经重排模型，衔接在 Boomerang 向量检索与关键词混合召回之后，对候选文档片段与原始查询执行深度交互相关性打分。该模型专门面向企业长尾专业术语、金融财报与多语种技术工单优化排序质量，并可与最大边际相关性组合过滤冗余片段，显著提升下游生成模型的有效证据密度。",
+        "en": "Slingshot (call ID Rerank_Multilingual_v1) is Vectara's multilingual neural reranking model positioned downstream of Boomerang vector search and lexical hybrid retrieval to re-score candidate passages directly against the user query. Engineered to resolve fine-grained relevance across specialized enterprise terminology, dense financial disclosures, and multilingual technical support tickets, Slingshot also composes cleanly with maximal marginal relevance (MMR) deduplication. By pruning redundant or tangential snippets before generation, it feeds tighter, higher-signal context windows into grounded RAG synthesis models."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:6d63c00b5fdbe74540eccbca57611f4c0749512ecd5ba37946920aabf1d46773",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:6d63c00b5fdbe74540eccbca57611f4c0749512ecd5ba37946920aabf1d46773",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:vectara/slingshot"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Vectara Slingshot (Rerank_Multilingual_v1)"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:vectara/vectara"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:vectara/slingshot-docs",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:vectara/slingshot-docs",
+        "source:vectara/platform-models"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "rerank"
+      ]
+    }
+  ]
+}

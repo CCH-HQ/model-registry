@@ -1,0 +1,172 @@
+{
+  "changeId": "chg:tariffs/linkup/research/0001-initial",
+  "subject": "service:linkup/api/v1#prices/research",
+  "subjectPath": "providers/linkup/api/services/v1/prices/research.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of tariff service:linkup/api/v1#prices/research in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:linkup/pricing",
+    "source:linkup/research-changelog",
+    "source:linkup/research-docs"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:linkup/linkup"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "research"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Linkup POST /research bills fixed per-run USD rates by effort tier: S=$0.25, M=$0.50, L=$1.50, XL=$2.50."
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "research"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:linkup/pricing",
+          "sources": [
+            "source:linkup/pricing",
+            "source:linkup/research-changelog",
+            "source:linkup/research-docs"
+          ],
+          "pricingStatus": "public",
+          "unit": "per_request",
+          "charges": {
+            "web_search": {
+              "price": "0.25",
+              "unit": "per_request",
+              "note": "Linkup Research effort=S (Small) bills $0.25 per completed research run."
+            }
+          },
+          "rules": {
+            "effort_m": {
+              "kind": "service_tier",
+              "tier": "effort_M",
+              "effect": "absolute_replace",
+              "affects": [
+                "web_search"
+              ],
+              "charges": {
+                "web_search": "0.50"
+              },
+              "unit": "per_request",
+              "source": "source:linkup/pricing",
+              "note": "Linkup Research effort=M (Medium) bills $0.50 per run."
+            },
+            "effort_l": {
+              "kind": "service_tier",
+              "tier": "effort_L",
+              "effect": "absolute_replace",
+              "affects": [
+                "web_search"
+              ],
+              "charges": {
+                "web_search": "1.50"
+              },
+              "unit": "per_request",
+              "source": "source:linkup/pricing",
+              "note": "Linkup Research effort=L (Large) bills $1.50 per run."
+            },
+            "effort_xl": {
+              "kind": "service_tier",
+              "tier": "effort_XL",
+              "effect": "absolute_replace",
+              "affects": [
+                "web_search"
+              ],
+              "charges": {
+                "web_search": "2.50"
+              },
+              "unit": "per_request",
+              "source": "source:linkup/pricing",
+              "note": "Linkup Research effort=XL (Extra Large) bills $2.50 per run."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "effort_m",
+                "effort_l",
+                "effort_xl"
+              ],
+              "charges": [
+                "web_search"
+              ],
+              "source": "source:linkup/pricing"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:linkup/linkup"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:linkup/api/v1"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:linkup/research"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_request"
+    }
+  ]
+}

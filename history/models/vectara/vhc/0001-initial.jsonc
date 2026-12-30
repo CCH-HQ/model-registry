@@ -1,0 +1,129 @@
+{
+  "changeId": "chg:models/vectara/vhc/0001-initial",
+  "subject": "model:vectara/vhc",
+  "subjectPath": "models/vectara/vhc/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:vectara/vhc in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:vectara/vhc-docs",
+    "source:vectara/platform-models",
+    "source:vectara/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Vectara Hallucination Corrector（简称 VHC，调用标识 vhc）是 Vectara 在幻觉检测基础上推出的自动化事实纠偏模型，通过 /v2/hallucination_correctors 端点接入生成后处理管线。当待审核回答与检索源文档之间存在事实矛盾、无据臆测或数字偏差时，VHC 能精准定位冲突句段并输出最小改动的修正文本及逐条修改说明，为金融、医疗与政企合规问答增加闭环事后纠错防线。",
+        "en": "Vectara Hallucination Corrector (VHC, call ID vhc) extends Vectara's factual-grounding stack from passive detection into automated post-generation repair via the /v2/hallucination_correctors endpoint. Given a candidate LLM answer alongside its retrieved source passages, VHC pinpoints unsupported assertions, numerical errors, or contradictions and rewrites them with minimal edits accompanied by itemized explanations for each change. Regulated enterprises place VHC downstream of both Vectara and third-party generators to enforce a closed-loop safeguard against factual drift before responses reach end users."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:60879a6754e1d32d830d899ce793e15d5b77f565c195640db4d5318b6159f5cd",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:60879a6754e1d32d830d899ce793e15d5b77f565c195640db4d5318b6159f5cd",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:vectara/hhem"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Vectara Hallucination Corrector (VHC)"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:vectara/vectara"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:vectara/vhc-docs",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:vectara/vhc-docs",
+        "source:vectara/platform-models",
+        "source:vectara/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "moderation"
+      ]
+    }
+  ]
+}

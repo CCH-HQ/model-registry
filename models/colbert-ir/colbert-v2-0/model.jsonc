@@ -1,0 +1,83 @@
+{
+  "name": "ColBERTv2.0",
+  "family": "family:colbert-ir/colbert",
+  "publisher": "org:colbert-ir/colbert-ir",
+  "tasks": [
+    "embedding",
+    "rerank",
+    "search"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2023-06-27",
+    "dateStatus": "confirmed",
+    "source": "source:colbert-ir/colbertv2-0",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/colbert-ir/colbertv2.0",
+    "parameters": {
+      "total": {
+        "raw": "109.58M",
+        "exact": 109581056
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 512
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "features": {
+    "open-weights": true
+  },
+  "description": {
+    "zh-CN": "ColBERTv2.0 是斯坦福 FutureData 团队以 MIT 许可开源的 1.096 亿参数里程碑式延迟交互多向量检索与重排模型，基于 BERT-base 编码器并支持 512 词元序列长度。模型开创性地结合去噪交叉编码器蒸馏训练与残差向量量化压缩技术，在大幅缩减多向量索引存储空间的同时实现出色的跨域检索泛化表现，已被 RAGatouille、PyLate 与 Vespa 等主流搜索框架原生集成，是生产级细粒度语义检索的经典底座。",
+    "en": "ColBERTv2.0 is Stanford FutureData's landmark 109.58M-parameter MIT-licensed late-interaction retrieval and reranking model built on BERT-base with a 512-token context window. Introducing denoised cross-encoder supervision alongside aggressive residual vector compression, it shrinks multi-vector index footprints dramatically while retaining token-level MaxSim matching precision and strong out-of-domain generalization. Supported natively across RAGatouille, PyLate, Vespa, and custom production search stacks, ColBERTv2.0 remains a cornerstone open-weight backbone for fine-grained neural retrieval and hybrid RAG pipelines."
+  },
+  "sources": [
+    "source:colbert-ir/colbertv2-0",
+    "source:colbert-ir/github-colbert"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:043a22d5dff876fc7289cac6bf8f0850f147c51ca73aced9eb4134861317fe3a",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:043a22d5dff876fc7289cac6bf8f0850f147c51ca73aced9eb4134861317fe3a",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

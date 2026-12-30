@@ -1,0 +1,156 @@
+{
+  "changeId": "chg:models/protectai/deberta-v3-base-prompt-injection/0001-initial",
+  "subject": "model:protectai/deberta-v3-base-prompt-injection",
+  "subjectPath": "models/protectai/deberta-v3-base-prompt-injection/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2023-11-25"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:protectai/deberta-v3-base-prompt-injection in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:protectai/deberta-prompt-injection",
+    "source:protectai/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/protectai/deberta-v3-base-prompt-injection",
+        "parameters": {
+          "total": {
+            "raw": "184.42M",
+            "exact": 184423682
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "DeBERTa-v3-base Prompt Injection v1 是 Protect AI 于 2023 年 11 月以 Apache-2.0 许可开源的首代 1.84 亿参数提示词注入检测分类模型，基于 DeBERTa-v3-base 序列分类编码器与 512 词元窗口构建。模型对用户输入执行良性指令与注入劫持二分类判定，确立了 LLM Guard 开源提示词防火墙的初代检测范式，尽管新项目普遍优先选用误报更低的二代版本，该检查点仍常用于历史安全回归基线对照。",
+        "en": "DeBERTa-v3-base Prompt Injection v1 is Protect AI's inaugural 184.42M-parameter Apache-2.0 prompt-injection detector released in November 2023 atop a DeBERTa-v3-base sequence-classification encoder with a 512-token input limit. Performing binary classification between benign user requests and adversarial instruction overrides, it served as the original prompt-firewall backbone inside LLM Guard and inspired numerous open security pipelines. While newer deployments typically adopt the lower-false-positive v2 release, v1 remains widely kept for reproducible security regression baselines and legacy compatibility checks."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:f3530b89e4b79ba9064bb5f8094fd425e7b34758a35cbe398a13b98032ce4c93",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:f3530b89e4b79ba9064bb5f8094fd425e7b34758a35cbe398a13b98032ce4c93",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:protectai/llm-guard-scanners"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 512
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "DeBERTa-v3-base Prompt Injection v1"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:protectai/protectai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-11-25",
+        "dateStatus": "confirmed",
+        "source": "source:protectai/deberta-prompt-injection",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:protectai/deberta-prompt-injection",
+        "source:protectai/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "moderation",
+        "classification"
+      ]
+    }
+  ]
+}

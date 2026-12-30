@@ -1,0 +1,83 @@
+{
+  "name": "NeuML ColBERT-BERT-Tiny",
+  "family": "family:neuml/txtai-embeddings",
+  "publisher": "org:neuml/neuml",
+  "tasks": [
+    "embedding",
+    "rerank",
+    "search"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-08-16",
+    "dateStatus": "confirmed",
+    "source": "source:neuml/colbert-bert-tiny",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/NeuML/colbert-bert-tiny",
+    "parameters": {
+      "total": {
+        "raw": "4.40M",
+        "exact": 4402560
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 512
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "features": {
+    "open-weights": true
+  },
+  "description": {
+    "zh-CN": "NeuML ColBERT-BERT-Tiny 是 NeuML 于 2025 年 8 月以 Apache-2.0 许可开源的超微型 440 万参数延迟交互检索模型，基于仅两层 Transformer 的 BERT-Tiny 骨干、128 维隐藏层宽度与 512 词元输入上限构建。模型在极小内存占用与普通处理器算力条件下保留了 ColBERT 词级细粒度多向量匹配优势，可直接运行于 txtai 本地索引引擎中，适合桌面应用内置搜索、嵌入式知识库与无显卡轻量重排微服务。",
+    "en": "NeuML ColBERT-BERT-Tiny is an ultra-compact 4.40M-parameter Apache-2.0 late-interaction retrieval model released by NeuML in August 2025 atop a two-layer 128-hidden BERT-Tiny encoder with a 512-token context limit. Preserving ColBERT's token-level MaxSim scoring inside a tiny CPU-friendly checkpoint that uses a fraction of standard BERT memory, it brings fine-grained multi-vector reranking to environments without GPUs. Developers pair it with txtai for desktop application search, local developer documentation indexes, and low-footprint containerized semantic retrieval services."
+  },
+  "sources": [
+    "source:neuml/colbert-bert-tiny",
+    "source:neuml/hf-org"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:87fbcfcf758baffc411af2600f9dc2bc8efb15f15b594542ce8e67b2f58b4304",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:87fbcfcf758baffc411af2600f9dc2bc8efb15f15b594542ce8e67b2f58b4304",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

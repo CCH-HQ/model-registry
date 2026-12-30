@@ -1,0 +1,41 @@
+{
+  "name": "Linkup Rewind Fetch API",
+  "owner": "org:linkup/linkup",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Linkup Rewind Fetch API 与 Rewind Search 配套使用，按指定历史截止日期提取网页历史归档正文，确保评测与回测环境严格无时间穿越。",
+    "en": "Linkup Rewind Fetch API pairs with Rewind Search to retrieve point-in-time historical web page snapshots cleanly without post-cutoff leakage."
+  },
+  "meter": "request",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:linkup/api/v1"
+  ],
+  "sources": [
+    "source:linkup/pricing",
+    "source:linkup/rewind-changelog",
+    "source:linkup/rewind-docs"
+  ],
+  "notes": "Linkup POST /v1/rewind/fetch bills a flat $0.001 per historical page snapshot call ($1 CPM).",
+  "quotes": {
+    "USD": {
+      "source": "source:linkup/pricing",
+      "sources": [
+        "source:linkup/pricing",
+        "source:linkup/rewind-changelog",
+        "source:linkup/rewind-docs"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_request",
+      "charges": {
+        "web_search": {
+          "price": "0.001",
+          "unit": "per_request",
+          "note": "Historical snapshot retrieval via POST /v1/rewind/fetch bills $0.001 per call."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "changeId": "chg:models/extend/extraction-performance/0001-initial",
+  "subject": "model:extend/extraction-performance",
+  "subjectPath": "models/extend/extraction-performance/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:extend/extraction-performance in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:extend/extraction-config",
+    "source:extend/how-credits-work"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Extend Extraction Performance（调用标识 extraction_performance）是 Extend 结构化抽取管线的默认高精度引擎，擅长从多页复杂版面、手写批注、印章遮挡及图文混排文档中按严格 JSON Schema 提取嵌套对象与长明细表。引擎融合前置版面解析生成的 Markdown 结构、视觉线索与字段级坐标引用溯源，方便业务系统开展人工复核与审计留痕，适用于保险理赔单、信贷承销材料与跨页财务报表抽取。",
+        "en": "Extend Extraction Performance (call ID extraction_performance) is Extend's default high-accuracy extraction engine for pulling deeply nested JSON schemas and multi-page line-item tables from visually dense, irregular, or handwritten documents. Combining layout-aware Markdown parsing, multimodal visual features, and coordinate-backed citation grounding for every extracted value, it supports auditable human-in-the-loop review workflows without custom OCR glue code. Financial, insurance, and healthcare teams rely on it for lending underwriting packets, claims adjudication forms, and complex multi-page accounting statements."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:9159a8b50080995883f180a634e9d627e1b350e7423afb692cada5c3d134f266",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:9159a8b50080995883f180a634e9d627e1b350e7423afb692cada5c3d134f266",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:extend/extract"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "pdf-input": true,
+        "vision": true,
+        "structured-output": true,
+        "json-schema": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Extend Extraction Performance"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:extend/extend"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:extend/extraction-config",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:extend/extraction-config",
+        "source:extend/how-credits-work"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "ocr",
+        "text-generation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "changeId": "chg:models/neuml/ljspeech-jets-onnx/0001-initial",
+  "subject": "model:neuml/ljspeech-jets-onnx",
+  "subjectPath": "models/neuml/ljspeech-jets-onnx/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2022-11-29"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:neuml/ljspeech-jets-onnx in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:neuml/ljspeech-jets-onnx",
+    "source:neuml/github-txtai"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/NeuML/ljspeech-jets-onnx"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "NeuML LJSpeech JETS ONNX 是 NeuML 以 Apache-2.0 许可发布的单模型端到端英文神经语音合成权重，基于联合训练 FastSpeech2 声学模型与 HiFi-GAN 神经声码器的 JETS 架构在 LJSpeech 语料上构建，并预编译为标准 ONNX 格式。模型摆脱传统两阶段声学加声码器拼接繁琐流程，可在普通处理器上脱离网络稳定合成自然清晰的英语朗读波形，也是 txtai 框架内置的默认离线语音合成后端。",
+        "en": "NeuML LJSpeech JETS ONNX is an Apache-2.0 single-stage English neural text-to-speech checkpoint exported to ONNX Runtime from the jointly trained FastSpeech2 acoustic model and HiFi-GAN vocoder JETS architecture on LJSpeech. Eliminating separate vocoder orchestration and heavy deep-learning runtime dependencies, it generates clear, natural English narration reliably on standard CPUs with full offline privacy. Bundled as the default local speech synthesis backend in txtai, it fits lightweight voice alerts, audiobook prototyping, accessibility tools, and self-contained Python applications."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:464bb14783d1c46312074a768e200b45626154f7e79457dfd6dfe5a3a53d37a0",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:464bb14783d1c46312074a768e200b45626154f7e79457dfd6dfe5a3a53d37a0",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:neuml/txtai-speech"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "audio-output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "NeuML LJSpeech JETS (ONNX)"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:neuml/neuml"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-11-29",
+        "dateStatus": "confirmed",
+        "source": "source:neuml/ljspeech-jets-onnx",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:neuml/ljspeech-jets-onnx",
+        "source:neuml/github-txtai"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "tts"
+      ]
+    }
+  ]
+}

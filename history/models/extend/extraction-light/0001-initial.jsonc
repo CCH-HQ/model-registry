@@ -1,0 +1,139 @@
+{
+  "changeId": "chg:models/extend/extraction-light/0001-initial",
+  "subject": "model:extend/extraction-light",
+  "subjectPath": "models/extend/extraction-light/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:extend/extraction-light in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:extend/extraction-config",
+    "source:extend/how-credits-work"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Extend Extraction Light（调用标识 extraction_light）是 Extend 面向高频标准表单与规整业务文档设计的轻量级结构化抽取引擎，在前置解析之后省略图表理解、签名检测与页面旋转等重型视觉步骤以换取更短响应时间。该引擎依然严格遵循用户定义的 JSON Schema 输出约束与字段级引用，适合格式相对固定的采购订单、常规水电账单、标准物流运单以及大吞吐后台单据自动化录入场景。",
+        "en": "Extend Extraction Light (call ID extraction_light) is Extend's high-throughput structured extraction processor tuned for clean, recurring document templates and straightforward business schemas. Operating over parsed pages while omitting heavier visual routines such as figure parsing, signature detection, and page-rotation analysis, it accelerates turnaround compared with Extraction Performance while retaining strict JSON Schema output enforcement and field-level citations. Back-office teams deploy it across standardized purchase orders, routine utility bills, shipping manifests, and high-volume intake queues where layout variance stays predictable."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:d61070ad7e7105eac2a9b700d1fa76fc520c156947d393e1d2fc864d7933b561",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:d61070ad7e7105eac2a9b700d1fa76fc520c156947d393e1d2fc864d7933b561",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:extend/extract"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "pdf-input": true,
+        "structured-output": true,
+        "json-schema": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Extend Extraction Light"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:extend/extend"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:extend/extraction-config",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:extend/extraction-config",
+        "source:extend/how-credits-work"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "ocr",
+        "text-generation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "changeId": "chg:models/rostlab/prot-t5-xl-bfd/0001-initial",
+  "subject": "model:rostlab/prot-t5-xl-bfd",
+  "subjectPath": "models/rostlab/prot-t5-xl-bfd/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2022-03-02"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:rostlab/prot-t5-xl-bfd in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:rostlab/prot-t5-xl-bfd",
+    "source:rostlab/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/Rostlab/prot_t5_xl_bfd"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ProtT5-XL-BFD 是 Rostlab 直接在 21 亿条序列规模的 BFD 超大型宏基因组与蛋白数据库上经自监督掩码跨度重建预训练而成的 30 亿参数 T5-XL 蛋白质基础模型。相较进一步在非冗余 UniRef50 语料上精调的姊妹检查点，ProtT5-XL-BFD 完整保留了原始宏基因组语料的宽广序列多样性，既可用于环境微生物组特征提取，也为研究语料去冗余对蛋白质语言模型表征质量的影响提供透明对照。",
+        "en": "ProtT5-XL-BFD is Rostlab's 3B-parameter T5-XL protein language model pre-trained directly on the 2.1-billion-sequence Big Fantastic Database via self-supervised span-denoising masked modeling. Retaining raw metagenomic sequence breadth prior to the non-redundant UniRef50 refinement applied in ProtT5-XL-UniRef50, it provides computational biologists with a high-capacity 1,024-hidden backbone grounded in environmental sequence diversity. Research groups use it for microbiome discovery pipelines and controlled benchmarks evaluating how dataset clustering impacts downstream protein property prediction accuracy."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:325a75a5dea2eef523b45c5c85bf0d98283530481cdd9f8e76045bb8aaed15ec",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:325a75a5dea2eef523b45c5c85bf0d98283530481cdd9f8e76045bb8aaed15ec",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:rostlab/prottrans"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "embeddingDimensions": [
+          1024
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding",
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ProtT5-XL-BFD"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:rostlab/rostlab"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:rostlab/prot-t5-xl-bfd",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:rostlab/prot-t5-xl-bfd",
+        "source:rostlab/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "text-generation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "changeId": "chg:models/picovoice/cobra/0001-initial",
+  "subject": "model:picovoice/cobra",
+  "subjectPath": "models/picovoice/cobra/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:picovoice/cobra in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:picovoice/cobra-docs",
+    "source:picovoice/homepage"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Picovoice Cobra 是一款超轻量端侧语音活动检测引擎，按实时音频帧连续输出校准后的人声出现概率分值，用于在复杂嘈杂环境中精准区分真实人声、静音段与非语音背景杂音。Cobra 常作为语音管线的第一道门控组件部署在流式语音识别或端侧对话模型之前，仅于检测到有效人声时唤醒下游计算，显著削减边缘终端待机功耗并避免对静音段做无效转写。",
+        "en": "Picovoice Cobra is a compact on-device voice activity detection (VAD) engine that outputs calibrated frame-by-frame voice probability scores to separate human speech cleanly from silence and non-speech ambient clutter. Commonly deployed as the front-end gate ahead of streaming ASR engines, telephony processors, and embedded voice agents, Cobra triggers downstream computation only when real speech is present. Running locally across edge, mobile, desktop, and browser SDKs, it trims idle CPU load, preserves battery life, and prevents silence-driven transcription artifacts in noisy environments."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:f52a8ed41f5e7eb106437233d11968c9ebe220ed757e14534a26c48ca3abdacd",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:f52a8ed41f5e7eb106437233d11968c9ebe220ed757e14534a26c48ca3abdacd",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:picovoice/on-device-voice"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "audio-input": true,
+        "stream": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Picovoice Cobra"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:picovoice/picovoice"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:picovoice/cobra-docs",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:picovoice/cobra-docs",
+        "source:picovoice/homepage"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification",
+        "audio-understanding"
+      ]
+    }
+  ]
+}

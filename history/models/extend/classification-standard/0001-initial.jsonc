@@ -1,0 +1,139 @@
+{
+  "changeId": "chg:models/extend/classification-standard/0001-initial",
+  "subject": "model:extend/classification-standard",
+  "subjectPath": "models/extend/classification-standard/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:extend/classification-standard in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:extend/classification-config",
+    "source:extend/how-credits-work"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Extend Classification Standard（调用标识 classification_standard）是 Extend 文档分类接口的默认通用高精度分类引擎，直接面向原始 PDF 与扫描图像执行类别判定而无需前置解析步骤。该引擎默认返回零至一区间的数值置信度，单次配置原生覆盖百级文档类别并支持自定义自然语言判定规则，可稳健处理版面相近的财务、法务与医疗单据，广泛用于企业收件箱自动分拣及下游结构化抽取路由。",
+        "en": "Extend Classification Standard (call ID classification_standard) is Extend's default general-purpose document classifier, categorizing incoming PDFs and scanned imagery directly without requiring a separate parsing pass. Returning calibrated numerical confidence scores from zero to one by default while supporting up to one hundred classes alongside natural-language classification rules, it handles visually similar financial, legal, and healthcare forms reliably. Operations teams pair it with downstream Extend extractors to automate enterprise inbox triage, enforce confidence-based human review thresholds, and route mixed document streams accurately."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:1c1cb592e94eadb321e399b073b143c05bd7d8d394c2d228f369606ddfd161a0",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:1c1cb592e94eadb321e399b073b143c05bd7d8d394c2d228f369606ddfd161a0",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:extend/classify"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "pdf-input": true,
+        "vision": true,
+        "structured-output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Extend Classification Standard"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:extend/extend"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:extend/classification-config",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:extend/classification-config",
+        "source:extend/how-credits-work"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification",
+        "image-understanding"
+      ]
+    }
+  ]
+}

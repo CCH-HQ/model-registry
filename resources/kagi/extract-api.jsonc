@@ -1,0 +1,40 @@
+{
+  "name": "Kagi Extract API",
+  "owner": "org:kagi/kagi",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Kagi Extract API 将任意网页 URL 清洗转换为适用于大语言模型上下文的高纯净度 Markdown 或纯文本内容，单次请求支持批量提取最多十个页面。",
+    "en": "Kagi Extract API converts target web URLs into clean, LLM-ready Markdown or text payloads, supporting up to ten URLs per batch extraction call."
+  },
+  "meter": "1000_pages",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:kagi/api/v0"
+  ],
+  "sources": [
+    "source:kagi/api-pricing",
+    "source:kagi/api-overview"
+  ],
+  "notes": "Kagi Extract API bills $4 per 1,000 extracted pages ($0.004 per page) with up to 10 URLs per request.",
+  "quotes": {
+    "USD": {
+      "source": "source:kagi/api-pricing",
+      "sources": [
+        "source:kagi/api-pricing",
+        "source:kagi/api-overview"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_k_calls",
+      "charges": {
+        "web_search": {
+          "price": "4.00",
+          "unit": "per_k_calls",
+          "meter": "1000_pages",
+          "note": "Kagi Extract API billed at $4 per 1,000 extracted pages ($0.004/page), up to 10 URLs per request."
+        }
+      }
+    }
+  }
+}

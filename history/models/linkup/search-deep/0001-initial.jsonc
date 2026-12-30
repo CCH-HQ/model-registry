@@ -1,0 +1,145 @@
+{
+  "changeId": "chg:models/linkup/search-deep/0001-initial",
+  "subject": "model:linkup/search-deep",
+  "subjectPath": "models/linkup/search-deep/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-05-01"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:linkup/search-deep in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:linkup/search-docs",
+    "source:linkup/pricing",
+    "source:linkup/usd-pricing-changelog"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Linkup Search Deep（depth=deep）是 Linkup 通过 POST /v1/search 提供的多步迭代联网检索与证据综合引擎，面向单轮搜索难以直接解答的多跳事实核验与跨来源交叉求证场景。相比注重低延迟单轮返回的 Standard 模式，Deep 模式会自动规划多轮关联子查询、深入追踪权威原始网页并梳理矛盾陈述，同时兼容原始证据片段、带引用综合回答与 JSON Schema 结构化输出，适用于行业调研与复杂决策智能体。",
+        "en": "Linkup Search Deep (depth=deep) is Linkup's iterative multi-step web retrieval and synthesis mode served on POST /v1/search for multi-hop questions and cross-source verification. Moving beyond the single-pass retrieval of Standard mode, Deep automatically expands follow-up sub-queries, digs into primary web evidence, and reconciles conflicting claims before returning raw ranked passages, citation-backed synthesized answers, or JSON Schema structured payloads. Builders select it for market intelligence agents, compliance verification pipelines, and research assistants where recall breadth outweighs single-round turnaround."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:18d21adebe84bdc8f5100e01d37024c1de5b929abab94b0f0cef472c1fdca144",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:18d21adebe84bdc8f5100e01d37024c1de5b929abab94b0f0cef472c1fdca144",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:linkup/search"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "web-search": true,
+        "structured-output": true,
+        "json-schema": true,
+        "reasoning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Linkup Search Deep"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:linkup/linkup"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-05-01",
+        "dateStatus": "confirmed",
+        "source": "source:linkup/usd-pricing-changelog",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:linkup/search-docs",
+        "source:linkup/pricing",
+        "source:linkup/usd-pricing-changelog"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "search",
+        "text-generation",
+        "reasoning"
+      ]
+    }
+  ]
+}

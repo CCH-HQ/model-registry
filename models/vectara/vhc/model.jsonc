@@ -1,0 +1,62 @@
+{
+  "name": "Vectara Hallucination Corrector (VHC)",
+  "family": "family:vectara/hhem",
+  "publisher": "org:vectara/vectara",
+  "tasks": [
+    "text-generation",
+    "moderation"
+  ],
+  "stage": "ga",
+  "release": {
+    "dateStatus": "pending",
+    "source": "source:vectara/vhc-docs",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "Vectara Hallucination Corrector（简称 VHC，调用标识 vhc）是 Vectara 在幻觉检测基础上推出的自动化事实纠偏模型，通过 /v2/hallucination_correctors 端点接入生成后处理管线。当待审核回答与检索源文档之间存在事实矛盾、无据臆测或数字偏差时，VHC 能精准定位冲突句段并输出最小改动的修正文本及逐条修改说明，为金融、医疗与政企合规问答增加闭环事后纠错防线。",
+    "en": "Vectara Hallucination Corrector (VHC, call ID vhc) extends Vectara's factual-grounding stack from passive detection into automated post-generation repair via the /v2/hallucination_correctors endpoint. Given a candidate LLM answer alongside its retrieved source passages, VHC pinpoints unsupported assertions, numerical errors, or contradictions and rewrites them with minimal edits accompanied by itemized explanations for each change. Regulated enterprises place VHC downstream of both Vectara and third-party generators to enforce a closed-loop safeguard against factual drift before responses reach end users."
+  },
+  "sources": [
+    "source:vectara/vhc-docs",
+    "source:vectara/platform-models",
+    "source:vectara/pricing"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:60879a6754e1d32d830d899ce793e15d5b77f565c195640db4d5318b6159f5cd",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:60879a6754e1d32d830d899ce793e15d5b77f565c195640db4d5318b6159f5cd",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

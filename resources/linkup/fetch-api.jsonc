@@ -1,0 +1,55 @@
+{
+  "name": "Linkup Fetch API",
+  "owner": "org:linkup/linkup",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Linkup Fetch API 通过 POST /v1/fetch 将目标网页提取为干净 Markdown 文本，支持常规抓取与无头浏览器 JavaScript 动态渲染两种执行模式。",
+    "en": "Linkup Fetch API extracts clean Markdown payloads from target URLs via POST /v1/fetch, offering standard fetching and optional headless-browser JavaScript rendering."
+  },
+  "meter": "request",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:linkup/api/v1"
+  ],
+  "sources": [
+    "source:linkup/pricing",
+    "source:linkup/fetch-docs"
+  ],
+  "notes": "Linkup Fetch bills $0.001/call with renderJs=false and $0.005/call with renderJs=true.",
+  "quotes": {
+    "USD": {
+      "source": "source:linkup/pricing",
+      "sources": [
+        "source:linkup/pricing",
+        "source:linkup/fetch-docs"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_request",
+      "charges": {
+        "web_search": {
+          "price": "0.001",
+          "unit": "per_request",
+          "note": "Standard Fetch (renderJs=false) bills $0.001 per call."
+        }
+      },
+      "rules": {
+        "render_js": {
+          "kind": "service_tier",
+          "tier": "render_js",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "0.005"
+          },
+          "unit": "per_request",
+          "source": "source:linkup/pricing",
+          "note": "Headless browser JavaScript rendering (renderJs=true) bills $0.005 per call."
+        }
+      }
+    }
+  }
+}

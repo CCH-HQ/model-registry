@@ -1,0 +1,77 @@
+{
+  "name": "ColBERTv1.9",
+  "family": "family:colbert-ir/colbert",
+  "publisher": "org:colbert-ir/colbert-ir",
+  "tasks": [
+    "embedding",
+    "rerank",
+    "search"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-02-02",
+    "dateStatus": "confirmed",
+    "source": "source:colbert-ir/colbertv1-9",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/colbert-ir/colbertv1.9"
+  },
+  "limits": {
+    "contextWindow": 512
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "features": {
+    "open-weights": true
+  },
+  "description": {
+    "zh-CN": "ColBERTv1.9 是 ColBERT-IR 组织以 MIT 许可公开的过渡版延迟交互多向量检索编码器检查点，沿用与二代主版本同源的 HF_ColBERT 骨干架构和 512 词元序列上限，对应论文研发过程中尚未叠加完整去噪蒸馏与残差压缩配方之前的阶段性权重。该模型清晰保留了一代向二代演进的中间训练状态，主要面向信息检索学者复现消融对照实验、分析延迟交互训练细节与历史基线比对。",
+    "en": "ColBERTv1.9 is an MIT-licensed transitional late-interaction multi-vector checkpoint published by ColBERT-IR on the HF_ColBERT architecture with a 512-token context window. Capturing the intermediate modeling milestone preceding the full ColBERTv2.0 denoised cross-encoder distillation and residual compression recipe, it offers an authentic historical waypoint between first-generation and second-generation ColBERT systems. Rather than replacing ColBERTv2.0 in production search clusters, v1.9 primarily serves information-retrieval researchers running training ablations, architectural comparisons, and reproducible academic evaluations across retrieval datasets."
+  },
+  "sources": [
+    "source:colbert-ir/colbertv1-9",
+    "source:colbert-ir/github-colbert"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:8acf262d49294f0d52c65bf10304da29a5ccae21b80ce9c351acdc87b6f35f43",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:8acf262d49294f0d52c65bf10304da29a5ccae21b80ce9c351acdc87b6f35f43",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

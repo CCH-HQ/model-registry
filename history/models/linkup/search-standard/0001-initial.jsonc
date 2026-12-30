@@ -1,0 +1,143 @@
+{
+  "changeId": "chg:models/linkup/search-standard/0001-initial",
+  "subject": "model:linkup/search-standard",
+  "subjectPath": "models/linkup/search-standard/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-05-01"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:linkup/search-standard in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:linkup/search-docs",
+    "source:linkup/pricing",
+    "source:linkup/usd-pricing-changelog"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Linkup Search Standard（depth=standard，与快速检索路径一致）是 Linkup 面向实时对话、即时事实增强与高并发智能体调用打造的单轮联网搜索与答案综合引擎。通过 POST /v1/search 端点，调用方可灵活切换原始排序证据片段、附带内联引用的自然语言综合回答以及严格符合 JSON Schema 的结构化数据抽取三种输出形态，兼顾稳定响应延迟与高质量网页语境供给，适合互动助手与实时核查流水线。",
+        "en": "Linkup Search Standard (depth=standard, aligned with fast mode) is Linkup's single-pass web search and answer synthesis engine exposed on POST /v1/search for latency-sensitive agent workflows. Callers choose between raw ranked search results for custom LLM prompting, citation-backed synthesized answers, or strict JSON Schema structured responses tailored to application pipelines. Balancing crisp single-round turnaround with grounded live web evidence, it serves conversational copilots, real-time customer-support fact lookup, and high-concurrency retrieval workloads that do not require multi-hop Deep traversal."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:31d1eb53ccfe4767d41a9dc4c07203d1c075d35c59ec1e1097425b7cabcb9564",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:31d1eb53ccfe4767d41a9dc4c07203d1c075d35c59ec1e1097425b7cabcb9564",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:linkup/search"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "web-search": true,
+        "structured-output": true,
+        "json-schema": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Linkup Search Standard"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:linkup/linkup"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-05-01",
+        "dateStatus": "confirmed",
+        "source": "source:linkup/usd-pricing-changelog",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:linkup/search-docs",
+        "source:linkup/pricing",
+        "source:linkup/usd-pricing-changelog"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "search",
+        "text-generation"
+      ]
+    }
+  ]
+}

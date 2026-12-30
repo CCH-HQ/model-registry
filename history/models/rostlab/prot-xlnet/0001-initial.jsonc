@@ -1,0 +1,150 @@
+{
+  "changeId": "chg:models/rostlab/prot-xlnet/0001-initial",
+  "subject": "model:rostlab/prot-xlnet",
+  "subjectPath": "models/rostlab/prot-xlnet/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2022-03-02"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:rostlab/prot-xlnet in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:rostlab/prot-xlnet",
+    "source:rostlab/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/Rostlab/prot_xlnet"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ProtXLNet 是 Rostlab ProtTrans 基准家族中采用广义排列自回归预训练范式的蛋白质语言模型，基于 1,024 维隐藏层的 XLNet 架构并在 UniRef100 蛋白质序列语料上完成自监督训练。区别于采用固定窗口掩码编码的 ProtBert，ProtXLNet 依托跨分段循环记忆机制天然处理超长多肽链上下文，为生物大分子研究者对比不同 Transformer 预训练目标与长序列建模机制提供了经典开放对照检查点。",
+        "en": "ProtXLNet is Rostlab's permutation-based autoregressive protein language model from the ProtTrans collection, trained via self-supervised learning on UniRef100 using a 1,024-hidden XLNet backbone. Unlike fixed-window masked encoders such as ProtBert, ProtXLNet leverages segment-level recurrence to propagate contextual memory seamlessly across very long polypeptide chains without hard window truncation. Computational biology researchers rely on ProtXLNet as an open reference checkpoint for comparing autoregressive permutation modeling against masked language models on protein representation benchmarks."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0b839d44d7739128b53503eeae5532703c48af4299bb1a2d3c4c890935078ed6",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0b839d44d7739128b53503eeae5532703c48af4299bb1a2d3c4c890935078ed6",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:rostlab/prottrans"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "embeddingDimensions": [
+          1024
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ProtXLNet"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:rostlab/rostlab"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:rostlab/prot-xlnet",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:rostlab/prot-xlnet",
+        "source:rostlab/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    }
+  ]
+}

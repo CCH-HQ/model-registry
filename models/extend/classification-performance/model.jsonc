@@ -1,0 +1,67 @@
+{
+  "name": "Extend Classification Performance (Legacy)",
+  "family": "family:extend/classify",
+  "publisher": "org:extend/extend",
+  "tasks": [
+    "classification"
+  ],
+  "stage": "ga",
+  "release": {
+    "dateStatus": "pending",
+    "source": "source:extend/classification-config",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "pdf-input": true,
+    "structured-output": true
+  },
+  "description": {
+    "zh-CN": "Extend Classification Performance（调用标识 classification_performance）是 Extend 早期基于独立文档解析管线的旧版高精度分类处理器，现已由免前置解析的 Classification Standard 接替并标记为弃用兼容项。该引擎在向后兼容周期内仍可供既有存量配置继续调用，但调用链路必须先经过独立页面解析再执行分类判定，官方建议维护中的企业文档流水线与全部新增集成工作流逐步迁移至标准直连分类引擎。",
+    "en": "Extend Classification Performance (call ID classification_performance) is Extend's deprecated legacy parse-dependent high-accuracy classifier, now superseded by the direct-input Classification Standard processor. Retained strictly for backward compatibility with existing pinned enterprise configurations, it requires a separate document-parsing pass before assigning document categories and follows Extend's older two-stage routing pattern. Rather than expanding usage on this deprecated processor, Extend recommends transitioning both legacy pipelines and newly developed document-intake integrations to classification_standard for single-pass categorization and default numerical confidence outputs."
+  },
+  "sources": [
+    "source:extend/classification-config",
+    "source:extend/how-credits-work"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:8ba2d312f251bc831a1f25350185ef2c09909e4245f52ebb2dc5d25ea92fdf59",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:8ba2d312f251bc831a1f25350185ef2c09909e4245f52ebb2dc5d25ea92fdf59",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

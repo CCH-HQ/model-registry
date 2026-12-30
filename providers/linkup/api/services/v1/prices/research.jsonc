@@ -1,0 +1,97 @@
+{
+  "offer": "research",
+  "service": "service:linkup/api/v1",
+  "target": "model:linkup/research",
+  "seller": "org:linkup/linkup",
+  "billingEntity": "org:linkup/linkup",
+  "callIds": [
+    "research"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_request",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:linkup/pricing",
+      "sources": [
+        "source:linkup/pricing",
+        "source:linkup/research-changelog",
+        "source:linkup/research-docs"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_request",
+      "charges": {
+        "web_search": {
+          "price": "0.25",
+          "unit": "per_request",
+          "note": "Linkup Research effort=S (Small) bills $0.25 per completed research run."
+        }
+      },
+      "rules": {
+        "effort_m": {
+          "kind": "service_tier",
+          "tier": "effort_M",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "0.50"
+          },
+          "unit": "per_request",
+          "source": "source:linkup/pricing",
+          "note": "Linkup Research effort=M (Medium) bills $0.50 per run."
+        },
+        "effort_l": {
+          "kind": "service_tier",
+          "tier": "effort_L",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "1.50"
+          },
+          "unit": "per_request",
+          "source": "source:linkup/pricing",
+          "note": "Linkup Research effort=L (Large) bills $1.50 per run."
+        },
+        "effort_xl": {
+          "kind": "service_tier",
+          "tier": "effort_XL",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "2.50"
+          },
+          "unit": "per_request",
+          "source": "source:linkup/pricing",
+          "note": "Linkup Research effort=XL (Extra Large) bills $2.50 per run."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "effort_m",
+            "effort_l",
+            "effort_xl"
+          ],
+          "charges": [
+            "web_search"
+          ],
+          "source": "source:linkup/pricing"
+        }
+      ]
+    }
+  },
+  "notes": "Linkup POST /research bills fixed per-run USD rates by effort tier: S=$0.25, M=$0.50, L=$1.50, XL=$2.50."
+}

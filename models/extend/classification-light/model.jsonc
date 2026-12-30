@@ -1,0 +1,67 @@
+{
+  "name": "Extend Classification Light (Legacy)",
+  "family": "family:extend/classify",
+  "publisher": "org:extend/extend",
+  "tasks": [
+    "classification"
+  ],
+  "stage": "ga",
+  "release": {
+    "dateStatus": "pending",
+    "source": "source:extend/classification-config",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "pdf-input": true,
+    "structured-output": true
+  },
+  "description": {
+    "zh-CN": "Extend Classification Light（调用标识 classification_light）是 Extend 早期依赖独立文档解析阶段的旧版轻量分类处理器，现已被免前置解析的 Classification Instant 正式接替并进入弃用维护状态。该处理器目前仅面向既有锁定版本号的存量工作流维持向后兼容，每次分类前均须先执行完整文档解析，对新接入系统而言已无必要，官方明确建议所有存量与新建任务尽快切换至更简洁的直连分类引擎。",
+    "en": "Extend Classification Light (call ID classification_light) is Extend's deprecated legacy lightweight document classifier that depends on a preceding document-parsing stage, now superseded by direct-input Classification Instant. Kept operational strictly for backward compatibility with older pinned classifier configurations, it requires an explicit Parse step before categorizing incoming PDFs or scanned pages and lacks the streamlined single-pass architecture of newer classifiers. Extend officially advises teams maintaining legacy workflows or building fresh document-routing pipelines to migrate onto classification_instant for simpler orchestration and built-in confidence scoring."
+  },
+  "sources": [
+    "source:extend/classification-config",
+    "source:extend/how-credits-work"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:0e6089c8c6a9c03d46c3dd63591c2a142768b354e2640854f34f5de47239a372",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:0e6089c8c6a9c03d46c3dd63591c2a142768b354e2640854f34f5de47239a372",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

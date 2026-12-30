@@ -1,0 +1,136 @@
+{
+  "changeId": "chg:models/kagi/fastgpt/0001-initial",
+  "subject": "model:kagi/fastgpt",
+  "subjectPath": "models/kagi/fastgpt/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:kagi/fastgpt in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:kagi/fastgpt-docs",
+    "source:kagi/api-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Kagi FastGPT 是 Kagi 推出的实时联网问答模型，通过 POST /fastgpt 接口将即时网页检索与语言生成融为一体，在极短响应时间内输出附带完整引用标题、链接与摘录的综合答案。接口默认启用缓存以加快重复查询响应，原生适配智能体事实核查、实时知识补充与轻量级检索增强工作流；与纯离线对话模型不同，其回答始终锚定 Kagi 索引的实时网页证据。",
+        "en": "Kagi FastGPT is Kagi's real-time grounded question-answering model exposed via POST /fastgpt, pairing live Kagi web retrieval with language synthesis to return rapid responses backed by titled source citations and snippets. Built with request caching for repeated queries and live web search grounding enabled by default, it targets agentic fact verification, rapid knowledge lookups, and lightweight retrieval-augmented pipelines where every claim must stay anchored to inspectable web references rather than static parametric memory."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:744ee41db8871c77d821808899b19b1c73b071b6a5ef40c40328c16612e3cb50",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:744ee41db8871c77d821808899b19b1c73b071b6a5ef40c40328c16612e3cb50",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:kagi/fastgpt"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "web-search": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Kagi FastGPT"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:kagi/kagi"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:kagi/fastgpt-docs",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:kagi/fastgpt-docs",
+        "source:kagi/api-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "search"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "changeId": "chg:models/marqo/marqo-fashion-clip/0001-initial",
+  "subject": "model:marqo/marqo-fashion-clip",
+  "subjectPath": "models/marqo/marqo-fashion-clip/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-08-08"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:marqo/marqo-fashion-clip in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:marqo/marqo-fashion-clip",
+    "source:marqo/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/Marqo/marqo-fashionCLIP",
+        "parameters": {
+          "total": {
+            "raw": "149.62M",
+            "exact": 149620736
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Marqo-FashionCLIP 是 Marqo 于 2024 年 8 月发布的 1.496 亿参数时尚垂直多模态对比向量模型，基于 ViT-B-16 CLIP 骨干结合广义对比学习方法深度微调，并以 Apache-2.0 许可完全开源。相比二亿参数级的姊妹版 FashionSigLIP，其参数体积更为紧凑，且能够无缝接入既有开源视觉对比检索推理管线，适合对延迟和显存预算敏感的服饰类目检索、相似款推荐与零样本时尚属性自动标注。",
+        "en": "Marqo-FashionCLIP is a 149.62M-parameter Apache-2.0 fashion vision-language model released by Marqo in August 2024, fine-tuned atop a ViT-B-16 CLIP backbone using Generalized Contrastive Learning. More compact than its 203.16M FashionSigLIP sibling and drop-in compatible with existing OpenCLIP inference stacks, it encodes fine-grained garment categories, cuts, patterns, and fabric descriptions alongside product photography. Apparel retailers adopt it for compute-sensitive visual search, similar-item discovery, outfit matching, and zero-shot merchandising attribute classification without migrating away from standard CLIP tooling."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:bf4ea5ff6aef7c21345fac107d93e444ea879c258d5e30b90ccba2e2544e2f49",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:bf4ea5ff6aef7c21345fac107d93e444ea879c258d5e30b90ccba2e2544e2f49",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:marqo/marqo-multimodal-embeddings"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "vision": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Marqo-FashionCLIP"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:marqo/marqo"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-08-08",
+        "dateStatus": "confirmed",
+        "source": "source:marqo/marqo-fashion-clip",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:marqo/marqo-fashion-clip",
+        "source:marqo/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "classification"
+      ]
+    }
+  ]
+}

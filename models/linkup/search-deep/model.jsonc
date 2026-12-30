@@ -1,0 +1,74 @@
+{
+  "name": "Linkup Search Deep",
+  "family": "family:linkup/search",
+  "publisher": "org:linkup/linkup",
+  "tasks": [
+    "search",
+    "text-generation",
+    "reasoning"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-05-01",
+    "dateStatus": "confirmed",
+    "source": "source:linkup/usd-pricing-changelog",
+    "sourceKind": "api_changelog"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "web-search": true,
+    "structured-output": true,
+    "json-schema": true,
+    "reasoning": true
+  },
+  "description": {
+    "zh-CN": "Linkup Search Deep（depth=deep）是 Linkup 通过 POST /v1/search 提供的多步迭代联网检索与证据综合引擎，面向单轮搜索难以直接解答的多跳事实核验与跨来源交叉求证场景。相比注重低延迟单轮返回的 Standard 模式，Deep 模式会自动规划多轮关联子查询、深入追踪权威原始网页并梳理矛盾陈述，同时兼容原始证据片段、带引用综合回答与 JSON Schema 结构化输出，适用于行业调研与复杂决策智能体。",
+    "en": "Linkup Search Deep (depth=deep) is Linkup's iterative multi-step web retrieval and synthesis mode served on POST /v1/search for multi-hop questions and cross-source verification. Moving beyond the single-pass retrieval of Standard mode, Deep automatically expands follow-up sub-queries, digs into primary web evidence, and reconciles conflicting claims before returning raw ranked passages, citation-backed synthesized answers, or JSON Schema structured payloads. Builders select it for market intelligence agents, compliance verification pipelines, and research assistants where recall breadth outweighs single-round turnaround."
+  },
+  "sources": [
+    "source:linkup/search-docs",
+    "source:linkup/pricing",
+    "source:linkup/usd-pricing-changelog"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:18d21adebe84bdc8f5100e01d37024c1de5b929abab94b0f0cef472c1fdca144",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:18d21adebe84bdc8f5100e01d37024c1de5b929abab94b0f0cef472c1fdca144",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

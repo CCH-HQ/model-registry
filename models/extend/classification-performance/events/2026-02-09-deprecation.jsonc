@@ -1,0 +1,25 @@
+{
+  "kind": "deprecation",
+  "subject": "model:extend/classification-performance",
+  "scope": {
+    "level": "service",
+    "service": "service:extend/api/v2026",
+    "callId": "classification_performance"
+  },
+  "authority": "vendor_official",
+  "announcedAt": "2026-02-09",
+  "checkedAt": "2026-12-30",
+  "source": "source:extend/classification-config",
+  "locator": "baseProcessor section — Legacy processors note",
+  "rawStatusText": "classification_performance and classification_light are deprecated legacy processors that require parsing before classification. They remain accepted by the API for backward compatibility.",
+  "newStage": "deprecated",
+  "migration": {
+    "recommendedTarget": "model:extend/classification-standard",
+    "callIdReplacement": "classification_standard",
+    "compatible": true,
+    "notes": {
+      "zh-CN": "官方建议迁移至免前置解析且默认返回数值置信度的 classification_standard。",
+      "en": "Migrate to classification_standard, which classifies documents directly without a separate parse step and returns numerical confidence scores by default."
+    }
+  }
+}

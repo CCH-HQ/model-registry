@@ -1,0 +1,55 @@
+{
+  "offer": "parse-auto",
+  "service": "service:extend/api/v2026",
+  "target": "model:extend/parse-auto",
+  "seller": "org:extend/extend",
+  "billingEntity": "org:extend/extend",
+  "callIds": [
+    "parse_auto"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_k_calls",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:extend/how-credits-work",
+      "sources": [
+        "source:extend/how-credits-work",
+        "source:extend/parsing-config"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_k_calls",
+      "charges": {
+        "input": {
+          "price": "2.00",
+          "unit": "per_k_calls",
+          "meter": "1000_pages",
+          "note": "Extend parse_auto (v1.5.0+) dynamically routes each page to Light (0.2 credits/page = $2/1K) or Performance (1 credit/page = $10/1K) and reports per-page charge breakdowns."
+        }
+      },
+      "rules": {
+        "performance_route": {
+          "kind": "service_tier",
+          "tier": "performance_route",
+          "effect": "absolute_replace",
+          "affects": [
+            "input"
+          ],
+          "charges": {
+            "input": "10.00"
+          },
+          "unit": "per_k_calls",
+          "source": "source:extend/how-credits-work",
+          "note": "Pages automatically routed by parse_auto to the Performance tier bill 1 credit/page ($0.01/page = $10/1K pages)."
+        }
+      }
+    }
+  },
+  "notes": "Extend parse_auto (v1.5.0+) dynamically routes each page to Light (0.2 credits/page = $2/1K) or Performance (1 credit/page = $10/1K) and reports per-page charge breakdowns."
+}

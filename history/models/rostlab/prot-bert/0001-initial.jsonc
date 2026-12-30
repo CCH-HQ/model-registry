@@ -1,0 +1,152 @@
+{
+  "changeId": "chg:models/rostlab/prot-bert/0001-initial",
+  "subject": "model:rostlab/prot-bert",
+  "subjectPath": "models/rostlab/prot-bert/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2022-03-02"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:rostlab/prot-bert in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:rostlab/prot-bert",
+    "source:rostlab/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/Rostlab/prot_bert"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ProtBert 是慕尼黑工业大学 Rostlab 在包含 2.16 亿条蛋白质序列的 UniRef100 语料上经掩码语言建模预训练的 30 层 BERT 蛋白质语言模型，拥有 1,024 维隐藏状态并支持长达 40,000 个氨基酸残基的位置编码上限。模型无需耗时的多序列比对即可将每个残基与整条蛋白编码为富含进化和结构先验的稠密特征向量，广泛用于二级结构预测、亚细胞定位以及基因突变效应评估。",
+        "en": "ProtBert is Rostlab's 30-layer masked protein language model pre-trained on 216 million UniRef100 amino-acid sequences with 1,024-dimensional hidden states and position embeddings reaching up to 40,000 residues. Producing rich, alignment-free per-residue and whole-protein representations in seconds without expensive multiple-sequence alignments, it became an early foundational backbone of the ProtTrans suite. Bioinformatics teams and structural biologists deploy ProtBert for secondary-structure prediction, subcellular localization, membrane classification, and downstream fine-tuning on curated biological assay datasets."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:2dd178219365f161c4c26b016f443d3e1d4135255deeb2a2537a91a07fd6df23",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:2dd178219365f161c4c26b016f443d3e1d4135255deeb2a2537a91a07fd6df23",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:rostlab/prottrans"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "embeddingDimensions": [
+          1024
+        ],
+        "contextWindow": 40000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ProtBert (UniRef100)"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:rostlab/rostlab"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:rostlab/prot-bert",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:rostlab/prot-bert",
+        "source:rostlab/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "classification"
+      ]
+    }
+  ]
+}

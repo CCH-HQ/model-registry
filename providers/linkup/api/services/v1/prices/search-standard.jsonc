@@ -1,0 +1,56 @@
+{
+  "offer": "search-standard",
+  "service": "service:linkup/api/v1",
+  "target": "model:linkup/search-standard",
+  "seller": "org:linkup/linkup",
+  "billingEntity": "org:linkup/linkup",
+  "callIds": [
+    "standard",
+    "fast"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_request",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:linkup/pricing",
+      "sources": [
+        "source:linkup/pricing",
+        "source:linkup/usd-pricing-changelog",
+        "source:linkup/search-docs"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_request",
+      "charges": {
+        "web_search": {
+          "price": "0.005",
+          "unit": "per_request",
+          "note": "Standard/fast search with outputType=searchResults bills $0.005 per request ($5/1K)."
+        }
+      },
+      "rules": {
+        "synthesized_output": {
+          "kind": "service_tier",
+          "tier": "sourced_or_structured",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "0.006"
+          },
+          "unit": "per_request",
+          "source": "source:linkup/pricing",
+          "note": "Standard search with outputType=sourcedAnswer or outputType=structured bills $0.006 per request."
+        }
+      }
+    }
+  },
+  "notes": "Linkup POST /v1/search (depth=standard or fast): $0.005/call for searchResults and $0.006/call for sourcedAnswer or structured output in USD."
+}

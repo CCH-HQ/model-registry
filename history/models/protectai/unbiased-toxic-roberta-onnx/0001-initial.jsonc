@@ -1,0 +1,150 @@
+{
+  "changeId": "chg:models/protectai/unbiased-toxic-roberta-onnx/0001-initial",
+  "subject": "model:protectai/unbiased-toxic-roberta-onnx",
+  "subjectPath": "models/protectai/unbiased-toxic-roberta-onnx/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2023-11-13"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:protectai/unbiased-toxic-roberta-onnx in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:protectai/unbiased-toxic-roberta-onnx",
+    "source:protectai/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/protectai/unbiased-toxic-roberta-onnx"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Unbiased Toxic RoBERTa ONNX 是 Protect AI 于 2023 年 11 月以 Apache-2.0 许可面向 LLM Guard 导出优化的多标签毒性内容审核模型，基于 RoBERTa 骨干与 514 词元输入上限并预编译为 ONNX 运行时格式。模型可同步评估仇恨言论、恶意侮辱、威胁与严重不当表达等多类风险维度，同时刻意缓和针对中立群体身份词汇的误判偏差，适合低延迟无显卡网关执行双向输入与输出内容安全筛查。",
+        "en": "Unbiased Toxic RoBERTa ONNX is Protect AI's Apache-2.0 ONNX-optimized deployment of the multi-label unbiased toxicity classifier, published in November 2023 atop a RoBERTa encoder with a 514-token context limit. Scoring toxicity, severe toxicity, obscenity, insults, and threats simultaneously while mitigating false-positive bias against benign identity mentions, it runs smoothly on standard CPU gateways without heavy inference infrastructure. Security and trust teams rely on it inside LLM Guard to screen both incoming user prompts and outgoing assistant generations in real time."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:aad3dc817eea5dfe18a209348fc79219834adbe68b278fc1840a676a9804b6a8",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:aad3dc817eea5dfe18a209348fc79219834adbe68b278fc1840a676a9804b6a8",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:protectai/llm-guard-scanners"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 514
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Unbiased Toxic RoBERTa (ONNX)"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:protectai/protectai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-11-13",
+        "dateStatus": "confirmed",
+        "source": "source:protectai/unbiased-toxic-roberta-onnx",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:protectai/unbiased-toxic-roberta-onnx",
+        "source:protectai/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "moderation",
+        "classification"
+      ]
+    }
+  ]
+}

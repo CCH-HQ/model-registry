@@ -1,0 +1,149 @@
+{
+  "changeId": "chg:models/protectai/distilroberta-bias-onnx/0001-initial",
+  "subject": "model:protectai/distilroberta-bias-onnx",
+  "subjectPath": "models/protectai/distilroberta-bias-onnx/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2023-11-12"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:protectai/distilroberta-bias-onnx in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:protectai/distilroberta-bias-onnx",
+    "source:protectai/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/protectai/distilroberta-bias-onnx"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "DistilRoBERTa Bias Scanner ONNX 是 Protect AI 于 2023 年 11 月面向 LLM Guard 输出侧治理导出的轻量级文本偏见检测分类模型，基于 DistilRoBERTa 序列分类架构、514 词元输入上限并以高速 ONNX 运行时格式封装。模型专用于识别生成文本中可能引发企业合规风险或舆论争议的倾向性偏见表述，支持在无独立显卡的普通容器环境中作为低延迟微服务嵌入自动化内容审核与发布前质量门控。",
+        "en": "DistilRoBERTa Bias Scanner ONNX is Protect AI's compact ONNX-exported text bias classifier released in November 2023 on a DistilRoBERTa sequence-classification architecture with a 514-token input window. Purpose-built for LLM Guard output governance pipelines, it evaluates generated assistant responses and flags potentially biased or one-sided phrasing without requiring dedicated GPU acceleration. Organizations embed it inside lightweight CPU microservices to enforce editorial neutrality standards, monitor automated customer communications, and add auditable compliance gates ahead of publication."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:325d48c53f1d73513d1ca56e4afe25386e30bcde2e11d82eb3a5ef15563c0c6d",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:325d48c53f1d73513d1ca56e4afe25386e30bcde2e11d82eb3a5ef15563c0c6d",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:protectai/llm-guard-scanners"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 514
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "DistilRoBERTa Bias Scanner (ONNX)"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:protectai/protectai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-11-12",
+        "dateStatus": "confirmed",
+        "source": "source:protectai/distilroberta-bias-onnx",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:protectai/distilroberta-bias-onnx",
+        "source:protectai/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "moderation",
+        "classification"
+      ]
+    }
+  ]
+}

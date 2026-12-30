@@ -1,0 +1,139 @@
+{
+  "changeId": "chg:models/extend/parse-performance/0001-initial",
+  "subject": "model:extend/parse-performance",
+  "subjectPath": "models/extend/parse-performance/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T17:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:extend/parse-performance in Round 20 (Wave 9 OCR/Search/Voice/Safety/Science).",
+  "sources": [
+    "source:extend/parsing-config",
+    "source:extend/how-credits-work"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Extend Parse Performance（调用标识 parse_performance）是 Extend 文档解析管线的默认高精度引擎，专门应对包含多级合并单元格、手写批注、复选框、印章与多语种混排的复杂 PDF 及低清扫描件。引擎通过 /parse 端点将原始文档页面还原为严格遵循阅读顺序的结构化 Markdown 与空间坐标区块树，为下游结构化抽取、企业知识检索索引以及金融、医疗与法律合规审查提供高保真文档数字化底座。",
+        "en": "Extend Parse Performance (call ID parse_performance) is Extend's default high-accuracy document parsing engine built for visually challenging PDFs, degraded scans, dense merged tables, checkboxes, handwriting, and multilingual layouts. Served on POST /parse, it converts raw document pages into reading-order Markdown alongside spatially grounded block trees that preserve table topology and section hierarchy. It acts as the primary digitization layer feeding Extend's extraction, splitting, and verification workflows as well as standalone RAG indexing across finance, healthcare, and legal operations."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:6e741b008b5dded65a9c5fe6d76f458a5eac7bc7fff36ac0b985fb157a2237e7",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:6e741b008b5dded65a9c5fe6d76f458a5eac7bc7fff36ac0b985fb157a2237e7",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:extend/parse"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "pdf-input": true,
+        "vision": true,
+        "structured-output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Extend Parse Performance"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:extend/extend"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:extend/parsing-config",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:extend/parsing-config",
+        "source:extend/how-credits-work"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "ocr",
+        "image-understanding"
+      ]
+    }
+  ]
+}

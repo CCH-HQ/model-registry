@@ -1,0 +1,40 @@
+{
+  "name": "Kagi Enrichment API",
+  "owner": "org:kagi/kagi",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Kagi Enrichment API 提供 Teclis 非商业小众网页索引与 TinyGem 精选新闻索引检索，为智能体补充独立博客、社区讨论与高信噪比资讯信号，无结果请求不计费。",
+    "en": "Kagi Enrichment API queries the Teclis small-web index and TinyGem curated news index to surface independent human-authored web discussions and news signals, billing only non-empty responses."
+  },
+  "meter": "1000_searches",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:kagi/api/v0"
+  ],
+  "sources": [
+    "source:kagi/api-pricing",
+    "source:kagi/enrich-api-docs"
+  ],
+  "notes": "Kagi Enrichment API bills $2 per 1,000 searches ($0.002 per non-empty response) across /enrich/web and /enrich/news.",
+  "quotes": {
+    "USD": {
+      "source": "source:kagi/api-pricing",
+      "sources": [
+        "source:kagi/api-pricing",
+        "source:kagi/enrich-api-docs"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_k_calls",
+      "charges": {
+        "web_search": {
+          "price": "2.00",
+          "unit": "per_k_calls",
+          "meter": "1000_searches",
+          "note": "Kagi Enrichment API (/enrich/web and /enrich/news) billed at $2 per 1,000 non-empty searches ($0.002/search)."
+        }
+      }
+    }
+  }
+}
