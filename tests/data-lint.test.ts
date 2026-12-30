@@ -5,6 +5,7 @@ import path from "node:path";
 import {
   computeCoverageReport,
   computeFactFingerprint,
+  computeIconCoverage,
   findVendorsMissingWatchSources,
   formatCoverageReport,
   lintMarkdownLinks,
@@ -71,6 +72,15 @@ function makeBaseFixtures(): Record<string, unknown | string> {
       description: GOOD_DESC,
       homepage: "https://acme.ai",
       verifiedDomains: ["acme.ai", "docs.acme.ai", "api.acme.ai"],
+    },
+    "org/acme/acme/icons/color.jsonc": {
+      variant: "color",
+      source: "https://acme.ai/brand-kit/logo.svg",
+      rightsUrl: "https://acme.ai/brand-guidelines",
+      redistribution: "linkOnly",
+      modification: "prohibited",
+      origin: "official",
+      themes: ["light", "dark"],
     },
     "org/arena/arena/org.jsonc": {
       name: "Open Arena",
@@ -1085,5 +1095,258 @@ describe("Deliverable B: automated real-world data-lint rules", () => {
     expect(missing.coveredProviders).toBe(0);
     expect(missing.missingProviders.map((p) => p.id)).toEqual(["provider:acme/api"]);
     expect(missing.totalWatchSourceUrls).toBe(0);
+  });
+
+  test("Rule 11 (VENDOR_MISSING_ICON): enforces icon coverage on vendor orgs & providers while exempting benchmark-only orgs", () => {
+    // 1. Base fixtures: org:acme/acme has linkOnly icon, provider:acme/api falls back to org:acme/acme,
+    //    org:arena/arena is benchmark_org without icon -> PASS
+    const okFiles = makeBaseFixtures();
+    const okDir = createTempRegistry(okFiles);
+    const okCatalog = loadRegistry(okDir);
+    expect(okCatalog.diagnostics).toEqual([]);
+    expect(validateDataLint(okCatalog).filter((d) => d.ruleId === "VENDOR_MISSING_ICON")).toEqual(
+      [],
+    );
+
+    // 2. Vendor org missing icon triggers VENDOR_MISSING_ICON in both registry lint and registry check
+    const missingVendorFiles = makeBaseFixtures();
+    delete missingVendorFiles["org/acme/acme/icons/color.jsonc"];
+    const missingVendorDir = createTempRegistry(missingVendorFiles);
+    const missingVendorCatalog = loadRegistry(missingVendorDir);
+    const lintDiags = validateDataLint(missingVendorCatalog);
+    const missingIconDiags = lintDiags.filter((d) => d.ruleId === "VENDOR_MISSING_ICON");
+    expect(missingIconDiags.map((d) => d.file).sort()).toEqual([
+      "org/acme/acme/org.jsonc",
+      "providers/acme/api/provider.jsonc",
+    ]);
+    expect(missingIconDiags.every((d) => d.severity === "error")).toBe(true);
+
+    const checkReport = validateCatalog(missingVendorCatalog, { asOf: "2026-06-01" });
+    expect(checkReport.passed).toBe(false);
+    expect(checkReport.diagnostics.some((d) => d.ruleId === "VENDOR_MISSING_ICON")).toBe(true);
+
+    // 3. Company org with NO vendor roles that owns a family IS a vendor org -> must have icon
+    const familyOwnerFiles = makeBaseFixtures();
+    familyOwnerFiles["org/gamma/gamma/org.jsonc"] = {
+      name: "Gamma Corp",
+      roles: ["company"],
+      description: GOOD_DESC,
+      homepage: "https://gamma.example",
+    };
+    familyOwnerFiles["families/gamma/g1/family.jsonc"] = {
+      name: "Gamma 1",
+      publisher: "org:gamma/gamma",
+      description: GOOD_DESC,
+    };
+    const familyOwnerCatalog = loadRegistry(createTempRegistry(familyOwnerFiles));
+    expect(
+      validateDataLint(familyOwnerCatalog)
+        .filter((d) => d.ruleId === "VENDOR_MISSING_ICON")
+        .map((d) => d.file),
+    ).toEqual(["org/gamma/gamma/org.jsonc"]);
+
+    // 4. Provider with NO own icon whose operator (non-vendor company org) lacks an icon fails,
+    //    unless it either adds its own icon OR sets iconFallbackOrg to an org with an icon
+    const orphanProviderFiles = makeBaseFixtures();
+    orphanProviderFiles["org/shell/shell/org.jsonc"] = {
+      name: "Shell Holdings",
+      roles: ["company"],
+      description: GOOD_DESC,
+      homepage: "https://shell.example",
+    };
+    orphanProviderFiles["providers/shell/api/provider.jsonc"] = {
+      name: "Shell API",
+      operator: "org:shell/shell",
+      description: GOOD_DESC,
+      homepage: "https://api.shell.example",
+      supportedCurrencies: ["USD"],
+    };
+    const orphanProviderCatalog = loadRegistry(createTempRegistry(orphanProviderFiles));
+    expect(
+      validateDataLint(orphanProviderCatalog)
+        .filter((d) => d.ruleId === "VENDOR_MISSING_ICON")
+        .map((d) => d.file),
+    ).toEqual(["providers/shell/api/provider.jsonc"]);
+
+    // 4b. Setting iconFallbackOrg to org:acme/acme (which has an icon) satisfies provider requirement
+    (
+      orphanProviderFiles["providers/shell/api/provider.jsonc"] as Record<string, unknown>
+    ).iconFallbackOrg = "org:acme/acme";
+    const fallbackProviderCatalog = loadRegistry(createTempRegistry(orphanProviderFiles));
+    expect(
+      validateDataLint(fallbackProviderCatalog).filter((d) => d.ruleId === "VENDOR_MISSING_ICON"),
+    ).toEqual([]);
+  });
+
+  test("Rule 12 (ICON_SVG_INCOMPLETE_VARIANTS): enforces 3 core variants for redistributable SVGs and respects brand restrictions", () => {
+    const sampleSvg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="#3B82F6"/></svg>\n';
+
+    // 1. Single allowed color SVG without mono & square-bg -> fails ICON_SVG_INCOMPLETE_VARIANTS
+    const incompleteFiles = makeBaseFixtures();
+    incompleteFiles["org/acme/acme/icons/color.svg"] = sampleSvg;
+    incompleteFiles["org/acme/acme/icons/color.jsonc"] = {
+      variant: "color",
+      source: "https://acme.ai/brand-kit/logo.svg",
+      rightsUrl: "https://acme.ai/brand-kit/LICENSE",
+      redistribution: "allowed",
+      modification: "allowed",
+      origin: "official",
+      file: "color.svg",
+      viewBox: "0 0 24 24",
+      themes: ["light", "dark"],
+      license: "MIT",
+    };
+    const incompleteCatalog = loadRegistry(createTempRegistry(incompleteFiles));
+    const incompleteDiags = validateDataLint(incompleteCatalog).filter(
+      (d) => d.ruleId === "ICON_SVG_INCOMPLETE_VARIANTS",
+    );
+    expect(incompleteDiags).toHaveLength(1);
+    expect(incompleteDiags[0]?.severity).toBe("error");
+    expect(incompleteDiags[0]?.file).toBe("org/acme/acme/icons/color.jsonc");
+    expect(incompleteDiags[0]?.message).toContain("mono");
+    expect(incompleteDiags[0]?.message).toContain("square-bg");
+
+    // 2. Complete 3-variant set (color.svg + mono recipe + square-bg recipe) -> PASS
+    const completeFiles = {
+      ...incompleteFiles,
+      "org/acme/acme/icons/mono.jsonc": {
+        variant: "mono",
+        source: "https://acme.ai/brand-kit/logo.svg",
+        rightsUrl: "https://acme.ai/brand-kit/LICENSE",
+        redistribution: "allowed",
+        modification: "allowed",
+        origin: "derived",
+        themes: ["any"],
+        license: "MIT",
+        recipe: {
+          sourceVariant: "color",
+          recipeVersion: "1.0.0",
+          canvas: 24,
+          scale: 0.9,
+          monoColor: "currentColor",
+          paddingRatio: 0.05,
+        },
+      },
+      "org/acme/acme/icons/square-bg.jsonc": {
+        variant: "square-bg",
+        source: "https://acme.ai/brand-kit/logo.svg",
+        rightsUrl: "https://acme.ai/brand-kit/LICENSE",
+        redistribution: "allowed",
+        modification: "allowed",
+        origin: "derived",
+        themes: ["light", "dark"],
+        license: "MIT",
+        recipe: {
+          sourceVariant: "color",
+          recipeVersion: "1.0.0",
+          canvas: 64,
+          scale: 0.68,
+          background: "#0B0F17",
+          cornerRadius: 12,
+          paddingRatio: 0.16,
+        },
+      },
+    };
+    const completeDir = createTempRegistry(completeFiles);
+    const completeCatalog = loadRegistry(completeDir);
+    expect(completeCatalog.diagnostics).toEqual([]);
+    expect(
+      validateDataLint(completeCatalog).filter(
+        (d) => d.ruleId === "ICON_SVG_INCOMPLETE_VARIANTS" || d.ruleId === "VENDOR_MISSING_ICON",
+      ),
+    ).toEqual([]);
+
+    // Verify icon coverage stats and `registry stats` CLI output
+    const coverage = computeIconCoverage(completeCatalog);
+    expect(coverage.totalVendorOrgs).toBe(1);
+    expect(coverage.vendorOrgsWithIcon).toBe(1);
+    expect(coverage.vendorOrgsWithRedistributableSvg).toBe(1);
+    expect(coverage.vendorOrgsWithFull3VariantSvg).toBe(1);
+    expect(coverage.totalProviders).toBe(1);
+    expect(coverage.providersWithIconOrFallback).toBe(1);
+    expect(coverage.providersWithOwnRedistributableSvg).toBe(0);
+
+    const statsText = runCli(["stats", "--root", completeDir]);
+    expect(statsText.exitCode).toBe(0);
+    expect(statsText.stdout).toContain("iconCoverage: vendor orgs 1/1 (100%");
+    expect(statsText.stdout).toContain("1/1 redistributable SVG, 1/1 full 3-variant SVG");
+    expect(statsText.stdout).toContain("providers 1/1 (100%");
+
+    const statsJson = runCli(["stats", "--root", completeDir, "--json"]);
+    expect(statsJson.exitCode).toBe(0);
+    const payload = JSON.parse(statsJson.stdout) as {
+      iconCoverage: {
+        vendorOrgs: {
+          total: number;
+          withIcon: number;
+          coveragePct: string;
+          withRedistributableSvg: number;
+          withFull3VariantSvg: number;
+          missing: string[];
+        };
+        providers: {
+          total: number;
+          withIconOrFallback: number;
+          coveragePct: string;
+          withOwnIcon: number;
+          withOwnRedistributableSvg: number;
+          withFull3VariantSvg: number;
+          missing: string[];
+        };
+      };
+    };
+    expect(payload.iconCoverage.vendorOrgs.withFull3VariantSvg).toBe(1);
+    expect(payload.iconCoverage.vendorOrgs.coveragePct).toBe("100%");
+    expect(payload.iconCoverage.providers.coveragePct).toBe("100%");
+
+    // 3. layoutOnly brand restriction exempts mono when color + square-bg are provided
+    const layoutOnlyFiles = {
+      ...incompleteFiles,
+      "org/acme/acme/icons/color.jsonc": {
+        ...(incompleteFiles["org/acme/acme/icons/color.jsonc"] as Record<string, unknown>),
+        modification: "layoutOnly",
+      },
+      "org/acme/acme/icons/square-bg.jsonc": {
+        variant: "square-bg",
+        source: "https://acme.ai/brand-kit/logo.svg",
+        rightsUrl: "https://acme.ai/brand-kit/LICENSE",
+        redistribution: "allowed",
+        modification: "layoutOnly",
+        origin: "derived",
+        themes: ["light", "dark"],
+        license: "MIT",
+        recipe: {
+          sourceVariant: "color",
+          recipeVersion: "1.0.0",
+          canvas: 64,
+          scale: 0.68,
+          background: "#0B0F17",
+          cornerRadius: 12,
+          paddingRatio: 0.16,
+        },
+      },
+    };
+    const layoutOnlyCatalog = loadRegistry(createTempRegistry(layoutOnlyFiles));
+    expect(
+      validateDataLint(layoutOnlyCatalog).filter(
+        (d) => d.ruleId === "ICON_SVG_INCOMPLETE_VARIANTS",
+      ),
+    ).toEqual([]);
+
+    // 4. prohibited modification exempts derived mono/square-bg when redistribution is allowed
+    const prohibitedFiles = {
+      ...incompleteFiles,
+      "org/acme/acme/icons/color.jsonc": {
+        ...(incompleteFiles["org/acme/acme/icons/color.jsonc"] as Record<string, unknown>),
+        modification: "prohibited",
+      },
+    };
+    const prohibitedCatalog = loadRegistry(createTempRegistry(prohibitedFiles));
+    expect(
+      validateDataLint(prohibitedCatalog).filter(
+        (d) => d.ruleId === "ICON_SVG_INCOMPLETE_VARIANTS",
+      ),
+    ).toEqual([]);
   });
 });

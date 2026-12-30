@@ -43,6 +43,8 @@ const GOOD_EXAMPLE_SCHEMAS: Record<string, SchemaName> = {
   "verify-events-and-results/examples/good-arena-result.jsonc": "result",
   "write-descriptions/examples/good.jsonc": "model",
   "manage-icons/examples/good.jsonc": "icon",
+  "manage-icons/examples/good-svg-color.jsonc": "icon",
+  "manage-icons/examples/good-mono-recipe.jsonc": "icon",
   "manage-icons/examples/good-recipe.jsonc": "icon",
 };
 
@@ -333,6 +335,144 @@ describe("skill scripts execution on good and bad examples", () => {
       ".agents/skills/manage-entities/examples/bad-coverage.jsonc",
     ]);
     expect(badCoverage.exitCode).not.toBe(0);
+
+    // Canonical org/provider paths enforce mandatory icon & 3-variant SVG completeness
+    const tmpRoot = mkdtempSync(join(tmpdir(), "skill-entity-icon-"));
+    try {
+      const orgDir = join(tmpRoot, "org/demo/demo");
+      const orgPath = join(orgDir, "org.jsonc");
+      const iconsDir = join(orgDir, "icons");
+      mkdirSync(orgDir, { recursive: true });
+      const goodOrgJsonc = readFileSync(
+        join(REPO_ROOT, ".agents/skills/manage-entities/examples/good-org.jsonc"),
+        "utf8",
+      );
+      writeFileSync(orgPath, goodOrgJsonc, "utf8");
+
+      const missingIconRes = runSkillScript(script, ["--check", "--kind", "org", orgPath]);
+      expect(missingIconRes.exitCode).not.toBe(0);
+      expect(missingIconRes.output).toContain("VENDOR_MISSING_ICON");
+
+      mkdirSync(iconsDir, { recursive: true });
+      writeFileSync(
+        join(iconsDir, "color.svg"),
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" fill="#3B82F6"/></svg>\n',
+        "utf8",
+      );
+      writeFileSync(
+        join(iconsDir, "color.jsonc"),
+        `${JSON.stringify(
+          {
+            variant: "color",
+            source: "https://example.org/logo.svg",
+            rightsUrl: "https://example.org/LICENSE",
+            redistribution: "allowed",
+            modification: "allowed",
+            origin: "official",
+            file: "color.svg",
+            viewBox: "0 0 24 24",
+            themes: ["light", "dark"],
+            license: "MIT",
+          },
+          null,
+          2,
+        )}\n`,
+        "utf8",
+      );
+
+      const incompleteVariantsRes = runSkillScript(script, ["--check", "--kind", "org", orgPath]);
+      expect(incompleteVariantsRes.exitCode).not.toBe(0);
+      expect(incompleteVariantsRes.output).toContain("ICON_SVG_INCOMPLETE_VARIANTS");
+
+      writeFileSync(
+        join(iconsDir, "mono.jsonc"),
+        `${JSON.stringify(
+          {
+            variant: "mono",
+            source: "https://example.org/logo.svg",
+            rightsUrl: "https://example.org/LICENSE",
+            redistribution: "allowed",
+            modification: "allowed",
+            origin: "derived",
+            themes: ["any"],
+            license: "MIT",
+            recipe: {
+              sourceVariant: "color",
+              recipeVersion: "1.0.0",
+              canvas: 24,
+              scale: 0.9,
+              monoColor: "currentColor",
+              paddingRatio: 0.05,
+            },
+          },
+          null,
+          2,
+        )}\n`,
+        "utf8",
+      );
+      writeFileSync(
+        join(iconsDir, "square-bg.jsonc"),
+        `${JSON.stringify(
+          {
+            variant: "square-bg",
+            source: "https://example.org/logo.svg",
+            rightsUrl: "https://example.org/LICENSE",
+            redistribution: "allowed",
+            modification: "allowed",
+            origin: "derived",
+            themes: ["light", "dark"],
+            license: "MIT",
+            recipe: {
+              sourceVariant: "color",
+              recipeVersion: "1.0.0",
+              canvas: 64,
+              scale: 0.68,
+              background: "#0B0F17",
+              cornerRadius: 12,
+              paddingRatio: 0.16,
+            },
+          },
+          null,
+          2,
+        )}\n`,
+        "utf8",
+      );
+
+      const completeOrgRes = runSkillScript(script, ["--check", "--kind", "org", orgPath]);
+      expect(completeOrgRes.exitCode, completeOrgRes.output).toBe(0);
+
+      const provDir = join(tmpRoot, "providers/orphan/api");
+      const provPath = join(provDir, "provider.jsonc");
+      mkdirSync(provDir, { recursive: true });
+      writeFileSync(
+        provPath,
+        `${JSON.stringify(
+          {
+            name: "Orphan API",
+            operator: "org:orphan/orphan",
+            description: {
+              "zh-CN": "这是一个用于测试图标覆盖校验逻辑的独立商业模型服务提供商示例记录。",
+              en: "This standalone commercial model API provider fixture verifies mandatory icon enforcement.",
+            },
+            homepage: "https://orphan.example.org",
+            supportedCurrencies: ["USD"],
+          },
+          null,
+          2,
+        )}\n`,
+        "utf8",
+      );
+      const missingProvIconRes = runSkillScript(script, [
+        "--check",
+        "--kind",
+        "provider",
+        provPath,
+      ]);
+      expect(missingProvIconRes.exitCode).not.toBe(0);
+      expect(missingProvIconRes.output).toContain("VENDOR_MISSING_ICON");
+    } finally {
+      rmSync(tmpRoot, { recursive: true, force: true });
+    }
     expect(badCoverage.output).toContain("LINT_DUPLICATE_SOURCE_URL");
     expect(badCoverage.output).toContain("LINT_RETIRED_MODEL_ACTIVE_COVERAGE");
 
@@ -576,6 +716,23 @@ describe("skill scripts execution on good and bad examples", () => {
       ".agents/skills/manage-icons/examples/good-recipe.jsonc",
     ]);
     expect(goodRecipe.exitCode, goodRecipe.output).toBe(0);
+
+    const goodSvgColor = runSkillScript(script, [
+      ".agents/skills/manage-icons/examples/good-svg-color.jsonc",
+    ]);
+    expect(goodSvgColor.exitCode, goodSvgColor.output).toBe(0);
+
+    const goodMonoRecipe = runSkillScript(script, [
+      ".agents/skills/manage-icons/examples/good-mono-recipe.jsonc",
+    ]);
+    expect(goodMonoRecipe.exitCode, goodMonoRecipe.output).toBe(0);
+
+    const badIncompleteVariants = runSkillScript(script, [
+      ".agents/skills/manage-icons/examples/bad-incomplete-variants.jsonc",
+      "--check-variants",
+    ]);
+    expect(badIncompleteVariants.exitCode).not.toBe(0);
+    expect(badIncompleteVariants.output).toContain("ICON_SVG_INCOMPLETE_VARIANTS");
 
     const badLinkOnlyFile = runSkillScript(script, [
       ".agents/skills/manage-icons/examples/bad.jsonc",

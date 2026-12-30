@@ -2,6 +2,13 @@
 
 Normative error-code catalog enforced by `tools/icons/rights.ts`, `tools/icons/sanitize.ts`, and `scripts/check-icon.ts`.
 
+## Mandatory Coverage & 3-Variant Completeness Codes (`rules/data-lint.ts`, `scripts/check-icon.ts`)
+
+| Code | Trigger | WHY It Exists | How to Fix |
+| --- | --- | --- | --- |
+| `VENDOR_MISSING_ICON` | Vendor `org` (`roles` in `lab`/`provider`/`cloud`/`reseller`/`aggregator`/`community_author`, or owning any `model`/`family`) has no `icons/<variant>.jsonc`, OR `provider` has no own `icons/<variant>.jsonc` and none of `iconFallbackOrg`/`brandOwner`/`operator` have an icon | Enforces 100% icon coverage across every model vendor and API provider in CI (`registry check` & `registry lint`). | Add `<entity>/icons/color.jsonc` using the 3-tier sourcing workflow (Tier 1 MIT `@lobehub/icons-static-svg` -> Tier 2 CC0 `simple-icons`/open SVG -> Tier 3 verified official `linkOnly` with `rightsUrl`), or set `iconFallbackOrg`/`operator` on a provider. |
+| `ICON_SVG_INCOMPLETE_VARIANTS` | An `org` or `provider` commits at least one `redistribution: "allowed"` icon without covering all required core variants (`color`, `mono`, `square-bg`) | Ensures redistributable SVG icon sets support light, dark, monochrome, and square-badge UI slots consistently. | Provide all 3 core variants (`color.jsonc`, `mono.jsonc`, `square-bg.jsonc`) as committed sanitized `.svg` files or deterministic `recipe` JSONC manifests (respecting explicit `layoutOnly`/`colorOnly` brand limits), then verify via `bun run icons:build && bun run icons:check`. |
+
 ## Brand Rights & Metadata Codes (`tools/icons/rights.ts`, `schemas/entities/icon.ts`)
 
 | Code | Trigger | WHY It Exists | How to Fix |

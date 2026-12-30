@@ -2,13 +2,14 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { Glob } from "bun";
 import Decimal from "decimal.js";
-import type { Tariff } from "../schemas/index.ts";
+import type { Icon, Tariff } from "../schemas/index.ts";
 import { type ResolveInheritanceOptions, resolveInheritance } from "./inheritance.ts";
 import { evaluateLifecycle } from "./lifecycle.ts";
 import { findServiceRecord } from "./loader.ts";
 import {
   encodeJsonPointer,
   getByJsonPointer,
+  type LoadedRecord,
   makeDiagnostic,
   parseFlexibleTimestamp,
   type RegistryCatalog,
@@ -1157,9 +1158,348 @@ export function validateDataLint(
     }
   }
 
+  // --- Rule 11 & Rule 12: Mandatory Vendor/Provider Icons + 3-Variant SVG Completeness ---
+  diagnostics.push(...validateEntityIcons(catalog));
+
   // --- Rule 9 (when rootDir is explicitly passed) ---
   if (options.rootDir) {
     diagnostics.push(...lintMarkdownLinks(options.rootDir));
+  }
+
+  return diagnostics;
+}
+
+/**
+ * Organization roles considered model vendors / API providers that MUST provide an icon.
+ * Benchmark-only or dataset-only organizations without vendor roles or owned models/families are exempt.
+ */
+export const VENDOR_ICON_ROLES = new Set<string>([
+  "lab",
+  "provider",
+  "cloud",
+  "reseller",
+  "aggregator",
+  "community_author",
+]);
+
+/** Core repository icon variants expected when committing redistributable (`allowed`) SVGs. */
+export const CORE_ICON_VARIANTS = ["color", "mono", "square-bg"] as const;
+export type CoreIconVariant = (typeof CORE_ICON_VARIANTS)[number];
+
+export interface IconCoverageEntity {
+  id: string;
+  file: string;
+  name: string;
+}
+
+export interface IconCoverageSummary {
+  totalVendorOrgs: number;
+  vendorOrgsWithIcon: number;
+  vendorOrgsWithRedistributableSvg: number;
+  vendorOrgsWithFull3VariantSvg: number;
+  missingVendorOrgs: IconCoverageEntity[];
+  totalProviders: number;
+  providersWithIconOrFallback: number;
+  providersWithOwnIcon: number;
+  providersWithOwnRedistributableSvg: number;
+  providersWithFull3VariantSvg: number;
+  missingProviders: IconCoverageEntity[];
+}
+
+function buildIconsByParent(catalog: RegistryCatalog): Map<string, LoadedRecord<Icon>[]> {
+  const byParent = new Map<string, LoadedRecord<Icon>[]>();
+  for (const iconRec of catalog.icons.values()) {
+    if (!iconRec.parentId) continue;
+    let list = byParent.get(iconRec.parentId);
+    if (!list) {
+      list = [];
+      byParent.set(iconRec.parentId, list);
+    }
+    list.push(iconRec);
+  }
+  for (const list of byParent.values()) {
+    list.sort((a, b) => a.file.localeCompare(b.file));
+  }
+  return byParent;
+}
+
+function buildVendorOrgIds(catalog: RegistryCatalog): Set<string> {
+  const vendorOrgIds = new Set<string>();
+  const familyPublishers = new Map<string, string>();
+  for (const fam of catalog.families.values()) {
+    familyPublishers.set(fam.id, fam.data.publisher);
+    vendorOrgIds.add(fam.data.publisher);
+  }
+  for (const model of catalog.models.values()) {
+    if (model.data.publisher) {
+      vendorOrgIds.add(model.data.publisher);
+    } else if (model.data.family) {
+      const famPub = familyPublishers.get(model.data.family);
+      if (famPub) vendorOrgIds.add(famPub);
+    }
+  }
+  for (const orgRec of catalog.orgs.values()) {
+    if (orgRec.data.roles.some((role) => VENDOR_ICON_ROLES.has(role))) {
+      vendorOrgIds.add(orgRec.id);
+    }
+  }
+  return vendorOrgIds;
+}
+
+function isRedistributableSvgRecord(rec: LoadedRecord<Icon>): boolean {
+  if (rec.data.redistribution !== "allowed" && rec.data.redistribution !== "originalOnly") {
+    return false;
+  }
+  if (rec.data.file !== undefined || rec.data.recipe !== undefined) {
+    return true;
+  }
+  const siblingSvg = path.join(path.dirname(rec.absPath), `${rec.data.variant}.svg`);
+  return existsSync(siblingSvg);
+}
+
+function iconCoversCoreVariant(rec: LoadedRecord<Icon>): boolean {
+  if (isRedistributableSvgRecord(rec)) {
+    return true;
+  }
+  return rec.data.fallback !== undefined;
+}
+
+function hasFull3VariantSvg(entityIcons: readonly LoadedRecord<Icon>[]): boolean {
+  const covered = new Set<string>();
+  for (const rec of entityIcons) {
+    if (isRedistributableSvgRecord(rec)) {
+      covered.add(rec.data.variant);
+    }
+  }
+  return CORE_ICON_VARIANTS.every((variant) => covered.has(variant));
+}
+
+function resolveProviderFallbackCandidates(provData: {
+  iconFallbackOrg?: string;
+  brandOwner?: string;
+  operator: string;
+}): string[] {
+  const candidates: string[] = [];
+  for (const ref of [provData.iconFallbackOrg, provData.brandOwner, provData.operator]) {
+    if (ref && !candidates.includes(ref)) {
+      candidates.push(ref);
+    }
+  }
+  return candidates;
+}
+
+/**
+ * Compute repository-wide icon coverage metrics for vendor organizations and API providers.
+ * Shares the exact classification logic enforced by `VENDOR_MISSING_ICON` and
+ * `ICON_SVG_INCOMPLETE_VARIANTS`.
+ */
+export function computeIconCoverage(catalog: RegistryCatalog): IconCoverageSummary {
+  const iconsByParent = buildIconsByParent(catalog);
+  const vendorOrgIds = buildVendorOrgIds(catalog);
+
+  let totalVendorOrgs = 0;
+  let vendorOrgsWithIcon = 0;
+  let vendorOrgsWithRedistributableSvg = 0;
+  let vendorOrgsWithFull3VariantSvg = 0;
+  const missingVendorOrgs: IconCoverageEntity[] = [];
+
+  for (const orgRec of catalog.orgs.values()) {
+    if (!vendorOrgIds.has(orgRec.id)) continue;
+    totalVendorOrgs += 1;
+    const entityIcons = iconsByParent.get(orgRec.id) ?? [];
+    if (entityIcons.length > 0) {
+      vendorOrgsWithIcon += 1;
+      if (entityIcons.some((rec) => isRedistributableSvgRecord(rec))) {
+        vendorOrgsWithRedistributableSvg += 1;
+      }
+      if (hasFull3VariantSvg(entityIcons)) {
+        vendorOrgsWithFull3VariantSvg += 1;
+      }
+    } else {
+      missingVendorOrgs.push({ id: orgRec.id, file: orgRec.file, name: orgRec.data.name });
+    }
+  }
+
+  let totalProviders = 0;
+  let providersWithIconOrFallback = 0;
+  let providersWithOwnIcon = 0;
+  let providersWithOwnRedistributableSvg = 0;
+  let providersWithFull3VariantSvg = 0;
+  const missingProviders: IconCoverageEntity[] = [];
+
+  for (const provRec of catalog.providers.values()) {
+    totalProviders += 1;
+    const ownIcons = iconsByParent.get(provRec.id) ?? [];
+    if (ownIcons.length > 0) {
+      providersWithOwnIcon += 1;
+      providersWithIconOrFallback += 1;
+      if (ownIcons.some((rec) => isRedistributableSvgRecord(rec))) {
+        providersWithOwnRedistributableSvg += 1;
+      }
+      if (hasFull3VariantSvg(ownIcons)) {
+        providersWithFull3VariantSvg += 1;
+      }
+      continue;
+    }
+
+    const candidates = resolveProviderFallbackCandidates(provRec.data);
+    const hasFallbackIcon = candidates.some(
+      (orgId) => catalog.orgs.has(orgId) && (iconsByParent.get(orgId)?.length ?? 0) > 0,
+    );
+    if (hasFallbackIcon) {
+      providersWithIconOrFallback += 1;
+    } else {
+      missingProviders.push({ id: provRec.id, file: provRec.file, name: provRec.data.name });
+    }
+  }
+
+  missingVendorOrgs.sort((a, b) => a.id.localeCompare(b.id));
+  missingProviders.sort((a, b) => a.id.localeCompare(b.id));
+
+  return {
+    totalVendorOrgs,
+    vendorOrgsWithIcon,
+    vendorOrgsWithRedistributableSvg,
+    vendorOrgsWithFull3VariantSvg,
+    missingVendorOrgs,
+    totalProviders,
+    providersWithIconOrFallback,
+    providersWithOwnIcon,
+    providersWithOwnRedistributableSvg,
+    providersWithFull3VariantSvg,
+    missingProviders,
+  };
+}
+
+function getRequiredCoreVariantsForAllowedEntity(
+  entityIcons: readonly LoadedRecord<Icon>[],
+  allowedIcons: readonly LoadedRecord<Icon>[],
+): CoreIconVariant[] {
+  const byVariant = new Map<string, LoadedRecord<Icon>>();
+  for (const rec of entityIcons) {
+    byVariant.set(rec.data.variant, rec);
+  }
+  const nonMonoAllowed = allowedIcons.filter((r) => r.data.variant !== "mono");
+  const nonSquareBgAllowed = allowedIcons.filter((r) => r.data.variant !== "square-bg");
+
+  // Respect explicit brand modification restrictions (layoutOnly/prohibited/pending forbid mono
+  // recoloring; colorOnly/prohibited/pending forbid square-bg badge layout wrapping). All other
+  // `allowed` entities must cover all 3 core variants.
+  const monoForbidden =
+    (nonMonoAllowed.length > 0 &&
+      nonMonoAllowed.every(
+        (r) =>
+          r.data.modification === "layoutOnly" ||
+          r.data.modification === "prohibited" ||
+          r.data.modification === "pending",
+      )) ||
+    byVariant.get("mono")?.data.modification === "prohibited" ||
+    byVariant.get("mono")?.data.modification === "pending";
+  const squareBgForbidden =
+    (nonSquareBgAllowed.length > 0 &&
+      nonSquareBgAllowed.every(
+        (r) =>
+          r.data.modification === "colorOnly" ||
+          r.data.modification === "prohibited" ||
+          r.data.modification === "pending",
+      )) ||
+    byVariant.get("square-bg")?.data.modification === "prohibited" ||
+    byVariant.get("square-bg")?.data.modification === "pending";
+
+  const required: CoreIconVariant[] = ["color"];
+  if (!monoForbidden) required.push("mono");
+  if (!squareBgForbidden) required.push("square-bg");
+  return required;
+}
+
+function validateEntityIcons(catalog: RegistryCatalog): RuleDiagnostic[] {
+  const diagnostics: RuleDiagnostic[] = [];
+  const iconsByParent = buildIconsByParent(catalog);
+  const vendorOrgIds = buildVendorOrgIds(catalog);
+
+  // Rule 11a: Every vendor org MUST have at least one icon record
+  for (const orgRec of catalog.orgs.values()) {
+    if (!vendorOrgIds.has(orgRec.id)) continue;
+    const entityIcons = iconsByParent.get(orgRec.id) ?? [];
+    if (entityIcons.length === 0) {
+      const orgDir = path.posix.dirname(orgRec.file);
+      diagnostics.push(
+        makeDiagnostic({
+          ruleId: "VENDOR_MISSING_ICON",
+          severity: "error",
+          file: orgRec.file,
+          raw: orgRec.raw,
+          pointer: "/roles",
+          message: `Vendor org '${orgRec.id}' (${orgRec.data.name}) has no icon record under '${orgDir}/icons/'. Every model vendor or provider organization must provide an icon.`,
+          fix: `Add '${orgDir}/icons/color.jsonc' (recommended: clean sanitized SVG with 'redistribution: "allowed"' covering 'color', 'mono', and 'square-bg' variants, or a verified official 'linkOnly' metadata record with 'rightsUrl' when trademark terms restrict redistribution).`,
+        }),
+      );
+    }
+  }
+
+  // Rule 11b: Every provider MUST have its own icon record OR a valid fallback org with an icon record
+  for (const provRec of catalog.providers.values()) {
+    const ownIcons = iconsByParent.get(provRec.id) ?? [];
+    if (ownIcons.length > 0) continue;
+
+    const candidates = resolveProviderFallbackCandidates(provRec.data);
+    const hasFallbackIcon = candidates.some(
+      (orgId) => catalog.orgs.has(orgId) && (iconsByParent.get(orgId)?.length ?? 0) > 0,
+    );
+    if (!hasFallbackIcon) {
+      const provDir = path.posix.dirname(provRec.file);
+      diagnostics.push(
+        makeDiagnostic({
+          ruleId: "VENDOR_MISSING_ICON",
+          severity: "error",
+          file: provRec.file,
+          raw: provRec.raw,
+          pointer: provRec.data.iconFallbackOrg ? "/iconFallbackOrg" : "/operator",
+          message: `Provider '${provRec.id}' (${provRec.data.name}) has no own icon record under '${provDir}/icons/' and none of its fallback orgs (${candidates.join(", ")}) have an icon record.`,
+          fix: `Add '${provDir}/icons/color.jsonc' (recommended: sanitized SVG covering 'color', 'mono', and 'square-bg') or reference a valid 'iconFallbackOrg' / 'operator' / 'brandOwner' org that provides an icon.`,
+        }),
+      );
+    }
+  }
+
+  // Rule 12: ICON_SVG_INCOMPLETE_VARIANTS — entities committing redistributable (`allowed`) SVGs
+  // MUST cover the 3 core repository variants (`color`, `mono`, `square-bg`).
+  const checkAllowedVariantCompleteness = (entityId: string): void => {
+    const entityIcons = iconsByParent.get(entityId) ?? [];
+    const allowedIcons = entityIcons.filter((r) => r.data.redistribution === "allowed");
+    if (allowedIcons.length === 0) return;
+
+    const requiredVariants = getRequiredCoreVariantsForAllowedEntity(entityIcons, allowedIcons);
+    const coveredVariants = new Set<string>();
+    for (const rec of entityIcons) {
+      if (iconCoversCoreVariant(rec)) {
+        coveredVariants.add(rec.data.variant);
+      }
+    }
+
+    const missingVariants = requiredVariants.filter((v) => !coveredVariants.has(v));
+    if (missingVariants.length === 0) return;
+
+    const anchor = allowedIcons[0]!;
+    const iconsDir = path.posix.dirname(anchor.file);
+    diagnostics.push(
+      makeDiagnostic({
+        ruleId: "ICON_SVG_INCOMPLETE_VARIANTS",
+        severity: "error",
+        file: anchor.file,
+        raw: anchor.raw,
+        pointer: "/variant",
+        message: `Entity '${entityId}' commits redistributable SVG icon(s) ('redistribution: "allowed"') under '${iconsDir}/' but is missing required core variant(s): ${missingVariants.join(", ")}.`,
+        fix: `Add ${missingVariants.map((v) => `'${iconsDir}/${v}.jsonc'`).join(", ")} (committed sanitized '.svg' or deterministic 'recipe' JSONC) and verify with 'bun run icons:build && bun run icons:check'.`,
+      }),
+    );
+  };
+
+  for (const orgRec of catalog.orgs.values()) {
+    checkAllowedVariantCompleteness(orgRec.id);
+  }
+  for (const provRec of catalog.providers.values()) {
+    checkAllowedVariantCompleteness(provRec.id);
   }
 
   return diagnostics;

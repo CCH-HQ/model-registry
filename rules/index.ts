@@ -197,6 +197,21 @@ export function computeImpactClosure(
     }
   }
 
+  // Ensure icon additions/edits/deletions propagate impact to their parent entity and sibling icons
+  // so incremental checks catch VENDOR_MISSING_ICON and ICON_SVG_INCOMPLETE_VARIANTS immediately.
+  for (const id of [...seedIds, ...removedIds]) {
+    const iconsIdx = id.indexOf("#icons/");
+    if (iconsIdx > 0) {
+      const parentId = id.slice(0, iconsIdx);
+      addReverseEdge(extraReverseDeps, id, parentId);
+      for (const iconRec of catalog.icons.values()) {
+        if (iconRec.parentId === parentId && iconRec.id !== id) {
+          addReverseEdge(extraReverseDeps, id, iconRec.id);
+        }
+      }
+    }
+  }
+
   // Ensure history records always create reverse edges from their exact subject (including #prices/<key>)
   for (const histRec of catalog.histories.values()) {
     const subj = histRec.data.subject;

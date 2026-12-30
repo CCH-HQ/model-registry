@@ -11,25 +11,41 @@ Canonical maintainer playbook for `<entity>/icons/<variant>.jsonc` and `<entity>
 
 | Included (收录) | Excluded (不收录) | WHY (原因) |
 | --- | --- | --- |
-| Rights-first metadata manifests (`icons/<variant>.jsonc`) for **every** brand, including `linkOnly` / `pending` records with ZERO `.svg` committed (e.g., `org/openai/openai/icons/color.jsonc`) | Committing any `.svg` file (or declaring `file`) when `redistribution` is `"linkOnly"` or `"pending"` (`RIGHTS_REDISTRIBUTION_FORBIDDEN_FILE`) | Trademark and brand license compliance comes first; metadata records the official rights page without infringing redistribution limits. |
-| Official sanitized static SVGs when `redistribution` is `"allowed"` or `"originalOnly"` | Unsafe SVG constructs (`<script>`, `<foreignObject>`, `<iframe>`, `on*` handlers, `javascript:` URIs, external `http(s)://` refs, `<feImage>`, `<!DOCTYPE>`/`<!ENTITY>`) | Prevents XSS, SSRF, and external tracking leaks when downstream apps inline SVGs. |
+| **Mandatory** brand icon records for every model vendor `org` and API `provider` (`VENDOR_MISSING_ICON`), strongly preferring clean sanitized **SVG** assets covering all **3 core repository variants**: `color`, `mono`, and `square-bg` (`ICON_SVG_INCOMPLETE_VARIANTS`) | Vendor `org` or API `provider` missing an icon record, or committing an incomplete `redistribution: "allowed"` SVG set missing `color`, `mono`, or `square-bg` | Guarantees 100% visual brand coverage across every model vendor and provider while giving downstream light/dark/square-badge surfaces a complete 3-variant asset set. |
+| Rights-first metadata manifests (`icons/<variant>.jsonc`) for **every** brand, including verified `linkOnly` / `pending` records with ZERO `.svg` committed (e.g., `org/openai/openai/icons/color.jsonc`) when trademark terms restrict redistribution | Committing any `.svg` file (or declaring `file`) when `redistribution` is `"linkOnly"` or `"pending"` (`RIGHTS_REDISTRIBUTION_FORBIDDEN_FILE`) | Trademark and brand license compliance comes first; metadata records the official rights page without infringing redistribution limits. |
+| Official or open-licensed sanitized static SVGs (`@lobehub/icons-static-svg` MIT, `simple-icons` CC0-1.0, `thesvg` MIT, `gilbarbara/logos` CC0-1.0, or official open press-kit SVGs) when `redistribution` is `"allowed"` or `"originalOnly"` | Unsafe SVG constructs (`<script>`, `<foreignObject>`, `<iframe>`, `on*` handlers, `javascript:` URIs, external `http(s)://` refs, `<feImage>`, `<!DOCTYPE>`/`<!ENTITY>`) | Prevents XSS, SSRF, and external tracking leaks when downstream apps inline SVGs. |
 | Deterministic derived variants (`origin: "derived"` + `recipe`) ONLY when `redistribution === "allowed"` AND `modification` permits the transformation (`allowed`, `layoutOnly`, or `colorOnly`) | Declaring `recipe` or synthesizing derivatives when `modification` is `"prohibited"` / `"pending"`, or `redistribution === "originalOnly"` (`RIGHTS_RECIPE_FORBIDDEN`) | Respects brand guidelines that permit verbatim redistribution but forbid recoloring or badge framing. |
-| Explicit brand-authorized `fallback` / `provider.iconFallbackOrg` references | Unverified fan-redrawn SVGs, orphan `.svg` files without `<variant>.jsonc`, or invisible low-contrast marks (`LOW_CONTRAST_*`) | Guarantees every shipped icon is legally traceable and visually legible on light and dark themes. |
+| Explicit brand-authorized `fallback` / `provider.iconFallbackOrg` references | Unverified fan-redrawn SVGs, misattributed brand logos (e.g. substituting another company's mark), orphan `.svg` files without `<variant>.jsonc`, or invisible low-contrast marks (`LOW_CONTRAST_*`) | Guarantees every shipped icon is legally traceable, brand-accurate, and visually legible on light and dark themes. |
 
 ---
 
-## Step 1: Primary Source Web Verification (从来源网页核实开始)
+## Step 1: 3-Tier Sourcing Workflow & Rights Verification (三级溯源与版权核验)
 
-1. **Verify official brand guidelines BEFORE downloading any `.svg`**:
-   - Find the official press kit, brand guidelines, or legal trademark terms page (`rightsUrl`) and the exact official asset page/URL (`source`).
-   - Classify **`redistribution`** conservatively:
-     - `allowed`: explicit open license (MIT / Apache-2.0 / CC0 / permissive press-kit redistribution + derivation).
-     - `originalOnly`: permits redistributing the official file verbatim, **forbids** derived variants (`mono` / `square-bg` synthesis).
-     - `linkOnly`: brand terms restrict third-party redistribution (e.g., OpenAI, ByteDance/Volcengine) — commit **ONLY** `<variant>.jsonc` with **NO `file` field and NO `.svg`**!
-     - `pending`: rights terms have not yet been verified — commit **ONLY** `<variant>.jsonc` with **NO `file` and NO `.svg`** until reviewed.
-   - Classify **`modification`**: `allowed` | `colorOnly` | `layoutOnly` | `prohibited` | `pending`.
-2. **Never commit an SVG "temporarily" while checking rights**:
-   - Default to `redistribution: "linkOnly"` (or `"pending"`) with zero SVG on disk. You can upgrade to `allowed` and add the sanitized `.svg` in a later PR once written/published permission is verified.
+Every new model vendor `org` (`roles` containing `lab`, `provider`, `cloud`, `reseller`, `aggregator`, or `community_author`, or owning any `model`/`family`) and every new API `provider` **MUST** provide an icon (`VENDOR_MISSING_ICON`). Follow this strict **3-tier sourcing priority** to maximize clean, redistributable 3-variant SVGs while never infringing trademark terms:
+
+1. **Tier 1 (Preferred) — MIT `@lobehub/icons-static-svg`**:
+   - Check `@lobehub/icons-static-svg` (MIT license; clean AI-ecosystem color & mono SVGs) and verify the mark visually matches the exact vendor/provider brand (beware same-name collisions!).
+   - Set `redistribution: "allowed"`, `modification: "allowed"`, `license: "MIT"`, `source` to the verified upstream SVG URL, and `rightsUrl` to the vendor's official brand/trademark terms or package `LICENSE`.
+   - Cover all **3 core repository variants**: `color` (`color.svg`), `mono` (`mono.svg` or deterministic `mono` recipe), and `square-bg` (deterministic `square-bg` recipe or official badge SVG).
+2. **Tier 2 — CC0 `simple-icons` / Open SVG Libraries / Official Open Press-Kit SVG**:
+   - If not in `@lobehub/icons-static-svg`, check CC0-1.0 `simple-icons` (monochrome marks), MIT `glincker/thesvg`, CC0-1.0 `gilbarbara/logos`, or an official vendor open-licensed press kit / brand kit SVG.
+   - Verify the exact brand match (never substitute a different product with the same name, and never use a platform/OS logo for an independent community author).
+   - Classify `redistribution` (`allowed` vs `originalOnly`) and `modification` (`allowed` | `colorOnly` | `layoutOnly` | `prohibited`) accurately; whenever `redistribution === "allowed"`, cover all **3 core variants** (`color`, `mono`, `square-bg`) to satisfy `ICON_SVG_INCOMPLETE_VARIANTS`.
+3. **Tier 3 (Honest Fallback) — Verified Official `linkOnly` Metadata Record**:
+   - When no open-licensed redistributable SVG is available or official trademark terms restrict third-party redistribution (e.g., OpenAI, ByteDance/Volcengine), commit a verified official `icons/color.jsonc` with `source` pointing to the official SVG/brand-kit page, `rightsUrl` pointing to the official brand/trademark terms, `redistribution: "linkOnly"`, `modification: "prohibited"`, and **ZERO `file` field and ZERO `.svg` on disk**.
+   - **Never omit the icon** on a vendor `org` or `provider`, and **never commit an SVG "temporarily"** while rights are unverified (`redistribution: "pending"` also requires ZERO `file` and ZERO `.svg`).
+
+### 3 Core Repository Variants (`color`, `mono`, `square-bg`)
+
+Whenever an `org` or `provider` commits any icon with `redistribution: "allowed"`, CI enforces **`ICON_SVG_INCOMPLETE_VARIANTS`**:
+
+| Variant | File | How to Provide | Purpose |
+| --- | --- | --- | --- |
+| **`color`** | `icons/color.jsonc` + `icons/color.svg` | Committed sanitized color SVG (full brand mark, explicit `viewBox`, WCAG `>= 3.0` on declared `themes`). | Default brand mark in catalogs, model pickers, and documentation. |
+| **`mono`** | `icons/mono.jsonc` (+ `mono.svg` OR `origin: "derived"` + `recipe`) | Committed sanitized single-tone `currentColor` SVG, OR deterministic `mono` recipe (`monoColor: "currentColor"`) when `modification` permits recoloring (`allowed`/`colorOnly`). | Compact monochrome UI slots, dark/light adaptive sidebars, and inline badges. |
+| **`square-bg`** | `icons/square-bg.jsonc` (+ `square-bg.svg` OR `origin: "derived"` + `recipe`) | Committed square badge SVG, OR deterministic `square-bg` recipe (`canvas: 64`, `background`, `scale`, `cornerRadius`, `paddingRatio`) when `modification` permits layout framing (`allowed`/`layoutOnly`). | Square avatars, app tiles, and consistent light/dark card framing. |
+
+*(Single-axis brand restrictions are respected: if `modification` is explicitly `"layoutOnly"`, `mono` is exempt; if `"colorOnly"`, `square-bg` is exempt; if verbatim-only redistribution with no modification is permitted, use `redistribution: "originalOnly"`.)*
 
 ---
 
@@ -63,27 +79,33 @@ bun run icons:check
 
 | Example File | Scenario | Verdict & Real-Repo Lesson (WHY) |
 | --- | --- | --- |
-| [examples/good.jsonc](examples/good.jsonc) | `linkOnly` rights metadata | **PASS** — modeled on [org/openai/openai/icons/color.jsonc](../../../org/openai/openai/icons/color.jsonc): `redistribution: "linkOnly"`, `modification: "prohibited"`, ZERO `file` and ZERO `.svg`. |
-| [examples/good-recipe.jsonc](examples/good-recipe.jsonc) | Permitted derived recipe | **PASS** — `redistribution: "allowed"`, `modification: "allowed"`, `origin: "derived"`, deterministic `recipe` with `canvas: 64`, `scale: 0.68`, `background: "#0B0F17"`. |
+| [examples/good.jsonc](examples/good.jsonc) | Tier 3 `linkOnly` rights metadata | **PASS** — modeled on [org/openai/openai/icons/color.jsonc](../../../org/openai/openai/icons/color.jsonc): `redistribution: "linkOnly"`, `modification: "prohibited"`, ZERO `file` and ZERO `.svg`. |
+| [examples/good-svg-color.jsonc](examples/good-svg-color.jsonc) + [examples/good-svg-color.svg](examples/good-svg-color.svg) | Tier 1/2 open-licensed `color` SVG | **PASS** — `redistribution: "allowed"`, `modification: "allowed"`, `license: "MIT"`, sanitized static SVG with explicit `viewBox` and WCAG `>= 3.0` contrast on both `#FFFFFF` and `#0B0F17`. |
+| [examples/good-mono-recipe.jsonc](examples/good-mono-recipe.jsonc) | Permitted derived `mono` recipe | **PASS** — `variant: "mono"`, `origin: "derived"`, deterministic `monoColor: "currentColor"` recipe covering the monochrome core variant. |
+| [examples/good-recipe.jsonc](examples/good-recipe.jsonc) | Permitted derived `square-bg` recipe | **PASS** — `redistribution: "allowed"`, `modification: "allowed"`, `origin: "derived"`, deterministic `recipe` with `canvas: 64`, `scale: 0.68`, `background: "#0B0F17"` covering the square badge core variant. |
 | [examples/bad.jsonc](examples/bad.jsonc) | `linkOnly` + committed `file` | **FAIL** — violates `iconSchema` refinement & `RIGHTS_REDISTRIBUTION_FORBIDDEN_FILE_FIELD`. |
 | [examples/bad-recipe-prohibited.jsonc](examples/bad-recipe-prohibited.jsonc) | `modification: "prohibited"` + `recipe` | **FAIL** — caught by `scripts/check-icon.ts` via `evaluateDeclaredVariantRights` (`RIGHTS_RECIPE_FORBIDDEN`). |
+| [examples/bad-incomplete-variants.jsonc](examples/bad-incomplete-variants.jsonc) | `allowed` SVG missing `mono` & `square-bg` | **FAIL** — caught by `scripts/check-icon.ts --check-variants` and CI `registry lint` / `registry check` (`ICON_SVG_INCOMPLETE_VARIANTS`). |
 | [examples/bad-unsafe.svg](examples/bad-unsafe.svg) | Malicious SVG (`<script>`, `<foreignObject>`, `javascript:`, `onclick`) | **FAIL** — caught in dry-run by `scripts/check-icon.ts --svg` via `tools/icons/sanitize.ts` (`FORBIDDEN_ELEMENT`, `FORBIDDEN_URI_SCHEME`, `FORBIDDEN_EVENT_HANDLER`). |
 
 ---
 
-## Step 5: Runnable Icon Rights & SVG Dry-Run Script (`scripts/check-icon.ts`)
+## Step 5: Runnable Icon Rights, Variant Completeness & SVG Dry-Run Script (`scripts/check-icon.ts`)
 
-Validate any icon manifest AND dry-run SVG sanitization + WCAG contrast checks without writing files:
+Validate any icon manifest, verify 3-variant completeness (`color`, `mono`, `square-bg`), AND dry-run SVG sanitization + WCAG contrast checks without writing files:
 
 ```bash
-# Validate icon metadata and rights boundaries (and sibling .svg if present)
+# Validate icon metadata, rights boundaries, sibling .svg, and (in canonical org/provider icons/) 3-variant completeness
 bun run .agents/skills/manage-icons/scripts/check-icon.ts <entity/icons/variant.jsonc>
+
+# Explicitly enforce 3-variant completeness on standalone or staging directories
+bun run .agents/skills/manage-icons/scripts/check-icon.ts <icon.jsonc> --check-variants
 
 # Dry-run SVG security & visibility sanitization against a candidate SVG file
 bun run .agents/skills/manage-icons/scripts/check-icon.ts <icon.jsonc> --svg <candidate.svg>
 ```
 
-What it verifies: strict JSONC (with recipe floats allowed) + `iconSchema`, `evaluateDeclaredVariantRights` + `evaluateSynthesisRights` (`RIGHTS_*`), dry-run `inspectAndSanitizeSvg` (XML allowlist, forbidden elements/handlers/URIs, viewBox, SHA-256 digest), and `evaluateVisibility` (`>= 3.0` graphical contrast on light `#FFFFFF` and dark `#0B0F17`).
+What it verifies: strict JSONC (with recipe floats allowed) + `iconSchema`, `evaluateDeclaredVariantRights` + `evaluateSynthesisRights` (`RIGHTS_*`), 3-variant completeness for `redistribution: "allowed"` icons (`ICON_SVG_INCOMPLETE_VARIANTS`), dry-run `inspectAndSanitizeSvg` (XML allowlist, forbidden elements/handlers/URIs, viewBox, SHA-256 digest), and `evaluateVisibility` (`>= 3.0` graphical contrast on light `#FFFFFF` and dark `#0B0F17`).
 
 ---
 
@@ -94,12 +116,16 @@ bun run .agents/skills/manage-icons/scripts/check-icon.ts <changed-icon.jsonc>
 bun run icons:build
 bun run icons:check
 bun run registry check --changed
+bun run registry lint
+bun run registry stats
 bun run check
 bun run lint
 ```
 
 Manual diff self-audit:
-- [ ] `rightsUrl` points directly to the official brand guideline or license page (not a generic homepage).
+- [ ] Every new vendor `org` and API `provider` has an icon record (or valid fallback org with icon — `VENDOR_MISSING_ICON` passes).
+- [ ] Every `redistribution: "allowed"` `org`/`provider` icon set covers all 3 core variants (`color`, `mono`, `square-bg` — `ICON_SVG_INCOMPLETE_VARIANTS` passes).
+- [ ] `rightsUrl` points directly to the official brand guideline or open license page (not a generic homepage), and the SVG visually matches the exact brand.
 - [ ] Zero `.svg` files exist for any `linkOnly` or `pending` manifest.
 - [ ] `modification` mode (`layoutOnly` vs `colorOnly` vs `prohibited`) is strictly respected by any `recipe`.
 - [ ] Every committed `.svg` passes `icons:check` with zero security or low-contrast violations.

@@ -34,7 +34,7 @@
 | **定价与计费资源** | 独立核算的官方原生币种价目表（`CNY`、`USD`、`EUR` 等）、独立计量计费资源（联网搜索、代码容器、文件/向量存储、微调等）、整单换档（`whole_request`）与分段累进（`graduated`）阶梯价、法定节假日峰谷分时规则与显式折扣组合规则。 | 经汇率换算得出的价格；为未定价、候补名单或需商务询价的模型编造 `"0"` / `$0` 假价格；抄录其他卖家或渠道报价。 | 静默汇率换算与虚假 `"0"` 价格会直接破坏下游计费核算，掩盖真实的商业计价规则。 |
 | **模型描述** | 基于结构化事实原创撰写、按 `descriptionBasis` 数值指纹追踪的简体中文（`zh-CN`）与英文（`en`）双语描述。 | 原文抄袭厂商营销文案；写入当前价格、折扣、评测分数/排名、实时可用性/开放状态，或会随时间失效的最高级宣传词（`最新`、`最先进`、`最强`、`SOTA`、`latest`、`state-of-the-art`）。 | 保障文案符合 CC0-1.0 版权洁净要求、长期有效，且永不与结构化字段冲突。 |
 | **评测与生命周期** | 严格三层隔离的评测成绩（`self_reported`、`third_party_independent`、`benchmark_maintainer`）、带观测日期的排行榜快照，以及作用域明确的官方生命周期事件。 | 将不同思考预算或脚手架混算为一个均分；把竞技场偏好分标成静态数据集成绩；仅凭新模型发布、`legacy` 标识、页面 404 或聚合站状态推断退役。 | 维护评测方法论的可比性，杜绝误报停服与下线。 |
-| **图标、词表与构建产物** | 经品牌权属核验的 SVG 图标资产、开放词表（`vocab/`）与永久双时态变更日志（`history/`）。 | 未获授权的第三方 `.svg` 文件（`linkOnly` / `pending`）；下游 CPT 导出器、前端 UI 应用、网页爬虫代码，或提交进 git 的 `dist/` / `generated/` 构建产物。 | 守住商标版权合规底线，保持仓库历史清晰、低冲突。 |
+| **图标、词表与构建产物** | 为每个模型厂商 `org` 与 API `provider` 强制提供图标记录（CI 强制检查 `VENDOR_MISSING_ICON`），强烈建议提供安全净化的 **SVG** 格式并覆盖本仓库 3 个核心变体（`color`、`mono`、`square-bg`）；同时收录开放词表（`vocab/`）与永久双时态变更日志（`history/`）。 | 缺少图标的模型厂商或提供商；`redistribution: "allowed"` 但缺少核心变体的不完整 SVG 集（`ICON_SVG_INCOMPLETE_VARIANTS`）；未获授权的第三方 `.svg` 文件（`linkOnly` / `pending`）；下游 CPT 导出器、前端 UI 应用、网页爬虫代码，或提交进 git 的 `dist/` / `generated/` 构建产物。 | 确保所有模型厂商与提供商均具备完整视觉品牌覆盖，同时严守商标版权合规底线并保持仓库历史清晰。 |
 
 ---
 
@@ -118,7 +118,7 @@ bun run build:json
 | `bun run registry check --changed --base origin/main` | 对变更文件及其反向依赖执行增量 L1/L2/L3 校验（支持 `--as-of` 与 `--known-at`）。 |
 | `bun run registry history replay <entityRef>` | 从 `history/` 重放指定实体在 `(--as-of, --known-at)` 时刻的双时态状态。 |
 | `bun run registry coverage` | 打印各厂商模型、定价（`covered`/`unpriced`/`inquiry_only`/`pending`）、发布日期精度、绑定核验与图标覆盖率报告。 |
-| `bun run registry stats` | 打印目录实体总数与 `watchSources` 覆盖统计（`X/Y vendor orgs, A/B providers, Z total URLs`）。 |
+| `bun run registry stats` | 打印目录实体总数、`watchSources` 覆盖统计以及**图标覆盖率（Icon Coverage）**统计（厂商组织含图标 / 可再分发 SVG / 完整 3 变体 SVG 占比，以及提供商含图标或回退 / 自有可再分发 SVG 占比）。 |
 | `bun run compat:cchp` | 运行独立的 CCHP CPT 兼容审计（记录下游差异，不阻断合规的新增公开词表项）。 |
 | `bun test` | 运行全部单元测试（`schemas`、`rules`、`icons`、`compat-cchp`）及 T01–T28 验收测试套件。 |
 | `actionlint` *（可选）* | GitHub Actions 工作流静态检查工具——凡修改 `.github/workflows/*.yml` 时务必运行。 |
@@ -146,6 +146,10 @@ bun run build:json
    ```
 3. 补全一手来源（`sources/<ns>/<key>.jsonc`）及中英双语字段：
    - 严格区分研发/维护主体（`org`）、API 平台品牌（`provider`）与实际运营主体（`operator`）。
+   - **为每个新增模型厂商 `org` 与 API `provider` 提供图标（CI 强制检查 `VENDOR_MISSING_ICON`）**：
+     - 每个模型厂商 `org`（`roles` 含 `lab`、`provider`、`cloud`、`reseller`、`aggregator` 或 `community_author`，或名下拥有至少 1 个 `model`/`family`）**必须**在 `org/<ns>/<id>/icons/<variant>.jsonc` 提供图标；每个 `provider` **必须**提供自有 `providers/<ns>/<id>/icons/<variant>.jsonc`，或将 `iconFallbackOrg` / `brandOwner` / `operator` 指向已有图标的 `org`。
+     - **强烈建议**：提供安全净化的 **SVG** 格式（经核实授权可设为 `redistribution: "allowed"`，如官方开放品牌包 SVG、MIT 协议 `@lobehub/icons-static-svg` 或 CC0 协议 `simple-icons`），并覆盖本仓库 **3 个核心变体**：**`color.svg`**、**`mono.svg`** 与 **`square-bg.svg`**（可直接提交净化后的 `.svg`，或提交经 `bun run icons:build && bun run icons:check` 验证的确定性 `recipe` JSONC；提交了 `redistribution: "allowed"` 但缺少核心变体将触发 CI 硬错误 `ICON_SVG_INCOMPLETE_VARIANTS`）。
+     - 若官方商标条款禁止第三方再分发，请提交经核验的官方 SVG / 品牌指南 `linkOnly` 图标元数据（含 `rightsUrl`），切勿省略图标，也绝不提交未授权的专有 `.svg`。
    - **为每个模型厂商 `org` 与每个 API `provider` 填写 `watchSources[]`**：至少录入 1 条可访问的 `https://` 更新监控地址，供外部工具监测模型发布、规格变更、调价或弃用（本仓库仅维护结构化目录，不内置爬虫逻辑）。
      - `kind`：`models_api` | `pricing_page` | `models_docs` | `changelog` | `news_blog` | `rss_atom` | `llms_txt` | `sdk_config` | `model_hub` | `cloud_catalog` | `deprecations` | `other`
      - `format`：`json` | `markdown` | `html` | `rss` | `atom` | `xml` | `yaml` | `text` | `unknown`
@@ -257,15 +261,22 @@ bun run build:json
 4. **严格禁写内容**：禁止出现任何实时价格（`$`/`¥`/`元`/`CNY`/`USD`）、折扣、评测分数或排名、当前可用性/灰度开放状态，以及营销套话与时效性最高级（`最新`、`最先进`、`最强`、`SOTA`、`latest`、`most advanced`、`state-of-the-art`、`best-in-class`）。有官方依据的产品档位词（`旗舰`/`flagship`、`主力`/`workhorse`、`快速`/`fast`、`轻量`/`lightweight`）允许使用。
 5. 维护 `descriptionBasis`（引用字段路径、修订号与数值指纹）。当 `bun run registry impact` 报告 `descriptionBasis` 漂移时，必须同时复核并更新**中英双语**后再刷新指纹。
 
-### 场景 6：品牌权利核验的 SVG 图标与多变体生成
+### 场景 6：厂商/提供商强制图标要求、SVG 资产与 3 核心变体
 
 参考 [`.agents/skills/manage-icons/SKILL.md`](.agents/skills/manage-icons/SKILL.md) 与 [TRADEMARKS.md](TRADEMARKS.md)：
 
-1. 先核查官方品牌指南（`source` 与 `rightsUrl`），在 `<entity>/icons/<variant>.jsonc` 中准确声明 `redistribution`（`allowed` | `originalOnly` | `linkOnly` | `pending`）和 `modification`（`allowed` | `colorOnly` | `layoutOnly` | `prohibited` | `pending`）。
-2. 当 `redistribution` 为 `linkOnly` 或 `pending` 时，**绝对禁止提交任何 `.svg` 文件**。
-3. 当 `modification` 为 `prohibited` 或 `pending` 时，**绝对禁止变色、重绘或添加合成配方**。
+1. **强制要求（CI 硬校验 `VENDOR_MISSING_ICON`）**：
+   - 每个新增模型厂商 `org`（角色含 `lab`、`provider`、`cloud`、`reseller`、`aggregator`、`community_author`，或名下拥有至少 1 个 `model`/`family`）**必须**在 `org/<ns>/<id>/icons/<variant>.jsonc` 提供至少一条图标记录（纯评测基准/数据集组织且无厂商角色或模型者豁免）。
+   - 每个新增 API `provider` **必须**提供自有 `providers/<ns>/<id>/icons/<variant>.jsonc`，或将 `iconFallbackOrg` / `brandOwner` / `operator` 指向已有图标记录的合法 `org`。
+2. **建议格式与 3 个核心变体（`ICON_SVG_INCOMPLETE_VARIANTS`）**：
+   - 强烈建议提供安全净化的 **SVG** 格式（经核实授权可设 `redistribution: "allowed"`，如 MIT 协议 `@lobehub/icons-static-svg`、CC0 协议 `simple-icons` 或官方开放 Press Kit / Brand Kit SVG），并覆盖本仓库 **3 个核心变体**：**`color.svg`**、**`mono.svg`** 与 **`square-bg.svg`**（提交净化 `.svg` 或确定性 `recipe` JSONC 均可）。
+   - 凡 `org` 或 `provider` 提交了 `redistribution: "allowed"` 的可再分发 SVG，CI 将以 `ICON_SVG_INCOMPLETE_VARIANTS` 强制检查 3 个核心变体完整性（若显式声明 `layoutOnly` / `colorOnly` 单轴修改限制，则按品牌授权边界豁免受限变体）。
+3. **严格的版权与商标边界**：
+   - 先核查官方品牌指南（`source` 与 `rightsUrl`），在 `<entity>/icons/<variant>.jsonc` 中准确声明 `redistribution`（`allowed` | `originalOnly` | `linkOnly` | `pending`）和 `modification`（`allowed` | `colorOnly` | `layoutOnly` | `prohibited` | `pending`）。
+   - 当商标条款禁止第三方再分发时，请提交经核验的官方 SVG / 品牌指南 `linkOnly` 元数据（填写 `rightsUrl`）——**绝不可省略图标**，同时在 `redistribution` 为 `linkOnly` 或 `pending` 时**绝对禁止提交任何 `.svg` 文件**。
+   - 当 `modification` 为 `prohibited` 或 `pending` 时，**绝对禁止变色、重绘或添加合成配方**。
 4. 任意变体文件名（`mono.jsonc`、`color.jsonc`、`square-bg.jsonc`、`dark.jsonc`、`wordmark.jsonc` 等）均会被自动发现。手动提交的官方原图 `.svg` 优先级永远高于合成配方，不会被覆盖。
-5. 运行 `bun run icons:build && bun run icons:check`，验证双次临时目录构建确定性、严格 XML 白名单净化、`mr-<8hex>-` 资产前缀 ID 重写、品牌授权校验、无环回退链以及亮色（`#FFFFFF`）/ 暗色（`#0B0F17`）可见性。
+5. 运行 `bun run icons:build && bun run icons:check`（以及 `bun run registry lint && bun run registry stats`），验证双次临时目录构建确定性、严格 XML 白名单净化、`mr-<8hex>-` 资产前缀 ID 重写、品牌授权校验、无环回退链、亮色（`#FFFFFF`）/ 暗色（`#0B0F17`）可见性与图标覆盖率。
 
 ---
 
@@ -282,7 +293,7 @@ bun run build:json
 | 折扣叠加规则未在官方文档中明确说明 | 在 `combinations` 中声明 `kind: "unconfirmed"` 并注明原因。严禁私自按可叠加连乘或套用其他厂商规则。 |
 | 两个一手来源相互冲突（如旧价目与未标明日期的新观测） | 将冲突范围精确收窄、同时保留双方来源并标注待裁定状态，提 Issue 或 PR 由维护者仲裁。 |
 | 停服日期未标明时区或口径模糊 | 原样保留 `rawDateText`，将时区/边界标为待定（`retirementKind: "pending"` 或 `"tentative"`）。严禁伪造 `T00:00:00Z`。 |
-| 品牌 Logo 再分发或修改权限不明确 | 仅提交 `<variant>.jsonc`，设 `redistribution: "pending"`、`modification: "pending"`，**不提交**任何 `.svg` 文件。 |
+| 品牌 Logo 再分发受商标条款限制或修改权限不明确 | 切勿省略厂商 `org` 或 `provider` 的图标记录。请提交包含已核实 `rightsUrl` 的 `<variant>.jsonc`，按条款设为 `redistribution: "linkOnly"`（禁止再分发）或 `"pending"`（待核实），且**绝不提交**任何 `.svg` 文件。 |
 | 需求变更超出你的受保护路径权限范围 | 禁止直写；请附上完整一手来源与 `bun run registry impact` 输出提交 Pull Request，交由维护者审核。 |
 
 ---
@@ -297,7 +308,7 @@ bun run build:json
 - [ ] **定价诚实合规**：仅使用官方原生币种、零汇率换算，未对未定价预览模型或商务询价模型编造 `"0"` 价格。
 - [ ] **JSONC 规范无误**：UTF-8、2 空格缩进、末尾换行、无尾逗号、无重复键、金额与倍率采用十进制字符串、保留原有注释且最小化 diff。
 - [ ] **双语描述合格**：`zh-CN` 与 `en` 均为 CC0-1.0 原创文案，覆盖 7 项核对清单，零价格/分数/可用性/营销最高级，且 `descriptionBasis` 已同步。
-- [ ] **SVG 权利与安全合规** *（若涉及图标）*：`redistribution` 与 `modification` 已核实，未提交未授权 `.svg`，已通过 `bun run icons:build && bun run icons:check`。
+- [ ] **厂商/提供商强制图标与 SVG 合规**：新增的模型厂商 `org` 或 API `provider` 均已提供图标记录（或指向已有图标的合法回退组织，通过 `VENDOR_MISSING_ICON`）；提交的可再分发 SVG（`redistribution: "allowed"`）已覆盖 `color`、`mono`、`square-bg` 3 个核心变体（通过 `ICON_SVG_INCOMPLETE_VARIANTS`）；`redistribution` 与 `modification` 已核实，未提交未授权 `.svg`，且已通过 `bun run icons:build && bun run icons:check`。
 - [ ] **未误提交生成产物**：未手改 `editor/*.schema.json` 或 `docs/fields/*.md`，`dist/` 与 `generated/` 未被跟踪。
 - [ ] **本地检查全绿**：
   - 已复核 `bun run registry impact --base origin/main`

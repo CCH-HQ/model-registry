@@ -1,6 +1,7 @@
 #!/usr/bin/env bun
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { CORE_ICON_VARIANTS } from "../../../../rules/data-lint.ts";
 import { collectJsoncDiagnostics, type Icon, parseEntityJsonc } from "../../../../schemas/index.ts";
 import {
   evaluateDeclaredVariantRights,
@@ -32,10 +33,81 @@ function toIconMetadata(icon: Icon): IconMetadata {
   };
 }
 
+function checkCanonicalVariantCompleteness(
+  iconsDir: string,
+  targetIcon: Icon,
+  errors: string[],
+): void {
+  const byVariant = new Map<string, Icon>();
+  for (const variant of CORE_ICON_VARIANTS) {
+    const candidatePath = path.join(iconsDir, `${variant}.jsonc`);
+    if (!existsSync(candidatePath)) continue;
+    try {
+      const parsed = parseEntityJsonc("icon", readFileSync(candidatePath, "utf8"), {
+        file: candidatePath,
+        allowFiniteFloats: true,
+      });
+      byVariant.set(parsed.variant, parsed);
+    } catch {
+      // Malformed sibling manifests are checked individually.
+    }
+  }
+  byVariant.set(targetIcon.variant, targetIcon);
+
+  const allIcons = [...byVariant.values()];
+  const allowedIcons = allIcons.filter((item) => item.redistribution === "allowed");
+  if (allowedIcons.length === 0) return;
+
+  const hasCoveringAsset = (variant: string): boolean => {
+    const item = byVariant.get(variant);
+    if (!item) return false;
+    if (item.file !== undefined || item.recipe !== undefined || item.fallback) {
+      return true;
+    }
+    return existsSync(path.join(iconsDir, `${variant}.svg`));
+  };
+
+  const nonMonoAllowed = allowedIcons.filter((item) => item.variant !== "mono");
+  const nonSquareAllowed = allowedIcons.filter((item) => item.variant !== "square-bg");
+  const monoDisallowed =
+    (nonMonoAllowed.length > 0 &&
+      nonMonoAllowed.every(
+        (item) =>
+          item.modification === "layoutOnly" ||
+          item.modification === "prohibited" ||
+          item.modification === "pending",
+      )) ||
+    byVariant.get("mono")?.modification === "prohibited" ||
+    byVariant.get("mono")?.modification === "pending";
+  const squareDisallowed =
+    (nonSquareAllowed.length > 0 &&
+      nonSquareAllowed.every(
+        (item) =>
+          item.modification === "colorOnly" ||
+          item.modification === "prohibited" ||
+          item.modification === "pending",
+      )) ||
+    byVariant.get("square-bg")?.modification === "prohibited" ||
+    byVariant.get("square-bg")?.modification === "pending";
+
+  const missing: string[] = [];
+  for (const variant of CORE_ICON_VARIANTS) {
+    if (variant === "mono" && monoDisallowed) continue;
+    if (variant === "square-bg" && squareDisallowed) continue;
+    if (!hasCoveringAsset(variant)) missing.push(variant);
+  }
+  if (missing.length > 0) {
+    errors.push(
+      `[ICON_SVG_INCOMPLETE_VARIANTS] Redistributable SVG set ('redistribution: "allowed"') is missing core variant(s): ${missing.join(", ")}. Cover all 3 core variants ('color', 'mono', 'square-bg') via committed sanitized .svg files or deterministic recipe JSONC manifests.`,
+    );
+  }
+}
+
 function main(): number {
   const args = process.argv.slice(2);
   let jsoncPathArg: string | undefined;
   let explicitSvgPath: string | undefined;
+  let checkVariants = false;
 
   for (let i = 0; i < args.length; i++) {
     const arg = args[i]!;
@@ -45,9 +117,11 @@ function main(): number {
         console.error("Missing path after --svg.");
         return 1;
       }
+    } else if (arg === "--check-variants") {
+      checkVariants = true;
     } else if (arg === "--help" || arg === "-h") {
       console.log(
-        "Usage: bun run .agents/skills/manage-icons/scripts/check-icon.ts <icon.jsonc> [--svg <file.svg>]",
+        "Usage: bun run .agents/skills/manage-icons/scripts/check-icon.ts <icon.jsonc> [--svg <file.svg>] [--check-variants]",
       );
       return 0;
     } else if (!arg.startsWith("-") && !jsoncPathArg) {
@@ -147,6 +221,14 @@ function main(): number {
         );
       }
     }
+  }
+
+  const isCanonicalVendorIconsDir =
+    /(?:^|\/)(?:org|providers)\/[^/]+\/[^/]+\/icons\/[^/]+\.jsonc$/.test(
+      absJsoncPath.split(path.sep).join("/"),
+    );
+  if (checkVariants || isCanonicalVendorIconsDir) {
+    checkCanonicalVariantCompleteness(dir, icon, errors);
   }
 
   console.log(`Icon Audit: ${displayPath}`);

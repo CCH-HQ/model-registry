@@ -34,7 +34,7 @@ This repository strictly separates tooling code, self-authored factual metadata/
 | **Pricing & Resources** | Independent native-currency tariffs (`CNY`, `USD`, `EUR`, etc.), standalone billable resources (web search, containers, file/vector storage, fine-tuning), `whole_request` vs. `graduated` volume bands, holiday-aware peak/off-peak schedules, and explicit combination rules. | FX-converted prices; fabricated `"0"` / `$0` dummy prices for unpriced, waitlist, or inquiry-only models; copied competitor or reseller pricing. | Silent FX conversions and fake `"0"` tariffs break downstream cost calculators and misrepresent commercial terms. |
 | **Descriptions** | Original, fact-backed bilingual descriptions in both `zh-CN` and `en` tracked by `descriptionBasis` value fingerprints. | Verbatim copied marketing prose; current prices, discounts, benchmark scores/rankings, live availability/rollout claims, or time-decaying superlatives (`最新`, `最先进`, `最强`, `SOTA`, `latest`, `state-of-the-art`). | Keeps descriptions CC0-clean, evergreen, and strictly consistent with structured specs. |
 | **Benchmarks & Lifecycle** | 3-tier separated evaluations (`self_reported`, `third_party_independent`, `benchmark_maintainer`), dated leaderboard snapshots, and explicit scoped lifecycle events. | Blended averages across disparate thinking budgets or scaffolds; arena ratings mislabeled as static dataset scores; inferred retirements from successor releases, `"legacy"` labels, HTTP 404s, or aggregator flags. | Protects benchmark comparability and prevents false outage or shutdown records. |
-| **Icons, Vocab & Build Outputs** | Brand-rights-verified SVG assets, open vocabularies (`vocab/`), and permanent bitemporal `history/`. | Unauthorized `.svg` files (`linkOnly`/`pending`); downstream CPT exporters, frontend UI apps, web crawlers, or committed `dist/` / `generated/` bundles. | Enforces legal boundaries and keeps git diffs clean and conflict-free. |
+| **Icons, Vocab & Build Outputs** | Mandatory brand icon records for every vendor `org` and API `provider` (`VENDOR_MISSING_ICON`), strongly preferring clean sanitized **SVG** assets covering all 3 core variants (`color`, `mono`, `square-bg`), plus open vocabularies (`vocab/`) and permanent bitemporal `history/`. | Vendor orgs or providers missing an icon; incomplete variant sets on `redistribution: "allowed"` SVGs (`ICON_SVG_INCOMPLETE_VARIANTS`); unauthorized `.svg` files (`linkOnly`/`pending`); downstream CPT exporters, frontend UI apps, web crawlers, or committed `dist/` / `generated/` bundles. | Ensures complete visual brand coverage across vendors while strictly enforcing trademark/copyright boundaries and keeping git diffs clean. |
 
 ---
 
@@ -118,7 +118,7 @@ bun run build:json
 | `bun run registry check --changed --base origin/main` | Runs incremental L1/L2/L3 validation across changed files and their reverse dependents (supports `--as-of` and `--known-at`). |
 | `bun run registry history replay <entityRef>` | Reconstructs bitemporal state at `(--as-of, --known-at)` from `history/`. |
 | `bun run registry coverage` | Prints per-lab model, pricing (`covered`/`unpriced`/`inquiry_only`/`pending`), release precision, binding, and icon coverage reports. |
-| `bun run registry stats` | Prints concise catalog totals and `watchSources` coverage counts (`X/Y vendor orgs, A/B providers, Z total URLs`). |
+| `bun run registry stats` | Prints concise catalog totals, `watchSources` coverage, and **Icon Coverage** counts (vendor orgs with icon / redistributable SVG / full 3-variant SVG, plus providers with icon or fallback / own redistributable SVG). |
 | `bun run compat:cchp` | Runs the independent CCHP CPT compatibility audit (logs downstream gaps without blocking valid new public vocab terms). |
 | `bun test` | Runs unit tests (`schemas`, `rules`, `icons`, `compat-cchp`) and the T01–T28 acceptance test suite. |
 | `actionlint` *(optional)* | Static linter for GitHub Actions workflows — run whenever modifying `.github/workflows/*.yml`. |
@@ -146,6 +146,10 @@ Follow [`.agents/skills/manage-entities/SKILL.md`](.agents/skills/manage-entitie
    ```
 3. Fill verified primary sources (`sources/<ns>/<key>.jsonc`) and bilingual `zh-CN` + `en` fields:
    - Keep `org` (lab/company/maintainer/community author) distinct from `provider` (API storefront) and `operator`.
+   - **Provide an icon for every new vendor `org` and every new API `provider` (CI-enforced `VENDOR_MISSING_ICON`)**:
+     - Every vendor `org` (`roles` including `lab`, `provider`, `cloud`, `reseller`, `aggregator`, or `community_author`, or owning any `model`/`family`) **MUST** include `org/<ns>/<id>/icons/<variant>.jsonc`. Every `provider` **MUST** include its own `providers/<ns>/<id>/icons/<variant>.jsonc` OR reference a valid `iconFallbackOrg` / `brandOwner` / `operator` org with an icon record.
+     - **Strongly recommended**: provide clean sanitized **SVG** assets (`redistribution: "allowed"` from an official open press-kit/brand-kit SVG, MIT `@lobehub/icons-static-svg`, or CC0 `simple-icons`) covering all **3 core repository variants**: **`color.svg`**, **`mono.svg`**, and **`square-bg.svg`** (committed `.svg` or deterministic `recipe` JSONC verified via `bun run icons:build && bun run icons:check`; incomplete `allowed` sets fail CI with `ICON_SVG_INCOMPLETE_VARIANTS`).
+     - When trademark terms restrict redistribution, provide a verified official SVG/brand-kit `linkOnly` icon metadata record with `rightsUrl` — never omit the icon and never commit an unauthorized `.svg`.
    - **Populate `watchSources[]` on every model vendor `org` and every API `provider`**: include at least 1 reachable `https://` URL that changes on model launches, spec updates, repricings, or deprecations (directory metadata only — no crawler logic in this repo).
      - `kind`: `models_api` | `pricing_page` | `models_docs` | `changelog` | `news_blog` | `rss_atom` | `llms_txt` | `sdk_config` | `model_hub` | `cloud_catalog` | `deprecations` | `other`
      - `format`: `json` | `markdown` | `html` | `rss` | `atom` | `xml` | `yaml` | `text` | `unknown`
@@ -257,15 +261,22 @@ Follow [`.agents/skills/write-descriptions/SKILL.md`](.agents/skills/write-descr
 4. **Hard banned content**: ZERO current prices (`$`/`¥`/`元`/`CNY`/`USD`), ZERO discounts, ZERO benchmark scores or rankings, ZERO live availability/rollout claims, and ZERO hype/time-decaying superlatives (`最新`, `最先进`, `最强`, `SOTA`, `latest`, `most advanced`, `state-of-the-art`, `best-in-class`). Evidence-backed product tiers (`旗舰`/`flagship`, `主力`/`workhorse`, `快速`/`fast`, `轻量`/`lightweight`) are allowed.
 5. Maintain `descriptionBasis` (fact paths, revision, value fingerprint). Whenever `bun run registry impact` flags `descriptionBasis` drift, re-read and update **both** languages before refreshing the fingerprint.
 
-### Scenario 6: Brand-Rights-Verified SVG Icons & Multi-Variant Generation
+### Scenario 6: Mandatory Vendor/Provider Icons, SVG Assets & 3 Core Variants
 
 Follow [`.agents/skills/manage-icons/SKILL.md`](.agents/skills/manage-icons/SKILL.md) and [TRADEMARKS.md](TRADEMARKS.md):
 
-1. Verify official brand guidelines (`source` + `rightsUrl`) and set `redistribution` (`allowed` | `originalOnly` | `linkOnly` | `pending`) and `modification` (`allowed` | `colorOnly` | `layoutOnly` | `prohibited` | `pending`) in `<entity>/icons/<variant>.jsonc`.
-2. **Never commit `.svg` files** when `redistribution` is `linkOnly` or `pending`.
-3. **Never recolor, redraw, or add synthesis recipes** when `modification` is `prohibited` or `pending`.
+1. **Mandatory requirement (CI-enforced `VENDOR_MISSING_ICON`)**:
+   - Every new model vendor `org` (roles `lab`, `provider`, `cloud`, `reseller`, `aggregator`, `community_author`, or owning any `model`/`family`) **MUST** provide at least one icon record under `org/<ns>/<id>/icons/<variant>.jsonc`. (Benchmark-only / dataset-only orgs without vendor roles or models/families are exempt.)
+   - Every new API `provider` **MUST** provide its own `providers/<ns>/<id>/icons/<variant>.jsonc` OR point `iconFallbackOrg` / `brandOwner` / `operator` to an org that already has an icon record.
+2. **Recommended SVG format & 3 core repository variants (`ICON_SVG_INCOMPLETE_VARIANTS`)**:
+   - Strongly recommended: provide clean sanitized **SVG** assets (`redistribution: "allowed"` when properly licensed — e.g. MIT `@lobehub/icons-static-svg`, CC0 `simple-icons`, or an official open press-kit / brand-kit SVG) covering all **3 core repository variants**: **`color.svg`**, **`mono.svg`**, and **`square-bg.svg`** (either as committed sanitized `.svg` files or deterministic `recipe` JSONC manifests).
+   - Whenever an `org` or `provider` commits any `redistribution: "allowed"` icon, CI enforces `ICON_SVG_INCOMPLETE_VARIANTS` unless all 3 core variants are covered (respecting explicit `layoutOnly` / `colorOnly` brand modification restrictions).
+3. **Strict rights boundary**:
+   - Verify official brand guidelines (`source` + `rightsUrl`) and set `redistribution` (`allowed` | `originalOnly` | `linkOnly` | `pending`) and `modification` (`allowed` | `colorOnly` | `layoutOnly` | `prohibited` | `pending`) in `<entity>/icons/<variant>.jsonc`.
+   - When trademark terms prohibit third-party redistribution, provide a verified official SVG/brand-kit `linkOnly` icon metadata record with `rightsUrl` — **never omit the icon** and **never commit `.svg` files** when `redistribution` is `linkOnly` or `pending`.
+   - **Never recolor, redraw, or add synthesis recipes** when `modification` is `prohibited` or `pending`.
 4. Drop any custom variant filename (`mono.jsonc`, `color.jsonc`, `square-bg.jsonc`, `dark.jsonc`, `wordmark.jsonc`, etc.) for automatic discovery. Manual official `.svg` files always override recipes and are never overwritten.
-5. Run `bun run icons:build && bun run icons:check` to verify deterministic double-builds, strict XML allowlist sanitization, `mr-<8hex>-` asset-scoped ID prefixing, brand-rights enforcement, non-cyclic fallbacks, and light (`#FFFFFF`) / dark (`#0B0F17`) contrast.
+5. Run `bun run icons:build && bun run icons:check` (and `bun run registry lint && bun run registry stats`) to verify deterministic double-builds, strict XML allowlist sanitization, `mr-<8hex>-` asset-scoped ID prefixing, brand-rights enforcement, non-cyclic fallbacks, light (`#FFFFFF`) / dark (`#0B0F17`) contrast, and icon coverage.
 
 ---
 
@@ -282,7 +293,7 @@ Follow [`.agents/skills/manage-icons/SKILL.md`](.agents/skills/manage-icons/SKIL
 | Discount stacking behavior is not documented | Record `combinations` with `kind: "unconfirmed"` and a reason. Never silently stack discounts or copy another vendor's stacking rule. |
 | Two primary sources conflict (e.g., active tariff vs. undated observation) | Scope the conflict narrowly, preserve both sources, record the conflict/pending state, and open an issue or PR for maintainer adjudication. |
 | Shutdown date lacks timezone or exact wording | Preserve `rawDateText` and mark timezone/boundary pending (`retirementKind: "pending"` or `"tentative"`). Never fabricate `T00:00:00Z`. |
-| Brand logo redistribution or modification rights are unclear | Commit `<variant>.jsonc` with `redistribution: "pending"` and `modification: "pending"` **without** committing any `.svg` file. |
+| Brand logo redistribution or modification rights are restricted or unclear | Never omit the icon on a vendor `org` or `provider`. Commit `<variant>.jsonc` with verified `rightsUrl` and `redistribution: "linkOnly"` (when trademark policy prohibits redistribution) or `"pending"` (when still under review) **without** committing any `.svg` file. |
 | Requested change touches protected paths outside your authorization | Do not direct-write; submit a Pull Request with full source citations and `bun run registry impact` output for maintainer review. |
 
 ---
@@ -297,7 +308,7 @@ Before opening a Pull Request or landing an authorized direct write, confirm eve
 - [ ] **Honest Pricing**: Native currencies only, zero FX conversion, zero fake `"0"` prices for unpriced/preview or inquiry-only models.
 - [ ] **JSONC Discipline**: UTF-8, 2-space indent, trailing newline, no trailing commas, no duplicate keys, decimal strings for prices/ratios, untouched comments preserved, minimal diff.
 - [ ] **Bilingual Descriptions**: Both `zh-CN` and `en` are original CC0-1.0 prose passing the 7-item checklist with zero prices/scores/availability/hype words and synced `descriptionBasis`.
-- [ ] **SVG Rights & Safety** *(if touching icons)*: `redistribution` & `modification` verified, zero unauthorized `.svg` committed, `bun run icons:build && bun run icons:check` passed.
+- [ ] **Mandatory Vendor/Provider Icons & SVG Rights**: Every new vendor `org` or API `provider` has an icon record (or valid fallback org with icon, passing `VENDOR_MISSING_ICON`); redistributable SVGs (`redistribution: "allowed"`) cover all 3 core variants (`color`, `mono`, `square-bg`, passing `ICON_SVG_INCOMPLETE_VARIANTS`); `redistribution` & `modification` are verified, zero unauthorized `.svg` committed, and `bun run icons:build && bun run icons:check` passed.
 - [ ] **No Generated/Build Artifacts Committed**: No manual edits to `editor/*.schema.json` or `docs/fields/*.md`, and `dist/` / `generated/` remain untracked.
 - [ ] **All Local Checks Green**:
   - `bun run registry impact --base origin/main` reviewed

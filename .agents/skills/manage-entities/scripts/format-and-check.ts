@@ -1,11 +1,16 @@
 #!/usr/bin/env bun
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { applyEdits, format as formatJsonc } from "jsonc-parser";
-import { normalizeUrlForDedup } from "../../../../rules/data-lint.ts";
+import {
+  CORE_ICON_VARIANTS,
+  normalizeUrlForDedup,
+  VENDOR_ICON_ROLES,
+} from "../../../../rules/data-lint.ts";
 import { validateEntityDescription } from "../../../../rules/descriptions.ts";
 import {
   collectJsoncDiagnostics,
+  type Icon,
   parseEntityJsonc,
   SCHEMA_NAMES,
   type SchemaName,
@@ -139,6 +144,90 @@ function formatJsoncPreservingComments(raw: string): string {
   return formatted;
 }
 
+function readDirIcons(iconsDir: string): Array<{ file: string; icon: Icon }> {
+  if (!existsSync(iconsDir)) return [];
+  const results: Array<{ file: string; icon: Icon }> = [];
+  for (const entry of readdirSync(iconsDir).sort()) {
+    if (!entry.endsWith(".jsonc")) continue;
+    const abs = path.join(iconsDir, entry);
+    try {
+      const icon = parseEntityJsonc("icon", readFileSync(abs, "utf8"), {
+        file: abs,
+        allowFiniteFloats: true,
+      });
+      results.push({ file: abs, icon });
+    } catch {
+      // Schema errors inside the icon file itself are reported by check-icon.ts / registry check.
+    }
+  }
+  return results;
+}
+
+function checkAllowedVariantsComplete(
+  iconsDir: string,
+  icons: Array<{ file: string; icon: Icon }>,
+  entityLabel: string,
+  errors: string[],
+): void {
+  const allowedIcons = icons.filter((item) => item.icon.redistribution === "allowed");
+  if (allowedIcons.length === 0) return;
+
+  const byVariant = new Map<string, { file: string; icon: Icon }>();
+  for (const item of icons) {
+    byVariant.set(item.icon.variant, item);
+  }
+  const hasCoveringAsset = (variant: string): boolean => {
+    const item = byVariant.get(variant);
+    if (!item) return false;
+    if (item.icon.file !== undefined || item.icon.recipe !== undefined || item.icon.fallback) {
+      return true;
+    }
+    return existsSync(path.join(iconsDir, `${variant}.svg`));
+  };
+
+  const nonMonoAllowed = allowedIcons.filter((item) => item.icon.variant !== "mono");
+  const nonSquareAllowed = allowedIcons.filter((item) => item.icon.variant !== "square-bg");
+  const monoDisallowed =
+    (nonMonoAllowed.length > 0 &&
+      nonMonoAllowed.every(
+        (item) =>
+          item.icon.modification === "layoutOnly" ||
+          item.icon.modification === "prohibited" ||
+          item.icon.modification === "pending",
+      )) ||
+    byVariant.get("mono")?.icon.modification === "prohibited" ||
+    byVariant.get("mono")?.icon.modification === "pending";
+  const squareDisallowed =
+    (nonSquareAllowed.length > 0 &&
+      nonSquareAllowed.every(
+        (item) =>
+          item.icon.modification === "colorOnly" ||
+          item.icon.modification === "prohibited" ||
+          item.icon.modification === "pending",
+      )) ||
+    byVariant.get("square-bg")?.icon.modification === "prohibited" ||
+    byVariant.get("square-bg")?.icon.modification === "pending";
+
+  const missing: string[] = [];
+  for (const variant of CORE_ICON_VARIANTS) {
+    if (variant === "mono" && monoDisallowed) continue;
+    if (variant === "square-bg" && squareDisallowed) continue;
+    if (!hasCoveringAsset(variant)) missing.push(variant);
+  }
+  if (missing.length > 0) {
+    errors.push(
+      `[ICON_SVG_INCOMPLETE_VARIANTS] ${entityLabel} commits redistributable SVG(s) ('redistribution: "allowed"') but is missing core variant(s): ${missing.join(", ")}. Cover all 3 core variants ('color', 'mono', 'square-bg') via sanitized .svg or deterministic recipe JSONC.`,
+    );
+  }
+}
+
+function resolveCanonicalOrgIconsDir(repoRoot: string, orgRef: string | undefined): string | null {
+  if (!orgRef || !orgRef.startsWith("org:")) return null;
+  const parts = orgRef.slice("org:".length).split("/");
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return null;
+  return path.join(repoRoot, "org", parts[0], parts[1], "icons");
+}
+
 function main(): number {
   let opts: CliOptions;
   try {
@@ -228,9 +317,13 @@ function main(): number {
         }
       }
 
-      // 7. WatchSources duplicate URL check on org/provider
+      // 7. WatchSources duplicate URL check + mandatory icon check on org/provider
       if (kind === "org" || kind === "provider") {
         const wsEntity = entity as {
+          roles?: string[];
+          operator?: string;
+          brandOwner?: string;
+          iconFallbackOrg?: string;
           watchSources?: Array<{ url: string }>;
         };
         const seenWatchUrls = new Map<string, number>();
@@ -244,6 +337,49 @@ function main(): number {
             );
           } else {
             seenWatchUrls.set(normUrl, i);
+          }
+        }
+
+        const normPath = absPath.split(path.sep).join("/");
+        const orgMatch = normPath.match(/^(.*)\/org\/([^/]+)\/([^/]+)\/org\.jsonc$/);
+        const provMatch = normPath.match(/^(.*)\/providers\/([^/]+)\/([^/]+)\/provider\.jsonc$/);
+        if (kind === "org" && orgMatch) {
+          const isVendor = (wsEntity.roles ?? []).some((r) => VENDOR_ICON_ROLES.has(r));
+          const iconsDir = path.join(path.dirname(absPath), "icons");
+          const icons = readDirIcons(iconsDir);
+          if (isVendor && icons.length === 0) {
+            errors.push(
+              `[VENDOR_MISSING_ICON] Vendor org '${orgMatch[2]}/${orgMatch[3]}' has no icon record under '${path.relative(process.cwd(), iconsDir)}/'. Add sanitized SVGs ('color', 'mono', 'square-bg') or a verified official 'linkOnly' icon manifest.`,
+            );
+          }
+          checkAllowedVariantsComplete(
+            iconsDir,
+            icons,
+            `Org '${orgMatch[2]}/${orgMatch[3]}'`,
+            errors,
+          );
+        } else if (kind === "provider" && provMatch) {
+          const repoRoot = provMatch[1] || "/";
+          const iconsDir = path.join(path.dirname(absPath), "icons");
+          const ownIcons = readDirIcons(iconsDir);
+          if (ownIcons.length > 0) {
+            checkAllowedVariantsComplete(
+              iconsDir,
+              ownIcons,
+              `Provider '${provMatch[2]}/${provMatch[3]}'`,
+              errors,
+            );
+          } else {
+            const candidates = [wsEntity.iconFallbackOrg, wsEntity.brandOwner, wsEntity.operator];
+            const hasFallbackIcon = candidates.some((orgRef) => {
+              const dir = resolveCanonicalOrgIconsDir(repoRoot, orgRef);
+              return dir !== null && readDirIcons(dir).length > 0;
+            });
+            if (!hasFallbackIcon) {
+              errors.push(
+                `[VENDOR_MISSING_ICON] Provider '${provMatch[2]}/${provMatch[3]}' has no own icon under '${path.relative(process.cwd(), iconsDir)}/' and none of its iconFallbackOrg/brandOwner/operator orgs have an icon record.`,
+              );
+            }
           }
         }
       }

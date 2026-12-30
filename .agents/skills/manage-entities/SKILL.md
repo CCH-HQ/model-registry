@@ -11,7 +11,7 @@ Canonical maintainer playbook for `org`, `family`, `provider`, `service`, `resou
 
 | Included (收录) | Excluded (不收录) | WHY (原因) |
 | --- | --- | --- |
-| Official labs, cloud/API providers, legal billing entities, benchmark operators, verified community packaging authors (`org`), and structured `watchSources[]` update-monitoring URLs on every model vendor org & API provider | Unverified mirror domains, personal blogs, resellers masquerading as upstream labs, or crawler/polling code committed into this repo | Authority & channel resolution depend on trustworthy `org` roots and `verifiedDomains`; `watchSources` provides a declarative update directory for external tooling without embedding scrapers. |
+| Official labs, cloud/API providers, legal billing entities, benchmark operators, verified community packaging authors (`org`), structured `watchSources[]` update-monitoring URLs, and mandatory brand icons (`icons/`) on every model vendor org & API provider | Unverified mirror domains, personal blogs, resellers masquerading as upstream labs, vendor orgs/providers missing icons (`VENDOR_MISSING_ICON`), unauthorized `.svg` files, or crawler/polling code committed into this repo | Authority, visual brand coverage, and channel resolution depend on trustworthy `org` roots, verified brand icons, and `verifiedDomains`; `watchSources` provides a declarative update directory without embedding scrapers. |
 | Stable product lineages (`family`), 5-axis API deployments (`service`), and separately metered tools/runtimes (`resource`) | Marketing landing pages with no concrete product, or unconfirmed rumor endpoints | Keeps canonical IDs stable and prevents cross-file link rot. |
 | Authoritative primary evidence (`source`), official holiday schedules (`calendar`), controlled terms (`vocab`), and lab audit baselines (`coverage`) | Duplicate generic landing URLs reused across multiple sources (e.g., `https://openai.com/news/`), local `file://` links, or live prices embedded inside `resource.description` | Every claim must resolve to a specific primary document; price copy in descriptions rots immediately when tariffs change. |
 | Announced unpriced / invite-only previews tracked in `coverage` (`models[].status: "covered"` paired with `pricingUnits[].status: "unpriced"` or `"pending"`) without fabricating tariffs | Fake `"0"` prices or speculative `covered` pricing entries for unpriced previews (e.g., `GPT-Ada`, `SeedWorld 1.0 Preview`) | Distinguishes genuinely free services from commercial previews whose pricing has not been published yet. |
@@ -21,8 +21,8 @@ Canonical maintainer playbook for `org`, `family`, `provider`, `service`, `resou
 ## Step 1: Primary Source Web Verification (从来源网页核实开始)
 
 1. **Locate primary official pages first** — verify the publisher's root domain before recording any entity:
-   - `org`: official homepage, docs portal, pricing index, brand guidelines (`brandGuide`), verified official social/repo handles, and reachable `watchSources[]` monitoring URLs (official news/blog, release notes/changelog, SDK model config files, RSS/Atom, `llms.txt`, model hubs, pricing pages).
-   - `provider` / `service`: API product docs, billing/terms page (confirm legal `billingEntity` and `seller`), endpoint regions, supported protocols, and `watchSources[]` monitoring URLs (e.g., public `/v1/models` catalog API, pricing page, changelog, deprecations page).
+   - `org`: official homepage, docs portal, pricing index, brand guidelines (`brandGuide`) + brand icon source (`icons/` — see [manage-icons](../manage-icons/SKILL.md)), verified official social/repo handles, and reachable `watchSources[]` monitoring URLs (official news/blog, release notes/changelog, SDK model config files, RSS/Atom, `llms.txt`, model hubs, pricing pages).
+   - `provider` / `service`: API product docs, billing/terms page (confirm legal `billingEntity` and `seller`), provider brand icon or authorized `iconFallbackOrg`, endpoint regions, supported protocols, and `watchSources[]` monitoring URLs (e.g., public `/v1/models` catalog API, pricing page, changelog, deprecations page).
    - `resource`: official tool/runtime billing docs (e.g. web search, code execution container, storage cache) separating native billing currencies (`CNY`, `USD`, etc.).
    - `calendar`: official government holiday notice (e.g., State Council statutory holiday schedule for `calendar:cn/statutory-2026`).
    - `coverage`: official model catalog page + official pricing page + deprecation schedule.
@@ -58,8 +58,12 @@ bun run registry new <kind> <path-or-id>   # scaffold minimal valid JSONC when a
 ## Step 3: Field-by-Field Matrix (`MUST` / `SHOULD & MAY` / `MUST NOT`)
 
 ### `org` (`org/<ns>/<id>/org.jsonc`) & `provider` (`providers/<ns>/<id>/provider.jsonc`)
-- **MUST**: `name`, `description` (`zh-CN` + `en`), `homepage` (`https://`); `org` MUST include `roles` (min 1 from `lab|provider|company|research_team|benchmark_org|community_author|reseller|aggregator|standards_body`); `provider` MUST include `operator` (`org:<ns>/<id>`). Every model vendor `org` (publishing models/families or holding role `lab`) and every API `provider` **MUST** include at least 1 reachable update-monitoring URL in `watchSources[]`. **WHY**: anchors authority checks, channel billing attribution, bilingual catalog display, and external update monitoring.
+- **MUST**: `name`, `description` (`zh-CN` + `en`), `homepage` (`https://`); `org` MUST include `roles` (min 1 from `lab|provider|company|research_team|benchmark_org|community_author|reseller|aggregator|standards_body`); `provider` MUST include `operator` (`org:<ns>/<id>`). Every model vendor `org` (publishing models/families or holding any vendor role: `lab|provider|cloud|reseller|aggregator|community_author`) **MUST** include at least one icon record under `org/<ns>/<id>/icons/<variant>.jsonc`, and every API `provider` **MUST** include its own `providers/<ns>/<id>/icons/<variant>.jsonc` OR reference a valid `iconFallbackOrg` / `brandOwner` / `operator` org that has an icon record (CI-enforced **`VENDOR_MISSING_ICON`**; benchmark-only / dataset-only orgs without vendor roles or models/families are exempt). Every model vendor `org` and API `provider` **MUST** also include at least 1 reachable update-monitoring URL in `watchSources[]`. **WHY**: anchors authority checks, complete visual brand coverage, channel billing attribution, bilingual catalog display, and external update monitoring.
 - **SHOULD & MAY**: `localizedNames`, `docs`, `pricingPage`, `brandGuide`, `verifiedDomains`, `parentOrg`, `accounts`, `aliases`, `watchSources`, `sources`, `evidence`; on `provider`: `brandOwner`, `iconFallbackOrg` (ONLY when brand-authorized), `billingEntities`, `supportedCurrencies`.
+- **Mandatory icon & recommended 3-variant SVG workflow** *(full playbook in [manage-icons](../manage-icons/SKILL.md))*:
+  - **Recommended**: provide clean sanitized **SVG** assets (`redistribution: "allowed"` when properly licensed — MIT `@lobehub/icons-static-svg`, CC0 `simple-icons`, or official open press-kit/brand-kit SVG) covering all **3 core repository variants**: **`color.svg`**, **`mono.svg`**, and **`square-bg.svg`** (committed sanitized `.svg` or deterministic `recipe` JSONC verified via `bun run icons:build && bun run icons:check`).
+  - Whenever an `org` or `provider` commits any `redistribution: "allowed"` icon, CI enforces **`ICON_SVG_INCOMPLETE_VARIANTS`** if any required core variant is missing.
+  - When trademark terms restrict third-party redistribution, commit a verified official SVG/brand-kit `linkOnly` icon metadata record with `rightsUrl` and ZERO `.svg` files — never omit the icon and never commit an unauthorized proprietary `.svg`.
 - **`watchSources[]` structure** *(directory only — never add crawler logic to this repo)*:
   - `url` *(required)*: `https://` URL, unique per entity after normalization (`WATCH_SOURCE_DUPLICATE_URL`).
   - `kind` *(required)*: `models_api | pricing_page | models_docs | changelog | news_blog | rss_atom | llms_txt | sdk_config | model_hub | cloud_catalog | deprecations | other`.
@@ -70,7 +74,7 @@ bun run registry new <kind> <path-or-id>   # scaffold minimal valid JSONC when a
   - `provider` *(optional)*: existing `provider:<ns>/<id>` reference when tied to a specific API provider/cloud/reseller (`REF_MISSING_PROVIDER`).
   - `label` / `notes` *(optional)*: short label and parser/watcher hints.
   - Real examples: OpenAI Codex `models.json` (`https://github.com/openai/codex/blob/main/codex-rs/models-manager/models.json`, `sdk_config`, `json`), OpenAI News (`https://openai.com/news/`, `news_blog`, `html`), DeepSeek updates & news (`https://api-docs.deepseek.com/updates`, `https://api-docs.deepseek.com/news`), Z.AI release notes (`https://docs.z.ai/release-notes/new-released`, `changelog`), Kimi & MiniMax pricing pages (`https://platform.kimi.com/docs/pricing/chat`, `https://platform.minimax.io/docs/pricing/overview`, `pricing_page`), OpenRouter models API (`https://openrouter.ai/api/v1/models`, `models_api`, `json`, `authRequired: false`).
-- **MUST NOT**: assign `lab` to a pure aggregator/reseller; set `iconFallbackOrg` without brand authorization; leave `watchSources` as an empty array `[]`; duplicate normalized URLs inside `watchSources`; reference a non-existent `watchSources[].provider`; embed prices or local `file://` links.
+- **MUST NOT**: omit `icons/` on a new vendor `org` or `provider` (`VENDOR_MISSING_ICON`); commit an incomplete `redistribution: "allowed"` SVG set missing `color`, `mono`, or `square-bg` (`ICON_SVG_INCOMPLETE_VARIANTS`); commit `.svg` files for `linkOnly`/`pending` brands; assign `lab` to a pure aggregator/reseller; set `iconFallbackOrg` without brand authorization; leave `watchSources` as an empty array `[]`; duplicate normalized URLs inside `watchSources`; reference a non-existent `watchSources[].provider`; embed prices or local `file://` links.
 
 ### `family` (`families/<ns>/<id>/family.jsonc`)
 - **MUST**: `name`, `publisher` (`org:<ns>/<id>`), `description` (`zh-CN` + `en`). **WHY**: groups model generations and drives family lineage pointers.
@@ -130,7 +134,7 @@ bun run .agents/skills/manage-entities/scripts/format-and-check.ts <path/to/enti
 bun run .agents/skills/manage-entities/scripts/format-and-check.ts <file.jsonc> --kind resource
 ```
 
-What it verifies: zero `file://` URIs, zero trailing commas / duplicate keys / unsafe numbers (`JSONC_*`), exact 2-space formatting, strict Zod schema (`parseEntityJsonc`), price-free bilingual descriptions (`DESC_*`), and coverage duplicate-URL / retired-model checks.
+What it verifies: zero `file://` URIs, zero trailing commas / duplicate keys / unsafe numbers (`JSONC_*`), exact 2-space formatting, strict Zod schema (`parseEntityJsonc`), price-free bilingual descriptions (`DESC_*`), duplicate `watchSources` URLs, mandatory icon presence & 3-variant SVG completeness on canonical `org/<ns>/<id>/org.jsonc` & `providers/<ns>/<id>/provider.jsonc` paths (`VENDOR_MISSING_ICON`, `ICON_SVG_INCOMPLETE_VARIANTS`), and coverage duplicate-URL / retired-model checks.
 
 ---
 
@@ -149,6 +153,7 @@ bun run lint
 
 Manual diff self-audit:
 - [ ] Every new `source` points to a specific primary URL (no duplicated generic landing pages).
+- [ ] Every new vendor `org` and API `provider` has an icon record (or valid fallback org with icon — passing `VENDOR_MISSING_ICON`); redistributable SVGs (`redistribution: "allowed"`) cover `color`, `mono`, and `square-bg` (`ICON_SVG_INCOMPLETE_VARIANTS`) and pass `bun run icons:check`.
 - [ ] Every model vendor `org` and API `provider` includes at least 1 unique, reachable `watchSources` URL with accurate `kind`, `format`, `scope`, `authRequired`, and `official` metadata.
 - [ ] No live price numbers, superlatives, or availability claims appear in any `description`.
 - [ ] Retired entities keep their canonical IDs; `coverage` marks retired models `retired_historical`.

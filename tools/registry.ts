@@ -7,10 +7,12 @@ import {
   classifyRegistryFile,
   computeCoverageReport,
   computeFactFingerprint,
+  computeIconCoverage,
   computeImpactClosure,
   evaluateLifecycle,
   findServiceRecord,
   findVendorsMissingWatchSources,
+  formatCoverageFraction,
   formatCoverageReport,
   lintMarkdownLinks,
   loadRegistry,
@@ -1786,6 +1788,15 @@ export function runCli(argv: readonly string[]): CliResult {
       case "stats": {
         const catalog = loadRegistry(rootDir, { includeCoverage: true });
         const watchCoverage = findVendorsMissingWatchSources(catalog);
+        const iconCoverage = computeIconCoverage(catalog);
+        const vendorIconPct = formatCoverageFraction(
+          iconCoverage.vendorOrgsWithIcon,
+          iconCoverage.totalVendorOrgs,
+        ).percentage;
+        const providerIconPct = formatCoverageFraction(
+          iconCoverage.providersWithIconOrFallback,
+          iconCoverage.totalProviders,
+        ).percentage;
         const payload = {
           totalRecords: catalog.allRecords.size,
           orgs: catalog.orgs.size,
@@ -1814,6 +1825,25 @@ export function runCli(argv: readonly string[]): CliResult {
             missingVendorOrgs: watchCoverage.missingVendorOrgs.map((e) => e.id),
             missingProviders: watchCoverage.missingProviders.map((e) => e.id),
           },
+          iconCoverage: {
+            vendorOrgs: {
+              total: iconCoverage.totalVendorOrgs,
+              withIcon: iconCoverage.vendorOrgsWithIcon,
+              coveragePct: vendorIconPct,
+              withRedistributableSvg: iconCoverage.vendorOrgsWithRedistributableSvg,
+              withFull3VariantSvg: iconCoverage.vendorOrgsWithFull3VariantSvg,
+              missing: iconCoverage.missingVendorOrgs.map((e) => e.id),
+            },
+            providers: {
+              total: iconCoverage.totalProviders,
+              withIconOrFallback: iconCoverage.providersWithIconOrFallback,
+              coveragePct: providerIconPct,
+              withOwnIcon: iconCoverage.providersWithOwnIcon,
+              withOwnRedistributableSvg: iconCoverage.providersWithOwnRedistributableSvg,
+              withFull3VariantSvg: iconCoverage.providersWithFull3VariantSvg,
+              missing: iconCoverage.missingProviders.map((e) => e.id),
+            },
+          },
         };
         if (asJson) {
           return { exitCode: 0, stdout: `${JSON.stringify(payload, null, 2)}\n`, stderr: "" };
@@ -1824,6 +1854,7 @@ export function runCli(argv: readonly string[]): CliResult {
           `  providers: ${catalog.providers.size} | services: ${catalog.services.size} | bindings: ${catalog.bindings.size} | tariffs: ${catalog.tariffs.size} | resources: ${catalog.resources.size}`,
           `  benchmarks: ${catalog.benchmarks.size} | results: ${catalog.results.size} | sources: ${catalog.sources.size} | events: ${catalog.events.size} | icons: ${catalog.icons.size} | vocabs: ${catalog.vocabs.size} | histories: ${catalog.histories.size} | coverages: ${catalog.coverages.size}`,
           `  watchSources: ${watchCoverage.coveredVendorOrgs}/${watchCoverage.totalVendorOrgs} vendor orgs, ${watchCoverage.coveredProviders}/${watchCoverage.totalProviders} providers, ${watchCoverage.totalWatchSourceUrls} total URLs`,
+          `  iconCoverage: vendor orgs ${iconCoverage.vendorOrgsWithIcon}/${iconCoverage.totalVendorOrgs} (${vendorIconPct}, ${iconCoverage.vendorOrgsWithRedistributableSvg}/${iconCoverage.totalVendorOrgs} redistributable SVG, ${iconCoverage.vendorOrgsWithFull3VariantSvg}/${iconCoverage.totalVendorOrgs} full 3-variant SVG) | providers ${iconCoverage.providersWithIconOrFallback}/${iconCoverage.totalProviders} (${providerIconPct}, ${iconCoverage.providersWithOwnRedistributableSvg}/${iconCoverage.totalProviders} own redistributable SVG)`,
         ];
         return { exitCode: 0, stdout: `${lines.join("\n")}\n`, stderr: "" };
       }

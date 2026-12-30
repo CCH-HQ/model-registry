@@ -137,6 +137,15 @@ function makeBaseRegistryFixtures(): Record<string, unknown> {
       homepage: "https://acme.example.org",
       verifiedDomains: ["acme.example.org"],
     },
+    "org/acme/acme/icons/color.jsonc": {
+      variant: "color",
+      source: "https://acme.example.org/brand",
+      rightsUrl: "https://acme.example.org/brand",
+      redistribution: "linkOnly",
+      modification: "prohibited",
+      origin: "official",
+      themes: ["light", "dark"],
+    },
     "families/acme/alpha/family.jsonc": {
       name: "Alpha",
       publisher: "org:acme/acme",

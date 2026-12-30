@@ -86,6 +86,15 @@ function createSyntheticUnpricedFixture(): string {
     country: "US",
     sources: ["source:openai/gpt-5-pricing"],
   });
+  writeJsonc(path.join(root, "org/openai/openai/icons/color.jsonc"), {
+    variant: "color",
+    source: "https://openai.com/brand",
+    rightsUrl: "https://openai.com/brand",
+    redistribution: "linkOnly",
+    modification: "prohibited",
+    origin: "official",
+    themes: ["light", "dark"],
+  });
   writeJsonc(path.join(root, "org/bytedance/seed/org.jsonc"), {
     name: "ByteDance Seed",
     roles: ["lab", "provider", "company"],
@@ -97,6 +106,15 @@ function createSyntheticUnpricedFixture(): string {
     homepage: "https://seed.bytedance.com/",
     country: "CN",
     sources: ["source:bytedance/seedworld-preview"],
+  });
+  writeJsonc(path.join(root, "org/bytedance/seed/icons/color.jsonc"), {
+    variant: "color",
+    source: "https://seed.bytedance.com/",
+    rightsUrl: "https://seed.bytedance.com/",
+    redistribution: "linkOnly",
+    modification: "prohibited",
+    origin: "official",
+    themes: ["light", "dark"],
   });
 
   // Families
@@ -1109,6 +1127,22 @@ describe("deterministic JSON release artifact builder", () => {
         homepage: "https://huggingface.co/comm",
         sources: ["source:comm/gguf"],
       });
+      for (const [orgPath, domain] of [
+        ["org/acme/acme", "https://acme.example.com"],
+        ["org/cloud/cloud", "https://cloud.example.com"],
+        ["org/router/router", "https://router.example.com"],
+        ["org/comm/comm", "https://huggingface.co/comm"],
+      ] as const) {
+        writeJsonc(path.join(root, orgPath, "icons/color.jsonc"), {
+          variant: "color",
+          source: `${domain}/brand`,
+          rightsUrl: `${domain}/brand`,
+          redistribution: "linkOnly",
+          modification: "prohibited",
+          origin: "official",
+          themes: ["light", "dark"],
+        });
+      }
 
       // Families
       writeJsonc(path.join(root, "families/acme/core/family.jsonc"), {
