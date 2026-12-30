@@ -1,0 +1,59 @@
+{
+  "name": "Sync Audio Dubbing",
+  "owner": "provider:sync/sync-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Sync 平台面向 100 多种语言与地区变体的自动音频翻译与配音流水线资源，按输出音频秒数独立计量（向上取整），与视频口型同步分别计费。",
+    "en": "Sync's multilingual audio translation and dubbing pipeline covering 100+ languages and regional variants, billed per second of audio (rounded up) separately from video lip-sync."
+  },
+  "meter": "per_second",
+  "applicableServices": [
+    "service:sync/sync-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:sync/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_output": {
+          "price": "0.10",
+          "unit": "per_second",
+          "note": "Hobbyist/Creator rate $0.10/sec ($6.00/min); Growth $0.095/sec ($5.70/min); Scale $0.08/sec ($4.80/min)."
+        }
+      },
+      "rules": {
+        "growth-plan": {
+          "kind": "service_tier",
+          "tier": "growth",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_output"
+          ],
+          "charges": {
+            "audio_output": "0.095"
+          },
+          "source": "source:sync/pricing",
+          "note": "Growth plan ($49/mo, 5% off): $0.095/sec ($5.70/min)."
+        },
+        "scale-plan": {
+          "kind": "service_tier",
+          "tier": "scale",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_output"
+          ],
+          "charges": {
+            "audio_output": "0.08"
+          },
+          "source": "source:sync/pricing",
+          "note": "Scale plan ($249/mo, 20% off): $0.08/sec ($4.80/min)."
+        }
+      },
+      "notes": "Published verbatim on sync.so/pricing; billed per second of dubbed audio rounded up, independent of video lip-sync charges."
+    }
+  },
+  "sources": [
+    "source:sync/pricing",
+    "source:sync/docs-billing"
+  ]
+}

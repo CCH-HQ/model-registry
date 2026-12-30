@@ -1,0 +1,46 @@
+{
+  "name": "Tavus CVI Real-Time Conversation Stream",
+  "owner": "provider:tavus/tavus-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Tavus 对话式视频接口（CVI）实时 WebRTC 1080p AI 数字人会话流资源，打包 Phoenix 渲染、Raven 感知与 Sparrow 轮次检测能力，按分钟计费（单次最少 30 秒，按 6 秒取整）。",
+    "en": "Tavus Conversational Video Interface (CVI) real-time 1080p WebRTC AI human streaming resource bundling Phoenix rendering, Raven perception, and Sparrow turn-taking, metered per minute (30s minimum, 6s rounding)."
+  },
+  "meter": "per_minute",
+  "applicableServices": [
+    "service:tavus/tavus-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:tavus/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "0.37",
+          "unit": "per_minute",
+          "note": "Starter plan ($59/mo, includes 100 CVI mins) pay-as-you-go overage $0.37/min; Free tier includes 25 mins/mo."
+        }
+      },
+      "rules": {
+        "growth-plan": {
+          "kind": "service_tier",
+          "tier": "growth",
+          "effect": "absolute_replace",
+          "affects": [
+            "usage"
+          ],
+          "charges": {
+            "usage": "0.32"
+          },
+          "source": "source:tavus/pricing",
+          "note": "Growth plan ($397/mo, includes 1,250 CVI mins): $0.32/min overage."
+        }
+      },
+      "notes": "Published verbatim on www.tavus.io/pricing: 30-second minimum charge per conversation, rounded to nearest 6 seconds."
+    }
+  },
+  "sources": [
+    "source:tavus/pricing",
+    "source:tavus/api-create-conversation"
+  ]
+}

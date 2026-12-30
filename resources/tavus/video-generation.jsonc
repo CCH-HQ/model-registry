@@ -1,0 +1,46 @@
+{
+  "name": "Tavus Asynchronous Video Generation",
+  "owner": "provider:tavus/tavus-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Tavus 异步人工智能数字人视频生成管线资源（POST /v2/videos），支持文本脚本或输入音频驱动 1080p 个性化视频合成与背景替换，按生成分钟超额计费。",
+    "en": "Tavus asynchronous AI video generation pipeline (POST /v2/videos) synthesizing 1080p personalized replica videos from scripts or audio, billed per generated minute on overages."
+  },
+  "meter": "per_minute",
+  "applicableServices": [
+    "service:tavus/tavus-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:tavus/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": {
+          "price": "1.00",
+          "unit": "per_minute",
+          "note": "Starter plan ($59/mo, includes 10 video gen mins) overage $1.00/min, rounded to nearest 6 seconds."
+        }
+      },
+      "rules": {
+        "growth-plan": {
+          "kind": "service_tier",
+          "tier": "growth",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.90"
+          },
+          "source": "source:tavus/pricing",
+          "note": "Growth plan ($397/mo, includes 100 video gen mins): $0.90/min overage."
+        }
+      },
+      "notes": "Published verbatim on www.tavus.io/pricing."
+    }
+  },
+  "sources": [
+    "source:tavus/pricing",
+    "source:tavus/api-create-video"
+  ]
+}

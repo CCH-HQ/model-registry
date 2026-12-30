@@ -1,0 +1,92 @@
+{
+  "changeId": "tavus-service-api-0001",
+  "subject": "service:tavus/tavus-api/api",
+  "subjectPath": "providers/tavus/tavus-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Tavus v2 API service (Q-VisionAvatarBio R15).",
+  "sources": [
+    "source:tavus/api-create-face",
+    "source:tavus/api-create-pal",
+    "source:tavus/api-create-conversation",
+    "source:tavus/api-create-video"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Tavus v2 API"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:tavus/tavus"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:tavus/tavus"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:tavus/tavus"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "tavus-rest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://tavusapi.com/v2",
+          "notes": "Native REST v2 API (/v2/faces, /v2/pals, /v2/conversations, /v2/videos) delivering WebRTC CVI streams and async video renders; authenticated via x-api-key.",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "tavus-rest"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:tavus/api-create-face",
+        "source:tavus/api-create-pal",
+        "source:tavus/api-create-conversation",
+        "source:tavus/api-create-video"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Phoenix, Raven, and Sparrow models are bundled into Tavus CVI conversation minutes ($0.37/min Starter overage, $0.32/min Growth overage) and async video generation minutes ($1.00/min Starter, $0.90/min Growth) rather than metered separately per model."
+    }
+  ]
+}

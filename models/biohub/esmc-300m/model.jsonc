@@ -1,0 +1,86 @@
+{
+  "name": "ESMC 300M",
+  "publisher": "org:biohub/biohub",
+  "family": "family:biohub/esmc",
+  "stage": "ga",
+  "release": {
+    "dateStatus": "pending",
+    "source": "source:biohub/docs-esmc"
+  },
+  "architecture": {
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/biohub/ESMC-300M",
+    "modelCardUrl": "https://huggingface.co/biohub/ESMC-300M",
+    "license": "MIT",
+    "kind": "Transformer",
+    "parameters": {
+      "total": {
+        "raw": "333M",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding",
+      "text"
+    ]
+  },
+  "tasks": [
+    "embedding",
+    "classification"
+  ],
+  "limits": {
+    "contextWindow": 16384
+  },
+  "positioning": [
+    "lightweight",
+    "fast",
+    "open-weights",
+    "specialized"
+  ],
+  "description": {
+    "zh-CN": "ESMC 300M（API 标识 esmc-300m-2024-12）是 Biohub 发布的 30 层、约 3.33 亿参数轻量级过训练蛋白质表征语言模型，专为高通量本地蛋白序列嵌入、功能分类微调及资源受限科研计算环境打造。模型采用无偏置 Pre-LN Transformer、旋转位置编码与 SwiGLU 激活，在 Biohub Platform API 上支持 16,384 上下文长度及 /api/v1/logits 特征提取，同时以 MIT 许可证公开开源权重。",
+    "en": "ESMC 300M (API identifier esmc-300m-2024-12) is Biohub's compact 30-layer, 333M-parameter overtrained protein language model targeting high-throughput local embedding extraction, supervised functional classification fine-tuning, and modest academic research compute budgets. Built with bias-free Pre-LN Transformer layers, rotary positional embeddings, and SwiGLU activations, it handles up to 16,384 amino acid tokens via the Biohub Platform /api/v1/logits, /api/v1/encode, and /api/v1/decode endpoints while publishing MIT-licensed open weights on Hugging Face for reproducible self-hosted execution."
+  },
+  "sources": [
+    "source:biohub/docs-esmc",
+    "source:biohub/hf-esmc-300m",
+    "source:biohub/paper-esmc-esmfold2",
+    "source:biohub/docs-api-logits"
+  ],
+  "notes": "Biohub Platform API variants dated 2024-12 on docs.biohub.ai/models/esmc.md; MIT open weights published on Hugging Face in May 2026 alongside the 2026-06-03 bioRxiv paper.",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:e0f1608db937a96ff31e927a119e657b9af07189762fc743d09e29f05410b518",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:e0f1608db937a96ff31e927a119e657b9af07189762fc743d09e29f05410b518",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

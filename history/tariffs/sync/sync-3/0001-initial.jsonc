@@ -1,0 +1,146 @@
+{
+  "changeId": "sync-tariff-sync-3-0001",
+  "subject": "service:sync/sync-api/api#prices/sync-3",
+  "subjectPath": "providers/sync/sync-api/services/api/prices/sync-3.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of sync-3 tariff on sync-api/api (Q-VisionAvatarBio R15).",
+  "sources": [
+    "source:sync/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "sync-3"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:sync/sync-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:sync/sync-3"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:sync/sync"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:sync/sync"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "sync-3"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/market",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_second"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:sync/pricing",
+          "unit": "per_second",
+          "pricingStatus": "public",
+          "charges": {
+            "video_output": {
+              "price": "0.13325",
+              "unit": "per_second",
+              "note": "Published 25 FPS equivalent rate on Hobbyist ($5/mo) and Creator ($19/mo) plans. Underlying per-frame billing verbatim on sync.so/pricing: $0.00533/frame (Hobbyist/Creator), $0.00507/frame (Growth), $0.00427/frame (Scale); published 25 FPS equivalent: $0.13325/sec, $0.12675/sec, $0.10675/sec."
+            }
+          },
+          "rules": {
+            "growth-plan": {
+              "kind": "service_tier",
+              "tier": "growth",
+              "effect": "absolute_replace",
+              "affects": [
+                "video_output"
+              ],
+              "charges": {
+                "video_output": "0.12675"
+              },
+              "source": "source:sync/pricing",
+              "note": "Growth plan ($49/mo, 5% usage discount): $0.12675/sec at 25 FPS."
+            },
+            "scale-plan": {
+              "kind": "service_tier",
+              "tier": "scale",
+              "effect": "absolute_replace",
+              "affects": [
+                "video_output"
+              ],
+              "charges": {
+                "video_output": "0.10675"
+              },
+              "source": "source:sync/pricing",
+              "note": "Scale plan ($249/mo, 20% usage discount): $0.10675/sec at 25 FPS."
+            }
+          },
+          "notes": "Underlying per-frame billing verbatim on sync.so/pricing: $0.00533/frame (Hobbyist/Creator), $0.00507/frame (Growth), $0.00427/frame (Scale); published 25 FPS equivalent: $0.13325/sec, $0.12675/sec, $0.10675/sec."
+        }
+      }
+    }
+  ]
+}

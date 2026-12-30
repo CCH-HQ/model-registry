@@ -1,0 +1,31 @@
+{
+  "name": "Tavus CVI Conversation Recording",
+  "owner": "provider:tavus/tavus-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Tavus 对话式视频接口（CVI）会话视频录制与存储附加资源，开启录制后按录制分钟单独计费。",
+    "en": "Optional Tavus CVI conversation video capture and storage add-on billed per recorded minute."
+  },
+  "meter": "per_minute",
+  "applicableServices": [
+    "service:tavus/tavus-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:tavus/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "usage": {
+          "price": "0.03",
+          "unit": "per_minute",
+          "note": "Published verbatim on www.tavus.io/pricing: $0.03/min for conversation video recordings."
+        }
+      },
+      "notes": "Optional add-on for capturing and storing video recordings of CVI conversations."
+    }
+  },
+  "sources": [
+    "source:tavus/pricing",
+    "source:tavus/api-create-conversation"
+  ]
+}

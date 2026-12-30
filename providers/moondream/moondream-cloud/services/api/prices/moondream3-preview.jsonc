@@ -1,0 +1,56 @@
+{
+  "offer": "moondream3-preview",
+  "service": "service:moondream/moondream-cloud/api",
+  "target": "model:moondream/moondream3-preview",
+  "seller": "org:moondream/moondream",
+  "billingEntity": "org:moondream/moondream",
+  "callIds": [
+    "moondream3-preview"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:moondream/pricing",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "0.30",
+          "unit": "per_M_tokens",
+          "note": "Real-time Moondream Cloud input rate ($0.30 per 1M input tokens)."
+        },
+        "output": {
+          "price": "2.50",
+          "unit": "per_M_tokens",
+          "note": "Real-time Moondream Cloud output rate ($2.50 per 1M output tokens)."
+        }
+      },
+      "rules": {
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:moondream/docs-batch",
+          "note": "Batch API (/v1/batch) offers 50% off real-time rates ($0.15/1M input, $1.25/1M output)."
+        }
+      },
+      "notes": "Published on moondream.ai/pricing and docs.moondream.ai/batch/: $0.30/1M input and $2.50/1M output real-time; 50% off via Batch API."
+    }
+  }
+}

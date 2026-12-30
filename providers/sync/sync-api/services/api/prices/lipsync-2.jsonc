@@ -1,0 +1,65 @@
+{
+  "offer": "lipsync-2",
+  "service": "service:sync/sync-api/api",
+  "target": "model:sync/lipsync-2",
+  "seller": "org:sync/sync",
+  "billingEntity": "org:sync/sync",
+  "callIds": [
+    "lipsync-2"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:sync/pricing",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": {
+          "price": "0.05",
+          "unit": "per_second",
+          "note": "Published 25 FPS equivalent rate on Hobbyist ($5/mo) and Creator ($19/mo) plans. Underlying per-frame billing verbatim on sync.so/pricing: $0.002/frame (Hobbyist/Creator), $0.0019/frame (Growth), $0.0016/frame (Scale); published 25 FPS equivalent: $0.05/sec, $0.0475/sec, $0.04/sec."
+        }
+      },
+      "rules": {
+        "growth-plan": {
+          "kind": "service_tier",
+          "tier": "growth",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.0475"
+          },
+          "source": "source:sync/pricing",
+          "note": "Growth plan ($49/mo, 5% usage discount): $0.0475/sec at 25 FPS."
+        },
+        "scale-plan": {
+          "kind": "service_tier",
+          "tier": "scale",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.04"
+          },
+          "source": "source:sync/pricing",
+          "note": "Scale plan ($249/mo, 20% usage discount): $0.04/sec at 25 FPS."
+        }
+      },
+      "notes": "Underlying per-frame billing verbatim on sync.so/pricing: $0.002/frame (Hobbyist/Creator), $0.0019/frame (Growth), $0.0016/frame (Scale); published 25 FPS equivalent: $0.05/sec, $0.0475/sec, $0.04/sec."
+    }
+  }
+}

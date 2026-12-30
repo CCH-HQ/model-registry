@@ -1,0 +1,137 @@
+{
+  "changeId": "moondream-tariff-moondream3-1-9b-a2b-0001",
+  "subject": "service:moondream/moondream-cloud/api#prices/moondream3-1-9b-a2b",
+  "subjectPath": "providers/moondream/moondream-cloud/services/api/prices/moondream3-1-9b-a2b.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of moondream3-1-9b-a2b tariff on moondream-cloud/api (Q-VisionAvatarBio R15).",
+  "sources": [
+    "source:moondream/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "moondream3-1-9b-a2b"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:moondream/moondream-cloud/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:moondream/moondream3-1-9b-a2b"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:moondream/moondream"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:moondream/moondream"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "moondream3.1-9B-A2B"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/market",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:moondream/pricing",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": {
+              "price": "0.30",
+              "unit": "per_M_tokens",
+              "note": "Real-time Moondream Cloud input rate ($0.30 per 1M input tokens, covering text and vision tokens)."
+            },
+            "output": {
+              "price": "1.00",
+              "unit": "per_M_tokens",
+              "note": "Real-time Moondream Cloud output rate ($1.00 per 1M output tokens)."
+            }
+          },
+          "rules": {
+            "batch": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "output"
+              ],
+              "multiplier": "0.5",
+              "source": "source:moondream/docs-batch",
+              "note": "Batch API (/v1/batch) offers 50% off real-time rates ($0.15/1M input, $0.50/1M output)."
+            }
+          },
+          "notes": "Published on moondream.ai/pricing and docs.moondream.ai/batch/: $0.30/1M input and $1.00/1M output real-time; 50% discount for asynchronous Batch API jobs. Workspaces include $5/month free credits."
+        }
+      }
+    }
+  ]
+}

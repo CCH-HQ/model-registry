@@ -1,0 +1,65 @@
+{
+  "offer": "lipsync-1-9-0-beta",
+  "service": "service:sync/sync-api/api",
+  "target": "model:sync/lipsync-1-9-0-beta",
+  "seller": "org:sync/sync",
+  "billingEntity": "org:sync/sync",
+  "callIds": [
+    "lipsync-1.9.0-beta"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:sync/pricing",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": {
+          "price": "0.025",
+          "unit": "per_second",
+          "note": "Published 25 FPS equivalent rate on Hobbyist ($5/mo) and Creator ($19/mo) plans. Underlying per-frame billing verbatim on sync.so/pricing: $0.001/frame (Hobbyist/Creator), $0.00095/frame (Growth), $0.0008/frame (Scale); published 25 FPS equivalent: $0.025/sec, $0.02375/sec, $0.02/sec."
+        }
+      },
+      "rules": {
+        "growth-plan": {
+          "kind": "service_tier",
+          "tier": "growth",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.02375"
+          },
+          "source": "source:sync/pricing",
+          "note": "Growth plan ($49/mo, 5% usage discount): $0.02375/sec at 25 FPS."
+        },
+        "scale-plan": {
+          "kind": "service_tier",
+          "tier": "scale",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.02"
+          },
+          "source": "source:sync/pricing",
+          "note": "Scale plan ($249/mo, 20% usage discount): $0.02/sec at 25 FPS."
+        }
+      },
+      "notes": "Underlying per-frame billing verbatim on sync.so/pricing: $0.001/frame (Hobbyist/Creator), $0.00095/frame (Growth), $0.0008/frame (Scale); published 25 FPS equivalent: $0.025/sec, $0.02375/sec, $0.02/sec."
+    }
+  }
+}

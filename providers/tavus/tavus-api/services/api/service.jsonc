@@ -1,0 +1,32 @@
+{
+  "name": "Tavus v2 API",
+  "seller": "org:tavus/tavus",
+  "operator": "org:tavus/tavus",
+  "billingEntity": "org:tavus/tavus",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "tavus-rest"
+  ],
+  "endpoints": [
+    {
+      "url": "https://tavusapi.com/v2",
+      "notes": "Native REST v2 API (/v2/faces, /v2/pals, /v2/conversations, /v2/videos) delivering WebRTC CVI streams and async video renders; authenticated via x-api-key.",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "tavus-rest"
+    }
+  ],
+  "sources": [
+    "source:tavus/api-create-face",
+    "source:tavus/api-create-pal",
+    "source:tavus/api-create-conversation",
+    "source:tavus/api-create-video"
+  ],
+  "notes": "Phoenix, Raven, and Sparrow models are bundled into Tavus CVI conversation minutes ($0.37/min Starter overage, $0.32/min Growth overage) and async video generation minutes ($1.00/min Starter, $0.90/min Growth) rather than metered separately per model."
+}

@@ -1,0 +1,99 @@
+{
+  "changeId": "topaz-service-api-0001",
+  "subject": "service:topaz/topaz-api/api",
+  "subjectPath": "providers/topaz/topaz-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Topaz Labs Image & Video API service (Q-VisionAvatarBio R15).",
+  "sources": [
+    "source:topaz/docs-overview",
+    "source:topaz/all-active-models",
+    "source:topaz/image-pricing",
+    "source:topaz/video-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Topaz Labs Image & Video API"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:topaz/topaz"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:topaz/topaz"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:topaz/topaz"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "topaz-rest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.topazlabs.com/image/v1",
+          "notes": "Async image endpoints (/image/v1/{enhance,enhance-gen,restore-gen,sharpen,denoise,tool}/async); X-API-Key authentication.",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "topaz-rest"
+        },
+        {
+          "url": "https://api.topazlabs.com/video",
+          "notes": "Async video job pipeline (/video/ and /video/express) accepting model codes in filter specifications; X-API-Key authentication.",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "topaz-rest"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:topaz/docs-overview",
+        "source:topaz/all-active-models",
+        "source:topaz/image-pricing",
+        "source:topaz/video-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Credit plans verbatim on topazlabs.com/api: Developer $50/mo = 500 credits/mo ($0.10/credit); Scale $240/mo = 3,000 credits/mo ($0.08/credit, 20% discount). Unused credits roll over up to 5x monthly cap; failed jobs auto-refund."
+    }
+  ]
+}

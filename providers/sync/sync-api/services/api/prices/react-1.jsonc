@@ -1,0 +1,65 @@
+{
+  "offer": "react-1",
+  "service": "service:sync/sync-api/api",
+  "target": "model:sync/react-1",
+  "seller": "org:sync/sync",
+  "billingEntity": "org:sync/sync",
+  "callIds": [
+    "react-1"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:sync/pricing",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": {
+          "price": "0.16675",
+          "unit": "per_second",
+          "note": "Published 25 FPS equivalent rate on Hobbyist ($5/mo) and Creator ($19/mo) plans. Underlying per-frame billing verbatim on sync.so/pricing: $0.00667/frame (Hobbyist/Creator), $0.00633/frame (Growth), $0.00533/frame (Scale); published 25 FPS equivalent: $0.16675/sec, $0.15825/sec, $0.13325/sec. Paid plans only; max 15 seconds."
+        }
+      },
+      "rules": {
+        "growth-plan": {
+          "kind": "service_tier",
+          "tier": "growth",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.15825"
+          },
+          "source": "source:sync/pricing",
+          "note": "Growth plan ($49/mo, 5% usage discount): $0.15825/sec at 25 FPS."
+        },
+        "scale-plan": {
+          "kind": "service_tier",
+          "tier": "scale",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.13325"
+          },
+          "source": "source:sync/pricing",
+          "note": "Scale plan ($249/mo, 20% usage discount): $0.13325/sec at 25 FPS."
+        }
+      },
+      "notes": "Underlying per-frame billing verbatim on sync.so/pricing: $0.00667/frame (Hobbyist/Creator), $0.00633/frame (Growth), $0.00533/frame (Scale); published 25 FPS equivalent: $0.16675/sec, $0.15825/sec, $0.13325/sec. Paid plans only; max 15 seconds."
+    }
+  }
+}

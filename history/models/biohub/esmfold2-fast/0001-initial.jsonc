@@ -1,0 +1,160 @@
+{
+  "changeId": "biohub-model-esmfold2-fast-0001",
+  "subject": "model:biohub/esmfold2-fast",
+  "subjectPath": "models/biohub/esmfold2-fast/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of ESMFold2-Fast model (Q-VisionAvatarBio R15).",
+  "sources": [
+    "source:biohub/docs-esmfold2",
+    "source:biohub/hf-esmfold2-fast",
+    "source:biohub/paper-esmc-esmfold2",
+    "source:biohub/docs-api-fold"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ESMFold2-Fast"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:biohub/biohub"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:biohub/esmfold2"
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-06-04",
+        "source": "source:biohub/paper-esmc-esmfold2",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/biohub/ESMFold2-Fast",
+        "modelCardUrl": "https://huggingface.co/biohub/ESMFold2-Fast",
+        "license": "MIT",
+        "kind": "ESMC-Diffusion",
+        "parameters": {
+          "total": {
+            "raw": "6.53B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "3d",
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "3d-generation"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 4096
+      }
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "fast",
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ESMFold2-Fast（API 标识 esmfold2-fast-2026-05）是 Biohub 2026 年 5 月发布的单序列推理加速版全原子生物分子结构预测模型，总参数约 65.3 亿。该模型移除多序列比对输入开销，直接基于冻结的 ESMC 6B 单序列嵌入预测蛋白质、DNA、RNA 与小分子复合物三维原子结构，适用于高通量虚拟筛选与蛋白质设计迭代评估，以 MIT 许可证开源并托管于 Biohub Platform API。",
+        "en": "ESMFold2-Fast (API identifier esmfold2-fast-2026-05) is Biohub's May 2026 single-sequence inference-optimized all-atom structure prediction model with approximately 6.53B parameters. Omitting MSA search conditioning to prioritize inference throughput, it generates 3D atomic coordinates and structural confidence metrics for protein, nucleic-acid, and small-molecule complexes directly from frozen ESMC 6B representations, supporting high-throughput virtual screening and computational binder design evaluation under the MIT License on Hugging Face and via the Biohub Platform scientific API."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:biohub/docs-esmfold2",
+        "source:biohub/hf-esmfold2-fast",
+        "source:biohub/paper-esmc-esmfold2",
+        "source:biohub/docs-api-fold"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:b5928bb4f4cc6c32784bee11285a2c2e2f710d18fb1b43cc405374d36af42f6e",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:b5928bb4f4cc6c32784bee11285a2c2e2f710d18fb1b43cc405374d36af42f6e",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

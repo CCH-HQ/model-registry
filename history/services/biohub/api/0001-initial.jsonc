@@ -1,0 +1,92 @@
+{
+  "changeId": "biohub-service-api-0001",
+  "subject": "service:biohub/biohub-platform/api",
+  "subjectPath": "providers/biohub/biohub-platform/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Biohub Protein Models API service (Q-VisionAvatarBio R15).",
+  "sources": [
+    "source:biohub/docs-api-root",
+    "source:biohub/docs-protein-api",
+    "source:biohub/docs-api-fold",
+    "source:biohub/docs-api-logits"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Biohub Protein Models API"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:biohub/biohub"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:biohub/biohub"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:biohub/biohub"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "biohub-rest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://biohub.ai/api/v1",
+          "notes": "Native REST v1 Protein Models API (/api/v1/fold, /api/v1/fold_all_atom, /api/v1/logits, /api/v1/encode, /api/v1/decode, /api/v1/generate, /api/v1/inverse_fold) and Batch API; Bearer API key auth.",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "biohub-rest"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:biohub/docs-api-root",
+        "source:biohub/docs-protein-api",
+        "source:biohub/docs-api-fold",
+        "source:biohub/docs-api-logits"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Freely accessible scientific platform subject to Biohub Acceptable Use Policy and pathogen/toxin screening guardrails; non-open ESM3 models and extra compute credits require submitting an academic/research request form (no commercial per-token price list)."
+    }
+  ]
+}

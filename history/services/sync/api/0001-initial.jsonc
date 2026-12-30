@@ -1,0 +1,88 @@
+{
+  "changeId": "sync-service-api-0001",
+  "subject": "service:sync/sync-api/api",
+  "subjectPath": "providers/sync/sync-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Sync v2 API service (Q-VisionAvatarBio R15).",
+  "sources": [
+    "source:sync/openapi",
+    "source:sync/docs-billing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Sync v2 API"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:sync/sync"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:sync/sync"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:sync/sync"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "sync-rest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.sync.so/v2",
+          "notes": "Native REST v2 API (POST /v2/generate, /v2/generations/estimate, /v2/batch, /v2/tts) authenticated via x-api-key.",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "sync-rest"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:sync/openapi",
+        "source:sync/docs-billing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Subscription tiers: Hobbyist ($5/mo, base usage, watermarked, 1 min max), Creator ($19/mo, base usage, no watermark, 5 min max), Growth ($49/mo, 5% usage discount, 10 min max), Scale ($249/mo, 20% usage discount, 30 min max)."
+    }
+  ]
+}

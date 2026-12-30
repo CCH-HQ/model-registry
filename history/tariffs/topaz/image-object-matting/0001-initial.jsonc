@@ -1,0 +1,133 @@
+{
+  "changeId": "topaz-tariff-image-object-matting-0001",
+  "subject": "service:topaz/topaz-api/api#prices/image-object-matting",
+  "subjectPath": "providers/topaz/topaz-api/services/api/prices/image-object-matting.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of image-object-matting tariff on topaz-api/api (Q-VisionAvatarBio R15).",
+  "sources": [
+    "source:topaz/api-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "image-object-matting"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:topaz/topaz-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:topaz/image-object-matting"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:topaz/topaz"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:topaz/topaz"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "Object"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/market",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_credit"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "partial"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:topaz/api-pricing",
+          "unit": "per_credit",
+          "pricingStatus": "public",
+          "charges": {
+            "usage": {
+              "price": "0.10",
+              "unit": "per_credit",
+              "note": "Developer plan ($50/mo for 500 credits = $0.10/credit). 1 credit per 24 output megapixels (credits = ceil(output_MP / 24)). At Developer $0.10/credit, 1 credit covers up to 24 MP (e.g., 4K 8.3 MP = 1 credit, 8K 33.2 MP = 2 credits); Scale plan $0.08/credit."
+            }
+          },
+          "rules": {
+            "scale-plan": {
+              "kind": "service_tier",
+              "tier": "scale",
+              "effect": "absolute_replace",
+              "affects": [
+                "usage"
+              ],
+              "charges": {
+                "usage": "0.08"
+              },
+              "source": "source:topaz/api-pricing",
+              "note": "Scale plan ($240/mo for 3,000 credits = $0.08/credit, 20% credit unit discount)."
+            }
+          },
+          "notes": "Credit conversion verbatim on topazlabs.com/api ($0.10/cr Developer, $0.08/cr Scale); credit consumption formula for Image Object Matting (Object): 1 credit per 24 output megapixels (credits = ceil(output_MP / 24)). At Developer $0.10/credit, 1 credit covers up to 24 MP (e.g., 4K 8.3 MP = 1 credit, 8K 33.2 MP = 2 credits); Scale plan $0.08/credit."
+        }
+      }
+    }
+  ]
+}

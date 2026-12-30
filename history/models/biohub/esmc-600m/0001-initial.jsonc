@@ -1,0 +1,165 @@
+{
+  "changeId": "biohub-model-esmc-600m-0001",
+  "subject": "model:biohub/esmc-600m",
+  "subjectPath": "models/biohub/esmc-600m/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of ESMC 600M model (Q-VisionAvatarBio R15).",
+  "sources": [
+    "source:biohub/docs-esmc",
+    "source:biohub/hf-esmc-600m",
+    "source:biohub/paper-esmc-esmfold2",
+    "source:biohub/docs-api-logits"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ESMC 600M"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:biohub/biohub"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:biohub/esmc"
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:biohub/docs-esmc"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/biohub/ESMC-600M",
+        "modelCardUrl": "https://huggingface.co/biohub/ESMC-600M",
+        "license": "MIT",
+        "kind": "Transformer",
+        "parameters": {
+          "total": {
+            "raw": "575M",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding",
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "classification"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 16384
+      }
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse",
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ESMC 600M（API 标识 esmc-600m-2024-12）是 Biohub 发布的 36 层、约 5.75 亿参数过训练蛋白质表征学习语言模型，面向本地 GPU 推理与下游生物任务高效微调。该模型继承 ESMC 架构的无偏置 Pre-LN Transformer、RoPE 与 SwiGLU 设计，可提取残基层与序列级蛋白嵌入、计算位点熵及突变对数似然比，托管 API 支持 16,384 长度，并按 MIT 许可证在 Hugging Face 公开权重。",
+        "en": "ESMC 600M (API identifier esmc-600m-2024-12) is Biohub's overtrained 36-layer, 575M-parameter protein language model built for fast local GPU inference and downstream biological fine-tuning. Sharing ESMC's bias-free Pre-LN Transformer, rotary positional embedding, and SwiGLU activation design, it computes per-residue and sequence-level protein embeddings, site entropy, and mutation log-likelihood ratios across up to 16,384 tokens on the Biohub Platform API while distributing MIT-licensed open weights on Hugging Face for local research workflows."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:biohub/docs-esmc",
+        "source:biohub/hf-esmc-600m",
+        "source:biohub/paper-esmc-esmfold2",
+        "source:biohub/docs-api-logits"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Biohub Platform API variants dated 2024-12 on docs.biohub.ai/models/esmc.md; MIT open weights published on Hugging Face in May 2026 alongside the 2026-06-03 bioRxiv paper."
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:d3918ab722faed3722a501a098270a51f6acf906be451305cf0d40243d8770b0",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:d3918ab722faed3722a501a098270a51f6acf906be451305cf0d40243d8770b0",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

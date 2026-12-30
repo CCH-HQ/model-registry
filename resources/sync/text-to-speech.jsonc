@@ -1,0 +1,59 @@
+{
+  "name": "Sync Text-to-Speech",
+  "owner": "provider:sync/sync-api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Sync 平台内置的文本转语音与自定义声音合成资源，支持通过 /v2/tts 或生成管线按合成音频秒数独立计量，也可选择自带第三方 TTS 密钥。",
+    "en": "Sync's integrated text-to-speech and custom voice synthesis resource invoked via /v2/tts or generation pipelines and metered per second of generated audio, with BYO TTS key option."
+  },
+  "meter": "per_second",
+  "applicableServices": [
+    "service:sync/sync-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:sync/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_output": {
+          "price": "0.004",
+          "unit": "per_second",
+          "note": "Hobbyist/Creator rate $0.004/sec ($0.24/min); Growth $0.0038/sec ($0.228/min); Scale $0.0032/sec ($0.192/min)."
+        }
+      },
+      "rules": {
+        "growth-plan": {
+          "kind": "service_tier",
+          "tier": "growth",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_output"
+          ],
+          "charges": {
+            "audio_output": "0.0038"
+          },
+          "source": "source:sync/pricing",
+          "note": "Growth plan ($49/mo, 5% off): $0.0038/sec ($0.228/min)."
+        },
+        "scale-plan": {
+          "kind": "service_tier",
+          "tier": "scale",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_output"
+          ],
+          "charges": {
+            "audio_output": "0.0032"
+          },
+          "source": "source:sync/pricing",
+          "note": "Scale plan ($249/mo, 20% off): $0.0032/sec ($0.192/min)."
+        }
+      },
+      "notes": "Published verbatim on sync.so/pricing for Sync partner-integrated TTS and custom voices."
+    }
+  },
+  "sources": [
+    "source:sync/pricing",
+    "source:sync/docs-billing"
+  ]
+}

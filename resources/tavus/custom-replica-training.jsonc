@@ -1,0 +1,46 @@
+{
+  "name": "Tavus Custom Replica Training",
+  "owner": "provider:tavus/tavus-api",
+  "category": "fine_tuning",
+  "description": {
+    "zh-CN": "Tavus 自定义数字人分身（Face / Replica）训练资源（POST /v2/faces），超出订阅月度包含额度后按每个训练分身单独计费。",
+    "en": "Tavus custom digital human Face/Replica training resource (POST /v2/faces), metered per trained replica beyond monthly plan allowances."
+  },
+  "meter": "per_request",
+  "applicableServices": [
+    "service:tavus/tavus-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:tavus/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "training": {
+          "price": "65",
+          "unit": "per_request",
+          "note": "Starter plan ($59/mo, includes 3 custom replicas) overage $65 per trained replica."
+        }
+      },
+      "rules": {
+        "growth-plan": {
+          "kind": "service_tier",
+          "tier": "growth",
+          "effect": "absolute_replace",
+          "affects": [
+            "training"
+          ],
+          "charges": {
+            "training": "40"
+          },
+          "source": "source:tavus/pricing",
+          "note": "Growth plan ($397/mo, includes 7 custom replicas): $40 per trained replica overage."
+        }
+      },
+      "notes": "Published verbatim on www.tavus.io/pricing."
+    }
+  },
+  "sources": [
+    "source:tavus/pricing",
+    "source:tavus/api-create-face"
+  ]
+}

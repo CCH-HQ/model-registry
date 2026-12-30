@@ -1,0 +1,30 @@
+{
+  "name": "Sync v2 API",
+  "seller": "org:sync/sync",
+  "operator": "org:sync/sync",
+  "billingEntity": "org:sync/sync",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "sync-rest"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.sync.so/v2",
+      "notes": "Native REST v2 API (POST /v2/generate, /v2/generations/estimate, /v2/batch, /v2/tts) authenticated via x-api-key.",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "sync-rest"
+    }
+  ],
+  "sources": [
+    "source:sync/openapi",
+    "source:sync/docs-billing"
+  ],
+  "notes": "Subscription tiers: Hobbyist ($5/mo, base usage, watermarked, 1 min max), Creator ($19/mo, base usage, no watermark, 5 min max), Growth ($49/mo, 5% usage discount, 10 min max), Scale ($249/mo, 20% usage discount, 30 min max)."
+}
