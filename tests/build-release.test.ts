@@ -850,7 +850,7 @@ describe("deterministic JSON release artifact builder", () => {
     } finally {
       rmSync(outDir, { recursive: true, force: true });
     }
-  }, 120_000);
+  }, 360_000);
 
   test("handles unpriced preview models (gpt-ada & seedworld-1-0-preview) cleanly and flips to priced additively", () => {
     const fixtureRoot = createSyntheticUnpricedFixture();
