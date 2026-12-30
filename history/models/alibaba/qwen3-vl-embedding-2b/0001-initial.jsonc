@@ -1,0 +1,198 @@
+{
+  "changeId": "r26-alibaba-qwen3-vl-embedding-2b-initial",
+  "subject": "model:alibaba/qwen3-vl-embedding-2b",
+  "subjectPath": "models/alibaba/qwen3-vl-embedding-2b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-01-07"
+  },
+  "recordedAt": "2026-12-30T15:50:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial open-weight catalog entry for Qwen3-VL-Embedding-2B verified from live Hugging Face model card (Qwen/Qwen3-VL-Embedding-2B).",
+  "sources": [
+    "source:alibaba/hf-qwen3-vl-embedding-2b",
+    "source:alibaba/arxiv-qwen3-vl-embedding"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "multimodal-encoder",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/Qwen/Qwen3-VL-Embedding-2B",
+        "modelCardUrl": "https://huggingface.co/Qwen/Qwen3-VL-Embedding-2B",
+        "parameters": {
+          "total": {
+            "raw": "2.13B",
+            "exact": 2127532032
+          }
+        },
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "通义千问团队基于 Qwen3-VL 轻量视觉语言基座微调的多模态向量表示模型，总参数约二十一亿，文档标称上下文长度为三万二千词元。模型将文本、静态图像、界面截图、视频片段及任意跨模态混合输入映射至统一语义空间，原生支持超过三十种语言、自定义任务指令与最高二千零四十八维的弹性维度裁剪，以宽松开源协议发布，适合轻量多模态检索与视觉文档召回系统。",
+        "en": "Qwen3-VL-Embedding-2B is a 2.13B-parameter multimodal representation model from Alibaba Qwen, fine-tuned from Qwen3-VL-2B-Instruct for cross-modal retrieval, semantic matching, and multimodal clustering. Operating over a documented 32,768-token context window, it encodes text, images, screenshots, video clips, and mixed-modal queries into a unified vector space across more than thirty languages. Featuring instruction customization, quantization-friendly representations, and Matryoshka-style flexible output dimensions from 64 up to 2,048 under the Apache-2.0 license, it suits efficient multimodal search pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "revision": "2026-12-30.1",
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/stage",
+            "/tasks",
+            "/positioning",
+            "/release/date",
+            "/architecture/kind",
+            "/architecture/openWeights",
+            "/architecture/license",
+            "/architecture/parameters/total/exact",
+            "/limits/contextWindow",
+            "/limits/embeddingDimensions",
+            "/modalities/input",
+            "/modalities/output"
+          ],
+          "factFingerprint": "sha256:d8f6c269cc35839a2a0ca2ff2660c68be6fe5b154846ea5dd10e2271c496ef02"
+        },
+        "en": {
+          "revision": "2026-12-30.1",
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/stage",
+            "/tasks",
+            "/positioning",
+            "/release/date",
+            "/architecture/kind",
+            "/architecture/openWeights",
+            "/architecture/license",
+            "/architecture/parameters/total/exact",
+            "/limits/contextWindow",
+            "/limits/embeddingDimensions",
+            "/modalities/input",
+            "/modalities/output"
+          ],
+          "factFingerprint": "sha256:d8f6c269cc35839a2a0ca2ff2660c68be6fe5b154846ea5dd10e2271c496ef02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/Qwen/Qwen3-VL-Embedding-2B"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:alibaba/qwen-embedding"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "vision": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768,
+        "embeddingDimensions": [
+          64,
+          256,
+          512,
+          1024,
+          2048
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "document"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Qwen3-VL-Embedding-2B"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized",
+        "lightweight"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:alibaba/qwen"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-07",
+        "dateStatus": "confirmed",
+        "source": "source:alibaba/hf-qwen3-vl-embedding-2b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:alibaba/hf-qwen3-vl-embedding-2b",
+        "source:alibaba/arxiv-qwen3-vl-embedding"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    }
+  ]
+}
