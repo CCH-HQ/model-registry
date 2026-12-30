@@ -1,0 +1,147 @@
+{
+  "changeId": "model-niantic-spatial-cross-view-splatter-initial",
+  "subject": "model:niantic-spatial/cross-view-splatter",
+  "subjectPath": "models/niantic-spatial/cross-view-splatter/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T13:15:00Z",
+  "actor": {
+    "id": "author-3d",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Cross-View Splatter model record (Round 25).",
+  "sources": [
+    "source:niantic-spatial/hf-cvs",
+    "source:niantic-spatial/arxiv-cvs"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "multimodal",
+        "openWeights": true,
+        "license": "Niantic Spatial Non-Commercial License",
+        "weightsUrl": "https://huggingface.co/NianticSpatial/cross-view-splatter",
+        "parameters": {
+          "total": {
+            "raw": "1.55B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Cross-View Splatter 是 Niantic Spatial 在 CVPR 2026 发布的十五点五亿参数前馈三维高斯泼溅重建模型，遵循官方非商业许可协议。模型融合冻结的 VGGT-1B 几何主干网络、DINOv2 ViT-S/14 卫星图像编码器与十二层跨视角注意力模块，输入一至三张带 GPS 定位的地面实景图像与北向卫星影像，在统一尺度坐标系内一次性直接预测像素对齐的三维高斯场景表征，用于跨视角新视角合成与空间建图研究。",
+        "en": "Cross-View Splatter is a 1.55-billion-parameter feed-forward 3D Gaussian Splatting reconstruction model released by Niantic Spatial at CVPR 2026 (arXiv:2605.19656) under the Niantic Spatial Non-Commercial License and VGGT non-commercial terms. Combining a frozen VGGT-1B geometric backbone, a DINOv2 ViT-S/14 satellite encoder, and twelve cross-view attention blocks, it takes one to three GPS-tagged ground-level images alongside a north-up satellite raster (2 px/m) to predict pixel-aligned 3D Gaussians in a shared metric frame. Single-pass inference enables novel-view synthesis and spatial mapping research without per-scene optimization."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:03dc71d4439f1590ee1b77eac777fcd94c9f2976cfa1c46865889cd82661e29d",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:03dc71d4439f1590ee1b77eac777fcd94c9f2976cfa1c46865889cd82661e29d",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/NianticSpatial/cross-view-splatter"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:niantic-spatial/spatial-3d"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "3d"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Cross-View Splatter"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:niantic-spatial/niantic-spatial"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-30",
+        "dateStatus": "confirmed",
+        "source": "source:niantic-spatial/hf-cvs",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:niantic-spatial/hf-cvs",
+        "source:niantic-spatial/arxiv-cvs"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "3d-generation",
+        "image-understanding"
+      ]
+    }
+  ]
+}

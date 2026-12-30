@@ -1,0 +1,79 @@
+{
+  "name": "ActPRM-X",
+  "family": "family:sea-ai-lab/actprm",
+  "publisher": "org:sea-ai-lab/sea-ai-lab",
+  "tasks": [
+    "classification",
+    "reasoning"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-04-04",
+    "dateStatus": "confirmed",
+    "source": "source:sea-ai-lab/hf-actprm-x",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/sail/ActPRM-X",
+    "parameters": {
+      "total": {
+        "raw": "7.10B",
+        "exact": 7101052480
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 4096
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "description": {
+    "zh-CN": "ActPRM-X 是 Sea AI Lab 发布的 71.0 亿参数主动学习集成过程奖励模型，基于 Qwen2 定制多头奖励架构 Qwen2ForEnsemblePRM 构建，上下文窗口为 4096 词元并采用 Apache-2.0 协议开放权重。模型通过集成头不确定性估计筛选高信息量推理轨迹进行步骤级标注，输出每一步推理正确性概率与置信度，适用于大语言模型测试时 Best-of-N 重排、束搜索引导以及奖励驱动强化学习筛选。",
+    "en": "ActPRM-X is a 7.10-billion-parameter active-learning ensemble process reward model from Sea AI Lab built on the custom Qwen2ForEnsemblePRM architecture with a 4,096-token context window under the Apache-2.0 license. Using multi-head ensemble uncertainty estimation to prioritize informative reasoning trajectories during active data selection, it scores intermediate reasoning steps for correctness and uncertainty, supporting test-time top-N candidate reranking, tree-search guidance, and step-level verification pipelines. Its open weights allow practitioners to audit multi-step math and logic outputs without training separate reward verifiers from scratch."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:b0d15097bb5949c3d621608833c4aee03a8922cd74f2f0b2b9392e0601b35a12",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:b0d15097bb5949c3d621608833c4aee03a8922cd74f2f0b2b9392e0601b35a12",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "docsUrl": "https://huggingface.co/sail/ActPRM-X",
+  "sources": [
+    "source:sea-ai-lab/hf-actprm-x"
+  ]
+}

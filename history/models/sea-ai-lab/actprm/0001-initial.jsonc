@@ -1,0 +1,155 @@
+{
+  "changeId": "model-sea-ai-lab-actprm-initial",
+  "subject": "model:sea-ai-lab/actprm",
+  "subjectPath": "models/sea-ai-lab/actprm/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T13:15:00Z",
+  "actor": {
+    "id": "author-3d",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of ActPRM model record (Round 25).",
+  "sources": [
+    "source:sea-ai-lab/hf-actprm"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/sail/ActPRM",
+        "parameters": {
+          "total": {
+            "raw": "7.10B",
+            "exact": 7099676224
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ActPRM 是 Sea AI Lab 推出的标准版 71.0 亿参数过程奖励模型，基于 Qwen2ForEnsemblePRM 多头架构与 4096 词元上下文窗口设计，遵循 Apache-2.0 许可协议。该模型采用主动学习闭环显著降低逐步推理标注开销，在保留高样本效率的同时为数学和逻辑推导的每个中间步骤提供细粒度评分信号，适合与开源推理模型搭配完成解空间验证、错误步骤定位与训练数据过滤。",
+        "en": "ActPRM is Sea AI Lab's core 7.10-billion-parameter process reward model built on the Qwen2ForEnsemblePRM multi-head scoring architecture with a 4,096-token context window under the Apache-2.0 license. Trained through an active-learning loop that selectively labels high-uncertainty reasoning steps, it delivers step-level verification scores for mathematical and logical derivations, pairing cleanly with open reasoning models for candidate reranking, error localization, and synthetic trace filtering. Its permissive release supports transparent benchmarking of process-supervised search and reinforcement-learning reward pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:5b1fcd775c14dac72dd6d781391d6827b40c409d343b55f292b8dc6068de9ca3",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:5b1fcd775c14dac72dd6d781391d6827b40c409d343b55f292b8dc6068de9ca3",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/sail/ActPRM"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:sea-ai-lab/actprm"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 4096
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ActPRM"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:sea-ai-lab/sea-ai-lab"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-04-04",
+        "dateStatus": "confirmed",
+        "source": "source:sea-ai-lab/hf-actprm",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:sea-ai-lab/hf-actprm"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification",
+        "reasoning"
+      ]
+    }
+  ]
+}
