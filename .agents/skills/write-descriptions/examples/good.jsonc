@@ -1,94 +1,718 @@
-// Good model description example: modeled on `models/deepseek/deepseek-v4.1-flash/model.jsonc`.
-// - Independently authored idiomatic `zh-CN` (120–240 CJK chars) and `en` (70–140 words).
-// - Zero prices, zero benchmark scores, zero live availability claims, zero time-decaying superlatives.
-// - `descriptionBasis` pins exact SHA-256 fact fingerprints computed from the referenced `factPaths`.
-{
-  "name": "DeepSeek-V4.1-Flash",
-  "family": "family:deepseek/deepseek-v4",
-  "publisher": "org:deepseek/deepseek",
-  "revision": "r1",
-  "tasks": [
-    "text-generation",
-    "code",
-    "reasoning",
-    "agentic-coding"
-  ],
-  "positioning": [
-    "fast",
-    "open-weights",
-    "long-context"
-  ],
-  "stage": "ga",
-  "release": {
-    "date": "2026-09-10",
-    "dateStatus": "confirmed",
-    "source": "source:deepseek/api-docs",
-    "sourceKind": "api_changelog"
-  },
-  "architecture": {
-    "kind": "MoE",
-    "openWeights": true,
-    "license": "MIT"
-  },
-  "limits": {
-    "contextWindow": 1000000,
-    "maxOutputTokens": 384000
-  },
-  "modalities": {
-    "input": [
-      "text"
+// Canonical good model description exemplars (5 complete schema-valid models):
+// 1. Hy4.1 flash (Tencent Hunyuan) — cost-efficient multimodal + RL WorkBuddy Harness + office/frontend/computer-use highlights
+// 2. Kimi K3.2 Flash (Moonshot AI) — candid family comparison (K3.1 Pro vs K3.2 Flash) + concrete official subagent workflow recipe
+// 3. Claude Opus 5.6 (Anthropic) — official lab voice on behavioral gains (deep reading, self-checking, 3D/spatial) + safety focus
+// 4. GPT-Ada (OpenAI) — memorable naming hook (Ada Lovelace / Voyager), vivid frontier domains, Preparedness Framework ratings
+// 5. Gemini Helium (Google) — sharp practical positioning, distinct input formats, and headline generation delta (minimal effort, default high)
+//
+// Craft essence: write so developers actually WANT to read it — lead with standout strengths, signature breakthroughs,
+// and official launch positioning/messaging (grounded & timeless) instead of reciting raw JSON feature flags.
+// Still forbidden: live prices/discounts, benchmark scores/rankings, live rollout status, and time-decaying superlatives (最新/最先进/SOTA).
+[
+  {
+    "name": "Hy4.1 flash",
+    "family": "family:tencent/hy-flagship",
+    "publisher": "org:tencent/hunyuan",
+    "tasks": [
+      "text-generation",
+      "reasoning",
+      "coding",
+      "vision-understanding"
     ],
-    "output": [
-      "text"
+    "stage": "ga",
+    "release": {
+      "date": "2026-12-22",
+      "dateStatus": "confirmed",
+      "source": "source:tencent/hy4-1-flash-hf",
+      "sourceKind": "model_card"
+    },
+    "architecture": {
+      "kind": "transformer",
+      "openWeights": true,
+      "license": "Tencent-Hunyuan-Community",
+      "weightsUrl": "https://huggingface.co/tencent/Hy4.1-flash"
+    },
+    "limits": {
+      "contextWindow": 1000000,
+      "maxInputTokens": 960000,
+      "maxOutputTokens": 65536
+    },
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "features": {
+      "streaming": {
+        "state": "supported",
+        "source": "source:tencent/tokenhub-models"
+      },
+      "thinking": {
+        "state": "supported",
+        "source": "source:tencent/tokenhub-models"
+      },
+      "tool_calling": {
+        "state": "supported",
+        "source": "source:tencent/tokenhub-models"
+      },
+      "structured_outputs": {
+        "state": "supported",
+        "source": "source:tencent/tokenhub-models"
+      },
+      "context_caching": {
+        "state": "supported",
+        "source": "source:tencent/tokenhub-models"
+      }
+    },
+    "description": {
+      "zh-CN": "Hy4.1 flash 是腾讯混元实验室发布的高性价比多模态模型，作为 Hy4 flash 的升级版本，总参数量约 220B、单 token 激活约 12B，原生支持文本与图像输入，上下文窗口达 1M Token。Hy4.1 flash 扩大了后训练规模并将 WorkBuddy Harness 引入强化学习训练，擅长PPT 编辑、Word 文档与表格处理等日常办公任务，及前端编程、视觉设计、电脑操作（Computer Use）等任务。",
+      "en": "Hy4.1 flash is a cost-efficient multimodal model from Tencent Hunyuan Laboratory succeeding Hy4 flash, featuring roughly 220B total parameters with about 12B active per token, native text and image input, and a 1M-token context window. Expanded post-training scale and reinforcement learning with WorkBuddy Harness sharpen its real-world execution across everyday office workflows—such as PowerPoint editing, Word document authoring, and spreadsheet processing—as well as frontend development, visual design, and computer-use interaction."
+    },
+    "descriptionBasis": {
+      "zh-CN": {
+        "factPaths": [
+          "/name",
+          "/publisher",
+          "/stage",
+          "/architecture",
+          "/limits",
+          "/modalities",
+          "/features"
+        ],
+        "revision": "r1",
+        "factFingerprint": "sha256:4e24f7cf567433e597979e5e6372f141e4c511c0044724ac91b8c4cc712ab68a",
+        "reviewedAt": "2026-12-30"
+      },
+      "en": {
+        "factPaths": [
+          "/name",
+          "/publisher",
+          "/stage",
+          "/architecture",
+          "/limits",
+          "/modalities",
+          "/features"
+        ],
+        "revision": "r1",
+        "factFingerprint": "sha256:4e24f7cf567433e597979e5e6372f141e4c511c0044724ac91b8c4cc712ab68a",
+        "reviewedAt": "2026-12-30"
+      }
+    },
+    "docsUrl": "https://cloud.tencent.com/document/product/1823/130051",
+    "sources": [
+      "source:tencent/hy4-1-flash-hf",
+      "source:tencent/tokenhub-models",
+      "source:tencent/hunyuan-3d-pricing"
     ]
   },
-  "reasoning": {
-    "supported": true,
-    "toggleable": true
-  },
-  "features": {
-    "stream": true,
-    "function_calling": true,
-    "structured_output": true,
-    "context_caching_implicit": true
-  },
-  "description": {
-    "zh-CN": "DeepSeek-V4.1-Flash 是 DeepSeek 推出的高速长上下文混合专家开源权重模型，采用 MIT 许可协议，提供高达 1M 上下文窗口与 384K 最大输出上限。模型以纯文本输入输出为核心，内置可开关推理能力，支持流式输出、函数调用、结构化输出与隐式上下文缓存。它面向大代码库检索与重构、长文档批量分析及高并发智能体流水线，适合需要开放权重与超长生成吞吐的工程场景，但不直接处理原生图像或音频输入。",
-    "en": "DeepSeek-V4.1-Flash is an open-weights Mixture-of-Experts model from DeepSeek released under the MIT license, pairing a 1M-token context window with up to 384K output tokens for high-throughput workloads. Focused on text input and output, it offers toggleable reasoning alongside streaming, function calling, structured outputs, and implicit context caching. Engineering teams apply it to repository-scale coding, long-document synthesis, and concurrent agent pipelines where permissive weights and extended output capacity matter, though native image or audio inputs require separate multimodal models."
-  },
-  "sources": [
-    "source:deepseek/api-docs"
-  ],
-  "descriptionBasis": {
-    "zh-CN": {
-      "factPaths": [
-        "/name",
-        "/publisher",
-        "/positioning",
-        "/architecture",
-        "/limits",
-        "/modalities",
-        "/reasoning",
-        "/features"
-      ],
-      "revision": "r1",
-      "factFingerprint": "sha256:4101091965a6919bf20c6787c1be4bc76dff566422623c42d63e6cd355fd054d",
-      "reviewedAt": "2026-12-29"
+  {
+    "name": "Kimi K3.2 Flash",
+    "family": "family:moonshot/kimi-k",
+    "publisher": "org:moonshot/moonshot",
+    "revision": "2026-12-29.1",
+    "tasks": [
+      "text-generation",
+      "reasoning",
+      "code",
+      "image-understanding",
+      "video-understanding"
+    ],
+    "positioning": [
+      "fast"
+    ],
+    "stage": "ga",
+    "release": {
+      "date": "2026-12-22",
+      "dateStatus": "confirmed",
+      "source": "source:moonshot/k32-quickstart",
+      "sourceKind": "api_docs"
     },
-    "en": {
-      "factPaths": [
-        "/name",
-        "/publisher",
-        "/positioning",
-        "/architecture",
-        "/limits",
-        "/modalities",
-        "/reasoning",
-        "/features"
+    "architecture": {
+      "kind": "moe",
+      "openWeights": false
+    },
+    "limits": {
+      "contextWindow": 1048576,
+      "thinkingIncludedInOutput": true
+    },
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "video"
       ],
-      "revision": "r1",
-      "factFingerprint": "sha256:4101091965a6919bf20c6787c1be4bc76dff566422623c42d63e6cd355fd054d",
-      "reviewedAt": "2026-12-29"
-    }
+      "output": [
+        "text",
+        "tool-call"
+      ],
+      "ingestionPaths": {
+        "image": "native",
+        "video": "native"
+      }
+    },
+    "reasoning": {
+      "supported": true,
+      "toggleable": false,
+      "defaultEffort": "max",
+      "effortLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "thinkingIncludedInOutput": true
+    },
+    "features": {
+      "stream": true,
+      "function_calling": true,
+      "parallel_function_calling": true,
+      "structured_output": true,
+      "json_schema": true,
+      "vision": true,
+      "video_input": true,
+      "reasoning": true,
+      "interleaved_thinking": true,
+      "computer_use": true,
+      "context_caching_implicit": true,
+      "web_search": true
+    },
+    "parameters": {
+      "thinking": {
+        "behavior": "rejected",
+        "note": "Thinking is always enabled on K3 series; use reasoning_effort to control depth."
+      },
+      "reasoning_effort": {
+        "behavior": "effective",
+        "defaultValue": "max",
+        "note": "Accepts low, medium, high, xhigh, or max."
+      },
+      "temperature": {
+        "behavior": "ignored",
+        "defaultValue": "1.0",
+        "note": "Sampling temperature is fixed at 1.0."
+      },
+      "top_p": {
+        "behavior": "ignored",
+        "defaultValue": "0.95",
+        "note": "Sampling top_p is fixed at 0.95."
+      }
+    },
+    "description": {
+      "zh-CN": "Kimi K3.2 Flash 是月之暗面发布的首个 Flash 模型，该模型面向日常工作，主打速度与成本效率，支持 1M Token 上下文，原生支持图片和视频输入。在 Kimi 模型家族中，K3.1 Pro 在更难的任务上仍然更强，K3.2 Flash 与其他前沿模型相比也仍有差距。月之暗面建议由 K3.1 Pro 负责编排与任务拆解，由 K3.2 Flash 作为子智能体（subagent）并行执行代码库探索、改动实现和测试。",
+      "en": "Kimi K3.2 Flash is the first Flash-tier model from Moonshot AI, purpose-built for everyday work with a focus on speed and cost efficiency, offering a 1M-token context window alongside native image and video understanding. Within the Kimi lineup, K3.1 Pro remains stronger on harder problems and K3.2 Flash still trails frontier models on complex tasks. Moonshot AI recommends pairing K3.1 Pro for planning and task decomposition with K3.2 Flash running as parallel subagents for repository exploration, code edits, and test execution."
+    },
+    "descriptionBasis": {
+      "zh-CN": {
+        "factPaths": [
+          "/name",
+          "/family",
+          "/release/date",
+          "/limits",
+          "/modalities",
+          "/reasoning",
+          "/features",
+          "/parameters"
+        ],
+        "revision": "2026-12-29.1",
+        "factFingerprint": "sha256:db4151ce107efcc3d20db9958e2f30fa829ae1f5b53adf6a264d282840d38236",
+        "reviewedAt": "2026-12-30"
+      },
+      "en": {
+        "factPaths": [
+          "/name",
+          "/family",
+          "/release/date",
+          "/limits",
+          "/modalities",
+          "/reasoning",
+          "/features",
+          "/parameters"
+        ],
+        "revision": "2026-12-29.1",
+        "factFingerprint": "sha256:db4151ce107efcc3d20db9958e2f30fa829ae1f5b53adf6a264d282840d38236",
+        "reviewedAt": "2026-12-30"
+      }
+    },
+    "docsUrl": "https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart",
+    "sources": [
+      "source:moonshot/k32-quickstart",
+      "source:moonshot/pricing-chat-zh",
+      "source:moonshot/pricing-chat-en"
+    ]
+  },
+  {
+    "name": "Claude Opus 5.6",
+    "family": "family:anthropic/claude-opus",
+    "publisher": "org:anthropic/anthropic",
+    "revision": "r1",
+    "tasks": [
+      "text-generation",
+      "code",
+      "reasoning",
+      "image-understanding",
+      "decision"
+    ],
+    "positioning": [
+      "flagship",
+      "reasoning"
+    ],
+    "stage": "ga",
+    "release": {
+      "date": "2026-12-21",
+      "dateStatus": "confirmed",
+      "source": "source:anthropic/news-claude-opus-5-6-sonnet-5-6",
+      "sourceKind": "official_blog"
+    },
+    "inherits": {
+      "from": "model:anthropic/claude-opus-5-5",
+      "revision": "r1"
+    },
+    "architecture": {
+      "openWeights": false,
+      "modelCardUrl": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+      "knowledgeCutoff": "2026-10"
+    },
+    "limits": {
+      "contextWindow": {
+        "raw": "1M",
+        "exact": 1000000,
+        "unit": "tokens"
+      },
+      "maxOutputTokens": 128000,
+      "thinkingIncludedInOutput": true
+    },
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "document"
+      ],
+      "output": [
+        "text",
+        "tool-call",
+        "computer-action",
+        "structured-data"
+      ],
+      "inputFormats": [
+        "pdf",
+        "png",
+        "jpeg",
+        "webp"
+      ],
+      "outputFormats": [
+        "json",
+        "markdown"
+      ],
+      "ingestionPaths": {
+        "image": "native",
+        "pdf": "native"
+      }
+    },
+    "reasoning": {
+      "supported": true,
+      "toggleable": false,
+      "defaultEffort": "medium",
+      "effortLevels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "thinkingIncludedInOutput": true
+    },
+    "features": {
+      "function_calling": true,
+      "parallel_function_calling": true,
+      "prompt_caching": true,
+      "extended_thinking": false,
+      "adaptive_thinking": true,
+      "interleaved_thinking": true,
+      "structured_output": true,
+      "strict_tools": true,
+      "stream": true,
+      "vision": true,
+      "pdf_input": true,
+      "computer_use": true,
+      "batch_api": true,
+      "web_search": true,
+      "code_execution": true,
+      "tool_search": true,
+      "assistant_prefill": false,
+      "fast_mode": {
+        "state": "conditional",
+        "conditions": [
+          "Available on Claude Models on Google Cloud (Anthropic managed); not listed for Claude API"
+        ],
+        "source": "source:anthropic/fast-mode"
+      }
+    },
+    "parameters": {
+      "output_config.effort": {
+        "behavior": "effective",
+        "defaultValue": "medium",
+        "note": "Supported effort levels: low, medium, high, xhigh, max."
+      },
+      "inference_geo": {
+        "behavior": "effective",
+        "defaultValue": "global",
+        "note": "Supports 'global' and 'us' (US-only processing billed at 1.1x on Claude 4.6+)."
+      },
+      "assistant_prefill": {
+        "behavior": "rejected",
+        "note": "Final assistant message prefill is rejected on Claude 4.6+ and Mythos Preview."
+      }
+    },
+    "description": {
+      "zh-CN": "Claude Opus 5.6 是 Anthropic 发布的主力模型，用以接替 Claude Opus 5.5，面向代码编写、分析与设计等任务，Anthropic 表示，Opus 5.6 比 Opus 5.5 更注重深入阅读资料并检查自身工作，视觉与空间理解能力提升明显，更擅长仿真与可视化、前端开发、密集图表阅读及 3D 建模。Opus 5.6 还同时强化了生物、网络安全、密码学及部分 AI 研究场景的安全防护。",
+      "en": "Claude Opus 5.6 is Anthropic's workhorse model succeeding Claude Opus 5.5 for coding, analysis, and design workflows. According to Anthropic, Opus 5.6 puts greater emphasis on reading reference material deeply and checking its own work, while delivering notable gains in visual and spatial understanding. It stands out at simulation and visualization, frontend engineering, dense chart interpretation, and 3D modeling, while strengthening safety safeguards across biological, cybersecurity, cryptographic, and selected AI research scenarios."
+    },
+    "descriptionBasis": {
+      "zh-CN": {
+        "factPaths": [
+          "/name",
+          "/family",
+          "/positioning",
+          "/limits/contextWindow",
+          "/limits/maxOutputTokens",
+          "/reasoning",
+          "/features",
+          "/inherits",
+          "/architecture/knowledgeCutoff"
+        ],
+        "revision": "r1",
+        "factFingerprint": "sha256:0f2fe91c444c1bfdfbe614e9aa91863fd4b8631746af85b9a59207995b432028",
+        "reviewedAt": "2026-12-30",
+        "omittedChecklistItems": [
+          {
+            "item": "specs_and_capabilities",
+            "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+          }
+        ]
+      },
+      "en": {
+        "factPaths": [
+          "/name",
+          "/family",
+          "/positioning",
+          "/limits/contextWindow",
+          "/limits/maxOutputTokens",
+          "/reasoning",
+          "/features",
+          "/inherits",
+          "/architecture/knowledgeCutoff"
+        ],
+        "revision": "r1",
+        "factFingerprint": "sha256:0f2fe91c444c1bfdfbe614e9aa91863fd4b8631746af85b9a59207995b432028",
+        "reviewedAt": "2026-12-30",
+        "omittedChecklistItems": [
+          {
+            "item": "specs_and_capabilities",
+            "reason": "Parameter count is not publicly disclosed by Anthropic; verified limits and capabilities are covered in prose."
+          }
+        ]
+      }
+    },
+    "docsUrl": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "tags": [
+      "tokenizer-v2-4.7-plus"
+    ],
+    "sources": [
+      "source:anthropic/news-claude-opus-5-6-sonnet-5-6",
+      "source:anthropic/models-overview",
+      "source:anthropic/thinking",
+      "source:anthropic/structured-outputs",
+      "source:anthropic/fast-mode",
+      "source:anthropic/effort"
+    ],
+    "evidence": {
+      "/release": "source:anthropic/news-claude-opus-5-6-sonnet-5-6",
+      "/limits": "source:anthropic/models-overview",
+      "/features": "source:anthropic/models-overview",
+      "/features/assistant_prefill": "source:anthropic/thinking-config",
+      "/features/strict_tools": "source:anthropic/structured-outputs",
+      "/features/fast_mode": "source:anthropic/fast-mode"
+    },
+    "notes": "Uses Anthropic's newer tokenizer (~30% more tokens for the same text compared to Claude Sonnet 4.6 and earlier)."
+  },
+  {
+    "name": "GPT-Ada",
+    "family": "family:openai/gpt-voyager",
+    "publisher": "org:openai/openai",
+    "revision": "1",
+    "tasks": [
+      "text-generation",
+      "code",
+      "reasoning",
+      "image-understanding",
+      "audio-understanding",
+      "video-understanding",
+      "decision"
+    ],
+    "positioning": [
+      "frontier",
+      "reasoning"
+    ],
+    "stage": "preview",
+    "release": {
+      "date": "2026-12-21",
+      "dateStatus": "confirmed",
+      "source": "source:openai/blog-gpt-ada-voyager",
+      "sourceKind": "official_blog"
+    },
+    "architecture": {
+      "openWeights": false
+    },
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "reasoning": {
+      "supported": true
+    },
+    "features": {
+      "reasoning": true,
+      "vision": true,
+      "audio_input": true,
+      "video_input": true
+    },
+    "safetyEvaluations": [
+      {
+        "framework": "OpenAI Preparedness Framework",
+        "version": "2",
+        "domain": "Cybersecurity",
+        "rating": "Critical",
+        "evaluator": "org:openai/openai",
+        "source": "source:openai/system-card-gpt-ada"
+      },
+      {
+        "framework": "OpenAI Preparedness Framework",
+        "version": "2",
+        "domain": "Biological and Chemical",
+        "rating": "High",
+        "evaluator": "org:openai/openai",
+        "source": "source:openai/system-card-gpt-ada"
+      },
+      {
+        "framework": "OpenAI Preparedness Framework",
+        "version": "2",
+        "domain": "AI Self-Improvement",
+        "rating": "High",
+        "evaluator": "org:openai/openai",
+        "source": "source:openai/system-card-gpt-ada"
+      }
+    ],
+    "description": {
+      "zh-CN": "GPT-Ada 以 19 世纪数学家 Ada Lovelace 命名，是 OpenAI 推出的 OpenAI Voyager 计划面向少数企业与研究机构开放的首个前沿智能模型。GPT-Ada 在芯片设计、GPU 内核优化、3D 动画与游戏开发、机器人控制、物理工程、事件预测和复杂软件工程上表现出色，GPT-Ada 在 OpenAI 准备度框架（Preparedness Framework）下与 GPT-6.3 Astra 评级一致，网络安全达到 Critical 级别，生物化学与 AI 自我改进达到 High 级别。",
+      "en": "Named after nineteenth-century mathematician Ada Lovelace, GPT-Ada is the first frontier intelligence model introduced under the OpenAI Voyager program for selected enterprises and research institutions. It excels at chip design, GPU kernel optimization, 3D animation and game development, robotics control, physical engineering, event forecasting, and complex software engineering. Under OpenAI's Preparedness Framework, GPT-Ada matches the risk tier profile of GPT-6.3 Astra, reaching Critical in Cybersecurity and High in both Biological and Chemical capabilities and AI Self-Improvement."
+    },
+    "descriptionBasis": {
+      "zh-CN": {
+        "factPaths": [
+          "/family",
+          "/positioning",
+          "/stage",
+          "/release/date",
+          "/architecture/openWeights",
+          "/modalities",
+          "/reasoning",
+          "/safetyEvaluations"
+        ],
+        "revision": "1",
+        "factFingerprint": "sha256:541d6302d6630bd5bc534e2427603368f708e6be492df758eaf34456b2049800",
+        "reviewedAt": "2026-12-30"
+      },
+      "en": {
+        "factPaths": [
+          "/family",
+          "/positioning",
+          "/stage",
+          "/release/date",
+          "/architecture/openWeights",
+          "/modalities",
+          "/reasoning",
+          "/safetyEvaluations"
+        ],
+        "revision": "1",
+        "factFingerprint": "sha256:541d6302d6630bd5bc534e2427603368f708e6be492df758eaf34456b2049800",
+        "reviewedAt": "2026-12-30"
+      }
+    },
+    "docsUrl": "https://openai.com/index/voyager/",
+    "tags": [
+      "openai",
+      "voyager",
+      "gpt-ada",
+      "frontier",
+      "preview",
+      "multimodal",
+      "reasoning"
+    ],
+    "sources": [
+      "source:openai/blog-gpt-ada-voyager",
+      "source:openai/system-card-gpt-ada"
+    ],
+    "notes": "Invitation-only preview model under the OpenAI Voyager program; commercial API pricing, public call IDs, and context limits have not been published as of 2026-12-29."
+  },
+  {
+    "name": "Gemini Helium",
+    "family": "family:google/gemini-flash",
+    "publisher": "org:google/deepmind",
+    "revision": "2026-12-29",
+    "tasks": [
+      "text-generation",
+      "code",
+      "reasoning",
+      "image-understanding",
+      "video-understanding",
+      "audio-understanding"
+    ],
+    "positioning": [
+      "workhorse",
+      "fast",
+      "reasoning"
+    ],
+    "stage": "ga",
+    "release": {
+      "date": "2026-12-18",
+      "dateStatus": "confirmed",
+      "source": "source:google/gemini-api-deprecations",
+      "sourceKind": "api_docs"
+    },
+    "architecture": {
+      "openWeights": false,
+      "modelCardUrl": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Helium-Model-Card.pdf",
+      "knowledgeCutoff": "2026-03"
+    },
+    "limits": {
+      "contextWindow": 1048576,
+      "maxInputTokens": 1048576,
+      "maxOutputTokens": 65536,
+      "thinkingIncludedInOutput": true
+    },
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "audio",
+        "video",
+        "document"
+      ],
+      "output": [
+        "text",
+        "tool-call",
+        "structured-data"
+      ],
+      "inputFormats": [
+        "pdf",
+        "png",
+        "jpeg",
+        "webp",
+        "mp3",
+        "wav",
+        "mp4"
+      ],
+      "outputFormats": [
+        "json",
+        "markdown"
+      ]
+    },
+    "reasoning": {
+      "supported": true,
+      "toggleable": true,
+      "defaultEffort": "medium",
+      "effortLevels": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "thinkingIncludedInOutput": true
+    },
+    "features": {
+      "function_calling": true,
+      "parallel_function_calling": true,
+      "structured_output": true,
+      "json_schema": true,
+      "stream": true,
+      "vision": true,
+      "audio_input": true,
+      "video_input": true,
+      "pdf_input": true,
+      "web_search": true,
+      "code_execution": true,
+      "computer_use": true,
+      "file_search": true,
+      "batch_api": true,
+      "reasoning": true,
+      "extended_thinking": true,
+      "adaptive_thinking": true,
+      "context_caching_implicit": true,
+      "context_caching_explicit": false
+    },
+    "description": {
+      "zh-CN": "Gemini Helium 是 Google 发布的面向高并发任务、代码编写、文档分析、混合长度视频处理及并行子智能体（parallel subagents）工作流的高速低成本模型，接替此前的 Gemini 4 Hydrogen。Gemini Helium 支持文本、图像、视频、音频以及 PDF、Office 和 OpenDocument 文档输入，输出为纯文本。该模型支持 1M token 上下文窗口，新增 minimal 思考强度档位，默认档位为 high。",
+      "en": "Gemini Helium is a high-speed, low-cost model from Google succeeding Gemini 4 Hydrogen, built for high-concurrency workloads, software engineering, document analysis, mixed-length video processing, and parallel subagent workflows. It accepts text, image, video, and audio inputs alongside PDF, Office, and OpenDocument files, producing text-only output across a 1M-token context window. Gemini Helium adds a minimal thinking effort tier for low-latency tasks while setting high as its default thinking effort level."
+    },
+    "descriptionBasis": {
+      "zh-CN": {
+        "factPaths": [
+          "/name",
+          "/family",
+          "/positioning",
+          "/stage",
+          "/release/date",
+          "/limits",
+          "/modalities",
+          "/reasoning",
+          "/architecture/knowledgeCutoff"
+        ],
+        "revision": "2026-12-29",
+        "factFingerprint": "sha256:6b5927d0430085557a6bcdc74e2df455e78868196365d1928f35b9eba9efef84",
+        "reviewedAt": "2026-12-30"
+      },
+      "en": {
+        "factPaths": [
+          "/name",
+          "/family",
+          "/positioning",
+          "/stage",
+          "/release/date",
+          "/limits",
+          "/modalities",
+          "/reasoning",
+          "/architecture/knowledgeCutoff"
+        ],
+        "revision": "2026-12-29",
+        "factFingerprint": "sha256:6b5927d0430085557a6bcdc74e2df455e78868196365d1928f35b9eba9efef84",
+        "reviewedAt": "2026-12-30"
+      }
+    },
+    "docsUrl": "https://aistudio.google.com/docs/models/gemini-helium",
+    "tags": [
+      "gemini-4",
+      "workhorse",
+      "parallel-subagents",
+      "agentic-video",
+      "minimal-to-xhigh"
+    ],
+    "sources": [
+      "source:google/gemini-api-models",
+      "source:google/gemini-api-deprecations",
+      "source:google/model-card-gemini-helium"
+    ]
   }
-}
+]

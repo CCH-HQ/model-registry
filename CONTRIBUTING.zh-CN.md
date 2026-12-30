@@ -251,15 +251,16 @@ bun run build:json
   - 保证 `resultKind` 与 `benchmark.kind` 匹配（绝不把 `arena` 的 `human_preference_rating` 记成 `benchmark_score`，反之亦然）。
   - 精确锚定快照（`target.snapshot`），不同思考预算、推理强度、脚手架或提示词拆分为独立结果文件；严格区分样本量（`score.sampleSize`）与重复试验次数（`config.runs`）；动态榜单按日期留存快照（`snapshotDate` / `observedAt`），不覆盖历史排名。
 
-### 场景 5：原创中英双语描述（`zh-CN` + `en`）
+### 场景 5：有阅读欲望、挑亮点撰写的中英双语描述（`zh-CN` + `en`）
 
-参考 [`.agents/skills/write-descriptions/SKILL.md`](.agents/skills/write-descriptions/SKILL.md)：
+参考 [`.agents/skills/write-descriptions/SKILL.md`](.agents/skills/write-descriptions/SKILL.md)，写作前请直接对照 [`.agents/skills/write-descriptions/examples/good.jsonc`](.agents/skills/write-descriptions/examples/good.jsonc) 中的 5 篇官方标杆示例（`Hy4.1 flash`、`Kimi K3.2 Flash`、`Claude Opus 5.6`、`GPT-Ada`、`Gemini Helium`）：
 
 1. 每个正式模型（以及主要组织、家族、提供商、资源与评测基准）**必须**同时提供 `description["zh-CN"]` 与 `description.en`。
-2. 以单段自然流畅的文字覆盖 **7 项内容核对清单**：(1) 官方公开名称、(2) 发布实验室、(3) 有依据的产品档位定位、(4) 前代或快照演进关系（如适用）、(5) 已核实参数与能力、(6) 核心优势与适用任务、(7) 该代或该快照的特有更新点。
-3. **字数参考（非阻断建议）**：中文 `120–240` 个汉字，英文 `70–140` 个单词。两种语言均应基于同一组结构化事实分别地道原创撰写（按 CC0-1.0 奉献，严禁照搬营销段落或直接提交未经润色的机翻）。
-4. **严格禁写内容**：禁止出现任何实时价格（`$`/`¥`/`元`/`CNY`/`USD`）、折扣、评测分数或排名、当前可用性/灰度开放状态，以及营销套话与时效性最高级（`最新`、`最先进`、`最强`、`SOTA`、`latest`、`most advanced`、`state-of-the-art`、`best-in-class`）。有官方依据的产品档位词（`旗舰`/`flagship`、`主力`/`workhorse`、`快速`/`fast`、`轻量`/`lightweight`）允许使用。
-5. 维护 `descriptionBasis`（引用字段路径、修订号与数值指纹）。当 `bun run registry impact` 报告 `descriptionBasis` 漂移时，必须同时复核并更新**中英双语**后再刷新指纹。
+2. **挑亮点写、让人有读的欲望，切忌复读 JSON 字段**：重点提炼模型最亮眼的定位、代际升级、训练或能力突破、具体擅长的真实场景，以及官方建议的家族协作/使用方式（例如“由 K3.1 Pro 编排拆解、K3.2 Flash 并行执行子智能体”）。**官方发布口径与合理营销表述是可以参考并自然引述的**（如“Anthropic 表示……”、“高性价比”、“主打速度与成本效率”、“视觉与空间理解能力提升明显”、“在……上表现出色”），不要干瘪地罗列 `stream`、`function_calling`、`json_schema` 等常规布尔标志。
+3. 以单段自然流畅的文字覆盖 **7 项内容核对清单**：(1) 官方公开名称（如有特色命名背景可点题）、(2) 发布实验室、(3) 清晰鲜明的产品定位、(4) 前代或家族协作关系（如适用）、(5) 最具辨识度的参数与能力亮点、(6) 具体擅长的方向与任务、(7) 本代模型的特色更新。
+4. **字数参考（非阻断建议）**：中文 `120–240` 个汉字，英文 `70–140` 个单词。两种语言均应基于同一组已核实事实分别地道撰写（按 CC0-1.0 奉献，严禁直接提交未经润色的机翻）。
+5. **严格禁写内容**：禁止出现任何实时价格（`$`/`¥`/`元`/`CNY`/`USD`）、折扣、具体评测分数或榜单名次、当前可用性/灰度开放状态，以及会随时间过时的绝对最高级（`最新`、`最先进`、`最强`、`SOTA`、`latest`、`most advanced`、`state-of-the-art`、`best-in-class`）。鼓励使用有依据的档位与亮点表达（`旗舰`/`flagship`、`主力`/`workhorse`、`高性价比`/`cost-efficient`、`高速低成本`、`快速`/`fast`、`轻量`/`lightweight`、`前沿`/`frontier`、`提升明显`、`表现出色`）。
+6. 维护 `descriptionBasis`（引用字段路径、修订号与数值指纹）。当 `bun run registry impact` 报告 `descriptionBasis` 漂移时，必须同时复核并更新**中英双语**后再刷新指纹。
 
 ### 场景 6：厂商/提供商强制图标要求、SVG 资产与 3 核心变体
 

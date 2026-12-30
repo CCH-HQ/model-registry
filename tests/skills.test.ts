@@ -12,7 +12,12 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { RELEASE_EVIDENCE_PRIORITY } from "../rules/families.ts";
-import { parseEntityJsonc, type SchemaName } from "../schemas/index.ts";
+import {
+  collectJsoncDiagnostics,
+  ENTITY_SCHEMAS,
+  parseEntityJsonc,
+  type SchemaName,
+} from "../schemas/index.ts";
 import { sourceKindEnum } from "../schemas/primitives.ts";
 
 const REPO_ROOT = resolve(import.meta.dir, "..");
@@ -268,8 +273,21 @@ describe("skill examples/good*.jsonc schema validation", () => {
 
     for (const [relPath, schemaKind] of Object.entries(GOOD_EXAMPLE_SCHEMAS)) {
       const raw = readFileSync(join(SKILLS_ROOT, relPath), "utf8");
-      const parsed = parseEntityJsonc(schemaKind, raw);
-      expect(parsed, `${relPath} should parse as ${schemaKind}`).toBeTruthy();
+      const { diagnostics, value } = collectJsoncDiagnostics(raw, {
+        file: relPath,
+        allowFiniteFloats: schemaKind === "icon",
+      });
+      expect(diagnostics, `${relPath} JSONC diagnostics`).toEqual([]);
+      if (Array.isArray(value)) {
+        expect(value.length, `${relPath} array should be non-empty`).toBeGreaterThan(0);
+        for (const item of value) {
+          const parsed = ENTITY_SCHEMAS[schemaKind].parse(item);
+          expect(parsed, `${relPath} item should parse as ${schemaKind}`).toBeTruthy();
+        }
+      } else {
+        const parsed = parseEntityJsonc(schemaKind, raw);
+        expect(parsed, `${relPath} should parse as ${schemaKind}`).toBeTruthy();
+      }
     }
   });
 });
@@ -679,7 +697,7 @@ describe("skill scripts execution on good and bad examples", () => {
     expect(badArena.output).toContain("LINT_BENCHMARK_EXECUTOR_UNIT_MISMATCH");
   }, 120_000);
 
-  test("write-descriptions/scripts/check-description.ts passes good.jsonc (--strict & --compute-basis) and rejects bad.jsonc", () => {
+  test("write-descriptions/scripts/check-description.ts passes all 5 canonical exemplars in good.jsonc (--strict & --compute-basis) and rejects bad.jsonc", () => {
     const script = "write-descriptions/scripts/check-description.ts";
 
     const goodStrict = runSkillScript(script, [
@@ -689,9 +707,15 @@ describe("skill scripts execution on good and bad examples", () => {
     ]);
     expect(goodStrict.exitCode, goodStrict.output).toBe(0);
     expect(goodStrict.output).toContain("PASS");
-    expect(goodStrict.output).toContain(
-      "sha256:4101091965a6919bf20c6787c1be4bc76dff566422623c42d63e6cd355fd054d",
-    );
+    for (const modelName of [
+      "Hy4.1 flash",
+      "Kimi K3.2 Flash",
+      "Claude Opus 5.6",
+      "GPT-Ada",
+      "Gemini Helium",
+    ]) {
+      expect(goodStrict.output).toContain(modelName);
+    }
 
     const badDesc = runSkillScript(script, [
       ".agents/skills/write-descriptions/examples/bad.jsonc",

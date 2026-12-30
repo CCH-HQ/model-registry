@@ -1,13 +1,30 @@
 {
   "name": "Hy4.1 flash",
-  "publisher": "org:tencent/hunyuan",
   "family": "family:tencent/hy-flagship",
+  "publisher": "org:tencent/hunyuan",
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "coding",
+    "vision-understanding"
+  ],
   "stage": "ga",
   "release": {
-    "dateStatus": "confirmed",
     "date": "2026-12-22",
+    "dateStatus": "confirmed",
     "source": "source:tencent/hy4-1-flash-hf",
     "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "Tencent-Hunyuan-Community",
+    "weightsUrl": "https://huggingface.co/tencent/Hy4.1-flash"
+  },
+  "limits": {
+    "contextWindow": 1000000,
+    "maxInputTokens": 960000,
+    "maxOutputTokens": 65536
   },
   "modalities": {
     "input": [
@@ -17,23 +34,6 @@
     "output": [
       "text"
     ]
-  },
-  "tasks": [
-    "text-generation",
-    "reasoning",
-    "coding",
-    "vision-understanding"
-  ],
-  "limits": {
-    "contextWindow": 1000000,
-    "maxInputTokens": 960000,
-    "maxOutputTokens": 65536
-  },
-  "architecture": {
-    "kind": "transformer",
-    "openWeights": true,
-    "license": "Tencent-Hunyuan-Community",
-    "weightsUrl": "https://huggingface.co/tencent/Hy4.1-flash"
   },
   "features": {
     "streaming": {
@@ -58,15 +58,9 @@
     }
   },
   "description": {
-    "zh-CN": "Hy4.1 flash 是腾讯混元团队于二〇二六年十二月二十二日发布的轻量多模态基础模型，同时通过 Hugging Face 开放权重并在腾讯云 TokenHub 以托管接口形式提供商业调用。该模型具备百万级上下文窗口、九十六万输入上限与六十四千令牌输出上限，原生支持图像理解、保留式深度思考、结构化输出、函数调用及提示词缓存命中。作为混元四代体系内面向高吞吐与长上下文任务构建的轻量版本，它广泛服务于多轮智能体编排、代码分析与长文档问答。",
-    "en": "Hy4.1 flash is a lightweight multimodal foundation model released by Tencent Hunyuan on December 22, 2026, distributed both with open weights on Hugging Face and as a managed API on Tencent Cloud TokenHub. It offers a 1M-token context window (960K max input, 64K max output) alongside image understanding, preserved chain-of-thought reasoning, structured outputs, function calling, and prompt caching. Positioned for high-throughput long-context workloads within the Hy4 family, it supports multi-turn agents, code analysis, and large document Q&A."
+    "zh-CN": "Hy4.1 flash 是腾讯混元实验室发布的高性价比多模态模型，作为 Hy4 flash 的升级版本，总参数量约 220B、单 token 激活约 12B，原生支持文本与图像输入，上下文窗口达 1M Token。Hy4.1 flash 扩大了后训练规模并将 WorkBuddy Harness 引入强化学习训练，擅长PPT 编辑、Word 文档与表格处理等日常办公任务，及前端编程、视觉设计、电脑操作（Computer Use）等任务。",
+    "en": "Hy4.1 flash is a cost-efficient multimodal model from Tencent Hunyuan Laboratory succeeding Hy4 flash, featuring roughly 220B total parameters with about 12B active per token, native text and image input, and a 1M-token context window. Expanded post-training scale and reinforcement learning with WorkBuddy Harness sharpen its real-world execution across everyday office workflows—such as PowerPoint editing, Word document authoring, and spreadsheet processing—as well as frontend development, visual design, and computer-use interaction."
   },
-  "docsUrl": "https://cloud.tencent.com/document/product/1823/130051",
-  "sources": [
-    "source:tencent/hy4-1-flash-hf",
-    "source:tencent/tokenhub-models",
-    "source:tencent/hunyuan-3d-pricing"
-  ],
   "descriptionBasis": {
     "zh-CN": {
       "factPaths": [
@@ -80,7 +74,7 @@
       ],
       "revision": "r1",
       "factFingerprint": "sha256:4e24f7cf567433e597979e5e6372f141e4c511c0044724ac91b8c4cc712ab68a",
-      "reviewedAt": "2026-12-29"
+      "reviewedAt": "2026-12-30"
     },
     "en": {
       "factPaths": [
@@ -94,7 +88,13 @@
       ],
       "revision": "r1",
       "factFingerprint": "sha256:4e24f7cf567433e597979e5e6372f141e4c511c0044724ac91b8c4cc712ab68a",
-      "reviewedAt": "2026-12-29"
+      "reviewedAt": "2026-12-30"
     }
-  }
+  },
+  "docsUrl": "https://cloud.tencent.com/document/product/1823/130051",
+  "sources": [
+    "source:tencent/hy4-1-flash-hf",
+    "source:tencent/tokenhub-models",
+    "source:tencent/hunyuan-3d-pricing"
+  ]
 }

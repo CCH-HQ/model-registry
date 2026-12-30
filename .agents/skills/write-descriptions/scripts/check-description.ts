@@ -9,6 +9,7 @@ import {
 } from "../../../../rules/descriptions.ts";
 import {
   collectJsoncDiagnostics,
+  ENTITY_SCHEMAS,
   parseEntityJsonc,
   type SchemaName,
 } from "../../../../schemas/index.ts";
@@ -123,96 +124,114 @@ function main(): number {
     return 1;
   }
 
-  const kind: DescriptiveKind = explicitKind ?? inferKind(parsedRaw);
-  let entity: Record<string, unknown>;
-  try {
-    entity = parseEntityJsonc(kind as SchemaName, raw, { file: displayPath }) as Record<
-      string,
-      unknown
-    >;
-  } catch (err) {
-    errors.push(
-      `[SCHEMA_${kind.toUpperCase()}] ${err instanceof Error ? err.message : String(err)}`,
-    );
-    for (const e of errors) console.error(`  ERROR ${e}`);
+  const itemsToAudit: Array<{ label: string; value: unknown; isArrayItem: boolean }> =
+    Array.isArray(parsedRaw)
+      ? parsedRaw.map((item, idx) => ({
+          label: `${displayPath}[${idx}]`,
+          value: item,
+          isArrayItem: true,
+        }))
+      : [{ label: displayPath, value: parsedRaw, isArrayItem: false }];
+
+  if (itemsToAudit.length === 0) {
+    console.error(`  ERROR [EMPTY_ARRAY] ${displayPath}: example array is empty.`);
     return 1;
   }
 
-  const description = entity.description as Record<string, string> | undefined;
-  const descriptionBasis = entity.descriptionBasis as
-    | Record<
-        string,
-        {
-          factPaths: string[];
-          revision?: string;
-          factFingerprint: string;
-          reviewedAt?: string;
-          warningOverrides?: Array<{ term: string; context: string }>;
-        }
-      >
-    | undefined;
-
-  const zhText = description?.["zh-CN"] ?? "";
-  const enText = description?.en ?? "";
-  const zhCount = countZhChars(zhText);
-  const enCount = countEnWords(enText);
-
-  const diags = validateEntityDescription({
-    entityId: String(entity.name ?? displayPath),
-    file: displayPath,
-    raw,
-    entityData: entity,
-    description,
-    descriptionBasis,
-    isFormalModel: kind === "model",
-  });
-
-  for (const d of diags) {
-    if (d.severity === "error") {
-      errors.push(`[${d.ruleId}] ${d.pointer ?? ""}: ${d.message}`);
-    } else {
-      warnings.push(`[${d.ruleId}] ${d.pointer ?? ""}: ${d.message}`);
-    }
-  }
-
-  console.log(`Description Audit: ${displayPath} (kind=${kind})`);
-  console.log(`  zh-CN length: ${zhCount} chars${kind === "model" ? " (target 120–240)" : ""}`);
-  console.log(`  en length:    ${enCount} words${kind === "model" ? " (target 70–140)" : ""}`);
-
-  if (kind === "model") {
-    const today = new Date().toISOString().slice(0, 10);
-    const zhPaths = descriptionBasis?.["zh-CN"]?.factPaths ?? defaultFactPathsForModel(entity);
-    const enPaths = descriptionBasis?.en?.factPaths ?? zhPaths;
-    const zhHash = computeFactFingerprint(entity, zhPaths);
-    const enHash = computeFactFingerprint(entity, enPaths);
-    const hasDrift = diags.some((d) => d.ruleId === "DESC_BASIS_DRIFT");
-
-    if (computeBasis || !descriptionBasis || hasDrift) {
-      const snippet = {
-        descriptionBasis: {
-          "zh-CN": {
-            factPaths: zhPaths,
-            revision: descriptionBasis?.["zh-CN"]?.revision ?? "r1",
-            factFingerprint: zhHash,
-            reviewedAt: today,
-          },
-          en: {
-            factPaths: enPaths,
-            revision: descriptionBasis?.en?.revision ?? "r1",
-            factFingerprint: enHash,
-            reviewedAt: today,
-          },
-        },
-      };
-      console.log("  Suggested descriptionBasis (paste into model.jsonc after reviewing copy):");
-      console.log(
-        JSON.stringify(snippet, null, 2)
-          .split("\n")
-          .map((l) => `    ${l}`)
-          .join("\n"),
+  for (const item of itemsToAudit) {
+    const kind: DescriptiveKind = explicitKind ?? inferKind(item.value);
+    let entity: Record<string, unknown>;
+    try {
+      entity = item.isArrayItem
+        ? (ENTITY_SCHEMAS[kind as SchemaName].parse(item.value) as Record<string, unknown>)
+        : (parseEntityJsonc(kind as SchemaName, raw, { file: displayPath }) as Record<
+            string,
+            unknown
+          >);
+    } catch (err) {
+      errors.push(
+        `[SCHEMA_${kind.toUpperCase()}] (${item.label}) ${err instanceof Error ? err.message : String(err)}`,
       );
-    } else {
-      console.log(`  descriptionBasis fingerprint: ${zhHash} (in sync)`);
+      continue;
+    }
+
+    const description = entity.description as Record<string, string> | undefined;
+    const descriptionBasis = entity.descriptionBasis as
+      | Record<
+          string,
+          {
+            factPaths: string[];
+            revision?: string;
+            factFingerprint: string;
+            reviewedAt?: string;
+            warningOverrides?: Array<{ term: string; context: string }>;
+          }
+        >
+      | undefined;
+
+    const zhText = description?.["zh-CN"] ?? "";
+    const enText = description?.en ?? "";
+    const zhCount = countZhChars(zhText);
+    const enCount = countEnWords(enText);
+    const entityLabel = String(entity.name ?? item.label);
+
+    const diags = validateEntityDescription({
+      entityId: entityLabel,
+      file: item.label,
+      raw: item.isArrayItem ? JSON.stringify(item.value, null, 2) : raw,
+      entityData: entity,
+      description,
+      descriptionBasis,
+      isFormalModel: kind === "model",
+    });
+
+    for (const d of diags) {
+      if (d.severity === "error") {
+        errors.push(`[${d.ruleId}] (${entityLabel}) ${d.pointer ?? ""}: ${d.message}`);
+      } else {
+        warnings.push(`[${d.ruleId}] (${entityLabel}) ${d.pointer ?? ""}: ${d.message}`);
+      }
+    }
+
+    console.log(`Description Audit: ${item.label} — ${entityLabel} (kind=${kind})`);
+    console.log(`  zh-CN length: ${zhCount} chars${kind === "model" ? " (target 120–240)" : ""}`);
+    console.log(`  en length:    ${enCount} words${kind === "model" ? " (target 70–140)" : ""}`);
+
+    if (kind === "model") {
+      const today = new Date().toISOString().slice(0, 10);
+      const zhPaths = descriptionBasis?.["zh-CN"]?.factPaths ?? defaultFactPathsForModel(entity);
+      const enPaths = descriptionBasis?.en?.factPaths ?? zhPaths;
+      const zhHash = computeFactFingerprint(entity, zhPaths);
+      const enHash = computeFactFingerprint(entity, enPaths);
+      const hasDrift = diags.some((d) => d.ruleId === "DESC_BASIS_DRIFT");
+
+      if (computeBasis || !descriptionBasis || hasDrift) {
+        const snippet = {
+          descriptionBasis: {
+            "zh-CN": {
+              factPaths: zhPaths,
+              revision: descriptionBasis?.["zh-CN"]?.revision ?? "r1",
+              factFingerprint: zhHash,
+              reviewedAt: today,
+            },
+            en: {
+              factPaths: enPaths,
+              revision: descriptionBasis?.en?.revision ?? "r1",
+              factFingerprint: enHash,
+              reviewedAt: today,
+            },
+          },
+        };
+        console.log("  Suggested descriptionBasis (paste into model.jsonc after reviewing copy):");
+        console.log(
+          JSON.stringify(snippet, null, 2)
+            .split("\n")
+            .map((l) => `    ${l}`)
+            .join("\n"),
+        );
+      } else {
+        console.log(`  descriptionBasis fingerprint: ${zhHash} (in sync)`);
+      }
     }
   }
 

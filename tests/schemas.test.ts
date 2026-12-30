@@ -7,6 +7,7 @@ import {
   bilingualText,
   bindingSchema,
   calendarSchema,
+  collectJsoncDiagnostics,
   coverageSchema,
   currencyCode,
   decimalString,
@@ -1108,7 +1109,19 @@ describe("live repository corpus validation (vocab, calendars, benchmarks, sourc
 
     for (const [relPath, schemaName] of Object.entries(skillExamples)) {
       const raw = readFileSync(path.join(REPO_ROOT, relPath), "utf8");
-      expect(() => parseEntityJsonc(schemaName, raw, { file: relPath })).not.toThrow();
+      const { diagnostics, value } = collectJsoncDiagnostics(raw, {
+        file: relPath,
+        allowFiniteFloats: schemaName === "icon",
+      });
+      expect(diagnostics, `${relPath} JSONC syntax`).toEqual([]);
+      if (Array.isArray(value)) {
+        expect(value.length, `${relPath} should be non-empty array`).toBeGreaterThan(0);
+        for (const item of value) {
+          expect(() => ENTITY_SCHEMAS[schemaName].parse(item)).not.toThrow();
+        }
+      } else {
+        expect(() => parseEntityJsonc(schemaName, raw, { file: relPath })).not.toThrow();
+      }
     }
   });
 });

@@ -251,15 +251,16 @@ Follow [`.agents/skills/verify-events-and-results/SKILL.md`](.agents/skills/veri
   - Match `resultKind` to `benchmark.kind` (never label an `arena` `human_preference_rating` as `benchmark_score` or vice versa).
   - Pin exact snapshots (`target.snapshot`), separate distinct thinking budgets / reasoning efforts / scaffolds / prompts into separate result files, distinguish `score.sampleSize` from `config.runs`, and record dynamic leaderboards as dated snapshots (`snapshotDate` / `observedAt`) without overwriting earlier dates.
 
-### Scenario 5: Original Bilingual `zh-CN` + `en` Descriptions
+### Scenario 5: Engaging, Highlight-Driven Bilingual `zh-CN` + `en` Descriptions
 
-Follow [`.agents/skills/write-descriptions/SKILL.md`](.agents/skills/write-descriptions/SKILL.md):
+Follow [`.agents/skills/write-descriptions/SKILL.md`](.agents/skills/write-descriptions/SKILL.md) and study all 5 canonical exemplars in [`.agents/skills/write-descriptions/examples/good.jsonc`](.agents/skills/write-descriptions/examples/good.jsonc) (`Hy4.1 flash`, `Kimi K3.2 Flash`, `Claude Opus 5.6`, `GPT-Ada`, `Gemini Helium`):
 
 1. Every formal model (and major org, family, provider, resource, and benchmark record) **MUST** ship with both `description["zh-CN"]` and `description.en` simultaneously.
-2. Cover the **7-item editorial checklist** naturally as one cohesive paragraph in each language: (1) official public name, (2) publishing lab, (3) evidence-backed product positioning, (4) predecessor/snapshot relationship when applicable, (5) verified parameters & capabilities, (6) primary strengths & target tasks, and (7) generation-specific highlights.
-3. **Target lengths (non-blocking guidance)**: `120–240` CJK characters (`zh-CN`) and `70–140` English words (`en`). Write idiomatic prose independently in each language from the same facts (original CC0-1.0 text; never paste vendor marketing blurbs or unreviewed machine translations).
-4. **Hard banned content**: ZERO current prices (`$`/`¥`/`元`/`CNY`/`USD`), ZERO discounts, ZERO benchmark scores or rankings, ZERO live availability/rollout claims, and ZERO hype/time-decaying superlatives (`最新`, `最先进`, `最强`, `SOTA`, `latest`, `most advanced`, `state-of-the-art`, `best-in-class`). Evidence-backed product tiers (`旗舰`/`flagship`, `主力`/`workhorse`, `快速`/`fast`, `轻量`/`lightweight`) are allowed.
-5. Maintain `descriptionBasis` (fact paths, revision, value fingerprint). Whenever `bun run registry impact` flags `descriptionBasis` drift, re-read and update **both** languages before refreshing the fingerprint.
+2. **Write for human readers, not as a dry JSON dump**: Cherry-pick the model's sharpest strengths, signature upgrades, tangible use cases, and (where helpful) candid family comparisons or official workflow recipes. Official lab launch messaging and positioning **MAY** be referenced and attributed (e.g., `"Anthropic says..."`, `"Moonshot AI recommends..."`, `"cost-efficient"`, `"clear gains in visual and spatial understanding"`) — do not mechanically recite generic boolean `features` flags.
+3. Cover the **7-item editorial checklist** naturally as one cohesive paragraph in each language: (1) official public name (plus memorable naming hook when relevant), (2) publishing lab, (3) positioning, (4) predecessor or family relationship when applicable, (5) headline parameters & capabilities, (6) concrete strengths & target tasks, and (7) generation-specific highlights.
+4. **Target lengths (non-blocking guidance)**: `120–240` CJK characters (`zh-CN`) and `70–140` English words (`en`). Write idiomatic prose independently in each language from the same verified facts (original CC0-1.0 text; never commit unreviewed machine translations).
+5. **Hard banned content**: ZERO current prices (`$`/`¥`/`元`/`CNY`/`USD`), ZERO discounts, ZERO benchmark scores or rankings, ZERO live availability/rollout claims, and ZERO time-decaying superlatives (`最新`, `最先进`, `最强`, `SOTA`, `latest`, `most advanced`, `state-of-the-art`, `best-in-class`). Grounded tier & capability highlights (`旗舰`/`flagship`, `主力`/`workhorse`, `高性价比`/`cost-efficient`, `快速`/`fast`, `轻量`/`lightweight`, `前沿`/`frontier`, `提升明显`, `表现出色`) are encouraged.
+6. Maintain `descriptionBasis` (fact paths, revision, value fingerprint). Whenever `bun run registry impact` flags `descriptionBasis` drift, re-read and update **both** languages before refreshing the fingerprint.
 
 ### Scenario 6: Mandatory Vendor/Provider Icons, SVG Assets & 3 Core Variants
 
