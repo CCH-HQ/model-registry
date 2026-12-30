@@ -1,0 +1,44 @@
+{
+  "name": "n8n Cloud Workflow Execution Plans",
+  "owner": "provider:n8n/n8n",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "n8n Cloud 按月度工作流执行次数分档计费（不限步骤数），提供 Starter（2,500 次执行/月）与 Pro（10,000 次执行/月）欧元方案。",
+    "en": "n8n Cloud subscription tiers metered by monthly workflow executions with unlimited steps in native EUR across Starter and Pro plans."
+  },
+  "meter": "monthly_plan",
+  "applicableServices": [
+    "service:n8n/n8n/cloud-api"
+  ],
+  "quotes": {
+    "EUR": {
+      "source": "source:n8n/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_month",
+      "pricingStatus": "public",
+      "charges": {
+        "starter_annual_monthly_equiv": {
+          "price": "20",
+          "unit": "per_month",
+          "note": "Starter plan: €20/month billed annually, 2.5K workflow executions/mo, 5 concurrent executions, 1,600 Assistant credits/mo."
+        },
+        "pro_annual_monthly_equiv": {
+          "price": "50",
+          "unit": "per_month",
+          "note": "Pro plan: €50/month billed annually, 10K workflow executions/mo, 50 concurrent executions, 9,600 Assistant credits/mo."
+        }
+      },
+      "notes": "Annual billing saves 17% versus monthly billing; self-hosted Business and Enterprise plans available separately."
+    }
+  },
+  "sources": [
+    "source:n8n/home",
+    "source:n8n/pricing",
+    "source:n8n/docs",
+    "source:n8n/api-docs"
+  ]
+}

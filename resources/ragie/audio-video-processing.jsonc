@@ -1,0 +1,49 @@
+{
+  "name": "Ragie Audio & Video Ingestion and Streaming",
+  "owner": "provider:ragie/ragie",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Ragie 音频、视频内容解析与流式传输按量计费资源，覆盖音频分钟、视频分钟与流式 MB 流量。",
+    "en": "Pay-as-you-go audio processing, video processing, and media streaming consumption metering on Ragie."
+  },
+  "meter": "1_minute",
+  "applicableServices": [
+    "service:ragie/ragie/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:ragie/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_processing": {
+          "price": "0.0067",
+          "unit": "per_minute",
+          "note": "Pay-as-you-go audio processing at $0.0067/min."
+        },
+        "video_processing": {
+          "price": "0.025",
+          "unit": "per_minute",
+          "note": "Pay-as-you-go video processing at $0.025/min."
+        },
+        "media_streaming_mb": {
+          "price": "0.001",
+          "unit": "per_mb",
+          "note": "Audio/video streaming at $0.001/MB (Developer includes 10 GB free)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:ragie/home",
+    "source:ragie/pricing"
+  ],
+  "invocationModes": [
+    "api_request"
+  ]
+}

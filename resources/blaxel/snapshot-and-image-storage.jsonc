@@ -1,0 +1,42 @@
+{
+  "name": "Blaxel Snapshots & Deployment Image Storage",
+  "owner": "provider:blaxel/blaxel",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Blaxel 挂起沙箱内存/文件系统快照存储与模板部署镜像存储，按 GB·月分别计量。",
+    "en": "Memory and filesystem snapshot storage plus templated deployment image storage on Blaxel metered per GB-month."
+  },
+  "meter": "gb_month",
+  "applicableServices": [
+    "service:blaxel/blaxel/cloud-api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:blaxel/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_gb_month",
+      "pricingStatus": "public",
+      "charges": {
+        "snapshots_gb_month": {
+          "price": "0.20",
+          "unit": "per_gb_month",
+          "note": "Snapshots storage: $0.20 / GB · month."
+        },
+        "images_gb_month": {
+          "price": "0.045",
+          "unit": "per_gb_month",
+          "note": "Deployment images storage: $0.045 / GB · month."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:blaxel/home",
+    "source:blaxel/pricing",
+    "source:blaxel/docs"
+  ]
+}

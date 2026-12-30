@@ -1,0 +1,37 @@
+{
+  "name": "Blaxel Persistent Volume Storage",
+  "owner": "provider:blaxel/blaxel",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Blaxel 持久化卷存储资源，按已分配存储容量以 GB·月计量。",
+    "en": "Allocated persistent volume storage on Blaxel metered per GB-month regardless of written bytes."
+  },
+  "meter": "gb_month",
+  "applicableServices": [
+    "service:blaxel/blaxel/cloud-api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:blaxel/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_gb_month",
+      "pricingStatus": "public",
+      "charges": {
+        "volume_gb_month": {
+          "price": "0.12",
+          "unit": "per_gb_month",
+          "note": "$0.12 / GB · month regardless of written data."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:blaxel/home",
+    "source:blaxel/pricing",
+    "source:blaxel/docs"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "name": "Zep Agent Skills",
+  "owner": "provider:zep/zep",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Zep Cloud 提供的 Agent Skills 能力模块，在 2027 年 1 月 4 日前处于官方限时免费推广期。",
+    "en": "Managed Agent Skills capability on Zep Cloud offered free during an introductory promotional period through January 4, 2027."
+  },
+  "meter": "1_request",
+  "applicableServices": [
+    "service:zep/zep/cloud-api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:zep/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "skill_invocation": {
+          "price": "0",
+          "unit": "per_request",
+          "note": "Free promotional period through 2027-01-04 across Flex, Flex Plus, and Enterprise."
+        }
+      },
+      "rules": {
+        "launch_free_until_20270104": {
+          "kind": "promotion",
+          "name": "Zep Agent Skills Free Until January 4, 2027",
+          "effect": "free",
+          "affects": [
+            "skill_invocation"
+          ],
+          "term": {
+            "kind": "effective",
+            "effectiveUntil": "2027-01-04",
+            "checkedAt": "2026-12-30"
+          },
+          "source": "source:zep/pricing",
+          "note": "Verbatim on getzep.com/pricing/: 'Agent Skills Free until January 4, 2027'."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:zep/home",
+    "source:zep/pricing",
+    "source:zep/docs"
+  ],
+  "invocationModes": [
+    "server_tool"
+  ]
+}

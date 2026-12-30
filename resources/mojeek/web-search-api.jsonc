@@ -1,0 +1,45 @@
+{
+  "name": "Mojeek Web Search API Queries",
+  "owner": "provider:mojeek/mojeek",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Mojeek 独立网页搜索 API 查询计费资源，提供 Startup 与 Business 两档英镑按每千次请求计费方案，均含 AI 使用与存储权。",
+    "en": "Independent web search API queries from Mojeek billed per 1,000 requests in native GBP across Startup and Business plans with AI usage and storage rights."
+  },
+  "meter": "1000_requests",
+  "applicableServices": [
+    "service:mojeek/mojeek/search-api"
+  ],
+  "quotes": {
+    "GBP": {
+      "source": "source:mojeek/web-search-api",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_1k_requests",
+      "pricingStatus": "public",
+      "charges": {
+        "startup": {
+          "price": "2",
+          "unit": "per_1k_requests",
+          "note": "Startup plan: £2 per 1,000 requests (5 QPS, 100,000 queries/day, up to 10 results/request)."
+        },
+        "business": {
+          "price": "3",
+          "unit": "per_1k_requests",
+          "note": "Business plan: £3 per 1,000 requests (10 QPS, 400,000 queries/day, up to 40 results/request)."
+        }
+      },
+      "notes": "Prices exclude indirect taxes (VAT, sales tax, GST). Enterprise plans with custom limits and Zero Data Retention available via sales."
+    }
+  },
+  "sources": [
+    "source:mojeek/home",
+    "source:mojeek/web-search-api"
+  ],
+  "invocationModes": [
+    "api_request"
+  ]
+}

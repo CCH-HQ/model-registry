@@ -1,0 +1,42 @@
+{
+  "name": "Blaxel Batch Jobs & MCP Server Hosting Compute",
+  "owner": "provider:blaxel/blaxel",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Blaxel 弹性批处理任务与托管 MCP 服务器按分配内存及活跃秒数计量的运行算力资源。",
+    "en": "Elastic batch job compute and hosted MCP server runtime compute on Blaxel metered per GB RAM-second."
+  },
+  "meter": "gb_second",
+  "applicableServices": [
+    "service:blaxel/blaxel/cloud-api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:blaxel/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_gb_second",
+      "pricingStatus": "public",
+      "charges": {
+        "batch_compute_ram_sec": {
+          "price": "0.000006",
+          "unit": "per_gb_second",
+          "note": "Batch Jobs active compute: $0.000006 / GB RAM · second."
+        },
+        "mcp_hosting_ram_sec": {
+          "price": "0.000007",
+          "unit": "per_gb_second",
+          "note": "MCP server active compute: $0.000007 / GB RAM · second."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:blaxel/home",
+    "source:blaxel/pricing",
+    "source:blaxel/docs"
+  ]
+}

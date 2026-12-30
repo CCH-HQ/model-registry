@@ -1,0 +1,43 @@
+{
+  "name": "Zep Cloud Context & Memory Credits",
+  "owner": "provider:zep/zep",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Zep Cloud Flex 与 Flex Plus 月度积分方案及超额按包计费，支持 30 天积分结转与自动充值。",
+    "en": "Zep Cloud Flex and Flex Plus monthly credit subscription plans with per-pack overage metering, 30-day credit rollover, and automatic top-up."
+  },
+  "meter": "1_credit",
+  "applicableServices": [
+    "service:zep/zep/cloud-api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:zep/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_credit",
+      "pricingStatus": "public",
+      "charges": {
+        "flex_overage_per_credit": {
+          "price": "0.0025",
+          "unit": "per_credit",
+          "note": "Flex overage: $25 per 10,000 credits ($0.0025/credit); base plan $125/month with 50,000 credits."
+        },
+        "flex_plus_overage_per_credit": {
+          "price": "0.001875",
+          "unit": "per_credit",
+          "note": "Flex Plus overage: $75 per 40,000 credits ($0.001875/credit); base plan $375/month with 200,000 credits."
+        }
+      },
+      "notes": "Annual billing saves 17%. Auto top-up triggers at 20% remaining balance; Flex credits roll over for 30 days."
+    }
+  },
+  "sources": [
+    "source:zep/home",
+    "source:zep/pricing",
+    "source:zep/docs"
+  ]
+}

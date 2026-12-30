@@ -1,0 +1,45 @@
+{
+  "name": "Ragie Document Page Processing",
+  "owner": "provider:ragie/ragie",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Ragie 文档与图像入库解析按页计费，提供 Fast 快速解析与 Hi-res 高精版面解析两种模式。",
+    "en": "Per-page document and image ingestion on Ragie across Fast mode and Hi-res layout parsing mode beyond plan-included pages."
+  },
+  "meter": "1_page",
+  "applicableServices": [
+    "service:ragie/ragie/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:ragie/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_page",
+      "pricingStatus": "public",
+      "charges": {
+        "fast": {
+          "price": "0.02",
+          "unit": "per_page",
+          "note": "Additional Fast page processing on Starter/Pro plans."
+        },
+        "hi_res": {
+          "price": "0.05",
+          "unit": "per_page",
+          "note": "Additional Hi-res page processing on Starter/Pro plans."
+        }
+      },
+      "notes": "Developer tier includes 1,000 pages max; Starter includes 10,000 pages; Pro includes 60,000 pages."
+    }
+  },
+  "sources": [
+    "source:ragie/home",
+    "source:ragie/pricing"
+  ],
+  "invocationModes": [
+    "api_request"
+  ]
+}

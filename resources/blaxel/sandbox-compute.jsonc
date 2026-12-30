@@ -1,0 +1,41 @@
+{
+  "name": "Blaxel Active Sandbox Compute",
+  "owner": "provider:blaxel/blaxel",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Blaxel 微虚拟机沙箱活跃算力按分配内存与运行秒数计量，空闲自动挂起停止活跃算力计费。",
+    "en": "Active microVM sandbox compute on Blaxel metered per GB RAM-second with automatic idle suspension pausing active compute charges."
+  },
+  "meter": "gb_second",
+  "applicableServices": [
+    "service:blaxel/blaxel/cloud-api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:blaxel/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_gb_second",
+      "pricingStatus": "public",
+      "charges": {
+        "active_sandbox_ram_sec": {
+          "price": "0.0000115",
+          "unit": "per_gb_second",
+          "note": "$0.0000115 / GB RAM · second while active; suspended standby compute is $0."
+        }
+      },
+      "notes": "Includes up to $200 in free credits; Tier 0 Free allows 10 concurrent sandboxes."
+    }
+  },
+  "sources": [
+    "source:blaxel/home",
+    "source:blaxel/pricing",
+    "source:blaxel/docs"
+  ],
+  "invocationModes": [
+    "sandbox"
+  ]
+}

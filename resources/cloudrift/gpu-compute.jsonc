@@ -1,0 +1,137 @@
+{
+  "name": "CloudRift On-Demand & Reserved GPU Compute",
+  "owner": "provider:cloudrift/cloudrift",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "CloudRift 9 款公开标价 GPU 按小时算力费率表，涵盖 AMD MI350X 288GB 至 NVIDIA V100 SXM2 16GB，并支持 1 周至 3 个月预留档位。",
+    "en": "Hourly on-demand GPU instance rates across 9 publicly priced CloudRift accelerators (AMD MI350X 288GB through NVIDIA V100 SXM2 16GB) with multi-term reservation tiers."
+  },
+  "meter": "gpu_hour",
+  "applicableServices": [
+    "service:cloudrift/cloudrift/gpu-cloud"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:cloudrift/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "amd_mi350x_288g": {
+          "price": "4.00",
+          "unit": "per_hour",
+          "note": "AMD MI350X 288 GB VRAM (1-mo $3.60/hr, 3-mo $3.40/hr)."
+        },
+        "nvidia_h200_nvl_141g": {
+          "price": "3.50",
+          "unit": "per_hour",
+          "note": "NVIDIA H200 NVL 141 GB VRAM (1-mo $3.15/hr, 3-mo $2.98/hr)."
+        },
+        "nvidia_rtx_pro_6000_96g": {
+          "price": "1.99",
+          "unit": "per_hour",
+          "note": "NVIDIA RTX PRO 6000 96 GB VRAM (1-mo $1.79/hr, 3-mo $1.69/hr)."
+        },
+        "nvidia_a100_sxm_40g": {
+          "price": "1.29",
+          "unit": "per_hour",
+          "note": "NVIDIA A100 SXM 40 GB VRAM (1-mo $1.16/hr, 3-mo $1.10/hr)."
+        },
+        "nvidia_rtx_5090_32g": {
+          "price": "0.65",
+          "unit": "per_hour",
+          "note": "NVIDIA RTX 5090 32 GB VRAM (1-mo $0.59/hr, 3-mo $0.55/hr)."
+        },
+        "nvidia_l40s_48g": {
+          "price": "0.65",
+          "unit": "per_hour",
+          "note": "NVIDIA L40S 48 GB VRAM (1-mo $0.59/hr, 3-mo $0.55/hr)."
+        },
+        "nvidia_rtx_4090_24g": {
+          "price": "0.36",
+          "unit": "per_hour",
+          "note": "NVIDIA RTX 4090 24 GB VRAM (1-mo $0.32/hr, 3-mo $0.31/hr)."
+        },
+        "nvidia_v100_sxm3_32g": {
+          "price": "0.28",
+          "unit": "per_hour",
+          "note": "NVIDIA V100 SXM3 32 GB VRAM (1-mo $0.25/hr, 3-mo $0.24/hr)."
+        },
+        "nvidia_v100_sxm2_16g": {
+          "price": "0.25",
+          "unit": "per_hour",
+          "note": "NVIDIA V100 SXM2 16 GB VRAM (1-mo $0.23/hr, 3-mo $0.21/hr)."
+        }
+      },
+      "rules": {
+        "reserve_1_week": {
+          "kind": "service_tier",
+          "tier": "reservation_1_week",
+          "effect": "multiplier",
+          "affects": [
+            "amd_mi350x_288g",
+            "nvidia_h200_nvl_141g",
+            "nvidia_rtx_pro_6000_96g",
+            "nvidia_a100_sxm_40g",
+            "nvidia_rtx_5090_32g",
+            "nvidia_l40s_48g",
+            "nvidia_rtx_4090_24g",
+            "nvidia_v100_sxm3_32g",
+            "nvidia_v100_sxm2_16g"
+          ],
+          "multiplier": "0.95",
+          "source": "source:cloudrift/pricing",
+          "note": "1 Week reservation: 5% off on-demand GPU rate."
+        },
+        "reserve_1_month": {
+          "kind": "service_tier",
+          "tier": "reservation_1_month",
+          "effect": "multiplier",
+          "affects": [
+            "amd_mi350x_288g",
+            "nvidia_h200_nvl_141g",
+            "nvidia_rtx_pro_6000_96g",
+            "nvidia_a100_sxm_40g",
+            "nvidia_rtx_5090_32g",
+            "nvidia_l40s_48g",
+            "nvidia_rtx_4090_24g",
+            "nvidia_v100_sxm3_32g",
+            "nvidia_v100_sxm2_16g"
+          ],
+          "multiplier": "0.9",
+          "source": "source:cloudrift/pricing",
+          "note": "1 Month reservation: 10% off on-demand GPU rate."
+        },
+        "reserve_3_months": {
+          "kind": "service_tier",
+          "tier": "reservation_3_months",
+          "effect": "multiplier",
+          "affects": [
+            "amd_mi350x_288g",
+            "nvidia_h200_nvl_141g",
+            "nvidia_rtx_pro_6000_96g",
+            "nvidia_a100_sxm_40g",
+            "nvidia_rtx_5090_32g",
+            "nvidia_l40s_48g",
+            "nvidia_rtx_4090_24g",
+            "nvidia_v100_sxm3_32g",
+            "nvidia_v100_sxm2_16g"
+          ],
+          "multiplier": "0.85",
+          "source": "source:cloudrift/pricing",
+          "note": "3 Months reservation: 15% off on-demand GPU rate."
+        }
+      },
+      "notes": "NVIDIA H100 SXM (80 GB) and B200 (180 GB) are available upon request without public list prices."
+    }
+  },
+  "sources": [
+    "source:cloudrift/home",
+    "source:cloudrift/pricing",
+    "source:cloudrift/docs"
+  ]
+}

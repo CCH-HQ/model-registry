@@ -1,0 +1,42 @@
+{
+  "name": "inference.sh Cloud Platform Subscriptions",
+  "owner": "provider:inference-sh/inference-sh",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "inference.sh 云平台月度订阅方案，按月包含等额推理额度并解锁更高并发任务数、请求速率与沙箱磁盘保留期。",
+    "en": "Monthly inference.sh cloud platform subscription tiers including matching monthly usage credits plus higher concurrency, rate limits, and sandbox disk retention."
+  },
+  "meter": "monthly_plan",
+  "applicableServices": [
+    "service:inference-sh/inference-sh/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:inference-sh/pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_month",
+      "pricingStatus": "public",
+      "charges": {
+        "pro_monthly": {
+          "price": "20",
+          "unit": "per_month",
+          "note": "Pro plan: $20/month including $20/mo credits, 5 concurrent tasks, 100 req/min, 30-day retention."
+        },
+        "team_monthly": {
+          "price": "200",
+          "unit": "per_month",
+          "note": "Team plan: $200/month including $200/mo credits, 20 concurrent tasks, 500 req/min, 90-day retention."
+        }
+      },
+      "notes": "Starter tier is $0/month (1 concurrent task, 20 req/min); yearly billing saves 20%."
+    }
+  },
+  "sources": [
+    "source:inference-sh/pricing",
+    "source:inference-sh/docs"
+  ]
+}

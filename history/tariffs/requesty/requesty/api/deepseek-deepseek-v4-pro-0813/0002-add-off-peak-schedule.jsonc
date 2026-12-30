@@ -1,0 +1,121 @@
+{
+  "changeId": "history-tariffs-requesty-requesty-api-deepseek-deepseek-v4-pro-0813-0002",
+  "subject": "service:requesty/requesty/api#prices/deepseek-deepseek-v4-pro-0813",
+  "subjectPath": "providers/requesty/requesty/services/api/prices/deepseek-deepseek-v4-pro-0813.jsonc",
+  "revision": "2",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T00:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Add verified live UTC 0.5x off-peak schedule rule to service:requesty/requesty/api#prices/deepseek-deepseek-v4-pro-0813 from primary Requesty /v1/models API.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/quotes/USD/charges",
+      "oldValue": {
+        "input": "1.32",
+        "output": "3.96",
+        "cache_read": "0.044"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/notes",
+      "oldValue": "Verbatim Requesty router USD/1M rate from /v1/models (deepseek/deepseek-v4-pro-0813).",
+      "newValue": "Verbatim Requesty router USD/1M rate from /v1/models (deepseek/deepseek-v4-pro-0813), including live 0.5x UTC off-peak schedule (weekends all day; weekdays 00:00-01:00, 04:00-06:00, and 10:00-24:00 UTC)."
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/offPeak",
+      "newValue": {
+        "input": "0.66",
+        "output": "1.98",
+        "cache_read": "0.022"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/peak",
+      "newValue": {
+        "input": "1.32",
+        "output": "3.96",
+        "cache_read": "0.044"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/rules",
+      "newValue": {
+        "off_peak_schedule": {
+          "kind": "schedule",
+          "timezone": "UTC",
+          "windows": [
+            {
+              "start": "00:00",
+              "end": "23:59",
+              "weekdays": [
+                6,
+                7
+              ],
+              "rate": "offPeak",
+              "label": "Weekend 50% off-peak discount (Sat-Sun UTC)"
+            },
+            {
+              "start": "00:00",
+              "end": "01:00",
+              "weekdays": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "rate": "offPeak",
+              "label": "Weekday 00:00-01:00 UTC 50% off-peak discount"
+            },
+            {
+              "start": "04:00",
+              "end": "06:00",
+              "weekdays": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "rate": "offPeak",
+              "label": "Weekday 04:00-06:00 UTC 50% off-peak discount"
+            },
+            {
+              "start": "10:00",
+              "end": "23:59",
+              "weekdays": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "rate": "offPeak",
+              "label": "Weekday 10:00-24:00 UTC 50% off-peak discount"
+            }
+          ],
+          "defaultRate": "peak",
+          "timeBasis": "request_start",
+          "source": "source:requesty/models-api",
+          "note": "Verbatim Requesty router pricing_adjustments schedule (multiplier 0.5): all day Sat-Sun UTC plus Mon-Fri 00:00-01:00, 04:00-06:00, and 10:00-24:00 UTC."
+        }
+      }
+    }
+  ],
+  "sources": [
+    "source:requesty/models-api"
+  ]
+}
