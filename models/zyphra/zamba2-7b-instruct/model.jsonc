@@ -1,0 +1,83 @@
+{
+  "name": "Zamba2-7B-Instruct",
+  "publisher": "org:zyphra/zyphra",
+  "family": "family:zyphra/zamba2",
+  "stage": "open_weights_only",
+  "positioning": [
+    "chat",
+    "open_weights",
+    "fast"
+  ],
+  "description": {
+    "zh-CN": "Zamba2-7B-Instruct 是 Zyphra 于 2024 年 10 月 10 日在 Hugging Face 以 Apache-2.0 许可证开源的 7.36B 参数混合状态空间指令微调语言模型，原生上下文窗口 4,096 令牌（支持 RoPE 扩展至 16,384 令牌）。该模型以 Mamba2 块为主体并周期性交错共享注意力层与 LoRA 适配器，兼顾低 KV 缓存占用与稳定长序列解码速度。",
+    "en": "Zamba2-7B-Instruct is Zyphra's 7.36B-parameter Apache-2.0 hybrid state-space instruction-tuned language model released on October 10, 2024 with a 4,096-token native context window (extendable to 16,384 via RoPE). Combining Mamba2 blocks with periodically interleaved shared attention layers and per-block LoRA adapters, it reduces KV-cache memory while sustaining fast local decoding. Distributed as open weights for self-hosted inference, fine-tuning, and research evaluation workflows, its architecture details, supported modalities, and licensing terms are documented directly in the official model card and repository."
+  },
+  "release": {
+    "date": "2024-10-10",
+    "dateStatus": "confirmed",
+    "source": "source:zyphra/hf-zamba2-7b-instruct",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "hybrid",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/Zyphra/Zamba2-7B-Instruct",
+    "modelCardUrl": "https://huggingface.co/Zyphra/Zamba2-7B-Instruct",
+    "parameters": {
+      "total": {
+        "raw": "7.36B",
+        "exact": 7356749648
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {},
+  "sources": [
+    "source:zyphra/hf-zamba2-7b-instruct",
+    "source:zyphra/gh-zamba2",
+    "source:zyphra/hf-org"
+  ],
+  "limits": {
+    "contextWindow": 4096
+  },
+  "notes": "Native config.json max_position_embeddings is 4096; model card documents RoPE-extended context up to 16,384 tokens.",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:8aaabe138a20c5343a9827bf0ea596b2c6f83ee3dee3bc3708d7b917456cc3de",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:8aaabe138a20c5343a9827bf0ea596b2c6f83ee3dee3bc3708d7b917456cc3de",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

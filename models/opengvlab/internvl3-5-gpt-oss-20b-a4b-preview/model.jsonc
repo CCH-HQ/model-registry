@@ -1,0 +1,94 @@
+{
+  "name": "InternVL3.5-GPT-OSS-20B-A4B-Preview",
+  "publisher": "org:opengvlab/opengvlab",
+  "family": "family:opengvlab/internvl-3-5",
+  "stage": "open_weights_only",
+  "positioning": [
+    "vlm",
+    "open_weights",
+    "moe",
+    "reasoning"
+  ],
+  "description": {
+    "zh-CN": "InternVL3.5-GPT-OSS-20B-A4B-Preview 是 OpenGVLab 于 2025 年 8 月 25 日发布的 20B 级稀疏混合专家视觉语言预览模型，激活参数约 4B，采用 Apache-2.0 许可证与 131,072 令牌上下文窗口。该模型将 InternViT-300M-448px-V2.5 视觉编码器与 openai/gpt-oss-20b 稀疏语言主干结合，在保持低激活开销的同时提供长上下文图文视频推理能力。",
+    "en": "InternVL3.5-GPT-OSS-20B-A4B-Preview is OpenGVLab's 20B-class Apache-2.0 sparse Mixture-of-Experts preview vision-language model released on August 25, 2025 with roughly 4B active parameters per token and a 131,072-token context window. Combining the InternViT-300M-448px-V2.5 vision encoder with the openai/gpt-oss-20b sparse language backbone, it supports long-context image and video reasoning with compact active compute. Distributed as open weights for self-hosted inference, fine-tuning, and research evaluation workflows, its architecture details, supported modalities, and licensing terms are documented directly in the official model card and repository."
+  },
+  "release": {
+    "date": "2025-08-25",
+    "dateStatus": "confirmed",
+    "source": "source:opengvlab/hf-internvl3-5-gpt-oss-20b-a4b-preview",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/OpenGVLab/InternVL3_5-GPT-OSS-20B-A4B-Preview",
+    "modelCardUrl": "https://huggingface.co/OpenGVLab/InternVL3_5-GPT-OSS-20B-A4B-Preview",
+    "parameters": {
+      "total": {
+        "raw": "20B"
+      },
+      "activePerToken": {
+        "raw": "4B"
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {},
+  "sources": [
+    "source:opengvlab/hf-internvl3-5-gpt-oss-20b-a4b-preview",
+    "source:opengvlab/arxiv-internvl3-5",
+    "source:opengvlab/gh-internvl"
+  ],
+  "limits": {
+    "contextWindow": 131072
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true
+  },
+  "notes": "HF safetensors metadata omits MXFP4-packed MoE expert tensors; architecture combines InternViT-300M-448px-V2_5 with openai/gpt-oss-20b (20B total / ~4B active).",
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/reasoning",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:aadf1a7198ed0606d1d629d3b19b6d403841c5b2e3d9f3b8aaa242c6e13156bd",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/reasoning",
+        "/features",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:aadf1a7198ed0606d1d629d3b19b6d403841c5b2e3d9f3b8aaa242c6e13156bd",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}
