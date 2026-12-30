@@ -1,0 +1,44 @@
+{
+  "changeId": "0002-add-tier-exclusivity",
+  "subject": "service:groq/groqcloud/api#prices/gpt-oss-120b",
+  "subjectPath": "providers/groq/groqcloud/services/api/prices/gpt-oss-120b.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Add explicit exclusive(flex, batch) combination to Groq gpt-oss-120b.jsonc.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/quotes/USD/combinations",
+      "newValue": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "flex",
+            "batch"
+          ],
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:groq/docs-flex",
+          "note": "Groq Flex synchronous processing and asynchronous Batch API (50% discount) are mutually exclusive execution tiers."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "source:groq/docs-flex"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "changeId": "0002-add-launch-promo-25pct",
+  "subject": "service:bfl/bfl-api/api#prices/flux-3-1-image",
+  "subjectPath": "providers/bfl/bfl-api/services/api/prices/flux-3-1-image.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Add active FLUX 3.1 Image 25% launch promotional discount rule (2026-12-17 to 2026-12-31) per BFL official release notes.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/quotes/USD/rules",
+      "newValue": {
+        "launch-promo-25pct": {
+          "kind": "promotion",
+          "name": "FLUX 3.1 Image 25% Launch Promo",
+          "effect": "multiplier",
+          "affects": [
+            "image_output"
+          ],
+          "multiplier": "0.75",
+          "term": {
+            "kind": "effective",
+            "effectiveFrom": "2026-12-17T00:00:00Z",
+            "effectiveUntil": "2026-12-31T23:59:59Z"
+          },
+          "source": "source:bfl/release-notes",
+          "note": "Automatic 25% launch promotional discount on FLUX 3.1 Image list rates from December 17 through December 31, 2026 (following initial 50% discount December 3–17, 2026 per docs.bfl.ml/release-notes)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/sources",
+      "newValue": [
+        "source:bfl/pricing-web",
+        "source:bfl/release-notes"
+      ]
+    }
+  ],
+  "sources": [
+    "source:bfl/release-notes",
+    "source:bfl/pricing-web"
+  ]
+}

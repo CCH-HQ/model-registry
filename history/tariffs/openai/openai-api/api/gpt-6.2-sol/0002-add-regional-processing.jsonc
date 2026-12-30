@@ -1,0 +1,255 @@
+{
+  "changeId": "0002-add-regional-processing",
+  "subject": "service:openai/openai-api/api#prices/gpt-6.2-sol",
+  "subjectPath": "providers/openai/openai-api/services/api/prices/gpt-6.2-sol.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Add OpenAI 10% Regional Processing data-residency uplift and stacking combinations on gpt-6.2-sol.jsonc (released >= 2026-03-05 per developers.openai.com/api/docs/pricing.md).",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/quotes/USD/combinations",
+      "oldValue": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch",
+            "fast",
+            "ultrafast"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Service tiers (batch, fast, ultrafast) are mutually exclusive."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "batch"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Batch multiplier stacks multiplicatively on top of the active context-length pricing band."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "fast"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Fast multiplier stacks multiplicatively on top of the active context-length pricing band."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "ultrafast"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Ultrafast multiplier stacks multiplicatively on top of the active context-length pricing band."
+        }
+      ],
+      "newValue": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch",
+            "fast",
+            "ultrafast"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Service tiers (batch, fast, ultrafast) are mutually exclusive."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "batch"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Batch multiplier stacks multiplicatively on top of the active context-length pricing band."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "fast"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Fast multiplier stacks multiplicatively on top of the active context-length pricing band."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "ultrafast"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Ultrafast multiplier stacks multiplicatively on top of the active context-length pricing band."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "regional_processing"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Regional processing (+10%) stacks with the active context-length band."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "batch",
+            "regional_processing"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Regional processing (+10%) stacks multiplicatively with batch and active context-length band."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "fast",
+            "regional_processing"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Regional processing (+10%) stacks multiplicatively with fast and active context-length band."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "ultrafast",
+            "regional_processing"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Regional processing (+10%) stacks multiplicatively with ultrafast and active context-length band."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/rules/regional_processing",
+      "newValue": {
+        "kind": "region_adjustment",
+        "region": "eu",
+        "effect": "multiplier",
+        "affects": [
+          "input",
+          "cache_read",
+          "cache_write",
+          "cache_write_12h",
+          "output"
+        ],
+        "multiplier": "1.1",
+        "source": "source:openai/platform-pricing",
+        "note": "OpenAI Regional Processing (data residency, e.g. EU/US regional endpoints) adds a 10% uplift for models released on or after March 5, 2026 per developers.openai.com/api/docs/pricing.md."
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/sources",
+      "oldValue": [
+        "source:openai/blog-gpt-6-2-astra-sol"
+      ],
+      "newValue": [
+        "source:openai/platform-pricing",
+        "source:openai/blog-gpt-6-2-astra-sol"
+      ]
+    }
+  ],
+  "sources": [
+    "source:openai/platform-pricing"
+  ]
+}

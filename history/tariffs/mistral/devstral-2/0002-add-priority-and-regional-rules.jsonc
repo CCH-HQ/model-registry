@@ -1,0 +1,107 @@
+{
+  "changeId": "0002-add-priority-and-regional-rules",
+  "subject": "service:mistral/la-plateforme/api#prices/devstral-2",
+  "subjectPath": "providers/mistral/la-plateforme/services/api/prices/devstral-2.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Add Mistral Priority Tier (1.75x), Regional Inference EU/US (1.1x), and stacking/exclusivity combinations to devstral-2.jsonc across all native currency quotes.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/observedOn",
+      "oldValue": "2026-12-29",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/combinations",
+      "newValue": [
+        {
+          "kind": "stack",
+          "order": [
+            "priority_tier",
+            "regional_inference"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:mistral/docs-priority-tier",
+          "note": "Priority Tier is available on both global and regional endpoints and stacks multiplicatively with Regional Inference (1.75x * 1.1x = 1.925x)."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/rules",
+      "newValue": {
+        "priority_tier": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "multiplier": "1.75",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "when": {
+            "kind": "body_matches",
+            "field": "service_tier",
+            "op": "eq",
+            "value": "auto"
+          },
+          "source": "source:mistral/docs-priority-tier",
+          "note": "Mistral Priority Tier (service_tier='auto' when served on priority queue) bills at 1.75x Standard Tier list pricing across input, output, and cached input tokens (applied after prompt-cache discount)."
+        },
+        "regional_inference": {
+          "kind": "region_adjustment",
+          "region": "eu",
+          "effect": "multiplier",
+          "multiplier": "1.1",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "source": "source:mistral/docs-regional-inference",
+          "note": "Mistral Regional Inference via api.eu.mistral.ai (EU/EFTA) or api.us.mistral.ai (US) bills at 1.1x standard list pricing across input, output, and cached tokens; incompatible with Batch API."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/sources",
+      "newValue": [
+        "source:mistral/pricing",
+        "source:mistral/docs-priority-tier",
+        "source:mistral/docs-regional-inference"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/term/checkedAt",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/term/observedOn",
+      "oldValue": "2026-12-29",
+      "newValue": "2026-12-30"
+    }
+  ],
+  "sources": [
+    "source:mistral/docs-priority-tier",
+    "source:mistral/docs-regional-inference"
+  ]
+}

@@ -77,7 +77,24 @@
           "note": "Data Zone Standard deployment incurs a +10% surcharge over Global Standard rates across input, cached input, cache write, and output meters."
         }
       },
-      "notes": "Programmatically parsed from Azure Retail Prices API (eastus2 / Global baseline) meters: 4.3 Inp Glbl Tokens, 4.3 Outp Glbl Tokens."
+      "notes": "Programmatically parsed from Azure Retail Prices API (eastus2 / Global baseline) meters: 4.3 Inp Glbl Tokens, 4.3 Outp Glbl Tokens.",
+      "combinations": [
+        {
+          "kind": "stack",
+          "order": [
+            "context-tiers",
+            "data-zone"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "source": "source:microsoft/foundry-deployment-types",
+          "note": "Azure AI Foundry Data Zone deployment (+10% uplift over Global Standard) stacks multiplicatively on top of the active context-length pricing band."
+        }
+      ]
     }
   }
 }

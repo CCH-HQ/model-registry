@@ -82,7 +82,54 @@
           "source": "source:amazon/bedrock-pricing-json",
           "note": "Priority service tier (1.75x on input, cache_read, and output: Global $0.525/$0.13125/$0/$4.375; us-east-1 in-region 1.1x = $0.5775/$0.144375/$0/$4.8125)."
         }
-      }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch",
+            "flex",
+            "priority_tier"
+          ],
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "Bedrock Batch, Flex (0.5x), and Priority (1.75x) are mutually exclusive service tiers."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "regional_us_east_1",
+            "flex"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "In-region us-east-1 (1.1x) stacks multiplicatively with Flex tier (0.5x) yielding $0.165/$0.04125/$1.375 per 1M tokens."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "regional_us_east_1",
+            "priority_tier"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "In-region us-east-1 (1.1x) stacks multiplicatively with Priority tier (1.75x) yielding $0.5775/$0.144375/$4.8125 per 1M tokens."
+        }
+      ]
     }
   },
   "taxBehavior": "tax_exclusive",

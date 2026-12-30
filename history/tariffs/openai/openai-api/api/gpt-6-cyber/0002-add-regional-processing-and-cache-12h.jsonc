@@ -1,0 +1,132 @@
+{
+  "changeId": "0002-add-regional-processing-and-cache-12h",
+  "subject": "service:openai/openai-api/api#prices/gpt-6-cyber",
+  "subjectPath": "providers/openai/openai-api/services/api/prices/gpt-6-cyber.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Add OpenAI 10% Regional Processing data-residency uplift and stacking combinations on gpt-6-cyber.jsonc (released >= 2026-03-05 per developers.openai.com/api/docs/pricing.md). Promote cache_write_12h directly into charges and longContext bands.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/quotes/USD/charges/cache_write_12h",
+      "newValue": "50"
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/combinations",
+      "newValue": [
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "regional_processing"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Regional processing (+10%) stacks with the active context-length band."
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/notes",
+      "oldValue": "30-minute prompt cache writes are modeled in cache_write ($25 short / $50 long); 12-hour extended cache writes are $50/1M (<=272K) and $100/1M (>272K) per developers.openai.com/api/docs/models/gpt-6-cyber.",
+      "newValue": "30-minute prompt cache writes are modeled in cache_write ($25 short / $50 long) and 12-hour extended cache writes in cache_write_12h ($50 short / $100 long) per developers.openai.com/api/docs/models/gpt-6-cyber; Regional Processing (data residency) adds 10%."
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/USD/rateTables",
+      "oldValue": {
+        "cache_write_12h_usd_per_M_tokens": {
+          "short_context_le_272k": "50",
+          "long_context_gt_272k": "100"
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/rules/longContext/affects",
+      "oldValue": [
+        "input",
+        "cache_read",
+        "cache_write",
+        "output"
+      ],
+      "newValue": [
+        "input",
+        "cache_read",
+        "cache_write",
+        "cache_write_12h",
+        "output"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/rules/longContext/bands/long_context_gt_272k/charges/cache_write_12h",
+      "newValue": "100"
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/rules/longContext/bands/short_context_le_272k/charges/cache_write_12h",
+      "newValue": "50"
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/rules/longContext/note",
+      "oldValue": "Above 272,000 input tokens, Standard rates double for input/cached-input/30m-cache-write ($40/$4/$50) and rise 1.5x for output ($150).",
+      "newValue": "Above 272,000 input tokens (including cached input), Standard rates double for input/cached-input/30m-cache-write/12h-cache-write ($40/$4/$50/$100) and rise 1.5x for output ($150)."
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/rules/regional_processing",
+      "newValue": {
+        "kind": "region_adjustment",
+        "region": "eu",
+        "effect": "multiplier",
+        "affects": [
+          "input",
+          "cache_read",
+          "cache_write",
+          "cache_write_12h",
+          "output"
+        ],
+        "multiplier": "1.1",
+        "source": "source:openai/platform-pricing",
+        "note": "OpenAI Regional Processing (data residency, e.g. EU/US regional endpoints) adds a 10% uplift for models released on or after March 5, 2026 per developers.openai.com/api/docs/pricing.md."
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/sources",
+      "oldValue": [
+        "source:openai/platform-pricing"
+      ],
+      "newValue": [
+        "source:openai/docs-gpt-6-cyber",
+        "source:openai/platform-pricing"
+      ]
+    }
+  ],
+  "sources": [
+    "source:openai/platform-pricing",
+    "source:openai/docs-gpt-6-cyber"
+  ]
+}

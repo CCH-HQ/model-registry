@@ -1,0 +1,45 @@
+{
+  "changeId": "0002-add-context-datazone-stack",
+  "subject": "service:microsoft/azure-ai-foundry/foundry-models#prices/grok-4-6",
+  "subjectPath": "providers/microsoft/azure-ai-foundry/services/foundry-models/prices/grok-4-6.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Add explicit stack(context-tiers, data-zone) combination to Azure AI Foundry grok-4-6.jsonc.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/quotes/USD/combinations",
+      "newValue": [
+        {
+          "kind": "stack",
+          "order": [
+            "context-tiers",
+            "data-zone"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "source": "source:microsoft/foundry-deployment-types",
+          "note": "Azure AI Foundry Data Zone deployment (+10% uplift over Global Standard) stacks multiplicatively on top of the active context-length pricing band."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "source:microsoft/foundry-deployment-types"
+  ]
+}

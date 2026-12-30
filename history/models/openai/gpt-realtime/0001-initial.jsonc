@@ -1,0 +1,203 @@
+{
+  "changeId": "0001-initial",
+  "subject": "model:openai/gpt-realtime",
+  "subjectPath": "models/openai/gpt-realtime/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Add active-but-deprecated OpenAI GPT-Realtime model ahead of scheduled 2027-01-20 shutdown.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false,
+        "knowledgeCutoff": "2023-10-01"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GPT-Realtime（默认快照 gpt-realtime-2025-08-28）是 OpenAI 首款正式版全双工实时语音模型，支持经由 WebRTC、WebSocket 与 SIP 开展低延迟语音对话，并同步处理文本、音频与图像输入及函数调用和提示词缓存。模型提供 32K 上下文与 4,096 输出上限，服务语音客服、电话代理与屏幕辅助交互。该模型计划于 2027 年 1 月 20 日关停，建议迁移至 GPT-Realtime-2.1。",
+        "en": "GPT-Realtime (default snapshot gpt-realtime-2025-08-28) is OpenAI's first generally available speech-to-speech model for the Realtime API, handling bidirectional audio, text, and image inputs over WebRTC, WebSocket, and SIP connections. With a 32,000-token context window, 4,096-token output ceiling, function calling, and prompt caching, it enabled live voice agents, telephony automation, and multimodal assistant sessions without chained ASR-LLM-TTS pipelines. OpenAI deprecated gpt-realtime and its dated snapshot in July 2026 ahead of a scheduled shutdown on January 20, 2027, directing developers to upgrade to GPT-Realtime-2.1."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/release",
+            "/tasks",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30.1",
+          "factFingerprint": "sha256:143de072d93d85cd95727b6f9547346916adbe0945a6174191a7284d62fc0dc6",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/release",
+            "/tasks",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30.1",
+          "factFingerprint": "sha256:143de072d93d85cd95727b6f9547346916adbe0945a6174191a7284d62fc0dc6",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://developers.openai.com/api/docs/models/gpt-realtime"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:openai/gpt-audio"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": {
+          "state": "supported",
+          "source": "source:openai/docs-gpt-realtime"
+        },
+        "function_calling": {
+          "state": "supported",
+          "source": "source:openai/docs-gpt-realtime"
+        },
+        "vision": {
+          "state": "supported",
+          "source": "source:openai/docs-gpt-realtime"
+        },
+        "prompt_caching": {
+          "state": "supported",
+          "source": "source:openai/docs-gpt-realtime"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32000,
+        "maxOutputTokens": 4096
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "audio",
+          "image"
+        ],
+        "output": [
+          "text",
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "GPT-Realtime"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "multimodal",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:openai/docs-gpt-realtime",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/snapshots",
+      "newValue": {
+        "gpt-realtime-2025-08-28": {
+          "releasedAt": "2025-08-28",
+          "source": "source:openai/docs-gpt-realtime"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:openai/docs-gpt-realtime",
+        "source:openai/platform-pricing",
+        "source:openai/api-deprecations"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "realtime-audio",
+        "speech-to-speech",
+        "text-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:openai/docs-gpt-realtime",
+    "source:openai/platform-pricing",
+    "source:openai/api-deprecations"
+  ]
+}

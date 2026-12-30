@@ -59,7 +59,23 @@
           "note": "Groq Batch API provides a 50% discount vs synchronous rates (24h–7d completion window) and does not stack with prompt caching discounts."
         }
       },
-      "notes": "Automatic prefix prompt caching applies a 50% discount to cached input tokens (2-hour TTL, $0.165/1M). Batch API discount (50%) applies to uncached synchronous rates and does not stack with prompt caching."
+      "notes": "Automatic prefix prompt caching applies a 50% discount to cached input tokens (2-hour TTL, $0.165/1M). Batch API discount (50%) applies to uncached synchronous rates and does not stack with prompt caching.",
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "flex",
+            "batch"
+          ],
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:groq/docs-flex",
+          "note": "Groq Flex synchronous processing and asynchronous Batch API (50% discount) are mutually exclusive execution tiers."
+        }
+      ]
     }
   }
 }

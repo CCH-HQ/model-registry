@@ -12,7 +12,7 @@
   "market": "global",
   "serviceMode": "standard_and_batch",
   "taxBehavior": "tax_exclusive",
-  "observedOn": "2026-12-29",
+  "observedOn": "2026-12-30",
   "unit": "per_M_tokens",
   "coverage": "complete",
   "quotes": {
@@ -27,8 +27,8 @@
       ],
       "term": {
         "kind": "observed_snapshot",
-        "observedOn": "2026-12-29",
-        "checkedAt": "2026-12-29"
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
       },
       "unit": "per_M_tokens",
       "pricingStatus": "public",
@@ -48,7 +48,10 @@
           "effect": "multiplier",
           "affects": [
             "input",
-            "output"
+            "output",
+            "cache_write_5m",
+            "cache_write_1h",
+            "cache_read"
           ],
           "multiplier": "0.5",
           "when": {
@@ -58,7 +61,7 @@
             "value": "/v1/messages/batches"
           },
           "source": "source:anthropic/batch-processing",
-          "note": "Message Batches API provides a 50% discount on input and output tokens; stackable with prompt caching and US data residency, incompatible with fast mode."
+          "note": "Message Batches API provides a 50% discount on input, output, 5m/1h cache write, and cache read tokens per Anthropic pricing docs [allow-cache-write-discount]; stackable with prompt caching and US data residency, incompatible with fast mode."
         },
         "us_data_residency": {
           "kind": "region_adjustment",
@@ -115,10 +118,13 @@
           "basis": "previous_result",
           "charges": [
             "input",
-            "output"
+            "output",
+            "cache_write_5m",
+            "cache_write_1h",
+            "cache_read"
           ],
           "source": "source:anthropic/pricing",
-          "note": "Message Batches 50% discount stacks multiplicatively with US data residency (1.1x)."
+          "note": "Message Batches 50% discount stacks multiplicatively with US data residency (1.1x) across input, output, cache write (5m/1h), and cache read tokens."
         },
         {
           "kind": "exclusive",

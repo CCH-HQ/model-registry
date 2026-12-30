@@ -75,7 +75,23 @@
           "source": "source:fireworks/docs-spot",
           "note": "Spot serverless tier (service_tier='spot', 50% off Standard) for Tier 3+ and Enterprise accounts; best-effort with no availability guarantee."
         }
-      }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "priority",
+            "spot"
+          ],
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:fireworks/docs-serverless-pricing",
+          "note": "Fireworks Serverless Priority and Spot are mutually exclusive service tiers selected via service_tier."
+        }
+      ]
     }
   }
 }

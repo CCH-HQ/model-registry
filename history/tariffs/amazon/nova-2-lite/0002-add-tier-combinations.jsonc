@@ -1,0 +1,75 @@
+{
+  "changeId": "0002-add-tier-combinations",
+  "subject": "service:amazon/bedrock/nova-first-party#prices/nova-2-lite",
+  "subjectPath": "providers/amazon/bedrock/services/nova-first-party/prices/nova-2-lite.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Add explicit Bedrock Nova 2 Lite tier exclusivity (batch/flex/priority_tier) and in-region stacking combinations.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/quotes/USD/combinations",
+      "newValue": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch",
+            "flex",
+            "priority_tier"
+          ],
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "Bedrock Batch, Flex (0.5x), and Priority (1.75x) are mutually exclusive service tiers."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "regional_us_east_1",
+            "flex"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "In-region us-east-1 (1.1x) stacks multiplicatively with Flex tier (0.5x) yielding $0.165/$0.04125/$1.375 per 1M tokens."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "regional_us_east_1",
+            "priority_tier"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "In-region us-east-1 (1.1x) stacks multiplicatively with Priority tier (1.75x) yielding $0.5775/$0.144375/$4.8125 per 1M tokens."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "source:amazon/bedrock-pricing-json"
+  ]
+}

@@ -19,6 +19,7 @@
     "USD": {
       "source": "source:openai/docs-gpt-6-cyber",
       "sources": [
+        "source:openai/docs-gpt-6-cyber",
         "source:openai/platform-pricing"
       ],
       "pricingStatus": "public",
@@ -27,6 +28,7 @@
         "input": "20",
         "cache_read": "2",
         "cache_write": "25",
+        "cache_write_12h": "50",
         "output": "100"
       },
       "rules": {
@@ -39,6 +41,7 @@
             "input",
             "cache_read",
             "cache_write",
+            "cache_write_12h",
             "output"
           ],
           "unit": "per_M_tokens",
@@ -49,6 +52,7 @@
                 "input": "20",
                 "cache_read": "2",
                 "cache_write": "25",
+                "cache_write_12h": "50",
                 "output": "100"
               }
             },
@@ -58,20 +62,49 @@
                 "input": "40",
                 "cache_read": "4",
                 "cache_write": "50",
+                "cache_write_12h": "100",
                 "output": "150"
               }
             }
           },
-          "note": "Above 272,000 input tokens, Standard rates double for input/cached-input/30m-cache-write ($40/$4/$50) and rise 1.5x for output ($150)."
+          "note": "Above 272,000 input tokens (including cached input), Standard rates double for input/cached-input/30m-cache-write/12h-cache-write ($40/$4/$50/$100) and rise 1.5x for output ($150)."
+        },
+        "regional_processing": {
+          "kind": "region_adjustment",
+          "region": "eu",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "multiplier": "1.1",
+          "source": "source:openai/platform-pricing",
+          "note": "OpenAI Regional Processing (data residency, e.g. EU/US regional endpoints) adds a 10% uplift for models released on or after March 5, 2026 per developers.openai.com/api/docs/pricing.md."
         }
       },
-      "rateTables": {
-        "cache_write_12h_usd_per_M_tokens": {
-          "short_context_le_272k": "50",
-          "long_context_gt_272k": "100"
+      "notes": "30-minute prompt cache writes are modeled in cache_write ($25 short / $50 long) and 12-hour extended cache writes in cache_write_12h ($50 short / $100 long) per developers.openai.com/api/docs/models/gpt-6-cyber; Regional Processing (data residency) adds 10%.",
+      "combinations": [
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "regional_processing"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Regional processing (+10%) stacks with the active context-length band."
         }
-      },
-      "notes": "30-minute prompt cache writes are modeled in cache_write ($25 short / $50 long); 12-hour extended cache writes are $50/1M (<=272K) and $100/1M (>272K) per developers.openai.com/api/docs/models/gpt-6-cyber."
+      ]
     }
   }
 }

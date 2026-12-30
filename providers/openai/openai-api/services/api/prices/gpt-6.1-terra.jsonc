@@ -19,6 +19,7 @@
     "USD": {
       "source": "source:openai/platform-pricing",
       "sources": [
+        "source:openai/platform-pricing",
         "source:openai/blog-gpt-6-1-terra"
       ],
       "pricingStatus": "public",
@@ -108,6 +109,21 @@
           ],
           "multiplier": "2",
           "note": "OpenAI Fast mode (formerly Priority processing) bills at 2x the applicable context-band Standard rates across all token charges."
+        },
+        "regional_processing": {
+          "kind": "region_adjustment",
+          "region": "eu",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "multiplier": "1.1",
+          "source": "source:openai/platform-pricing",
+          "note": "OpenAI Regional Processing (data residency, e.g. EU/US regional endpoints) adds a 10% uplift for models released on or after March 5, 2026 per developers.openai.com/api/docs/pricing.md."
         }
       },
       "combinations": [
@@ -171,6 +187,77 @@
           ],
           "source": "source:openai/platform-pricing",
           "note": "Fast multiplier stacks multiplicatively on top of the active context-length pricing band."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "regional_processing"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Regional processing (+10%) stacks with the active context-length band."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "batch",
+            "regional_processing"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Regional processing (+10%) stacks multiplicatively with batch and active context-length band."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "flex",
+            "regional_processing"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Regional processing (+10%) stacks multiplicatively with flex and active context-length band."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "fast",
+            "regional_processing"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Regional processing (+10%) stacks multiplicatively with fast and active context-length band."
         }
       ]
     }

@@ -1,0 +1,66 @@
+{
+  "changeId": "0002-add-batch-rule-and-exclusivity",
+  "subject": "service:together/together-api/serverless#prices/whisper-large-v3",
+  "subjectPath": "providers/together/together-api/services/serverless/prices/whisper-large-v3.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Add verified Together Batch API 50% discount rule and exclusive(realtime, batch) combination to whisper-large-v3.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/quotes/USD/combinations",
+      "newValue": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "realtime",
+            "batch"
+          ],
+          "charges": [
+            "audio_input"
+          ],
+          "source": "source:together/docs-batch",
+          "note": "Together AI Realtime streaming transcription ($0.0035/min) and asynchronous Batch API (50% discount) are mutually exclusive execution modes."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/rules/batch",
+      "newValue": {
+        "kind": "service_tier",
+        "tier": "batch",
+        "effect": "multiplier",
+        "affects": [
+          "audio_input"
+        ],
+        "multiplier": "0.5",
+        "source": "source:together/docs-batch",
+        "note": "Together Batch API offers a 50% discount on openai/whisper-large-v3 offline audio transcription ($0.00075/min) per docs.together.ai/docs/inference/batch/overview.md."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/sources",
+      "newValue": [
+        "source:together/docs-serverless-models",
+        "source:together/docs-batch"
+      ]
+    }
+  ],
+  "sources": [
+    "source:together/docs-batch",
+    "source:together/docs-serverless-models"
+  ]
+}

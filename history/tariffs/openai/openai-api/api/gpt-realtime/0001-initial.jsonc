@@ -1,0 +1,107 @@
+{
+  "changeId": "0001-initial",
+  "subject": "service:openai/openai-api/api#prices/gpt-realtime",
+  "subjectPath": "providers/openai/openai-api/services/api/prices/gpt-realtime.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Record OpenAI GPT-Realtime USD API pricing per official model docs and pricing table.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "gpt-realtime",
+        "gpt-realtime-2025-08-28"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "gpt-realtime"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:openai/docs-gpt-realtime",
+          "sources": [
+            "source:openai/docs-gpt-realtime",
+            "source:openai/platform-pricing"
+          ],
+          "pricingStatus": "public",
+          "unit": "per_M_tokens",
+          "charges": {
+            "input": "4",
+            "cache_read": "0.4",
+            "output": "16",
+            "audio_input": "32",
+            "audio_cache_read": "0.4",
+            "audio_output": "64",
+            "image_input": "5",
+            "image_cache_read": "0.5"
+          },
+          "notes": "Text $4/$0.40/$16, audio $32/$0.40/$64, and image $5/$0.50 per 1M tokens via /v1/realtime per developers.openai.com/api/docs/models/gpt-realtime."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:openai/openai-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:openai/gpt-realtime"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ],
+  "sources": [
+    "source:openai/docs-gpt-realtime",
+    "source:openai/platform-pricing"
+  ]
+}

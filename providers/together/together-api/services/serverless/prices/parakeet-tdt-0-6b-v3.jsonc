@@ -50,7 +50,21 @@
           "note": "Together AI Batch API 50% discount explicitly applies to nvidia/parakeet-tdt-0.6b-v3."
         }
       },
-      "notes": "Standard audio transcription is billed per audio minute; realtime streaming and batch transcription modes have dedicated rates."
+      "notes": "Standard audio transcription is billed per audio minute; realtime streaming and batch transcription modes have dedicated rates.",
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "realtime",
+            "batch"
+          ],
+          "charges": [
+            "audio_input"
+          ],
+          "source": "source:together/docs-batch",
+          "note": "Together AI Realtime streaming transcription ($0.0035/min) and asynchronous Batch API (50% discount) are mutually exclusive execution modes."
+        }
+      ]
     }
   }
 }

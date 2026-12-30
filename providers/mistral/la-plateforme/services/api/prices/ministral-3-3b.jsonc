@@ -8,7 +8,7 @@
     "ministral-3b-2512",
     "ministral-3b-latest"
   ],
-  "observedOn": "2026-12-29",
+  "observedOn": "2026-12-30",
   "unit": "per_M_tokens",
   "coverage": "complete",
   "quotes": {
@@ -16,8 +16,8 @@
       "source": "source:mistral/platform-pricing-docs",
       "term": {
         "kind": "observed_snapshot",
-        "observedOn": "2026-12-29",
-        "checkedAt": "2026-12-29"
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
       },
       "unit": "per_M_tokens",
       "pricingStatus": "public",
@@ -37,15 +37,92 @@
           ],
           "source": "source:mistral/batch-processing-docs",
           "note": "Asynchronous Mistral Batch Inference offers a 50% discount on supported batch endpoints."
+        },
+        "priority_tier": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "multiplier": "1.75",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "when": {
+            "kind": "body_matches",
+            "field": "service_tier",
+            "op": "eq",
+            "value": "auto"
+          },
+          "source": "source:mistral/docs-priority-tier",
+          "note": "Mistral Priority Tier (service_tier='auto' when served on priority queue) bills at 1.75x Standard Tier list pricing across input, output, and cached input tokens (applied after prompt-cache discount)."
+        },
+        "regional_inference": {
+          "kind": "region_adjustment",
+          "region": "eu",
+          "effect": "multiplier",
+          "multiplier": "1.1",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "source": "source:mistral/docs-regional-inference",
+          "note": "Mistral Regional Inference via api.eu.mistral.ai (EU/EFTA) or api.us.mistral.ai (US) bills at 1.1x standard list pricing across input, output, and cached tokens; incompatible with Batch API."
         }
-      }
+      },
+      "sources": [
+        "source:mistral/platform-pricing-docs",
+        "source:mistral/docs-priority-tier",
+        "source:mistral/docs-regional-inference"
+      ],
+      "combinations": [
+        {
+          "kind": "stack",
+          "order": [
+            "priority_tier",
+            "regional_inference"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:mistral/docs-priority-tier",
+          "note": "Priority Tier is available on both global and regional endpoints and stacks multiplicatively with Regional Inference (1.75x * 1.1x = 1.925x)."
+        },
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch_api",
+            "priority_tier"
+          ],
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:mistral/docs-priority-tier",
+          "note": "Asynchronous Batch Inference (0.5x) and synchronous Priority Tier (1.75x) are mutually exclusive service tiers."
+        },
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch_api",
+            "regional_inference"
+          ],
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:mistral/docs-regional-inference",
+          "note": "Mistral Regional Inference endpoints (api.eu.mistral.ai / api.us.mistral.ai) do not support stateful features including Batch API."
+        }
+      ]
     },
     "EUR": {
       "source": "source:mistral/platform-pricing-docs",
       "term": {
         "kind": "observed_snapshot",
-        "observedOn": "2026-12-29",
-        "checkedAt": "2026-12-29"
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
       },
       "unit": "per_M_tokens",
       "pricingStatus": "public",
@@ -65,8 +142,85 @@
           ],
           "source": "source:mistral/batch-processing-docs",
           "note": "Asynchronous Mistral Batch Inference offers a 50% discount on supported batch endpoints."
+        },
+        "priority_tier": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "multiplier": "1.75",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "when": {
+            "kind": "body_matches",
+            "field": "service_tier",
+            "op": "eq",
+            "value": "auto"
+          },
+          "source": "source:mistral/docs-priority-tier",
+          "note": "Mistral Priority Tier (service_tier='auto' when served on priority queue) bills at 1.75x Standard Tier list pricing across input, output, and cached input tokens (applied after prompt-cache discount)."
+        },
+        "regional_inference": {
+          "kind": "region_adjustment",
+          "region": "eu",
+          "effect": "multiplier",
+          "multiplier": "1.1",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "source": "source:mistral/docs-regional-inference",
+          "note": "Mistral Regional Inference via api.eu.mistral.ai (EU/EFTA) or api.us.mistral.ai (US) bills at 1.1x standard list pricing across input, output, and cached tokens; incompatible with Batch API."
         }
-      }
+      },
+      "sources": [
+        "source:mistral/platform-pricing-docs",
+        "source:mistral/docs-priority-tier",
+        "source:mistral/docs-regional-inference"
+      ],
+      "combinations": [
+        {
+          "kind": "stack",
+          "order": [
+            "priority_tier",
+            "regional_inference"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:mistral/docs-priority-tier",
+          "note": "Priority Tier is available on both global and regional endpoints and stacks multiplicatively with Regional Inference (1.75x * 1.1x = 1.925x)."
+        },
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch_api",
+            "priority_tier"
+          ],
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:mistral/docs-priority-tier",
+          "note": "Asynchronous Batch Inference (0.5x) and synchronous Priority Tier (1.75x) are mutually exclusive service tiers."
+        },
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch_api",
+            "regional_inference"
+          ],
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:mistral/docs-regional-inference",
+          "note": "Mistral Regional Inference endpoints (api.eu.mistral.ai / api.us.mistral.ai) do not support stateful features including Batch API."
+        }
+      ]
     }
   },
   "notes": "Exact USD ($0.10/$0.10) and EUR (0.085/0.085 EUR) per 1M tokens from docs.mistral.ai/inference/pricing.md, with 50% Batch discount."

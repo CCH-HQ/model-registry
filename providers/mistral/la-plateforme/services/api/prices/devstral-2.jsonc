@@ -7,7 +7,7 @@
   "callIds": [
     "devstral-latest"
   ],
-  "observedOn": "2026-12-29",
+  "observedOn": "2026-12-30",
   "unit": "per_M_tokens",
   "coverage": "complete",
   "quotes": {
@@ -17,14 +17,68 @@
         "kind": "effective",
         "effectiveFrom": "2025-12-09",
         "effectiveUntil": "2026-07-31",
-        "observedOn": "2026-12-29"
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
       },
       "unit": "per_M_tokens",
       "pricingStatus": "public",
       "charges": {
         "input": "0.40",
         "output": "2.00"
-      }
+      },
+      "sources": [
+        "source:mistral/pricing",
+        "source:mistral/docs-priority-tier",
+        "source:mistral/docs-regional-inference"
+      ],
+      "rules": {
+        "priority_tier": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "multiplier": "1.75",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "when": {
+            "kind": "body_matches",
+            "field": "service_tier",
+            "op": "eq",
+            "value": "auto"
+          },
+          "source": "source:mistral/docs-priority-tier",
+          "note": "Mistral Priority Tier (service_tier='auto' when served on priority queue) bills at 1.75x Standard Tier list pricing across input, output, and cached input tokens (applied after prompt-cache discount)."
+        },
+        "regional_inference": {
+          "kind": "region_adjustment",
+          "region": "eu",
+          "effect": "multiplier",
+          "multiplier": "1.1",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "source": "source:mistral/docs-regional-inference",
+          "note": "Mistral Regional Inference via api.eu.mistral.ai (EU/EFTA) or api.us.mistral.ai (US) bills at 1.1x standard list pricing across input, output, and cached tokens; incompatible with Batch API."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "stack",
+          "order": [
+            "priority_tier",
+            "regional_inference"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:mistral/docs-priority-tier",
+          "note": "Priority Tier is available on both global and regional endpoints and stacks multiplicatively with Regional Inference (1.75x * 1.1x = 1.925x)."
+        }
+      ]
     }
   },
   "notes": "Historical tariff prior to Devstral 2 retirement on 2026-07-31."

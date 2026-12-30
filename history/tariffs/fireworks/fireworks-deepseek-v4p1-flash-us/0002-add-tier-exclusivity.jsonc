@@ -1,0 +1,44 @@
+{
+  "changeId": "0002-add-tier-exclusivity",
+  "subject": "service:fireworks/fireworks-api/serverless-us#prices/deepseek-v4p1-flash-us",
+  "subjectPath": "providers/fireworks/fireworks-api/services/serverless-us/prices/deepseek-v4p1-flash-us.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Add explicit exclusive(priority, spot) combination to deepseek-v4p1-flash-us.jsonc.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/quotes/USD/combinations",
+      "newValue": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "priority",
+            "spot"
+          ],
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:fireworks/docs-serverless-pricing",
+          "note": "Fireworks Serverless Priority and Spot are mutually exclusive service tiers selected via service_tier."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "source:fireworks/docs-serverless-pricing"
+  ]
+}

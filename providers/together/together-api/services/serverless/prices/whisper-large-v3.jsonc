@@ -38,8 +38,37 @@
           },
           "source": "source:together/docs-serverless-models",
           "note": "Realtime streaming audio transcription rate on Together AI Serverless ($0.0035 per audio minute)."
+        },
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "audio_input"
+          ],
+          "multiplier": "0.5",
+          "source": "source:together/docs-batch",
+          "note": "Together Batch API offers a 50% discount on openai/whisper-large-v3 offline audio transcription ($0.00075/min) per docs.together.ai/docs/inference/batch/overview.md."
         }
-      }
+      },
+      "sources": [
+        "source:together/docs-serverless-models",
+        "source:together/docs-batch"
+      ],
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "realtime",
+            "batch"
+          ],
+          "charges": [
+            "audio_input"
+          ],
+          "source": "source:together/docs-batch",
+          "note": "Together AI Realtime streaming transcription ($0.0035/min) and asynchronous Batch API (50% discount) are mutually exclusive execution modes."
+        }
+      ]
     }
   }
 }

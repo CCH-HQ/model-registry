@@ -1,0 +1,208 @@
+{
+  "changeId": "0001-initial",
+  "subject": "model:openai/gpt-realtime-2",
+  "subjectPath": "models/openai/gpt-realtime-2/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Add active-but-deprecated OpenAI GPT-Realtime-2 model ahead of scheduled 2027-06-01 shutdown.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false,
+        "knowledgeCutoff": "2024-09-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GPT-Realtime-2 是 OpenAI 于 2026 年 5 月发布的新一代实时语音推理模型，首次在 Realtime API 中引入可配置推理力度，显著强化复杂指令遵循与多步工具调用的可靠性。模型将上下文窗口扩展至 128K、输出上限提升至 32K，原生融合文本、音频与图像输入，适合高复杂度语音工单处理、技术支持代理与多工具语音协同工作流。随着 GPT-Realtime-2.1 上线，OpenAI 已于 2026 年 12 月 1 日将其标记弃用并计划于 2027 年 6 月 1 日关停。",
+        "en": "GPT-Realtime-2 is OpenAI's May 2026 generation of speech-to-speech realtime models, introducing configurable reasoning effort directly inside the Realtime API for stronger instruction following and multi-step tool orchestration. Expanding to a 128,000-token context window and 32,000-token output ceiling across text, audio, and image inputs, it powers complex voice support agents, guided troubleshooting, and live interactive workflows that previously required handing off to separate text reasoners. Following the arrival of GPT-Realtime-2.1, OpenAI deprecated gpt-realtime-2 on December 1, 2026 with a scheduled shutdown on June 1, 2027."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/release",
+            "/tasks",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-30.1",
+          "factFingerprint": "sha256:cea04663756746fa931ecff47e90cbdac07c752222d38592d4a30c8646dff5af",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/release",
+            "/tasks",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-30.1",
+          "factFingerprint": "sha256:cea04663756746fa931ecff47e90cbdac07c752222d38592d4a30c8646dff5af",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://developers.openai.com/api/docs/models/gpt-realtime-2"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:openai/gpt-audio"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": {
+          "state": "supported",
+          "source": "source:openai/docs-gpt-realtime-2"
+        },
+        "function_calling": {
+          "state": "supported",
+          "source": "source:openai/docs-gpt-realtime-2"
+        },
+        "vision": {
+          "state": "supported",
+          "source": "source:openai/docs-gpt-realtime-2"
+        },
+        "prompt_caching": {
+          "state": "supported",
+          "source": "source:openai/docs-gpt-realtime-2"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 128000,
+        "maxOutputTokens": 32000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "audio",
+          "image"
+        ],
+        "output": [
+          "text",
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "GPT-Realtime-2"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "reasoning",
+        "multimodal",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-05-07",
+        "dateStatus": "confirmed",
+        "source": "source:openai/api-changelog",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:openai/docs-gpt-realtime-2",
+        "source:openai/platform-pricing",
+        "source:openai/api-deprecations",
+        "source:openai/api-changelog"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "realtime-audio",
+        "speech-to-speech",
+        "reasoning",
+        "text-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:openai/docs-gpt-realtime-2",
+    "source:openai/platform-pricing",
+    "source:openai/api-deprecations",
+    "source:openai/api-changelog"
+  ]
+}
