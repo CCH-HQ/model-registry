@@ -1,0 +1,51 @@
+{
+  "lab": "org:tinyfish/tinyfish",
+  "group": "vertical",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": false,
+    "includeOpenWeightsOnly": false,
+    "includePreview": true,
+    "notes": "Initial Round 30 coverage manifest for TinyFish."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://docs.tinyfish.ai/",
+      "kind": "models_docs",
+      "label": "TinyFish developer documentation",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://www.tinyfish.ai/pricing",
+      "kind": "pricing_page",
+      "label": "TinyFish API pricing",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "modelRef": "model:tinyfish/tinyfish-tinyagent",
+      "status": "covered",
+      "officialName": "TinyAgent"
+    },
+    {
+      "modelRef": "model:tinyfish/tinyfish-tinyresearch",
+      "status": "covered",
+      "officialName": "TinyResearch"
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "tinyresearch-standard",
+      "serviceRef": "service:tinyfish/api/api",
+      "tariffOffer": "tinyresearch-standard",
+      "status": "covered"
+    },
+    {
+      "unit": "tinyagent-per-step",
+      "serviceRef": "service:tinyfish/api/api",
+      "status": "unpriced",
+      "reason": "TinyAgent is billed at $0.016 per step on tinyfish.ai/pricing, which uses a step-based unit outside the registry core price-units enum."
+    }
+  ]
+}
