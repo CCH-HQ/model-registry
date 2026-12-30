@@ -1,0 +1,76 @@
+{
+  "name": "FuseAlign Multilingual v2",
+  "family": "family:zyphra/fusealign",
+  "publisher": "org:zyphra/zyphra",
+  "revision": "1",
+  "tasks": [
+    "asr",
+    "audio-understanding"
+  ],
+  "positioning": [
+    "open-weights",
+    "lightweight",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-18",
+    "dateStatus": "confirmed",
+    "source": "source:zyphra/hf-fusealign-v2",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "audio-transformer",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/Zyphra/zyphra-fusealign-v2",
+    "modelCardUrl": "https://huggingface.co/Zyphra/zyphra-fusealign-v2",
+    "license": "Apache-2.0"
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "structured-output"
+    ]
+  },
+  "docsUrl": "https://huggingface.co/Zyphra/zyphra-fusealign-v2",
+  "description": {
+    "zh-CN": "FuseAlign Multilingual v2 是 Zyphra 基于 Apache-2.0 许可协议开源的第二代多语言词级强制对齐模型（复现自 FuseAlign，并在 v1 多语言噪声学生模型基础上结合人工精细切分语料进一步微调）。给定音频录音与对应文本转写稿，模型可在 1 毫秒时间网格上输出每个单词的精准起止时刻与存在置信度，并提供 GGUF 轻量化格式，广泛用于字幕卡点、有声书对齐与 TTS 训练数据切分。",
+    "en": "FuseAlign Multilingual v2 is Zyphra's Apache-2.0 open-weight second-generation multilingual word-level forced aligner, fine-tuned from FuseAlign v1 on hand-segmented speech data. Given an audio recording and its transcript, it predicts each word's exact start and end boundary on a 1 ms grid alongside a presence probability, with PyTorch and GGUF artifacts supporting subtitle synchronization, audiobook alignment, and high-precision TTS corpus segmentation. Shipping both PyTorch and quantized GGUF weights makes it easy to embed millisecond-accurate multilingual forced alignment into desktop tools and server pipelines."
+  },
+  "sources": [
+    "source:zyphra/hf-fusealign-v2"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/tasks",
+        "/positioning",
+        "/modalities",
+        "/architecture"
+      ],
+      "revision": "2026-12-30.1",
+      "factFingerprint": "sha256:05e01ed86555189075a579d54a936723e73f1d1d0d8e16661c2d09b2228efb28",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/tasks",
+        "/positioning",
+        "/modalities",
+        "/architecture"
+      ],
+      "revision": "2026-12-30.1",
+      "factFingerprint": "sha256:05e01ed86555189075a579d54a936723e73f1d1d0d8e16661c2d09b2228efb28",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

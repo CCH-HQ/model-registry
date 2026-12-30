@@ -1,0 +1,102 @@
+{
+  "name": "Halos Safety Reasoner",
+  "family": "family:nvidia/halos",
+  "publisher": "org:nvidia/nvidia",
+  "revision": "1",
+  "tasks": [
+    "reasoning",
+    "vision-understanding",
+    "safety"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-11-23",
+    "dateStatus": "confirmed",
+    "source": "source:nvidia/hf-halos-safety-reasoner",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "multimodal-dense",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/nvidia/Halos-Safety-Reasoner",
+    "modelCardUrl": "https://huggingface.co/nvidia/Halos-Safety-Reasoner",
+    "license": "OpenMDW-1.1",
+    "parameters": {
+      "total": {
+        "raw": "9.41B",
+        "exact": 9409813744
+      }
+    }
+  },
+  "derivedFrom": [
+    {
+      "baseModel": "model:alibaba/qwen3.5-9b",
+      "method": "fine_tune",
+      "author": "org:nvidia/nvidia",
+      "modelCard": "https://huggingface.co/nvidia/Halos-Safety-Reasoner",
+      "weightsUrl": "https://huggingface.co/nvidia/Halos-Safety-Reasoner",
+      "license": "OpenMDW-1.1"
+    }
+  ],
+  "limits": {
+    "contextWindow": 262144
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true
+  },
+  "docsUrl": "https://huggingface.co/nvidia/Halos-Safety-Reasoner",
+  "description": {
+    "zh-CN": "NVIDIA Halos Safety Reasoner 是英伟达基于 Qwen3.5-9B 架构微调发布的 94.1 亿参数开放权重多模态安全推理模型，拥有 262K 上下文窗口并采用 OpenMDW-1.1 权重许可协议（示例脚本采用 Apache-2.0）。该模型专为自动驾驶与具身系统 rollout 审查设计，能够结合多帧视觉观测与上下文规则识别潜在交通违规、安全边界冲突与高风险操作轨迹，为仿真回放评测与安全护栏开发提供可解释推理输出。",
+    "en": "NVIDIA Halos Safety Reasoner is a 9.41B-parameter open-weight multimodal safety reasoning model fine-tuned on the Qwen3.5-9B architecture with a 262,144-token context window and released under the OpenMDW-1.1 license (with Apache-2.0 example scripts). Built for autonomous driving and physical-AI rollout reviews, it inspects visual observations and operational context to identify hazard edge cases, policy violations, and unsafe maneuver trajectories with structured, auditable explanations for simulation validation pipelines. Teams developing autonomous stacks can run the checkpoint locally to audit recorded driving scenarios and iterate on safety-policy rubrics."
+  },
+  "sources": [
+    "source:nvidia/hf-halos-safety-reasoner"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/tasks",
+        "/positioning",
+        "/modalities",
+        "/architecture",
+        "/limits",
+        "/reasoning"
+      ],
+      "revision": "2026-12-30.1",
+      "factFingerprint": "sha256:ef473b153edef6b118b761021571780f496ad7ade19902d5c6542747a915bf0d",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/tasks",
+        "/positioning",
+        "/modalities",
+        "/architecture",
+        "/limits",
+        "/reasoning"
+      ],
+      "revision": "2026-12-30.1",
+      "factFingerprint": "sha256:ef473b153edef6b118b761021571780f496ad7ade19902d5c6542747a915bf0d",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

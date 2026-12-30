@@ -1,0 +1,60 @@
+{
+  "changeId": "service-alibaba-bailian-dashscope-prices-qwen-plus-0002-add-reasoning-combination",
+  "subject": "service:alibaba/bailian/dashscope#prices/qwen-plus",
+  "subjectPath": "providers/alibaba/bailian/services/dashscope/prices/qwen-plus.jsonc",
+  "revision": "2",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T00:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Align combinations[0].charges with rules.volume and rules.batch by including reasoning tokens (addressing verifier #733 note).",
+  "sources": [
+    "source:alibaba/pricing-zh"
+  ],
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/combinations",
+      "oldValue": [
+        {
+          "kind": "stack",
+          "order": [
+            "volume",
+            "batch"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:alibaba/pricing-zh",
+          "note": "Batch 50% discount applies on top of the active prompt-length volume tier."
+        }
+      ],
+      "newValue": [
+        {
+          "kind": "stack",
+          "order": [
+            "volume",
+            "batch"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output",
+            "reasoning"
+          ],
+          "source": "source:alibaba/pricing-zh",
+          "note": "Batch 50% discount applies on top of the active prompt-length volume tier."
+        }
+      ]
+    }
+  ]
+}
