@@ -1,0 +1,46 @@
+{
+  "id": "benchmark:screenspot-pro/screenspot-pro",
+  "name": "ScreenSpot-Pro",
+  "maintainer": "org:screenspot-pro/screenspot-pro",
+  "version": "1.0",
+  "task": "gui_grounding",
+  "kind": "static_dataset",
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://github.com/likaixin2000/ScreenSpot-Pro-GUI-Grounding",
+  "sources": [
+    "source:benchmarks/screenspot-pro-paper",
+    "source:benchmarks/screenspot-pro-repo"
+  ],
+  "subsets": [
+    {
+      "key": "overall",
+      "name": "Overall Grounding Accuracy",
+      "sampleCount": 1581
+    },
+    {
+      "key": "text",
+      "name": "Text Element Grounding"
+    },
+    {
+      "key": "icon",
+      "name": "Icon Element Grounding"
+    }
+  ],
+  "tags": [
+    "gui",
+    "computer-use",
+    "vision",
+    "grounding",
+    "static"
+  ],
+  "description": {
+    "en": "ScreenSpot-Pro is a high-resolution graphical user interface grounding benchmark curated by researchers from the National University of Singapore and Nanjing University to test visual localization in professional desktop software. It contains 1,581 annotated instructions across 23 desktop applications spanning development IDEs, CAD tools, creative suites, scientific software, and operating system utilities on high-DPI displays where target widgets occupy tiny screen fractions. Models predict pixel click coordinates for text or icon controls and are graded by grounding hit accuracy inside ground-truth bounding boxes.",
+    "zh-CN": "ScreenSpot-Pro是由新加坡国立大学与南京大学研究者联合发布的高分辨率专业桌面图形界面定位基准，共收录覆盖23款专业桌面应用的1581条带标注操作指令，涉及代码开发环境、工业制图软件、创意设计套件、科学计算与系统工具。在高分屏复杂界面中目标控件仅占极小像素区域，评测要求视觉语言模型根据指令预测点击坐标，并依据坐标落入真实边界框的比例统计文本与图标控件的综合定位准确率。"
+  }
+}

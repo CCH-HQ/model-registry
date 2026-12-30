@@ -1,0 +1,42 @@
+{
+  "id": "benchmark:allenai/zebralogic",
+  "name": "ZebraLogic",
+  "maintainer": "org:allenai/allenai",
+  "version": "1.0",
+  "task": "logical_reasoning",
+  "kind": "static_dataset",
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://github.com/WildEval/ZeroEval",
+  "sources": [
+    "source:benchmarks/zebralogic-paper",
+    "source:benchmarks/zebralogic-repo"
+  ],
+  "subsets": [
+    {
+      "key": "grid-puzzle-acc",
+      "name": "Puzzle-Level Exact Accuracy",
+      "sampleCount": 1000
+    },
+    {
+      "key": "cell-acc",
+      "name": "Cell-Level Accuracy",
+      "sampleCount": 1000
+    }
+  ],
+  "tags": [
+    "logic",
+    "constraint-satisfaction",
+    "reasoning",
+    "static"
+  ],
+  "description": {
+    "en": "ZebraLogic is a constraint-satisfaction logical reasoning benchmark released by the Allen Institute for AI and collaborators under the ZeroEval framework. It comprises 1,000 automatically verified logic grid puzzles derived from classic Einstein Zebra problems across 25 grid dimensions ranging from 2x2 up to 6x6 tables, with each puzzle mathematically verified to admit a single unique assignment. Models must deduce every entity-attribute mapping from natural-language clues and output structured JSON grids, graded by both strict puzzle-level exact accuracy and per-cell assignment accuracy.",
+    "zh-CN": "ZebraLogic是由艾伦人工智能研究所及合作团队依托ZeroEval框架发布的约束满足逻辑推理基准。数据集包含1000道源自经典爱因斯坦斑马谜题的逻辑网格推理题，覆盖从2×2到6×6共25种网格规模，每道题均经约束求解器严格验证具有唯一解。模型需根据自然语言线索逐步推导全部实体与属性的对应关系并按结构化JSON格式输出完整网格，评测分别统计整题完全匹配准确率与单元格级准确率，用于刻画推理模型的搜索与演绎上限。"
+  }
+}

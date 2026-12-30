@@ -1,0 +1,42 @@
+{
+  "id": "benchmark:allenai/arc",
+  "name": "AI2 Reasoning Challenge (ARC)",
+  "maintainer": "org:allenai/allenai",
+  "version": "1.0",
+  "task": "science_qa",
+  "kind": "static_dataset",
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://huggingface.co/datasets/allenai/ai2_arc",
+  "sources": [
+    "source:benchmarks/arc-paper",
+    "source:benchmarks/arc-dataset"
+  ],
+  "subsets": [
+    {
+      "key": "arc-challenge",
+      "name": "ARC-Challenge Test",
+      "sampleCount": 1172
+    },
+    {
+      "key": "arc-easy",
+      "name": "ARC-Easy Test",
+      "sampleCount": 2376
+    }
+  ],
+  "tags": [
+    "science",
+    "multiple-choice",
+    "reasoning",
+    "static"
+  ],
+  "description": {
+    "en": "The AI2 Reasoning Challenge (ARC) is a multiple-choice science question-answering benchmark developed by the Allen Institute for AI from grade-school standardized science examinations spanning grades three through nine. The dataset contains 7,787 English questions partitioned into an Easy set and a Challenge set of 1,172 test items that both retrieval-based and word-co-occurrence baselines answered incorrectly. Models select among four candidate options and are scored by accuracy under zero-shot or few-shot prompting, serving as a foundational check on scientific commonsense and causal reasoning.",
+    "zh-CN": "AI2 Reasoning Challenge（ARC）是由艾伦人工智能研究所基于美国三至九年级标准化科学考试真题构建的多项选择科学问答基准，共收录7787道英文试题。数据集划分为简单集（ARC-Easy）与挑战集（ARC-Challenge），其中挑战集测试划分包含1172道传统信息检索与词共现基线均无法答对的难题。评测要求模型在四个候选答案中选出正确选项，并以零样本或少样本条件下的准确率为核心指标，常用于评估基础模型的科学常识与因果推理能力。"
+  }
+}

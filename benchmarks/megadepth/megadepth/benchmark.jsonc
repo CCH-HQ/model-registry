@@ -1,0 +1,41 @@
+{
+  "id": "benchmark:megadepth/megadepth",
+  "name": "MegaDepth",
+  "maintainer": "org:megadepth/megadepth",
+  "version": "1.0",
+  "task": "spatial_3d_vision",
+  "kind": "static_dataset",
+  "metric": "error",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "lower_is_better",
+  "homepage": "https://www.cs.cornell.edu/projects/megadepth/",
+  "sources": [
+    "source:benchmarks/megadepth-paper",
+    "source:benchmarks/megadepth-homepage"
+  ],
+  "subsets": [
+    {
+      "key": "camera-fov-error",
+      "name": "Camera Field-of-View Error (Degrees)"
+    },
+    {
+      "key": "depth",
+      "name": "Single-View Depth Estimation"
+    }
+  ],
+  "tags": [
+    "vision",
+    "3d",
+    "depth-estimation",
+    "camera-geometry",
+    "static"
+  ],
+  "description": {
+    "en": "MegaDepth is a three-dimensional geometric computer vision benchmark developed at Cornell University using structure-from-motion and multi-view stereo reconstruction over 196 public landmark photo collections containing more than 130,000 images. Beyond single-view relative depth prediction, vision foundation models are commonly evaluated on MegaDepth test scenes for camera intrinsic calibration, including vertical field-of-view angular error in degrees and relative pose accuracy. Lower error values reflect more accurate geometric reconstruction and spatial understanding from monocular outdoor photographs.",
+    "zh-CN": "MegaDepth是由康奈尔大学构建的三维几何计算机视觉基准，基于运动恢复结构与多视图立体视觉重建技术对196个公开地标场景、逾十三万张互联网实拍照片生成稠密深度图与相机几何真值。除单目相对深度估计外，多模态与视觉基础模型亦常在MegaDepth测试划分上评测相机内参标定精度，例如以角度度数为单位的相机视场角预测误差。各项几何误差指标越低，说明模型从单张户外图像中恢复三维空间与相机参数的能力越准确。"
+  }
+}

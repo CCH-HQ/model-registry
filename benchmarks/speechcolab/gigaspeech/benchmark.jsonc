@@ -1,0 +1,42 @@
+{
+  "id": "benchmark:speechcolab/gigaspeech",
+  "name": "GigaSpeech",
+  "maintainer": "org:speechcolab/speechcolab",
+  "version": "1.0",
+  "task": "speech_recognition",
+  "kind": "static_dataset",
+  "metric": "wer",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "lower_is_better",
+  "homepage": "https://github.com/SpeechColab/GigaSpeech",
+  "sources": [
+    "source:benchmarks/gigaspeech-paper",
+    "source:benchmarks/gigaspeech-repo"
+  ],
+  "subsets": [
+    {
+      "key": "test",
+      "name": "GigaSpeech Test Split (40 Hours)"
+    },
+    {
+      "key": "dev",
+      "name": "GigaSpeech Dev Split (12 Hours)"
+    }
+  ],
+  "tags": [
+    "asr",
+    "speech",
+    "english",
+    "multi-domain",
+    "wer",
+    "static"
+  ],
+  "description": {
+    "en": "GigaSpeech is an evolving multi-domain English automatic speech recognition corpus and benchmark published by the SpeechColab consortium. Featuring 10,000 hours of transcribed training audio harvested from audiobooks, podcasts, and YouTube across twenty-four content categories, it pairs training subsets with dedicated human-transcribed development (12 hours) and test (40 hours) evaluation sets. Models are scored via word error rate percentage on the held-out test split, measuring robustness across conversational speech, spontaneous podcasts, lectures, and varied recording acoustics.",
+    "zh-CN": "GigaSpeech是由SpeechColab学术协作组织发布的多领域英文自动语音识别语料库与标准评测基准。数据集包含采自二十四个主题类别的有声书、播客与公开视频的10000小时带标注训练音频，并配备完全由人工独立核验的12小时开发集与40小时测试集。模型在留出测试集上以词错误率百分比（WER%）接受评估，用于衡量语音识别系统在口语对话、自然播客、讲座以及复杂录音环境下的跨领域转写稳健性。"
+  }
+}

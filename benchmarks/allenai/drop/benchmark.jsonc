@@ -1,0 +1,37 @@
+{
+  "id": "benchmark:allenai/drop",
+  "name": "DROP",
+  "maintainer": "org:allenai/allenai",
+  "version": "1.0",
+  "task": "reading_comprehension",
+  "kind": "static_dataset",
+  "metric": "f1",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://huggingface.co/datasets/ucinlp/drop",
+  "sources": [
+    "source:benchmarks/drop-paper",
+    "source:benchmarks/drop-dataset"
+  ],
+  "subsets": [
+    {
+      "key": "validation",
+      "name": "Validation Split",
+      "sampleCount": 9536
+    }
+  ],
+  "tags": [
+    "reading-comprehension",
+    "numerical-reasoning",
+    "english",
+    "static"
+  ],
+  "description": {
+    "en": "DROP (Discrete Reasoning Over Paragraphs) is an English reading comprehension benchmark created by the Allen Institute for AI and UC Irvine containing 96,567 crowdsourced questions over Wikipedia paragraphs, with 9,536 questions in the standard validation split. Unlike extractive span-matching tasks, answers require discrete operations over text such as addition, subtraction, counting, sorting, and date arithmetic across multiple sentences. Performance is measured via token-level F1 score and exact-match accuracy on normalized text or numeric outputs, making DROP a staple diagnostic for multi-step textual numerical reasoning.",
+    "zh-CN": "DROP（Discrete Reasoning Over Paragraphs）是由艾伦人工智能研究所与加州大学尔湾分校联合发布的英文阅读理解基准，基于维基百科段落人工众包构建，包含96567道问答题目，标准验证集包含9536道题。与传统的片段抽取式问答不同，该基准要求模型跨越多个句子执行加减运算、计数、排序与日期推算等离散数值推理。评测以标准化文本或数值答案的词元级F1分数及精确匹配率为指标，常用于检验语言模型的多步文本计算与细节归纳能力。"
+  }
+}

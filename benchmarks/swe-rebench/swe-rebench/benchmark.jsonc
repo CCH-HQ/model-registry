@@ -1,0 +1,43 @@
+{
+  "id": "benchmark:swe-rebench/swe-rebench",
+  "name": "SWE-rebench",
+  "maintainer": "org:swe-rebench/swe-rebench",
+  "version": "2.0",
+  "task": "software_engineering",
+  "kind": "dynamic_leaderboard",
+  "metric": "resolved_rate",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "homepage": "https://swe-rebench.com/",
+  "sources": [
+    "source:benchmarks/swe-rebench-leaderboard",
+    "source:benchmarks/swe-rebench-paper"
+  ],
+  "subsets": [
+    {
+      "key": "v2-window",
+      "name": "SWE-rebench v2 Active Window (100 Problems / 91 Repos)",
+      "sampleCount": 100
+    },
+    {
+      "key": "overall",
+      "name": "SWE-rebench Overall",
+      "sampleCount": 100
+    }
+  ],
+  "tags": [
+    "coding",
+    "swe",
+    "agentic",
+    "decontaminated",
+    "live"
+  ],
+  "description": {
+    "en": "SWE-rebench is a continuously refreshed, contamination-resistant software engineering benchmark maintained by Nebius Research. Its automated collection pipeline converts newly merged real-world GitHub pull requests into isolated Docker containers with verified test patches, publishing time-windowed evaluation splits such as the v2 window of 100 tasks across 91 repositories. Models run inside a standardized agent scaffold over multiple passes per problem and are graded by average resolved percentage alongside pass@3, per-problem dollar cost, and cached token consumption.",
+    "zh-CN": "SWE-rebench是由Nebius Research维护的持续更新防污染软件工程评测基准与公开排行榜。其自动化采集流水线将近期合并的真实GitHub拉取请求封装为独立Docker容器并校验测试补丁，按时间窗口发布评测集，其中v2窗口涵盖91个代码仓库的100道任务。参评模型在统一代理脚手架下对每道问题多次运行，评测以平均问题解决率为核心指标，并同步公开pass@3通过率、单题美元成本及缓存令牌开销。"
+  }
+}
