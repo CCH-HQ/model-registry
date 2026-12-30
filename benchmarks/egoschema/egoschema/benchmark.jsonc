@@ -1,0 +1,42 @@
+{
+  "id": "benchmark:egoschema/egoschema",
+  "name": "EgoSchema",
+  "maintainer": "org:egoschema/egoschema",
+  "version": "1.0",
+  "task": "Diagnostic multiple-choice question answering on three-minute egocentric videos requiring long-horizon temporal synthesis",
+  "subsets": [
+    {
+      "key": "full",
+      "name": "Full Test",
+      "sampleCount": 5031
+    },
+    {
+      "key": "subset",
+      "name": "Public Subset",
+      "sampleCount": 500
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "EgoSchema 是面向长时第一视角视频理解的诊断性多模态问答基准，基于 Ego4D 视频库精选超过五千条时长均为三分钟的第一视角视频及对应五选一问答，并提供五百题公开标注子集。基准刻意筛选时间证明长度极长的问题，要求模型整合整段视频中的行为意图、工具使用过程与高层活动总结而非依赖零星关键帧，以选择题准确率广泛用于评测视频多模态大模型的长程理解能力。",
+    "en": "EgoSchema is a diagnostic long-form video-language benchmark built from Ego4D featuring over five thousand three-minute egocentric video clips paired with five-way multiple-choice questions, along with a 500-question publicly labeled validation subset. Questions are curated to enforce long temporal certificate lengths so models must synthesize high-level human activities and intentions across entire clips rather than single keyframes, reporting multiple-choice accuracy as a standard measure of long-video comprehension."
+  },
+  "sources": [
+    "source:benchmarks/egoschema-paper",
+    "source:benchmarks/egoschema-repo"
+  ],
+  "homepage": "https://github.com/egoschema/EgoSchema",
+  "kind": "static_dataset",
+  "tags": [
+    "video",
+    "egocentric",
+    "long-video",
+    "multimodal"
+  ]
+}

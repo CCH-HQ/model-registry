@@ -1,0 +1,36 @@
+{
+  "id": "benchmark:meta/abstentionbench",
+  "name": "AbstentionBench",
+  "maintainer": "org:meta/meta",
+  "version": "1.0",
+  "task": "Evaluating whether LLMs appropriately abstain on unanswerable, underspecified, false-premise, or unknown queries",
+  "subsets": [
+    {
+      "key": "overall",
+      "name": "Overall"
+    }
+  ],
+  "metric": "f1",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "AbstentionBench 是由 Meta FAIR 研究团队推出的大语言模型拒答与不确定性识别综合评测基准，整合二十个公开数据集并系统覆盖六大不可回答场景，包括前置条件缺失、虚假前提、主观争议、超出知识截止时间、信息模糊及数学无解问题。该基准通过衡量模型对不可回答问题正确表达弃权、对可回答问题正常作答的综合 F1 召回指标，揭示推理模型过度自信与幻觉倾向。",
+    "en": "AbstentionBench is a holistic abstention evaluation benchmark developed by Meta FAIR integrating twenty diverse datasets across six categories of unanswerable queries, including underspecified prompts, false premises, subjective questions, post-cutoff events, missing context, and unsolvable math problems. Evaluating models via recall and F1 metrics that balance appropriate abstention against helpful answering on answerable items, AbstentionBench diagnoses overconfidence and hallucination failure modes in reasoning and chat LLMs."
+  },
+  "sources": [
+    "source:benchmarks/abstentionbench-paper",
+    "source:benchmarks/abstentionbench-repo"
+  ],
+  "homepage": "https://github.com/facebookresearch/AbstentionBench",
+  "kind": "static_dataset",
+  "tags": [
+    "abstention",
+    "hallucination",
+    "reliability",
+    "reasoning"
+  ]
+}

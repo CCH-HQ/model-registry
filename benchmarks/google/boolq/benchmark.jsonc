@@ -1,0 +1,41 @@
+{
+  "id": "benchmark:google/boolq",
+  "name": "BoolQ",
+  "maintainer": "org:google/deepmind",
+  "version": "1.0",
+  "task": "Reading comprehension on naturally occurring yes/no questions paired with Wikipedia passages",
+  "subsets": [
+    {
+      "key": "validation",
+      "name": "Validation",
+      "sampleCount": 3270
+    },
+    {
+      "key": "test",
+      "name": "Test"
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "BoolQ 是由谷歌研究院构建的自然是非阅读理解基准，由真实用户在搜索引擎中匿名提出的自然是非问题及其对应维基百科段落组成。数据集包含约一万六千道问题，涵盖隐含推理、语用蕴含与跨句事实核验，验证集规模为三千二百七十题，通常采用零样本或少样本准确率进行评估。由于问题源于真实信息需求而非人工构造，BoolQ 广泛用于衡量轻量级与通用语言模型的阅读理解与自然语言推断能力。",
+    "en": "BoolQ is a reading comprehension benchmark created by Google Research consisting of naturally occurring yes/no questions gathered from anonymized search queries paired with relevant Wikipedia passages. Containing roughly sixteen thousand examples with a 3,270-question validation split, the dataset requires pragmatic entailment, implicit inference, and passage-grounded verification rather than simple keyword matching. Evaluated by classification accuracy under zero-shot or few-shot prompting, BoolQ serves as a standard foundation benchmark for reading comprehension across language models."
+  },
+  "sources": [
+    "source:benchmarks/boolq-paper",
+    "source:benchmarks/boolq-repo"
+  ],
+  "homepage": "https://github.com/google-research-datasets/boolean-questions",
+  "kind": "static_dataset",
+  "tags": [
+    "reading-comprehension",
+    "qa",
+    "natural-language-inference",
+    "english"
+  ]
+}
