@@ -1,0 +1,66 @@
+{
+  "offer": "vercel-ai-gateway-spacexai-grok-4-20-reasoning",
+  "service": "service:vercel/ai-gateway/api",
+  "target": "model:xai/grok-4.20-reasoning",
+  "seller": "org:vercel/vercel",
+  "billingEntity": "org:vercel/vercel",
+  "callIds": [
+    "spacexai/grok-4.20-reasoning"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:vercel/models-api",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.25",
+        "output": "2.5",
+        "cache_read": "0.2"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 200001,
+              "charges": {
+                "input": "1.25",
+                "output": "2.5"
+              }
+            },
+            "extended_context": {
+              "gt": 200001,
+              "charges": {
+                "input": "2.5",
+                "output": "5"
+              }
+            }
+          },
+          "note": "Exact Vercel AI Gateway input_tiers/output_tiers prompt-length bands.",
+          "source": "source:vercel/models-api"
+        }
+      },
+      "notes": "Verbatim Vercel AI Gateway pass-through USD rate from /v1/models (spacexai/grok-4.20-reasoning)."
+    }
+  }
+}

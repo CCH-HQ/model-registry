@@ -1,0 +1,52 @@
+{
+  "name": "Requesty",
+  "operator": "org:requesty/requesty",
+  "homepage": "https://www.requesty.ai",
+  "description": {
+    "en": "Requesty is a unified multi-provider LLM router and aggregation gateway exposing OpenAI-compatible and Anthropic Messages endpoints across global and EU routing regions.",
+    "zh-CN": "Requesty 是多供应商统一大模型路由与聚合网关，支持全球与欧盟区域路由，提供兼容 OpenAI 与 Anthropic Messages 协议的统一调用接口。"
+  },
+  "watchSources": [
+    {
+      "url": "https://router.requesty.ai/v1/models",
+      "kind": "models_api",
+      "format": "json",
+      "scope": [
+        "new_models",
+        "model_specs",
+        "pricing"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "Requesty Live Models JSON"
+    },
+    {
+      "url": "https://www.requesty.ai/models",
+      "kind": "cloud_catalog",
+      "format": "html",
+      "scope": [
+        "new_models",
+        "model_specs"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "Requesty Web Models Catalog"
+    },
+    {
+      "url": "https://www.requesty.ai/pricing",
+      "kind": "pricing_page",
+      "format": "html",
+      "scope": [
+        "pricing"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "Requesty Pricing Page"
+    }
+  ],
+  "sources": [
+    "source:requesty/docs-quickstart",
+    "source:requesty/pricing",
+    "source:requesty/models-catalog"
+  ]
+}

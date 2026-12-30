@@ -1,0 +1,73 @@
+{
+  "offer": "requesty-xai-grok-4-fast",
+  "service": "service:requesty/requesty/api",
+  "target": "model:xai/grok-4-fast",
+  "seller": "org:requesty/requesty",
+  "billingEntity": "org:requesty/requesty",
+  "callIds": [
+    "xai/grok-4-fast"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:requesty/models-api",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.2",
+        "output": "0.5",
+        "cache_read": "0.05",
+        "cache_write": "0.2"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 128000,
+              "charges": {
+                "input": "0.2",
+                "output": "0.5",
+                "cache_read": "0.05",
+                "cache_write": "0.2"
+              }
+            },
+            "extended_context": {
+              "gt": 128000,
+              "charges": {
+                "input": "0.4",
+                "output": "1",
+                "cache_read": "0.05",
+                "cache_write": "0.4"
+              }
+            }
+          },
+          "note": "Exact Requesty pricing[] prompt_tokens_threshold tiers.",
+          "source": "source:requesty/models-api"
+        }
+      },
+      "notes": "Verbatim Requesty router USD/1M rate from /v1/models (xai/grok-4-fast)."
+    }
+  }
+}

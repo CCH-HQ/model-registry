@@ -1,0 +1,66 @@
+{
+  "offer": "ppio-serverless-qwen3-5-397b-a17b",
+  "service": "service:ppio/ppio/serverless",
+  "target": "model:alibaba/qwen3.5-397b-a17b",
+  "seller": "org:ppio/ppio",
+  "billingEntity": "org:ppio/ppio",
+  "callIds": [
+    "qwen/qwen3.5-397b-a17b"
+  ],
+  "accessRegion": "cn",
+  "processingScope": "cn",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_inclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:ppio/models-api",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.2",
+        "output": "7.2"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 128000,
+              "charges": {
+                "input": "1.2",
+                "output": "7.2"
+              }
+            },
+            "extended_context": {
+              "gt": 128000,
+              "lte": 262144,
+              "charges": {
+                "input": "3",
+                "output": "18"
+              }
+            }
+          },
+          "note": "Exact PPIO tiered_billing_configs prompt-length bands in CNY.",
+          "source": "source:ppio/models-api"
+        }
+      },
+      "notes": "Verbatim PPIO serverless CNY/1M rate from /v3/openai/models (qwen/qwen3.5-397b-a17b)."
+    }
+  }
+}

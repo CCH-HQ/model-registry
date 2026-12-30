@@ -1,0 +1,66 @@
+{
+  "offer": "vercel-ai-gateway-google-gemini-3-flash",
+  "service": "service:vercel/ai-gateway/api",
+  "target": "model:google/gemini-3-flash",
+  "seller": "org:vercel/vercel",
+  "billingEntity": "org:vercel/vercel",
+  "callIds": [
+    "google/gemini-3-flash"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:vercel/models-api",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.5",
+        "output": "3",
+        "cache_read": "0.05"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 200001,
+              "charges": {
+                "input": "0.5",
+                "output": "3"
+              }
+            },
+            "extended_context": {
+              "gt": 200001,
+              "charges": {
+                "input": "0.5",
+                "output": "3"
+              }
+            }
+          },
+          "note": "Exact Vercel AI Gateway input_tiers/output_tiers prompt-length bands.",
+          "source": "source:vercel/models-api"
+        }
+      },
+      "notes": "Verbatim Vercel AI Gateway pass-through USD rate from /v1/models (google/gemini-3-flash)."
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "changeId": "chg-2026-12-30-provider-requesty-requesty-initial",
+  "subject": "provider:requesty/requesty",
+  "subjectPath": "providers/requesty/requesty/provider.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T00:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Requesty (requesty/requesty) provider record.",
+  "sources": [
+    "source:requesty/docs-quickstart",
+    "source:requesty/pricing",
+    "source:requesty/models-catalog"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Requesty"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:requesty/requesty"
+    },
+    {
+      "op": "add",
+      "path": "/homepage",
+      "newValue": "https://www.requesty.ai"
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "en": "Requesty is a unified multi-provider LLM router and aggregation gateway exposing OpenAI-compatible and Anthropic Messages endpoints across global and EU routing regions.",
+        "zh-CN": "Requesty 是多供应商统一大模型路由与聚合网关，支持全球与欧盟区域路由，提供兼容 OpenAI 与 Anthropic Messages 协议的统一调用接口。"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/watchSources",
+      "newValue": [
+        {
+          "url": "https://router.requesty.ai/v1/models",
+          "kind": "models_api",
+          "format": "json",
+          "scope": [
+            "new_models",
+            "model_specs",
+            "pricing"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "Requesty Live Models JSON"
+        },
+        {
+          "url": "https://www.requesty.ai/models",
+          "kind": "cloud_catalog",
+          "format": "html",
+          "scope": [
+            "new_models",
+            "model_specs"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "Requesty Web Models Catalog"
+        },
+        {
+          "url": "https://www.requesty.ai/pricing",
+          "kind": "pricing_page",
+          "format": "html",
+          "scope": [
+            "pricing"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "Requesty Pricing Page"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:requesty/docs-quickstart",
+        "source:requesty/pricing",
+        "source:requesty/models-catalog"
+      ]
+    }
+  ]
+}

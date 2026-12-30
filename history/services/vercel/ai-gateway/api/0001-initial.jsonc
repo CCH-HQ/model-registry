@@ -1,0 +1,108 @@
+{
+  "changeId": "chg-2026-12-30-service-vercel-ai-gateway-api-initial",
+  "subject": "service:vercel/ai-gateway/api",
+  "subjectPath": "providers/vercel/ai-gateway/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T00:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Vercel AI Gateway Unified API (vercel/ai-gateway/api) unified router service.",
+  "sources": [
+    "source:vercel/docs-overview",
+    "source:vercel/openai-compat",
+    "source:vercel/anthropic-compat",
+    "source:vercel/models-api"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Vercel AI Gateway Unified API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:vercel/ai-gateway"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:vercel/vercel"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:vercel/vercel"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:vercel/vercel"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "external",
+        "sale": "resale",
+        "operation": "upstream",
+        "routing": "aggregate",
+        "authorization": "unverified"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-compatible",
+        "anthropic-messages"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://ai-gateway.vercel.sh/v1",
+          "protocol": "openai-compatible",
+          "accessRegion": "global",
+          "processingScope": "global"
+        },
+        {
+          "url": "https://ai-gateway.vercel.sh",
+          "protocol": "anthropic-messages",
+          "accessRegion": "global",
+          "processingScope": "global"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:vercel/docs-overview",
+        "source:vercel/openai-compat",
+        "source:vercel/anthropic-compat",
+        "source:vercel/models-api"
+      ]
+    }
+  ]
+}

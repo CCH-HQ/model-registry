@@ -1,0 +1,118 @@
+{
+  "changeId": "chg-2026-12-30-service-requesty-requesty-api-initial",
+  "subject": "service:requesty/requesty/api",
+  "subjectPath": "providers/requesty/requesty/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T00:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Requesty Unified Router API (requesty/requesty/api) unified router service.",
+  "sources": [
+    "source:requesty/docs-quickstart",
+    "source:requesty/api-reference",
+    "source:requesty/models-api"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Requesty Unified Router API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:requesty/requesty"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:requesty/requesty"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:requesty/requesty"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:requesty/requesty"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "external",
+        "sale": "resale",
+        "operation": "upstream",
+        "routing": "aggregate",
+        "authorization": "unverified"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-compatible",
+        "anthropic-messages"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://router.requesty.ai/v1",
+          "protocol": "openai-compatible",
+          "accessRegion": "global",
+          "processingScope": "global"
+        },
+        {
+          "url": "https://router.eu.requesty.ai/v1",
+          "protocol": "openai-compatible",
+          "accessRegion": "eu",
+          "processingScope": "eu"
+        },
+        {
+          "url": "https://router.requesty.ai",
+          "protocol": "anthropic-messages",
+          "accessRegion": "global",
+          "processingScope": "global"
+        },
+        {
+          "url": "https://router.eu.requesty.ai",
+          "protocol": "anthropic-messages",
+          "accessRegion": "eu",
+          "processingScope": "eu"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:requesty/docs-quickstart",
+        "source:requesty/api-reference",
+        "source:requesty/models-api"
+      ]
+    }
+  ]
+}

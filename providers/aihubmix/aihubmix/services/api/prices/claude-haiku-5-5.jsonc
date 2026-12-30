@@ -1,0 +1,73 @@
+{
+  "offer": "aihubmix-claude-haiku-5-5",
+  "service": "service:aihubmix/aihubmix/api",
+  "target": "model:anthropic/claude-haiku-5-5",
+  "seller": "org:aihubmix/aihubmix",
+  "billingEntity": "org:aihubmix/aihubmix",
+  "callIds": [
+    "claude-haiku-5-5"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:aihubmix/api-models-json",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.1",
+        "output": "0.5",
+        "cache_read": "0.01",
+        "cache_write": "0.125"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 100000,
+              "charges": {
+                "input": "0.1",
+                "output": "0.5",
+                "cache_read": "0.01",
+                "cache_write": "0.125"
+              }
+            },
+            "extended_context": {
+              "gt": 100000,
+              "charges": {
+                "input": "0.5",
+                "output": "2.5",
+                "cache_read": "0.05",
+                "cache_write": "0.625"
+              }
+            }
+          },
+          "note": "Exact AiHubMix pricing.tiers prompt-length bands.",
+          "source": "source:aihubmix/api-models-json"
+        }
+      },
+      "notes": "Verbatim AiHubMix live USD rate from /api/v1/models (claude-haiku-5-5)."
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "offer": "aihubmix-qwen3-5-flash",
+  "service": "service:aihubmix/aihubmix/api",
+  "target": "model:alibaba/qwen3.5-flash",
+  "seller": "org:aihubmix/aihubmix",
+  "billingEntity": "org:aihubmix/aihubmix",
+  "callIds": [
+    "qwen3.5-flash"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:aihubmix/api-models-json",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.0282",
+        "output": "0.282",
+        "cache_read": "0.00282",
+        "cache_write": "0.03525"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 128000,
+              "charges": {
+                "input": "0.0282",
+                "output": "0.282",
+                "cache_read": "0.00282",
+                "cache_write": "0.03525"
+              }
+            },
+            "extended_context_1": {
+              "gt": 128000,
+              "lte": 256000,
+              "charges": {
+                "input": "0.1126",
+                "output": "1.126",
+                "cache_read": "0.01126",
+                "cache_write": "0.14075"
+              }
+            },
+            "extended_context_2": {
+              "gt": 256000,
+              "charges": {
+                "input": "0.169",
+                "output": "1.69",
+                "cache_read": "0.0169",
+                "cache_write": "0.21125"
+              }
+            }
+          },
+          "note": "Exact AiHubMix pricing.tiers prompt-length bands.",
+          "source": "source:aihubmix/api-models-json"
+        }
+      },
+      "notes": "Verbatim AiHubMix live USD rate from /api/v1/models (qwen3.5-flash)."
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "offer": "ppio-serverless-glm-5-1",
+  "service": "service:ppio/ppio/serverless",
+  "target": "model:zhipu/glm-5.1",
+  "seller": "org:ppio/ppio",
+  "billingEntity": "org:ppio/ppio",
+  "callIds": [
+    "zai-org/glm-5.1"
+  ],
+  "accessRegion": "cn",
+  "processingScope": "cn",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_inclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:ppio/models-api",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "6",
+        "output": "24",
+        "cache_read": "1.3"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 32768,
+              "charges": {
+                "input": "6",
+                "output": "24",
+                "cache_read": "1.3"
+              }
+            },
+            "extended_context": {
+              "gt": 32768,
+              "lte": 204800,
+              "charges": {
+                "input": "8",
+                "output": "28",
+                "cache_read": "2"
+              }
+            }
+          },
+          "note": "Exact PPIO tiered_billing_configs prompt-length bands in CNY.",
+          "source": "source:ppio/models-api"
+        }
+      },
+      "notes": "Verbatim PPIO serverless CNY/1M rate from /v3/openai/models (zai-org/glm-5.1)."
+    }
+  }
+}
