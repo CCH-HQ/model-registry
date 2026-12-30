@@ -1,0 +1,161 @@
+{
+  "changeId": "chg:models/moonshot/kimi-vl-a3b-instruct/0001-initial",
+  "subject": "model:moonshot/kimi-vl-a3b-instruct",
+  "subjectPath": "models/moonshot/kimi-vl-a3b-instruct/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-04-09"
+  },
+  "recordedAt": "2026-12-30T10:50:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:moonshot/kimi-vl-a3b-instruct in Round 14.",
+  "sources": [
+    "source:moonshot/hf-kimi-vl-a3b-instruct",
+    "source:moonshot/arxiv-2504-07491"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct",
+        "modelCardUrl": "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct",
+        "parameters": {
+          "total": {
+            "raw": "16.41B"
+          },
+          "activePerToken": {
+            "raw": "3.2B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Kimi-VL-A3B-Instruct 是月之暗面于 2025 年 4 月 9 日开源的稀疏混合专家视觉语言模型，归属 Kimi-VL 家族，采用 MIT 许可协议。模型总参数 164.1 亿，由每 token 激活 28 亿参数的混合专家语言解码器与 4 亿参数原生分辨率 MoonViT 视觉编码器组成，支持 131,072 token 上下文与高分辨率单图、多图及视频帧理解，兼顾文档 OCR、智能体屏幕操作与长视频问答。该模型仅以开放权重发布于 Hugging Face，面向低成本高效多模态私有部署。",
+        "en": "Kimi-VL-A3B-Instruct is an open-weight Mixture-of-Experts vision-language model released by Moonshot AI on April 9, 2025 within the Kimi-VL family under the MIT license. Totaling 16.41 billion parameters with 2.8 billion active language parameters plus a 0.4-billion-parameter native-resolution MoonViT encoder (arXiv:2504.07491), it supports a 131,072-token context window across high-resolution images, multi-page documents, GUI screenshots, and video frames. Distributed exclusively as open weights on Hugging Face, it targets efficient self-hosted multimodal inference."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:e50860e77db02fd5a2adda03dbe02e1350f7e4730cbe6d350792a2de9caff662",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:e50860e77db02fd5a2adda03dbe02e1350f7e4730cbe6d350792a2de9caff662",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/moonshotai/Kimi-VL-A3B-Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:moonshot/kimi-vl"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 131072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Kimi-VL-A3B-Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:moonshot/moonshot"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-04-09",
+        "dateStatus": "confirmed",
+        "source": "source:moonshot/hf-kimi-vl-a3b-instruct",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:moonshot/hf-kimi-vl-a3b-instruct",
+        "source:moonshot/arxiv-2504-07491"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "vision_understanding",
+        "ocr",
+        "gui_agent",
+        "long_context"
+      ]
+    }
+  ]
+}

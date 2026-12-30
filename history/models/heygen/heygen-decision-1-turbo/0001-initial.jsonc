@@ -1,0 +1,143 @@
+{
+  "changeId": "chg:models/heygen/heygen-decision-1-turbo/0001-initial",
+  "subject": "model:heygen/heygen-decision-1-turbo",
+  "subjectPath": "models/heygen/heygen-decision-1-turbo/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:50:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:heygen/heygen-decision-1-turbo in Round 14.",
+  "sources": [
+    "source:heygen/docs-heygen-decision",
+    "source:heygen/docs-models"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "HeyGen Decision 1 Turbo 是 HeyGen 推出的闭源默认多模态判定与分类模型，归属 HeyGen Decision 家族。与标准版共享 262,144 token 上下文窗口及单次 100 张图片、10 段视频、10 段音频与 1 至 400 题的媒体与题量上限，直接返回选项概率分布而零输出生成 token，单选项固定问题不消耗模型读取配额。该模型在接口省略模型字段时自动启用，仅通过 HeyGen API v3 托管运行且无开放权重，适合高并发实时音视频校验与路由判定。",
+        "en": "HeyGen Decision 1 Turbo is HeyGen's proprietary default fast multimodal classification and evaluation model within the HeyGen Decision family. Sharing the 262,144-token context window and per-request limits of up to 100 images, 10 videos, 10 audio clips, and 1 to 400 questions, it outputs calibrated choice or score probabilities with zero generated output tokens and serves as the default when model is omitted. Hosted solely via HeyGen API v3 without open weights, it is designed for high-concurrency media verification, routing, and real-time moderation checks."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:38e522c59c7a4cc85c6a3293e0c7951dbe7a70c6da82c8bb4f4c9ba5d33e1b39",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:38e522c59c7a4cc85c6a3293e0c7951dbe7a70c6da82c8bb4f4c9ba5d33e1b39",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:heygen/heygen-decision"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 262144,
+        "maxDurationSeconds": "1800"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "output": [
+          "structured_probabilities"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "HeyGen Decision 1 Turbo"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:heygen/heygen"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:heygen/docs-heygen-decision",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:heygen/docs-heygen-decision",
+        "source:heygen/docs-models"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "multimodal_classification",
+        "content_evaluation"
+      ]
+    }
+  ]
+}

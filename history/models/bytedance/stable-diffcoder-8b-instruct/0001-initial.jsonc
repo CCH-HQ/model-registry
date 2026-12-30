@@ -1,0 +1,155 @@
+{
+  "changeId": "chg:models/bytedance/stable-diffcoder-8b-instruct/0001-initial",
+  "subject": "model:bytedance/stable-diffcoder-8b-instruct",
+  "subjectPath": "models/bytedance/stable-diffcoder-8b-instruct/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-01-15"
+  },
+  "recordedAt": "2026-12-30T10:50:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:bytedance/stable-diffcoder-8b-instruct in Round 14.",
+  "sources": [
+    "source:bytedance/hf-stable-diffcoder-8b-instruct",
+    "source:bytedance/arxiv-2601-15892"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "diffusion_lm",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/ByteDance-Seed/Stable-DiffCoder-8B-Instruct",
+        "modelCardUrl": "https://huggingface.co/ByteDance-Seed/Stable-DiffCoder-8B-Instruct",
+        "parameters": {
+          "total": {
+            "raw": "8.25B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Stable-DiffCoder-8B-Instruct 是字节跳动 Seed 团队于 2026 年 1 月 15 日发布的 82.5 亿参数开源块扩散代码大语言模型，归属 Seed-Coder 家族，采用 MIT 许可协议。模型复用了 Seed-Coder 的数据与架构管线并引入定制块扩散持续预训练与退火策略，支持 8,192 token 上下文及任意位置双向填充，在代码编辑、插空补全与非自回归并行解码方面具备独特优势。模型仅通过 Hugging Face 开源权重分发，面向扩散语言模型研究与高速代码补全。",
+        "en": "Stable-DiffCoder-8B-Instruct is an open-weight 8.25-billion-parameter block-diffusion code language model released by ByteDance Seed on January 15, 2026 within the Seed-Coder family under the MIT license. Adapting the Seed-Coder training stack to a warmup-stable-decay block-diffusion paradigm documented in arXiv:2601.15892, it supports an 8,192-token context window with non-autoregressive parallel decoding and arbitrary-position infilling. Published exclusively as open weights on Hugging Face with no hosted API billing, it targets diffusion language model research and low-latency code editing."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:0b12c4b399b86653e030106707a994d4d6ce75c118db9d204b4fb4d23174193e",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:0b12c4b399b86653e030106707a994d4d6ce75c118db9d204b4fb4d23174193e",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/ByteDance-Seed/Stable-DiffCoder-8B-Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:bytedance/seed-coder"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Stable-DiffCoder-8B-Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:bytedance/seed"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-15",
+        "dateStatus": "confirmed",
+        "source": "source:bytedance/hf-stable-diffcoder-8b-instruct",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:bytedance/hf-stable-diffcoder-8b-instruct",
+        "source:bytedance/arxiv-2601-15892"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "code_generation",
+        "code_completion",
+        "code_editing"
+      ]
+    }
+  ]
+}

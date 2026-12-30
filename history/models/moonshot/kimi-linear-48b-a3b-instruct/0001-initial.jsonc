@@ -1,0 +1,158 @@
+{
+  "changeId": "chg:models/moonshot/kimi-linear-48b-a3b-instruct/0001-initial",
+  "subject": "model:moonshot/kimi-linear-48b-a3b-instruct",
+  "subjectPath": "models/moonshot/kimi-linear-48b-a3b-instruct/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-10-30"
+  },
+  "recordedAt": "2026-12-30T10:50:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:moonshot/kimi-linear-48b-a3b-instruct in Round 14.",
+  "sources": [
+    "source:moonshot/hf-kimi-linear-48b-a3b-instruct",
+    "source:moonshot/arxiv-2510-26692"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "hybrid_linear_moe",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct",
+        "modelCardUrl": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct",
+        "parameters": {
+          "total": {
+            "raw": "49.12B"
+          },
+          "activePerToken": {
+            "raw": "3B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Kimi-Linear-48B-A3B-Instruct 是月之暗面于 2025 年 10 月 30 日开源的混合线性注意力稀疏专家大语言模型，归属 Kimi Linear 家族，采用 MIT 许可协议。模型总参数 491.2 亿、每 token 激活 30 亿，采用 3 比 1 的线性与全局注意力混合结构，原生支持百万级 1,048,576 token 超长上下文并显著压缩 KV 缓存占用与解码延迟。该模型仅以开放权重托管于 Hugging Face，面向超长上下文自托管推理与底层架构研究。",
+        "en": "Kimi-Linear-48B-A3B-Instruct is an open-weight hybrid linear-attention Mixture-of-Experts language model released by Moonshot AI on October 30, 2025 within the Kimi Linear family under the MIT license. With 49.12 billion total parameters and 3 billion active parameters across 256 experts (arXiv:2510.26692), it combines Kimi Delta Attention layers and global attention in a 3:1 ratio to support a 1,048,576-token context window with substantially lower KV-cache memory and decoding latency. Distributed as open weights on Hugging Face, it serves long-context self-hosting and architecture research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:08436d8438c94b3d0185d7f01cda2ad2b3c49c79d81d9ece85c43a61a4aaf9bf",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:08436d8438c94b3d0185d7f01cda2ad2b3c49c79d81d9ece85c43a61a4aaf9bf",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:moonshot/kimi-linear"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 1048576
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Kimi-Linear-48B-A3B-Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:moonshot/moonshot"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-10-30",
+        "dateStatus": "confirmed",
+        "source": "source:moonshot/hf-kimi-linear-48b-a3b-instruct",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:moonshot/hf-kimi-linear-48b-a3b-instruct",
+        "source:moonshot/arxiv-2510-26692"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "chat",
+        "long_context",
+        "reasoning"
+      ]
+    }
+  ]
+}

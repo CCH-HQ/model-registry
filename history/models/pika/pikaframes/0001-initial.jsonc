@@ -1,0 +1,148 @@
+{
+  "changeId": "chg:models/pika/pikaframes/0001-initial",
+  "subject": "model:pika/pikaframes",
+  "subjectPath": "models/pika/pikaframes/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:50:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:pika/pikaframes in Round 14.",
+  "sources": [
+    "source:pika/doc-pikaframes",
+    "source:pika/catalog-api"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Pikaframes（亦称 Pika 2.5 Keyframe）是 Pika 推出的闭源多关键帧过渡视频生成模型，归属 Pika 2.5 家族。模型可接收一至五张按时间排序的关键帧图片，为每段画面过渡配置独立的运动提示词与 1 至 10 秒过渡时长，并支持无缝首尾循环闭合，输出 720p 或 1080p 的 MP4 视频。该模型仅通过 Pika 开发者平台托管调用且不开放权重，能够精确锚定镜头起止构图，适合分镜平滑衔接、产品展示动效与多阶段形态演变动画。",
+        "en": "Pikaframes (also titled Pika 2.5 Keyframe) is a proprietary multi-keyframe video interpolation model from Pika within the Pika 2.5 family. It accepts one to five ordered keyframe images with per-transition motion prompts, configurable transition durations from 1 to 10 seconds, and optional seamless looping to generate 720p or 1080p MP4 video. Distributed exclusively via the hosted Pika Developer Platform without open weights, it provides direct start-and-end frame anchoring for storyboard transitions, product reveals, and controlled multi-stage visual morphing."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:62754a4282c658969cc426cb6e6036697400d946d411c2b8ece6374d3346db80",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:62754a4282c658969cc426cb6e6036697400d946d411c2b8ece6374d3346db80",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:pika/pika-2"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "resolutions": [
+          "720p",
+          "1080p"
+        ],
+        "maxDurationSeconds": "25"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "video"
+        ],
+        "outputFormats": [
+          "mp4"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Pikaframes"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:pika/pika"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:pika/doc-pikaframes",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:pika/doc-pikaframes",
+        "source:pika/catalog-api"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "video_generation",
+        "image_to_video",
+        "keyframe_interpolation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "changeId": "chg:tariffs/pika/pika-pika-h3-flex/0001-initial",
+  "subject": "service:pika/api/media#prices/pika-pika-h3-flex",
+  "subjectPath": "providers/pika/api/services/media/prices/pika-pika-h3-flex.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:50:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of tariff service:pika/api/media#prices/pika-pika-h3-flex in Round 14.",
+  "sources": [
+    "source:pika/catalog-api",
+    "source:pika/blog-h3-flex",
+    "source:pika/blog-h3-flex-research"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:pika/pika"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "pika/pika-h3-flex/text-to-video",
+        "pika/pika-h3-flex/image-to-video",
+        "pika/pika-h3-flex/reference-to-video",
+        "pika/pika-h3-flex/draft-to-video"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "pika-pika-h3-flex"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:pika/catalog-api",
+          "sources": [
+            "source:pika/catalog-api",
+            "source:pika/blog-h3-flex",
+            "source:pika/blog-h3-flex-research"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_second",
+          "pricingStatus": "public",
+          "charges": {
+            "video_second": {
+              "price": "0.01",
+              "note": "Baseline T2V / I2V 480p rate ($0.01/s). Higher resolutions and Reference-to-Video rates listed in rateTables."
+            },
+            "reference_input_video_second": {
+              "price": "0.03",
+              "note": "Reference-to-Video additionally bills input reference video duration per second at the selected tier."
+            }
+          },
+          "rateTables": {
+            "t2v_i2v_usd_per_output_second": {
+              "480p": "0.01",
+              "768p": "0.02",
+              "1080p": "0.035",
+              "2k": "0.04",
+              "4k": "0.08"
+            },
+            "r2v_usd_per_output_second": {
+              "480p": "0.03",
+              "768p": "0.06",
+              "1080p": "0.075",
+              "2k": "0.08",
+              "4k": "0.10"
+            }
+          },
+          "notes": "Exact rates from api.dev.pika.art/catalog/apis: T2V & I2V 480p $0.01/s, 768p $0.02/s, 1080p $0.035/s, 2k $0.04/s, 4k $0.08/s; R2V 480p $0.03/s, 768p $0.06/s, 1080p $0.075/s, 2k $0.08/s, 4k $0.10/s plus input reference video seconds. Draft-to-video charges the resolution difference between draft and final output."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:pika/pika"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:pika/api/media"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:pika/pika-h3-flex"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_second"
+    }
+  ]
+}
