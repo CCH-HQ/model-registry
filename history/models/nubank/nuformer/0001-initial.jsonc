@@ -1,0 +1,147 @@
+{
+  "changeId": "model-nubank-nuformer-initial",
+  "subject": "model:nubank/nuformer",
+  "subjectPath": "models/nubank/nuformer/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-31T00:20:00Z",
+  "actor": {
+    "id": "author-3d",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of nuFormer model record (Round 28).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "nuFormer 是 Nubank 人工智能研究团队研发并投入生产应用的金融交易基础模型，采用自监督 Transformer 架构直接从原始交易流水、应用内事件及客户交互数据中学习表征。该模型融合结构化交易字段与文本属性，可针对信用评估、欺诈检测及金融产品推荐等下游任务进行微调，减少对人工特征工程的依赖，服务于 Nubank 内部风控与金融建模体系。",
+        "en": "nuFormer is a proprietary financial foundation model developed and deployed in production by Nubank AI Research using self-supervised Transformer learning over raw transaction streams, in-app behavioral events, and customer interaction sequences. Blending structured numeric fields and textual transaction attributes into unified behavioral representations, it supports downstream fine-tuning across credit scoring, fraud detection, and financial product recommendation. Deployed internally across Nubank services, the architecture reduces engineering dependence on manually crafted tabular feature pipelines at banking scale."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:688cf56586e71e20e7f8ae82fb14191e981f289ca01f712824a311bfd8f404b6",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:688cf56586e71e20e7f8ae82fb14191e981f289ca01f712824a311bfd8f404b6",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://building.nu.com/how-nubank-uses-transformers-to-model-financial-habits-at-scale/"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:nubank/nuformer"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding",
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "nuFormer"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Internal proprietary production model documented on Building Nubank (2026-04-20); not offered as a public external API."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "general"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:nubank/nubank"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-04-20",
+        "dateStatus": "confirmed",
+        "source": "source:nubank/blog-nuformer",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:nubank/blog-nuformer",
+        "source:nubank/blog-txn-bench",
+        "source:nubank/ai-research"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "classification"
+      ]
+    }
+  ],
+  "sources": [
+    "source:nubank/blog-nuformer",
+    "source:nubank/blog-txn-bench",
+    "source:nubank/ai-research"
+  ]
+}
