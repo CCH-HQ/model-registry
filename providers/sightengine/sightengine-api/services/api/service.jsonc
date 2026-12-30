@@ -1,0 +1,39 @@
+{
+  "name": "Sightengine Moderation & Detection API",
+  "provider": "provider:sightengine/sightengine-api",
+  "seller": "org:sightengine/sightengine",
+  "operator": "org:sightengine/sightengine",
+  "billingEntity": "org:sightengine/sightengine",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "protocol:core/custom-http"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "endpoints": [
+    {
+      "url": "https://api.sightengine.com/1.0/check.json",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Primary visual moderation & synthetic-media detection endpoint (models parameter accepts nudity-2.1, gore-2.0, genai, deepfake)."
+    },
+    {
+      "url": "https://api.sightengine.com/1.0/text/check.json",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Dedicated text moderation endpoint for rule-based and ML text safety classification."
+    }
+  ],
+  "sources": [
+    "source:sightengine/docs-reference",
+    "source:sightengine/pricing"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "changeId": "service-sightengine-sightengine-api-api-initial",
+  "subject": "service:sightengine/sightengine-api/api",
+  "subjectPath": "providers/sightengine/sightengine-api/services/api/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T15:00:00Z",
+  "actor": {
+    "id": "author-3d",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Sightengine Moderation & Detection API service record (Round 26).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:sightengine/sightengine"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.sightengine.com/1.0/check.json",
+          "protocol": "protocol:core/custom-http",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Primary visual moderation & synthetic-media detection endpoint (models parameter accepts nudity-2.1, gore-2.0, genai, deepfake)."
+        },
+        {
+          "url": "https://api.sightengine.com/1.0/text/check.json",
+          "protocol": "protocol:core/custom-http",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Dedicated text moderation endpoint for rule-based and ML text safety classification."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Sightengine Moderation & Detection API"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:sightengine/sightengine"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "protocol:core/custom-http"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:sightengine/sightengine-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:sightengine/sightengine"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:sightengine/docs-reference",
+        "source:sightengine/pricing"
+      ]
+    }
+  ],
+  "sources": [
+    "source:sightengine/docs-reference",
+    "source:sightengine/pricing"
+  ]
+}

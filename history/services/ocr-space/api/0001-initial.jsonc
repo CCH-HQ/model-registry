@@ -1,0 +1,95 @@
+{
+  "changeId": "service-ocr-space-ocr-space-api-api-initial",
+  "subject": "service:ocr-space/ocr-space-api/api",
+  "subjectPath": "providers/ocr-space/ocr-space-api/services/api/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T15:00:00Z",
+  "actor": {
+    "id": "author-3d",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of OCR.space Parse Image REST API service record (Round 26).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:ocr-space/ocr-space"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.ocr.space/parse/image",
+          "protocol": "protocol:core/custom-http",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Multipart/form-data and URL OCR endpoint selecting engine via OCREngine=2 or OCREngine=3."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "OCR.space Parse Image REST API"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:ocr-space/ocr-space"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "protocol:core/custom-http"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:ocr-space/ocr-space-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:ocr-space/ocr-space"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ocr-space/docs-ocrapi"
+      ]
+    }
+  ],
+  "sources": [
+    "source:ocr-space/docs-ocrapi"
+  ]
+}

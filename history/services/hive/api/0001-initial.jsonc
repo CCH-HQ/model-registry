@@ -1,0 +1,99 @@
+{
+  "changeId": "service-hive-hive-api-api-initial",
+  "subject": "service:hive/hive-api/api",
+  "subjectPath": "providers/hive/hive-api/services/api/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T15:00:00Z",
+  "actor": {
+    "id": "author-3d",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Hive v2 Task API service record (Round 26).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:hive/hive"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.thehive.ai/api/v2/task/sync",
+          "protocol": "protocol:core/custom-http",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Synchronous Hive v2 task endpoint (asynchronous batch endpoint at /api/v2/task/async)."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Hive v2 Task API"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:hive/hive"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "protocol:core/custom-http"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:hive/hive-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:hive/hive"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:hive/docs-llms",
+        "source:hive/docs-visual",
+        "source:hive/docs-ai-visual"
+      ]
+    }
+  ],
+  "sources": [
+    "source:hive/docs-llms",
+    "source:hive/docs-visual",
+    "source:hive/docs-ai-visual"
+  ]
+}
