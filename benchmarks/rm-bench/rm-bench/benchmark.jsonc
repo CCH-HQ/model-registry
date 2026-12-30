@@ -1,0 +1,62 @@
+{
+  "id": "benchmark:rm-bench/rm-bench",
+  "name": "RM-Bench",
+  "maintainer": "org:rm-bench/rm-bench",
+  "version": "1.0",
+  "task": "Style-controlled reward model robustness benchmark measuring sensitivity to content correctness versus formatting bias",
+  "subsets": [
+    {
+      "key": "overall",
+      "name": "Overall Average"
+    },
+    {
+      "key": "chat",
+      "name": "Chat"
+    },
+    {
+      "key": "math",
+      "name": "Math"
+    },
+    {
+      "key": "code",
+      "name": "Code"
+    },
+    {
+      "key": "safety",
+      "name": "Safety"
+    },
+    {
+      "key": "easy",
+      "name": "Easy (Style Aligned)"
+    },
+    {
+      "key": "normal",
+      "name": "Normal (Style Matched)"
+    },
+    {
+      "key": "hard",
+      "name": "Hard (Style Adversarial)"
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "RM-Bench 是专门检验奖励模型内容辨别力与抗表面风格偏置能力的诊断评测基准，覆盖对话、数学、编程与安全四大领域，并按简单、标准与对抗困难三种风格控制难度系统评估模型表现。即使面对排版精美但内容错误的回复，奖励模型仍需准确选出实质正确的答案，该基准以百分制成对准确率量化奖励模型的真实泛化可靠性。",
+    "en": "RM-Bench is a diagnostic benchmark evaluating whether reward models judge genuine content accuracy rather than superficial formatting style across Chat, Math, Code, and Safety domains. By pairing correct and subtly flawed answers across easy, normal, and adversarially styled difficulty levels, RM-Bench measures preference accuracy percentage under controlled style perturbations."
+  },
+  "sources": [
+    "source:benchmarks/rm-bench-paper"
+  ],
+  "homepage": "https://arxiv.org/abs/2410.16184",
+  "kind": "static_dataset",
+  "tags": [
+    "alignment",
+    "reward-model",
+    "evaluation"
+  ]
+}

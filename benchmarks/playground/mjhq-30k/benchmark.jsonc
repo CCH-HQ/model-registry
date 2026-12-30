@@ -1,0 +1,36 @@
+{
+  "id": "benchmark:playground/mjhq-30k",
+  "name": "MJHQ-30K",
+  "maintainer": "org:playground/playground",
+  "version": "1.0",
+  "task": "Automated aesthetic image-generation quality benchmark measuring Fréchet Inception Distance over 30,000 curated prompts",
+  "subsets": [
+    {
+      "key": "overall",
+      "name": "Overall FID (30,000 Images)",
+      "sampleCount": 30000
+    }
+  ],
+  "metric": "fid",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "lower_is_better",
+  "description": {
+    "zh-CN": "MJHQ-30K 是由 Playground Research 在 Playground v2.5 论文中发布的高美学图像生成自动评测基准，包含覆盖人物、动物、风景、建筑与食物等十类常见视觉主题共计三万组高审美图文参考样本。基准采用弗雷歇起始距离 FID（数值越低代表生成分布越接近高质量参考美学分布）客观衡量文本生图扩散模型的视觉美感与保真度。",
+    "en": "MJHQ-30K is an aesthetic image generation benchmark introduced by Playground Research containing 30,000 curated high-aesthetic reference images balanced across ten visual categories including people, landscapes, architecture, animals, and food. Evaluating text-to-image models via Fréchet Inception Distance (FID, where lower scores indicate closer alignment to the curated aesthetic distribution), MJHQ-30K provides a reproducible automated aesthetic quality metric."
+  },
+  "sources": [
+    "source:playground/paper-playground-v2-5"
+  ],
+  "homepage": "https://arxiv.org/abs/2402.17245",
+  "kind": "static_dataset",
+  "tags": [
+    "image",
+    "generation",
+    "aesthetics",
+    "fid"
+  ]
+}

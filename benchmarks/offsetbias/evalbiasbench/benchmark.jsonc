@@ -1,0 +1,54 @@
+{
+  "id": "benchmark:offsetbias/evalbiasbench",
+  "name": "EvalBiasBench",
+  "maintainer": "org:offsetbias/offsetbias",
+  "version": "1.0",
+  "task": "Pairwise evaluation benchmark from the OffsetBias paper measuring judge resistance to six systematic biases",
+  "subsets": [
+    {
+      "key": "length",
+      "name": "Length Bias"
+    },
+    {
+      "key": "concreteness",
+      "name": "Concreteness Bias"
+    },
+    {
+      "key": "empty-reference",
+      "name": "Empty Reference Bias"
+    },
+    {
+      "key": "content-continuation",
+      "name": "Content Continuation Bias"
+    },
+    {
+      "key": "nested-instruction",
+      "name": "Nested Instruction Bias"
+    },
+    {
+      "key": "familiar-knowledge",
+      "name": "Familiar Knowledge Bias"
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "EvalBiasBench 是由 NCSOFT 在 OffsetBias 论文中发布的自动评判器与奖励模型抗偏置评测基准，针对评审模型常见的六类系统性评估偏见构建对抗成对样本，涵盖长度偏置、具体度偏置、空参考偏置、内容续写偏置、嵌套指令偏置以及熟悉知识偏置。每个维度都将存在实质缺陷但具备诱骗表象的回复与正确简洁回复配对，通过各维度的百分制成对准确率量化奖励模型与大语言模型评判器的真实抗干扰稳健性。",
+    "en": "EvalBiasBench is a pairwise preference benchmark introduced by NCSOFT in the OffsetBias paper to test whether reward models and LLM judges resist six systematic evaluation biases: length, concreteness, empty reference, content continuation, nested instruction, and familiar knowledge. Pairing concise accurate answers against superficially appealing flawed responses, it evaluates judge robustness via pairwise accuracy percentage across each diagnostic bias category."
+  },
+  "sources": [
+    "source:benchmarks/offsetbias-paper"
+  ],
+  "homepage": "https://arxiv.org/abs/2407.06551",
+  "kind": "static_dataset",
+  "tags": [
+    "alignment",
+    "reward-model",
+    "evaluation"
+  ]
+}
