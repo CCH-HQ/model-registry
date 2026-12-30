@@ -1,0 +1,139 @@
+{
+  "changeId": "bielik-model-bielik-11b-v3-2-dflash-0001",
+  "subject": "model:bielik/bielik-11b-v3-2-dflash",
+  "subjectPath": "models/bielik/bielik-11b-v3-2-dflash/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Bielik 11B v3.2 DFlash model (Delta-02 Wave 1).",
+  "sources": [
+    "source:bielik/hf-bielik-11b-v3-2-dflash",
+    "source:bielik/arxiv-v32"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Bielik 11B v3.2 DFlash"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:bielik/bielik"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:bielik/bielik-llm"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "speculative_decoding",
+        "open_weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-05",
+        "dateStatus": "confirmed",
+        "sourceKind": "model_card",
+        "source": "source:bielik/hf-bielik-11b-v3-2-dflash"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Bielik 11B v3.2 DFlash 是专为加速 Bielik 11B v3.2 推理吞吐打造的 1.17B 块级扩散投机解码（DFlash）草稿模型。它在保持与目标 11B 模型输出分布完全无损一致的前提下并行提出多词元候选，显著压缩波兰语及多语种在线服务的单句生成延迟，以 Apache-2.0 协议公开发布。",
+        "en": "Bielik 11B v3.2 DFlash is a 1.17-billion-parameter block-diffusion speculative draft model trained by SpeakLeash specifically to accelerate Bielik 11B v3.2 Instruct decoding without altering the target model's exact output distribution. Proposing parallel candidate token blocks verified in one forward pass by the 11B backbone, it substantially trims interactive latency for self-hosted Polish and European chat applications. Shared openly on Hugging Face under the Apache-2.0 license, it drops directly into speculative-decoding serving stacks for faster sovereign inference."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:bielik/hf-bielik-11b-v3-2-dflash",
+        "source:bielik/arxiv-v32"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer_decoder",
+        "openWeights": true,
+        "license": "apache-2.0",
+        "weightsUrl": "https://huggingface.co/speakleash/Bielik-11B-v3.2-DFlash",
+        "modelCardUrl": "https://huggingface.co/speakleash/Bielik-11B-v3.2-DFlash",
+        "parameters": {
+          "total": {
+            "raw": "1.17B",
+            "exact": 1174455552
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:23b8ed343670a91f849d42eb1986d6205d4e530b23438aa0da92c72fde8bd52e",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:23b8ed343670a91f849d42eb1986d6205d4e530b23438aa0da92c72fde8bd52e",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

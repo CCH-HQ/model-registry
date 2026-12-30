@@ -1,0 +1,140 @@
+{
+  "changeId": "scaledown-model-summarize-1-0001",
+  "subject": "model:scaledown/summarize-1",
+  "subjectPath": "models/scaledown/summarize-1/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of ScaleDown Summarize 1 model (Delta-02 Wave 1).",
+  "sources": [
+    "source:scaledown/docs-overview",
+    "source:scaledown/pricing",
+    "source:scaledown/docs-summarize"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ScaleDown Summarize 1"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:scaledown/scaledown"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:scaledown/scaledown-specialized"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "summarization",
+        "long_context"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:scaledown/docs-overview"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ScaleDown Summarize 1 是面向超长文本浓缩与核心事实提炼优化的专用摘要模型，最高支持 1M 词元输入上下文。无论是长篇会议纪要、多文档调研报告还是持续累积的智能体会话历史，它都能在保留关键实体、时间线与行动项的前提下生成精炼摘要，适配知识库索引预处理和长程对话记忆压缩。",
+        "en": "ScaleDown Summarize 1 is a task-specialized summarization model built to handle up to one million input tokens, distilling lengthy meeting transcripts, multi-document research dossiers, and sprawling agent conversation histories into crisp structured briefs. Tuned to retain pivotal entities, chronological dates, commitments, and unresolved risks while pruning conversational filler, it maintains tight fidelity across long inputs. Developers slot Summarize 1 into RAG preprocessing chains, executive digest pipelines, and long-horizon agent context compaction loops where reliable condensation matters."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:scaledown/docs-overview",
+        "source:scaledown/pricing",
+        "source:scaledown/docs-summarize"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "specialized_transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 1000000,
+        "maxOutputTokens": 4000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a61163452d286de2f762c72e458e321a7d6fae39196eb45c8120dedc0409286c",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a61163452d286de2f762c72e458e321a7d6fae39196eb45c8120dedc0409286c",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

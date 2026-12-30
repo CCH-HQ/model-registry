@@ -1,0 +1,61 @@
+{
+  "service": "service:langchain/langsmith-api/api",
+  "target": "model:langchain/raven-1",
+  "seller": "org:langchain/langchain",
+  "billingEntity": "org:langchain/langchain",
+  "callIds": [
+    "raven-1"
+  ],
+  "offer": "raven-1",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "unknown",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:langchain/blog-raven-1",
+      "coverage": "complete",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.0025",
+        "output": "0"
+      },
+      "rules": {
+        "long-context": {
+          "kind": "volume",
+          "mode": "graduated",
+          "basis": "input_tokens",
+          "affects": [
+            "input"
+          ],
+          "bands": {
+            "base": {
+              "lte": 200000,
+              "charges": {
+                "input": "0.0025"
+              }
+            },
+            "over_200k": {
+              "gt": 200000,
+              "charges": {
+                "input": "0.0005"
+              }
+            }
+          },
+          "source": "source:langchain/blog-raven-1",
+          "note": "Input tokens beyond 200,000 tokens are billed at $0.0005 per 1M input tokens (20% of the base $0.0025 rate)."
+        }
+      },
+      "notes": "[allow-inverted-io] Input-only trajectory decision billing per www.langchain.com/blog/raven-1-evaluating-agent-trajectories: $0.00075 fixed charge per request plus $0.0025 per 1M input tokens ($0.0005 per 1M input tokens above 200K tokens); output tokens billed at $0; free during launch inside LangSmith Online Evaluators."
+    }
+  }
+}

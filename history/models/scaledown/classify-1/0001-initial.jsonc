@@ -1,0 +1,137 @@
+{
+  "changeId": "scaledown-model-classify-1-0001",
+  "subject": "model:scaledown/classify-1",
+  "subjectPath": "models/scaledown/classify-1/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of ScaleDown Classify 1 model (Delta-02 Wave 1).",
+  "sources": [
+    "source:scaledown/docs-overview",
+    "source:scaledown/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ScaleDown Classify 1"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:scaledown/scaledown"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:scaledown/scaledown-specialized"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "decision",
+        "classification"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:scaledown/docs-overview"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ScaleDown Classify 1 是 ScaleDown 面向 System One 决策接口（/v1/scaledown）推出的高吞吐分类与路由模型，支持高达 1M 词元输入上下文。它直接输出带置信度的类别标签与二元门禁结果，省去通用模型冗长的自由文本生成步骤，适合大规模工单分拣、检索结果重排、合规策略审核以及多智能体请求分发节点。",
+        "en": "ScaleDown Classify 1 is a dedicated high-throughput classification and routing model served through ScaleDown's System One decisions endpoint with a million-token context window. Instead of emitting verbose generative explanations, it returns calibrated label probabilities directly over lengthy tickets, transcripts, or document payloads, eliminating output bloat across high-volume evaluation stages. Engineering teams deploy Classify 1 for automated support triage, retrieval reranking, compliance policy filtering, and low-latency intent routing gates positioned directly ahead of heavier reasoning models."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:scaledown/docs-overview",
+        "source:scaledown/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "specialized_transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 1000000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:cee296aef564e5dd7786137a9531782deb1c6ad1e59041de15927c3a884e1577",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:cee296aef564e5dd7786137a9531782deb1c6ad1e59041de15927c3a884e1577",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

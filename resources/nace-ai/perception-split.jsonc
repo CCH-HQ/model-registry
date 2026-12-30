@@ -1,0 +1,30 @@
+{
+  "name": "Nace Perception Split",
+  "owner": "provider:nace-ai/nace-console",
+  "category": "other",
+  "description": {
+    "zh-CN": "Nace Perception 复合文档自动拆分管线（POST /v1/documents/split），将混合扫描 PDF 按文档类型边界拆分为独立子文件，按千页等效单位计量。",
+    "en": "Nace Perception document splitting pipeline (POST /v1/documents/split) segmenting bundled PDF packets into individual typed documents, billed per 1,000 page-equivalents."
+  },
+  "meter": "per_k_calls",
+  "applicableServices": [
+    "service:nace-ai/nace-console/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:nace-ai/perception-pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "file_search": {
+          "price": "5.00",
+          "unit": "per_k_calls",
+          "note": "Composite Low $5.00 / Medium $6.50 / High $8.50 per 1,000 page-equivalents ($1.50 tool + Parse part)."
+        }
+      },
+      "notes": "Published verbatim on console.nace.ai/docs/perception/pricing (USD per 1,000 page-equivalents or 1,000 targets for Ground)."
+    }
+  },
+  "sources": [
+    "source:nace-ai/perception-pricing"
+  ]
+}

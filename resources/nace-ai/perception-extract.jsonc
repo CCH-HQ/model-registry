@@ -1,0 +1,30 @@
+{
+  "name": "Nace Perception Extract",
+  "owner": "provider:nace-ai/nace-console",
+  "category": "other",
+  "description": {
+    "zh-CN": "Nace Perception 结构化文档抽取管线（POST /v1/documents/extract），按自定义 JSON 模式提取字段并附带页码与区域引用，按千页等效单位计量。",
+    "en": "Nace Perception schema-driven extraction pipeline (POST /v1/documents/extract) returning structured JSON fields with page and bounding-box citations, billed per 1,000 page-equivalents."
+  },
+  "meter": "per_k_calls",
+  "applicableServices": [
+    "service:nace-ai/nace-console/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:nace-ai/perception-pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "file_search": {
+          "price": "12.00",
+          "unit": "per_k_calls",
+          "note": "Composite Low $12.00 / Medium $13.50 / High $15.50 per 1,000 page-equivalents ($8.50 tool + Parse part; cached Parse pays $8.50 only)."
+        }
+      },
+      "notes": "Published verbatim on console.nace.ai/docs/perception/pricing (USD per 1,000 page-equivalents or 1,000 targets for Ground)."
+    }
+  },
+  "sources": [
+    "source:nace-ai/perception-pricing"
+  ]
+}

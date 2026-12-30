@@ -1,0 +1,30 @@
+{
+  "name": "Agnes Harness Tool Execution",
+  "owner": "provider:agnes-ai/agnes-api",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Agnes Harness API 托管工具调用计量项，仅对成功的工具执行计费（失败调用不计费），当前处于平台免收期。",
+    "en": "Managed tool invocation metering for the Agnes Harness API; list price applies to successful calls only (failed calls unbilled), currently waived in console."
+  },
+  "meter": "per_request",
+  "applicableServices": [
+    "service:agnes-ai/agnes-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:agnes-ai/docs-pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "code_interpreter": {
+          "price": "0.01",
+          "unit": "per_request",
+          "note": "List price $0.01/call, currently waived; successful calls only."
+        }
+      },
+      "notes": "Published verbatim on wiki.agnes-ai.com/en/docs/pricing.md."
+    }
+  },
+  "sources": [
+    "source:agnes-ai/docs-pricing"
+  ]
+}
