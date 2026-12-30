@@ -1,0 +1,150 @@
+{
+  "changeId": "chg:models/agibot/egocraft-4b-super-chatton/0001-initial",
+  "subject": "model:agibot/egocraft-4b-super-chatton",
+  "subjectPath": "models/agibot/egocraft-4b-super-chatton/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-12-19"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:agibot/egocraft-4b-super-chatton in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:agibot/hf-egocraft-4b-chatton",
+    "source:agibot/agibot-world"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/agibot-world/EgoCraft-4B-super-chatton",
+        "parameters": {
+          "total": {
+            "raw": "5.6B",
+            "exact": 5573227572
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "EgoCraft-4B Super-Chatton 是智元机器人团队紧随基座于 2026 年 12 月 19 日发布的 5.6B 参数量后训练具身变体，针对精细长程操作与交互式具身任务执行进行强化微调。相较于面向二次预训练的 EgoCraft-4B Base，该检查点更贴近直接评测与特定任务策略验证，帮助研究者快速复现 EgoCraft 架构在复杂灵巧操作场景下的表征与控制表现；实际真机迁移时仍需结合目标机器人动力学与安全限位约束。",
+        "en": "EgoCraft-4B Super-Chatton is AgiBot World's December 19, 2026 post-trained 5.6B-parameter variant of EgoCraft-4B tuned specifically for interactive long-horizon robotic manipulation, dexterous dual-arm object handling, and direct closed-loop policy evaluation. Whereas EgoCraft-4B Base targets broad downstream continual adaptation across arbitrary research labs, Super-Chatton provides a task-specialized checkpoint for rapid benchmarking and fine-grained egocentric control experiments. Robotics teams adapting it onto physical manipulators should still integrate target hardware kinematics calibration and explicit safety envelope checks."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:79cad9c398b2ac24c77b96af7d8c223749ccd63d65a1008936c9807b145bd100",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:79cad9c398b2ac24c77b96af7d8c223749ccd63d65a1008936c9807b145bd100",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:agibot/go-egocraft"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "vision": true,
+        "video-input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "EgoCraft-4B Super-Chatton"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:agibot/agibot"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-19",
+        "dateStatus": "confirmed",
+        "source": "source:agibot/hf-egocraft-4b-chatton",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:agibot/hf-egocraft-4b-chatton",
+        "source:agibot/agibot-world"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "world-simulation",
+        "video-understanding"
+      ]
+    }
+  ]
+}

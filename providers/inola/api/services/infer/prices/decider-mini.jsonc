@@ -1,0 +1,102 @@
+{
+  "offer": "decider-mini",
+  "service": "service:inola/api/infer",
+  "target": "model:inola/decider-mini",
+  "seller": "org:inola/inola",
+  "billingEntity": "org:inola/inola",
+  "callIds": [
+    "decider-mini",
+    "decider"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "EUR": {
+      "source": "source:inola/pricing",
+      "sources": [
+        "source:inola/pricing",
+        "source:inola/docs-decider",
+        "source:inola/changelog"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_M_tokens",
+      "charges": {
+        "input": {
+          "price": "0.03",
+          "unit": "per_M_tokens",
+          "note": "Free/base pay-as-you-go real-time EUR rate per 1M input tokens"
+        },
+        "output": {
+          "status": "free",
+          "note": "Inola bills input tokens only; document counted once across multiple questions"
+        }
+      },
+      "rules": {
+        "batch_free": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input"
+          ],
+          "charges": {
+            "input": "0.015"
+          },
+          "unit": "per_M_tokens",
+          "source": "source:inola/pricing",
+          "note": "Batch processing 50% rate on Free plan (€0.015/1M input tokens)"
+        },
+        "pro_realtime": {
+          "kind": "service_tier",
+          "tier": "pro_realtime",
+          "effect": "absolute_replace",
+          "affects": [
+            "input"
+          ],
+          "charges": {
+            "input": "0.02"
+          },
+          "unit": "per_M_tokens",
+          "source": "source:inola/pricing",
+          "note": "Pro plan (€19/mo) real-time rate (€0.02/1M input tokens)"
+        },
+        "pro_batch": {
+          "kind": "service_tier",
+          "tier": "pro_batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input"
+          ],
+          "charges": {
+            "input": "0.01"
+          },
+          "unit": "per_M_tokens",
+          "source": "source:inola/pricing",
+          "note": "Pro plan (€19/mo) batch rate (€0.01/1M input tokens)"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch_free",
+            "pro_realtime",
+            "pro_batch"
+          ],
+          "charges": [
+            "input"
+          ],
+          "source": "source:inola/pricing"
+        }
+      ]
+    }
+  },
+  "notes": "Inola Decider (decider-mini / decider) EUR input-only pricing: €0.03 real-time / €0.015 batch on Free tier, dropping to €0.02 real-time / €0.01 batch under Pro (€19/month). Since 2026-12-18 usage.input_tokens counts prompt wrapper plus user texts once."
+}

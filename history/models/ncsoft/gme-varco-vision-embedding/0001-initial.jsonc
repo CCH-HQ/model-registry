@@ -1,0 +1,149 @@
+{
+  "changeId": "chg:models/ncsoft/gme-varco-vision-embedding/0001-initial",
+  "subject": "model:ncsoft/gme-varco-vision-embedding",
+  "subjectPath": "models/ncsoft/gme-varco-vision-embedding/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-06-10"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:ncsoft/gme-varco-vision-embedding in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:ncsoft/hf-gme-varco-embed",
+    "source:ncsoft/homepage"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "CC-BY-NC-4.0",
+        "weightsUrl": "https://huggingface.co/NCSOFT/GME-VARCO-VISION-Embedding",
+        "parameters": {
+          "total": {
+            "raw": "8.3B",
+            "exact": 8291375616
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GME-VARCO-VISION-Embedding 是 NC AI 基于 8.3B 参数量 Qwen2-VL-7B-Instruct 主干微调的统一多模态向量检索模型，采用 CC-BY-NC-4.0 非商业协议开源。它能够将纯文本、纯图像以及图文混合查询映射到同一稠密语义向量空间，尤其强化了韩语与英语跨模态图文互搜、文档页面检索和视觉知识库召回表现。不同于生成式 VARCO-VISION 对话模型，它专攻高质量稠密嵌入表示，适合构建韩英双语多模态检索增强研究原型。",
+        "en": "GME-VARCO-VISION-Embedding is an 8.3B-parameter unified multimodal embedding model fine-tuned by NC AI on Qwen2-VL-7B-Instruct and distributed under CC-BY-NC-4.0. Mapping text-only, image-only, and interleaved image-text inputs into one shared dense vector space, it targets Korean-English cross-modal search, visual document page retrieval, and multimodal RAG indexing across mixed enterprise archives. Unlike the generative VARCO-VISION chat checkpoints, it outputs dense retrieval vectors rather than text completions for academic research and non-commercial search stacks."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:8450ed2be9d2668ea79675bb7282d96e73860cb65b8347d3212837a22fdeb69c",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:8450ed2be9d2668ea79675bb7282d96e73860cb65b8347d3212837a22fdeb69c",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ncsoft/varco-vision"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "vision": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "GME-VARCO-VISION-Embedding"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ncsoft/ncsoft"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-06-10",
+        "dateStatus": "confirmed",
+        "source": "source:ncsoft/hf-gme-varco-embed",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ncsoft/hf-gme-varco-embed",
+        "source:ncsoft/homepage"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "search"
+      ]
+    }
+  ]
+}

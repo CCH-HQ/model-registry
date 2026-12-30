@@ -1,0 +1,72 @@
+{
+  "name": "Inola Cordon (cordon-mini)",
+  "family": "family:inola/cordon",
+  "publisher": "org:inola/inola",
+  "tasks": [
+    "moderation",
+    "decision",
+    "classification"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-11-22",
+    "dateStatus": "confirmed",
+    "source": "source:inola/changelog",
+    "sourceKind": "api_changelog"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "structured-output": true,
+    "batch": true
+  },
+  "description": {
+    "zh-CN": "Inola Cordon（接口标识 cordon-mini，当前 2.2.1 版）是专门拦截间接提示词注入的安全分类器，用于筛查网页抓取文本、外部邮件、知识库检索片段及智能体工具返回值中暗藏的针对模型指令。它沿用 decision.v1 响应格式输出明确判决与注入概率分，既可作为检索增强管线的前置防线，也可批量审计历史语料库。需要注意的是，它明确聚焦外部数据挟持引发的间接注入，并非用于审查终端用户自身输入的直接越狱或常规有害内容过滤。",
+    "en": "Inola Cordon (API identifier cordon-mini, version 2.2.1) is a specialized indirect prompt-injection detector built to inspect untrusted web pages, emails, retrieved RAG chunks, and agent tool outputs before an LLM reads them. Returning structured verdicts and injection probabilities via the same decision.v1 schema in real-time or batch modes, it fits cleanly as a low-latency security gate inside EU-compliant agent stacks. Operators should pair it appropriately: Cordon specifically targets hidden third-party instructions in external data rather than direct user jailbreaks or general toxicity moderation."
+  },
+  "sources": [
+    "source:inola/docs-cordon",
+    "source:inola/pricing",
+    "source:inola/changelog"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:7d0e35d73a2e920a148f917893d779d85ac382642b3ca0b92b196b590175f65d",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:7d0e35d73a2e920a148f917893d779d85ac382642b3ca0b92b196b590175f65d",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

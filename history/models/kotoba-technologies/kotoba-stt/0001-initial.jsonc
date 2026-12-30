@@ -1,0 +1,137 @@
+{
+  "changeId": "chg:models/kotoba-technologies/kotoba-stt/0001-initial",
+  "subject": "model:kotoba-technologies/kotoba-stt",
+  "subjectPath": "models/kotoba-technologies/kotoba-stt/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:kotoba-technologies/kotoba-stt in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:kotoba-technologies/docs-stt",
+    "source:kotoba-technologies/docs-intro"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Kotoba Speech-to-Text 是 Kotoba 托管语音平台的实时与文件语音识别模型服务，当前处于定向邀请私有预览阶段。它提供两种互补传输通道：面向麦克风实时流的 WebSocket 通道专注日语低延迟增量字幕与在线说话人分离；REST 文件接口则支持日语、英语、韩语与中文四语种，自动切分超过 120 秒的长音频（单文件上限 500 MiB）并输出分段时间戳。相比开源 Kotoba-Whisper，托管接口免去自建流式服务与说话人分离模块的工程维护，但暂未开放公开自助计费。",
+        "en": "Kotoba Speech-to-Text is Kotoba Technologies' private-alpha hosted ASR service spanning both real-time WebSocket streaming and REST file transcription. Live streaming delivers low-latency Japanese partial transcripts with optional speaker diarization for microphones and voice agents, while the REST file endpoint transcribes Japanese, English, Korean, and Chinese recordings up to 500 MiB with automatic chunking and segment timestamps. Compared with self-hosted Kotoba-Whisper, it bundles streaming orchestration and multi-language support out of the box, though access currently requires approved alpha onboarding."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:975e433ab600819214b21357fc3356b48dd6a0fa8fcc5992db85443d2c68efaf",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:975e433ab600819214b21357fc3356b48dd6a0fa8fcc5992db85443d2c68efaf",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:kotoba-technologies/kotoba-realtime"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "stream": true,
+        "audio-input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Kotoba Speech-to-Text API"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:kotoba-technologies/kotoba-technologies"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:kotoba-technologies/docs-stt",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:kotoba-technologies/docs-stt",
+        "source:kotoba-technologies/docs-intro"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "preview"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "asr",
+        "realtime"
+      ]
+    }
+  ]
+}

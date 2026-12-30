@@ -1,0 +1,83 @@
+{
+  "name": "Nimble v4 Max",
+  "family": "family:bespoke-labs/nimble",
+  "publisher": "org:bespoke-labs/bespoke-labs",
+  "tasks": [
+    "decision",
+    "classification",
+    "moderation",
+    "image-understanding"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-10-18",
+    "dateStatus": "confirmed",
+    "source": "source:bespoke-labs/hf-nimble-v4-max",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://huggingface.co/bespokelabs/Nimble-v4-max",
+    "parameters": {
+      "total": {
+        "raw": "27.4B",
+        "exact": 27356728560
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open-weights": true,
+    "structured-output": true,
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "Nimble v4 Max 是 Bespoke Labs 基于 27.4B Qwen3.8-27B 多模态主干构建的第四代概率判断模型，提供托管 System One 接口与 CC-BY-NC-4.0 非商用权重。它在前代 9B 基础上大幅扩容，原生支持文本、JSON 与图像输入，单次前向即可并行评估多达 64 道是非、多选或量表题并输出概率。对于需要固定版本以稳住线上阈值或做科研复现的团队，它是比浮动别名更稳妥的选择；若追求更高判断精度则可升级至托管版 v4.1 Max。",
+    "en": "Nimble v4 Max is Bespoke Labs' fourth-generation probabilistic classifier built on the 27.4B-parameter Qwen3.8-27B conditional generation architecture, offered both through the hosted System One API and as CC-BY-NC-4.0 open weights. Stepping up substantially from the 9B generation, it processes text, JSON, and image inputs to return calibrated probabilities across up to 64 typed rubric questions per request. Teams pinning thresholds for deterministic moderation or running non-commercial local evaluations benefit from its open checkpoint, while production workloads wanting higher accuracy can step up to hosted Nimble v4.1 Max."
+  },
+  "sources": [
+    "source:bespoke-labs/hf-nimble-v4-max",
+    "source:bespoke-labs/nimble-overview",
+    "source:bespoke-labs/nimble-pricing"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:3756468bcab15ffc2b0d902337c35dc80e4690bf35653758e346758ab6809fbb",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:3756468bcab15ffc2b0d902337c35dc80e4690bf35653758e346758ab6809fbb",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "changeId": "chg:models/circulus-inc/kobart-chat-all-v2/0001-initial",
+  "subject": "model:circulus-inc/kobart-chat-all-v2",
+  "subjectPath": "models/circulus-inc/kobart-chat-all-v2/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2022-10-03"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:circulus-inc/kobart-chat-all-v2 in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:circulus-inc/hf-kobart-chat",
+    "source:circulus-inc/homepage"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/circulus/kobart-chat-all-v2"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "KoBART Chat All v2 是 Circulus 基于韩语预训练 BART 架构微调的轻量级开放域韩语闲聊对话模型，专门面向早教与陪伴机器人的日常多轮口语回复场景。它在有限算力的嵌入式平台上能够快速生成贴合日常语气的简短韩语应答，大幅降低端侧交互响应延迟。受限于百兆级编码器-解码器容量，它并非用于长文档复杂推理或专业知识问答，而更适合嵌入式陪伴交互、轻量原型及韩语闲聊基线评测。",
+        "en": "KoBART Chat All v2 is Circulus's lightweight open-domain Korean conversational model fine-tuned on the KoBART encoder-decoder architecture for companion robots, smart displays, and educational dialogue agents. Engineered to generate concise, natural Korean replies rapidly on resource-limited embedded hardware, it keeps conversational turn latency tight without requiring cloud round-trips. Because its compact seq2seq footprint is not designed for deep analytical reasoning or encyclopedic queries, it fits embedded social chitchat modules and lightweight Korean dialogue baselines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:4c146dbb5c1d6d44ef02e0257f1cb19f38791d36f5e643bb93cbee4a94cf410b",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:4c146dbb5c1d6d44ef02e0257f1cb19f38791d36f5e643bb93cbee4a94cf410b",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:circulus-inc/circulus-korean-nlp"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "KoBART Chat All v2"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:circulus-inc/circulus-inc"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-10-03",
+        "dateStatus": "confirmed",
+        "source": "source:circulus-inc/hf-kobart-chat",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:circulus-inc/hf-kobart-chat",
+        "source:circulus-inc/homepage"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    }
+  ]
+}

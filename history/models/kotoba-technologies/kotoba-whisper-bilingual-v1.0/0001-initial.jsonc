@@ -1,0 +1,145 @@
+{
+  "changeId": "chg:models/kotoba-technologies/kotoba-whisper-bilingual-v1.0/0001-initial",
+  "subject": "model:kotoba-technologies/kotoba-whisper-bilingual-v1.0",
+  "subjectPath": "models/kotoba-technologies/kotoba-whisper-bilingual-v1.0/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-09-27"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:kotoba-technologies/kotoba-whisper-bilingual-v1.0 in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:kotoba-technologies/hf-whisper-bilingual"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/kotoba-tech/kotoba-whisper-bilingual-v1.0",
+        "parameters": {
+          "total": {
+            "raw": "756M",
+            "exact": 756405760
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Kotoba-Whisper Bilingual v1.0 是专为日英双语转写及日英双向语音翻译微调的 756M 参数量 Apache-2.0 开源模型。不同于专注纯日语识别的 v2.x 系列，它原生支持在同一蒸馏 Whisper 权重内完成日语与英语混合语音识别，并直接输出目标语言翻译文本，有效减少跨国会议与技术讲座中的外来词误识。其紧凑体积保留了单卡高速推理优势，但在面对中文、韩语等东亚其他语种时则需转向 Kotoba 托管的多语种 REST 接口。",
+        "en": "Kotoba-Whisper Bilingual v1.0 is a 756M-parameter Apache-2.0 distilled Whisper model tailored specifically for Japanese-English bilingual speech transcription and bidirectional audio translation. Unlike the Japanese-focused v2.x checkpoints, it handles English loanwords, code-switched technical talks, and cross-border business meetings natively while translating directly between both languages inside one compact checkpoint. It preserves fast single-GPU local inference, though multilingual workloads requiring Korean or Chinese file transcription are better served by Kotoba's hosted REST endpoint."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a90fc6bcf6f7291a9f672870a1d6525ad94e9053b53c1d97460a7a08add32a45",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a90fc6bcf6f7291a9f672870a1d6525ad94e9053b53c1d97460a7a08add32a45",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:kotoba-technologies/kotoba-whisper"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "audio-input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Kotoba-Whisper Bilingual v1.0"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:kotoba-technologies/kotoba-technologies"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-09-27",
+        "dateStatus": "confirmed",
+        "source": "source:kotoba-technologies/hf-whisper-bilingual",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:kotoba-technologies/hf-whisper-bilingual"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "asr"
+      ]
+    }
+  ]
+}

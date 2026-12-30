@@ -1,0 +1,79 @@
+{
+  "name": "Genie Operator-1 Air (GO-1-Air)",
+  "family": "family:agibot/go-egocraft",
+  "publisher": "org:agibot/agibot",
+  "tasks": [
+    "decision",
+    "image-understanding"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-08-13",
+    "dateStatus": "confirmed",
+    "source": "source:agibot/hf-go-1-air",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/agibot-world/GO-1-Air",
+    "parameters": {
+      "total": {
+        "raw": "2.6B",
+        "exact": 2591613968
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open-weights": true,
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "GO-1-Air 是 Genie Operator-1 具身基础模型的精简高帧率版本，参数量压缩至 2.6B，移除部分规划开销以换取更低的控制回路延迟，更易于部署在机器人机载推理模块与单卡实验平台。它依托与 GO-1 相同的 AgiBot World 真机数据基础，在桌面抓取、递送与常规双臂协同任务中保持流畅控制频率。对于需要多阶段高层规划的复杂开放指令任务，完整版 GO-1 或更新的 EgoCraft-4B 通常具备更强表达能力。",
+    "en": "GO-1-Air is the streamlined 2.6B-parameter edition of AgiBot's Genie Operator-1 VLA model, trimming latent planning overhead to hit tighter real-time control loop latencies on onboard robot accelerators and single-GPU lab rigs. Built atop the same AgiBot World real-robot trajectory foundation, it suits responsive pick-and-place, object handover, and routine bimanual workflows where control frequency matters most. For multi-stage open-ended planning, the full GO-1 or larger EgoCraft-4B checkpoints offer greater reasoning depth."
+  },
+  "sources": [
+    "source:agibot/hf-go-1-air",
+    "source:agibot/github-agibot-world",
+    "source:agibot/agibot-world"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:03ec95e23bb9f4e88d7437536851b8cc526fd473b2fb3c07422a398447b3c6e7",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:03ec95e23bb9f4e88d7437536851b8cc526fd473b2fb3c07422a398447b3c6e7",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

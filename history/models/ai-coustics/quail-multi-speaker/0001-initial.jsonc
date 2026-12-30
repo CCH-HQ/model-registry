@@ -1,0 +1,145 @@
+{
+  "changeId": "chg:models/ai-coustics/quail-multi-speaker/0001-initial",
+  "subject": "model:ai-coustics/quail-multi-speaker",
+  "subjectPath": "models/ai-coustics/quail-multi-speaker/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-10-29"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:ai-coustics/quail-multi-speaker in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:ai-coustics/hf-quail-multi-speaker",
+    "source:ai-coustics/sdk-models",
+    "source:ai-coustics/pricing-doc"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": false,
+        "license": "ai-coustics-model-license",
+        "weightsUrl": "https://huggingface.co/ai-coustics/quail-multi-speaker"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Quail Multi Speaker 是专为多人会议、客服双轨与群体对话转录设计的机器听觉语音增强模型，提供 16 kHz 与 8 kHz 两种原生采样率及 L/S 两档体积（4.56 MB 至 18.80 MB），以 10 毫秒帧块流式运行。它在消除环境稳态噪声与混响的同时刻意保留所有与会者的语音信息，避免下游 ASR 丢失次要发言内容。与面向人耳听感的 Rook 不同，Quail Multi Speaker 围绕词错率与语音留存率优化，更适合接入实时转写与语音分析管线。",
+        "en": "Quail Multi Speaker is ai-coustics' machine-listening enhancement model built to denoise multi-participant conversations without discarding secondary speakers. Offered in Large and Small builds (4.56 MB to 18.80 MB) across native 8 kHz telephony and 16 kHz wideband rates with 10 ms frames, it balances noise suppression with speech retention for downstream ASR accuracy. Unlike Quail Voice Focus it preserves overlapping voices rather than isolating one speaker, and unlike Rook it optimizes for machine recognition fidelity rather than subjective human listening aesthetics."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:5c965cdeae1c6c10a80a49aa86f029158d4d9a7b44c781424e292b3ca9d25803",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:5c965cdeae1c6c10a80a49aa86f029158d4d9a7b44c781424e292b3ca9d25803",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ai-coustics/quail"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "stream": true,
+        "audio-input": true,
+        "audio-output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Quail Multi Speaker"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ai-coustics/ai-coustics"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-29",
+        "dateStatus": "confirmed",
+        "source": "source:ai-coustics/hf-quail-multi-speaker",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ai-coustics/hf-quail-multi-speaker",
+        "source:ai-coustics/sdk-models",
+        "source:ai-coustics/pricing-doc"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-generation",
+        "realtime"
+      ]
+    }
+  ]
+}

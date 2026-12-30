@@ -1,0 +1,147 @@
+{
+  "changeId": "chg:models/ncsoft/llama-3-offsetbias-rm-8b/0001-initial",
+  "subject": "model:ncsoft/llama-3-offsetbias-rm-8b",
+  "subjectPath": "models/ncsoft/llama-3-offsetbias-rm-8b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-07-11"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:ncsoft/llama-3-offsetbias-rm-8b in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:ncsoft/hf-offsetbias-rm-8b",
+    "source:ncsoft/homepage"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "llama3",
+        "weightsUrl": "https://huggingface.co/NCSOFT/Llama-3-OffsetBias-RM-8B",
+        "parameters": {
+          "total": {
+            "raw": "7.5B",
+            "exact": 7504928768
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Llama-3-OffsetBias-RM-8B 是 NC AI 基于 7.5B 参数量 Llama-3 序列分类架构微调的开源去偏置奖励模型，专门针对强化学习偏好打分中常见的长度偏置、格式迎合与空洞自信回复陷阱进行对抗性数据纠偏。它面向 RLHF 后训练、Best-of-N 候选重排以及自动评判器鲁棒性研究，能够更敏锐地识别“看似工整实则离题”的低质量回答。需注意其为判别式标量打分器，仅输出偏好分值而不生成对话回复，且遵循 Llama 3 许可协议。",
+        "en": "Llama-3-OffsetBias-RM-8B is a 7.5B-parameter open-weight sequence-classification reward model trained by NC AI on Llama-3 to counter systematic evaluator pitfalls including length bias, stylistic fluff, and confidently wrong off-topic answers. Built for RLHF preference modeling, Best-of-N reranking, and reward-hacking mitigation research, it penalizes superficially polished yet flawed responses far more reliably than naive preference checkpoints. Operating strictly as a scalar reward scorer rather than a generative assistant, it is governed by the Llama 3 community license."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:e3360cdce99a6b3a641910ea607715cb8b2cdbe84a7edcb517adb89271193888",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:e3360cdce99a6b3a641910ea607715cb8b2cdbe84a7edcb517adb89271193888",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ncsoft/varco-llm"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Llama-3-OffsetBias-RM-8B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ncsoft/ncsoft"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-07-11",
+        "dateStatus": "confirmed",
+        "source": "source:ncsoft/hf-offsetbias-rm-8b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ncsoft/hf-offsetbias-rm-8b",
+        "source:ncsoft/homepage"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification",
+        "decision"
+      ]
+    }
+  ]
+}

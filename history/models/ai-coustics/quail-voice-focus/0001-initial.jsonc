@@ -1,0 +1,145 @@
+{
+  "changeId": "chg:models/ai-coustics/quail-voice-focus/0001-initial",
+  "subject": "model:ai-coustics/quail-voice-focus",
+  "subjectPath": "models/ai-coustics/quail-voice-focus/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-10-29"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:ai-coustics/quail-voice-focus in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:ai-coustics/hf-quail-voice-focus",
+    "source:ai-coustics/sdk-models",
+    "source:ai-coustics/pricing-doc"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": false,
+        "license": "ai-coustics-model-license",
+        "weightsUrl": "https://huggingface.co/ai-coustics/quail-voice-focus"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Quail Voice Focus 2.3 是 ai-coustics 面向语音智能体与语音识别前端打造的主说话人隔离增强模型，通过 SDK 提供 11.32 MB 与 2.77 MB 两档规格，原生运行于 16 kHz、15 毫秒帧块。它重点抑制背景人声串扰以降低下游转录的插入错误，且采用语言无关声学处理以适配多语种对话。相比 Quail Multi Speaker，它专门锁定单一主讲人，不适用于需完整保留多人同场发言的会议记录场景。",
+        "en": "Quail Voice Focus 2.3 is ai-coustics' primary-speaker isolation model for voice agents and speech-to-text front ends, distributed via SDK in 11.32 MB Large (quail-vf-2.3-l-16khz) and 2.77 MB Small (quail-vf-2.3-s-16khz) variants running natively at 16 kHz with 15 ms blocks. By suppressing background chatter and competing voices, it curbs false word insertions in noisy environments while remaining vocabulary-agnostic across languages. Because it intentionally attenuates secondary speakers, multi-participant transcription pipelines should choose Quail Multi Speaker instead."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:ad699d8fa9fe6cbaac9c56329313bfd32125dadf29d94e101272ff5f8065cdd9",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:ad699d8fa9fe6cbaac9c56329313bfd32125dadf29d94e101272ff5f8065cdd9",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ai-coustics/quail"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "stream": true,
+        "audio-input": true,
+        "audio-output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Quail Voice Focus 2.3"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ai-coustics/ai-coustics"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-29",
+        "dateStatus": "confirmed",
+        "source": "source:ai-coustics/hf-quail-voice-focus",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ai-coustics/hf-quail-voice-focus",
+        "source:ai-coustics/sdk-models",
+        "source:ai-coustics/pricing-doc"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-generation",
+        "realtime"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "changeId": "chg:models/ai-coustics/vad-voice-focus/0001-initial",
+  "subject": "model:ai-coustics/vad-voice-focus",
+  "subjectPath": "models/ai-coustics/vad-voice-focus/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-10-29"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:ai-coustics/vad-voice-focus in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:ai-coustics/hf-vad-voice-focus",
+    "source:ai-coustics/sdk-models",
+    "source:ai-coustics/pricing-doc"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": false,
+        "license": "ai-coustics-model-license",
+        "weightsUrl": "https://huggingface.co/ai-coustics/vad-voice-focus"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "VAD Voice Focus 2.1（SDK 模型标识 vad-vf-2.1-s-16khz）是体积仅 0.81 MB 的专用主说话人语音活动检测模型，原生运行于 16 kHz、15 毫秒帧块，专为双工语音智能体打断控制与端点判定设计。它直接作用于原始音频流而不改写语音波形，只对主说话人发声给出触发概率，有效减少背景电视或旁人交谈引发的误打断。相比早期集成在处理器中的能量检测方案，独立 VAD 架构让开发者能够分别调优语音边界与下游增强参数。",
+        "en": "VAD Voice Focus 2.1 (SDK identifier vad-vf-2.1-s-16khz) is an ultra-compact 0.81 MB dedicated voice activity detection model operating natively at 16 kHz with 15 ms frames for responsive voice-agent turn taking. Running directly on unmodified input audio, it tracks speech activity specifically from the primary speaker to curb false barge-ins caused by background chatter or ambient media. Decoupled from enhancement into a standalone Vad runtime in core SDK 0.26+, it allows independent endpoint tuning alongside or without Quail speech enhancement."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:49cb6f6b715f1d47726de4404b8dc31df8f1e4dc6bf6403741c9c63620926456",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:49cb6f6b715f1d47726de4404b8dc31df8f1e4dc6bf6403741c9c63620926456",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ai-coustics/vad"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "stream": true,
+        "audio-input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "VAD Voice Focus 2.1"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ai-coustics/ai-coustics"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-29",
+        "dateStatus": "confirmed",
+        "source": "source:ai-coustics/hf-vad-voice-focus",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ai-coustics/hf-vad-voice-focus",
+        "source:ai-coustics/sdk-models",
+        "source:ai-coustics/pricing-doc"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-understanding",
+        "classification",
+        "realtime"
+      ]
+    }
+  ]
+}

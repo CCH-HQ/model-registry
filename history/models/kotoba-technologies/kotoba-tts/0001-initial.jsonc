@@ -1,0 +1,137 @@
+{
+  "changeId": "chg:models/kotoba-technologies/kotoba-tts/0001-initial",
+  "subject": "model:kotoba-technologies/kotoba-tts",
+  "subjectPath": "models/kotoba-technologies/kotoba-tts/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:kotoba-technologies/kotoba-tts in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:kotoba-technologies/docs-tts",
+    "source:kotoba-technologies/docs-intro"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Kotoba Text-to-Speech（t2s）是面向日语实时语音智能体与 WebRTC 音轨打造的流式语音合成服务，支持一次性合成、流式分块输出与异步高并发调用三种接口形态。默认输出 24 kHz 浮点 PCM 音频并兼容 pcm16、mulaw 与 opus 编码，提供 male-01 与 female-01 两组日语内置音色，支持会话级或单句级的语速、音高与音量调节。目前聚焦日语单语合成且处于私有预览接入期，非常适合与 Kotoba 实时识别串联构建低延迟日语语音代理。",
+        "en": "Kotoba Text-to-Speech (t2s) is a streaming Japanese speech synthesis service designed to pipe low-latency audio directly into speakers, WebRTC tracks, and LLM voice agents. Supporting one-shot, streaming, and async client calls, it emits 24 kHz float32 PCM by default alongside pcm16, mulaw, and opus encodings, with male-01 and female-01 speakers plus per-session or per-utterance speed, pitch, and volume controls. Scoped to Japanese in private alpha, it pairs naturally with Kotoba's streaming ASR for responsive Japanese conversational agents."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:850657e91c7e65b1a25f202a65577811a72d90a9951ae6945a074d4fbda2951e",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:850657e91c7e65b1a25f202a65577811a72d90a9951ae6945a074d4fbda2951e",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:kotoba-technologies/kotoba-realtime"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "stream": true,
+        "audio-output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Kotoba Text-to-Speech API"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:kotoba-technologies/kotoba-technologies"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:kotoba-technologies/docs-tts",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:kotoba-technologies/docs-tts",
+        "source:kotoba-technologies/docs-intro"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "preview"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "tts",
+        "realtime"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "changeId": "chg:models/unitree/unifolm-er-flow/0001-initial",
+  "subject": "model:unitree/unifolm-er-flow",
+  "subjectPath": "models/unitree/unifolm-er-flow/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-09-11"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:unitree/unifolm-er-flow in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:unitree/hf-unifolm-er-flow",
+    "source:unitree/homepage"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/unitreerobotics/UnifoLM-ER-Flow",
+        "parameters": {
+          "total": {
+            "raw": "4.4B",
+            "exact": 4447303168
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "UnifoLM-ER-Flow 是与 UnifoLM-ER-1 同期以 Apache-2.0 协议开源的 4.4B 参数量具身推理与流匹配动作融合变体，同样基于 Qwen3-VL 多模态主干构建。它在保留高层空间推理与视觉理解能力的基础上引入流式运动表征分支，缩短了从高层语义规划到平滑连续操作轨迹之间的接口鸿沟。与纯高层推理版 UnifoLM-ER-1 相比，ER-Flow 更适合端到端连续控制微调与流匹配策略研究，且保持轻量级单卡部署优势。",
+        "en": "UnifoLM-ER-Flow is the 4.4B-parameter Apache-2.0 companion to UnifoLM-ER-1 built on Qwen3-VL, augmenting spatial embodied reasoning with continuous flow-matching action representations for smoother dexterous robotic control trajectories. Bridging high-level semantic scene planning and low-level motor trajectory synthesis inside one compact single-GPU checkpoint, it lets robotics researchers fine-tune end-to-end visuomotor policies without stitching separate planner and action stacks. Teams needing pure high-level visual reasoning without continuous motor-flow heads can deploy UnifoLM-ER-1 directly."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:de3e6baa62fa66564dc435a51737bf49cb5181c2f47cdb54918fa2dc2faa8f98",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:de3e6baa62fa66564dc435a51737bf49cb5181c2f47cdb54918fa2dc2faa8f98",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:unitree/unifolm"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "vision": true,
+        "reasoning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "UnifoLM-ER-Flow"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:unitree/unitree"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-09-11",
+        "dateStatus": "confirmed",
+        "source": "source:unitree/hf-unifolm-er-flow",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:unitree/hf-unifolm-er-flow",
+        "source:unitree/homepage"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "reasoning",
+        "decision",
+        "image-understanding"
+      ]
+    }
+  ]
+}

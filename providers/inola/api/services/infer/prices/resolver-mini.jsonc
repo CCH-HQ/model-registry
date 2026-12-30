@@ -1,0 +1,100 @@
+{
+  "offer": "resolver-mini",
+  "service": "service:inola/api/infer",
+  "target": "model:inola/resolver-mini",
+  "seller": "org:inola/inola",
+  "billingEntity": "org:inola/inola",
+  "callIds": [
+    "resolver-mini"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "EUR": {
+      "source": "source:inola/pricing",
+      "sources": [
+        "source:inola/pricing",
+        "source:inola/docs-resolver"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_M_tokens",
+      "charges": {
+        "input": {
+          "price": "0.12",
+          "unit": "per_M_tokens",
+          "note": "Free/base real-time EUR rate for verbatim span extraction + closed decisions"
+        },
+        "output": {
+          "status": "free",
+          "note": "Extracted quote spans and probabilities incur no separate output token charge"
+        }
+      },
+      "rules": {
+        "batch_free": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input"
+          ],
+          "charges": {
+            "input": "0.06"
+          },
+          "unit": "per_M_tokens",
+          "source": "source:inola/pricing",
+          "note": "Batch processing 50% rate on Free plan (€0.06/1M input tokens)"
+        },
+        "pro_realtime": {
+          "kind": "service_tier",
+          "tier": "pro_realtime",
+          "effect": "absolute_replace",
+          "affects": [
+            "input"
+          ],
+          "charges": {
+            "input": "0.08"
+          },
+          "unit": "per_M_tokens",
+          "source": "source:inola/pricing",
+          "note": "Pro plan (€19/mo) real-time rate (€0.08/1M input tokens)"
+        },
+        "pro_batch": {
+          "kind": "service_tier",
+          "tier": "pro_batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input"
+          ],
+          "charges": {
+            "input": "0.04"
+          },
+          "unit": "per_M_tokens",
+          "source": "source:inola/pricing",
+          "note": "Pro plan (€19/mo) batch rate (€0.04/1M input tokens)"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch_free",
+            "pro_realtime",
+            "pro_batch"
+          ],
+          "charges": [
+            "input"
+          ],
+          "source": "source:inola/pricing"
+        }
+      ]
+    }
+  },
+  "notes": "Inola Resolver (resolver-mini) EUR input-only pricing covering combined quote span extraction and closed decision questions: €0.12 real-time / €0.06 batch on Free tier, €0.08 real-time / €0.04 batch on Pro (€19/month), excluding EU VAT."
+}

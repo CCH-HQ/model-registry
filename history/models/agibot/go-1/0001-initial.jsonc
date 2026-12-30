@@ -1,0 +1,150 @@
+{
+  "changeId": "chg:models/agibot/go-1/0001-initial",
+  "subject": "model:agibot/go-1",
+  "subjectPath": "models/agibot/go-1/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-09-04"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:agibot/go-1 in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:agibot/hf-go-1",
+    "source:agibot/github-agibot-world",
+    "source:agibot/agibot-world"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/agibot-world/GO-1",
+        "parameters": {
+          "total": {
+            "raw": "2.8B",
+            "exact": 2821541905
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Genie Operator-1（GO-1）是智元机器人基于 AgiBot World 百万级真机操作轨迹数据集打造的 2.8B 参数量通用具身基座模型，引入潜在动作规划与多视角视觉-语言-动作联合建模机制。它在家庭整理、商超补货、餐饮备餐与工业装配等多类长程双臂任务上验证了跨本体泛化潜力，并向具身智能社区公开发布检查点与评测代码。若部署平台算力更为紧凑，团队可同步评估去除了潜在动作专家模块的轻量版 GO-1-Air。",
+        "en": "Genie Operator-1 (GO-1) is AgiBot's 2.8B-parameter Vision-Language-Action embodied foundation model trained on the million-trajectory AgiBot World real-robot manipulation corpus, combining latent action planning with multi-view bimanual control. Validated across household tidying, retail restocking, food preparation, and light industrial assembly tasks, it provides an openly inspectable benchmark for generalist dual-arm robotics research and cross-embodiment transfer studies. Teams operating on tighter onboard robot compute budgets can evaluate the streamlined 2.6B GO-1-Air companion variant instead."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:250789c65b805ceb0fb11631b6827d1e8ea9bb3d01704c3cc8c77fc3282eb0a2",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:250789c65b805ceb0fb11631b6827d1e8ea9bb3d01704c3cc8c77fc3282eb0a2",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:agibot/go-egocraft"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "vision": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Genie Operator-1 (GO-1)"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:agibot/agibot"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-09-04",
+        "dateStatus": "confirmed",
+        "source": "source:agibot/hf-go-1",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:agibot/hf-go-1",
+        "source:agibot/github-agibot-world",
+        "source:agibot/agibot-world"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "image-understanding"
+      ]
+    }
+  ]
+}

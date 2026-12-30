@@ -1,0 +1,150 @@
+{
+  "changeId": "chg:models/agibot/go-1-air/0001-initial",
+  "subject": "model:agibot/go-1-air",
+  "subjectPath": "models/agibot/go-1-air/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-08-13"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:agibot/go-1-air in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:agibot/hf-go-1-air",
+    "source:agibot/github-agibot-world",
+    "source:agibot/agibot-world"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/agibot-world/GO-1-Air",
+        "parameters": {
+          "total": {
+            "raw": "2.6B",
+            "exact": 2591613968
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GO-1-Air 是 Genie Operator-1 具身基础模型的精简高帧率版本，参数量压缩至 2.6B，移除部分规划开销以换取更低的控制回路延迟，更易于部署在机器人机载推理模块与单卡实验平台。它依托与 GO-1 相同的 AgiBot World 真机数据基础，在桌面抓取、递送与常规双臂协同任务中保持流畅控制频率。对于需要多阶段高层规划的复杂开放指令任务，完整版 GO-1 或更新的 EgoCraft-4B 通常具备更强表达能力。",
+        "en": "GO-1-Air is the streamlined 2.6B-parameter edition of AgiBot's Genie Operator-1 VLA model, trimming latent planning overhead to hit tighter real-time control loop latencies on onboard robot accelerators and single-GPU lab rigs. Built atop the same AgiBot World real-robot trajectory foundation, it suits responsive pick-and-place, object handover, and routine bimanual workflows where control frequency matters most. For multi-stage open-ended planning, the full GO-1 or larger EgoCraft-4B checkpoints offer greater reasoning depth."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:03ec95e23bb9f4e88d7437536851b8cc526fd473b2fb3c07422a398447b3c6e7",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:03ec95e23bb9f4e88d7437536851b8cc526fd473b2fb3c07422a398447b3c6e7",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:agibot/go-egocraft"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "vision": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Genie Operator-1 Air (GO-1-Air)"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:agibot/agibot"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-08-13",
+        "dateStatus": "confirmed",
+        "source": "source:agibot/hf-go-1-air",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:agibot/hf-go-1-air",
+        "source:agibot/github-agibot-world",
+        "source:agibot/agibot-world"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "image-understanding"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "changeId": "chg:models/profluent/e1-300m/0001-initial",
+  "subject": "model:profluent/e1-300m",
+  "subjectPath": "models/profluent/e1-300m/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-11-02"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:profluent/e1-300m in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:profluent/hf-e1-300m",
+    "source:profluent/homepage"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "profluent-e1-clickthrough-license",
+        "weightsUrl": "https://huggingface.co/Profluent-Bio/E1-300m",
+        "parameters": {
+          "total": {
+            "raw": "274M",
+            "exact": 274317346
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Profluent E1-300M 是 E1 蛋白质语言模型系列的中等规模检查点（精确参数 274M），在表征质量与大规模突变文库高通量筛选速度之间取得务实平衡。研究人员可将其部署于常规单卡环境，对数十万条候选蛋白质变体批量计算对数似然与稠密序列嵌入，显著缩短定向进化前期筛查周期。与 641M 的 E1-600M 相比，它在显存占用与批处理速度上更具弹性，且遵循相同的点击许可协议。",
+        "en": "Profluent E1-300M is the mid-sized 274M-parameter checkpoint in Profluent's E1 masked protein language model series, striking a practical balance between evolutionary representation depth and high-throughput experimental library screening speed. Running briskly on single-GPU setups, it computes variant log-likelihoods and dense amino-acid sequence embeddings across large mutational scans during early directed-evolution triage. Compared with E1-600M, it trims GPU memory footprint roughly in half while staying substantially richer than E1-150M under the profluent-e1-clickthrough-license."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:22a8096e1563e1d4cbc928dfe4fa44b843077e0daa84ef8c60c8239d541015b7",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:22a8096e1563e1d4cbc928dfe4fa44b843077e0daa84ef8c60c8239d541015b7",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:profluent/profluent-e1"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding",
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Profluent E1-300M"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:profluent/profluent"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-11-02",
+        "dateStatus": "confirmed",
+        "source": "source:profluent/hf-e1-300m",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:profluent/hf-e1-300m",
+        "source:profluent/homepage"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "classification"
+      ]
+    }
+  ]
+}

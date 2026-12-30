@@ -1,0 +1,147 @@
+{
+  "changeId": "chg:models/profluent/protein2pam-cas9/0001-initial",
+  "subject": "model:profluent/protein2pam-cas9",
+  "subjectPath": "models/profluent/protein2pam-cas9/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-09-26"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:profluent/protein2pam-cas9 in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:profluent/hf-protein2pam-cas9",
+    "source:profluent/homepage"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "CC-BY-NC-4.0",
+        "weightsUrl": "https://huggingface.co/Profluent-Bio/protein2pam-cas9_full",
+        "parameters": {
+          "total": {
+            "raw": "654M",
+            "exact": 654045917
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Protein2PAM Cas9 是 Profluent 于 2025 年 9 月基于 654M 参数量 ESM 序列分类架构微调的基因编辑专用模型，以 CC-BY-NC-4.0 协议开放权重。它直接输入 CRISPR-Cas9 核酸酶氨基酸序列即可预测其靶向 DNA 时所需的 PAM 识别基序分布，大幅减少湿实验逐一验证全新工程化或天然 Cas9 变体靶点范围的耗时成本。作为高度垂直的生物序列分类工具，它专攻 Cas9 PAM 预测，不承担通用蛋白序列生成任务。",
+        "en": "Protein2PAM Cas9 is a 654M-parameter ESM sequence classification model released by Profluent in September 2025 under CC-BY-NC-4.0 to predict PAM recognition specificity directly from CRISPR-Cas9 amino-acid sequences. By characterizing targetable DNA motif profiles in silico before wet-lab synthesis, it streamlines early screening of natural and AI-engineered gene editors. Purpose-built exclusively for Cas9 PAM specificity prediction rather than general protein generation, it pairs smoothly with generative editor design pipelines like ProGen3."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:f0dd2d6e03db47bbbe79a03a46e4af1909cf60a06a1292d3cc3be287fddca9f9",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:f0dd2d6e03db47bbbe79a03a46e4af1909cf60a06a1292d3cc3be287fddca9f9",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:profluent/protein2pam"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Protein2PAM Cas9"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:profluent/profluent"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-09-26",
+        "dateStatus": "confirmed",
+        "source": "source:profluent/hf-protein2pam-cas9",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:profluent/hf-protein2pam-cas9",
+        "source:profluent/homepage"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification",
+        "decision"
+      ]
+    }
+  ]
+}

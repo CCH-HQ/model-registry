@@ -1,0 +1,177 @@
+{
+  "changeId": "chg:tariffs/inola/decider-mini/0001-initial",
+  "subject": "service:inola/api/infer#prices/decider-mini",
+  "subjectPath": "providers/inola/api/services/infer/prices/decider-mini.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of tariff service:inola/api/infer#prices/decider-mini in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:inola/pricing",
+    "source:inola/docs-decider",
+    "source:inola/changelog"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:inola/inola"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "decider-mini",
+        "decider"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Inola Decider (decider-mini / decider) EUR input-only pricing: €0.03 real-time / €0.015 batch on Free tier, dropping to €0.02 real-time / €0.01 batch under Pro (€19/month). Since 2026-12-18 usage.input_tokens counts prompt wrapper plus user texts once."
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "decider-mini"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "EUR": {
+          "source": "source:inola/pricing",
+          "sources": [
+            "source:inola/pricing",
+            "source:inola/docs-decider",
+            "source:inola/changelog"
+          ],
+          "pricingStatus": "public",
+          "unit": "per_M_tokens",
+          "charges": {
+            "input": {
+              "price": "0.03",
+              "unit": "per_M_tokens",
+              "note": "Free/base pay-as-you-go real-time EUR rate per 1M input tokens"
+            },
+            "output": {
+              "status": "free",
+              "note": "Inola bills input tokens only; document counted once across multiple questions"
+            }
+          },
+          "rules": {
+            "batch_free": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "absolute_replace",
+              "affects": [
+                "input"
+              ],
+              "charges": {
+                "input": "0.015"
+              },
+              "unit": "per_M_tokens",
+              "source": "source:inola/pricing",
+              "note": "Batch processing 50% rate on Free plan (€0.015/1M input tokens)"
+            },
+            "pro_realtime": {
+              "kind": "service_tier",
+              "tier": "pro_realtime",
+              "effect": "absolute_replace",
+              "affects": [
+                "input"
+              ],
+              "charges": {
+                "input": "0.02"
+              },
+              "unit": "per_M_tokens",
+              "source": "source:inola/pricing",
+              "note": "Pro plan (€19/mo) real-time rate (€0.02/1M input tokens)"
+            },
+            "pro_batch": {
+              "kind": "service_tier",
+              "tier": "pro_batch",
+              "effect": "absolute_replace",
+              "affects": [
+                "input"
+              ],
+              "charges": {
+                "input": "0.01"
+              },
+              "unit": "per_M_tokens",
+              "source": "source:inola/pricing",
+              "note": "Pro plan (€19/mo) batch rate (€0.01/1M input tokens)"
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "batch_free",
+                "pro_realtime",
+                "pro_batch"
+              ],
+              "charges": [
+                "input"
+              ],
+              "source": "source:inola/pricing"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:inola/inola"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:inola/api/infer"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:inola/decider-mini"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

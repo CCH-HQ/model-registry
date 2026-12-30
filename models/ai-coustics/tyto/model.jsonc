@@ -1,0 +1,75 @@
+{
+  "name": "Tyto 1.2",
+  "family": "family:ai-coustics/tyto",
+  "publisher": "org:ai-coustics/ai-coustics",
+  "tasks": [
+    "decision",
+    "audio-understanding",
+    "classification"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-10-29",
+    "dateStatus": "confirmed",
+    "source": "source:ai-coustics/hf-tyto",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "other",
+    "openWeights": false,
+    "license": "ai-coustics-model-license",
+    "weightsUrl": "https://huggingface.co/ai-coustics/tyto"
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "stream": true,
+    "audio-input": true,
+    "structured-output": true
+  },
+  "description": {
+    "zh-CN": "Tyto 1.2（SDK 模型标识 tyto-1.2-l-16khz，体积 13.33 MB）是 ai-coustics 推出的音频决策分析模型，以 16 kHz 采样率和 5 秒滑动分析窗口持续评估通话音频并输出结构化的风险评分与声学维度指标。不同于修改波形的降噪模块，Tyto 在独立分析线程中运行，既可在 LiveKit 实时房间内触发策略干预，也支持对本地录音文件进行事后批量质检。按 SDK 计费规则，若将其与增强或 VAD 模型串联在同一流上，每个模型均独立计入音频处理时长。",
+    "en": "Tyto 1.2 (SDK identifier tyto-1.2-l-16khz, 13.33 MB) is ai-coustics' audio decision model that evaluates 5-second windows of 16 kHz audio to return structured Tyto Risk Scores and acoustic dimension signals. Rather than rewriting audio waveforms, Tyto executes asynchronously alongside live calls in LiveKit rooms or over recorded files in batch post-call pipelines so applications can trigger automated fallbacks or QA alerts. Teams chaining Tyto with enhancement or VAD should budget accordingly, as the SDK meters processed audio minutes independently per active model."
+  },
+  "sources": [
+    "source:ai-coustics/hf-tyto",
+    "source:ai-coustics/sdk-models",
+    "source:ai-coustics/pricing-doc"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:2c6a219f25dcebc7d904c1efe9963e011977d19d8a938a1e2fba303a972a70b4",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:2c6a219f25dcebc7d904c1efe9963e011977d19d8a938a1e2fba303a972a70b4",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

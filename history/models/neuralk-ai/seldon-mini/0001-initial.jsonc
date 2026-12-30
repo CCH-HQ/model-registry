@@ -1,0 +1,143 @@
+{
+  "changeId": "chg:models/neuralk-ai/seldon-mini/0001-initial",
+  "subject": "model:neuralk-ai/seldon-mini",
+  "subjectPath": "models/neuralk-ai/seldon-mini/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-10-28"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:neuralk-ai/seldon-mini in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:neuralk-ai/hf-seldon-mini",
+    "source:neuralk-ai/sdk-docs",
+    "source:neuralk-ai/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "neuralk-seldon-license",
+        "weightsUrl": "https://huggingface.co/Neuralk-AI/seldon-mini"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Neuralk Seldon Mini 是 Seldon 表格基础模型家族的轻量级版本，同样遵循 neuralk-seldon-license 协议开放权重并接入 Neuralk 托管与本地部署栈。它延续上下文表格推理机制，无需针对每张业务表单独重新训练即可完成分类预测，同时大幅压缩推理计算开销，更适合高频实时打分、边缘部署及中小型数据表的快速原型验证。相比完整版 Seldon，Mini 版本以更低的延迟和硬件门槛换取略收窄的超高维复杂表建模上限。",
+        "en": "Neuralk Seldon Mini is the lightweight companion in Neuralk-AI's tabular foundation model lineup, published under the neuralk-seldon-license and runnable via both the Neuralk SDK and local deployments. Retaining zero-retraining in-context tabular inference, it cuts compute footprint and response latency for high-frequency scoring pipelines, edge servers, and rapid exploratory benchmarks over small-to-medium business tables. Teams seeking maximum accuracy on wide, noisy enterprise schemas can upgrade seamlessly to full Seldon while keeping identical data preparation workflows."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:fa2ab0a8e52147febc5a4d3742147d3dc29f7db0ec79452fb36ab0843093bc20",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:fa2ab0a8e52147febc5a4d3742147d3dc29f7db0ec79452fb36ab0843093bc20",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:neuralk-ai/seldon"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Neuralk Seldon Mini"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:neuralk-ai/neuralk-ai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-28",
+        "dateStatus": "confirmed",
+        "source": "source:neuralk-ai/hf-seldon-mini",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:neuralk-ai/hf-seldon-mini",
+        "source:neuralk-ai/sdk-docs",
+        "source:neuralk-ai/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "classification"
+      ]
+    }
+  ]
+}

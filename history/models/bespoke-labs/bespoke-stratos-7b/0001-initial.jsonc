@@ -1,0 +1,147 @@
+{
+  "changeId": "chg:models/bespoke-labs/bespoke-stratos-7b/0001-initial",
+  "subject": "model:bespoke-labs/bespoke-stratos-7b",
+  "subjectPath": "models/bespoke-labs/bespoke-stratos-7b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-01-22"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:bespoke-labs/bespoke-stratos-7b in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:bespoke-labs/hf-stratos-7b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/bespokelabs/Bespoke-Stratos-7B",
+        "parameters": {
+          "total": {
+            "raw": "7.6B",
+            "exact": 7615616512
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Bespoke-Stratos-7B 是 Stratos 系列的轻量级开源推理模型，基于 7.6B 参数量 Qwen2.5-7B-Instruct 与同一套公开合成思维链数据集微调，遵循 Apache-2.0 许可。它专为消费级单卡与快速实验迭代设计，能够在保持结构化分步推演能力的同时大幅降低推理显存与部署门槛。与 32B 版本相比，它在高难度竞赛数学与长链条代码调试上存在明显容量上限，但非常适合作为研究蒸馏基线、端侧推理原型或低成本批量数据过滤器的起手模型。",
+        "en": "Bespoke-Stratos-7B is the compact Apache-2.0 sibling in Bespoke Labs' reasoning series, fine-tuned from 7.6B-parameter Qwen2.5-7B-Instruct on the same open synthetic chain-of-thought corpus as Stratos-32B. Sized for single consumer GPUs and rapid experimental loops, it preserves structured step-by-step deduction while sharply reducing inference memory and serving overhead. Although its smaller capacity limits reliability on deeply intricate math or multi-file coding compared with the 32B checkpoint, it works well as an accessible distillation baseline and lightweight local reasoning engine."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:4c77105550d99c8187cc3d9b034057771cbbae8917f920f55208210330c9f2ad",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:4c77105550d99c8187cc3d9b034057771cbbae8917f920f55208210330c9f2ad",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:bespoke-labs/stratos"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "reasoning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Bespoke-Stratos-7B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:bespoke-labs/bespoke-labs"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-01-22",
+        "dateStatus": "confirmed",
+        "source": "source:bespoke-labs/hf-stratos-7b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:bespoke-labs/hf-stratos-7b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "code"
+      ]
+    }
+  ]
+}

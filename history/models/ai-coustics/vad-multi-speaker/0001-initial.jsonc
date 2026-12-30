@@ -1,0 +1,145 @@
+{
+  "changeId": "chg:models/ai-coustics/vad-multi-speaker/0001-initial",
+  "subject": "model:ai-coustics/vad-multi-speaker",
+  "subjectPath": "models/ai-coustics/vad-multi-speaker/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-10-29"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:ai-coustics/vad-multi-speaker in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:ai-coustics/hf-vad-multi-speaker",
+    "source:ai-coustics/sdk-models",
+    "source:ai-coustics/pricing-doc"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": false,
+        "license": "ai-coustics-model-license",
+        "weightsUrl": "https://huggingface.co/ai-coustics/vad-multi-speaker"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "VAD Multi Speaker 2.1（SDK 模型标识 vad-ms-2.1-xxs-16khz）是 ai-coustics 体积最为轻巧的 0.66 MB 多说话人语音活动检测模型，原生适配 16 kHz 与 15 毫秒帧块。它面向需要捕捉房间内任意发言者起止边界的会议切分、静音跳过与语音识别触发场景，在不修改原始音频的前提下输出逐帧人声概率及平滑判决。相较于专注隔离单一主讲人的 VAD Voice Focus，它在群体对话与远程会议中能显著降低次要发言被漏检的风险。",
+        "en": "VAD Multi Speaker 2.1 (SDK identifier vad-ms-2.1-xxs-16khz) is ai-coustics' smallest dedicated voice activity detector at just 0.66 MB, processing 16 kHz mono PCM streams in 15 ms blocks. Designed to detect speech boundaries from any participant in an acoustic scene without modifying the waveform, it powers silence skipping, meeting segmentation, and ASR gating where every voice matters. Compared with VAD Voice Focus, it avoids suppressing secondary speakers, making it the right detector for group calls and multi-party transcription pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:4fafa69b4fa84c8eae891bb2ce5d41811cd41a400181f17f7a6f998e5171552a",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:4fafa69b4fa84c8eae891bb2ce5d41811cd41a400181f17f7a6f998e5171552a",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ai-coustics/vad"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "stream": true,
+        "audio-input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "VAD Multi Speaker 2.1"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ai-coustics/ai-coustics"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-29",
+        "dateStatus": "confirmed",
+        "source": "source:ai-coustics/hf-vad-multi-speaker",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ai-coustics/hf-vad-multi-speaker",
+        "source:ai-coustics/sdk-models",
+        "source:ai-coustics/pricing-doc"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-understanding",
+        "classification",
+        "realtime"
+      ]
+    }
+  ]
+}

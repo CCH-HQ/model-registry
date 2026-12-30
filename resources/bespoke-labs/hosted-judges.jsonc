@@ -1,0 +1,31 @@
+{
+  "name": "Bespoke Judges Hosted Evaluation API",
+  "owner": "org:bespoke-labs/bespoke-labs",
+  "category": "other",
+  "description": {
+    "zh-CN": "Bespoke Judges 将自然语言评判标准编译为可校准的托管评判端点，支持标注示例校准与一致性评估，按评判指令与输入文本的输入 Token 计费。",
+    "en": "Bespoke Judges compiles natural-language rubrics into calibrated hosted evaluation endpoints with labeled-example calibration and agreement measurement, billed per million input tokens across decisions and queued calibration inputs."
+  },
+  "meter": "input_tokens",
+  "applicableServices": [
+    "service:bespoke-labs/api/systemone"
+  ],
+  "sources": [
+    "source:bespoke-labs/judges-pricing"
+  ],
+  "notes": "Current hosted rate is $2/1M input tokens (instructions_tokens + decision inputs); held-out agreement evaluation examples, listing, and deletion are free. Docs also note preview/proposed launch rates ($0.20/1M inference + $5/calibration) not yet active.",
+  "quotes": {
+    "USD": {
+      "source": "source:bespoke-labs/judges-pricing",
+      "pricingStatus": "public",
+      "unit": "per_M_tokens",
+      "charges": {
+        "input": {
+          "price": "2.00",
+          "unit": "per_M_tokens",
+          "note": "Current hosted rate for decisions and queued calibration inputs (instructions + inputs)"
+        }
+      }
+    }
+  }
+}

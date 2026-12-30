@@ -1,0 +1,143 @@
+{
+  "changeId": "chg:models/inola/resolver-mini/0001-initial",
+  "subject": "model:inola/resolver-mini",
+  "subjectPath": "models/inola/resolver-mini/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-11-17"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:inola/resolver-mini in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:inola/docs-resolver",
+    "source:inola/pricing",
+    "source:inola/changelog"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Inola Resolver（接口标识 resolver-mini）在完整兼容 Decider 封闭式概率题型的基础上，增加了面向合同条款、发票日期与关键金额的 quote 开放式原文抽取能力。它不改写或臆造答案，而是严格按文档顺序原样返回命中的子串、Unicode 字符起止偏移与逐段置信度，并同步给出 unsure 与片段外概率估计。相比普通生成式信息抽取，可追溯字符坐标使其极易接入审计与法务复核界面，代价是单次处理聚焦单文档精确引用而不做跨文档综合写作。",
+        "en": "Inola Resolver (API identifier resolver-mini) builds on Inola Decider's closed-question capabilities by adding verbatim quote questions for names, dates, amounts, and contractual clauses. Rather than paraphrasing or inventing text, it copies every matching passage exactly in document order with Unicode character start/end offsets, per-span confidence, and independent unsure probabilities. Compared with generative extraction via general LLMs, exact character coordinates simplify downstream audit highlighting and legal review, though the model targets grounded single-document extraction rather than multi-document summarization."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:2284a7296313f305569545b24992d24b653e2073052bf6235922da409a3e8b7f",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:2284a7296313f305569545b24992d24b653e2073052bf6235922da409a3e8b7f",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:inola/resolver"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "structured-output": true,
+        "batch": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Inola Resolver (resolver-mini)"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:inola/inola"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-17",
+        "dateStatus": "confirmed",
+        "source": "source:inola/changelog",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:inola/docs-resolver",
+        "source:inola/pricing",
+        "source:inola/changelog"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "classification",
+        "search"
+      ]
+    }
+  ]
+}

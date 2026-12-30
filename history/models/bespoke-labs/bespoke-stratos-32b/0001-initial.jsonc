@@ -1,0 +1,147 @@
+{
+  "changeId": "chg:models/bespoke-labs/bespoke-stratos-32b/0001-initial",
+  "subject": "model:bespoke-labs/bespoke-stratos-32b",
+  "subjectPath": "models/bespoke-labs/bespoke-stratos-32b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-01-22"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:bespoke-labs/bespoke-stratos-32b in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:bespoke-labs/hf-stratos-32b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/bespokelabs/Bespoke-Stratos-32B",
+        "parameters": {
+          "total": {
+            "raw": "32.8B",
+            "exact": 32763876352
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Bespoke-Stratos-32B 是 Bespoke Labs 基于 32.8B 参数量 Qwen2.5-32B-Instruct 监督微调的开源推理语言模型，采用 Apache-2.0 协议并公开完整合成数据策展流程。它通过精选长思维链样本显著强化数学证明、竞赛编程与多步逻辑推导能力，成为社区复现蒸馏推理训练的早期代表模型。相比同系列的 7B 紧凑版，32B 版本在复杂多约束推理上稳定性更高，但推理延迟与显存占用相应增加，更适合离线评测、合成数据生产与高难问题求解。",
+        "en": "Bespoke-Stratos-32B is an Apache-2.0 open-weight reasoning model fine-tuned by Bespoke Labs from the 32.8B-parameter Qwen2.5-32B-Instruct architecture using openly released synthetic chain-of-thought trajectories. Built to demonstrate reproducible distillation for mathematics, competitive programming, and multi-step deduction, it pairs transparent data curation with strong analytical rigor. Compared with its 7B sibling, the 32B checkpoint handles deeply nested reasoning chains with higher consistency at the tradeoff of greater GPU memory and generation latency, fitting batch synthesis and demanding local reasoning workloads."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:6f1625438a0b92120a0c45e2dd61bff1ac76443d87a0d024418e72c9b7ae05f8",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:6f1625438a0b92120a0c45e2dd61bff1ac76443d87a0d024418e72c9b7ae05f8",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:bespoke-labs/stratos"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "reasoning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Bespoke-Stratos-32B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:bespoke-labs/bespoke-labs"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-01-22",
+        "dateStatus": "confirmed",
+        "source": "source:bespoke-labs/hf-stratos-32b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:bespoke-labs/hf-stratos-32b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "code"
+      ]
+    }
+  ]
+}

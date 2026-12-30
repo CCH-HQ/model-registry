@@ -1,0 +1,145 @@
+{
+  "changeId": "chg:models/kotoba-technologies/kotoba-whisper-v2.1/0001-initial",
+  "subject": "model:kotoba-technologies/kotoba-whisper-v2.1",
+  "subjectPath": "models/kotoba-technologies/kotoba-whisper-v2.1/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-09-17"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:kotoba-technologies/kotoba-whisper-v2.1 in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:kotoba-technologies/hf-whisper-v2-1"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/kotoba-tech/kotoba-whisper-v2.1",
+        "parameters": {
+          "total": {
+            "raw": "756M",
+            "exact": 756405760
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Kotoba-Whisper v2.1 是 Kotoba 在 v2.0 基础上推出的 756M 参数量 Apache-2.0 开源日语语音识别管线版本，在原始蒸馏权重之上引入了标点符号自动补全与更稳健的标点后处理链路。它面向需要直接产出可读日语书面稿件的字幕生成、采访整理与文档归档任务，无需额外拼接独立标点模型即可获得自然断句。相比后续补齐说话人区分支持的 v2.2，v2.1 结构更精简，适合单人演讲或播讲类清晰语音转写。",
+        "en": "Kotoba-Whisper v2.1 extends the 756M-parameter Apache-2.0 distilled Kotoba-Whisper v2.0 checkpoint with built-in Japanese punctuation restoration for cleaner, ready-to-read written transcripts. Geared toward subtitling, interview logging, and lecture archiving where unpunctuated ASR output creates heavy downstream editing overhead, it produces naturally segmented Japanese prose in a single self-hosted pipeline. Compared with v2.2's added speaker diarization support, v2.1 remains a streamlined choice for single-speaker recordings and fast CPU or GPU batch transcription."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:d529f178b9da00176ffd0e25cdf1ecd306e576a924209d4f143f2a748314c716",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:d529f178b9da00176ffd0e25cdf1ecd306e576a924209d4f143f2a748314c716",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:kotoba-technologies/kotoba-whisper"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "audio-input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Kotoba-Whisper v2.1"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:kotoba-technologies/kotoba-technologies"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-09-17",
+        "dateStatus": "confirmed",
+        "source": "source:kotoba-technologies/hf-whisper-v2-1",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:kotoba-technologies/hf-whisper-v2-1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "asr"
+      ]
+    }
+  ]
+}

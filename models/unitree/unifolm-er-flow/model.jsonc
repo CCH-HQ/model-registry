@@ -1,0 +1,81 @@
+{
+  "name": "UnifoLM-ER-Flow",
+  "family": "family:unitree/unifolm",
+  "publisher": "org:unitree/unitree",
+  "tasks": [
+    "reasoning",
+    "decision",
+    "image-understanding"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-09-11",
+    "dateStatus": "confirmed",
+    "source": "source:unitree/hf-unifolm-er-flow",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/unitreerobotics/UnifoLM-ER-Flow",
+    "parameters": {
+      "total": {
+        "raw": "4.4B",
+        "exact": 4447303168
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open-weights": true,
+    "vision": true,
+    "reasoning": true
+  },
+  "description": {
+    "zh-CN": "UnifoLM-ER-Flow 是与 UnifoLM-ER-1 同期以 Apache-2.0 协议开源的 4.4B 参数量具身推理与流匹配动作融合变体，同样基于 Qwen3-VL 多模态主干构建。它在保留高层空间推理与视觉理解能力的基础上引入流式运动表征分支，缩短了从高层语义规划到平滑连续操作轨迹之间的接口鸿沟。与纯高层推理版 UnifoLM-ER-1 相比，ER-Flow 更适合端到端连续控制微调与流匹配策略研究，且保持轻量级单卡部署优势。",
+    "en": "UnifoLM-ER-Flow is the 4.4B-parameter Apache-2.0 companion to UnifoLM-ER-1 built on Qwen3-VL, augmenting spatial embodied reasoning with continuous flow-matching action representations for smoother dexterous robotic control trajectories. Bridging high-level semantic scene planning and low-level motor trajectory synthesis inside one compact single-GPU checkpoint, it lets robotics researchers fine-tune end-to-end visuomotor policies without stitching separate planner and action stacks. Teams needing pure high-level visual reasoning without continuous motor-flow heads can deploy UnifoLM-ER-1 directly."
+  },
+  "sources": [
+    "source:unitree/hf-unifolm-er-flow",
+    "source:unitree/homepage"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:de3e6baa62fa66564dc435a51737bf49cb5181c2f47cdb54918fa2dc2faa8f98",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:de3e6baa62fa66564dc435a51737bf49cb5181c2f47cdb54918fa2dc2faa8f98",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

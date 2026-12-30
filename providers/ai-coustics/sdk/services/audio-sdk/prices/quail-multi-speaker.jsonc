@@ -1,0 +1,82 @@
+{
+  "offer": "quail-multi-speaker",
+  "service": "service:ai-coustics/sdk/audio-sdk",
+  "target": "model:ai-coustics/quail-multi-speaker",
+  "seller": "org:ai-coustics/ai-coustics",
+  "billingEntity": "org:ai-coustics/ai-coustics",
+  "callIds": [
+    "quail-ms-l-16khz"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_minute",
+  "coverage": "partial",
+  "quotes": {
+    "USD": {
+      "source": "source:ai-coustics/pricing-page",
+      "sources": [
+        "source:ai-coustics/pricing-page",
+        "source:ai-coustics/pricing-doc",
+        "source:ai-coustics/sdk-models"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_minute",
+      "charges": {
+        "audio_input": {
+          "price": "0.0020",
+          "unit": "per_minute",
+          "note": "Startup plan ($135/mo annual incl. 100,000 min) overage rate: $0.0020/min"
+        }
+      },
+      "rules": {
+        "business_overage": {
+          "kind": "service_tier",
+          "tier": "business",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_input"
+          ],
+          "charges": {
+            "audio_input": "0.0015"
+          },
+          "unit": "per_minute",
+          "source": "source:ai-coustics/pricing-page",
+          "note": "Business plan ($540/mo annual incl. 500,000 min) overage rate: $0.0015/min"
+        },
+        "scale_overage": {
+          "kind": "service_tier",
+          "tier": "scale",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_input"
+          ],
+          "charges": {
+            "audio_input": "0.0012"
+          },
+          "unit": "per_minute",
+          "source": "source:ai-coustics/pricing-page",
+          "note": "Scale plan ($1,000/mo annual incl. 1,000,000 min) overage rate: $0.0012/min"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "business_overage",
+            "scale_overage"
+          ],
+          "charges": [
+            "audio_input"
+          ],
+          "source": "source:ai-coustics/pricing-page"
+        }
+      ]
+    }
+  },
+  "notes": "Quail Multi Speaker SDK overage rates ($0.0020 Startup / $0.0015 Business / $0.0012 Scale per minute) above annual plan allowances. Applies identically across 8 kHz and 16 kHz L/S 10 ms frame builds; metered independently when paired with VAD or Tyto."
+}

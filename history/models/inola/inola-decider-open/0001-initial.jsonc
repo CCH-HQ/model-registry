@@ -1,0 +1,148 @@
+{
+  "changeId": "chg:models/inola/inola-decider-open/0001-initial",
+  "subject": "model:inola/inola-decider-open",
+  "subjectPath": "models/inola/inola-decider-open/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-11-12"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:inola/inola-decider-open in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:inola/hf-decider-open",
+    "source:inola/api-overview"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/inola-ai/Inola-Decider-Open",
+        "parameters": {
+          "total": {
+            "raw": "3.8B",
+            "exact": 3759694784
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Inola-Decider-Open 是 Inola 公开发布的首款开源序列分类决策模型，基于 3.8B 参数量的 Qwen3.5-4B 架构改造并采用 Apache-2.0 协议开放权重。它将 Inola 的概率式文档路由与结构化判断能力带入完全离线可控的自托管环境，适合有严格内网隔离或自定义微调需求的企业团队直接集成到标准 Transformers 推理栈中。与欧盟托管的 decider-mini 相比，开源权重省去了外部网络传输，但不再包含平台托管的批处理调度与持续版本迭代维护。",
+        "en": "Inola-Decider-Open is Inola's Apache-2.0 open-weight sequence classification model built on the 3.8B-parameter Qwen3.5-4B architecture for local probabilistic document triage and routing. Released ahead of the hosted API launch, it lets engineering teams run structured judgment pipelines inside air-gapped or private cloud environments using standard Hugging Face tooling. Compared with hosted decider-mini, self-hosting gives full infrastructure sovereignty and fine-tuning control while requiring operators to manage their own serving throughput, batching, and model updates."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:1dea194b78d7dbb0930aeab5c924fdd78ca3095779d934ab351e0afec3cf4cc3",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:1dea194b78d7dbb0930aeab5c924fdd78ca3095779d934ab351e0afec3cf4cc3",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:inola/decider"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "structured-output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Inola-Decider-Open"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:inola/inola"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-12",
+        "dateStatus": "confirmed",
+        "source": "source:inola/hf-decider-open",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:inola/hf-decider-open",
+        "source:inola/api-overview"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "classification"
+      ]
+    }
+  ]
+}

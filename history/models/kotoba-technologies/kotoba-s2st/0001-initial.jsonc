@@ -1,0 +1,140 @@
+{
+  "changeId": "chg:models/kotoba-technologies/kotoba-s2st/0001-initial",
+  "subject": "model:kotoba-technologies/kotoba-s2st",
+  "subjectPath": "models/kotoba-technologies/kotoba-s2st/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:kotoba-technologies/kotoba-s2st in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:kotoba-technologies/docs-s2st",
+    "source:kotoba-technologies/docs-intro"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Kotoba Speech-to-Speech Translation（s2st）是 Kotoba 打造的端到端实时同声语音翻译模型服务，通过单一 WebSocket 连接输入源语言音频并同步流式输出源语增量字幕与目标语合成语音。它支持英语、日语、韩语与中文四种语言互译，避免了传统“识别+文本翻译+语音合成”三级级联管线带来的累积延迟，适合跨语种实时会议同传、现场配音字幕与双语客服场景。当前处于私有预览阶段且无公开自服务价目表，需向官方团队申请接入。",
+        "en": "Kotoba Speech-to-Speech Translation (s2st) is an end-to-end simultaneous speech translation service that ingests live audio over a single WebSocket and emits both incremental source transcripts and synthesized target-language speech chunks. Supporting English, Japanese, Korean, and Chinese, it bypasses the compounding latency of cascaded ASR-MT-TTS stacks for live interpretation, real-time captioned dubbing, and cross-border voice workflows. Currently gated in private alpha without public self-serve pricing, it targets enterprise teams onboarding directly with Kotoba."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:5c9509fb5097be6c09ed30345853e983394692424dfc14445ee8cdabc965d934",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:5c9509fb5097be6c09ed30345853e983394692424dfc14445ee8cdabc965d934",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:kotoba-technologies/kotoba-realtime"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "stream": true,
+        "audio-input": true,
+        "audio-output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "audio",
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Kotoba Speech-to-Speech Translation"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:kotoba-technologies/kotoba-technologies"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:kotoba-technologies/docs-s2st",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:kotoba-technologies/docs-s2st",
+        "source:kotoba-technologies/docs-intro"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "preview"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "realtime",
+        "asr",
+        "tts"
+      ]
+    }
+  ]
+}

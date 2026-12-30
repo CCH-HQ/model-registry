@@ -1,0 +1,75 @@
+{
+  "name": "Bespoke-MiniCheck-7B",
+  "family": "family:bespoke-labs/minicheck",
+  "publisher": "org:bespoke-labs/bespoke-labs",
+  "tasks": [
+    "classification",
+    "decision"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-08-09",
+    "dateStatus": "confirmed",
+    "source": "source:bespoke-labs/hf-minicheck-7b",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/bespokelabs/Bespoke-MiniCheck-7B",
+    "parameters": {
+      "total": {
+        "raw": "7.7B",
+        "exact": 7737757696
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open-weights": true
+  },
+  "description": {
+    "zh-CN": "Bespoke-MiniCheck-7B 是基于 7.7B 参数量 InternLM2 架构微调的开源事实验证与幻觉检测模型，专为判断候选陈述是否被参考文档所支持而打造。它通过合成难例对比训练显著压缩验证模型的体积，使检索增强生成管线无需调用大型对话模型即可执行逐句事实验证。相比通用大模型自检，它在低延迟批量核查中表现高效，但职责聚焦于给定上下文内的忠实度判别，无法替代外部世界知识检索或开放域事实查证。",
+    "en": "Bespoke-MiniCheck-7B is a 7.7B-parameter open-weight fact-checking classifier built on the InternLM2 architecture to determine whether candidate claims are grounded in supplied reference documents. Trained with synthetic hard-negative verification pairs, it lets retrieval-augmented generation pipelines run sentence-level groundedness checks without invoking large conversational models. While much faster and lighter to self-host than general LLMs used as verifiers, it strictly evaluates entailment against the provided context rather than checking external world knowledge."
+  },
+  "sources": [
+    "source:bespoke-labs/hf-minicheck-7b"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:3402aa09d838ac0d126af85caf549e77ef4a4e1db1d8070f93c9aede2093a0c2",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:3402aa09d838ac0d126af85caf549e77ef4a4e1db1d8070f93c9aede2093a0c2",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

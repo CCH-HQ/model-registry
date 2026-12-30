@@ -1,0 +1,146 @@
+{
+  "changeId": "chg:models/ncsoft/llama-varco-8b-instruct/0001-initial",
+  "subject": "model:ncsoft/llama-varco-8b-instruct",
+  "subjectPath": "models/ncsoft/llama-varco-8b-instruct/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-09-12"
+  },
+  "recordedAt": "2026-12-30T16:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:ncsoft/llama-varco-8b-instruct in Round 19 (Wave 6 Decision/Speech/Science/Embodied).",
+  "sources": [
+    "source:ncsoft/hf-llama-varco-8b",
+    "source:ncsoft/homepage"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "llama3.1",
+        "weightsUrl": "https://huggingface.co/NCSOFT/Llama-VARCO-8B-Instruct",
+        "parameters": {
+          "total": {
+            "raw": "8.0B",
+            "exact": 8030261248
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Llama-VARCO-8B-Instruct 是 NC AI 基于 8.0B 参数量 Meta Llama-3.1-8B 持续预训练与指令对齐的韩英双语对话语言模型，遵循 Llama 3.1 社区许可。它在保留英文指令能力的基础上大幅补强了韩语文化常识、自然表达与长段写作质量，可直接运行于标准 vLLM 或 Ollama 推理栈。作为纯文本 8B 模型，它非常适合韩语本地问答、摘要与客服草拟，但不具备 VARCO-VISION 系列的图像与文档视觉解析能力。",
+        "en": "Llama-VARCO-8B-Instruct is an 8.0B-parameter Korean-English conversational model continually pre-trained and instruction-tuned by NC AI on Meta Llama-3.1-8B under the Llama 3.1 community license. Strengthening Korean cultural knowledge, idiomatic fluency, and long-form writing coherence while preserving English instruction following, it plugs directly into standard Llama serving engines like vLLM and Ollama. As a text-only 8B checkpoint, it fits self-hosted Korean chat, drafting, and summarization workflows while leaving multimodal visual tasks to VARCO-VISION."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0e9a422ea600499a2150427012299eb8be143238762dca3d6435d1cf9ff77cf3",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0e9a422ea600499a2150427012299eb8be143238762dca3d6435d1cf9ff77cf3",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ncsoft/varco-llm"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Llama-VARCO-8B-Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ncsoft/ncsoft"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-09-12",
+        "dateStatus": "confirmed",
+        "source": "source:ncsoft/hf-llama-varco-8b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ncsoft/hf-llama-varco-8b",
+        "source:ncsoft/homepage"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    }
+  ]
+}
