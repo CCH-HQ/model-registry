@@ -1,0 +1,76 @@
+{
+  "name": "Prompt Saturation Attack Detector",
+  "family": "family:guardrailsai/guardrails-validators",
+  "publisher": "org:guardrailsai/guardrailsai",
+  "tasks": [
+    "moderation",
+    "classification"
+  ],
+  "positioning": [
+    "open_weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "dateStatus": "pending",
+    "source": "source:guardrailsai/card-prompt-saturation",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "parameters": {
+      "total": {
+        "raw": "4.39M",
+        "exact": 4386178
+      }
+    },
+    "weightsUrl": "https://huggingface.co/GuardrailsAI/prompt-saturation-attack-detector"
+  },
+  "limits": {
+    "contextWindow": 512
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "Prompt Saturation Attack Detector 是 Guardrails AI 开源的超轻量级越狱与提示饱和攻击分类模型，基于 BERT-Tiny 骨干微调并采用 2 层、128 维隐藏状态、2 个注意力头与 30,522 词表的 BertForSequenceClassification 结构，精确参数量仅 4,386,178（约 439 万）。模型支持 512 词元英语输入，面向低延迟在线护栏过滤，在请求送达主模型前快速筛查异常提示攻击模式。",
+    "en": "Prompt Saturation Attack Detector is an open-weight ultra-compact English jailbreak and prompt-saturation security classifier released by Guardrails AI. Fine-tuned from a BERT-Tiny backbone into a 2-layer BertForSequenceClassification architecture with 128 hidden dimensions, 2 attention heads, a 30,522-token WordPiece vocabulary, a 512-token context window, and an exact safetensors parameter count of 4,386,178 (about 4.39M parameters), it enables low-overhead inline prompt screening and abuse filtering inside automated LLM guardrail pipelines prior to downstream generation inference."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:2713294cf3e83c46d7279939f64efa2bed0c3995bff10b1ce3c91bf392ef7414",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:2713294cf3e83c46d7279939f64efa2bed0c3995bff10b1ce3c91bf392ef7414",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "docsUrl": "https://huggingface.co/GuardrailsAI/prompt-saturation-attack-detector",
+  "sources": [
+    "source:guardrailsai/card-prompt-saturation"
+  ],
+  "notes": "No explicit SPDX license tag on Hugging Face model card."
+}

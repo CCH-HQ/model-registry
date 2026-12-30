@@ -1,0 +1,73 @@
+{
+  "name": "LLM2Vec-Mistral-7B-Instruct-v2-MNTP",
+  "family": "family:mcgill-nlp/llm2vec",
+  "publisher": "org:mcgill-nlp/mcgill-nlp",
+  "tasks": [
+    "embedding"
+  ],
+  "positioning": [
+    "open_weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-04-09",
+    "dateStatus": "confirmed",
+    "source": "source:mcgill-nlp/paper-llm2vec",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "dense",
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp"
+  },
+  "limits": {
+    "contextWindow": 32768
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "LLM2Vec-Mistral-7B-Instruct-v2-MNTP 是 McGill NLP 组基于 Mistral 7B Instruct v0.2 应用双向注意力改造与掩码下一词预测训练得到的长上下文稠密文本嵌入模型。其 MistralEncoderModel 结构包含 32 层、4,096 维隐藏层、32 个注意力头与 32,000 词表，支持 32,768 词元长文本编码并以 MIT 协议开放适配器权重，适用于长文档检索与词级、句级语义表征提取。",
+    "en": "LLM2Vec-Mistral-7B-Instruct-v2-MNTP is an open-weight long-context bidirectional text encoder adapter released by McGill NLP under the MIT license. Adapting Mistral-7B-Instruct-v0.2 by removing causal attention masks and training with masked next-token prediction, its 32-layer MistralEncoderModel configuration supports 4,096 hidden dimensions, 32 attention heads, a 32,000-token SentencePiece vocabulary, and a 32,768-token context window. The checkpoint generates dense contextual text embeddings for extended-document retrieval, semantic similarity evaluation, word-level probing, and downstream contrastive embedding training."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:e0f6e24df570c94098292668647a7f4fff4d85cc2af057ca3be633724edd0f14",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:e0f6e24df570c94098292668647a7f4fff4d85cc2af057ca3be633724edd0f14",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "docsUrl": "https://huggingface.co/McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp",
+  "sources": [
+    "source:mcgill-nlp/card-llm2vec-mistral",
+    "source:mcgill-nlp/paper-llm2vec",
+    "source:mcgill-nlp/github-llm2vec"
+  ],
+  "notes": "LoRA adapter checkpoint targeting Mistral-7B-Instruct-v0.2; HF safetensors.total is null so exact parameter count is omitted."
+}
