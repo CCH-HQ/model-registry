@@ -1,0 +1,154 @@
+{
+  "changeId": "model-malaysia-ai-malaysian-llm2vec-reranker-191m-16384-initial",
+  "subject": "model:malaysia-ai/malaysian-llm2vec-reranker-191m-16384",
+  "subjectPath": "models/malaysia-ai/malaysian-llm2vec-reranker-191m-16384/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Malaysian LLM2Vec Reranker 191M 16384 model record (Round 23).",
+  "sources": [
+    "source:malaysia-ai/hf-rerank-191m"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/malaysia-ai/malaysian-llm2vec-reranker-191M-16384",
+        "parameters": {
+          "total": {
+            "raw": "166.2M",
+            "exact": 166160640
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Malaysian LLM2Vec Reranker 191M 16384 是 Malaysia-AI 推出的轻量版一点六六亿参数双语重排模型，沿用双向 LLM2Vec 架构并在 Hugging Face 公开权重，配置文件标注四千零九十六令牌位置编码上限。其紧凑参数规模在低成本 GPU 或多核 CPU 环境下即可保持低延迟精排，适合高并发电商搜索、新闻推荐与区域政务问答系统二次排序。",
+        "en": "Malaysian LLM2Vec Reranker 191M 16384 is the compact 166.2-million-parameter companion in Malaysia-AI's bidirectional LLM2Vec reranking lineup published on Hugging Face. Configured with a 4,096-token max_position_embeddings limit in its model config despite the 16384 repository suffix, it refines top-k Malay and English retrieval candidates within a lightweight inference footprint suitable for multi-core CPUs or budget GPUs. Organizations deploy this compact reranker in high-concurrency e-commerce search, regional news portals, and bilingual customer-support retrieval pipelines across Malaysia and Southeast Asia."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:9280c4b723e65665b3833d0514edf8f54595b247d9fac496efe7ee9a16fa98e2",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:9280c4b723e65665b3833d0514edf8f54595b247d9fac496efe7ee9a16fa98e2",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:malaysia-ai/malaysian-retrieval"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 4096
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Malaysian LLM2Vec Reranker 191M 16384"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Repository config.json sets max_position_embeddings=4096 despite the 16384 repository suffix."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "fast",
+        "edge"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:malaysia-ai/malaysia-ai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-09-21",
+        "dateStatus": "confirmed",
+        "source": "source:malaysia-ai/hf-rerank-191m",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:malaysia-ai/hf-rerank-191m"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "rerank"
+      ]
+    }
+  ]
+}

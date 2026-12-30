@@ -1,0 +1,149 @@
+{
+  "changeId": "model-weaviate-weave-rank-initial",
+  "subject": "model:weaviate/weave-rank",
+  "subjectPath": "models/weaviate/weave-rank/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Weave-Rank model record (Round 23).",
+  "sources": [
+    "source:weaviate/hf-wr"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/weaviate/weave-rank",
+        "parameters": {
+          "total": {
+            "raw": "596M",
+            "exact": 596049920
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Weave-Rank 是向量数据库公司 Weaviate 基于 Qwen3（Qwen3ForCausalLM）架构发布的五点九六亿参数神经检索与重排模型，在 Hugging Face 公开发布权重。模型支持高达四万零九百六十令牌上下文窗口，面向长文档语义表征、混合检索重排与词项扩展场景优化，专为企业大规模知识库精准匹配与向量检索管线设计。",
+        "en": "Weave-Rank is a 596-million-parameter neural retrieval and ranking model built by Weaviate on the Qwen3 (`Qwen3ForCausalLM`) architecture and published as open weights on Hugging Face. Supporting a 40,960-token context window, it maps long documents and queries into compact lexical-semantic representations suited to hybrid vector and inverted-index search pipelines. Search engineers deploy Weave-Rank inside multi-stage enterprise retrieval systems to strengthen exact keyword recall alongside nuanced semantic relevance across large corporate corpora."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:eb3e4ed9e13f326c75fd2f34e1d4887c8905dcd1d7393bb7891d1164f0f1d2f0",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:eb3e4ed9e13f326c75fd2f34e1d4887c8905dcd1d7393bb7891d1164f0f1d2f0",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:weaviate/weave-rank"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 40960
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Weave-Rank"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "efficient"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:weaviate/weaviate"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-02",
+        "dateStatus": "confirmed",
+        "source": "source:weaviate/hf-wr",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:weaviate/hf-wr"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "rerank"
+      ]
+    }
+  ]
+}

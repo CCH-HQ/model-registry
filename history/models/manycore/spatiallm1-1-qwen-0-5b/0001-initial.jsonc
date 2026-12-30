@@ -1,0 +1,151 @@
+{
+  "changeId": "model-manycore-spatiallm1-1-qwen-0-5b-initial",
+  "subject": "model:manycore/spatiallm1-1-qwen-0-5b",
+  "subjectPath": "models/manycore/spatiallm1-1-qwen-0-5b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of SpatialLM1.1-Qwen-0.5B model record (Round 23).",
+  "sources": [
+    "source:manycore/hf-slm11-qwen"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "multimodal",
+        "openWeights": true,
+        "license": "CC-BY-NC-4.0",
+        "weightsUrl": "https://huggingface.co/manycore-research/SpatialLM1.1-Qwen-0.5B",
+        "parameters": {
+          "total": {
+            "raw": "603.5M",
+            "exact": 603511168
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "SpatialLM1.1-Qwen-0.5B 是群核科技研究院（Manycore Research）发布的六点零四亿参数三维室内场景理解语言模型，基于 Qwen2.5-0.5B 主干并搭配 Sonata 点云编码器，以 CC-BY-NC-4.0 非商业许可开放权重。模型直接输入单目视频重建或激光雷达扫描点云，即可输出墙体、门窗及定向三维家具边界框的结构化场景代码，适合具身导航研究、室内布局分析与 AR 空间建模原型。",
+        "en": "SpatialLM1.1-Qwen-0.5B is a 604-million-parameter 3D indoor scene understanding language model released by Manycore Research under the CC-BY-NC-4.0 non-commercial license. Pairing a Sonata point-cloud encoder with a Qwen2.5-0.5B decoder over a 32,768-token window, it translates raw RGB-D, LiDAR, or monocular-video point clouds directly into structured architectural layouts—walls, doors, windows, and oriented 3D furniture bounding boxes. Academic robotics labs, embodied navigation groups, and spatial computing researchers use it for lightweight structured 3D scene reconstruction."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:3326ebd70808149d996520dc8e1fe12f0578f90a65b4b9fb409e45448a58573b",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:3326ebd70808149d996520dc8e1fe12f0578f90a65b4b9fb409e45448a58573b",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:manycore/spatiallm"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "SpatialLM1.1-Qwen-0.5B"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "efficient"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:manycore/manycore"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-06-06",
+        "dateStatus": "confirmed",
+        "source": "source:manycore/hf-slm11-qwen",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:manycore/hf-slm11-qwen"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "3d-generation",
+        "image-understanding"
+      ]
+    }
+  ]
+}

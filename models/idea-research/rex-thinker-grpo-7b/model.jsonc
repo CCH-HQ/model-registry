@@ -1,0 +1,84 @@
+{
+  "name": "Rex-Thinker GRPO 7B",
+  "family": "family:idea-research/rex-vision",
+  "publisher": "org:idea-research/idea-research",
+  "tasks": [
+    "image-understanding",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "reasoning"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-05-23",
+    "dateStatus": "confirmed",
+    "source": "source:idea-research/hf-rex-thinker",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "multimodal",
+    "openWeights": true,
+    "license": "IDEA License 1.0",
+    "weightsUrl": "https://huggingface.co/IDEA-Research/Rex-Thinker-GRPO-7B",
+    "parameters": {
+      "total": {
+        "raw": "8.29B",
+        "exact": 8292166656
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 128000
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true
+  },
+  "description": {
+    "zh-CN": "Rex-Thinker GRPO 7B 是 IDEA Research 采用群组相对策略优化（GRPO）强化学习训练的八十二点九亿参数视觉推理与目标定位模型，基于 Qwen2.5-VL-7B 架构构建并以 IDEA License 1.0 协议开放权重。模型在输出边界框前先生成可解释的逐步视觉思考过程，并具备对图中不存在目标主动拒答的能力，适用于复杂指代理解、空间关系推理与高可信度视觉定位任务。",
+    "en": "Rex-Thinker GRPO 7B is an 8.29-billion-parameter chain-of-thought visual grounding model trained by IDEA Research on Qwen2.5-VL-7B using Group Relative Policy Optimization (GRPO) and released under IDEA License 1.0. Rather than directly predicting raw coordinates, it reasons step by step over candidate visual regions before outputting verified bounding boxes and explicitly abstains when a queried object is absent from the scene. Vision teams use it for interpretable referring-expression comprehension, spatial relationship reasoning, and hallucination-resistant multimodal object localization."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning"
+      ],
+      "factFingerprint": "sha256:229ea98ab0e3117803c20f3454a4bb25d43a2086544b2ef15f976f6bf4e3fe8b",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning"
+      ],
+      "factFingerprint": "sha256:229ea98ab0e3117803c20f3454a4bb25d43a2086544b2ef15f976f6bf4e3fe8b",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:idea-research/hf-rex-thinker"
+  ]
+}

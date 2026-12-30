@@ -1,0 +1,77 @@
+{
+  "name": "Weave-Rank Expansion P10",
+  "family": "family:weaviate/weave-rank",
+  "publisher": "org:weaviate/weaviate",
+  "tasks": [
+    "embedding",
+    "rerank"
+  ],
+  "positioning": [
+    "open-weights",
+    "efficient"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-02",
+    "dateStatus": "confirmed",
+    "source": "source:weaviate/hf-wr-p10",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/weaviate/weave-rank-expansion-p10",
+    "parameters": {
+      "total": {
+        "raw": "596M",
+        "exact": 596049920
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 40960
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "Weave-Rank Expansion P10 是 Weaviate 面向低存储开销稀疏索引推出的十词扩展预算版本，基于五点九六亿参数 Qwen3（Qwen3ForCausalLM）主干并在 Hugging Face 公开发布权重。模型在四万零九百六十令牌上下文容量下将文档词项扩展控制在紧凑的十词剪枝规模内，在保持语义扩展召回的同时缩减倒排索引体积与检索延迟，适合大规模高并发向量混合搜索引擎。",
+    "en": "Weave-Rank Expansion P10 is the compact 10-term expansion budget variant of Weaviate's 596-million-parameter Qwen3-based (`Qwen3ForCausalLM`) open-weight retrieval model on Hugging Face. By pruning learned lexical-semantic term expansion to a tight ten-token overhead per passage across a 40,960-token context window, it keeps inverted-index storage footprints and query execution latency low while preserving vocabulary-mismatch recovery. Production search teams choose Expansion P10 for large-scale multi-tenant knowledge bases and hybrid vector indexes where memory efficiency is critical."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:11c140c6a08da45078c271c435370129bf6d26cf422ff7a4bdc123e87e10d9a2",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:11c140c6a08da45078c271c435370129bf6d26cf422ff7a4bdc123e87e10d9a2",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:weaviate/hf-wr-p10"
+  ]
+}

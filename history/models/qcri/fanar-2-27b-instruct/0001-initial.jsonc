@@ -1,0 +1,179 @@
+{
+  "changeId": "model-qcri-fanar-2-27b-instruct-initial",
+  "subject": "model:qcri/fanar-2-27b-instruct",
+  "subjectPath": "models/qcri/fanar-2-27b-instruct/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Fanar 2 27B Instruct model record (Round 23).",
+  "sources": [
+    "source:qcri/hf-fanar2-27b",
+    "source:qcri/fanar-models",
+    "source:qcri/fanar-openapi"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/QCRI/Fanar-2-27B-Instruct",
+        "parameters": {
+          "total": {
+            "raw": "27.01B",
+            "exact": 27009346304
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Fanar 2 27B Instruct 是卡塔尔计算研究所（QCRI）推出的二百七十点一亿参数阿拉伯语旗舰指令语言模型，基于 Gemma-3 架构在阿拉伯语现代标准语、多地区方言与英语双语语料上深度训练。模型以 Apache-2.0 协议开放权重并同步托管于官方 Fanar 第一方兼容 OpenAI 接口（调用标识 Fanar-C-2-27B），API 端支持三万二千令牌上下文、可选思考模式与工具调用，适用于中东政务问答与双语研发。",
+        "en": "Fanar 2 27B Instruct is Qatar Computing Research Institute's 27.01-billion-parameter Arabic-centric flagship instruction model built on the Gemma-3 architecture and released under Apache-2.0. Alongside open weights on Hugging Face inheriting Gemma-3's 131,072-token backbone configuration, QCRI hosts it on the first-party OpenAI-compatible Fanar API under Fanar-C-2-27B with a documented 32,768-token context window, optional thinking mode, and tool calling for Modern Standard Arabic, regional dialects, analytical reasoning, enterprise question answering, and bilingual software code assistance."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "factFingerprint": "sha256:3e7552eada51127ca899e07177f14b9c3b0bf582713f927b3a76b580c248f45c",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "factFingerprint": "sha256:3e7552eada51127ca899e07177f14b9c3b0bf582713f927b3a76b580c248f45c",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:qcri/fanar"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "toolCalling": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text",
+          "tool-call"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Fanar 2 27B Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "First-party Fanar API (Fanar-C-2-27B, Sep 2025) documents 32,768-token context, optional thinking, and tool calling; the Mar 2026 Hugging Face open-weight checkpoint inherits Gemma-3 config max_position_embeddings=131072."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "flagship"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:qcri/qcri"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-03-16",
+        "dateStatus": "confirmed",
+        "source": "source:qcri/hf-fanar2-27b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:qcri/hf-fanar2-27b",
+        "source:qcri/fanar-models",
+        "source:qcri/fanar-openapi"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "code"
+      ]
+    }
+  ]
+}

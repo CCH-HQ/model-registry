@@ -1,0 +1,83 @@
+{
+  "changeId": "provider-qcri-fanar-api-initial",
+  "subject": "provider:qcri/fanar-api",
+  "subjectPath": "providers/qcri/fanar-api/provider.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Fanar API (QCRI) provider record (Round 23).",
+  "sources": [
+    "source:qcri/fanar-docs",
+    "source:qcri/fanar-openapi",
+    "source:qcri/fanar-models"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "卡塔尔计算研究所（QCRI）第一方托管推理接口，通过兼容 OpenAI 规范的端点提供 Fanar 2.0 与 Fanar 3.0 阿拉伯语语言、视觉、图像生成、安全审核与音频模型调用。",
+        "en": "Qatar Computing Research Institute's first-party hosted inference API providing OpenAI-compatible access to Fanar 2.0 and Fanar 3.0 Arabic language, vision, image, moderation, and speech models."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/homepage",
+      "newValue": "https://api.fanar.qa/docs"
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Fanar API (QCRI)"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:qcri/qcri"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:qcri/fanar-docs",
+        "source:qcri/fanar-openapi",
+        "source:qcri/fanar-models"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/watchSources",
+      "newValue": [
+        {
+          "url": "https://api.fanar.qa/openapi.json",
+          "kind": "models_api",
+          "format": "json",
+          "scope": [
+            "new_models",
+            "model_specs"
+          ],
+          "official": true,
+          "label": "Fanar OpenAPI"
+        },
+        {
+          "url": "https://fanar.qa/en/models",
+          "kind": "models_docs",
+          "format": "html",
+          "scope": [
+            "new_models"
+          ],
+          "official": true,
+          "label": "Fanar Models"
+        }
+      ]
+    }
+  ]
+}

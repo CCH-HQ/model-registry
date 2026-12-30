@@ -1,0 +1,151 @@
+{
+  "changeId": "model-patronus-ai-glider-initial",
+  "subject": "model:patronus-ai/glider",
+  "subjectPath": "models/patronus-ai/glider/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of GLIDER model record (Round 23).",
+  "sources": [
+    "source:patronus-ai/hf-glider"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "CC-BY-NC-4.0",
+        "weightsUrl": "https://huggingface.co/PatronusAI/glider",
+        "parameters": {
+          "total": {
+            "raw": "3.82B",
+            "exact": 3821079552
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GLIDER 是 Patronus AI 发布的三十八点二亿参数通用型细粒度大语言模型评判器，基于 Phi-3.5-mini 架构微调，能够依照用户自定义的任意评分标准、细则量表与多轮对话背景执行通用质量打分。模型不仅输出结构化数值评分，还会高亮关键证据片段并生成评审理由，以 CC-BY-NC-4.0 非商业许可发布于 Hugging Face，适用于非商业提示词回归测试、对齐奖励建模与轻量自动化评估研究。",
+        "en": "GLIDER is a 3.82-billion-parameter general-purpose rubric evaluator built by Patronus AI on the Phi-3.5-mini backbone and released under the CC-BY-NC-4.0 non-commercial license. Unlike single-criterion judges, GLIDER accepts arbitrary user-defined scoring rubrics, custom scales, and multi-turn conversations, returning highlighted text spans, explanatory critiques, and calibrated numeric ratings. Supporting long context windows up to 131,072 tokens in a compact footprint, it fits non-commercial prompt regression suites, preference data filtering, and academic evaluation pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:f628148528f780b0cbe181ada20729ccf1cdee0be2e84c065f3be451359370d9",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:f628148528f780b0cbe181ada20729ccf1cdee0be2e84c065f3be451359370d9",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:patronus-ai/glider"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 131072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "GLIDER"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "efficient"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:patronus-ai/patronus-ai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-12-15",
+        "dateStatus": "confirmed",
+        "source": "source:patronus-ai/hf-glider",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:patronus-ai/hf-glider"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification",
+        "reasoning",
+        "moderation"
+      ]
+    }
+  ]
+}

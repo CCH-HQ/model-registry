@@ -1,0 +1,149 @@
+{
+  "changeId": "model-turku-nlp-bert-base-finnish-cased-v1-initial",
+  "subject": "model:turku-nlp/bert-base-finnish-cased-v1",
+  "subjectPath": "models/turku-nlp/bert-base-finnish-cased-v1/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of FinBERT Base Cased v1 model record (Round 23).",
+  "sources": [
+    "source:turku-nlp/hf-finbert-base"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/TurkuNLP/bert-base-finnish-cased-v1",
+        "parameters": {
+          "total": {
+            "raw": "125.2M",
+            "exact": 125165755
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "FinBERT Base Cased v1 是 TurkuNLP 从零专门针对芬兰语黏着语形态特征预训练的一点二五亿参数经典大小写敏感 BERT 编码器，在 Hugging Face 公开发布权重。模型在超过三十亿词元的芬兰语新闻、网络讨论和维基百科文本上训练并配备专用芬兰语词表，长期作为芬兰语词性标注、依存句法分析、实体抽取与文本分类的核心基础模型。",
+        "en": "FinBERT Base Cased v1 is TurkuNLP's foundational 125-million-parameter cased Finnish BERT encoder pretrained from scratch on over three billion Finnish tokens and published as open weights on Hugging Face. Equipped with a custom Finnish WordPiece vocabulary tailored to rich agglutinative inflectional morphology over 512-token sequence windows, it supports fine-grained monolingual representation learning. Academic labs and Nordic software teams continue to rely on FinBERT Base for part-of-speech tagging, dependency parsing, named entity recognition, and Finnish text classification."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:7a8ab6396d1b011a0f41543ce088a84de6e5226280f60be6a14da288e90cbba4",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:7a8ab6396d1b011a0f41543ce088a84de6e5226280f60be6a14da288e90cbba4",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:turku-nlp/finbert"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 512
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "FinBERT Base Cased v1"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "efficient"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:turku-nlp/turku-nlp"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:turku-nlp/hf-finbert-base",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:turku-nlp/hf-finbert-base"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification",
+        "embedding"
+      ]
+    }
+  ]
+}

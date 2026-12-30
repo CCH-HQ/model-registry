@@ -1,0 +1,77 @@
+{
+  "name": "Malaysian LLM2Vec Reranker 349M 16384",
+  "family": "family:malaysia-ai/malaysian-retrieval",
+  "publisher": "org:malaysia-ai/malaysia-ai",
+  "tasks": [
+    "rerank"
+  ],
+  "positioning": [
+    "open-weights",
+    "efficient"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-09-21",
+    "dateStatus": "confirmed",
+    "source": "source:malaysia-ai/hf-rerank-349m",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "encoder",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/malaysia-ai/malaysian-llm2vec-reranker-349M-16384",
+    "parameters": {
+      "total": {
+        "raw": "315.9M",
+        "exact": 315923456
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 4096
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "Malaysian LLM2Vec Reranker 349M 16384 是 Malaysia-AI 基于双向注意力改造的 LLM2Vec 架构训练的三点一六亿参数语义重排模型，在 Hugging Face 公开权重，配置文件标注四千零九十六令牌位置编码上限。模型聚焦马来语、英语与东南亚双语混合文档的相关性精排，能够显著改善法规条文、金融公告及企业知识库检索增强生成管线的召回排序准确度。",
+    "en": "Malaysian LLM2Vec Reranker 349M 16384 is a 315.9-million-parameter cross-encoder reranker trained by Malaysia-AI (Mesolitica) using bidirectional LLM2Vec adaptation and published on Hugging Face. Configured with a 4,096-token max_position_embeddings limit in its model config despite the 16384 repository suffix, it scores query-document relevance accurately across Malay, English, and regional mixed-language enterprise passages. Search and information-retrieval teams integrate it as a second-stage reranking layer in Southeast Asian RAG systems, legal document search engines, and multilingual helpdesk portals."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:3ede4f42af3c12e4b680cff049f7f805f49337bd920c0a778ab9fcb822cb3f4e",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:3ede4f42af3c12e4b680cff049f7f805f49337bd920c0a778ab9fcb822cb3f4e",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:malaysia-ai/hf-rerank-349m"
+  ],
+  "notes": "Repository config.json sets max_position_embeddings=4096 despite the 16384 repository suffix."
+}

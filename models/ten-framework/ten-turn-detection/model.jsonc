@@ -1,0 +1,79 @@
+{
+  "name": "TEN Turn Detection",
+  "family": "family:ten-framework/ten-realtime",
+  "publisher": "org:ten-framework/ten-framework",
+  "tasks": [
+    "classification",
+    "realtime"
+  ],
+  "positioning": [
+    "open-weights",
+    "fast"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-04-28",
+    "dateStatus": "confirmed",
+    "source": "source:ten-framework/hf-turn",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/TEN-framework/TEN_Turn_Detection",
+    "parameters": {
+      "total": {
+        "raw": "7.62B",
+        "exact": 7615616512
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 32768
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "TEN Turn Detection 是 TEN Framework 面向全双工实时语音对话系统推出的七十六点二亿参数话轮状态检测模型，基于 Qwen2.5-7B 架构微调并以 Apache-2.0 协议开放权重。模型根据语音转写文本实时区分发言完整结束、语义未完停顿与用户等待意图，显著减少语音助手在自然停顿时的误打断现象，适合嵌入实时客服语音代理、伴聊机器人与低延迟全双工多模态交互管线。",
+    "en": "TEN Turn Detection is a 7.62-billion-parameter conversational turn-taking detection model built by TEN Framework on Qwen2.5-7B and released under Apache-2.0 for full-duplex voice agents. By inspecting live speech-recognition transcripts across a 32,768-token context window, it classifies whether a speaker has finished a thought, paused mid-sentence, or invited an interruption. Voice engineering teams embed TEN Turn Detection alongside ASR and TTS modules to reduce premature agent cut-ins and produce smoother natural-cadence real-time voice dialogue."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:aef2267527383c09736256edfe4e678a7ce6d2d0e33e8ca83a8c6561346ed7e3",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:aef2267527383c09736256edfe4e678a7ce6d2d0e33e8ca83a8c6561346ed7e3",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:ten-framework/hf-turn",
+    "source:ten-framework/github"
+  ]
+}

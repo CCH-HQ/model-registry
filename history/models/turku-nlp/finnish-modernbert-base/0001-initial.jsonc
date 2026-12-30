@@ -1,0 +1,150 @@
+{
+  "changeId": "model-turku-nlp-finnish-modernbert-base-initial",
+  "subject": "model:turku-nlp/finnish-modernbert-base",
+  "subjectPath": "models/turku-nlp/finnish-modernbert-base/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Finnish ModernBERT Base model record (Round 23).",
+  "sources": [
+    "source:turku-nlp/hf-mbert-base"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/TurkuNLP/finnish-modernbert-base",
+        "parameters": {
+          "total": {
+            "raw": "143.4M",
+            "exact": 143404800
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Finnish ModernBERT Base 是 TurkuNLP 面向芬兰语长文档理解发布的约一点五亿参数现代双向编码基础模型，采用交替局部全局注意力与旋转位置编码，原生支持一万六千令牌超长序列（支持更长扩展）。模型以 Apache-2.0 许可开放权重，在芬兰语、瑞典语、英语、代码与北萨米语语料上完成预训练，服务于命名实体识别、法规长文分类与稠密检索微调。",
+        "en": "Finnish ModernBERT Base is TurkuNLP's flagship 150-million-parameter Apache-2.0 Finnish bidirectional encoder built on the ModernBERT architecture with rotary embeddings and alternating local-global attention. Pretrained over extensive Finnish, Swedish, English, code, Latin, and Northern Sami corpora with native 16,000-token sequence capacity (extensible via RoPE), it handles complex Finnish agglutinative morphology across full-length documents without heavy truncation. Research institutions, public agencies, and Nordic enterprises fine-tune it for named entity recognition, legal classification, and semantic retrieval encoders."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:a312281fe8aa468cb4d361595ab8f81c950966cae430b3189493d04ad090a21f",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:a312281fe8aa468cb4d361595ab8f81c950966cae430b3189493d04ad090a21f",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:turku-nlp/finnish-modernbert"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 16000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Finnish ModernBERT Base"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "flagship"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:turku-nlp/turku-nlp"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-06-23",
+        "dateStatus": "confirmed",
+        "source": "source:turku-nlp/hf-mbert-base",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:turku-nlp/hf-mbert-base"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification",
+        "embedding"
+      ]
+    }
+  ]
+}

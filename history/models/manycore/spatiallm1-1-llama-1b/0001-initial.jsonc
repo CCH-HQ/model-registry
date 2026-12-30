@@ -1,0 +1,151 @@
+{
+  "changeId": "model-manycore-spatiallm1-1-llama-1b-initial",
+  "subject": "model:manycore/spatiallm1-1-llama-1b",
+  "subjectPath": "models/manycore/spatiallm1-1-llama-1b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of SpatialLM1.1-Llama-1B model record (Round 23).",
+  "sources": [
+    "source:manycore/hf-slm11-llama"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "multimodal",
+        "openWeights": true,
+        "license": "Llama 3.2 Community License",
+        "weightsUrl": "https://huggingface.co/manycore-research/SpatialLM1.1-Llama-1B",
+        "parameters": {
+          "total": {
+            "raw": "1.35B",
+            "exact": 1345883776
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "SpatialLM1.1-Llama-1B 是群核科技研究院推出的十三点九亿参数三维空间布局理解语言模型，将 Sonata 点云编码模块与 Llama-3.2 1B 解码主干深度融合，在 Hugging Face 按 Llama 3.2 社区许可发布权重。模型支持指定类别提示与密集室内杂乱环境的几何解析，输出可直接导入三维渲染引擎的墙面与物体位姿代码，服务于数字孪生和机器人仿真环境构建。",
+        "en": "SpatialLM1.1-Llama-1B is a 1.39-billion-parameter 3D spatial scene understanding model developed by Manycore Research, combining a Sonata point-cloud encoder with a Llama-3.2 1B backbone under the Llama 3.2 Community License. Accepting point clouds from depth sensors or video reconstruction alongside optional category prompts, it outputs structured architectural geometry and oriented 3D object layouts ready for simulation engines. Teams use SpatialLM1.1-Llama-1B for indoor digital twins, robotics navigation mapping, and automated CAD reconstruction."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:ff923c2c1eed2cb8cda82e03506dd1d970e9270053216c6747ea7797321cc911",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:ff923c2c1eed2cb8cda82e03506dd1d970e9270053216c6747ea7797321cc911",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:manycore/spatiallm"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 131072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "SpatialLM1.1-Llama-1B"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "flagship"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:manycore/manycore"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-06-08",
+        "dateStatus": "confirmed",
+        "source": "source:manycore/hf-slm11-llama",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:manycore/hf-slm11-llama"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "3d-generation",
+        "image-understanding"
+      ]
+    }
+  ]
+}

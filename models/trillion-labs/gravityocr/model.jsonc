@@ -1,0 +1,79 @@
+{
+  "name": "GravityOCR",
+  "family": "family:trillion-labs/gravity-ocr",
+  "publisher": "org:trillion-labs/trillion-labs",
+  "tasks": [
+    "ocr",
+    "image-understanding"
+  ],
+  "positioning": [
+    "open-weights",
+    "flagship"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-09-07",
+    "dateStatus": "confirmed",
+    "source": "source:trillion-labs/hf-grav-ocr",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "multimodal",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/trillionlabs/GravityOCR",
+    "parameters": {
+      "total": {
+        "raw": "1.11B",
+        "exact": 1107070976
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 131072
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "GravityOCR 是 Trillion Labs 基于 GLM-OCR（GlmOcrForConditionalGeneration）架构构建的十一点一亿参数多语种文档解析与光学字符识别模型，以 MIT 协议开放权重。模型通过同一套权重结合块扩散并行草稿与自回归路径自投机校验加速文档解码，支持十三万一千令牌文本上下文并将复杂多栏排版、表格与公式转为结构化 Markdown 输出，适用于票据数字化与 RAG 文档预处理。",
+    "en": "GravityOCR is a 1.11-billion-parameter multilingual document parsing and optical character recognition model built by Trillion Labs atop the GLM-OCR architecture (`GlmOcrForConditionalGeneration`) and released under the MIT license. Using a single set of weights to draft token blocks via block diffusion and verify them through its own autoregressive path across a 131,072-token text context window, it accelerates dense layout, table, and mathematical-formula conversion into clean Markdown. Enterprise teams deploy GravityOCR for automated invoice processing, archival digitization, and RAG document ingestion."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:cbbdabc20b5486622e181f9eb276ee71550349f29560bc38bf366ea6c80fcc5b",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:cbbdabc20b5486622e181f9eb276ee71550349f29560bc38bf366ea6c80fcc5b",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:trillion-labs/hf-grav-ocr"
+  ]
+}

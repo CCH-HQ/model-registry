@@ -1,0 +1,160 @@
+{
+  "changeId": "model-qihoo-360-tinyr1-32b-preview-initial",
+  "subject": "model:qihoo-360/tinyr1-32b-preview",
+  "subjectPath": "models/qihoo-360/tinyr1-32b-preview/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T10:15:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of TinyR1-32B-Preview model record (Round 23).",
+  "sources": [
+    "source:qihoo-360/hf-tinyr1"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/qihoo360/TinyR1-32B-Preview",
+        "parameters": {
+          "total": {
+            "raw": "32.76B",
+            "exact": 32763876352
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "TinyR1-32B-Preview 是奇虎 360 通过“分支-融合”多专长监督微调策略构建的三百二十七点六亿参数深度推理语言模型，基于 DeepSeek-R1-Distill-Qwen-32B 主干并以 Apache-2.0 许可开放权重。模型配置十三万一千令牌上下文窗口，先在数学、编程与科学推理方向独立微调专长分支再执行权重融合，支持显式长思维链推理，适合科研分析与算法编程辅助。",
+        "en": "TinyR1-32B-Preview is a 32.76-billion-parameter open-weight reasoning language model built by Qihoo 360 on DeepSeek-R1-Distill-Qwen-32B using a branch-and-merge multi-domain specialization recipe and released under the Apache-2.0 license. By fine-tuning dedicated mathematics, programming, and scientific reasoning specialist branches before merging them into one unified checkpoint over a 131,072-token context window, it delivers structured chain-of-thought problem solving. Open-source developers and academic researchers self-host TinyR1-32B-Preview for algorithmic coding, quantitative reasoning, and reproducible model-merging experiments."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning"
+          ],
+          "factFingerprint": "sha256:3028a6cbcb0b12ae209101cfd8a7f415374a962c6ecf50c8f20f4cff4c51b32b",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning"
+          ],
+          "factFingerprint": "sha256:3028a6cbcb0b12ae209101cfd8a7f415374a962c6ecf50c8f20f4cff4c51b32b",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:qihoo-360/light-r1"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 131072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "TinyR1-32B-Preview"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "reasoning"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:qihoo-360/qihoo-360"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-02-24",
+        "dateStatus": "confirmed",
+        "source": "source:qihoo-360/hf-tinyr1",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:qihoo-360/hf-tinyr1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "preview"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "reasoning",
+        "text-generation",
+        "code"
+      ]
+    }
+  ]
+}

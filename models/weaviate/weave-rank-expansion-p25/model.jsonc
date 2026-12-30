@@ -1,0 +1,77 @@
+{
+  "name": "Weave-Rank Expansion P25",
+  "family": "family:weaviate/weave-rank",
+  "publisher": "org:weaviate/weaviate",
+  "tasks": [
+    "embedding",
+    "rerank"
+  ],
+  "positioning": [
+    "open-weights",
+    "general"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-02",
+    "dateStatus": "confirmed",
+    "source": "source:weaviate/hf-wr-p25",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/weaviate/weave-rank-expansion-p25",
+    "parameters": {
+      "total": {
+        "raw": "596M",
+        "exact": 596049920
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 40960
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "Weave-Rank Expansion P25 是 Weaviate 推出的二十五词扩展预算神经检索模型，基于五点九六亿参数 Qwen3（Qwen3ForCausalLM）架构并在 Hugging Face 公开权重。相比 P10 版本提供更丰富的相关概念与同义词表征扩展，在专有名词稀疏、跨域查询改写和长篇技术文档检索场景中提升召回覆盖面，同时完整保留四万零九百六十令牌长上下文能力。",
+    "en": "Weave-Rank Expansion P25 is the higher-recall 25-term expansion variant of Weaviate's 596-million-parameter Qwen3-based (`Qwen3ForCausalLM`) open-weight neural retrieval model on Hugging Face. Allocating a richer twenty-five-token learned term-expansion budget per encoded passage across a 40,960-token context window, it captures broader conceptual synonyms and domain paraphrases to bridge complex query-document vocabulary gaps. Enterprise information-retrieval engineers deploy Expansion P25 in technical documentation search, legal discovery archives, and hybrid RAG systems prioritizing strong first-stage candidate recall."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:fcfd66d554040138c3c6c84f74d30a0a0d8fd7d612b83352c973b46ccbe41c75",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:fcfd66d554040138c3c6c84f74d30a0a0d8fd7d612b83352c973b46ccbe41c75",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:weaviate/hf-wr-p25"
+  ]
+}
