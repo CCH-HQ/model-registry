@@ -1,0 +1,130 @@
+{
+  "changeId": "meragpt-model-extractor-1-0001",
+  "subject": "model:meragpt/extractor-1",
+  "subjectPath": "models/meragpt/extractor-1/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T15:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Extractor 1 model (Delta-03 Specialty Wave 5).",
+  "sources": [
+    "source:meragpt/api-models",
+    "source:meragpt/llms-full"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Extractor 1"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:meragpt/meragpt"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:meragpt/meragpt-task"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "extraction",
+        "structured_output"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-09-02",
+        "dateStatus": "confirmed",
+        "source": "source:meragpt/api-models"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Extractor 1 是 meraGPT 专攻模式约束信息抽取的多模态专用模型，可从最长六十万字符的分窗长文档或最多六页文档扫描照片中严格按照 JSON Schema 提取日期、时间、数值、枚举及嵌套引用字段。除原生 /v1/extract 端点外，模型还兼容 OpenAI 结构化输出接口，直接适配发票解析、医疗表单录入、合同条款抽取等高严谨度企业文档自动化管线。",
+        "en": "Extractor 1 is meraGPT's schema-enforced extraction model built to pull strongly typed JSON fields from sprawling prose, scanned photos, and multi-page documents. Automatically windowing texts up to 600,000 characters in 32,768-token spans or accepting up to six document page images, it validates dates, durations, enums, and nested definitions while rejecting unsupported schema keywords explicitly. Accessible via /v1/extract or OpenAI structured-output clients, Extractor 1 streamlines invoice capture, clinical forms, and contract ingestion."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:meragpt/api-models",
+        "source:meragpt/llms-full"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768,
+        "maxOutputTokens": 4096
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:319752a94ed263f29d21efb086da9f17f902747b2fc4aaf1fe719eb0d45bcbb5",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:319752a94ed263f29d21efb086da9f17f902747b2fc4aaf1fe719eb0d45bcbb5",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

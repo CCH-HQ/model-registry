@@ -1,0 +1,84 @@
+{
+  "changeId": "meragpt-service-api-0001",
+  "subject": "service:meragpt/meragpt/api",
+  "subjectPath": "providers/meragpt/meragpt/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T15:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of meraGPT Task Model API service (Delta-03 Specialty Wave 5).",
+  "sources": [
+    "source:meragpt/llms-full",
+    "source:meragpt/api-models"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "meraGPT Task Model API"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:meragpt/meragpt"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:meragpt/meragpt"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:meragpt/meragpt"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "rest",
+        "openai_chat_completions"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://meragpt.com/v1",
+          "protocol": "rest",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Dedicated endpoints /v1/systemone, /v1/extract, /v1/restyle, /v1/fanout plus OpenAI Chat Completions compatibility for Extractor, Restyler, and Fanout."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:meragpt/llms-full",
+        "source:meragpt/api-models"
+      ]
+    }
+  ]
+}

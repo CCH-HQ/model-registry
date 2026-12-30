@@ -1,0 +1,140 @@
+{
+  "changeId": "sony-ai-model-mmaudiosep-0001",
+  "subject": "model:sony-ai/mmaudiosep",
+  "subjectPath": "models/sony-ai/mmaudiosep/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T15:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of MMAudioSep model (Delta-03 Specialty Wave 5).",
+  "sources": [
+    "source:sony-ai/pub-mmaudiosep",
+    "source:sony-ai/gh-mmaudiosep"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "MMAudioSep"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:sony-ai/sony-ai"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:sony-ai/sony-audio"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "audio_separation"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-23",
+        "dateStatus": "confirmed",
+        "source": "source:sony-ai/pub-mmaudiosep",
+        "earlierSignals": [
+          {
+            "date": "2025-10-06",
+            "source": "source:sony-ai/gh-mmaudiosep",
+            "note": "Official GitHub repository published 2025-10-06 ahead of Sony AI publication page."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio",
+          "video",
+          "text"
+        ],
+        "output": [
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "MMAudioSep 是 Sony AI 研发的多模态条件声源分离模型，巧妙复用视频转音频生成模型先验来实现基于视频画面或自然语言文本查询的精准声音提取。不同于受限于固定类别的传统分轨网络，该模型可根据自由文本描述或同步视频视觉线索从复杂混合音轨中分离指定发声体，适用于影视后期拟音编辑、复杂视听场景分析与开放词汇声源分离研究。",
+        "en": "MMAudioSep is Sony AI's multimodal sound-separation architecture that repurposes generative video-to-audio priors for open-vocabulary source isolation conditioned on either natural-language descriptions or synchronized video frames. Moving past fixed musical or environmental stem taxonomies, MMAudioSep isolates arbitrary target sound events from dense acoustic mixtures by aligning visual motion cues and textual queries directly with spectral energy. Published with official Sony AI code on GitHub, it advances audiovisual post-production and zero-shot separation research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:sony-ai/pub-mmaudiosep",
+        "source:sony-ai/gh-mmaudiosep"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "open-source",
+        "weightsUrl": "https://github.com/sony/mmaudiosep",
+        "modelCardUrl": "https://github.com/sony/mmaudiosep"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:3b37dbc4c61fe4dd20f0c6e9d3d70b55a6279ca901c63bb029e53496653a2e81",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:3b37dbc4c61fe4dd20f0c6e9d3d70b55a6279ca901c63bb029e53496653a2e81",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

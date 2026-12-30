@@ -1,0 +1,129 @@
+{
+  "changeId": "meragpt-model-decider-1-0001",
+  "subject": "model:meragpt/decider-1",
+  "subjectPath": "models/meragpt/decider-1/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T15:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Decider 1.1 model (Delta-03 Specialty Wave 5).",
+  "sources": [
+    "source:meragpt/api-models",
+    "source:meragpt/llms-full"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Decider 1.1"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:meragpt/meragpt"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:meragpt/meragpt-task"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "classification",
+        "tool_use"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-09-22",
+        "dateStatus": "confirmed",
+        "source": "source:meragpt/api-models"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Decider 1.1 是 meraGPT 面向自动化业务路由与状态判定打造的类型化校准决策模型，通过 /v1/systemone 接口单次调用即可基于文本与最多六张图像状态输出严格符合预设枚举或结构化约束的决策结果与校准置信度。模型支持三万两千词元上下文并采用纯输入计量方式，适合风控审核、工单分流、智能体分支决策及需要可解释概率分数的生产控制系统。",
+        "en": "Decider 1.1 is meraGPT's typed, calibrated decision model exposed on /v1/systemone for deterministic application routing, eligibility checks, and state classification in a single API call. Evaluating up to 32,768 input tokens of structured text alongside visual image context, it returns calibrated class probabilities and strictly constrained outputs without free-form generative hallucination drift. Engineering teams embed Decider 1.1 directly into customer-support triage, policy enforcement gates, fraud review queues, and agentic control loops where calibrated judgment beats verbose prose."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:meragpt/api-models",
+        "source:meragpt/llms-full"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:ae0c69a9da3a467fbb6b74c9212db6d9ec1d0d1d7cea435ed9133833e401efc4",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:ae0c69a9da3a467fbb6b74c9212db6d9ec1d0d1d7cea435ed9133833e401efc4",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

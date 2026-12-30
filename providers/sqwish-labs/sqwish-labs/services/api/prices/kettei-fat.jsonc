@@ -1,0 +1,54 @@
+{
+  "service": "service:sqwish-labs/sqwish-labs/api",
+  "target": "model:sqwish-labs/kettei-fat",
+  "seller": "org:sqwish-labs/sqwish-labs",
+  "billingEntity": "org:sqwish-labs/sqwish-labs",
+  "callIds": [
+    "kettei-fat"
+  ],
+  "offer": "kettei-fat",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "unknown",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "source": "source:sqwish-labs/pricing",
+      "charges": {
+        "input": {
+          "price": "0.05",
+          "unit": "per_M_tokens"
+        },
+        "output": {
+          "price": "0",
+          "unit": "per_M_tokens"
+        }
+      },
+      "rules": {
+        "fine-tuned-adapter": {
+          "kind": "service_tier",
+          "tier": "fine_tuned",
+          "effect": "absolute_replace",
+          "affects": [
+            "input"
+          ],
+          "charges": {
+            "input": "0.10"
+          },
+          "source": "source:sqwish-labs/pricing",
+          "note": "Verbatim on docs.sqwish.ai/guides/pricing.md: fine-tuned inference is 2x base rate ($0.10/1M input tokens)."
+        }
+      }
+    }
+  },
+  "notes": "Input-only billing ($0.05/1M input tokens, $0 output) verbatim on docs.sqwish.ai/guides/pricing.md. [allow-inverted-io]"
+}

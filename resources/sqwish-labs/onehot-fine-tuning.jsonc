@@ -1,0 +1,29 @@
+{
+  "name": "OneHot Fine-Tuning Job Base",
+  "owner": "provider:sqwish-labs/sqwish-labs",
+  "category": "other",
+  "description": {
+    "zh-CN": "Sqwish OneHot 平台监督微调任务基础启动计量项，用于启动专属分类模型微调作业，实际训练词元另按对应模型档位阶梯计费。",
+    "en": "Base job launch charge for OneHot supervised fine-tuning runs; additional training tokens are metered separately by target Kettei model tier."
+  },
+  "meter": "per_request",
+  "applicableServices": [
+    "service:sqwish-labs/sqwish-labs/api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "source": "source:sqwish-labs/pricing",
+      "notes": "Additional training token rates verbatim on docs.sqwish.ai/guides/pricing.md: $1.00/1M (Fat), $0.60/1M (Chub), $0.40/1M (Core).",
+      "charges": {
+        "usage": {
+          "price": "2.50",
+          "unit": "per_request"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:sqwish-labs/pricing"
+  ]
+}

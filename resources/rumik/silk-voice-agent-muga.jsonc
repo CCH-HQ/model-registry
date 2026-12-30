@@ -1,0 +1,39 @@
+{
+  "name": "Silk Voice Agent (Muga 1)",
+  "owner": "provider:rumik/rumik",
+  "category": "other",
+  "description": {
+    "zh-CN": "基于 Silk Muga 1 的托管实时语音智能体会话分钟计费资源，原生提供印度卢比与美元报价。",
+    "en": "Managed real-time conversational voice agent runtime backed by Silk Muga 1, billed per active call minute in INR and USD."
+  },
+  "meter": "per_minute",
+  "applicableServices": [
+    "service:rumik/rumik/api"
+  ],
+  "quotes": {
+    "INR": {
+      "pricingStatus": "public",
+      "source": "source:rumik/pricing-payg",
+      "charges": {
+        "duration": {
+          "price": "2.99",
+          "unit": "per_minute"
+        }
+      }
+    },
+    "USD": {
+      "pricingStatus": "public",
+      "source": "source:rumik/pricing-payg",
+      "charges": {
+        "duration": {
+          "price": "0.036",
+          "unit": "per_minute"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:rumik/pricing-payg",
+    "source:rumik/pricing-unlimited"
+  ]
+}
