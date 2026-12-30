@@ -1,0 +1,117 @@
+{
+  "name": "gemma-4-26b-a4b-it-4bit (MLX)",
+  "family": "family:mlx-community/mlx-conversions",
+  "publisher": "org:mlx-community/mlx-community",
+  "revision": "2026-04-02",
+  "release": {
+    "date": "2026-04-02",
+    "dateStatus": "confirmed",
+    "source": "source:mlx-community/hf-gemma-4-26b-a4b-it-4bit",
+    "sourceKind": "model_card"
+  },
+  "tasks": [
+    "text-generation",
+    "chat",
+    "reasoning",
+    "coding",
+    "multimodal-understanding"
+  ],
+  "positioning": [
+    "open-weight",
+    "community-derivative"
+  ],
+  "stage": "open_weights_only",
+  "derivedFrom": [
+    {
+      "baseModel": "model:google/gemma-4-26b-a4b-it",
+      "method": "MLX 4-bit quantization",
+      "author": "org:mlx-community/mlx-community",
+      "modelCard": "https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit",
+      "weightsUrl": "https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit",
+      "license": "Apache-2.0",
+      "quantization": "MLX 4-bit",
+      "note": "MLX Community MLX 4-bit derivative of Gemma 4 26B A4B Instruct published on Hugging Face."
+    }
+  ],
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit",
+    "modelCardUrl": "https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit",
+    "parameters": {
+      "total": {
+        "raw": "26B"
+      },
+      "activePerToken": {
+        "raw": "4B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 262144
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text",
+      "code",
+      "tool-call"
+    ]
+  },
+  "features": {
+    "open_weights": true
+  },
+  "description": {
+    "zh-CN": "gemma-4-26b-a4b-it-4bit (MLX) 是 MLX 社区 于 2026-04 发布的社区量化衍生模型，基于上游模型 Gemma 4 26B A4B Instruct 转换制作。该权重继承原模型的26B 总参数与 4B 激活参数混合专家架构与二十六万二千词元上下文窗口，支持文本、图像、视频输入及文本、代码、工具调用输出，遵循 Apache-2.0 许可分发。通过压缩体积与显存开销，它面向苹果自研芯片本地推理环境提供离线评估与私有化部署支持，不含托管计费并保留清晰血缘溯源与社区归属。",
+    "en": "gemma-4-26b-a4b-it-4bit (MLX) is an open-weights community quantized derivative published by MLX Community on Hugging Face in 2026-04, converted from upstream base model Gemma 4 26B A4B Instruct using MLX 4-bit. Retaining the upstream 26B-total, 4B-active Mixture-of-Experts architecture with 262,144-token context window, this checkpoint handles text, image, video inputs and produces text, code, tool-call outputs under the Apache-2.0 license. By reducing weight storage and memory footprint without altering upstream lineage attribution, the release targets Apple Silicon unified-memory macOS machines running mlx-lm, mlx-vlm, or mlx-audio for offline evaluation, development testing, and self-hosted deployment independent of first-party hosted API billing."
+  },
+  "docsUrl": "https://huggingface.co/mlx-community/gemma-4-26b-a4b-it-4bit",
+  "tags": [
+    "community-derivative",
+    "mlx",
+    "quantization",
+    "apple-silicon"
+  ],
+  "sources": [
+    "source:mlx-community/hf-gemma-4-26b-a4b-it-4bit",
+    "source:mlx-community/hf-org"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/family",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:cb56d6ce284455804111fc8887d0f4d758f035c559df1ac770648e7abac3d39f",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/family",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:cb56d6ce284455804111fc8887d0f4d758f035c559df1ac770648e7abac3d39f",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

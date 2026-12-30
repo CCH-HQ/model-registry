@@ -1,0 +1,118 @@
+{
+  "name": "gemma-4-26B-A4B-it-NVFP4 (Unsloth)",
+  "family": "family:unsloth/dynamic-quants",
+  "publisher": "org:unsloth/unsloth",
+  "revision": "2026-07-14",
+  "release": {
+    "date": "2026-07-14",
+    "dateStatus": "confirmed",
+    "source": "source:unsloth/hf-gemma-4-26b-a4b-it-nvfp4",
+    "sourceKind": "model_card"
+  },
+  "tasks": [
+    "text-generation",
+    "chat",
+    "reasoning",
+    "coding",
+    "multimodal-understanding"
+  ],
+  "positioning": [
+    "open-weight",
+    "community-derivative"
+  ],
+  "stage": "open_weights_only",
+  "derivedFrom": [
+    {
+      "baseModel": "model:google/gemma-4-26b-a4b-it",
+      "method": "NVFP4 quantization",
+      "author": "org:unsloth/unsloth",
+      "modelCard": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-NVFP4",
+      "weightsUrl": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-NVFP4",
+      "license": "Apache-2.0",
+      "quantization": "NVFP4",
+      "note": "Unsloth AI NVFP4 derivative of Gemma 4 26B A4B Instruct published on Hugging Face."
+    }
+  ],
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-NVFP4",
+    "modelCardUrl": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-NVFP4",
+    "parameters": {
+      "total": {
+        "raw": "26B"
+      },
+      "activePerToken": {
+        "raw": "4B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 262144
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text",
+      "code",
+      "tool-call"
+    ]
+  },
+  "features": {
+    "open_weights": true
+  },
+  "description": {
+    "zh-CN": "gemma-4-26B-A4B-it-NVFP4 (Unsloth) 是社区团队于 2026-07 发布的量化衍生模型，基于上游基础模型 Gemma 4 26B A4B Instruct 制作。该权重保留原模型的26B 总参数与 4B 激活参数混合专家架构与二十六万二千词元上下文窗口，支持文本、图像、视频输入与文本、代码、工具调用输出，沿用上游开放许可分发。通过压缩存储体积与显存开销，它适配本地开源推理框架开展离线评估与自托管部署，不含托管计费并保持清晰血缘溯源与社区归属。",
+    "en": "gemma-4-26B-A4B-it-NVFP4 (Unsloth) is an open-weights community quantized derivative published by Unsloth AI on Hugging Face in 2026-07, converted from upstream base model Gemma 4 26B A4B Instruct using NVFP4. Retaining the upstream 26B-total, 4B-active Mixture-of-Experts architecture with 262,144-token context window, this checkpoint handles text, image, video inputs and produces text, code, tool-call outputs under the Apache-2.0 license. By reducing weight storage and memory footprint without altering upstream lineage attribution, the release targets llama.cpp, Ollama, vLLM, and local workstation or single-node GPU inference engines for offline evaluation, development testing, and self-hosted deployment independent of first-party hosted API billing."
+  },
+  "docsUrl": "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-NVFP4",
+  "tags": [
+    "community-derivative",
+    "quantization",
+    "unsloth-dynamic",
+    "nvfp4"
+  ],
+  "sources": [
+    "source:unsloth/hf-gemma-4-26b-a4b-it-nvfp4",
+    "source:unsloth/hf-org",
+    "source:unsloth/dynamic-quants-docs"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/family",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:9874b44438178c99c12ed61adc4e8748998a787d447171f74984af76e65ee225",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/family",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:9874b44438178c99c12ed61adc4e8748998a787d447171f74984af76e65ee225",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

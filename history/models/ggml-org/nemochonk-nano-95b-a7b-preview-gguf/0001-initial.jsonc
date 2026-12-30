@@ -1,0 +1,207 @@
+{
+  "changeId": "ggml-org-model-nemochonk-nano-95b-a7b-preview-gguf-0001",
+  "subject": "model:ggml-org/nemochonk-nano-95b-a7b-preview-gguf",
+  "subjectPath": "models/ggml-org/nemochonk-nano-95b-a7b-preview-gguf/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T02:20:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of NemoChonk-Nano-95B-A7B-Preview-GGUF (ggml-org) community derivative for Round 13 Q-DerivativesWave2.",
+  "sources": [
+    "source:ggml-org/hf-nemochonk-nano-95b-a7b-preview-gguf",
+    "source:ggml-org/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "NemoChonk-Nano-95B-A7B-Preview-GGUF (ggml-org)"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ggml-org/gguf-quants"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ggml-org/ggml-org"
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-18"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-18",
+        "dateStatus": "confirmed",
+        "source": "source:ggml-org/hf-nemochonk-nano-95b-a7b-preview-gguf",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "code",
+        "reasoning",
+        "image-understanding"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weight",
+        "community-derivative"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/derivedFrom",
+      "newValue": [
+        {
+          "baseModel": "model:mistral/mistral-5-nano",
+          "method": "GGUF quantization",
+          "author": "org:ggml-org/ggml-org",
+          "modelCard": "https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+          "weightsUrl": "https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+          "license": "Mistral Ecosystem Open-Weight License",
+          "quantization": "GGUF (K-quant/Q8_0/BF16 + mmproj)",
+          "note": "ggml-org GGUF (K-quant/Q8_0/BF16 + mmproj) derivative of Mistral 5 Nano published on Hugging Face."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "Mistral Ecosystem Open-Weight License",
+        "weightsUrl": "https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+        "modelCardUrl": "https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+        "parameters": {
+          "total": {
+            "raw": "95.2B"
+          },
+          "activePerToken": {
+            "raw": "6.7B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 1000000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "NemoChonk-Nano-95B-A7B-Preview-GGUF (ggml-org) 是社区团队于 2026-12 发布的量化衍生模型，基于上游基础模型 Mistral 5 Nano 制作。该权重保留原模型的95.2B 总参数与 6.7B 激活参数混合专家架构与百万级词元上下文窗口，支持文本、图像输入与文本输出，沿用上游开放许可分发。通过压缩存储体积与显存开销，它适配本地处理器与显卡推理环境开展离线评估与自托管部署，不含托管计费并保持清晰血缘溯源与社区归属。",
+        "en": "NemoChonk-Nano-95B-A7B-Preview-GGUF (ggml-org) is an open-weights community quantized derivative published by ggml-org on Hugging Face in 2026-12, converted from upstream base model Mistral 5 Nano using GGUF (K-quant/Q8_0/BF16 + mmproj). Retaining the upstream 95.2B-total, 6.7B-active Mixture-of-Experts architecture with 1,000,000-token context window, this checkpoint handles text, image inputs and produces text outputs under the Mistral Ecosystem Open-Weight License license. By reducing weight storage and memory footprint without altering upstream lineage attribution, the release targets llama.cpp, Ollama, and GGUF-compatible local CPU, Apple Silicon, and GPU inference runtimes for offline evaluation, development testing, and self-hosted deployment independent of first-party hosted API billing."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "community-derivative",
+        "gguf",
+        "quantization",
+        "llama-cpp",
+        "mmproj"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ggml-org/hf-nemochonk-nano-95b-a7b-preview-gguf",
+        "source:ggml-org/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/family",
+            "/stage",
+            "/derivedFrom",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a592a895e572a0128f44bcba96d1ee4d4f6c25b5e4fe218f0bc6d5441aae9b02",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/family",
+            "/stage",
+            "/derivedFrom",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a592a895e572a0128f44bcba96d1ee4d4f6c25b5e4fe218f0bc6d5441aae9b02",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}
