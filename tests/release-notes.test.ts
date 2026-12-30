@@ -529,6 +529,99 @@ describe("collectGitChangelog & CLI integration on a real temporary Git reposito
       rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+  test("renders official-only snapshot summary cleanly when officialRegistry or manifest.officialCounts is provided, with ZERO checksums", () => {
+    const manifest = makeSampleManifest({
+      officialCounts: {
+        models: 987,
+        providers: 113,
+        services: 135,
+        tariffs: 1362,
+        bindings: 1653,
+        total: 13348,
+      },
+    });
+    const notesWithOfficial = buildReleaseNotes({
+      manifest,
+      registry: makeSampleRegistry(),
+      officialRegistry: {
+        scope: "official_only",
+        counts: {
+          models: 987,
+          providers: 113,
+          services: 135,
+          tariffs: 1362,
+          bindings: 1653,
+          total: 13348,
+        },
+        computed: {
+          externalRoutingAliases: {
+            "model:anthropic/claude-opus-5-6": ["anthropic/claude-opus-5.6"],
+            "model:openai/gpt-6.3-astra": ["openai/gpt-6.3-astra"],
+          },
+        },
+      },
+      diffMode: "same_commit",
+    });
+
+    expect(FORBIDDEN_CHECKSUM_RE.test(notesWithOfficial)).toBe(false);
+    expect(notesWithOfficial).toContain(
+      "| **Official-Only Snapshot (`registry.official.json`)** | 987 | 113 providers · 135 services · 1,362 tariffs · 13,348 records · 2 models w/ routing aliases (excludes resellers & undeployed open-weights) |",
+    );
+
+    // Without officialRegistry, falls back cleanly to manifest.officialCounts
+    const notesFromManifestOnly = buildReleaseNotes({
+      manifest,
+      registry: makeSampleRegistry(),
+      diffMode: "same_commit",
+    });
+    expect(FORBIDDEN_CHECKSUM_RE.test(notesFromManifestOnly)).toBe(false);
+    expect(notesFromManifestOnly).toContain(
+      "| **Official-Only Snapshot (`registry.official.json`)** | 987 | 113 providers · 135 services · 1,362 tariffs · 13,348 records (excludes resellers & undeployed open-weights) |",
+    );
+  });
+
+  test("CLI supports --official-registry flag cleanly without leaking hashes", () => {
+    const tmpDir = mkdtempSync(path.join(tmpdir(), "mr-release-notes-official-cli-"));
+    try {
+      const distDir = path.join(tmpDir, "dist");
+      mkdirSync(distDir, { recursive: true });
+      writeFileSync(path.join(distDir, "manifest.json"), JSON.stringify(makeSampleManifest()));
+      writeFileSync(path.join(distDir, "registry.json"), JSON.stringify(makeSampleRegistry()));
+      writeFileSync(
+        path.join(distDir, "registry.official.json"),
+        JSON.stringify({
+          scope: "official_only",
+          counts: { models: 987, providers: 113, services: 135, tariffs: 1362, total: 13348 },
+          computed: {
+            externalRoutingAliases: {
+              "model:openai/gpt-6.3-astra": ["openai/gpt-6.3-astra"],
+            },
+          },
+        }),
+      );
+
+      const res = runReleaseNotesCli(
+        [
+          "--root",
+          tmpDir,
+          "--manifest",
+          path.join(distDir, "manifest.json"),
+          "--registry",
+          path.join(distDir, "registry.json"),
+          "--official-registry",
+          path.join(distDir, "registry.official.json"),
+        ],
+        tmpDir,
+      );
+      expect(res.exitCode).toBe(0);
+      expect(res.stderr).toBe("");
+      expect(FORBIDDEN_CHECKSUM_RE.test(res.stdout)).toBe(false);
+      expect(res.stdout).toContain("Official-Only Snapshot (`registry.official.json`)");
+      expect(res.stdout).toContain("1 models w/ routing aliases");
+    } finally {
+      rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
 });
 
 describe("release-artifacts.yml release-notes integration invariants", () => {
@@ -552,12 +645,23 @@ describe("release-artifacts.yml release-notes integration invariants", () => {
     expect(workflowText).toContain(`"\${COMMIT_SHA}~1^{commit}"`);
     expect(workflowText).toContain("--prev-commit");
     expect(workflowText).toContain("--commit");
+    expect(workflowText).toContain("--official-registry dist/registry.official.json");
 
-    // Keeps all 4 JSON release assets uploaded unchanged
+    // Keeps all 5 JSON release assets uploaded (including dist/registry.official.json in upload + create + tar)
     expect(workflowText).toContain("dist/registry.json");
+    expect(workflowText).toContain("dist/registry.official.json");
     expect(workflowText).toContain("dist/manifest.json");
     expect(workflowText).toContain("dist/registry-bundle.tar.gz");
     expect(workflowText).toContain("dist/SHA256SUMS.txt");
+    expect(workflowText).toContain(
+      "-C dist registry.json registry.official.json manifest.json SHA256SUMS.txt by-kind schemas",
+    );
+    const uploadIdx = workflowText.indexOf('gh release upload "$RELEASE_TAG"');
+    const createIdx = workflowText.indexOf('gh release create "$RELEASE_TAG"');
+    expect(uploadIdx).toBeGreaterThan(-1);
+    expect(createIdx).toBeGreaterThan(uploadIdx);
+    expect(workflowText.slice(uploadIdx, createIdx)).toContain("dist/registry.official.json");
+    expect(workflowText.slice(createIdx)).toContain("dist/registry.official.json");
 
     // Does NOT inject TARBALL_SHA or inline checksum blocks into release notes
     expect(workflowText).not.toContain("TARBALL_SHA");

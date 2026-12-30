@@ -44,6 +44,15 @@ export interface ReleaseNotesManifestInput {
   commit?: string;
   asOf: string;
   counts: ReleaseNotesCounts;
+  officialCounts?: ReleaseNotesCounts;
+}
+
+export interface ReleaseNotesOfficialRegistryInput {
+  scope?: string;
+  counts?: ReleaseNotesCounts;
+  computed?: {
+    externalRoutingAliases?: Record<string, readonly string[]>;
+  };
 }
 
 export interface ReleaseNotesRegistryModel {
@@ -100,6 +109,7 @@ export interface ChangeLimits {
 export interface BuildReleaseNotesInput {
   manifest: ReleaseNotesManifestInput;
   registry?: ReleaseNotesRegistryInput;
+  officialRegistry?: ReleaseNotesOfficialRegistryInput;
   modelVendorCount?: number;
   commit?: string;
   prevCommit?: string;
@@ -938,10 +948,26 @@ export function buildReleaseNotes(input: BuildReleaseNotesInput): string {
     `| **Benchmarks** | ${formatCount(benchmarkCount)} | ${formatCount(resultCount)} results |`,
     `| **Pricing Tariffs** | ${formatCount(tariffCount)} | ${formatCount(bindingCount)} bindings · ${formatCount(serviceCount)} services · ${formatCount(resourceCount)} resources |`,
     `| **Total Catalog Records** | ${formatCount(totalCount)} | ${formatCount(coverageCount)} coverages · ${formatCount(eventCount)} events · ${formatCount(iconCount)} icons · ${formatCount(sourceCount)} sources |`,
-    "",
-    "### Latest Update Summary",
-    "",
   );
+
+  const officialCounts = input.officialRegistry?.counts ?? manifest.officialCounts;
+  if (officialCounts) {
+    const offModels = officialCounts.models ?? 0;
+    const offProviders = officialCounts.providers ?? 0;
+    const offServices = officialCounts.services ?? 0;
+    const offTariffs = officialCounts.tariffs ?? 0;
+    const offTotal = officialCounts.total ?? 0;
+    const aliasModelCount = Object.keys(
+      input.officialRegistry?.computed?.externalRoutingAliases ?? {},
+    ).length;
+    const aliasPart =
+      aliasModelCount > 0 ? ` · ${formatCount(aliasModelCount)} models w/ routing aliases` : "";
+    lines.push(
+      `| **Official-Only Snapshot (\`registry.official.json\`)** | ${formatCount(offModels)} | ${formatCount(offProviders)} providers · ${formatCount(offServices)} services · ${formatCount(offTariffs)} tariffs · ${formatCount(offTotal)} records${aliasPart} (excludes resellers & undeployed open-weights) |`,
+    );
+  }
+
+  lines.push("", "### Latest Update Summary", "");
 
   const commit = input.commit?.trim() || manifest.commit?.trim() || undefined;
   const prevCommit = input.prevCommit?.trim() || undefined;
@@ -1261,6 +1287,7 @@ export function collectGitChangelog(
 interface ParsedCliFlags {
   manifest: string;
   registry: string;
+  officialRegistry?: string;
   root: string;
   prevCommit?: string;
   commit?: string;
@@ -1276,15 +1303,16 @@ const USAGE_TEXT = [
   "Generate compact Markdown release notes for the rolling latest-json snapshot.",
   "",
   "Options:",
-  "  --manifest <path>     Path to manifest.json (default: dist/manifest.json)",
-  "  --registry <path>     Path to registry.json (default: dist/registry.json)",
-  "  --root <dir>          Git repository root directory (default: cwd)",
-  "  --prev-commit <sha>   Previous release commit SHA for incremental changelog",
-  "  --commit <sha>        Current release commit SHA (default: manifest.commit or HEAD)",
-  "  --repo <owner/name>   GitHub repository slug for compare links (optional)",
-  "  --out <path>          Write Markdown release notes to file (default: stdout)",
-  "  --max-lines <n>       Maximum lines per changelog section (default: 15)",
-  "  --help                Show this help message",
+  "  --manifest <path>           Path to manifest.json (default: dist/manifest.json)",
+  "  --registry <path>           Path to registry.json (default: dist/registry.json)",
+  "  --official-registry <path>  Path to registry.official.json (optional)",
+  "  --root <dir>                Git repository root directory (default: cwd)",
+  "  --prev-commit <sha>         Previous release commit SHA for incremental changelog",
+  "  --commit <sha>              Current release commit SHA (default: manifest.commit or HEAD)",
+  "  --repo <owner/name>         GitHub repository slug for compare links (optional)",
+  "  --out <path>                Write Markdown release notes to file (default: stdout)",
+  "  --max-lines <n>             Maximum lines per changelog section (default: 15)",
+  "  --help                      Show this help message",
 ].join("\n");
 
 function parseCliArgs(argv: readonly string[], cwd: string): ParsedCliFlags {
@@ -1298,6 +1326,7 @@ function parseCliArgs(argv: readonly string[], cwd: string): ParsedCliFlags {
   const valueFlags = new Set([
     "manifest",
     "registry",
+    "official-registry",
     "root",
     "prev-commit",
     "commit",
@@ -1313,6 +1342,9 @@ function parseCliArgs(argv: readonly string[], cwd: string): ParsedCliFlags {
         break;
       case "registry":
         parsed.registry = path.resolve(cwd, val);
+        break;
+      case "official-registry":
+        parsed.officialRegistry = path.resolve(cwd, val);
         break;
       case "root":
         parsed.root = path.resolve(cwd, val);
@@ -1388,6 +1420,11 @@ export function runReleaseNotesCli(
 
     const manifest = JSON.parse(readFileSync(flags.manifest, "utf8")) as ReleaseNotesManifestInput;
     const registry = JSON.parse(readFileSync(flags.registry, "utf8")) as ReleaseNotesRegistryInput;
+    const officialRegistry = flags.officialRegistry
+      ? (JSON.parse(
+          readFileSync(flags.officialRegistry, "utf8"),
+        ) as ReleaseNotesOfficialRegistryInput)
+      : undefined;
 
     const effectiveCommit = flags.commit ?? manifest.commit;
     const gitData = collectGitChangelog(flags.root, {
@@ -1398,6 +1435,7 @@ export function runReleaseNotesCli(
     const notes = buildReleaseNotes({
       manifest,
       registry,
+      officialRegistry,
       commit: gitData.commit ?? effectiveCommit,
       prevCommit: gitData.prevCommit ?? flags.prevCommit,
       repo: flags.repo,

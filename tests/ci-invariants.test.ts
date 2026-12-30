@@ -664,6 +664,8 @@ describe("GitHub Actions workflow static invariants", () => {
     expect(releaseYml).toContain("--group=0");
     expect(releaseYml).toContain("--numeric-owner");
     expect(releaseYml).toContain("gzip -n");
+    expect(releaseYml).toContain("registry.official.json");
+    expect(releaseYml).toContain("dist/registry.official.json");
   });
 
   test("pr-impact.yml and scheduled-temporal-check.yml capture exit codes explicitly and cover temporal lint", () => {

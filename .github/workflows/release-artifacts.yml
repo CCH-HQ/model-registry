@@ -84,7 +84,7 @@ jobs:
             --numeric-owner \
             --use-compress-program='gzip -n' \
             -cf dist/registry-bundle.tar.gz \
-            -C dist registry.json manifest.json SHA256SUMS.txt by-kind schemas
+            -C dist registry.json registry.official.json manifest.json SHA256SUMS.txt by-kind schemas
 
           {
             echo "commit_epoch=${COMMIT_EPOCH}"
@@ -170,6 +170,7 @@ jobs:
           RELEASE_NOTES_ARGS=(
             --manifest dist/manifest.json
             --registry dist/registry.json
+            --official-registry dist/registry.official.json
             --commit "$COMMIT_SHA"
             --repo "$REPO"
             --out "$NOTES_FILE"
@@ -192,6 +193,7 @@ jobs:
             fi
             gh release upload "$RELEASE_TAG" \
               dist/registry.json \
+              dist/registry.official.json \
               dist/manifest.json \
               dist/registry-bundle.tar.gz \
               dist/SHA256SUMS.txt \
@@ -207,6 +209,7 @@ jobs:
             fi
             gh release create "$RELEASE_TAG" \
               dist/registry.json \
+              dist/registry.official.json \
               dist/manifest.json \
               dist/registry-bundle.tar.gz \
               dist/SHA256SUMS.txt \
