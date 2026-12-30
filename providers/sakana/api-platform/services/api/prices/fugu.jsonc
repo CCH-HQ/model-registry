@@ -1,0 +1,72 @@
+{
+  "offer": "sakana-fugu-2027-01-05",
+  "service": "service:sakana/api-platform/api",
+  "target": "model:sakana/fugu",
+  "seller": "org:sakana/sakana",
+  "billingEntity": "org:sakana/sakana",
+  "callIds": [
+    "fugu"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "resourceRefs": [
+    "resource:sakana/api-built-in-tools"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:sakana/console-pricing",
+      "sources": [
+        "source:sakana/console-pricing",
+        "source:sakana/console-models"
+      ],
+      "term": {
+        "kind": "effective",
+        "effectiveFrom": "2027-01-05T01:00:00Z",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "5",
+        "cache_read": "0.25",
+        "output": "25"
+      },
+      "rules": {
+        "context_272k_tier": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "bands": {
+            "standard": {
+              "lt": 272000,
+              "charges": {
+                "input": "5",
+                "cache_read": "0.25",
+                "output": "25"
+              }
+            },
+            "long_context": {
+              "gte": 272000,
+              "charges": {
+                "input": "7",
+                "cache_read": "0.35",
+                "output": "35"
+              }
+            }
+          },
+          "source": "source:sakana/console-pricing",
+          "note": "Effective January 5, 2027 at 10:00 JST (01:00 UTC): below 272K context $5/$0.25/$25; 272K or above $7/$0.35/$35 per 1M tokens. Prior to that timestamp, fugu uses dynamic pass-through pricing."
+        }
+      },
+      "notes": "Scheduled fixed USD rate effective 2027-01-05 10:00 JST (2027-01-05T01:00:00Z): <272K $5.00/$0.25/$25.00; >=272K $7.00/$0.35/$35.00 per 1M tokens."
+    }
+  }
+}

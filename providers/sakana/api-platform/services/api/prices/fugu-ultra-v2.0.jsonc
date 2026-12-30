@@ -1,0 +1,72 @@
+{
+  "offer": "sakana-fugu-ultra-v2.0",
+  "service": "service:sakana/api-platform/api",
+  "target": "model:sakana/fugu-ultra-v2.0",
+  "seller": "org:sakana/sakana",
+  "billingEntity": "org:sakana/sakana",
+  "callIds": [
+    "fugu-ultra-v2.0",
+    "fugu-ultra"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "resourceRefs": [
+    "resource:sakana/api-built-in-tools"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:sakana/console-pricing",
+      "sources": [
+        "source:sakana/console-pricing",
+        "source:sakana/console-models"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "5",
+        "cache_read": "0.5",
+        "output": "30"
+      },
+      "rules": {
+        "context_272k_tier": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "bands": {
+            "standard": {
+              "lte": 272000,
+              "charges": {
+                "input": "5",
+                "cache_read": "0.5",
+                "output": "30"
+              }
+            },
+            "long_context": {
+              "gt": 272000,
+              "charges": {
+                "input": "10",
+                "cache_read": "1",
+                "output": "45"
+              }
+            }
+          },
+          "source": "source:sakana/console-pricing",
+          "note": "Standard <= 272K context ($5/$0.50/$30 per 1M); Context > 272K ($10/$1.00/$45 per 1M)."
+        }
+      },
+      "notes": "Published Sakana AI API rates: <=272K context $5.00/$0.50/$30.00 per 1M tokens; >272K context $10.00/$1.00/$45.00 per 1M tokens."
+    }
+  }
+}

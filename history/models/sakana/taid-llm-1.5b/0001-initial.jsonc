@@ -1,0 +1,161 @@
+{
+  "changeId": "chg:models/sakana/taid-llm-1.5b/0001-initial",
+  "subject": "model:sakana/taid-llm-1.5b",
+  "subjectPath": "models/sakana/taid-llm-1.5b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:sakana/taid-llm-1.5b in Round 10.",
+  "sources": [
+    "source:sakana/blog-taid",
+    "source:sakana/hf-taid-llm-1-5b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense-transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/SakanaAI/TAID-LLM-1.5B",
+        "modelCardUrl": "https://huggingface.co/SakanaAI/TAID-LLM-1.5B",
+        "parameters": {
+          "total": {
+            "raw": "1.54B",
+            "exact": 1543714304
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "TAID-LLM-1.5B 是 Sakana AI 于 2025 年 2 月伴随 ICLR 2025 论文发布的通用紧凑型开放权重语言模型，参数量约 15.4 亿，遵循 Apache 2.0 协议在 Hugging Face 公开。该模型采用 Qwen2.5 架构与 32768 词元上下文，基于时间自适应插值蒸馏（TAID）目标动态构建介于学生与教师分布之间的平滑过渡目标，避免模式坍缩并显著提升压缩模型保真度。其轻量级特性适用于端侧文本生成、私有微调与知识蒸馏基线复现。",
+        "en": "TAID-LLM-1.5B is a 1.54-billion-parameter general-purpose open-weight small language model published by Sakana AI in February 2025 under the Apache-2.0 license on Hugging Face alongside its ICLR 2025 TAID paper. Built on the Qwen2.5 dense transformer architecture with a 32,768-token context window, it employs Temporally Adaptive Interpolated Distillation to smoothly interpolate target probability distributions from student to teacher and prevent mode collapse during compression. It targets edge inference, downstream fine-tuning, and reproducible knowledge-distillation research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:0a742bd4a2ebb8bdc44b463591440dbe84736729d5305a8b814698a31fc67c3c",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:0a742bd4a2ebb8bdc44b463591440dbe84736729d5305a8b814698a31fc67c3c",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/SakanaAI/TAID-LLM-1.5B"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:sakana/tinyswallow"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "TAID-LLM-1.5B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:sakana/sakana"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-02-25",
+        "source": "source:sakana/blog-taid",
+        "sourceKind": "official_blog",
+        "earlierSignals": [
+          {
+            "date": "2025-01-23",
+            "source": "source:sakana/hf-taid-llm-1-5b",
+            "sourceKind": "model_card",
+            "note": "Hugging Face repository created ahead of English TAID paper blog post."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:sakana/blog-taid",
+        "source:sakana/hf-taid-llm-1-5b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    }
+  ]
+}

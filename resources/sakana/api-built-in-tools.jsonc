@@ -1,0 +1,54 @@
+{
+  "name": "Sakana AI API Built-In Tools (Web Search, Web Fetch & Code Interpreter)",
+  "owner": "org:sakana/sakana",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Sakana AI API 平台内置服务端工具集合，包含面向 Fugu 与 Namazu 的网页搜索（web_search）与网页抓取（web_fetch）按次计费能力，以及面向 Namazu 的持久化代码解释器（code_interpreter）按会话时长计费能力。",
+    "en": "Server-side built-in tools on the Sakana AI API Platform encompassing per-call web_search and web_fetch tools for Fugu and Namazu models plus hourly retained-session code_interpreter execution for Namazu."
+  },
+  "meter": "tool_call",
+  "invocationModes": [
+    "web_search",
+    "web_fetch",
+    "code_interpreter"
+  ],
+  "applicableModels": [
+    "model:sakana/sakana-namazu-v1.0",
+    "model:sakana/fugu-max-v2.0",
+    "model:sakana/fugu-ultra-v2.0",
+    "model:sakana/fugu"
+  ],
+  "applicableServices": [
+    "service:sakana/api-platform/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:sakana/console-pricing",
+      "sources": [
+        "source:sakana/console-pricing"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search_per_1k_calls": "7"
+      },
+      "rateTables": {
+        "builtin_tools_usd": {
+          "web_search_per_1k_calls": "7",
+          "web_fetch_per_1k_calls": "7",
+          "code_interpreter_per_hour": "0.12"
+        }
+      },
+      "notes": "web_search and web_fetch cost $0.007 per call ($7 per 1,000 calls); code_interpreter (Namazu) costs $0.12 per hour of retained session."
+    }
+  },
+  "sources": [
+    "source:sakana/console-pricing",
+    "source:sakana/console-models"
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "changeId": "chg:models/sakana/tinyswallow-1.5b/0001-initial",
+  "subject": "model:sakana/tinyswallow-1.5b",
+  "subjectPath": "models/sakana/tinyswallow-1.5b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:sakana/tinyswallow-1.5b in Round 10.",
+  "sources": [
+    "source:sakana/blog-taid-jp",
+    "source:sakana/hf-tinyswallow-base"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense-transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/SakanaAI/TinySwallow-1.5B",
+        "modelCardUrl": "https://huggingface.co/SakanaAI/TinySwallow-1.5B",
+        "parameters": {
+          "total": {
+            "raw": "1.54B",
+            "exact": 1543714304
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "TinySwallow-1.5B 是 Sakana AI 于 2025 年 1 月发布的 15.4 亿参数日语基础开放权重语言模型，遵循 Apache 2.0 协议在 Hugging Face 提供完整权重。该基础模型采用 Qwen2.5 稠密变换器结构与 32768 词元上下文长度，运用时间自适应插值蒸馏（TAID）技术有效缓解小模型直接向大模型对齐时的模式坍缩问题，保留了扎实的日语语言建模与基础推理能力。它适合作为垂直行业日语小模型微调、端侧领域适配与蒸馏研究的基础检查点。",
+        "en": "TinySwallow-1.5B is a 1.54-billion-parameter open-weight Japanese base language model released by Sakana AI in January 2025 under the Apache-2.0 license on Hugging Face. Utilizing the Qwen2.5 dense transformer architecture with a 32,768-token context window, it is trained via Temporally Adaptive Interpolated Distillation (TAID) to bridge teacher-student capacity gaps without mode collapse while preserving Japanese linguistic competence. It serves as an extensible foundation checkpoint for domain-specific Japanese fine-tuning, edge adaptation, and distillation research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:ed32f2a6ff7a4f9ba54fbeb9e26b280deabf31a5f6e40f8e69d261589fad3241",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:ed32f2a6ff7a4f9ba54fbeb9e26b280deabf31a5f6e40f8e69d261589fad3241",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/SakanaAI/TinySwallow-1.5B"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:sakana/tinyswallow"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "TinySwallow-1.5B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:sakana/sakana"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-01-30",
+        "source": "source:sakana/blog-taid-jp",
+        "sourceKind": "official_blog",
+        "earlierSignals": [
+          {
+            "date": "2024-12-26",
+            "source": "source:sakana/hf-tinyswallow-base",
+            "sourceKind": "model_card",
+            "note": "Hugging Face base model repository created ahead of public release blog."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:sakana/blog-taid-jp",
+        "source:sakana/hf-tinyswallow-base"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "offer": "pinecone-text-embedding-3-small",
+  "service": "service:pinecone/inference/api",
+  "target": "model:openai/text-embedding-3-small",
+  "seller": "org:pinecone/pinecone",
+  "billingEntity": "org:pinecone/pinecone",
+  "callIds": [
+    "text-embedding-3-small"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:pinecone/model-text-embedding-3-small",
+      "sources": [
+        "source:pinecone/model-text-embedding-3-small",
+        "source:pinecone/understand-cost"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.02"
+      },
+      "rateTables": {
+        "region_usd_per_M_tokens": {
+          "global": "0.02",
+          "us": "0.022"
+        }
+      },
+      "rules": {
+        "us_region": {
+          "kind": "region_adjustment",
+          "region": "us",
+          "effect": "absolute_replace",
+          "affects": [
+            "input"
+          ],
+          "charges": {
+            "input": "0.022"
+          },
+          "source": "source:pinecone/model-text-embedding-3-small",
+          "note": "US regional processing endpoint billed at $0.022 per 1M tokens vs $0.02 per 1M tokens in global endpoint."
+        }
+      },
+      "notes": "Published Pinecone Inference rate: $0.02 per 1M tokens (global) and $0.022 per 1M tokens (US region)."
+    }
+  }
+}

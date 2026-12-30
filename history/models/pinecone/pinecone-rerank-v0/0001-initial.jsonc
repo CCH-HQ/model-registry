@@ -1,0 +1,147 @@
+{
+  "changeId": "chg:models/pinecone/pinecone-rerank-v0/0001-initial",
+  "subject": "model:pinecone/pinecone-rerank-v0",
+  "subjectPath": "models/pinecone/pinecone-rerank-v0/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:pinecone/pinecone-rerank-v0 in Round 10.",
+  "sources": [
+    "source:pinecone/model-rerank-v0",
+    "source:pinecone/blog-cascading-retrieval",
+    "source:pinecone/models-overview"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "cross-encoder-reranker",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Pinecone Rerank v0 是 Pinecone 于 2024 年 12 月发布的第一方搜索重排序模型，面向检索增强生成管线的二阶段相关性精排。该模型针对每个查询与候选文档对输出零到一区间的相关性分值，每组查询文档对最大上下文窗口为 512 个词元，单次请求最多重排 100 篇文档，并支持通过参数控制超长文本尾部截断或报错返回。该模型通过 Pinecone Inference 独立接口及索引集成重排提供服务，官方已将其标记为弃用并建议新项目迁移至其他托管重排模型。",
+        "en": "Pinecone Rerank v0 is a first-party text reranking model introduced by Pinecone in December 2024 for second-stage relevance scoring in RAG pipelines. It assigns a normalized relevance score between 0 and 1 to each query-document pair, enforcing a 512-token maximum combined context per pair and up to 100 documents per rerank request with configurable end truncation or strict error behavior. Available via standalone and integrated Pinecone Inference rerank endpoints, the model has been marked deprecated by Pinecone with guidance to adopt alternative hosted reranking models for new workloads."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:29b0d357cdd608ceaf2f5ab1cbd02d581ff9468646a7b429600c46ac0bf5c780",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:29b0d357cdd608ceaf2f5ab1cbd02d581ff9468646a7b429600c46ac0bf5c780",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.pinecone.io/models/pinecone-rerank-v0.md"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:pinecone/pinecone-rerank"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "maxInputTokens": 512,
+        "maxDocumentsPerRequest": 100
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "score"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Pinecone Rerank v0"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:pinecone/pinecone"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-12-02",
+        "source": "source:pinecone/blog-cascading-retrieval",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:pinecone/model-rerank-v0",
+        "source:pinecone/blog-cascading-retrieval",
+        "source:pinecone/models-overview"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "reranking"
+      ]
+    }
+  ]
+}

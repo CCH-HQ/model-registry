@@ -1,0 +1,154 @@
+{
+  "changeId": "chg:models/stability/stable-diffusion-xl-1.0/0001-initial",
+  "subject": "model:stability/stable-diffusion-xl-1.0",
+  "subjectPath": "models/stability/stable-diffusion-xl-1.0/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:stability/stable-diffusion-xl-1.0 in Round 10.",
+  "sources": [
+    "source:stability/hf-sdxl-1-0",
+    "source:stability/release-notes"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "latent-diffusion-unet",
+        "openWeights": true,
+        "license": "openrail++",
+        "weightsUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+        "modelCardUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+        "parameters": {
+          "total": {
+            "raw": "2.57B",
+            "exact": 2567463684
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Stable Diffusion XL 1.0（SDXL Base 1.0）是 Stability AI 于 2023 年 7 月发布的开放权重潜在扩散文本生成图像基础模型，参数规模约 25.7 亿，采用 CreativeML Open RAIL++-M 许可协议在 Hugging Face 公开。该模型采用双文本编码器与扩大容量的潜在空间 UNet 架构，支持高分辨率图像合成，并可独立生成或配合专门的精修模型执行两阶段专家去噪管线。因其生态成熟与微调适配性强，广泛用于社区模型衍生、视觉原型设计与本地图像生成工作流。",
+        "en": "Stable Diffusion XL 1.0 (SDXL Base 1.0) is a 2.57-billion-parameter open-weight latent diffusion text-to-image model released by Stability AI in July 2023 under the CreativeML Open RAIL++-M license on Hugging Face. Combining dual pre-trained text encoders with an expanded latent UNet backbone, it generates high-resolution imagery directly or as the base stage of a two-stage ensemble paired with a dedicated refinement model. Supported across open diffusion frameworks and LoRA ecosystems, it serves self-hosted visual generation, domain fine-tuning, and creative prototyping workflows."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:71d368ffd24504bbcee80067ff9c05eec470b69a2d4b92de949a926828a59e84",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:71d368ffd24504bbcee80067ff9c05eec470b69a2d4b92de949a926828a59e84",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:stability/stable-diffusion"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "textToImage": true,
+        "fineTuning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "image"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Stable Diffusion XL 1.0"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:stability/stability"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-07-25",
+        "source": "source:stability/hf-sdxl-1-0",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:stability/hf-sdxl-1-0",
+        "source:stability/release-notes"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-generation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "changeId": "chg:models/kakao/kanana-2-30b-a3b-instruct-2601/0001-initial",
+  "subject": "model:kakao/kanana-2-30b-a3b-instruct-2601",
+  "subjectPath": "models/kakao/kanana-2-30b-a3b-instruct-2601/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:kakao/kanana-2-30b-a3b-instruct-2601 in Round 10.",
+  "sources": [
+    "source:kakao/blog-kanana-2-30b-a3b-1",
+    "source:kakao/blog-kanana-2-30b-a3b-2",
+    "source:kakao/hf-kanana-2-30b-a3b-instruct-2601"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe-transformer",
+        "openWeights": true,
+        "license": "kanana-license",
+        "weightsUrl": "https://huggingface.co/kakaocorp/kanana-2-30b-a3b-instruct-2601",
+        "modelCardUrl": "https://huggingface.co/kakaocorp/kanana-2-30b-a3b-instruct-2601",
+        "parameters": {
+          "total": {
+            "raw": "30.67B",
+            "exact": 30671601152
+          },
+          "activePerToken": {
+            "raw": "3B",
+            "exact": 3000000000,
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Kanana-2-30b-a3b-instruct-2601 是 Kakao 于 2026 年 1 月 15 日开源的混合专家韩英双语指令模型，总参数约 306.7 亿、单词元激活约 30 亿，采用 Kanana License 在 Hugging Face 发布。该模型采用多头潜在注意力（MLA）与稀疏混合专家架构，支持 32768 词元上下文窗口，经过针对工具调用、多轮对话与指令遵循的专项后训练。凭借低激活参数带来的高推理吞吐，模型适用于企业韩英智能体编排、代码辅助与高并发私有化对话服务。",
+        "en": "Kanana-2-30b-a3b-instruct-2601 is a 30.67-billion-parameter Mixture-of-Experts Korean-English instruct model activating 3 billion parameters per token, released by Kakao on January 15, 2026 under the Kanana License on Hugging Face. Featuring Multi-head Latent Attention and a sparse MoE architecture with a 32,768-token context window, it is post-trained for agentic tool use, multi-turn dialogue, and structured instruction following. Its low active parameter count delivers high serving throughput for enterprise bilingual assistants, coding copilots, and self-hosted agents."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:0a3134814598ffad87b8ec3c283804f3b9ffacecaddebf9ed84e81d1edd611ac",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:0a3134814598ffad87b8ec3c283804f3b9ffacecaddebf9ed84e81d1edd611ac",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/kakaocorp/kanana-2-30b-a3b-instruct-2601"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:kakao/kanana-2"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "toolUse": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Kanana-2-30b-a3b-instruct-2601"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:kakao/kakao"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-15",
+        "source": "source:kakao/blog-kanana-2-30b-a3b-1",
+        "sourceKind": "official_blog",
+        "earlierSignals": [
+          {
+            "date": "2026-01-14",
+            "source": "source:kakao/hf-kanana-2-30b-a3b-instruct-2601",
+            "sourceKind": "model_card"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:kakao/blog-kanana-2-30b-a3b-1",
+        "source:kakao/blog-kanana-2-30b-a3b-2",
+        "source:kakao/hf-kanana-2-30b-a3b-instruct-2601"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "code-generation"
+      ]
+    }
+  ]
+}

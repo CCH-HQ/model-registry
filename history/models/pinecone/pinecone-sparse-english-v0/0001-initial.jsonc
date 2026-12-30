@@ -1,0 +1,147 @@
+{
+  "changeId": "chg:models/pinecone/pinecone-sparse-english-v0/0001-initial",
+  "subject": "model:pinecone/pinecone-sparse-english-v0",
+  "subjectPath": "models/pinecone/pinecone-sparse-english-v0/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:pinecone/pinecone-sparse-english-v0 in Round 10.",
+  "sources": [
+    "source:pinecone/model-sparse-english-v0",
+    "source:pinecone/blog-cascading-retrieval",
+    "source:pinecone/models-overview"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "learned-sparse-encoder",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Pinecone Sparse English v0 是 Pinecone 于 2024 年 12 月推出的第一方学习型英文稀疏向量嵌入模型，面向级联检索、单索引混合搜索与检索增强生成工作流。该模型基于 DeepImpact 架构创新，结合上下文直接估计词元的词汇重要性权重而非仅依赖词频统计，默认支持每条输入 512 个词元且最高可扩展至 2048 个词元，单次推理请求最多批量处理 96 条文本。模型通过 Pinecone Inference 托管接口运行，适合与稠密向量编码器协同执行混合召回任务。",
+        "en": "Pinecone Sparse English v0 is a first-party learned sparse vector embedding model launched by Pinecone in December 2024 for hybrid search, cascading retrieval, and RAG workflows. Built on the DeepImpact architecture, it estimates contextual lexical token importance directly rather than relying purely on term frequency statistics. It processes English text inputs with a 512-token default limit extendable up to 2,048 tokens per input and up to 96 inputs per API request. Hosted natively on Pinecone Inference, it pairs cleanly with dense encoders in single-index hybrid retrieval pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:e04e33f8866c6ac38ef14cdb9f23d34522c4c381e8566bb7f440ebde89cbf6e7",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:e04e33f8866c6ac38ef14cdb9f23d34522c4c381e8566bb7f440ebde89cbf6e7",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.pinecone.io/models/pinecone-sparse-english-v0.md"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:pinecone/pinecone-sparse"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "maxInputTokens": 2048,
+        "maxDocumentsPerRequest": 96
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Pinecone Sparse English v0"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:pinecone/pinecone"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-12-02",
+        "source": "source:pinecone/blog-cascading-retrieval",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:pinecone/model-sparse-english-v0",
+        "source:pinecone/blog-cascading-retrieval",
+        "source:pinecone/models-overview"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    }
+  ]
+}

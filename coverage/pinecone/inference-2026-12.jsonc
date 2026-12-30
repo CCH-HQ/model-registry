@@ -1,0 +1,126 @@
+{
+  "lab": "org:pinecone/pinecone",
+  "group": "vertical",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": false,
+    "includeOpenWeightsOnly": false,
+    "includePreview": true,
+    "regions": [
+      "global",
+      "us"
+    ],
+    "notes": "Covers both first-party Pinecone models (pinecone-sparse-english-v0, deprecated pinecone-rerank-v0) plus all 5 hosted third-party models on docs.pinecone.io/models/overview.md that have canonical upstream model records in the registry baseline. Two additional hosted third-party models (llama-text-embed-v2 from NVIDIA at $0.16/1M tokens and multilingual-e5-large from Microsoft at $0.08/1M tokens) await canonical upstream model records in their respective lab namespaces."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://docs.pinecone.io/models/overview.md",
+      "kind": "models_docs",
+      "label": "Pinecone Hosted Models Overview",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.pinecone.io/guides/cost/understand-cost.md",
+      "kind": "pricing_page",
+      "label": "Pinecone Understanding Cost",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "pinecone-sparse-english-v0",
+      "callId": "pinecone-sparse-english-v0",
+      "modelRef": "model:pinecone/pinecone-sparse-english-v0",
+      "status": "covered"
+    },
+    {
+      "officialName": "pinecone-rerank-v0",
+      "callId": "pinecone-rerank-v0",
+      "modelRef": "model:pinecone/pinecone-rerank-v0",
+      "status": "covered",
+      "ownerNote": "Deprecated on Pinecone Inference; still serves requests at $2.00/1k requests."
+    },
+    {
+      "officialName": "bge-reranker-v2-m3",
+      "callId": "bge-reranker-v2-m3",
+      "modelRef": "model:baai/bge-reranker-v2-m3",
+      "status": "covered"
+    },
+    {
+      "officialName": "cohere-rerank-4-fast",
+      "callId": "cohere-rerank-4-fast",
+      "modelRef": "model:cohere/rerank-v4-0-fast",
+      "status": "covered"
+    },
+    {
+      "officialName": "text-embedding-3-large",
+      "callId": "text-embedding-3-large",
+      "modelRef": "model:openai/text-embedding-3-large",
+      "status": "covered"
+    },
+    {
+      "officialName": "text-embedding-3-small",
+      "callId": "text-embedding-3-small",
+      "modelRef": "model:openai/text-embedding-3-small",
+      "status": "covered"
+    },
+    {
+      "officialName": "gemini-embedding-2",
+      "callId": "gemini-embedding-2",
+      "modelRef": "model:google/gemini-embedding-2",
+      "status": "covered"
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "pinecone-sparse-english-v0 ($0.08 per 1M tokens)",
+      "serviceRef": "service:pinecone/inference/api",
+      "tariffOffer": "pinecone-sparse-english-v0",
+      "status": "covered"
+    },
+    {
+      "unit": "pinecone-rerank-v0 ($2.00 per 1k requests)",
+      "serviceRef": "service:pinecone/inference/api",
+      "tariffOffer": "pinecone-rerank-v0",
+      "status": "covered"
+    },
+    {
+      "unit": "bge-reranker-v2-m3 ($2.00 per 1k requests)",
+      "serviceRef": "service:pinecone/inference/api",
+      "tariffOffer": "pinecone-bge-reranker-v2-m3",
+      "status": "covered"
+    },
+    {
+      "unit": "cohere-rerank-4-fast ($2.00 per 1k rerank units)",
+      "serviceRef": "service:pinecone/inference/api",
+      "tariffOffer": "pinecone-cohere-rerank-4-fast",
+      "status": "covered"
+    },
+    {
+      "unit": "text-embedding-3-large ($0.13 global / $0.143 US per 1M tokens)",
+      "serviceRef": "service:pinecone/inference/api",
+      "tariffOffer": "pinecone-text-embedding-3-large",
+      "status": "covered"
+    },
+    {
+      "unit": "text-embedding-3-small ($0.02 global / $0.022 US per 1M tokens)",
+      "serviceRef": "service:pinecone/inference/api",
+      "tariffOffer": "pinecone-text-embedding-3-small",
+      "status": "covered"
+    },
+    {
+      "unit": "gemini-embedding-2 ($0.20 per 1M tokens)",
+      "serviceRef": "service:pinecone/inference/api",
+      "tariffOffer": "pinecone-gemini-embedding-2",
+      "status": "covered"
+    }
+  ],
+  "pendingItems": [
+    {
+      "kind": "model",
+      "subject": "Hosted third-party embeddings llama-text-embed-v2 (NVIDIA, $0.16/1M) and multilingual-e5-large (Microsoft, $0.08/1M)",
+      "reason": "Canonical upstream model records do not yet exist in models/nvidia/ or models/microsoft/ (outside Round 10 namespace lock); bindings and tariffs can be attached once upstream models land.",
+      "source": "source:pinecone/models-overview"
+    }
+  ]
+}

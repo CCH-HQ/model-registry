@@ -1,0 +1,161 @@
+{
+  "changeId": "chg:models/sakana/tinyswallow-1.5b-instruct/0001-initial",
+  "subject": "model:sakana/tinyswallow-1.5b-instruct",
+  "subjectPath": "models/sakana/tinyswallow-1.5b-instruct/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:sakana/tinyswallow-1.5b-instruct in Round 10.",
+  "sources": [
+    "source:sakana/blog-taid-jp",
+    "source:sakana/hf-tinyswallow-instruct"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense-transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct",
+        "modelCardUrl": "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct",
+        "parameters": {
+          "total": {
+            "raw": "1.54B",
+            "exact": 1543714304
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "TinySwallow-1.5B-Instruct 是 Sakana AI 于 2025 年 1 月发布的紧凑型日语指令微调开放权重语言模型，参数量约 15.4 亿，采用 Apache 2.0 协议在 Hugging Face 公开。该模型基于 Qwen2.5 架构与 32768 词元上下文窗口，通过 Sakana AI 自研的时间自适应插值蒸馏（TAID）算法从大型日语教师模型压缩而来，并经由指令与对话微调强化日英双语交互能力。其轻量体量可在手机、浏览器 WebGPU 及消费级笔记本上完全离线运行。",
+        "en": "TinySwallow-1.5B-Instruct is a 1.54-billion-parameter open-weight Japanese instruction-tuned small language model released by Sakana AI in January 2025 under the Apache-2.0 license on Hugging Face. Built on the Qwen2.5 architecture with a 32,768-token context window, it is distilled from a larger Japanese teacher model via Sakana AI's Temporally Adaptive Interpolated Distillation (TAID) method and post-trained for bilingual Japanese-English chat. Its compact memory footprint runs fully offline on smartphones, browsers via WebGPU, and consumer laptops."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:9ecafc6236b14ee9937940749ce10355264215976f2709957970b7ebcfcf5cfa",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:9ecafc6236b14ee9937940749ce10355264215976f2709957970b7ebcfcf5cfa",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/SakanaAI/TinySwallow-1.5B-Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:sakana/tinyswallow"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "TinySwallow-1.5B-Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:sakana/sakana"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-01-30",
+        "source": "source:sakana/blog-taid-jp",
+        "sourceKind": "official_blog",
+        "earlierSignals": [
+          {
+            "date": "2025-01-07",
+            "source": "source:sakana/hf-tinyswallow-instruct",
+            "sourceKind": "model_card",
+            "note": "Hugging Face model repository created ahead of blog announcement."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:sakana/blog-taid-jp",
+        "source:sakana/hf-tinyswallow-instruct"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    }
+  ]
+}

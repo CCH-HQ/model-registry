@@ -1,0 +1,153 @@
+{
+  "changeId": "chg:models/kakao/kanana-2-1.3b-embedding/0001-initial",
+  "subject": "model:kakao/kanana-2-1.3b-embedding",
+  "subjectPath": "models/kakao/kanana-2-1.3b-embedding/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:kakao/kanana-2-1.3b-embedding in Round 10.",
+  "sources": [
+    "source:kakao/hf-kanana-2-1-3b-embedding",
+    "source:kakao/blog-kanana-2-slm"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "decoder-based-embedder",
+        "openWeights": true,
+        "license": "kanana-open-license",
+        "weightsUrl": "https://huggingface.co/kakaocorp/kanana-2-1.3b-embedding",
+        "modelCardUrl": "https://huggingface.co/kakaocorp/kanana-2-1.3b-embedding",
+        "parameters": {
+          "total": {
+            "raw": "1.29B",
+            "exact": 1288164352
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Kanana-2-1.3b-embedding 是 Kakao 于 2026 年 10 月 29 日发布的紧凑型韩英双语文本嵌入开放权重模型，参数规模约 12.9 亿，采用 Kanana Open License 在 Hugging Face 公开。该模型基于 Kanana-2 1.3B 主干构建，支持最长 4096 词元输入并输出 1280 维稠密语义向量，同时兼容 Matryoshka 截断机制以缩减向量存储与检索开销。其高吞吐、低显存特性适合大规模韩英文档实时向量化、私有检索系统及端侧知识库应用。",
+        "en": "Kanana-2-1.3b-embedding is a 1.29-billion-parameter compact Korean-English open-weight text embedding model released by Kakao on October 29, 2026 under the Kanana Open License on Hugging Face. Built on the Kanana-2 1.3B backbone, it encodes input sequences up to 4,096 tokens into 1,280-dimensional dense vectors with Matryoshka Representation Learning support for compact storage tiers. Its low VRAM footprint and high throughput fit real-time bilingual document indexing, private search systems, and edge retrieval workloads."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:63a694a2449211c08295fd6ab14098986647e1a153e3e19e5b8fecfb6b143cdb",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:63a694a2449211c08295fd6ab14098986647e1a153e3e19e5b8fecfb6b143cdb",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/kakaocorp/kanana-2-1.3b-embedding"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:kakao/kanana-2"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "maxInputTokens": 4096
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Kanana-2-1.3b-embedding"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:kakao/kakao"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-29",
+        "source": "source:kakao/hf-kanana-2-1-3b-embedding",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:kakao/hf-kanana-2-1-3b-embedding",
+        "source:kakao/blog-kanana-2-slm"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    }
+  ]
+}

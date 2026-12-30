@@ -1,0 +1,163 @@
+{
+  "changeId": "chg:models/sakana/taid-vlm-2b/0001-initial",
+  "subject": "model:sakana/taid-vlm-2b",
+  "subjectPath": "models/sakana/taid-vlm-2b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:sakana/taid-vlm-2b in Round 10.",
+  "sources": [
+    "source:sakana/blog-taid",
+    "source:sakana/hf-taid-vlm-2b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "vision-language-transformer",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/SakanaAI/TAID-VLM-2B",
+        "modelCardUrl": "https://huggingface.co/SakanaAI/TAID-VLM-2B",
+        "parameters": {
+          "total": {
+            "raw": "2.21B",
+            "exact": 2208985600
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "TAID-VLM-2B 是 Sakana AI 于 2025 年 2 月开源的 22.1 亿参数紧凑型视觉语言模型，采用宽松 MIT 许可协议在 Hugging Face 公开。该模型基于 Qwen2-VL 视觉语言架构与 32768 词元上下文窗口，通过时间自适应插值蒸馏（TAID）算法从更大规模多模态教师模型压缩训练，保留了图表解读、文档识别与通用图像问答能力。其紧凑的参数体量适合移动端、边缘设备以及资源受限本地工作站上的多模态推理部署。",
+        "en": "TAID-VLM-2B is a 2.21-billion-parameter compact open-weight vision-language model released by Sakana AI in February 2025 under the MIT license on Hugging Face. Built on the Qwen2-VL architecture with a 32,768-token context window, it applies Temporally Adaptive Interpolated Distillation from larger multimodal teacher models to preserve document OCR, chart comprehension, and general visual question answering within a small memory envelope. Its permissive MIT license and lightweight footprint fit edge devices, local workstations, and multimodal distillation research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:6bb499eb20505dea053cab8ccf0d8d2a5ace0972a50542dcfe738b94a8ef6bf7",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:6bb499eb20505dea053cab8ccf0d8d2a5ace0972a50542dcfe738b94a8ef6bf7",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/SakanaAI/TAID-VLM-2B"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:sakana/tinyswallow"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "TAID-VLM-2B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:sakana/sakana"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-02-25",
+        "source": "source:sakana/blog-taid",
+        "sourceKind": "official_blog",
+        "earlierSignals": [
+          {
+            "date": "2025-01-23",
+            "source": "source:sakana/hf-taid-vlm-2b",
+            "sourceKind": "model_card",
+            "note": "Hugging Face repository created ahead of TAID blog post."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:sakana/blog-taid",
+        "source:sakana/hf-taid-vlm-2b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "image-to-text"
+      ]
+    }
+  ]
+}

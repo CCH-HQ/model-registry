@@ -1,0 +1,163 @@
+{
+  "changeId": "chg:models/kakao/kanana-1.5-v-3b-instruct/0001-initial",
+  "subject": "model:kakao/kanana-1.5-v-3b-instruct",
+  "subjectPath": "models/kakao/kanana-1.5-v-3b-instruct/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:30:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:kakao/kanana-1.5-v-3b-instruct in Round 10.",
+  "sources": [
+    "source:kakao/blog-kanana-1-5-v",
+    "source:kakao/hf-kanana-1-5-v-3b-instruct"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "vision-language-transformer",
+        "openWeights": true,
+        "license": "kanana",
+        "weightsUrl": "https://huggingface.co/kakaocorp/kanana-1.5-v-3b-instruct",
+        "modelCardUrl": "https://huggingface.co/kakaocorp/kanana-1.5-v-3b-instruct",
+        "parameters": {
+          "total": {
+            "raw": "3.67B",
+            "exact": 3670000000,
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Kanana-1.5-v-3b-instruct 是 Kakao 于 2025 年 7 月 24 日开源的 36.7 亿参数韩英双语视觉语言模型，采用 Kanana 许可在 Hugging Face 发布。该模型结合视觉编码器与 Kanana-1.5 语言主干并支持 32768 词元上下文，强化了韩文文档光学字符识别、表格与图表理解、韩国本土视觉文化常识及指令遵循能力。其紧凑的参数体量便于在单张消费级显卡上本地运行，适用于韩英双语图文问答与多模态信息抽取。",
+        "en": "Kanana-1.5-v-3b-instruct is a 3.67-billion-parameter open-weight Korean-English vision-language model released by Kakao on July 24, 2025 under the Kanana license on Hugging Face. Pairing a vision encoder with the Kanana-1.5 language backbone across a 32,768-token context window, it focuses on Korean document OCR, chart and table interpretation, Korean cultural visual reasoning, and bilingual instruction following. Its modest size runs cleanly on a single consumer GPU for local multimodal question answering and document extraction."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:be86c5345cc3eefb6dce5545d4c4e2d37f35f6b65d7543b79ebe87a6c27d3034",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:be86c5345cc3eefb6dce5545d4c4e2d37f35f6b65d7543b79ebe87a6c27d3034",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/kakaocorp/kanana-1.5-v-3b-instruct"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:kakao/kanana-1.5"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Kanana-1.5-v-3b-instruct"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:kakao/kakao"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-07-24",
+        "source": "source:kakao/blog-kanana-1-5-v",
+        "sourceKind": "official_blog",
+        "earlierSignals": [
+          {
+            "date": "2025-07-23",
+            "source": "source:kakao/hf-kanana-1-5-v-3b-instruct",
+            "sourceKind": "model_card"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:kakao/blog-kanana-1-5-v",
+        "source:kakao/hf-kanana-1-5-v-3b-instruct"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "image-to-text"
+      ]
+    }
+  ]
+}
