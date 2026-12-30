@@ -122,7 +122,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           COMMIT_SHA: ${{ github.sha }}
-          COMMIT_EPOCH: ${{ steps.build_bundle.outputs.commit_epoch }}
           RELEASE_TAG: latest-json
         shell: bash
         run: |
@@ -142,52 +141,43 @@ jobs:
             exit 0
           fi
 
+          # Resolve the previous release commit BEFORE mutating the rolling tag ref.
+          PREV_RELEASE_SHA=""
+          if PREV_TAG_INFO="$(gh api "repos/${REPO}/git/ref/tags/${RELEASE_TAG}" --jq '"\(.object.type) \(.object.sha)"' 2>/dev/null)"; then
+            PREV_TAG_TYPE=""
+            PREV_TAG_SHA=""
+            IFS=' ' read -r PREV_TAG_TYPE PREV_TAG_SHA <<< "$PREV_TAG_INFO" || true
+            if [ "$PREV_TAG_TYPE" = "tag" ] && [ -n "$PREV_TAG_SHA" ]; then
+              PREV_TAG_SHA="$(gh api "repos/${REPO}/git/tags/${PREV_TAG_SHA}" --jq '.object.sha' 2>/dev/null || true)"
+            fi
+            if [ -n "$PREV_TAG_SHA" ] && [ "$PREV_TAG_SHA" != "$COMMIT_SHA" ]; then
+              if ! git cat-file -e "${PREV_TAG_SHA}^{commit}" 2>/dev/null; then
+                git fetch --no-tags --quiet origin "$PREV_TAG_SHA" 2>/dev/null || true
+              fi
+              if git cat-file -e "${PREV_TAG_SHA}^{commit}" 2>/dev/null; then
+                PREV_RELEASE_SHA="$PREV_TAG_SHA"
+              fi
+            fi
+          fi
+          if [ -z "$PREV_RELEASE_SHA" ]; then
+            PREV_RELEASE_SHA="$(git rev-parse --verify --quiet "${COMMIT_SHA}~1^{commit}" || true)"
+          fi
+          echo "Resolved previous release commit for changelog: ${PREV_RELEASE_SHA:-<none>}"
+
           NOTES_FILE="$(mktemp)"
           trap 'rm -f "$NOTES_FILE"' EXIT
 
-          TARBALL_SHA="$(sha256sum dist/registry-bundle.tar.gz | awk '{print $1}')"
-          export TARBALL_SHA
-          export NOTES_FILE
-
-          NOTES_SCRIPT="$(cat <<'EOF'
-          import { readFileSync, writeFileSync } from "node:fs";
-
-          const manifest = JSON.parse(readFileSync("dist/manifest.json", "utf8"));
-          const sums = readFileSync("dist/SHA256SUMS.txt", "utf8").trimEnd();
-          const tarballSha = process.env.TARBALL_SHA || "";
-          const commitEpoch = process.env.COMMIT_EPOCH || "";
-          const notesFile = process.env.NOTES_FILE || "";
-
-          const countRows = Object.entries(manifest.counts)
-            .map(([k, v]) => `| \`${k}\` | ${v} |`)
-            .join("\n");
-
-          const body = [
-            "## Model Registry Deterministic JSON Snapshot (`latest-json`)",
-            "",
-            `- **Format version**: \`${manifest.formatVersion}\``,
-            `- **Commit**: \`${manifest.commit}\``,
-            `- **Evaluated as-of (UTC)**: \`${manifest.asOf}\` (deterministic committer timestamp; \`SOURCE_DATE_EPOCH=${commitEpoch}\`)`,
-            `- **Bundle archive**: \`registry-bundle.tar.gz\` (\`sha256:${tarballSha}\`, reproducible GNU tar + \`gzip -n\`)`,
-            "",
-            "### Entity Counts",
-            "",
-            "| Kind | Count |",
-            "|---|---:|",
-            countRows,
-            "",
-            "### SHA-256 Checksums (`SHA256SUMS.txt`)",
-            "",
-            "```text",
-            sums,
-            "```",
-            "",
-          ].join("\n");
-
-          writeFileSync(notesFile, body, "utf8");
-          EOF
-          )"
-          bun -e "$NOTES_SCRIPT"
+          RELEASE_NOTES_ARGS=(
+            --manifest dist/manifest.json
+            --registry dist/registry.json
+            --commit "$COMMIT_SHA"
+            --repo "$REPO"
+            --out "$NOTES_FILE"
+          )
+          if [ -n "$PREV_RELEASE_SHA" ]; then
+            RELEASE_NOTES_ARGS+=(--prev-commit "$PREV_RELEASE_SHA")
+          fi
+          bun tools/release-notes.ts "${RELEASE_NOTES_ARGS[@]}"
 
           # Explicitly update the Git tag ref (gh release edit --target does not move an existing tag).
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
