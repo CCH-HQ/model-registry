@@ -1,0 +1,209 @@
+{
+  "changeId": "0001-initial",
+  "subject": "model:openai/gpt-6-luna",
+  "subjectPath": "models/openai/gpt-6-luna/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Establish initial history baseline including live-verified update: Sync gpt-6-luna reasoning effortLevels, toggleable, and defaultEffort to live OpenAI API documentation.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GPT-6 Luna 是 OpenAI 于 2026 年 9 月 22 日推出的 GPT-6 系列轻量级高吞吐模型，面向大规模摘要、信息抽取、意图路由、内容分类与低延迟子代理调用。该闭源模型保留 105 万上下文窗口，支持文本、图像与文档输入以及流式输出、JSON 结构化约束、函数调用与提示缓存。作为 GPT-6 家族的入门快速档位，适合海量长文档预处理与实时分发；涉及复杂多步代码重构或深度推理时，应切换至 GPT-6.2 Sol 或 GPT-6.3 Astra。",
+        "en": "GPT-6 Luna is OpenAI's lightweight, high-throughput entry tier in the GPT-6 family, released on September 22, 2026 for high-volume summarization, structured extraction, request routing, classification, and low-latency subagent execution. Built as a proprietary API model, it preserves a 1,050,000-token context window alongside text, image, and document inputs, prompt caching, JSON schema enforcement, and parallel tool calling. It excels in large-scale document preprocessing and real-time triage pipelines where responsiveness and efficiency dominate, while multi-step repository engineering and complex analytical reasoning should escalate to GPT-6.2 Sol or GPT-6.3 Astra."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/family",
+            "/positioning",
+            "/release/date",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/architecture/openWeights"
+          ],
+          "revision": "1",
+          "factFingerprint": "sha256:f78548e22bb48fd20321b19c8cb5d6a10a88ea99c05e96f7423fd9a606010a0f",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/family",
+            "/positioning",
+            "/release/date",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/architecture/openWeights"
+          ],
+          "revision": "1",
+          "factFingerprint": "sha256:f78548e22bb48fd20321b19c8cb5d6a10a88ea99c05e96f7423fd9a606010a0f",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://platform.openai.com/docs/models"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:openai/gpt-6"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "stream": true,
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "structured_output": true,
+        "json_schema": true,
+        "prompt_caching": true,
+        "vision": true,
+        "pdf_input": true,
+        "batch_api": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 1050000,
+        "maxInputTokens": 922000,
+        "maxOutputTokens": 128000,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "document"
+        ],
+        "output": [
+          "text",
+          "structured-data",
+          "tool-call"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "GPT-6 Luna"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "lightweight",
+        "fast"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": true,
+        "defaultEffort": "medium",
+        "effortLevels": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-09-22",
+        "dateStatus": "confirmed",
+        "source": "source:openai/blog-gpt-6-sol-luna",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:openai/blog-gpt-6-sol-luna",
+        "source:openai/api-models",
+        "source:openai/platform-pricing",
+        "source:openai/docs-reasoning-guide"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "gpt-6",
+        "luna",
+        "lightweight",
+        "high-throughput"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "classification",
+        "code",
+        "image-understanding"
+      ]
+    }
+  ],
+  "sources": [
+    "source:openai/docs-reasoning-guide"
+  ]
+}

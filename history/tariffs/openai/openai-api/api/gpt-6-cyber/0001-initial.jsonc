@@ -1,0 +1,143 @@
+{
+  "changeId": "0001-initial",
+  "subject": "service:openai/openai-api/api#prices/gpt-6-cyber",
+  "subjectPath": "providers/openai/openai-api/services/api/prices/gpt-6-cyber.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial verified first-party USD tariff for openai/gpt-6-cyber observed on 2026-12-30.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "gpt-6-cyber"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "gpt-6-cyber"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:openai/docs-gpt-6-cyber",
+          "sources": [
+            "source:openai/platform-pricing"
+          ],
+          "pricingStatus": "public",
+          "unit": "per_M_tokens",
+          "charges": {
+            "input": "20",
+            "cache_read": "2",
+            "cache_write": "25",
+            "output": "100"
+          },
+          "rules": {
+            "longContext": {
+              "kind": "volume",
+              "mode": "whole_request",
+              "basis": "input_tokens",
+              "includesCacheRead": true,
+              "affects": [
+                "input",
+                "cache_read",
+                "cache_write",
+                "output"
+              ],
+              "unit": "per_M_tokens",
+              "bands": {
+                "short_context_le_272k": {
+                  "lte": 272000,
+                  "charges": {
+                    "input": "20",
+                    "cache_read": "2",
+                    "cache_write": "25",
+                    "output": "100"
+                  }
+                },
+                "long_context_gt_272k": {
+                  "gt": 272000,
+                  "charges": {
+                    "input": "40",
+                    "cache_read": "4",
+                    "cache_write": "50",
+                    "output": "150"
+                  }
+                }
+              },
+              "note": "Above 272,000 input tokens, Standard rates double for input/cached-input/30m-cache-write ($40/$4/$50) and rise 1.5x for output ($150)."
+            }
+          },
+          "rateTables": {
+            "cache_write_12h_usd_per_M_tokens": {
+              "short_context_le_272k": "50",
+              "long_context_gt_272k": "100"
+            }
+          },
+          "notes": "30-minute prompt cache writes are modeled in cache_write ($25 short / $50 long); 12-hour extended cache writes are $50/1M (<=272K) and $100/1M (>272K) per developers.openai.com/api/docs/models/gpt-6-cyber."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:openai/openai-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:openai/gpt-6-cyber"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ],
+  "sources": [
+    "source:openai/docs-gpt-6-cyber",
+    "source:openai/platform-pricing"
+  ]
+}

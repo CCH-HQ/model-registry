@@ -56,7 +56,23 @@
           "source": "source:alibaba/pricing-zh"
         }
       },
-      "notes": "Beijing (cn-beijing) and Global CNY list rates per 1M tokens for 0 < input <= 1M tokens; International Singapore adjustment and 50% Batch discount captured in rules."
+      "notes": "Beijing (cn-beijing) and Global CNY list rates per 1M tokens for 0 < input <= 1M tokens; International Singapore adjustment and 50% Batch discount captured in rules.",
+      "combinations": [
+        {
+          "kind": "stack",
+          "order": [
+            "intl",
+            "batch"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:alibaba/pricing-zh",
+          "note": "Model Studio Batch API 50% discount stacks multiplicatively on top of the active regional list price."
+        }
+      ]
     }
   }
 }

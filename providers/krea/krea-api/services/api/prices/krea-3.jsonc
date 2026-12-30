@@ -62,10 +62,92 @@
             "value": "4K"
           },
           "source": "source:krea/dev-krea-3-overview"
+        },
+        "thinking-high": {
+          "kind": "surcharge",
+          "name": "High thinking mode surcharge (+$0.02 per generation)",
+          "effect": "surcharge",
+          "affects": [
+            "image"
+          ],
+          "charges": {
+            "image": "0.02"
+          },
+          "when": {
+            "field": "thinking_mode",
+            "op": "eq",
+            "value": "high"
+          },
+          "source": "source:krea/dev-krea-3-overview",
+          "note": "Optional thinking_mode='high' adds $0.02 per generation across 1K and 2K resolutions."
+        },
+        "thinking-ultra": {
+          "kind": "surcharge",
+          "name": "Ultra thinking mode (Krea 3 Ultra) surcharge (+$0.20 at 2K)",
+          "effect": "surcharge",
+          "affects": [
+            "image"
+          ],
+          "charges": {
+            "image": "0.20"
+          },
+          "when": {
+            "field": "thinking_mode",
+            "op": "eq",
+            "value": "ultra"
+          },
+          "source": "source:krea/dev-krea-3-overview",
+          "note": "Krea 3 Ultra is exposed via thinking_mode='ultra' on POST /generate/image/krea/krea-3 (2K resolution only, Max plan and above), adding $0.20 per generation on top of the $0.06 2K base rate ($0.26 total before reference-image add-ons)."
         }
       },
       "source": "source:krea/dev-krea-3-overview",
-      "notes": "Base per-image USD rates from https://www.krea.ai/docs/developers/krea-3/overview.md: 1K $0.03, 2K $0.06, 4K $0.10. Add-ons per generation: +$0.02 per 1K reference image, +$0.07 per 2K reference image, +$0.02 for high thinking mode, +$0.20 for ultra thinking mode (2K only; first 4 refs billed at $0.07 each, additional at $0.02)."
+      "notes": "Base per-image USD rates from https://www.krea.ai/docs/developers/krea-3/overview.md: 1K $0.03, 2K $0.06, 4K $0.10. Add-ons per generation: +$0.02 per 1K reference image, +$0.07 per 2K reference image, +$0.02 for high thinking mode, +$0.20 for ultra thinking mode (2K only; first 4 refs billed at $0.07 each, additional at $0.02).",
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-2k",
+            "res-4k"
+          ],
+          "source": "source:krea/dev-krea-3-overview",
+          "note": "Output resolution bands (default 1K, 2K, 4K) are mutually exclusive."
+        },
+        {
+          "kind": "exclusive",
+          "members": [
+            "thinking-high",
+            "thinking-ultra"
+          ],
+          "source": "source:krea/dev-krea-3-overview",
+          "note": "thinking_mode accepts a single enum value: fast (default), high, or ultra."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "res-2k",
+            "thinking-high"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "image"
+          ],
+          "source": "source:krea/dev-krea-3-overview",
+          "note": "High thinking mode surcharge (+$0.02) stacks additively on top of 2K resolution ($0.06 -> $0.08)."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "res-2k",
+            "thinking-ultra"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "image"
+          ],
+          "source": "source:krea/dev-krea-3-overview",
+          "note": "Ultra thinking mode (Krea 3 Ultra, +$0.20) stacks additively on top of 2K resolution ($0.06 -> $0.26)."
+        }
+      ]
     }
   }
 }

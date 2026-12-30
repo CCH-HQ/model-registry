@@ -1,0 +1,173 @@
+{
+  "changeId": "0001-initial",
+  "subject": "service:bytedance/volcengine-ark/byteplus-modelark#prices/seed-2-0-lite",
+  "subjectPath": "providers/bytedance/volcengine-ark/services/byteplus-modelark/prices/seed-2-0-lite.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Establish initial history baseline including live-verified update: Add explicit volume + batch stack combination policy on BytePlus ModelArk USD quote.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "ap-southeast"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:bytedance/seed"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "seed-2-0-lite-260428"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/market",
+      "newValue": "GLOBAL"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "seed-2-0-lite"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:bytedance/byteplus-modelark-pricing",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "rules": {
+            "volume": {
+              "kind": "volume",
+              "mode": "whole_request",
+              "basis": "input_tokens",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "unit": "per_M_tokens",
+              "bands": {
+                "0_to_128k": {
+                  "gt": 0,
+                  "lte": 128000,
+                  "charges": {
+                    "input": "0.25",
+                    "cache_read": "0.05",
+                    "output": "2"
+                  }
+                },
+                "128k_to_256k": {
+                  "gt": 128000,
+                  "lte": 256000,
+                  "charges": {
+                    "input": "0.5",
+                    "cache_read": "0.1",
+                    "output": "4"
+                  }
+                }
+              },
+              "note": "Official BytePlus ModelArk whole-request input-token bands for seed-2-0-lite-260428."
+            },
+            "batch": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "output"
+              ],
+              "multiplier": "0.5",
+              "note": "BytePlus ModelArk Flex / Batch inference bills input and output tokens at 50% of real-time list price; cached input rates remain unchanged.",
+              "source": "source:bytedance/byteplus-modelark-pricing"
+            }
+          },
+          "notes": "Verified against BytePlus ModelArk official Model Pricing table for seed-2-0-lite-260428 across [0, 128k] and (128k, 256k] bands; context cache storage is separately billed at $0.0083/1M tokens/hour.",
+          "combinations": [
+            {
+              "kind": "stack",
+              "order": [
+                "volume",
+                "batch"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "input",
+                "output"
+              ],
+              "source": "source:bytedance/byteplus-modelark-pricing",
+              "note": "BytePlus ModelArk Flex / Batch 50% discount stacks on top of the active whole-request input-token band for input and output tokens."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:bytedance/seed"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:bytedance/volcengine-ark/byteplus-modelark"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:bytedance/doubao-seed-2-0-lite"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-29",
+        "checkedAt": "2026-12-29"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ],
+  "sources": [
+    "source:bytedance/byteplus-modelark-pricing"
+  ]
+}

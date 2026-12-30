@@ -70,7 +70,23 @@
           "source": "source:bytedance/byteplus-modelark-pricing"
         }
       },
-      "notes": "Verified against BytePlus ModelArk official Model Pricing table for seed-2-0-mini-260428 across [0, 128k] and (128k, 256k] bands; context cache storage is separately billed at $0.0083/1M tokens/hour."
+      "notes": "Verified against BytePlus ModelArk official Model Pricing table for seed-2-0-mini-260428 across [0, 128k] and (128k, 256k] bands; context cache storage is separately billed at $0.0083/1M tokens/hour.",
+      "combinations": [
+        {
+          "kind": "stack",
+          "order": [
+            "volume",
+            "batch"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:bytedance/byteplus-modelark-pricing",
+          "note": "BytePlus ModelArk Flex / Batch 50% discount stacks on top of the active whole-request input-token band for input and output tokens."
+        }
+      ]
     }
   }
 }

@@ -7,10 +7,11 @@
   "callIds": [
     "gpt-6.2-astra"
   ],
-  "observedOn": "2026-12-29",
+  "observedOn": "2026-12-30",
   "term": {
     "kind": "observed_snapshot",
-    "observedOn": "2026-12-29"
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
   },
   "unit": "per_M_tokens",
   "coverage": "complete",
@@ -24,6 +25,8 @@
       "charges": {
         "input": "8",
         "cache_read": "0.4",
+        "cache_write": "10",
+        "cache_write_12h": "20",
         "output": "40"
       },
       "rules": {
@@ -35,6 +38,8 @@
           "affects": [
             "input",
             "cache_read",
+            "cache_write",
+            "cache_write_12h",
             "output"
           ],
           "unit": "per_M_tokens",
@@ -44,6 +49,8 @@
               "charges": {
                 "input": "8",
                 "cache_read": "0.4",
+                "cache_write": "10",
+                "cache_write_12h": "20",
                 "output": "40"
               }
             },
@@ -52,11 +59,13 @@
               "charges": {
                 "input": "16",
                 "cache_read": "0.8",
+                "cache_write": "20",
+                "cache_write_12h": "40",
                 "output": "60"
               }
             }
           },
-          "note": "OpenAI whole-request long-context threshold above 272,000 input tokens applies 2x input/cached-input and 1.5x output rates to the full request."
+          "note": "Requests above 272,000 input tokens (including cached input) bill the entire request at 2x input/cache rates and 1.5x output rate."
         },
         "batch": {
           "kind": "service_tier",
@@ -64,10 +73,13 @@
           "effect": "multiplier",
           "affects": [
             "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
             "output"
           ],
           "multiplier": "0.5",
-          "note": "OpenAI Batch API 24-hour asynchronous completion discount (50% off standard input and output token rates)."
+          "note": "OpenAI Batch API 24-hour asynchronous completion discount (50% of Standard rates across input, cached input, 30m/12h cache writes, and output per developers.openai.com/api/docs/pricing.md) [allow-cache-write-discount]."
         },
         "fast": {
           "kind": "service_tier",
@@ -76,10 +88,30 @@
           "affects": [
             "input",
             "cache_read",
+            "cache_write",
+            "cache_write_12h",
             "output"
           ],
           "multiplier": "2",
-          "note": "Fast execution speed tier applies a 2x multiplier over standard token pricing where supported."
+          "note": "OpenAI Fast mode (formerly Priority processing) bills at 2x the applicable context-band Standard rates across all token charges."
+        },
+        "ultrafast": {
+          "kind": "service_tier",
+          "tier": "ultrafast",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "multiplier": "3",
+          "term": {
+            "kind": "effective",
+            "effectiveUntil": "2027-02-28"
+          },
+          "note": "Promotional Ultrafast pricing (3x Standard) ends February 28, 2027 (Pacific time); starting March 1, 2027, Ultrafast costs 6x Standard rates."
         }
       },
       "combinations": [
@@ -87,8 +119,28 @@
           "kind": "exclusive",
           "members": [
             "batch",
-            "fast"
-          ]
+            "fast",
+            "ultrafast"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Service tiers (batch, fast, ultrafast) are mutually exclusive."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "batch"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Batch multiplier stacks multiplicatively on top of the active context-length pricing band."
         },
         {
           "kind": "stack",
@@ -100,8 +152,29 @@
           "charges": [
             "input",
             "cache_read",
+            "cache_write",
+            "cache_write_12h",
             "output"
-          ]
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Fast multiplier stacks multiplicatively on top of the active context-length pricing band."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "longContext",
+            "ultrafast"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "cache_write",
+            "cache_write_12h",
+            "output"
+          ],
+          "source": "source:openai/platform-pricing",
+          "note": "Ultrafast multiplier stacks multiplicatively on top of the active context-length pricing band."
         }
       ]
     }

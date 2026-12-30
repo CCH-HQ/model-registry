@@ -1,0 +1,207 @@
+{
+  "changeId": "0001-initial",
+  "subject": "model:openai/gpt-5.4-nano",
+  "subjectPath": "models/openai/gpt-5.4-nano/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Establish initial history baseline including live-verified update: Sync gpt-5.4-nano reasoning effortLevels, toggleable, and defaultEffort to live OpenAI API documentation.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GPT-5.4 nano 是 OpenAI 于 2026 年 3 月 17 日推出的超轻量快速模型，对应快照 gpt-5.4-nano-2026-03-17，面向大规模字段提取、结果重排、数据清洗与标签分类。该闭源模型支持 40 万上下文与 128K 输出上限，兼容文本、图像与文档输入，提供流式返回、提示缓存、JSON Schema 严格约束与 Batch API 处理。在 GPT-5.4 家族中延迟最低，但不适合复杂算法设计或长链推理，此类任务应交给 GPT-5.4 mini。",
+        "en": "GPT-5.4 nano is OpenAI's lightweight entry tier in the GPT-5.4 series, launched on March 17, 2026 alongside pinned snapshot gpt-5.4-nano-2026-03-17 for high-volume data extraction, reranking, classification, tagging, and supporting subagent stages. Delivered as a proprietary API model with a 400,000-token context window and 128,000-token max output, it accepts text, images, and documents while supporting prompt caching, strict JSON schemas, function calling, and Batch API execution. Built for minimal latency and massive batch throughput, it is not intended for deep multi-step engineering, which belongs on GPT-5.4 mini or GPT-5.4."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/family",
+            "/positioning",
+            "/release/date",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/architecture/openWeights"
+          ],
+          "revision": "1",
+          "factFingerprint": "sha256:565598eafe622ca0b6cb61645e68604f3f107880b0c42c007063a10dc3341ec9",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/family",
+            "/positioning",
+            "/release/date",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/architecture/openWeights"
+          ],
+          "revision": "1",
+          "factFingerprint": "sha256:565598eafe622ca0b6cb61645e68604f3f107880b0c42c007063a10dc3341ec9",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://platform.openai.com/docs/models"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:openai/gpt-5"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "stream": true,
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "structured_output": true,
+        "json_schema": true,
+        "prompt_caching": true,
+        "vision": true,
+        "pdf_input": true,
+        "batch_api": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 400000,
+        "maxOutputTokens": 128000,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "document"
+        ],
+        "output": [
+          "text",
+          "structured-data",
+          "tool-call"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "GPT-5.4 nano"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "lightweight",
+        "fast"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": true,
+        "defaultEffort": "low",
+        "effortLevels": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-03-17",
+        "dateStatus": "confirmed",
+        "source": "source:openai/blog-gpt-5-4-mini-nano",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:openai/blog-gpt-5-4-mini-nano",
+        "source:openai/api-models",
+        "source:openai/platform-pricing",
+        "source:openai/docs-reasoning-guide"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "gpt-5",
+        "nano",
+        "lightweight",
+        "classification"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "classification",
+        "code",
+        "image-understanding"
+      ]
+    }
+  ],
+  "sources": [
+    "source:openai/docs-reasoning-guide"
+  ]
+}

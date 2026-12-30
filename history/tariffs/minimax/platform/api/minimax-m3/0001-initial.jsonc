@@ -1,0 +1,224 @@
+{
+  "changeId": "0001-initial",
+  "subject": "service:minimax/platform/api#prices/minimax-m3",
+  "subjectPath": "providers/minimax/platform/services/api/prices/minimax-m3.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Establish initial history baseline including live-verified update: Add explicit volume + priority stack combination policies on both CNY and USD quotes.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:minimax/minimax"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "MiniMax-M3"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "minimax-m3-standard"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "CNY": {
+          "source": "source:minimax/pricing-zh",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "rules": {
+            "volume": {
+              "kind": "volume",
+              "mode": "whole_request",
+              "basis": "input_tokens",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "unit": "per_M_tokens",
+              "bands": {
+                "0_to_512k": {
+                  "gte": 0,
+                  "lte": 512000,
+                  "charges": {
+                    "input": "2.1",
+                    "output": "8.4",
+                    "cache_read": "0.42"
+                  }
+                },
+                "512k_to_1m": {
+                  "gt": 512000,
+                  "lte": 1000000,
+                  "charges": {
+                    "input": "4.2",
+                    "output": "16.8",
+                    "cache_read": "0.84"
+                  }
+                }
+              }
+            },
+            "priority": {
+              "kind": "service_tier",
+              "tier": "priority",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "multiplier": "1.5"
+            }
+          },
+          "combinations": [
+            {
+              "kind": "stack",
+              "order": [
+                "volume",
+                "priority"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "source": "source:minimax/pricing-zh",
+              "note": "Priority service tier (1.5x) stacks multiplicatively on top of the active whole-request context-length band."
+            }
+          ]
+        },
+        "USD": {
+          "source": "source:minimax/pricing-en",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "rules": {
+            "volume": {
+              "kind": "volume",
+              "mode": "whole_request",
+              "basis": "input_tokens",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "unit": "per_M_tokens",
+              "bands": {
+                "0_to_512k": {
+                  "gte": 0,
+                  "lte": 512000,
+                  "charges": {
+                    "input": "0.3",
+                    "output": "1.2",
+                    "cache_read": "0.06"
+                  }
+                },
+                "512k_to_1m": {
+                  "gt": 512000,
+                  "lte": 1000000,
+                  "charges": {
+                    "input": "0.6",
+                    "output": "2.4",
+                    "cache_read": "0.12"
+                  }
+                }
+              }
+            },
+            "priority": {
+              "kind": "service_tier",
+              "tier": "priority",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "multiplier": "1.5"
+            }
+          },
+          "combinations": [
+            {
+              "kind": "stack",
+              "order": [
+                "volume",
+                "priority"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "source": "source:minimax/pricing-en",
+              "note": "Priority service tier (1.5x) stacks multiplicatively on top of the active whole-request context-length band."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:minimax/minimax"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:minimax/platform/api"
+    },
+    {
+      "op": "add",
+      "path": "/serviceMode",
+      "newValue": "realtime"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:minimax/minimax-m3"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ],
+  "sources": [
+    "source:minimax/pricing-zh",
+    "source:minimax/pricing-en"
+  ]
+}

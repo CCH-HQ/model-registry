@@ -47,7 +47,10 @@
           "effect": "multiplier",
           "affects": [
             "input",
-            "output"
+            "output",
+            "cache_write_5m",
+            "cache_write_1h",
+            "cache_read"
           ],
           "multiplier": "0.5",
           "when": {
@@ -57,7 +60,7 @@
             "value": "/v1/messages/batches"
           },
           "source": "source:anthropic/batch-processing",
-          "note": "Message Batches API provides a 50% discount on input and output tokens; stackable with prompt caching and US data residency, incompatible with fast mode."
+          "note": "Message Batches API applies a 50% discount across input, output, 5m/1h cache writes, and cache reads (per platform.claude.com/docs/en/about-claude/pricing.md: 'Cache multipliers stack with other pricing modifiers, including the Batch API discount and data residency') [allow-cache-write-discount]."
         },
         "us_data_residency": {
           "kind": "region_adjustment",
@@ -93,7 +96,10 @@
           "basis": "previous_result",
           "charges": [
             "input",
-            "output"
+            "output",
+            "cache_write_5m",
+            "cache_write_1h",
+            "cache_read"
           ],
           "source": "source:anthropic/pricing",
           "note": "Message Batches 50% discount stacks multiplicatively with US data residency (1.1x)."

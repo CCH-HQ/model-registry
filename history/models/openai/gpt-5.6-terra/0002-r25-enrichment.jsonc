@@ -1,0 +1,74 @@
+{
+  "changeId": "0002-r25-enrichment",
+  "subject": "model:openai/gpt-5.6-terra",
+  "subjectPath": "models/openai/gpt-5.6-terra/model.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "1",
+  "changeKind": "fact_update",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Sync gpt-5.6-terra reasoning effortLevels, toggleable, and defaultEffort to live OpenAI API documentation.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/descriptionBasis/en/factFingerprint",
+      "oldValue": "sha256:149f5b6b5fd91a232e05a0e15453530b9cc9ca85e5fd388921cd8f0b6bd7de00",
+      "newValue": "sha256:7718a57f526c8655a5251da2f2d072cf1dbfb0069bbe971a45b47f29fbb43ae1"
+    },
+    {
+      "op": "replace",
+      "path": "/descriptionBasis/zh-CN/factFingerprint",
+      "oldValue": "sha256:149f5b6b5fd91a232e05a0e15453530b9cc9ca85e5fd388921cd8f0b6bd7de00",
+      "newValue": "sha256:7718a57f526c8655a5251da2f2d072cf1dbfb0069bbe971a45b47f29fbb43ae1"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning/defaultEffort",
+      "newValue": "medium"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning/effortLevels",
+      "newValue": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/reasoning/thinkingIncludedInOutput",
+      "newValue": true
+    },
+    {
+      "op": "replace",
+      "path": "/sources",
+      "oldValue": [
+        "source:openai/blog-gpt-5-6",
+        "source:openai/docs-gpt-5-6-terra",
+        "source:openai/api-changelog"
+      ],
+      "newValue": [
+        "source:openai/blog-gpt-5-6",
+        "source:openai/docs-gpt-5-6-terra",
+        "source:openai/api-changelog",
+        "source:openai/docs-reasoning-guide"
+      ]
+    }
+  ],
+  "sources": [
+    "source:openai/docs-gpt-5-6-terra",
+    "source:openai/docs-reasoning-guide"
+  ]
+}

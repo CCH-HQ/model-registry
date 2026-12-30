@@ -1,0 +1,100 @@
+{
+  "changeId": "0001-initial",
+  "subject": "service:openai/openai-api/api#prices/chat-latest",
+  "subjectPath": "providers/openai/openai-api/services/api/prices/chat-latest.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial verified first-party USD tariff for openai/chat-latest observed on 2026-12-30.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "chat-latest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "chat-latest"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:openai/docs-chat-latest",
+          "sources": [
+            "source:openai/platform-pricing"
+          ],
+          "pricingStatus": "public",
+          "unit": "per_M_tokens",
+          "charges": {
+            "input": "5",
+            "cache_read": "0.5",
+            "output": "30"
+          },
+          "notes": "Standard text token rates for the rolling chat-latest alias ($5 input / $0.50 cached input / $30 output per 1M tokens) per developers.openai.com/api/docs/models/chat-latest."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:openai/openai"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:openai/openai-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:openai/gpt-5.5-instant"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ],
+  "sources": [
+    "source:openai/docs-chat-latest",
+    "source:openai/platform-pricing"
+  ]
+}

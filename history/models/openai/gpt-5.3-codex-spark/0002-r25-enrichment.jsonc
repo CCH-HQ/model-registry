@@ -1,0 +1,31 @@
+{
+  "changeId": "0002-r25-enrichment",
+  "subject": "model:openai/gpt-5.3-codex-spark",
+  "subjectPath": "models/openai/gpt-5.3-codex-spark/model.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "1",
+  "changeKind": "fact_update",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Backfill verified 128,000-token launch context window from OpenAI official announcement.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 128000
+      }
+    }
+  ],
+  "sources": [
+    "source:openai/blog-gpt-5-3-codex-spark"
+  ]
+}

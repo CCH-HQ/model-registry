@@ -1,0 +1,73 @@
+{
+  "changeId": "0002-r25-enrichment",
+  "subject": "model:openai/gpt-5.2-codex",
+  "subjectPath": "models/openai/gpt-5.2-codex/model.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "1",
+  "changeKind": "fact_update",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Sync gpt-5.2-codex reasoning effortLevels, toggleable, and defaultEffort to live OpenAI API documentation.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/descriptionBasis/en/factFingerprint",
+      "oldValue": "sha256:d494e580e82a0010e3fa19590e94165758666aeac7ffb84cf8790de26547fac3",
+      "newValue": "sha256:36dc57ca8208a036e9ef9b225d2add44ce742a91d52ec8f5792d44c3f7ad597d"
+    },
+    {
+      "op": "replace",
+      "path": "/descriptionBasis/zh-CN/factFingerprint",
+      "oldValue": "sha256:d494e580e82a0010e3fa19590e94165758666aeac7ffb84cf8790de26547fac3",
+      "newValue": "sha256:36dc57ca8208a036e9ef9b225d2add44ce742a91d52ec8f5792d44c3f7ad597d"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning/effortLevels",
+      "newValue": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/reasoning/thinkingIncludedInOutput",
+      "newValue": true
+    },
+    {
+      "op": "replace",
+      "path": "/reasoning/toggleable",
+      "oldValue": true,
+      "newValue": false
+    },
+    {
+      "op": "replace",
+      "path": "/sources",
+      "oldValue": [
+        "source:openai/blog-gpt-5-2-codex",
+        "source:openai/docs-gpt-5-2-codex",
+        "source:openai/api-deprecations"
+      ],
+      "newValue": [
+        "source:openai/blog-gpt-5-2-codex",
+        "source:openai/docs-gpt-5-2-codex",
+        "source:openai/api-deprecations",
+        "source:openai/docs-reasoning-guide"
+      ]
+    }
+  ],
+  "sources": [
+    "source:openai/docs-gpt-5-2-codex",
+    "source:openai/docs-reasoning-guide"
+  ]
+}

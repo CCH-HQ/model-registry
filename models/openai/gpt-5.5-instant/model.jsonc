@@ -18,7 +18,8 @@
     "sourceKind": "official_blog"
   },
   "architecture": {
-    "openWeights": false
+    "openWeights": false,
+    "knowledgeCutoff": "2026-04-20"
   },
   "modalities": {
     "input": [
@@ -32,15 +33,19 @@
   },
   "features": {
     "vision": true,
-    "streaming": true
+    "streaming": true,
+    "function_calling": true,
+    "structured_output": true
   },
   "description": {
-    "zh-CN": "GPT-5.5 Instant 是 OpenAI 面向 ChatGPT 日常高速对话体验推出的专有即时响应模型，隶属 GPT-5.5 系列。该模型重点优化常规问答、写作润色、多模态内容理解与快速检索回复的自然度及响应速度，适合无需长时间深度推理的日常交互任务。它在 ChatGPT 产品内作为主力即时档位部署，并曾通过滚动对话别名向 API 测试者提供映射访问，而生产级 API 工作负载则由 OpenAI 引导使用标准 GPT-5.5 端点，权重保持闭源。",
-    "en": "GPT-5.5 Instant is a proprietary fast conversational multimodal model released by OpenAI in the GPT-5.5 lineup for everyday ChatGPT interactions. Tuned for responsive prose quality, natural dialogue, everyday writing assistance, and quick visual comprehension without extended reasoning latency, it handles text, image, and document inputs with text outputs. OpenAI deployed GPT-5.5 Instant directly inside ChatGPT and temporarily exposed it to API evaluators through a rolling chat alias while recommending the standard GPT-5.5 endpoint for production API workloads; weights remain proprietary."
+    "zh-CN": "GPT-5.5 Instant 是 OpenAI 面向 ChatGPT 日常高速对话体验推出的专有即时响应多模态模型，并通过 OpenAI 官方滚动对话端点别名开放给 API 开发者调用。模型提供 40 万词元总上下文窗口、27.2 万词元最大输入与 12.8 万词元最大输出，知识截止至 2026 年 4 月 20 日，原生支持文本与图像输入、流式输出、函数调用与结构化输出，重点优化日常问答、写作润色与快速视觉理解的自然度与响应速度。",
+    "en": "GPT-5.5 Instant is OpenAI's proprietary fast conversational multimodal model powering everyday ChatGPT interactions and exposed to API developers through OpenAI's rolling ChatGPT conversation alias. Built for responsive prose quality, natural dialogue, writing assistance, and quick visual comprehension without extended reasoning latency, it combines a 400,000-token context window, 272,000 maximum input tokens, and 128,000 maximum output tokens with an April 20, 2026 knowledge cutoff. Through Chat Completions and the Responses API, it supports streaming, function calling, and structured outputs while OpenAI directs long-term production API integrations toward pinned flagship endpoints."
   },
   "sources": [
     "source:openai/blog-gpt-5-5-instant",
-    "source:openai/api-changelog"
+    "source:openai/api-changelog",
+    "source:openai/docs-chat-latest",
+    "source:openai/platform-pricing"
   ],
   "descriptionBasis": {
     "zh-CN": {
@@ -54,7 +59,7 @@
         "/features"
       ],
       "revision": "r1",
-      "factFingerprint": "sha256:9aef40f2763545c9bd17d945aad6d0b88432cbe8e1177e2c9c997a3f0ecd686d",
+      "factFingerprint": "sha256:83ca0c467dfc61a143bb34ff85045612d4117b3e2e47252b4199de4ac9d485d3",
       "reviewedAt": "2026-12-30"
     },
     "en": {
@@ -68,8 +73,14 @@
         "/features"
       ],
       "revision": "r1",
-      "factFingerprint": "sha256:9aef40f2763545c9bd17d945aad6d0b88432cbe8e1177e2c9c997a3f0ecd686d",
+      "factFingerprint": "sha256:83ca0c467dfc61a143bb34ff85045612d4117b3e2e47252b4199de4ac9d485d3",
       "reviewedAt": "2026-12-30"
     }
-  }
+  },
+  "limits": {
+    "contextWindow": 400000,
+    "maxInputTokens": 272000,
+    "maxOutputTokens": 128000
+  },
+  "docsUrl": "https://developers.openai.com/api/docs/models/chat-latest"
 }

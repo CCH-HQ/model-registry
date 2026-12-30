@@ -102,7 +102,24 @@
           "note": "Priority inference tier (1.8x Standard rates)."
         }
       },
-      "notes": "Free Tier available with rate limits (data used to improve products); Paid Tier rates listed above."
+      "notes": "Free Tier available with rate limits (data used to improve products); Paid Tier rates listed above.",
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch_tier",
+            "flex_tier",
+            "priority_tier"
+          ],
+          "charges": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "source": "source:google/gemini-api-pricing",
+          "note": "Gemini API inference tiers (batch_tier, flex_tier, priority_tier) are mutually exclusive billing modes."
+        }
+      ]
     }
   },
   "resourceRefs": [

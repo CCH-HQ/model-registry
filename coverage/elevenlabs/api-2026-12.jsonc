@@ -124,8 +124,8 @@
     {
       "officialName": "Eleven v3 Conversational",
       "callId": "eleven_v3_conversational",
-      "status": "excluded",
-      "reason": "Previous-generation conversational TTS superseded by Eleven v4 Turbo; no distinct launch date published outside docs table."
+      "status": "covered",
+      "modelRef": "model:elevenlabs/eleven-v3-conversational"
     },
     {
       "officialName": "Eleven Flash v2",
@@ -140,16 +140,16 @@
       "reason": "ElevenAgents-only clinical ASR model not directly exposed on the standalone Speech to Text API."
     },
     {
-      "officialName": "Eleven TTV v4 & v3 (Voice Design)",
+      "officialName": "Eleven TTV v4 (Voice Design)",
       "callId": "eleven_ttv_v4",
-      "status": "excluded",
-      "reason": "Voice design/remixing utility models outside core TTS/ASR/Realtime/Music API scope."
+      "status": "covered",
+      "modelRef": "model:elevenlabs/eleven-ttv-v4"
     },
     {
       "officialName": "Voice Changer v2",
       "callId": "eleven_voice_changer_v2",
-      "status": "excluded",
-      "reason": "Speech-to-speech voice conversion utility model outside core TTS/ASR/Realtime/Music API scope."
+      "status": "covered",
+      "modelRef": "model:elevenlabs/eleven-voice-changer-v2"
     },
     {
       "officialName": "SFX v3",
@@ -160,8 +160,8 @@
     {
       "officialName": "Eleven Lipsync v1",
       "callId": "eleven_lipsync_v1",
-      "status": "excluded",
-      "reason": "Video lip-sync post-production utility model outside core audio API scope."
+      "status": "covered",
+      "modelRef": "model:elevenlabs/eleven-lipsync-v1"
     },
     {
       "officialName": "Eleven Turbo v2.5 & Turbo v2",
@@ -232,6 +232,18 @@
       "serviceRef": "service:elevenlabs/eleven-api/api",
       "status": "covered",
       "reason": "Covered on resource:elevenlabs/speech-engine ($0.08/min standard, $0.16/min burst)."
+    },
+    {
+      "unit": "per_minute (lipsync video)",
+      "serviceRef": "service:elevenlabs/eleven-api/api",
+      "tariffOffer": "eleven-lipsync-v1",
+      "status": "covered"
+    },
+    {
+      "unit": "eleven_ttv_v4 (Voice Design)",
+      "serviceRef": "service:elevenlabs/eleven-api/api",
+      "status": "unpriced",
+      "reason": "Eleven TTV v4 (eleven_ttv_v4) has no standalone public per-request USD rate listed on elevenlabs.io/pricing/api as of 2026-12-30."
     }
   ]
 }

@@ -1,0 +1,92 @@
+{
+  "changeId": "0002-r25-enrichment",
+  "subject": "model:deepseek/deepseek-v4.1-flash-1214",
+  "subjectPath": "models/deepseek/deepseek-v4.1-flash-1214/model.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "fact_update",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Backfill verified reasoning_effort levels, defaultEffort, and effort aliases for deepseek-v4.1-flash-1214 from official DeepSeek documentation.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-30.1",
+          "factFingerprint": "sha256:8282110ddd099a92be569e62ca758c393d9f706e5938fcec6bced48d4b80f32e",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-30.1",
+          "factFingerprint": "sha256:8282110ddd099a92be569e62ca758c393d9f706e5938fcec6bced48d4b80f32e",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/reasoning/defaultEffort",
+      "newValue": "high"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning/effortAliases",
+      "newValue": {
+        "minimal": "low",
+        "medium": "high",
+        "xhigh": "high",
+        "ultra": "max"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/sources",
+      "oldValue": [
+        "source:deepseek/news-261214",
+        "source:deepseek/updates-en"
+      ],
+      "newValue": [
+        "source:deepseek/news-261214",
+        "source:deepseek/updates-en",
+        "source:deepseek/docs-thinking-mode"
+      ]
+    }
+  ],
+  "sources": [
+    "source:deepseek/docs-thinking-mode"
+  ]
+}

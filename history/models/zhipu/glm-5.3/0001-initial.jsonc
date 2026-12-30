@@ -1,0 +1,195 @@
+{
+  "changeId": "0001-initial",
+  "subject": "model:zhipu/glm-5.3",
+  "subjectPath": "models/zhipu/glm-5.3/model.jsonc",
+  "revision": "2026-12-29.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Establish initial history baseline including live-verified update: Backfill verified reasoning_effort levels, defaultEffort, and toggleability for glm-5.3 from Z.AI official thinking documentation.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GLM-5.3 是智谱面向代码工程、复杂逻辑推导与长程智能体任务推出的纯文本旗舰推理模型，承接 GLM-5 的 MoE 路线并将上下文窗口扩展至 1M token，同时保持 128K 最大输出容量。模型支持始终开启的思维链推理与 low、high、max 三档推理强度控制，配合上下文缓存、多工具并发编排及结构化 JSON 输出，广泛服务于大型代码仓库重构、系统架构设计、长文本科研分析与自动化工程流水线。",
+        "en": "GLM-5.3 is Zhipu AI's text-only flagship reasoning and software engineering model, building on GLM-5 by expanding context capacity to 1M tokens with a 128K output ceiling. It runs always-on chain-of-thought reasoning with configurable low, high, and max effort levels, paired with context caching, parallel function calling, and strict JSON output support. Purpose-built for repository-scale code refactoring, system architecture planning, technical research synthesis, and multi-step coding agents, it bridges GLM-5 and the multimodal GLM-5.4 generation."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/release/date",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-29.1",
+          "factFingerprint": "sha256:4fc965f8d968a7d7e8b9814f56239bb4dd6b66312b059cf4fee7b196a1e20fdf",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/release/date",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-29.1",
+          "factFingerprint": "sha256:4fc965f8d968a7d7e8b9814f56239bb4dd6b66312b059cf4fee7b196a1e20fdf",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:zhipu/glm"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "stream": true,
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "structured_output": true,
+        "json_schema": true,
+        "reasoning": true,
+        "interleaved_thinking": true,
+        "context_caching_implicit": true,
+        "web_search": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": {
+          "raw": "1M",
+          "exact": 1000000,
+          "unit": "tokens"
+        },
+        "maxOutputTokens": 131072,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text",
+          "tool-call"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "GLM-5.3"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:zhipu/zhipu"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": false,
+        "defaultEffort": "max",
+        "effortLevels": [
+          "low",
+          "high",
+          "max"
+        ],
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-08-14",
+        "dateStatus": "confirmed",
+        "source": "source:zhipu/glm-5-3-doc",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-29.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:zhipu/glm-5-3-doc",
+        "source:zhipu/pricing-zh",
+        "source:zhipu/pricing-en",
+        "source:zhipu/docs-thinking"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "code"
+      ]
+    }
+  ],
+  "sources": [
+    "source:zhipu/docs-thinking"
+  ]
+}

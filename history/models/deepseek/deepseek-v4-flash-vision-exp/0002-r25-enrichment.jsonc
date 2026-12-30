@@ -1,0 +1,56 @@
+{
+  "changeId": "0002-r25-enrichment",
+  "subject": "model:deepseek/deepseek-v4-flash-vision-exp",
+  "subjectPath": "models/deepseek/deepseek-v4-flash-vision-exp/model.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "fact_update",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Backfill verified toggleable thinking mode, reasoning_effort levels (low, high default, max), and DSML function calling from official DeepSeek-V4-Flash-Vision-Exp Hugging Face encoding documentation.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/descriptionBasis/en/factFingerprint",
+      "oldValue": "sha256:455067fbcf7668916f7c6ee477d867dd52a0bf02c9dff2917533e36745193e87",
+      "newValue": "sha256:ced7a4a5efd41749c6e73923f129a86b5f23c403b0f6dccabe56638c4d37b5d2"
+    },
+    {
+      "op": "replace",
+      "path": "/descriptionBasis/zh-CN/factFingerprint",
+      "oldValue": "sha256:455067fbcf7668916f7c6ee477d867dd52a0bf02c9dff2917533e36745193e87",
+      "newValue": "sha256:ced7a4a5efd41749c6e73923f129a86b5f23c403b0f6dccabe56638c4d37b5d2"
+    },
+    {
+      "op": "add",
+      "path": "/features/function_calling",
+      "newValue": true
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": true,
+        "defaultEffort": "high",
+        "effortLevels": [
+          "low",
+          "high",
+          "max"
+        ],
+        "thinkingIncludedInOutput": true
+      }
+    }
+  ],
+  "sources": [
+    "source:deepseek/hf-deepseek-v4-flash-vision-exp"
+  ]
+}

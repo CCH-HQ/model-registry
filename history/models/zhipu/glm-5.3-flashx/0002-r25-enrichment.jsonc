@@ -1,0 +1,78 @@
+{
+  "changeId": "0002-r25-enrichment",
+  "subject": "model:zhipu/glm-5.3-flashx",
+  "subjectPath": "models/zhipu/glm-5.3-flashx/model.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "1",
+  "changeKind": "fact_update",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Backfill verified reasoning_effort levels, defaultEffort, and toggleability for glm-5.3-flashx from Z.AI official thinking documentation.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/descriptionBasis/en/factFingerprint",
+      "oldValue": "sha256:3530602deb0db367eb01ba0bcc993c99ef8f2672c96d96b720c1a47a02ec0511",
+      "newValue": "sha256:e1c713184639a700b6313cb0b6ffa21fc907765b34289f78c35dc6d7910fbae4"
+    },
+    {
+      "op": "replace",
+      "path": "/descriptionBasis/zh-CN/factFingerprint",
+      "oldValue": "sha256:3530602deb0db367eb01ba0bcc993c99ef8f2672c96d96b720c1a47a02ec0511",
+      "newValue": "sha256:e1c713184639a700b6313cb0b6ffa21fc907765b34289f78c35dc6d7910fbae4"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning/defaultEffort",
+      "newValue": "max"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning/effortLevels",
+      "newValue": [
+        "low",
+        "high",
+        "max"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/reasoning/thinkingIncludedInOutput",
+      "newValue": true
+    },
+    {
+      "op": "replace",
+      "path": "/reasoning/toggleable",
+      "oldValue": true,
+      "newValue": false
+    },
+    {
+      "op": "replace",
+      "path": "/sources",
+      "oldValue": [
+        "source:zhipu/glm-5-3-flash-doc",
+        "source:zhipu/glm-5-3-flash-doc-en",
+        "source:zhipu/pricing-zh",
+        "source:zhipu/pricing-en"
+      ],
+      "newValue": [
+        "source:zhipu/glm-5-3-flash-doc",
+        "source:zhipu/glm-5-3-flash-doc-en",
+        "source:zhipu/pricing-zh",
+        "source:zhipu/pricing-en",
+        "source:zhipu/docs-thinking"
+      ]
+    }
+  ],
+  "sources": [
+    "source:zhipu/docs-thinking"
+  ]
+}

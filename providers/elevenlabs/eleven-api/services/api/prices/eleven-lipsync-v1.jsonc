@@ -1,0 +1,62 @@
+{
+  "offer": "eleven-lipsync-v1",
+  "service": "service:elevenlabs/eleven-api/api",
+  "target": "model:elevenlabs/eleven-lipsync-v1",
+  "seller": "org:elevenlabs/elevenlabs",
+  "billingEntity": "org:elevenlabs/elevenlabs",
+  "callIds": [
+    "eleven_lipsync_v1"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "coverage": "complete",
+  "serviceMode": "standard",
+  "unit": "per_minute",
+  "quotes": {
+    "USD": {
+      "source": "source:elevenlabs/api-pricing",
+      "sources": [
+        "source:elevenlabs/docs-lipsync",
+        "source:elevenlabs/terms-of-use"
+      ],
+      "coverage": "complete",
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": {
+          "price": "3.3",
+          "unit": "per_minute",
+          "note": "Up to 1080p MP4 output ($3.30/minute) per elevenlabs.io/pricing/api."
+        }
+      },
+      "rules": {
+        "resolution_4k": {
+          "kind": "surcharge",
+          "name": "4K output resolution rate",
+          "effect": "absolute_replace",
+          "when": {
+            "field": "resolution",
+            "op": "eq",
+            "value": "4k"
+          },
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "4.95"
+          },
+          "source": "source:elevenlabs/api-pricing",
+          "note": "4K output resolution billed at $4.95/minute (1.5x base 1080p rate)."
+        }
+      },
+      "notes": "Tax-exclusive USD list rate ($3.30/minute up to 1080p; $4.95/minute at 4K)."
+    }
+  }
+}

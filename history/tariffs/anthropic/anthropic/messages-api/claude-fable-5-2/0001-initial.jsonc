@@ -1,0 +1,263 @@
+{
+  "changeId": "0001-initial",
+  "subject": "service:anthropic/anthropic/messages-api#prices/claude-fable-5-2",
+  "subjectPath": "providers/anthropic/anthropic/services/messages-api/prices/claude-fable-5-2.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Establish initial history baseline including live-verified update: Extend Anthropic batch_api 50% discount affects and combination charges to include cache_write_5m, cache_write_1h, and cache_read per verbatim Claude pricing docs.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:anthropic/anthropic"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "claude-fable-5-2"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/quotes/USD": "source:anthropic/pricing"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/market",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-29"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "claude-fable-5-2-standard"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global_or_us_opt_in"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:anthropic/pricing",
+          "sources": [
+            "source:anthropic/pricing",
+            "source:anthropic/prompt-caching",
+            "source:anthropic/batch-processing",
+            "source:anthropic/data-residency",
+            "source:anthropic/fast-mode"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-29",
+            "checkedAt": "2026-12-29"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "8",
+            "output": "40",
+            "cache_write_5m": "10",
+            "cache_write_1h": "16",
+            "cache_read": "0.2",
+            "batch_input": "4",
+            "batch_output": "20"
+          },
+          "rules": {
+            "batch_api": {
+              "kind": "service_tier",
+              "tier": "batch",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "output",
+                "cache_write_5m",
+                "cache_write_1h",
+                "cache_read"
+              ],
+              "multiplier": "0.5",
+              "when": {
+                "kind": "endpoint_matches",
+                "field": "endpoint",
+                "op": "eq",
+                "value": "/v1/messages/batches"
+              },
+              "source": "source:anthropic/batch-processing",
+              "note": "Message Batches API applies a 50% discount across input, output, 5m/1h cache writes, and cache reads (per platform.claude.com/docs/en/about-claude/pricing.md: 'Cache multipliers stack with other pricing modifiers, including the Batch API discount and data residency') [allow-cache-write-discount]."
+            },
+            "us_data_residency": {
+              "kind": "region_adjustment",
+              "region": "us",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "output",
+                "cache_write_5m",
+                "cache_write_1h",
+                "cache_read",
+                "batch_input",
+                "batch_output"
+              ],
+              "multiplier": "1.1",
+              "when": {
+                "kind": "processing_scope_matches",
+                "field": "inference_geo",
+                "op": "eq",
+                "value": "us"
+              },
+              "source": "source:anthropic/data-residency",
+              "note": "US-only inference (inference_geo='us') adds a 1.1x multiplier across all token categories on Claude 4.6+ models."
+            },
+            "fast_mode": {
+              "kind": "service_tier",
+              "tier": "fast",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "output",
+                "cache_write_5m",
+                "cache_write_1h",
+                "cache_read"
+              ],
+              "multiplier": "2",
+              "when": {
+                "kind": "body_matches",
+                "field": "speed",
+                "op": "eq",
+                "value": "fast"
+              },
+              "source": "source:anthropic/fast-mode",
+              "note": "Fast mode (speed='fast') available on Claude API at 2x standard token rates; incompatible with Batch API."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "stack",
+              "order": [
+                "batch_api",
+                "us_data_residency"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "input",
+                "output",
+                "cache_write_5m",
+                "cache_write_1h",
+                "cache_read"
+              ],
+              "source": "source:anthropic/pricing",
+              "note": "Message Batches 50% discount stacks multiplicatively with US data residency (1.1x)."
+            },
+            {
+              "kind": "exclusive",
+              "members": [
+                "fast_mode",
+                "batch_api"
+              ],
+              "charges": [
+                "input",
+                "output",
+                "cache_write_5m",
+                "cache_write_1h",
+                "cache_read"
+              ],
+              "source": "source:anthropic/fast-mode",
+              "note": "Fast mode is not supported with the Message Batches API."
+            },
+            {
+              "kind": "stack",
+              "order": [
+                "fast_mode",
+                "us_data_residency"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "input",
+                "output",
+                "cache_write_5m",
+                "cache_write_1h",
+                "cache_read"
+              ],
+              "source": "source:anthropic/pricing",
+              "note": "Fast mode stacks multiplicatively with US data residency (1.1x)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/resourceRefs",
+      "newValue": [
+        "resource:anthropic/web-search",
+        "resource:anthropic/code-execution"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:anthropic/anthropic"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:anthropic/anthropic/messages-api"
+    },
+    {
+      "op": "add",
+      "path": "/serviceMode",
+      "newValue": "standard_and_batch"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:anthropic/claude-fable-5-2"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ],
+  "sources": [
+    "source:anthropic/pricing",
+    "source:anthropic/prompt-caching",
+    "source:anthropic/batch-processing"
+  ]
+}

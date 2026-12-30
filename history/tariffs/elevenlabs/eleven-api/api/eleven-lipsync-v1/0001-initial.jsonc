@@ -1,0 +1,144 @@
+{
+  "changeId": "0001-initial",
+  "subject": "service:elevenlabs/eleven-api/api#prices/eleven-lipsync-v1",
+  "subjectPath": "providers/elevenlabs/eleven-api/services/api/prices/eleven-lipsync-v1.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T14:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial verified first-party USD tariff for elevenlabs/eleven-lipsync-v1 observed on 2026-12-30.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:elevenlabs/elevenlabs"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "eleven_lipsync_v1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "eleven-lipsync-v1"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:elevenlabs/api-pricing",
+          "sources": [
+            "source:elevenlabs/docs-lipsync",
+            "source:elevenlabs/terms-of-use"
+          ],
+          "coverage": "complete",
+          "unit": "per_minute",
+          "pricingStatus": "public",
+          "charges": {
+            "video_output": {
+              "price": "3.3",
+              "unit": "per_minute",
+              "note": "Up to 1080p MP4 output ($3.30/minute) per elevenlabs.io/pricing/api."
+            }
+          },
+          "rules": {
+            "resolution_4k": {
+              "kind": "surcharge",
+              "name": "4K output resolution rate",
+              "effect": "absolute_replace",
+              "when": {
+                "field": "resolution",
+                "op": "eq",
+                "value": "4k"
+              },
+              "affects": [
+                "video_output"
+              ],
+              "charges": {
+                "video_output": "4.95"
+              },
+              "source": "source:elevenlabs/api-pricing",
+              "note": "4K output resolution billed at $4.95/minute (1.5x base 1080p rate)."
+            }
+          },
+          "notes": "Tax-exclusive USD list rate ($3.30/minute up to 1080p; $4.95/minute at 4K)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:elevenlabs/elevenlabs"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:elevenlabs/eleven-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/serviceMode",
+      "newValue": "standard"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:elevenlabs/eleven-lipsync-v1"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_minute"
+    }
+  ],
+  "sources": [
+    "source:elevenlabs/api-pricing",
+    "source:elevenlabs/docs-lipsync"
+  ]
+}
