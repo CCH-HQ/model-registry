@@ -1,0 +1,98 @@
+{
+  "changeId": "chg-2026-12-30-org-fashn-fashn-watch-sources",
+  "subject": "org:fashn/fashn",
+  "subjectPath": "org/fashn/fashn/org.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "fact_update",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T12:05:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "agent:cch-hq-registry-bot",
+    "role": "trusted_agent",
+    "identity": "bot@cch-hq.org"
+  },
+  "reason": "Add verified watchSources update-monitoring URLs (5 source(s)) for org:fashn/fashn.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/watchSources",
+      "newValue": [
+        {
+          "url": "https://api.fashn.ai/v1/models",
+          "kind": "models_api",
+          "format": "json",
+          "scope": [
+            "new_models",
+            "model_specs"
+          ],
+          "authRequired": true,
+          "official": true,
+          "label": "FASHN /v1/models API",
+          "notes": "requires API key (HTTP 401 unauthenticated)"
+        },
+        {
+          "url": "https://docs.fashn.ai/llms.txt",
+          "kind": "llms_txt",
+          "format": "markdown",
+          "scope": [
+            "new_models",
+            "model_specs",
+            "pricing",
+            "deprecations",
+            "changelog"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "FASHN Docs llms.txt"
+        },
+        {
+          "url": "https://docs.fashn.ai/llms-full.txt",
+          "kind": "llms_txt",
+          "format": "markdown",
+          "scope": [
+            "new_models",
+            "model_specs",
+            "pricing",
+            "changelog"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "FASHN Docs llms-full.txt"
+        },
+        {
+          "url": "https://fashn.ai/pricing",
+          "kind": "pricing_page",
+          "format": "html",
+          "scope": [
+            "pricing"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "FASHN Pricing"
+        },
+        {
+          "url": "https://huggingface.co/fashn-ai",
+          "kind": "model_hub",
+          "format": "html",
+          "scope": [
+            "new_models",
+            "weights"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "FASHN AI on Hugging Face"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "source:fashn/home",
+    "source:fashn/terms",
+    "source:fashn/docs-lifecycle"
+  ]
+}

@@ -1,11 +1,66 @@
 {
   "name": "FASHN API",
   "operator": "org:fashn/fashn",
-  "homepage": "https://docs.fashn.ai/api-overview/model-lifecycle",
   "description": {
     "zh-CN": "FASHN AI 官方开发者托管接口平台，通过统一异步运行端点与专属代理接口提供虚拟试穿、服装电商摄影、图像编辑与时尚视频生成服务。",
     "en": "FASHN AI's official hosted developer API providing virtual try-on, fashion photography, apparel editing, video synthesis, and agentic creative endpoints."
   },
+  "homepage": "https://docs.fashn.ai/api-overview/model-lifecycle",
+  "watchSources": [
+    {
+      "url": "https://api.fashn.ai/v1/models",
+      "kind": "models_api",
+      "format": "json",
+      "scope": [
+        "new_models",
+        "model_specs"
+      ],
+      "authRequired": true,
+      "official": true,
+      "label": "FASHN /v1/models API",
+      "notes": "requires API key (HTTP 401 unauthenticated)"
+    },
+    {
+      "url": "https://docs.fashn.ai/llms.txt",
+      "kind": "llms_txt",
+      "format": "markdown",
+      "scope": [
+        "new_models",
+        "model_specs",
+        "pricing",
+        "deprecations",
+        "changelog"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "FASHN Docs llms.txt"
+    },
+    {
+      "url": "https://docs.fashn.ai/llms-full.txt",
+      "kind": "llms_txt",
+      "format": "markdown",
+      "scope": [
+        "new_models",
+        "model_specs",
+        "pricing",
+        "changelog"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "FASHN Docs llms-full.txt"
+    },
+    {
+      "url": "https://fashn.ai/pricing",
+      "kind": "pricing_page",
+      "format": "html",
+      "scope": [
+        "pricing"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "FASHN Pricing"
+    }
+  ],
   "sources": [
     "source:fashn/docs-lifecycle",
     "source:fashn/api-pricing"
