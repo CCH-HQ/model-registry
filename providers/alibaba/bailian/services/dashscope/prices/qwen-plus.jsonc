@@ -1,0 +1,95 @@
+{
+  "offer": "qwen-plus",
+  "service": "service:alibaba/bailian/dashscope",
+  "target": "model:alibaba/qwen-plus",
+  "seller": "org:alibaba/alibaba-cloud",
+  "billingEntity": "org:alibaba/alibaba-cloud",
+  "callIds": [
+    "qwen-plus",
+    "qwen-plus-2025-12-01"
+  ],
+  "accessRegion": "cn-beijing",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "combinations": [
+    {
+      "kind": "stack",
+      "order": [
+        "volume",
+        "batch"
+      ],
+      "basis": "previous_result",
+      "charges": [
+        "input",
+        "output"
+      ],
+      "source": "source:alibaba/pricing-zh",
+      "note": "Batch 50% discount applies on top of the active prompt-length volume tier."
+    }
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:alibaba/pricing-zh",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "rules": {
+        "volume": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "output",
+            "reasoning"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "0_to_128k": {
+              "gt": 0,
+              "lte": 128000,
+              "charges": {
+                "input": "0.8",
+                "output": "2",
+                "reasoning": "8"
+              }
+            },
+            "128k_to_256k": {
+              "gt": 128000,
+              "lte": 256000,
+              "charges": {
+                "input": "2.4",
+                "output": "20",
+                "reasoning": "24"
+              }
+            },
+            "256k_to_1m": {
+              "gt": 256000,
+              "lte": 1000000,
+              "charges": {
+                "input": "4.8",
+                "output": "48",
+                "reasoning": "64"
+              }
+            }
+          }
+        },
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "reasoning"
+          ],
+          "multiplier": "0.5",
+          "note": "Official Bailian Batch API 50% discount."
+        }
+      },
+      "notes": "Official Bailian China mainland tiered CNY schedule for qwen-plus / qwen-plus-2025-12-01; reasoning charge represents thinking-mode output rate (8 / 24 / 64 CNY per 1M tokens)."
+    }
+  }
+}

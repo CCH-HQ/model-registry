@@ -1,0 +1,88 @@
+{
+  "changeId": "moonshot-kimi-k3.1-pro-tariff-0002",
+  "subject": "service:moonshot/kimi-platform/api#prices/kimi-k3.1-pro",
+  "subjectPath": "providers/moonshot/kimi-platform/services/api/prices/kimi-k3.1-pro.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T00:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Split high-speed SKU kimi-k3.1-pro-highspeed into standalone model and tariff; base tariff now covers kimi-k3.1-pro only.",
+  "sources": [
+    "source:moonshot/pricing-chat-zh",
+    "source:moonshot/pricing-chat-en"
+  ],
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/callIds",
+      "oldValue": [
+        "kimi-k3.1-pro",
+        "kimi-k3.1-pro-highspeed"
+      ],
+      "newValue": [
+        "kimi-k3.1-pro"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/observedOn",
+      "oldValue": "2026-12-29",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/CNY/rules/highspeed",
+      "oldValue": {
+        "kind": "service_tier",
+        "tier": "highspeed",
+        "effect": "absolute_replace",
+        "affects": [
+          "input",
+          "output",
+          "cache_read",
+          "cache_write_5m",
+          "cache_write_1h"
+        ],
+        "charges": {
+          "input": "26",
+          "output": "136",
+          "cache_read": "1.3",
+          "cache_write_5m": "26",
+          "cache_write_1h": "52"
+        },
+        "note": "kimi-k3.1-pro-highspeed (~2-3x decoding speed); cache_read remains 1.3 CNY/M."
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/USD/rules/highspeed",
+      "oldValue": {
+        "kind": "service_tier",
+        "tier": "highspeed",
+        "effect": "absolute_replace",
+        "affects": [
+          "input",
+          "output",
+          "cache_read",
+          "cache_write_5m",
+          "cache_write_1h"
+        ],
+        "charges": {
+          "input": "4",
+          "output": "20",
+          "cache_read": "0.2",
+          "cache_write_5m": "4",
+          "cache_write_1h": "8"
+        }
+      }
+    }
+  ]
+}

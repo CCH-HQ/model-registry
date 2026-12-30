@@ -1,0 +1,81 @@
+{
+  "changeId": "minimax-m4-tariff-0002",
+  "subject": "service:minimax/platform/api#prices/minimax-m4",
+  "subjectPath": "providers/minimax/platform/services/api/prices/minimax-m4.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T00:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Split high-speed SKU MiniMax-M4-Highspeed into standalone model and tariff; base tariff now covers MiniMax-M4 only.",
+  "sources": [
+    "source:minimax/pricing-zh",
+    "source:minimax/pricing-en"
+  ],
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/callIds",
+      "oldValue": [
+        "MiniMax-M4",
+        "MiniMax-M4-Highspeed"
+      ],
+      "newValue": [
+        "MiniMax-M4"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/observedOn",
+      "oldValue": "2026-12-29",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/CNY/rules",
+      "oldValue": {
+        "highspeed": {
+          "kind": "service_tier",
+          "tier": "highspeed",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "charges": {
+            "input": "10",
+            "output": "40",
+            "cache_read": "0.6"
+          }
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/USD/rules/highspeed",
+      "oldValue": {
+        "kind": "service_tier",
+        "tier": "highspeed",
+        "effect": "absolute_replace",
+        "affects": [
+          "input",
+          "output",
+          "cache_read"
+        ],
+        "charges": {
+          "input": "1.6",
+          "output": "6.2",
+          "cache_read": "0.1"
+        }
+      }
+    }
+  ]
+}

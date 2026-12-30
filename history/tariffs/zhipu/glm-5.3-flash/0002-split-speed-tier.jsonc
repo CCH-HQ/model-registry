@@ -1,0 +1,84 @@
+{
+  "changeId": "zhipu-glm-5.3-flash-tariff-0002",
+  "subject": "service:zhipu/bigmodel/api#prices/glm-5.3-flash",
+  "subjectPath": "providers/zhipu/bigmodel/services/api/prices/glm-5.3-flash.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T00:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Split high-speed SKU glm-5.3-flashx into standalone model and tariff; base tariff now covers glm-5.3-flash only.",
+  "sources": [
+    "source:zhipu/pricing-zh",
+    "source:zhipu/pricing-en"
+  ],
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/callIds",
+      "oldValue": [
+        "glm-5.3-flash",
+        "glm-5.3-flashx"
+      ],
+      "newValue": [
+        "glm-5.3-flash"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/observedOn",
+      "oldValue": "2026-12-29",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/CNY/rules",
+      "oldValue": {
+        "flashx": {
+          "kind": "service_tier",
+          "tier": "flashx",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "charges": {
+            "input": "2",
+            "output": "7",
+            "cache_read": "0.57"
+          },
+          "note": "glm-5.3-flashx high-speed tier (~200 tok/s)."
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/USD/rules",
+      "oldValue": {
+        "flashx": {
+          "kind": "service_tier",
+          "tier": "flashx",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "charges": {
+            "input": "0.37",
+            "output": "1.25",
+            "cache_read": "0.075"
+          }
+        }
+      }
+    }
+  ]
+}

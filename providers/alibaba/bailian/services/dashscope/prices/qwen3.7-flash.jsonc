@@ -1,0 +1,90 @@
+{
+  "offer": "qwen3.7-flash",
+  "service": "service:alibaba/bailian/dashscope",
+  "target": "model:alibaba/qwen3.7-flash",
+  "seller": "org:alibaba/alibaba-cloud",
+  "billingEntity": "org:alibaba/alibaba-cloud",
+  "callIds": [
+    "qwen3.7-flash",
+    "qwen3.7-flash-2026-07-15"
+  ],
+  "accessRegion": "cn-beijing",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "combinations": [
+    {
+      "kind": "stack",
+      "order": [
+        "volume",
+        "batch"
+      ],
+      "basis": "previous_result",
+      "charges": [
+        "input",
+        "output"
+      ],
+      "source": "source:alibaba/pricing-zh",
+      "note": "Batch 50% discount applies on top of the active prompt-length volume tier."
+    }
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:alibaba/pricing-zh",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "rules": {
+        "volume": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "0_to_32k": {
+              "gt": 0,
+              "lte": 32000,
+              "charges": {
+                "input": "0.2",
+                "output": "0.8"
+              }
+            },
+            "32k_to_256k": {
+              "gt": 32000,
+              "lte": 256000,
+              "charges": {
+                "input": "0.6",
+                "output": "2.4"
+              }
+            },
+            "256k_to_1m": {
+              "gt": 256000,
+              "lte": 1000000,
+              "charges": {
+                "input": "1.2",
+                "output": "4.8"
+              }
+            }
+          }
+        },
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "note": "Official Bailian Batch API 50% discount."
+        }
+      },
+      "notes": "Official Bailian China mainland tiered CNY schedule for qwen3.7-flash across thinking and non-thinking modes; international 0-32K tier is 0.225 / 0.974 CNY."
+    }
+  }
+}
