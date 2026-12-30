@@ -1,0 +1,162 @@
+{
+  "changeId": "chg:models/alibaba/qwen3.6-plus/0001-initial",
+  "subject": "model:alibaba/qwen3.6-plus",
+  "subjectPath": "models/alibaba/qwen3.6-plus/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-04-02"
+  },
+  "recordedAt": "2026-12-30T12:35:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:alibaba/qwen3.6-plus in Round 16 (EXT-M1b-M2).",
+  "sources": [
+    "source:alibaba/models-zh",
+    "source:alibaba/pricing-zh"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Qwen3.6 Plus 是阿里云通义千问推出的商业通用多模态推理模型，隶属 Qwen Plus 系列，支持长达 100 万词元上下文窗口与 65536 词元最大输出。模型原生融合文本、图像与视频理解能力，并支持思考模式、工具调用与结构化输出，面向均衡性能与吞吐效率的生产任务。作为闭源托管模型部署于阿里云百炼 DashScope 平台，提供实时调用、批量离线推理与上下文缓存能力。适用于长文档分析、多模态问答、代码工程辅助与企业级智能体编排。",
+        "en": "Qwen3.6 Plus is a commercial general-purpose multimodal reasoning model in Alibaba's Qwen Plus family, supporting a 1,000,000-token context window and up to 65,536 output tokens. It natively integrates text, image, and video comprehension alongside controllable reasoning, function calling, and structured output generation for balanced production workloads. Delivered as a proprietary hosted API on Alibaba Cloud DashScope with real-time inference, batch processing, and context caching support, it addresses long-document synthesis, multimodal analysis, software engineering, and enterprise agent orchestration."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:d0cbaf8907c03138de761c34cc73443d7353eec5a3aa048ec222a4b26a04cc37",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:d0cbaf8907c03138de761c34cc73443d7353eec5a3aa048ec222a4b26a04cc37",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:alibaba/qwen-plus"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "reasoning": true,
+        "function_calling": true,
+        "structured_output": true,
+        "vision": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 1000000,
+        "maxOutputTokens": 65536
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Qwen3.6 Plus"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:alibaba/qwen"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-04-02",
+        "dateStatus": "confirmed",
+        "source": "source:alibaba/pricing-zh",
+        "sourceKind": "pricing_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:alibaba/models-zh",
+        "source:alibaba/pricing-zh"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "image-understanding"
+      ]
+    }
+  ]
+}

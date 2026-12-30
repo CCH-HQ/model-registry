@@ -1,0 +1,147 @@
+{
+  "changeId": "chg:models/bytedance/cola-dlm/0001-initial",
+  "subject": "model:bytedance/cola-dlm",
+  "subjectPath": "models/bytedance/cola-dlm/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-05-15"
+  },
+  "recordedAt": "2026-12-30T12:35:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:bytedance/cola-dlm in Round 16 (EXT-M1b-M2).",
+  "sources": [
+    "source:bytedance/hf-cola-dlm"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "diffusion",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/ByteDance-Seed/Cola-DLM"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Cola-DLM 是字节跳动 Seed 团队开源的扩散语言模型检查点，隶属 Cola 研究家族，探索基于离散扩散机制的并行文本生成范式。与传统逐词元自回归解码不同，该模型通过迭代去噪方式同时预测多个序列位置，旨在为代码补全、结构化填充与并行采样研究提供可复现基线。权重依据宽松的 Apache-2.0 许可证发布于 Hugging Face，面向学术研究社区与非自回归推理引擎开发者开放使用。",
+        "en": "Cola-DLM is an open-weight discrete diffusion language model checkpoint from ByteDance Seed's Cola research family, investigating parallel text generation through iterative token denoising across sequence blocks. Unlike conventional left-to-right autoregressive decoders, it refines multiple token positions simultaneously to establish a clean, reproducible baseline for code infilling, structured text completion, and parallel sampling research. Released on Hugging Face under the permissive Apache-2.0 license, it targets academic researchers and systems engineers building non-autoregressive inference engines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:8bf5173ab721c507de769e7f8389086a56cbfd270d79b077b7ac462b631a2572",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:8bf5173ab721c507de769e7f8389086a56cbfd270d79b077b7ac462b631a2572",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:bytedance/cola"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "reasoning": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Cola-DLM"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:bytedance/seed"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-05-15",
+        "dateStatus": "confirmed",
+        "source": "source:bytedance/hf-cola-dlm",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:bytedance/hf-cola-dlm"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning"
+      ]
+    }
+  ]
+}

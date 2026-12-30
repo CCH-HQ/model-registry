@@ -1,0 +1,74 @@
+{
+  "offer": "ernie-5.5-flash-preview",
+  "service": "service:baidu/qianfan/qianfan-v2",
+  "target": "model:baidu/ernie-5.5-flash-preview",
+  "seller": "org:baidu/baidu",
+  "billingEntity": "org:baidu/baidu",
+  "callIds": [
+    "ernie-5.5-flash-preview"
+  ],
+  "accessRegion": "cn-mainland",
+  "processingScope": "global",
+  "market": "GLOBAL",
+  "taxBehavior": "tax_inclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:baidu/qianfan-pricing-cn-v5",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2",
+        "cache_read": "0.2",
+        "output": "8"
+      },
+      "peak": {
+        "input": "2",
+        "cache_read": "0.2",
+        "output": "8"
+      },
+      "offPeak": {
+        "input": "1",
+        "cache_read": "0.1",
+        "output": "4"
+      },
+      "rules": {
+        "off_peak_window": {
+          "kind": "schedule",
+          "timezone": "Asia/Shanghai",
+          "windows": [
+            {
+              "start": "22:00",
+              "end": "08:00",
+              "rate": "offPeak",
+              "label": "China Mainland off-peak 50% discount window (22:00-08:00 UTC+8)"
+            }
+          ],
+          "defaultRate": "peak",
+          "timeBasis": "request_start",
+          "source": "source:baidu/qianfan-pricing-cn-v5",
+          "note": "China Mainland off-peak schedule (22:00-08:00 UTC+8) bills at 50% of daytime peak rates (1/0.1/4 CNY per 1M tokens)."
+        }
+      },
+      "notes": "China Mainland CNY rates: Peak (08:00-22:00 UTC+8) 2/0.2/8 CNY per 1M tokens; Off-peak (22:00-08:00 UTC+8) 1/0.1/4 CNY per 1M tokens."
+    },
+    "USD": {
+      "source": "source:baidu/qianfan-pricing-intl-usd",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.28",
+        "cache_read": "0.028",
+        "output": "1.13"
+      },
+      "notes": "Baidu AI Cloud Qianfan International USD list rates."
+    }
+  }
+}

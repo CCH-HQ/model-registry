@@ -1,0 +1,165 @@
+{
+  "changeId": "chg:models/xiaomi/mimo-7b-rl/0001-initial",
+  "subject": "model:xiaomi/mimo-7b-rl",
+  "subjectPath": "models/xiaomi/mimo-7b-rl/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-04-29"
+  },
+  "recordedAt": "2026-12-30T12:35:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:xiaomi/mimo-7b-rl in Round 16 (EXT-M1b-M2).",
+  "sources": [
+    "source:xiaomi/hf-mimo-7b-rl",
+    "source:xiaomi/arxiv-2505-07608"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/XiaomiMiMo/MiMo-7B-RL",
+        "parameters": {
+          "total": {
+            "raw": "7.8B",
+            "exact": 7833409536
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "MiMo-7B-RL 是小米大模型团队于 2025 年 4 月开源的首款推理导向基础语言模型，总参数量约 78.3 亿，配置 32768 词元上下文窗口，预训练与强化学习方法详见技术报告 arXiv:2505.07608。模型从预训练阶段即针对推理数据配比与多词元预测目标协同设计，并结合面向数学与编程竞赛题的可验证奖励强化学习完成训练。权重基于 MIT 许可证开源于 Hugging Face，是小米 MiMo 系列的技术开篇基座。",
+        "en": "MiMo-7B-RL is Xiaomi's inaugural April 2025 open-weight reasoning-oriented language model, totaling 7.83 billion parameters with a 32,768-token context window as documented in technical report arXiv:2505.07608. Co-designed from pretraining with reasoning-rich mathematical and code corpora plus multi-token prediction heads before undergoing verifiable-reward reinforcement learning on complex mathematics and competitive programming problems, its checkpoint is published under the permissive MIT license on Hugging Face as the foundational starting point of the Xiaomi MiMo model lineage."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:a3a303843aebd73eace1cd487805ee50801c8b1b7704d308be97048889c022bd",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:a3a303843aebd73eace1cd487805ee50801c8b1b7704d308be97048889c022bd",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:xiaomi/mimo-v1"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "reasoning": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "MiMo-7B-RL"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:xiaomi/xiaomi"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-04-29",
+        "dateStatus": "confirmed",
+        "source": "source:xiaomi/hf-mimo-7b-rl",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:xiaomi/hf-mimo-7b-rl",
+        "source:xiaomi/arxiv-2505-07608"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "code"
+      ]
+    }
+  ]
+}

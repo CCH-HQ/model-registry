@@ -1,0 +1,54 @@
+{
+  "offer": "happyoyster-1.5-adventure-per-second",
+  "service": "service:alibaba/bailian/dashscope",
+  "target": "model:alibaba/happyoyster-1.5-adventure",
+  "seller": "org:alibaba/alibaba-cloud",
+  "billingEntity": "org:alibaba/alibaba-cloud",
+  "callIds": [
+    "happyoyster-1.5-adventure"
+  ],
+  "accessRegion": "cn-beijing",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "observedOn": "2026-12-30",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:alibaba/pricing-zh",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.2",
+        "request": {
+          "price": "0.05",
+          "status": "priced",
+          "unit": "per_request"
+        }
+      },
+      "rateTables": {
+        "experience_480p": {
+          "video_output": "0.2"
+        },
+        "experience_720p": {
+          "video_output": "0.3"
+        }
+      },
+      "rules": {
+        "intl_singapore": {
+          "kind": "region_adjustment",
+          "region": "ap-southeast-1",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.224586"
+          },
+          "note": "International CNY schedule: world creation 0.056146 CNY/req, experience 480P 0.224586 CNY/s, 720P 0.336878 CNY/s."
+        }
+      },
+      "notes": "World creation is billed at 0.05 CNY/request (CN) plus interactive experience streaming at 0.2 CNY/s (480P) or 0.3 CNY/s (720P)."
+    }
+  }
+}

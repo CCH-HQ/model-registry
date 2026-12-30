@@ -1,0 +1,63 @@
+{
+  "offer": "glm-5-turbo-standard",
+  "service": "service:zhipu/bigmodel/api",
+  "target": "model:zhipu/glm-5-turbo",
+  "seller": "org:zhipu/zhipu",
+  "billingEntity": "org:zhipu/zhipu",
+  "callIds": [
+    "glm-5-turbo"
+  ],
+  "accessRegion": "cn-mainland",
+  "processingScope": "cn-mainland",
+  "serviceMode": "realtime",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:zhipu/pricing-zh",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "5",
+        "cache_read": "1.2",
+        "output": "22"
+      },
+      "rules": {
+        "context_length_tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "0_32k": {
+              "gte": 0,
+              "lt": 32000,
+              "charges": {
+                "input": "5",
+                "cache_read": "1.2",
+                "output": "22"
+              }
+            },
+            "32k_plus": {
+              "gte": 32000,
+              "lte": 200000,
+              "charges": {
+                "input": "7",
+                "cache_read": "1.8",
+                "output": "26"
+              }
+            }
+          }
+        }
+      },
+      "notes": "BigModel CNY tiered by input length: [0, 32K) 5/1.2/22 CNY/M; >=32K 7/1.8/26 CNY/M; cache storage limited-time free."
+    }
+  }
+}

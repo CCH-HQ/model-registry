@@ -1,0 +1,96 @@
+{
+  "name": "Shieldstral 1.0 3B",
+  "family": "family:mistral/shieldstral",
+  "publisher": "org:mistral/mistral",
+  "revision": "2026-12-30.1",
+  "tasks": [
+    "text-generation",
+    "moderation"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-07-16",
+    "dateStatus": "confirmed",
+    "source": "source:mistral/hf-shieldstral-1-0-3b",
+    "sourceKind": "model_card"
+  },
+  "derivedFrom": [
+    {
+      "baseModel": "model:mistral/ministral-3-3b",
+      "method": "finetune",
+      "author": "org:mistral/mistral",
+      "modelCard": "https://huggingface.co/mistralai/Shieldstral-1.0-3B",
+      "weightsUrl": "https://huggingface.co/mistralai/Shieldstral-1.0-3B",
+      "license": "Apache-2.0",
+      "note": "Post-trained from Ministral 3 3B for safety guardrail classification and prompt-injection defense."
+    }
+  ],
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/mistralai/Shieldstral-1.0-3B",
+    "parameters": {
+      "total": {
+        "raw": "3.8B",
+        "exact": 3849090048
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 262144
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open_weights": true
+  },
+  "description": {
+    "zh-CN": "Shieldstral 1.0 3B 是 Mistral AI 基于 Ministral 3 3B 后训练发布的开源安全防护与提示词注入检测模型，总参数量 38.5 亿，支持 262144 词元超长上下文，技术细节发表于论文 arXiv:2607.25857。模型用于实时审查用户输入与模型回复中的违规内容、越狱攻击及智能体越权指令，可在单卡或轻量推理服务中低延迟运行。权重依据 Apache-2.0 许可证在 Hugging Face 公开，适合企业私有化模型网关安全护栏部署。",
+    "en": "Shieldstral 1.0 3B is an open-weight safety moderation and prompt-injection defense model from Mistral AI post-trained from Ministral 3 3B, totaling 3.85 billion parameters with a 262,144-token context window and documented in arXiv:2607.25857. It inspects user prompts, model outputs, and long agent traces for policy violations, jailbreaks, and unsafe tool instructions at low serving latency. Published on Hugging Face under the Apache-2.0 license, it fits self-hosted enterprise inference guardrails and compliance pipelines."
+  },
+  "sources": [
+    "source:mistral/hf-shieldstral-1-0-3b",
+    "source:mistral/arxiv-2607-25857"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/modalities",
+        "/tasks",
+        "/limits",
+        "/features"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:8715d2a9c077fd187cfb3db1177a382221223943de9c074d5011f0bbe6f545e5",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/modalities",
+        "/tasks",
+        "/limits",
+        "/features"
+      ],
+      "revision": "2026-12-30",
+      "factFingerprint": "sha256:8715d2a9c077fd187cfb3db1177a382221223943de9c074d5011f0bbe6f545e5",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

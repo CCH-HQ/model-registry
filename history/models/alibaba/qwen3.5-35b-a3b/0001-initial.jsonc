@@ -1,0 +1,171 @@
+{
+  "changeId": "chg:models/alibaba/qwen3.5-35b-a3b/0001-initial",
+  "subject": "model:alibaba/qwen3.5-35b-a3b",
+  "subjectPath": "models/alibaba/qwen3.5-35b-a3b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-02-23"
+  },
+  "recordedAt": "2026-12-30T12:35:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:alibaba/qwen3.5-35b-a3b in Round 16 (EXT-M1b-M2).",
+  "sources": [
+    "source:alibaba/hf-qwen3-5-35b-a3b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+        "parameters": {
+          "total": {
+            "raw": "35B",
+            "exact": 35951822704
+          },
+          "activePerToken": {
+            "raw": "3B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Qwen3.5-35B-A3B 是阿里云通义千问团队发布的 Qwen3.5 系列开源权重轻量稀疏混合专家模型，总参数 359.5 亿、激活约 30 亿，256 专家选 8，适合工作站与高性价比私有推理部署。该模型原生支持 262144 词元上下文窗口，覆盖文本、图像与视频多模态输入，并具备思考模式切换、函数调用与结构化文本生成特性。模型权重基于宽松的 Apache-2.0 许可证在 Hugging Face 公开发布，便于开发者开展本地推理、量化分发以及面向垂直领域的继续微调。",
+        "en": "Qwen3.5-35B-A3B is an open-weight release in Alibaba's Qwen3.5 series, serving as a compact sparse Mixture-of-Experts multimodal model totaling 35.95 billion parameters with roughly 3 billion active per token via 256-expert top-8 routing, built for local workstations and cost-efficient self-hosted multimodal inference. It provides a native 262,144-token context window supporting text, image, and video inputs alongside controllable thinking modes, function calling, and structured outputs. Published on Hugging Face under the permissive Apache-2.0 license, the weights enable straightforward local serving, community quantization, and domain-specific fine-tuning."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:bb8a6c38e22d5617f0f93f55c2e3bdab184e8e2b9cc2625a18d5227af7b966e0",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:bb8a6c38e22d5617f0f93f55c2e3bdab184e8e2b9cc2625a18d5227af7b966e0",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:alibaba/qwen"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "reasoning": true,
+        "function_calling": true,
+        "structured_output": true,
+        "vision": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 262144
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Qwen3.5-35B-A3B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:alibaba/qwen"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-02-23",
+        "dateStatus": "confirmed",
+        "source": "source:alibaba/hf-qwen3-5-35b-a3b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:alibaba/hf-qwen3-5-35b-a3b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "image-understanding"
+      ]
+    }
+  ]
+}

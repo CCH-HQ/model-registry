@@ -1,0 +1,104 @@
+{
+  "offer": "ernie-5.1",
+  "service": "service:baidu/qianfan/qianfan-v2",
+  "target": "model:baidu/ernie-5.1",
+  "seller": "org:baidu/baidu",
+  "billingEntity": "org:baidu/baidu",
+  "callIds": [
+    "ernie-5.1"
+  ],
+  "accessRegion": "cn-mainland",
+  "processingScope": "global",
+  "market": "GLOBAL",
+  "taxBehavior": "tax_inclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:baidu/qianfan-pricing-cn-v5",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "4",
+        "output": "18"
+      },
+      "rules": {
+        "context_length_tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "0_32k": {
+              "gt": 0,
+              "lte": 32000,
+              "charges": {
+                "input": "4",
+                "output": "18"
+              }
+            },
+            "32k_128k": {
+              "gt": 32000,
+              "lte": 128000,
+              "charges": {
+                "input": "6",
+                "output": "22"
+              }
+            }
+          }
+        }
+      }
+    },
+    "USD": {
+      "source": "source:baidu/qianfan-pricing-intl-usd",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.56",
+        "output": "2.53"
+      },
+      "rules": {
+        "context_length_tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "0_32k": {
+              "gt": 0,
+              "lte": 32000,
+              "charges": {
+                "input": "0.56",
+                "output": "2.53"
+              }
+            },
+            "32k_128k": {
+              "gt": 32000,
+              "lte": 128000,
+              "charges": {
+                "input": "0.84",
+                "output": "3.1"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "changeId": "chg:models/xiaomi/mimo-vl-7b-rl-2508/0001-initial",
+  "subject": "model:xiaomi/mimo-vl-7b-rl-2508",
+  "subjectPath": "models/xiaomi/mimo-vl-7b-rl-2508/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-08-07"
+  },
+  "recordedAt": "2026-12-30T12:35:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:xiaomi/mimo-vl-7b-rl-2508 in Round 16 (EXT-M1b-M2).",
+  "sources": [
+    "source:xiaomi/hf-mimo-vl-7b-rl-2508",
+    "source:xiaomi/arxiv-2506-03569"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/XiaomiMiMo/MiMo-VL-7B-RL-2508",
+        "parameters": {
+          "total": {
+            "raw": "8.3B",
+            "exact": 8306217216
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "MiMo-VL-7B-RL-2508 是小米于 2025 年 8 月发布的强化学习多模态视觉语言推理模型更新版本，总参数量 83.1 亿，支持 128K 上下文长度，训练框架详见论文 arXiv:2506.03569。模型融合混合在线强化学习与多阶段视觉指令微调，面向图形界面定位、数学与科学图文解题、长视频解析及细粒度光学字符识别任务。检查点遵循 MIT 许可证开源于 Hugging Face，适合单卡多模态推理服务与学术复现。",
+        "en": "MiMo-VL-7B-RL-2508 is Xiaomi's August 2025 reinforcement-learning vision-language reasoning checkpoint totaling 8.31 billion parameters with a 128,000-token context window, built on the training framework detailed in technical report arXiv:2506.03569. Combining mixed on-policy reinforcement learning with multi-stage multimodal post-training, it targets graphical user interface grounding, visual STEM problem solving, multi-frame video understanding, and fine-grained document OCR extraction. Released under the permissive MIT license on Hugging Face, it fits single-GPU multimodal serving and reproducible VLM reasoning research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:a95949b931a2e3cb8c9b517f90a927aa71044e72623e114ad5fd0504b13fe2ac",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:a95949b931a2e3cb8c9b517f90a927aa71044e72623e114ad5fd0504b13fe2ac",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:xiaomi/mimo-v1"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "reasoning": true,
+        "vision": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 128000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "MiMo-VL-7B-RL-2508"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:xiaomi/xiaomi"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-08-07",
+        "dateStatus": "confirmed",
+        "source": "source:xiaomi/hf-mimo-vl-7b-rl-2508",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:xiaomi/hf-mimo-vl-7b-rl-2508",
+        "source:xiaomi/arxiv-2506-03569"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "image-understanding",
+        "ocr"
+      ]
+    }
+  ]
+}

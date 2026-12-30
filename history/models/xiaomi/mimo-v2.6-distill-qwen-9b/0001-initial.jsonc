@@ -1,0 +1,182 @@
+{
+  "changeId": "chg:models/xiaomi/mimo-v2.6-distill-qwen-9b/0001-initial",
+  "subject": "model:xiaomi/mimo-v2.6-distill-qwen-9b",
+  "subjectPath": "models/xiaomi/mimo-v2.6-distill-qwen-9b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-09-21"
+  },
+  "recordedAt": "2026-12-30T12:35:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:xiaomi/mimo-v2.6-distill-qwen-9b in Round 16 (EXT-M1b-M2).",
+  "sources": [
+    "source:xiaomi/hf-mimo-v2-6-distill-qwen-9b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+        "parameters": {
+          "total": {
+            "raw": "9.4B",
+            "exact": 9409813744
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/derivedFrom",
+      "newValue": [
+        {
+          "baseModel": "model:alibaba/qwen3.5-9b",
+          "method": "distillation",
+          "author": "org:xiaomi/xiaomi",
+          "modelCard": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+          "weightsUrl": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+          "license": "MIT",
+          "note": "Distilled from MiMo-V2.6 onto the Qwen3.5-9B multimodal backbone."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "MiMo-V2.6-Distill-Qwen-9B 是小米大模型团队于 2026 年 9 月开源的紧凑级知识蒸馏多模态推理模型，隶属 MiMo V2.6 系列，总参数量 94.1 亿并支持 262144 词元超长上下文窗口。模型以 Qwen3.5-9B 为学生骨干并承接来自 MiMo-V2.6 教师模型的推理与多模态蒸馏训练，在单张消费级显卡上即可高效运行代码、数学及图文视频分析任务。检查点依据 MIT 许可证在 Hugging Face 公开，适合个人本地推理与边缘部署。",
+        "en": "MiMo-V2.6-Distill-Qwen-9B is a September 2026 compact open-weight distilled multimodal reasoning model in Xiaomi's MiMo V2.6 series, totaling 9.41 billion parameters with a native 262,144-token context window. Distilled from the MiMo-V2.6 teacher onto the Qwen3.5-9B multimodal student backbone, it brings strong coding, mathematical reasoning, and image-plus-video comprehension to single consumer GPUs. Released on Hugging Face under the permissive MIT license, it fits local developer workstations, offline assistants, and memory-constrained edge deployments."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:4de95d36585108822b65937897b66ed949e2421aba625378ca9446b4f7250d1a",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:4de95d36585108822b65937897b66ed949e2421aba625378ca9446b4f7250d1a",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:xiaomi/mimo-v2-6"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "reasoning": true,
+        "vision": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 262144
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "MiMo-V2.6-Distill-Qwen-9B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:xiaomi/xiaomi"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-09-21",
+        "dateStatus": "confirmed",
+        "source": "source:xiaomi/hf-mimo-v2-6-distill-qwen-9b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:xiaomi/hf-mimo-v2-6-distill-qwen-9b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "code",
+        "image-understanding"
+      ]
+    }
+  ]
+}

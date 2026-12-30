@@ -1,0 +1,151 @@
+{
+  "changeId": "chg:models/baidu/ernie-image-turbo/0001-initial",
+  "subject": "model:baidu/ernie-image-turbo",
+  "subjectPath": "models/baidu/ernie-image-turbo/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-04-02"
+  },
+  "recordedAt": "2026-12-30T12:35:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:baidu/ernie-image-turbo in Round 16 (EXT-M1b-M2).",
+  "sources": [
+    "source:baidu/hf-ernie-image-turbo"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "diffusion",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/baidu/ERNIE-Image-Turbo",
+        "parameters": {
+          "total": {
+            "raw": "8B",
+            "exact": 8033490048
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ERNIE-Image-Turbo 是百度发布的 80 亿参数高速步数文生图开源模型，隶属 ERNIE Image 家族，参数规模与基础版保持一致，专为少步数快速采样与低延迟图像生成场景优化。模型在显著减少扩散采样步数的同时维持中英文提示词对齐度与画面清晰度，降低单张图像推理耗时与算力开销。权重依据 Apache-2.0 许可证在 Hugging Face 开源，适用于交互式实时绘图、高并发在线生图服务及本地快速创意草图探索。",
+        "en": "ERNIE-Image-Turbo is the fast-sampling 8.03-billion-parameter counterpart in Baidu's ERNIE Image open-weight family, engineered for few-step low-latency text-to-image synthesis. Sharing the 8B parameter diffusion backbone while distilling inference to minimal denoising steps, it preserves bilingual Chinese and English prompt alignment and crisp visual structure with substantially reduced compute overhead. Released under the permissive Apache-2.0 license on Hugging Face, it fits interactive drawing tools, high-concurrency online image APIs, and rapid local visual sketching."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:c67a9cbfa2e7b14f8af782b6cf00d850101081b04b52a487d2aaf5ed85b30e94",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:c67a9cbfa2e7b14f8af782b6cf00d850101081b04b52a487d2aaf5ed85b30e94",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:baidu/ernie-image"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "image"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ERNIE-Image-Turbo"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:baidu/baidu"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-04-02",
+        "dateStatus": "confirmed",
+        "source": "source:baidu/hf-ernie-image-turbo",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:baidu/hf-ernie-image-turbo"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-generation"
+      ]
+    }
+  ]
+}

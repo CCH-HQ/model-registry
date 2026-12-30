@@ -1,0 +1,174 @@
+{
+  "changeId": "chg:models/zhipu/glm-5.1/0001-initial",
+  "subject": "model:zhipu/glm-5.1",
+  "subjectPath": "models/zhipu/glm-5.1/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-04-07"
+  },
+  "recordedAt": "2026-12-30T12:35:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:zhipu/glm-5.1 in Round 16 (EXT-M1b-M2).",
+  "sources": [
+    "source:zhipu/hf-glm-5-1",
+    "source:zhipu/glm-5-1-doc-zh",
+    "source:zhipu/pricing-zh",
+    "source:zhipu/pricing-en",
+    "source:zhipu/arxiv-2602-15763"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/zai-org/GLM-5.1",
+        "parameters": {
+          "total": {
+            "raw": "754B",
+            "exact": 753864139008
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GLM-5.1 是智谱推出的第五代增强型长程编程与推理稀疏混合专家模型，总参数量 7539 亿，采用 256 专家选 8 路由结构，支持 200K 上下文窗口与 128K 最大输出长度。模型面向跨多小时连续自主执行的软件工程与长程规划循环优化，同时以 MIT 开源权重发布于 Hugging Face 并在智谱 BigModel 中国站与 Z.AI 国际站提供托管 API。适用于仓库级代码研发、复杂多步工具编排与企业长程自动化智能体工作流。",
+        "en": "GLM-5.1 is Zhipu AI's fifth-generation long-horizon coding and reasoning sparse Mixture-of-Experts model, containing 753.86 billion parameters across a 256-expert top-8 routing architecture with a 202,752-token context window and up to 131,072 output tokens. Designed for autonomous multi-hour planning, iterative coding, and verification loops, it is available both as MIT-licensed open weights on Hugging Face and as a managed API on BigModel (CNY) and Z.AI (USD) for repository-scale software engineering and enterprise agent workflows."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:38a344737d20e0668af91651c1c49d45bc56d896d7f93104d9108b83e82563bc",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:38a344737d20e0668af91651c1c49d45bc56d896d7f93104d9108b83e82563bc",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:zhipu/glm"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "reasoning": true,
+        "function_calling": true,
+        "structured_output": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 202752,
+        "maxOutputTokens": 131072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "GLM-5.1"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:zhipu/zhipu"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-04-07",
+        "dateStatus": "confirmed",
+        "source": "source:zhipu/glm-5-1-doc-zh",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:zhipu/hf-glm-5-1",
+        "source:zhipu/glm-5-1-doc-zh",
+        "source:zhipu/pricing-zh",
+        "source:zhipu/pricing-en",
+        "source:zhipu/arxiv-2602-15763"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "code"
+      ]
+    }
+  ]
+}

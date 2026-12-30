@@ -1,0 +1,167 @@
+{
+  "changeId": "chg:models/deepseek/deepseek-v4.1-flash-0910/0001-initial",
+  "subject": "model:deepseek/deepseek-v4.1-flash-0910",
+  "subjectPath": "models/deepseek/deepseek-v4.1-flash-0910/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-09-10"
+  },
+  "recordedAt": "2026-12-30T12:35:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:deepseek/deepseek-v4.1-flash-0910 in Round 16 (EXT-M1b-M2).",
+  "sources": [
+    "source:deepseek/hf-deepseek-v4-1-flash"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+        "parameters": {
+          "total": {
+            "raw": "763B",
+            "exact": 763205315794
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "DeepSeek-V4.1-Flash (0910) 是深度求索于 2026 年 9 月公开发布的首个 V4.1 Flash 开源权重多模态稀疏混合专家检查点，对应 Hugging Face 主仓库 deepseek-ai/DeepSeek-V4.1-Flash。模型总参数量达 7632 亿，采用 384 专家选 6 路由架构并引入增强型长上下文稀疏注意力机制，原生支持 100 万词元上下文及图像文本联合理解。检查点依据宽松的 MIT 许可证开源，适用于私有化高性能集群部署、长程代码推理与多模态社区衍生开发。",
+        "en": "DeepSeek-V4.1-Flash (0910) is the inaugural September 2026 open-weight checkpoint of DeepSeek's V4.1 Flash multimodal sparse Mixture-of-Experts series, hosted at deepseek-ai/DeepSeek-V4.1-Flash on Hugging Face. Comprising 763.2 billion total parameters with a 384-expert top-6 routing topology and upgraded sparse attention mechanisms, it supports a native 1,048,576-token context window alongside joint text and image comprehension. Released under the permissive MIT license, it supports private cluster deployment, long-horizon coding reasoning, and community quantized derivative development."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:a7b27be21485ee9eeab5af8710cd9a8b16cc30c38509da0113729c93c03308da",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:a7b27be21485ee9eeab5af8710cd9a8b16cc30c38509da0113729c93c03308da",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:deepseek/deepseek-flash"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "reasoning": true,
+        "vision": true,
+        "function_calling": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 1048576
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "DeepSeek-V4.1-Flash (0910)"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:deepseek/deepseek"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-09-10",
+        "dateStatus": "confirmed",
+        "source": "source:deepseek/hf-deepseek-v4-1-flash",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:deepseek/hf-deepseek-v4-1-flash"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "code",
+        "image-understanding"
+      ]
+    }
+  ]
+}

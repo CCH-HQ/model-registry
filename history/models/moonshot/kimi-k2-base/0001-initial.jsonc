@@ -1,0 +1,163 @@
+{
+  "changeId": "chg:models/moonshot/kimi-k2-base/0001-initial",
+  "subject": "model:moonshot/kimi-k2-base",
+  "subjectPath": "models/moonshot/kimi-k2-base/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-07-03"
+  },
+  "recordedAt": "2026-12-30T12:35:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:moonshot/kimi-k2-base in Round 16 (EXT-M1b-M2).",
+  "sources": [
+    "source:moonshot/hf-kimi-k2-base"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "Modified-MIT",
+        "weightsUrl": "https://huggingface.co/moonshotai/Kimi-K2-Base",
+        "parameters": {
+          "total": {
+            "raw": "1T",
+            "exact": 1026408235864
+          },
+          "activePerToken": {
+            "raw": "32B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Kimi-K2-Base 是月之暗面公开发布的万亿参数级开源稀疏混合专家预训练基座模型，总参数量 1.026 万亿、每词元激活约 320 亿参数，采用 384 专家选 8 架构与 131072 词元上下文窗口。作为未经指令后训练的纯预训练检查点，模型保留完整底座分布，采用 MuonClip 优化器在大规模多语种与代码语料上稳定训练。权重依据 Modified-MIT 许可证发布于 Hugging Face，面向学术研究、自定义强化学习后训练与领域继续预训练。",
+        "en": "Kimi-K2-Base is Moonshot AI's 1.026-trillion-parameter open-weight sparse Mixture-of-Experts foundation base checkpoint, activating approximately 32 billion parameters per token across a 384-expert top-8 routing topology with a 131,072-token context window. Released as an unaligned pretrained base trained stably with the MuonClip optimizer on large-scale multilingual and code corpora, it preserves full post-training flexibility. Published on Hugging Face under a Modified-MIT license, it serves academic alignment studies, custom RL fine-tuning, and continued domain pretraining."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:3a47d61b814c35d158060efa43f7c0b9750ff32d3dd4bbfb2dd0327e55d2ce95",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:3a47d61b814c35d158060efa43f7c0b9750ff32d3dd4bbfb2dd0327e55d2ce95",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:moonshot/kimi-k"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 131072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Kimi-K2-Base"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:moonshot/moonshot"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-07-03",
+        "dateStatus": "confirmed",
+        "source": "source:moonshot/hf-kimi-k2-base",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:moonshot/hf-kimi-k2-base"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    }
+  ]
+}

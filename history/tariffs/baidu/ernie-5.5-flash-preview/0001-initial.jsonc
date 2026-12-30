@@ -1,0 +1,156 @@
+{
+  "changeId": "chg:tariffs/baidu/ernie-5.5-flash-preview/0001-initial",
+  "subject": "service:baidu/qianfan/qianfan-v2#prices/ernie-5.5-flash-preview",
+  "subjectPath": "providers/baidu/qianfan/services/qianfan-v2/prices/ernie-5.5-flash-preview.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T12:35:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of tariff service:baidu/qianfan/qianfan-v2#prices/ernie-5.5-flash-preview in Round 16 (EXT-M1b-M2).",
+  "sources": [
+    "source:baidu/qianfan-pricing-cn-v5",
+    "source:baidu/qianfan-pricing-intl-usd"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "cn-mainland"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:baidu/baidu"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "ernie-5.5-flash-preview"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/market",
+      "newValue": "GLOBAL"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "ernie-5.5-flash-preview"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "CNY": {
+          "source": "source:baidu/qianfan-pricing-cn-v5",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "2",
+            "cache_read": "0.2",
+            "output": "8"
+          },
+          "peak": {
+            "input": "2",
+            "cache_read": "0.2",
+            "output": "8"
+          },
+          "offPeak": {
+            "input": "1",
+            "cache_read": "0.1",
+            "output": "4"
+          },
+          "rules": {
+            "off_peak_window": {
+              "kind": "schedule",
+              "timezone": "Asia/Shanghai",
+              "windows": [
+                {
+                  "start": "22:00",
+                  "end": "08:00",
+                  "rate": "offPeak",
+                  "label": "China Mainland off-peak 50% discount window (22:00-08:00 UTC+8)"
+                }
+              ],
+              "defaultRate": "peak",
+              "timeBasis": "request_start",
+              "source": "source:baidu/qianfan-pricing-cn-v5",
+              "note": "China Mainland off-peak schedule (22:00-08:00 UTC+8) bills at 50% of daytime peak rates (1/0.1/4 CNY per 1M tokens)."
+            }
+          },
+          "notes": "China Mainland CNY rates: Peak (08:00-22:00 UTC+8) 2/0.2/8 CNY per 1M tokens; Off-peak (22:00-08:00 UTC+8) 1/0.1/4 CNY per 1M tokens."
+        },
+        "USD": {
+          "source": "source:baidu/qianfan-pricing-intl-usd",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.28",
+            "cache_read": "0.028",
+            "output": "1.13"
+          },
+          "notes": "Baidu AI Cloud Qianfan International USD list rates."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:baidu/baidu"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:baidu/qianfan/qianfan-v2"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:baidu/ernie-5.5-flash-preview"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_inclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

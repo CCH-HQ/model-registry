@@ -1,0 +1,110 @@
+{
+  "offer": "qwen3.5-flash-standard",
+  "service": "service:alibaba/bailian/dashscope",
+  "target": "model:alibaba/qwen3.5-flash",
+  "seller": "org:alibaba/alibaba-cloud",
+  "billingEntity": "org:alibaba/alibaba-cloud",
+  "callIds": [
+    "qwen3.5-flash",
+    "qwen3.5-flash-2026-02-23"
+  ],
+  "accessRegion": "cn-beijing",
+  "processingScope": "cn-mainland",
+  "serviceMode": "realtime",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "combinations": [
+    {
+      "kind": "stack",
+      "order": [
+        "context_length_tiers",
+        "batch"
+      ],
+      "basis": "previous_result",
+      "charges": [
+        "input",
+        "output"
+      ],
+      "source": "source:alibaba/pricing-zh",
+      "note": "Batch 50% discount applies atop context-length input/output tiers."
+    }
+  ],
+  "quotes": {
+    "CNY": {
+      "source": "source:alibaba/pricing-zh",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.2",
+        "output": "2"
+      },
+      "rules": {
+        "context_length_tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "0_128k": {
+              "gt": 0,
+              "lte": 128000,
+              "charges": {
+                "input": "0.2",
+                "output": "2"
+              }
+            },
+            "128k_256k": {
+              "gt": 128000,
+              "lte": 256000,
+              "charges": {
+                "input": "0.8",
+                "output": "8"
+              }
+            },
+            "256k_1m": {
+              "gt": 256000,
+              "lte": 1000000,
+              "charges": {
+                "input": "1.2",
+                "output": "12"
+              }
+            }
+          }
+        },
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:alibaba/pricing-zh"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "stack",
+          "order": [
+            "context_length_tiers",
+            "batch"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:alibaba/pricing-zh",
+          "note": "Batch 50% discount applies atop context-length input/output tiers."
+        }
+      ]
+    }
+  }
+}

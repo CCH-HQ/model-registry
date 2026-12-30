@@ -1,0 +1,171 @@
+{
+  "changeId": "chg:models/alibaba/qwen3.8-2.4t-a95b/0001-initial",
+  "subject": "model:alibaba/qwen3.8-2.4t-a95b",
+  "subjectPath": "models/alibaba/qwen3.8-2.4t-a95b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-08-08"
+  },
+  "recordedAt": "2026-12-30T12:35:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:alibaba/qwen3.8-2.4t-a95b in Round 16 (EXT-M1b-M2).",
+  "sources": [
+    "source:alibaba/hf-qwen3-8-2-4t-a95b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "qwen3.8-max",
+        "weightsUrl": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+        "parameters": {
+          "total": {
+            "raw": "2.4T",
+            "exact": 2446182725504
+          },
+          "activePerToken": {
+            "raw": "95B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Qwen3.8-2.4T-A95B 是阿里云通义千问团队公开发布的大规模稀疏混合专家多模态开源权重模型，隶属 Qwen3.8 系列，模型卡片明确将其区分于商业闭源版 Qwen3.8 Max。模型总参数量达 2.446 万亿，每词元激活约 950 亿参数，采用 512 专家选 10 路由设计，支持 262144 词元上下文与原生图文视频理解。权重依据 qwen3.8-max 协议在 Hugging Face 公开发布，供机构开展私有化多卡集群部署、推理研究与垂直领域微调。",
+        "en": "Qwen3.8-2.4T-A95B is a large-scale sparse Mixture-of-Experts multimodal open-weight release from Alibaba's Qwen team, explicitly distinguished in its model card from the proprietary commercial Qwen3.8 Max API offering. Comprising 2.446 trillion total parameters with roughly 95 billion active per token across a 512-expert top-10 routing topology, it supports a 262,144-token context window alongside native text, image, and video comprehension. Published on Hugging Face under the qwen3.8-max license, it enables private multi-node deployment, reasoning research, and domain fine-tuning."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:a7a88237c61c37805a36012eb6cc1b484695defbcc36baa349c522d2d7f3c2ce",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:a7a88237c61c37805a36012eb6cc1b484695defbcc36baa349c522d2d7f3c2ce",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:alibaba/qwen-max"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "reasoning": true,
+        "function_calling": true,
+        "structured_output": true,
+        "vision": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 262144
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Qwen3.8-2.4T-A95B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:alibaba/qwen"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-08-08",
+        "dateStatus": "confirmed",
+        "source": "source:alibaba/hf-qwen3-8-2-4t-a95b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:alibaba/hf-qwen3-8-2-4t-a95b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "image-understanding"
+      ]
+    }
+  ]
+}

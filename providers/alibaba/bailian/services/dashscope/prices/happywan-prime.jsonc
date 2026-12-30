@@ -1,0 +1,66 @@
+{
+  "offer": "happywan-prime-per-second",
+  "service": "service:alibaba/bailian/dashscope",
+  "target": "model:alibaba/happywan-prime",
+  "seller": "org:alibaba/alibaba-cloud",
+  "billingEntity": "org:alibaba/alibaba-cloud",
+  "callIds": [
+    "happywan-prime"
+  ],
+  "accessRegion": "cn-beijing",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "observedOn": "2026-12-30",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:alibaba/pricing-zh",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_input": "0.54",
+        "video_output": "0.9"
+      },
+      "rateTables": {
+        "res_480p": {
+          "video_input": "0.27",
+          "video_output": "0.45"
+        },
+        "res_720p": {
+          "video_input": "0.54",
+          "video_output": "0.9"
+        },
+        "res_1080p": {
+          "video_input": "1.08",
+          "video_output": "1.8"
+        },
+        "res_4k": {
+          "video_input": "1.98",
+          "video_output": "3.3"
+        },
+        "res_4k_hdr": {
+          "video_input": "1.98",
+          "video_output": "3.8"
+        }
+      },
+      "rules": {
+        "intl_singapore": {
+          "kind": "region_adjustment",
+          "region": "ap-southeast-1",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_input",
+            "video_output"
+          ],
+          "charges": {
+            "video_input": "0.612506",
+            "video_output": "1.020844"
+          },
+          "note": "International CNY schedule at 720P (480P 0.297503/0.495838; 1080P 1.225012/2.041687; 4K 2.260439/3.718787; 4K HDR 2.260439/4.302127 CNY/s)."
+        }
+      },
+      "notes": "China Mainland per-second input/output video rates across 480P (0.27/0.45), 720P (0.54/0.9), 1080P (1.08/1.8), 4K (1.98/3.3), and 4K HDR (1.98/3.8) CNY/s."
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "changeId": "chg:models/baidu/unlimited-ocr-2/0001-initial",
+  "subject": "model:baidu/unlimited-ocr-2",
+  "subjectPath": "models/baidu/unlimited-ocr-2/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-10-26"
+  },
+  "recordedAt": "2026-12-30T12:35:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:baidu/unlimited-ocr-2 in Round 16 (EXT-M1b-M2).",
+  "sources": [
+    "source:baidu/hf-unlimited-ocr-2",
+    "source:baidu/arxiv-2610-39308"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/baidu/Unlimited-OCR-2",
+        "parameters": {
+          "total": {
+            "raw": "3.3B",
+            "exact": 3343978497
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Unlimited-OCR-2 是百度发布的第二代开源文档解析与光学字符识别稀疏混合专家模型，总参数量 33.4 亿，采用 64 专家选 6 结构，并将上下文长度扩展至 131072 词元。模型专注高分辨率复杂版面解析，可精准提取多栏排版、跨页表格、数学公式与手写内容并输出结构化文本，技术方法详见论文 arXiv:2610.39308。权重基于 MIT 许可证在 Hugging Face 公开，适合企业私有文档数字化流水线与知识库预处理部署。",
+        "en": "Unlimited-OCR-2 is Baidu's second-generation open-weight sparse Mixture-of-Experts model for visual document parsing and optical character recognition, totaling 3.34 billion parameters across a 64-expert top-6 routing topology with a native 131,072-token context window. Detailed in technical report arXiv:2610.39308, it extracts structured markdown, complex tables, multi-column layouts, mathematical formulas, and handwritten text from high-resolution pages. Published under the permissive MIT license on Hugging Face, it fits private enterprise digitization pipelines and retrieval-augmented ingestion workflows."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:d82609885edf21a89d031d1b13ddf68fdd6dee8516352dff3aad2d4414731fac",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/modalities",
+            "/tasks",
+            "/limits",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:d82609885edf21a89d031d1b13ddf68fdd6dee8516352dff3aad2d4414731fac",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:baidu/unlimited"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "vision": true,
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 131072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Unlimited-OCR-2"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:baidu/baidu"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-26",
+        "dateStatus": "confirmed",
+        "source": "source:baidu/hf-unlimited-ocr-2",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-30.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:baidu/hf-unlimited-ocr-2",
+        "source:baidu/arxiv-2610-39308"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "ocr",
+        "image-understanding"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "offer": "glm-5.1-standard",
+  "service": "service:zhipu/bigmodel/api",
+  "target": "model:zhipu/glm-5.1",
+  "seller": "org:zhipu/zhipu",
+  "billingEntity": "org:zhipu/zhipu",
+  "callIds": [
+    "glm-5.1"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:zhipu/pricing-zh",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "6",
+        "cache_read": "1.3",
+        "output": "24"
+      },
+      "rules": {
+        "context_length_tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "0_32k": {
+              "gte": 0,
+              "lt": 32000,
+              "charges": {
+                "input": "6",
+                "cache_read": "1.3",
+                "output": "24"
+              }
+            },
+            "32k_plus": {
+              "gte": 32000,
+              "lte": 202752,
+              "charges": {
+                "input": "8",
+                "cache_read": "2",
+                "output": "28"
+              }
+            }
+          }
+        }
+      },
+      "notes": "BigModel CNY tiered by input length: [0, 32K) 6/1.3/24 CNY/M; >=32K 8/2/28 CNY/M; cache storage limited-time free."
+    },
+    "USD": {
+      "source": "source:zhipu/pricing-en",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.4",
+        "cache_read": "0.26",
+        "output": "4.4"
+      },
+      "notes": "Z.AI International flat USD rates: $1.40 input, $0.26 cached input, $4.40 output per million tokens."
+    }
+  }
+}
