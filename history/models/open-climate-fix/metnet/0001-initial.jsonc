@@ -1,0 +1,141 @@
+{
+  "changeId": "chg:models/open-climate-fix/metnet/0001-initial",
+  "subject": "model:open-climate-fix/metnet",
+  "subjectPath": "models/open-climate-fix/metnet/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2022-03-02"
+  },
+  "recordedAt": "2026-12-30T20:55:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:open-climate-fix/metnet in Round 23 (Wave 19+20 Global Vertical & Open-Weight Labs).",
+  "sources": [
+    "source:open-climate-fix/hf-metnet",
+    "source:open-climate-fix/hf-openclimatefix"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/openclimatefix/metnet"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "OCF MetNet 是 Open Climate Fix 于 2022 年 3 月发布的开源神经气象预测检查点，融合卷积空间下采样编码器、循环时空状态更新与轴向注意力机制，直接基于卫星与雷达遥感观测数据输出未来数小时的概率降水与云层分布预测。模型权重以开源检查点格式托管于社区平台，便于气象科研人员在区域短临天气与光伏辐照度基准上与传统物理数值模式开展对比分析。",
+        "en": "OCF MetNet is an open-weight PyTorch implementation checkpoint of the MetNet neural weather architecture published by Open Climate Fix in March 2022 on Hugging Face. Combining convolutional spatial downsampling, spatiotemporal recurrent encoding, and axial self-attention over satellite and radar observation grids, it produces probabilistic multi-hour precipitation and cloud cover forecasts directly from raw remote-sensing inputs without executing full physical differential-equation solvers, aiding comparative regional weather nowcasting and renewable solar-forecasting experiments."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:7e551a012fa389de9eb72af39e04af3ad946739a1a9dd9b6a54025b2ec2f22ff",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:7e551a012fa389de9eb72af39e04af3ad946739a1a9dd9b6a54025b2ec2f22ff",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:open-climate-fix/weather-nowcasting"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "image",
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "OCF MetNet"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:open-climate-fix/open-climate-fix"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:open-climate-fix/hf-metnet",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:open-climate-fix/hf-metnet",
+        "source:open-climate-fix/hf-openclimatefix"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "time-series-forecasting"
+      ]
+    }
+  ]
+}

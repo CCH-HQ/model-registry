@@ -1,0 +1,148 @@
+{
+  "changeId": "chg:models/orange/speaker-wavlm-pro/0001-initial",
+  "subject": "model:orange/speaker-wavlm-pro",
+  "subjectPath": "models/orange/speaker-wavlm-pro/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-01-31"
+  },
+  "recordedAt": "2026-12-30T20:55:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:orange/speaker-wavlm-pro in Round 23 (Wave 19+20 Global Vertical & Open-Weight Labs).",
+  "sources": [
+    "source:orange/hf-speaker-wavlm-pro",
+    "source:orange/hf-orange"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "cc-by-sa-3.0",
+        "weightsUrl": "https://huggingface.co/Orange/Speaker-wavLM-pro",
+        "parameters": {
+          "total": {
+            "raw": "316.6M",
+            "exact": 316631982
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Speaker-wavLM-pro 是 Orange 基于 WavLM-Large 24 层编码器微调发布的开放权重语音表征模型，总参数量 316.6M，隐藏维度 1024。该模型面向说话人韵律与发声风格表征进行专项优化，输出定长声学向量以支持语音合成风格条件控制、韵律聚类与通话质量研究，直接处理原始音频并接入标准 Transformers 语音流程，以 CC-BY-SA-3.0 协议公开，为说话人属性与声纹分析提供可复现编码器。",
+        "en": "Speaker-wavLM-pro is an open-weight speech representation encoder released by Orange, fine-tuned from the 24-layer WavLM-Large architecture with 316.6M parameters and a 1024 hidden dimension. The model specializes in prosodic and speaking-style embeddings from raw speech, providing dense acoustic vectors for expressive synthesis conditioning, prosody clustering, and conversational voice research. Accepting raw audio without handcrafted cepstral pipelines, it integrates directly into PyTorch and Transformers workflows to produce compact utterance-level vectors. Weights are published under the CC-BY-SA-3.0 license as a reproducible acoustic backbone for speaker analytics and voice-trait modeling."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:8c3d9a00a7d183ee79657655b8af75b94768b1382d180f30cad3e8f622bbc121",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:8c3d9a00a7d183ee79657655b8af75b94768b1382d180f30cad3e8f622bbc121",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:orange/african-speech"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "audio-input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Speaker-wavLM-pro"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:orange/orange"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-01-31",
+        "dateStatus": "confirmed",
+        "source": "source:orange/hf-speaker-wavlm-pro",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:orange/hf-speaker-wavlm-pro",
+        "source:orange/hf-orange"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "classification"
+      ]
+    }
+  ]
+}

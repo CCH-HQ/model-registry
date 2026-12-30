@@ -1,0 +1,148 @@
+{
+  "changeId": "chg:models/orange/speaker-wavlm-tbr/0001-initial",
+  "subject": "model:orange/speaker-wavlm-tbr",
+  "subjectPath": "models/orange/speaker-wavlm-tbr/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-02-10"
+  },
+  "recordedAt": "2026-12-30T20:55:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:orange/speaker-wavlm-tbr in Round 23 (Wave 19+20 Global Vertical & Open-Weight Labs).",
+  "sources": [
+    "source:orange/hf-speaker-wavlm-tbr",
+    "source:orange/hf-orange"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "cc-by-sa-3.0",
+        "weightsUrl": "https://huggingface.co/Orange/Speaker-wavLM-tbr",
+        "parameters": {
+          "total": {
+            "raw": "316.6M",
+            "exact": 316569152
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Speaker-wavLM-tbr 是 Orange 基于 WavLM-Large 24 层编码器微调发布的开放权重语音表征模型，总参数量 316.6M，隐藏维度 1024。该模型专注于从原始语音波形中提取说话人音色与声学特质嵌入，面向语音属性分析、说话人画像特征建模与副语言识别流水线，直接处理原始音频并接入标准 Transformers 语音流程，以 CC-BY-SA-3.0 协议公开，为说话人属性与声纹分析提供可复现编码器。",
+        "en": "Speaker-wavLM-tbr is an open-weight speech representation encoder released by Orange, fine-tuned from the 24-layer WavLM-Large architecture with 316.6M parameters and a 1024 hidden dimension. The model focuses on extracting speaker timbre and vocal-trait embeddings directly from raw audio waveforms for acoustic profiling, speaker characterization, and paralinguistic analysis pipelines. Accepting raw audio without handcrafted cepstral pipelines, it integrates directly into PyTorch and Transformers workflows to produce compact utterance-level vectors. Weights are published under the CC-BY-SA-3.0 license as a reproducible acoustic backbone for speaker analytics and voice-trait modeling."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:b9ac629de6935c81e6318375e98aaada9e043e6df182724296df7a546fa3e133",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:b9ac629de6935c81e6318375e98aaada9e043e6df182724296df7a546fa3e133",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:orange/african-speech"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "audio-input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Speaker-wavLM-tbr"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:orange/orange"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-02-10",
+        "dateStatus": "confirmed",
+        "source": "source:orange/hf-speaker-wavlm-tbr",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:orange/hf-speaker-wavlm-tbr",
+        "source:orange/hf-orange"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "classification"
+      ]
+    }
+  ]
+}

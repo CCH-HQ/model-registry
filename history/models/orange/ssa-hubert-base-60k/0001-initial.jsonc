@@ -1,0 +1,148 @@
+{
+  "changeId": "chg:models/orange/ssa-hubert-base-60k/0001-initial",
+  "subject": "model:orange/ssa-hubert-base-60k",
+  "subjectPath": "models/orange/ssa-hubert-base-60k/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-06-20"
+  },
+  "recordedAt": "2026-12-30T20:55:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:orange/ssa-hubert-base-60k in Round 23 (Wave 19+20 Global Vertical & Open-Weight Labs).",
+  "sources": [
+    "source:orange/hf-ssa-hubert-base-60k",
+    "source:orange/hf-orange"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "cc-by-nc-4.0",
+        "weightsUrl": "https://huggingface.co/Orange/SSA-HuBERT-base-60k",
+        "parameters": {
+          "total": {
+            "raw": "94.4M",
+            "exact": 94371712
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "SSA-HuBERT-base-60k 是 Orange 面向撒哈拉以南非洲地区多语种语音处理发布的 HuBERT 自监督声学编码器，总参数量 94.4M，包含 12 层 Transformer，在 60,000 小时真实区域音频上完成无监督预训练。初代六万小时预训练的 12 层 Base 编码器，面向低资源非洲语言的自动语音识别、语种判别与关键词检测下游微调，直接接收原始波形并输出帧级上下文语音表征。权重以 CC-BY-NC-4.0 非商业协议开放，补足非洲本土语言语音技术的基础设施缺口。",
+        "en": "SSA-HuBERT-base-60k is a self-supervised HuBERT speech encoder published by Orange for Sub-Saharan African languages, comprising 94.4M parameters across 12 transformer layers pretrained on 60,000 hours of regional audio. The initial 12-layer base encoder trained on 60,000 hours of regional audio, built for downstream low-resource ASR, spoken-language identification, and keyword spotting. Operating directly on raw waveforms to produce contextual frame representations for downstream ASR and audio classification, its weights are released under the CC-BY-NC-4.0 non-commercial license to expand open speech infrastructure across underrepresented African languages."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:c40a018988b4c6abec7afd97d39ef33ee75537a43ae0480e3f9b6f8311376c6a",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:c40a018988b4c6abec7afd97d39ef33ee75537a43ae0480e3f9b6f8311376c6a",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:orange/african-speech"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "audio-input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "SSA-HuBERT-base-60k"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:orange/orange"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-06-20",
+        "dateStatus": "confirmed",
+        "source": "source:orange/hf-ssa-hubert-base-60k",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:orange/hf-ssa-hubert-base-60k",
+        "source:orange/hf-orange"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "asr"
+      ]
+    }
+  ]
+}

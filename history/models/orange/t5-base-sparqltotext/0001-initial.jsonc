@@ -1,0 +1,148 @@
+{
+  "changeId": "chg:models/orange/t5-base-sparqltotext/0001-initial",
+  "subject": "model:orange/t5-base-sparqltotext",
+  "subjectPath": "models/orange/t5-base-sparqltotext/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-01-15"
+  },
+  "recordedAt": "2026-12-30T20:55:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:orange/t5-base-sparqltotext in Round 23 (Wave 19+20 Global Vertical & Open-Weight Labs).",
+  "sources": [
+    "source:orange/hf-t5-base-sparqltotext",
+    "source:orange/hf-orange"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/Orange/t5-base-sparqltotext"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "t5-base-sparqltotext 是 Orange 基于 T5-base 文本到文本编码器-解码器微调的知识图谱查询自然语言化模型，支持 512 词元序列长度与 768 隐藏维度。与同系列 BART 版本并列提供，专门将结构化 SPARQL 查询语句转换为可读自然语言表达，用于验证复杂三元组条件、辅助语义检索调试与构建问答训练语料。仓库未声明独立许可证标签，调用前需核对模型卡条款。",
+        "en": "t5-base-sparqltotext is a text-to-text encoder-decoder model released by Orange, fine-tuned from T5-base with a 512-token sequence length and 768 hidden dimension. Offered alongside the companion BART variant, it translates formal SPARQL triple-pattern queries into human-readable questions to help teams verify graph query intent, debug semantic search pipelines, and synthesize QA corpora. Because no separate SPDX license tag is declared on the Hugging Face card, downstream users should check repository terms."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:21a6943587c47962b4a222d5e958ace63e8c628db070252df3bada90f85e1d85",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:21a6943587c47962b4a222d5e958ace63e8c628db070252df3bada90f85e1d85",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:orange/enterprise-nlp"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 512
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "t5-base-sparqltotext"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:orange/orange"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-01-15",
+        "dateStatus": "confirmed",
+        "source": "source:orange/hf-t5-base-sparqltotext",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:orange/hf-t5-base-sparqltotext",
+        "source:orange/hf-orange"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    }
+  ]
+}

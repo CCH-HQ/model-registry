@@ -1,0 +1,141 @@
+{
+  "changeId": "chg:models/open-climate-fix/perceiver-io/0001-initial",
+  "subject": "model:open-climate-fix/perceiver-io",
+  "subjectPath": "models/open-climate-fix/perceiver-io/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2022-03-02"
+  },
+  "recordedAt": "2026-12-30T20:55:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:open-climate-fix/perceiver-io in Round 23 (Wave 19+20 Global Vertical & Open-Weight Labs).",
+  "sources": [
+    "source:open-climate-fix/hf-perceiver-io",
+    "source:open-climate-fix/hf-openclimatefix"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/openclimatefix/perceiver-io"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "OCF Perceiver IO 是 Open Climate Fix 于 2022 年 3 月发布的遥感与气象序列预测开放权重检查点，基于通用输入输出交叉注意力框架构建。模型借助与输入网格分辨率解耦的固定潜空间阵列和灵活可查询输出解码头，将多源卫星栅格与观测序列映射到任意目标网格坐标，用于评估通用潜阵列架构在短临天气演变与云量外推任务中的空间泛化与计算效率表现。",
+        "en": "OCF Perceiver IO is a Perceiver IO spatiotemporal checkpoint released by Open Climate Fix in March 2022 for weather and remote-sensing prediction tasks. Decoupling input resolution from latent computation through cross-attention and flexible output queries, it maps multi-source gridded atmospheric observations onto arbitrary target forecast coordinates across regional domains. Archived as an open-weight PyTorch checkpoint on Hugging Face without an explicit license tag, it supports benchmarking latent-array transformers on short-range meteorological nowcasting."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:d6b3bd416a03334afd51f79ab13245d84726fb5b83b9dec2ff012370eb42185c",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:d6b3bd416a03334afd51f79ab13245d84726fb5b83b9dec2ff012370eb42185c",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:open-climate-fix/weather-nowcasting"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "image",
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "OCF Perceiver IO"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:open-climate-fix/open-climate-fix"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:open-climate-fix/hf-perceiver-io",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:open-climate-fix/hf-perceiver-io",
+        "source:open-climate-fix/hf-openclimatefix"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "time-series-forecasting"
+      ]
+    }
+  ]
+}

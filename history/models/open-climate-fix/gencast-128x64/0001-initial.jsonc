@@ -1,0 +1,147 @@
+{
+  "changeId": "chg:models/open-climate-fix/gencast-128x64/0001-initial",
+  "subject": "model:open-climate-fix/gencast-128x64",
+  "subjectPath": "models/open-climate-fix/gencast-128x64/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-08-23"
+  },
+  "recordedAt": "2026-12-30T20:55:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:open-climate-fix/gencast-128x64 in Round 23 (Wave 19+20 Global Vertical & Open-Weight Labs).",
+  "sources": [
+    "source:open-climate-fix/hf-gencast-128x64",
+    "source:open-climate-fix/hf-openclimatefix"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "diffusion",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/openclimatefix/gencast-128x64",
+        "parameters": {
+          "total": {
+            "raw": "31.5M",
+            "exact": 31480857
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GenCast 128x64 是 Open Climate Fix 于 2024 年 8 月发布的 31.48M 参数概率扩散气象预测开放权重，运行于 128×64 经纬网格分辨率。该检查点将条件扩散建模应用于粗粒度全球大气状态演化，可在中等科研算力上生成多组集合预报轨迹以刻画气象不确定性，面向气候机器学习研究者提供轻量级扩散气象基线权重，模型卡未单独声明开源许可证，使用前需确认仓库授权。",
+        "en": "GenCast 128x64 is a 31.48M-parameter probabilistic diffusion weather-forecasting checkpoint published by Open Climate Fix in August 2024 on a 128x64 global latitude-longitude grid. Applying conditional diffusion modeling to coarse-resolution atmospheric states, it enables ensemble weather trajectory sampling on modest research hardware rather than supercomputing clusters. Distributed as open Safetensors weights via PyTorch Hub integration on Hugging Face without a separate SPDX license tag, it provides a compact baseline for studying probabilistic atmospheric dynamics."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:949fcf83f47dc1dd08120137da8e43c550e47da48c7675cb7d3084e37b73b50a",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:949fcf83f47dc1dd08120137da8e43c550e47da48c7675cb7d3084e37b73b50a",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:open-climate-fix/weather-nowcasting"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "image",
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "GenCast 128x64"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:open-climate-fix/open-climate-fix"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-08-23",
+        "dateStatus": "confirmed",
+        "source": "source:open-climate-fix/hf-gencast-128x64",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:open-climate-fix/hf-gencast-128x64",
+        "source:open-climate-fix/hf-openclimatefix"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "time-series-forecasting"
+      ]
+    }
+  ]
+}
