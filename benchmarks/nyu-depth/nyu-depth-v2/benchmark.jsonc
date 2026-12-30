@@ -1,0 +1,35 @@
+{
+  "id": "benchmark:nyu-depth/nyu-depth-v2",
+  "name": "NYU-Depth v2 Monocular Depth",
+  "maintainer": "org:nyu-depth/nyu-depth",
+  "version": "v2",
+  "task": "monocular_depth_estimation",
+  "subsets": [
+    {
+      "key": "test",
+      "name": "NYU-Depth v2 Official Test Split (654 images)",
+      "sampleCount": 654
+    }
+  ],
+  "metric": "delta1_accuracy",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "1"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "en": "NYU-Depth v2 Monocular Depth measures zero-shot and fine-tuned indoor depth prediction from single RGB photographs against Microsoft Kinect ground-truth depth maps across 654 test scenes. Models are evaluated via the standard threshold accuracy metric delta-1 (fraction of pixels whose predicted-to-ground-truth depth ratio lies within 1.25), quantifying geometric fidelity across cluttered domestic and office interiors.",
+    "zh-CN": "NYU-Depth v2 单目深度估计基准通过六百五十四张标准测试集室内单目图像与深度传感器真值图进行对比，评估模型在零样本与微调条件下的室内几何深度感知精度。评测采用领域通用的阈值准确率指标 delta-1（预测深度与真实深度比值落在 1.25 倍误差范围内的像素比例），用于衡量深度基础模型在复杂室内空间中的三维几何还原能力。"
+  },
+  "sources": [
+    "source:benchmarks/nyu-depth-v2-site"
+  ],
+  "homepage": "https://cs.nyu.edu/~fergus/datasets/nyu_depth_v2.html",
+  "kind": "static_dataset",
+  "tags": [
+    "vision",
+    "depth-estimation",
+    "3d-vision"
+  ]
+}

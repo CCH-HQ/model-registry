@@ -1,0 +1,38 @@
+{
+  "id": "benchmark:waymo/womd",
+  "name": "Waymo Open Motion Dataset",
+  "maintainer": "org:waymo/waymo",
+  "version": "v1.2",
+  "task": "motion_forecasting",
+  "subsets": [
+    {
+      "key": "marginal-val",
+      "name": "WOMD Marginal Motion Prediction Val (mAP)"
+    },
+    {
+      "key": "interactive-val",
+      "name": "WOMD Interactive Joint Prediction Val (mAP)"
+    }
+  ],
+  "metric": "map",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "1"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "en": "The Waymo Open Motion Dataset (WOMD) benchmarks multi-agent trajectory forecasting over more than one hundred thousand real urban driving scenarios spanning vehicles, pedestrians, and cyclists with high-definition road maps. Models forecast future 8-second multi-modal trajectories and are scored by official Soft mAP / mAP on a zero-to-one scale across both marginal single-agent and interactive joint-agent validation tracks.",
+    "zh-CN": "Waymo Open Motion Dataset（WOMD）是自动驾驶运动预测领域的权威大规模公开基准，收录逾十万段融合高精度地图的真实城市道路场景，涵盖机动车、行人与骑行者等多类型交通参与者。模型需预测未来八秒的多模态运动轨迹，并在单智能体边际预测与多智能体交互联合预测两个标准验证赛道上采用 0 至 1 区间的官方平均精度均值（mAP）进行综合评分。"
+  },
+  "sources": [
+    "source:benchmarks/womd-paper"
+  ],
+  "homepage": "https://arxiv.org/abs/2104.10133",
+  "kind": "static_dataset",
+  "tags": [
+    "autonomous-driving",
+    "motion-forecasting",
+    "robotics"
+  ]
+}

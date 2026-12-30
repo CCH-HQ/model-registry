@@ -1,0 +1,55 @@
+{
+  "id": "benchmark:crossner/crossner",
+  "name": "CrossNER Cross-Domain NER",
+  "maintainer": "org:crossner/crossner",
+  "version": "1.0",
+  "task": "named_entity_recognition",
+  "subsets": [
+    {
+      "key": "avg",
+      "name": "CrossNER 5-Domain Average F1"
+    },
+    {
+      "key": "ai",
+      "name": "CrossNER Artificial Intelligence Domain"
+    },
+    {
+      "key": "literature",
+      "name": "CrossNER Literature Domain"
+    },
+    {
+      "key": "music",
+      "name": "CrossNER Music Domain"
+    },
+    {
+      "key": "politics",
+      "name": "CrossNER Politics Domain"
+    },
+    {
+      "key": "science",
+      "name": "CrossNER Natural Science Domain"
+    }
+  ],
+  "metric": "f1_score",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "en": "CrossNER evaluates zero-shot and cross-domain named entity recognition across five specialized domains—AI, literature, music, politics, and natural science—each equipped with fine-grained domain-specific entity types absent from general news corpora. Models are evaluated via strict micro-F1 (0–100%) per domain and averaged across all five domains.",
+    "zh-CN": "CrossNER 跨领域命名实体识别基准覆盖人工智能、文学、音乐、政治与自然科学五大专业领域，每个领域均配备区别于常规新闻语料的细粒度专有实体类型体系。评测在各领域标准测试集及五领域均值上采用百分制严格微平均 F1 得分（0–100%），专门用于衡量零样本实体抽取模型与通用信息抽取大模型的跨领域泛化能力。"
+  },
+  "sources": [
+    "source:benchmarks/crossner-paper"
+  ],
+  "homepage": "https://arxiv.org/abs/2012.04373",
+  "kind": "static_dataset",
+  "tags": [
+    "nlp",
+    "ner",
+    "information-extraction",
+    "zero-shot"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "benchmark:kitti/kitti-depth",
+  "name": "KITTI Monocular Depth Estimation",
+  "maintainer": "org:kitti/kitti",
+  "version": "Eigen-split",
+  "task": "monocular_depth_estimation",
+  "subsets": [
+    {
+      "key": "eigen-test",
+      "name": "KITTI Eigen Test Split (652 images)",
+      "sampleCount": 652
+    }
+  ],
+  "metric": "delta1_accuracy",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "1"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "en": "KITTI Monocular Depth Estimation evaluates outdoor single-image depth prediction on real-world driving scenes captured with synchronized roof-mounted LiDAR and stereo cameras. Using the canonical Eigen test split, models are measured by threshold accuracy delta-1 (proportion of valid pixels with depth ratio within 1.25 of LiDAR ground truth), testing scale generalization across roads, vehicles, and distant outdoor structures.",
+    "zh-CN": "KITTI 单目深度估计基准基于真实道路驾驶平台采集的同步激光雷达与相机数据，在经典的 Eigen 测试子集上评估单目室外深度预测精度。该基准以阈值准确率 delta-1（有效像素中预测深度与激光雷达真值比值处于 1.25 误差阈值内的比例）为核心指标，重点考察深度估计模型在开放道路、动态车辆及远距离室外建筑场景下的几何尺度泛化表现。"
+  },
+  "sources": [
+    "source:benchmarks/kitti-depth-paper"
+  ],
+  "homepage": "https://arxiv.org/abs/1406.2283",
+  "kind": "static_dataset",
+  "tags": [
+    "vision",
+    "depth-estimation",
+    "autonomous-driving",
+    "3d-vision"
+  ]
+}

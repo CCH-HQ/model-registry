@@ -1,0 +1,38 @@
+{
+  "id": "benchmark:scannet/scannet-3d",
+  "name": "ScanNet 3D Object Detection",
+  "maintainer": "org:scannet/scannet",
+  "version": "v2",
+  "task": "3d_object_detection",
+  "subsets": [
+    {
+      "key": "val-iou25",
+      "name": "ScanNet v2 Val 18-Class Detection (IoU@0.25)"
+    },
+    {
+      "key": "val-iou50",
+      "name": "ScanNet v2 Val 18-Class Detection (IoU@0.50)"
+    }
+  ],
+  "metric": "f1_or_map",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "en": "ScanNet 3D Object Detection measures oriented 3D bounding-box localization and semantic classification across eighteen indoor furniture and fixture categories on real-world RGB-D reconstructed point clouds. Evaluated on the canonical ScanNet v2 validation set at 3D IoU thresholds of 0.25 and 0.50, it benchmarks geometric precision in 3D detectors and spatial foundation models.",
+    "zh-CN": "ScanNet 三维目标检测基准基于真实室内 RGB-D 扫描重建点云，评估模型在十八类常见室内家具与设施上的三维定向边界框定位与类别识别能力。该基准在标准 ScanNet v2 验证集上分别统计三维交并比 0.25 与 0.50 阈值下的检测精度（百分制），广泛用于评测三维点云检测网络与多模态空间大模型的几何定位水准。"
+  },
+  "sources": [
+    "source:benchmarks/scannet-paper"
+  ],
+  "homepage": "https://arxiv.org/abs/1702.04405",
+  "kind": "static_dataset",
+  "tags": [
+    "3d-vision",
+    "spatial-ai",
+    "object-detection"
+  ]
+}

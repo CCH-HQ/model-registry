@@ -1,0 +1,34 @@
+{
+  "id": "benchmark:magnatagatune/magnatagatune",
+  "name": "MagnaTagATune Music Tagging",
+  "maintainer": "org:magnatagatune/magnatagatune",
+  "version": "top-50",
+  "task": "music_auto_tagging",
+  "subsets": [
+    {
+      "key": "test-roc-auc",
+      "name": "MagnaTagATune Top-50 Tags Test (ROC-AUC)"
+    }
+  ],
+  "metric": "roc_auc",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "en": "MagnaTagATune Music Tagging evaluates multi-label audio recognition across the top fifty musical instrument, genre, vocal, and mood descriptors over 25,863 twenty-nine-second music excerpts. Models are scored via macro-averaged Area Under the ROC Curve (ROC-AUC, 0–100%) on the canonical artist-disjoint test split, serving as the primary probing benchmark for music foundation encoders.",
+    "zh-CN": "MagnaTagATune 音乐自动标注基准涵盖两万五千余段二十九秒音乐音频片段，要求模型同时预测高频乐器、流派、人声与情绪等五十个多标签音乐语义属性。评测在标准按艺人隔离的测试集上计算宏平均受试者工作特征曲线下面积（ROC-AUC，0–100 百分制），是音乐信息检索与自监督音乐基础模型表征质量评测的核心基准。"
+  },
+  "sources": [
+    "source:benchmarks/magnatagatune-site"
+  ],
+  "homepage": "https://mirg.city.ac.uk/codeapps/the-magnatagatune-dataset",
+  "kind": "static_dataset",
+  "tags": [
+    "audio",
+    "music",
+    "representation-learning"
+  ]
+}

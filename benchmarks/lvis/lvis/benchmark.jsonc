@@ -1,0 +1,41 @@
+{
+  "id": "benchmark:lvis/lvis",
+  "name": "LVIS Open-Vocabulary Detection",
+  "maintainer": "org:lvis/lvis",
+  "version": "v1.0",
+  "task": "open_vocabulary_detection",
+  "subsets": [
+    {
+      "key": "minival",
+      "name": "LVIS minival (5,000 images)",
+      "sampleCount": 5000
+    },
+    {
+      "key": "val",
+      "name": "LVIS v1.0 val (19,809 images)",
+      "sampleCount": 19809
+    }
+  ],
+  "metric": "average_precision",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "en": "LVIS evaluates long-tail object detection and instance segmentation across 1,203 natural object categories, including hundreds of rare classes with only a handful of training examples. Using federated annotations on COCO imagery, models are scored by mean Average Precision across standard validation and minival splits, highlighting zero-shot generalization in open-vocabulary object detectors and vision-language localization systems.",
+    "zh-CN": "LVIS 开放词表检测基准涵盖一千两百零三个自然物体类别，其中包含大量仅有极少标注样本的罕见长尾类别，重点检验视觉模型在真实长尾分布下的检测与实例分割泛化能力。该基准基于联邦标注协议，在标准验证集与 minival 子集上以平均精度均值（AP）衡量定位与分类效果，是开放词表目标检测与视觉语言定位模型的核心评测基准。"
+  },
+  "sources": [
+    "source:benchmarks/lvis-paper"
+  ],
+  "homepage": "https://arxiv.org/abs/1908.03195",
+  "kind": "static_dataset",
+  "tags": [
+    "vision",
+    "object-detection",
+    "open-vocabulary",
+    "long-tail"
+  ]
+}

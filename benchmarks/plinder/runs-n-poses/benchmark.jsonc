@@ -1,0 +1,39 @@
+{
+  "id": "benchmark:plinder/runs-n-poses",
+  "name": "Runs N' Poses Protein-Ligand Co-Folding",
+  "maintainer": "org:plinder/plinder",
+  "version": "2025",
+  "task": "protein_ligand_docking",
+  "subsets": [
+    {
+      "key": "unconditional",
+      "name": "Runs N' Poses Full Test Set (Unconditional)"
+    },
+    {
+      "key": "low-similarity",
+      "name": "Runs N' Poses Low-Similarity Novel Complexes"
+    }
+  ],
+  "metric": "rmsd_lt_2a_pb_valid",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "en": "Runs N' Poses evaluates out-of-distribution generalization in all-atom protein-ligand co-folding using thousands of high-resolution crystal structures deposited after major model training cutoffs and stratified by pocket-ligand similarity. Models are scored by the percentage of predicted ligand poses achieving heavy-atom RMSD below 2.0 Angstroms while simultaneously passing PoseBusters stereochemical validity checks.",
+    "zh-CN": "Runs N' Poses 蛋白-配体联合折叠基准依托主干模型训练截止日期之后新解析的高分辨率晶体复合物结构，并按结合口袋与配体相似度分层，严格检验全原子生物分子结构预测模型的分布外泛化能力。评测统计预测配体构象同时满足重原子 RMSD 小于 2.0 埃且通过 PoseBusters 物理化学合理性校验的样本百分比（0–100 百分制）。"
+  },
+  "sources": [
+    "source:benchmarks/runs-n-poses-repo"
+  ],
+  "homepage": "https://github.com/plinder-org/runs-n-poses",
+  "kind": "static_dataset",
+  "tags": [
+    "biology",
+    "science",
+    "protein-folding",
+    "drug-discovery"
+  ]
+}

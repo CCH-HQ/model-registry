@@ -1,0 +1,60 @@
+{
+  "id": "benchmark:dis5k/dis5k",
+  "name": "DIS5K Dichotomous Image Segmentation",
+  "maintainer": "org:dis5k/dis5k",
+  "version": "1.0",
+  "task": "salient_object_segmentation",
+  "subsets": [
+    {
+      "key": "dis-vd",
+      "name": "DIS-VD Validation Split (470 images)",
+      "sampleCount": 470
+    },
+    {
+      "key": "dis-te1",
+      "name": "DIS-TE1 Complexity Level 1 (500 images)",
+      "sampleCount": 500
+    },
+    {
+      "key": "dis-te2",
+      "name": "DIS-TE2 Complexity Level 2 (500 images)",
+      "sampleCount": 500
+    },
+    {
+      "key": "dis-te3",
+      "name": "DIS-TE3 Complexity Level 3 (500 images)",
+      "sampleCount": 500
+    },
+    {
+      "key": "dis-te4",
+      "name": "DIS-TE4 Complexity Level 4 (500 images)",
+      "sampleCount": 500
+    },
+    {
+      "key": "dis-te-avg",
+      "name": "DIS-TE Average across TE1-TE4 (2,000 images)",
+      "sampleCount": 2000
+    }
+  ],
+  "metric": "max_f_measure",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "1"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "en": "DIS5K evaluates high-resolution dichotomous image segmentation, requiring category-agnostic extraction of intricate foreground objects with fine geometric contours such as cables, fences, foliage, and latticework. Partitioned into a validation split and four ascending structural-complexity test sets, models are scored via maximum F-measure (maxF) on a zero-to-one scale, rewarding crisp pixel-accurate masks without background leakage.",
+    "zh-CN": "DIS5K 二分图像分割基准评估模型对高分辨率图像中复杂精细前景目标（如线缆、栅栏、枝叶与镂空结构）的无类别前景分割能力。该基准划分了验证集及四个按几何结构复杂度递增的标准测试集，采用 0 至 1 区间的最大 F 值（maxF）作为核心评分指标，严格检验背景去除与高精度抠图模型在细微边界处的像素级还原质量。"
+  },
+  "sources": [
+    "source:benchmarks/dis5k-paper"
+  ],
+  "homepage": "https://arxiv.org/abs/2203.03041",
+  "kind": "static_dataset",
+  "tags": [
+    "vision",
+    "image-segmentation",
+    "background-removal"
+  ]
+}

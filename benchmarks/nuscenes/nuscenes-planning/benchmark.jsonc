@@ -1,0 +1,34 @@
+{
+  "id": "benchmark:nuscenes/nuscenes-planning",
+  "name": "nuScenes End-to-End Motion Planning",
+  "maintainer": "org:nuscenes/nuscenes",
+  "version": "v1.0",
+  "task": "autonomous_motion_planning",
+  "subsets": [
+    {
+      "key": "val-avg-l2",
+      "name": "nuScenes Val Open-Loop Planning Avg L2 (1s-3s, meters)"
+    }
+  ],
+  "metric": "avg_l2_error_meters",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "10"
+  },
+  "direction": "lower_is_better",
+  "description": {
+    "en": "nuScenes End-to-End Motion Planning evaluates open-loop ego-vehicle trajectory planning directly from multi-camera sensor inputs on urban driving scenes collected in Boston and Singapore. Models predict future ego waypoints at 1s, 2s, and 3s horizons and are measured by average L2 displacement error in meters against expert human driving trajectories, where lower error indicates closer trajectory alignment.",
+    "zh-CN": "nuScenes 端到端运动规划基准基于波士顿与新加坡真实城市道路的多目环视传感器数据，评估自动驾驶大模型直接从视觉输入生成自车未来行驶轨迹的开环规划能力。评测计算模型在未来 1 秒、2 秒与 3 秒三个时间步相对人类专家轨迹的平均 L2 位移误差（单位：米），误差数值越低说明规划轨迹与真实安全驾驶路径吻合度越高。"
+  },
+  "sources": [
+    "source:benchmarks/nuscenes-paper"
+  ],
+  "homepage": "https://arxiv.org/abs/1903.11027",
+  "kind": "static_dataset",
+  "tags": [
+    "autonomous-driving",
+    "motion-planning",
+    "embodied-ai"
+  ]
+}

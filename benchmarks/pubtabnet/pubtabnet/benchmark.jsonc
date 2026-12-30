@@ -1,0 +1,40 @@
+{
+  "id": "benchmark:pubtabnet/pubtabnet",
+  "name": "PubTabNet Table Structure Recognition",
+  "maintainer": "org:pubtabnet/pubtabnet",
+  "version": "2.0",
+  "task": "table_structure_recognition",
+  "subsets": [
+    {
+      "key": "val",
+      "name": "PubTabNet Validation Split (9,115 tables)",
+      "sampleCount": 9115
+    },
+    {
+      "key": "val-structure-only",
+      "name": "PubTabNet Structure-Only TEDS-S",
+      "sampleCount": 9115
+    }
+  ],
+  "metric": "teds",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "en": "PubTabNet benchmarks image-based table structure recognition on complex scientific tables extracted from PubMed Central articles, including multi-row and multi-column spanning headers. Models reconstruct full HTML table trees from cropped table images and are scored via Tree-Edit-Distance-based Similarity (TEDS or structure-only TEDS-S) on a zero-to-one-hundred percentage scale.",
+    "zh-CN": "PubTabNet 表格结构识别基准源自 PubMed Central 开放科技论文中的复杂科研表格图像，包含大量跨行跨列合并表头结构。模型需从表格图像直接重建完整的 HTML 表格树结构，并在标准验证集上依据树编辑距离相似度（TEDS 或纯结构指标 TEDS-S，0–100 百分制）进行客观评分，广泛用于衡量文档解析与表格还原模型的结构抽取精度。"
+  },
+  "sources": [
+    "source:benchmarks/pubtabnet-paper"
+  ],
+  "homepage": "https://arxiv.org/abs/1911.10683",
+  "kind": "static_dataset",
+  "tags": [
+    "ocr",
+    "document-ai",
+    "table-recognition"
+  ]
+}

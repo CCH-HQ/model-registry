@@ -1,0 +1,50 @@
+{
+  "id": "benchmark:summeval/summeval",
+  "name": "SummEval Meta-Evaluation",
+  "maintainer": "org:summeval/summeval",
+  "version": "1.0",
+  "task": "llm_judge_evaluation",
+  "subsets": [
+    {
+      "key": "overall",
+      "name": "SummEval Overall Human Correlation"
+    },
+    {
+      "key": "coherence",
+      "name": "SummEval Coherence Correlation"
+    },
+    {
+      "key": "consistency",
+      "name": "SummEval Consistency Correlation"
+    },
+    {
+      "key": "fluency",
+      "name": "SummEval Fluency Correlation"
+    },
+    {
+      "key": "relevance",
+      "name": "SummEval Relevance Correlation"
+    }
+  ],
+  "metric": "correlation",
+  "unit": "score",
+  "range": {
+    "min": "-1",
+    "max": "1"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "en": "SummEval is a meta-evaluation benchmark measuring how closely automated evaluators, reward models, and LLM judges align with expert human quality ratings across 1,600 CNN/DailyMail model summaries. Evaluators score candidate summaries along coherence, consistency, fluency, and relevance, with alignment quantified by summary-level Spearman or Pearson rank correlation in the range from minus one to plus one.",
+    "zh-CN": "SummEval 摘要元评估基准包含一千六百条由专家人工打分的 CNN/DailyMail 候选摘要，专门用于检验自动化评估器、奖励模型及大语言模型裁判与人类判断的一致性。该基准从连贯性、一致性、流畅度与相关性四个维度统计模型评分与专家评分之间的斯皮尔曼或皮尔逊相关系数（区间 -1 至 1，越高越好），是评估裁判类模型对齐质量的核心基准。"
+  },
+  "sources": [
+    "source:benchmarks/summeval-paper"
+  ],
+  "homepage": "https://arxiv.org/abs/2007.12626",
+  "kind": "static_dataset",
+  "tags": [
+    "evaluation",
+    "llm-judge",
+    "summarization"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "benchmark:salesforce/gift-eval",
+  "name": "GIFT-Eval Time Series Forecasting",
+  "maintainer": "org:salesforce/salesforce",
+  "version": "1.0",
+  "task": "time_series_forecasting",
+  "subsets": [
+    {
+      "key": "overall-crps",
+      "name": "GIFT-Eval Overall Normalized CRPS (97 configs)",
+      "sampleCount": 97
+    },
+    {
+      "key": "overall-mase",
+      "name": "GIFT-Eval Overall Normalized MASE (97 configs)",
+      "sampleCount": 97
+    }
+  ],
+  "metric": "normalized_error",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "10"
+  },
+  "direction": "lower_is_better",
+  "description": {
+    "en": "GIFT-Eval (General Time Series Forecasting Model Evaluation) is Salesforce AI Research's comprehensive benchmark spanning 23 datasets and 97 train-test configurations across seven domains, ten sampling frequencies, and both univariate and multivariate horizons. Models are evaluated by normalized CRPS for probabilistic forecasting and normalized MASE for point forecasting relative to seasonal-naive baselines, where lower values indicate higher accuracy.",
+    "zh-CN": "GIFT-Eval 是由 Salesforce AI Research 推出的通用时间序列预测综合基准，覆盖七大领域、十种采样频率及单变量与多变量场景，共计二十三个数据集与九十七组标准预测配置。该基准分别采用相对季节朴素基线归一化的 CRPS（概率预测）与 MASE（点预测）误差作为核心评测指标，数值越低代表时间序列基础模型的零样本预测精度越高。"
+  },
+  "sources": [
+    "source:benchmarks/gift-eval-paper"
+  ],
+  "homepage": "https://arxiv.org/abs/2410.10393",
+  "kind": "static_dataset",
+  "tags": [
+    "time-series",
+    "forecasting",
+    "scientific-ml"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "benchmark:imagenet/imagenet-1k",
+  "name": "ImageNet-1K Classification",
+  "maintainer": "org:imagenet/imagenet",
+  "version": "ILSVRC2012",
+  "task": "image_classification",
+  "subsets": [
+    {
+      "key": "val",
+      "name": "ILSVRC2012 Validation (50,000 images)",
+      "sampleCount": 50000
+    },
+    {
+      "key": "val-zero-shot",
+      "name": "ILSVRC2012 Zero-Shot Validation (50,000 images)",
+      "sampleCount": 50000
+    },
+    {
+      "key": "val-knn",
+      "name": "ILSVRC2012 k-NN Feature Probing (50,000 images)",
+      "sampleCount": 50000
+    }
+  ],
+  "metric": "top1_accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "en": "ImageNet-1K Classification measures fine-grained visual recognition across one thousand mutually exclusive WordNet object categories from the ILSVRC2012 validation set of fifty thousand natural images. Models are evaluated by Top-1 classification accuracy under supervised fine-tuning, zero-shot vision-language prompting, or frozen k-nearest-neighbor linear probing, serving as a foundational measure of visual backbone quality.",
+    "zh-CN": "ImageNet-1K 图像分类基准基于 ILSVRC2012 验证集中的五万张自然图像，覆盖一千个互斥的 WordNet 视觉物体类别，系统评估视觉模型的细粒度识别与特征表征能力。评测以 Top-1 分类准确率作为核心指标，支持有监督分类评估、零样本图文提示评估以及冻结特征 k-NN 探针评估等标准子协议，长期作为视觉骨干网络与多模态视觉编码器的基础评测基准。"
+  },
+  "sources": [
+    "source:benchmarks/imagenet-paper"
+  ],
+  "homepage": "https://arxiv.org/abs/1409.0575",
+  "kind": "static_dataset",
+  "tags": [
+    "vision",
+    "image-classification",
+    "representation-learning"
+  ]
+}

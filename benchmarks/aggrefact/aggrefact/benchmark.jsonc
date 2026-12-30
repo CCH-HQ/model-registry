@@ -1,0 +1,43 @@
+{
+  "id": "benchmark:aggrefact/aggrefact",
+  "name": "AggreFact Factual Consistency",
+  "maintainer": "org:aggrefact/aggrefact",
+  "version": "SOTA",
+  "task": "hallucination_detection",
+  "subsets": [
+    {
+      "key": "sota",
+      "name": "AggreFact-SOTA Split (Balanced Accuracy)"
+    },
+    {
+      "key": "cnndm",
+      "name": "AggreFact-CNN/DM Split"
+    },
+    {
+      "key": "xsum",
+      "name": "AggreFact-XSum Split"
+    }
+  ],
+  "metric": "balanced_accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "en": "AggreFact benchmarks factual consistency and hallucination detection across nine human-annotated news summarization datasets derived from CNN/DailyMail and XSum. Focusing particularly on the primary evaluation split of summaries produced by modern pretrained encoder-decoder models, evaluators are scored by Balanced Accuracy (0–100%) to prevent majority-class bias when detecting subtle factual distortions.",
+    "zh-CN": "AggreFact 事实一致性基准整合了源自 CNN/DailyMail 与 XSum 的九个人工标注摘要事实核查数据集，其中主评测子集专门聚焦现代预训练摘要模型产生的隐蔽性事实偏差。评测采用平衡准确率（0–100 百分制）作为核心指标，有效消除类别不平衡影响，广泛用于评估幻觉检测分类器与忠实度核验模型的鉴别能力。"
+  },
+  "sources": [
+    "source:benchmarks/aggrefact-paper"
+  ],
+  "homepage": "https://arxiv.org/abs/2205.12854",
+  "kind": "static_dataset",
+  "tags": [
+    "hallucination",
+    "factuality",
+    "summarization",
+    "nlp"
+  ]
+}

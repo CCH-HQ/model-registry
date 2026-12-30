@@ -1,0 +1,51 @@
+{
+  "id": "benchmark:full-duplex-bench/full-duplex-bench",
+  "name": "Full-Duplex-Bench Spoken Dialogue",
+  "maintainer": "org:full-duplex-bench/full-duplex-bench",
+  "version": "1.0",
+  "task": "full_duplex_dialogue",
+  "subsets": [
+    {
+      "key": "overall",
+      "name": "Full-Duplex-Bench Overall Turn-Taking Score (TOR)"
+    },
+    {
+      "key": "pause-handling",
+      "name": "Full-Duplex-Bench Pause Handling"
+    },
+    {
+      "key": "interruption",
+      "name": "Full-Duplex-Bench User Interruption Handling"
+    },
+    {
+      "key": "en",
+      "name": "Full-Duplex-Bench English Split"
+    },
+    {
+      "key": "zh",
+      "name": "Full-Duplex-Bench Chinese Split"
+    }
+  ],
+  "metric": "takeover_rate",
+  "unit": "score",
+  "range": {
+    "min": "0",
+    "max": "1"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "en": "Full-Duplex-Bench evaluates real-time spoken dialogue models on interactive conversational dynamics that standard turn-based benchmarks miss: pause handling, backchanneling, smooth turn-taking, and barge-in user interruption. Scored by turn-taking takeover rate (TOR, 0–1 scale) across English and Chinese conversational scenarios, it benchmarks end-to-end full-duplex voice foundation models and turn-detection classifiers.",
+    "zh-CN": "Full-Duplex-Bench 专门评估实时全双工口语对话系统与轮次检测模型在真实双向语音交互中的动态表现，覆盖用户停顿等待、附和反馈、平滑接话以及随时插话打断四类核心交互维度。该基准支持中英双语评测子集，采用 0 至 1 区间的轮次接管率（TOR，越高越好）衡量原生全双工语音模型与实时语音智能体的自然交互能力。"
+  },
+  "sources": [
+    "source:benchmarks/full-duplex-bench-paper"
+  ],
+  "homepage": "https://arxiv.org/abs/2503.04721",
+  "kind": "static_dataset",
+  "tags": [
+    "audio",
+    "speech",
+    "full-duplex",
+    "voice-agent"
+  ]
+}
