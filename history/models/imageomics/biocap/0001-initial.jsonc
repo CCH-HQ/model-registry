@@ -1,0 +1,137 @@
+{
+  "changeId": "model-imageomics-biocap-initial",
+  "subject": "model:imageomics/biocap",
+  "subjectPath": "models/imageomics/biocap/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of BioCAP model record (Round 24).",
+  "sources": [
+    "source:imageomics/hf-biocap"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/imageomics/biocap"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Imageomics Institute 结合细粒度形态描述监督构建的生物视觉基础模型，基于 OpenAI CLIP ViT-B/16 主干并在 TreeOfLife-10M 图像及其配套合成描述语料 TreeOfLife-10M-Captions 上联合训练。相较仅依赖分类学名称的对比学习，引入形态特征自然语言描述使模型同时捕获颜色纹理、器官形态与生态背景语义，适用于生物性状检索与细粒度零样本识别，采用 MIT 协议。",
+        "en": "BioCAP is a biological vision-language foundation model from the Imageomics Institute trained from OpenAI's CLIP ViT-B/16 checkpoint on TreeOfLife-10M paired with descriptive synthetic captions from TreeOfLife-10M-Captions. Complementing taxonomic labels with rich morphological caption supervision equips its embeddings to encode fine-grained physical traits and habitat cues for biodiversity research and organism retrieval under the MIT license. Aligning detailed natural-language trait captions with organism photographs strengthens fine-grained biological image-text retrieval, specimen cataloging, and phenotypic similarity search."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:d35ef75042da3fab67b5ec390d48ee1fa0bced2cdc7d074353e7d186738a7008",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:d35ef75042da3fab67b5ec390d48ee1fa0bced2cdc7d074353e7d186738a7008",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:imageomics/bioclip"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "BioCAP"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:imageomics/imageomics"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-10-08",
+        "dateStatus": "confirmed",
+        "source": "source:imageomics/hf-biocap",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:imageomics/hf-biocap"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-understanding",
+        "embedding",
+        "classification"
+      ]
+    }
+  ]
+}

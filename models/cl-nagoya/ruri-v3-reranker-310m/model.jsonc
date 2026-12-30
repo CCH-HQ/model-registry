@@ -1,0 +1,78 @@
+{
+  "name": "Ruri v3 Reranker 310M",
+  "family": "family:cl-nagoya/ruri",
+  "publisher": "org:cl-nagoya/cl-nagoya",
+  "tasks": [
+    "rerank"
+  ],
+  "positioning": [
+    "flagship",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-04-06",
+    "dateStatus": "confirmed",
+    "source": "source:cl-nagoya/hf-ruri-v3-reranker",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/cl-nagoya/ruri-v3-reranker-310m",
+    "parameters": {
+      "total": {
+        "raw": "315.2M",
+        "exact": 315203329
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 8192
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "名古屋大学 CL-Nagoya 配套 Ruri v3 嵌入家族推出的日语交叉编码重排模型，同样基于 ModernBERT-Ja 架构微调，实测参数量约 3.15 亿，支持最高 8,192 词元查询-文档联合上下文输入。通过查询与候选段落间的全层细粒度交互注意力计算精准相关性得分，显著改善日语检索召回后的顶部排序准确率与问答证据筛选质量，采用 Apache-2.0 协议开源。",
+    "en": "Ruri v3 Reranker 310M is a 315.2M-parameter Japanese cross-encoder reranker developed by CL-Nagoya atop ModernBERT-Ja with an 8,192-token joint query-passage context window. Jointly encoding query-document pairs through full cross-attention layers, it refines first-stage dense or BM25 retrieval lists to improve top-k relevance in Japanese enterprise search and RAG pipelines. Open weights are released under the Apache-2.0 license. Scoring query-document pairs jointly up to 8,192 tokens makes it straightforward to refine top Japanese retrieval candidates returned by first-stage dense or lexical search."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:05081b256986286e27940cd85206ced0c9ca1a3c901d13e96cd518caad8d7684",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:05081b256986286e27940cd85206ced0c9ca1a3c901d13e96cd518caad8d7684",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:cl-nagoya/hf-ruri-v3-reranker"
+  ]
+}

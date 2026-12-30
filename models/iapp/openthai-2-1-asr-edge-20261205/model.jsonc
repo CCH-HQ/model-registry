@@ -1,0 +1,75 @@
+{
+  "name": "OpenThai 2.1 ASR Edge (20261205)",
+  "family": "family:iapp/openthai-asr",
+  "publisher": "org:iapp/iapp",
+  "tasks": [
+    "asr"
+  ],
+  "positioning": [
+    "edge",
+    "lightweight",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-05",
+    "dateStatus": "confirmed",
+    "source": "source:iapp/hf-openthai-asr-edge",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "encoder_decoder",
+    "openWeights": true,
+    "license": "OpenThai Community License 1.1",
+    "weightsUrl": "https://huggingface.co/iapp/OpenThai2.1-ASR-Edge-20261205",
+    "parameters": {
+      "total": {
+        "raw": "33.1M",
+        "exact": 33140000
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "iApp Technology OpenThai 团队专为纯 CPU 与端侧设备打造的超轻量化泰语语音转文本模型，总参数量仅约 3,314 万。架构采用 16 层、256 维窄宽度 FastConformer 编码器搭配双解码输出头（TDT 预测联合网络与 CTC 头），每 80 毫秒输出一帧特征，无需独立显卡即可在笔记本或普通服务器 CPU 上以远超实时倍率完成长录音泰语转录，遵循 OpenThai Community License 1.1。",
+    "en": "OpenThai 2.1 ASR Edge (20261205) is a 33.14M-parameter CPU-first Thai speech recognition model from iApp Technology engineered for edge devices and GPU-free servers. Pairing a 16-layer, 256-wide FastConformer encoder (80 ms frame stride) with dual Token-and-Duration Transducer (TDT) and CTC output heads, it transcribes hour-long Thai audio far faster than real time on standard CPUs under the OpenThai Community License 1.1. Its tiny 33.14M-parameter footprint runs smoothly on laptops, embedded gateways, and offline edge nodes where GPU servers or cloud audio upload are unavailable."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:89440e96e499ea32e059254d8b2006f075d0d000bc2f14bdf2f154ae1d8f31d7",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:89440e96e499ea32e059254d8b2006f075d0d000bc2f14bdf2f154ae1d8f31d7",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:iapp/hf-openthai-asr-edge"
+  ],
+  "notes": "README specifies 33.14M params (26.13M FastConformer encoder + 4.59M TDT prediction + 1.89M joint + 0.53M CTC)."
+}

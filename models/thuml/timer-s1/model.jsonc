@@ -1,0 +1,83 @@
+{
+  "name": "Timer-S1",
+  "family": "family:thuml/thuml-timer",
+  "publisher": "org:thuml/thuml",
+  "tasks": [
+    "decision"
+  ],
+  "positioning": [
+    "flagship",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-05-09",
+    "dateStatus": "confirmed",
+    "source": "source:thuml/hf-timer-s1",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/thuml/Timer-S1",
+    "parameters": {
+      "total": {
+        "raw": "8.3B",
+        "exact": 8303654176
+      },
+      "activePerToken": {
+        "raw": "750M",
+        "exact": 750000000
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 11520
+  },
+  "modalities": {
+    "input": [
+      "structured-data"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "description": {
+    "zh-CN": "清华大学 THUML 推出的十亿级混合专家时间序列基础模型，总参数量约 83.0 亿，采用 32 专家解码器 MoE 架构，每词元仅激活约 7.5 亿参数，支持长达 11,520 步的上下文回看窗口（配置文件位置上限 12,800）。模型历经持续预训练与长上下文扩展后训练，可零样本输出多置信度分位数预测并适配灵活回看与外推跨度，遵循 Apache-2.0 协议开放完整权重。",
+    "en": "Timer-S1 is an 8.30B-parameter Mixture-of-Experts time-series foundation model from Tsinghua University's THUML lab activating 0.75B parameters per token across 32 experts. Trained with continued pretraining and long-context extension for lookback contexts up to 11,520 steps (12,800 max_position_embeddings), it delivers zero-shot multi-quantile probabilistic forecasts across variable lookback and horizon lengths. Full model weights are released openly under Apache-2.0. Combining sparse Mixture-of-Experts routing with long lookback windows helps the model generalize across heterogeneous sampling rates and domain-specific temporal patterns."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:6731f0f198422d6d9c14501e1bf196959c0e18d5022c4abd4fa732231a009c52",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:6731f0f198422d6d9c14501e1bf196959c0e18d5022c4abd4fa732231a009c52",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:thuml/hf-timer-s1"
+  ],
+  "notes": "README specifies 8.3B total, 0.75B active per token, context length up to 11,520 (config.json max_position_embeddings=12800, num_experts=32)."
+}

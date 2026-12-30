@@ -1,0 +1,148 @@
+{
+  "changeId": "model-m42-health-cxformer-small-initial",
+  "subject": "model:m42-health/cxformer-small",
+  "subjectPath": "models/m42-health/cxformer-small/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of CXformer Small model record (Round 24).",
+  "sources": [
+    "source:m42-health/hf-cxformer-small"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "CC-BY-NC-4.0",
+        "weightsUrl": "https://huggingface.co/m42-health/CXformer-small",
+        "parameters": {
+          "total": {
+            "raw": "22.1M",
+            "exact": 22058112
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "M42 Health 面向胸部 X 光医学影像分析专门适配的轻量化视觉 Transformer 编码器，参数量约 2,210 万，基于 12 层、384 隐藏维度的 DINOv2 with Registers Small 架构结合临床影像自监督训练改造而成。模型可提取高辨识度放射影像视觉表征，适用于胸片病灶分类、多标签异常筛查与资源受限医院边缘影像工作站微调，采用 CC-BY-NC-4.0 非商业研究许可。",
+        "en": "CXformer Small is a compact 22.1M-parameter chest X-ray vision Transformer from M42 Health adapted from facebook/dinov2-with-registers-small (12 layers, 384 hidden size) with clinically motivated self-supervised training modifications. Producing domain-specialized radiographic image embeddings, it serves chest radiograph disease classification, triage research, and lightweight medical-imaging fine-tuning under the CC-BY-NC-4.0 non-commercial research license. Its lightweight 22.1M-parameter DINOv2 with Registers Small visual encoder enables fast batch feature extraction and downstream fine-tuning across large institutional chest radiograph archives."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:3afa1dd9693b96b9f40c6ea544765af86db635e1a64ddaf05d3ea2a15b55347c",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:3afa1dd9693b96b9f40c6ea544765af86db635e1a64ddaf05d3ea2a15b55347c",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:m42-health/m42-biomedical"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "CXformer Small"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "README explicitly specifies CC BY-NC-4.0 non-commercial research license and facebook/dinov2-with-registers-small base."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "lightweight",
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:m42-health/m42-health"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-01-27",
+        "dateStatus": "confirmed",
+        "source": "source:m42-health/hf-cxformer-small",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:m42-health/hf-cxformer-small"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-understanding",
+        "classification",
+        "embedding"
+      ]
+    }
+  ]
+}

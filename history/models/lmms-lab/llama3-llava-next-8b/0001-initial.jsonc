@@ -1,0 +1,155 @@
+{
+  "changeId": "model-lmms-lab-llama3-llava-next-8b-initial",
+  "subject": "model:lmms-lab/llama3-llava-next-8b",
+  "subjectPath": "models/lmms-lab/llama3-llava-next-8b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Llama3-LLaVA-NeXT 8B model record (Round 24).",
+  "sources": [
+    "source:lmms-lab/hf-llama3-llava-next-8b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/lmms-lab/llama3-llava-next-8b",
+        "parameters": {
+          "total": {
+            "raw": "8.35B",
+            "exact": 8354752512
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "LMMs-Lab 基于 Meta-Llama-3-8B-Instruct 语言底座与 CLIP 视觉编码器构建的 LLaVA-NeXT 高分辨率视觉-语言对话模型，总参数量约 83.5 亿，上下文窗口为 8,192 词元。通过 AnyRes 动态高分辨率子图网格编码方案，模型显著改善了细小文字识别、图表细节理解与复杂场景视觉问答能力，适合依托 Llama-3 生态开展多模态推理与指令微调研究。",
+        "en": "Llama3-LLaVA-NeXT 8B is an 8.35B-parameter multimodal chat model from LMMs-Lab adapting Meta-Llama-3-8B-Instruct with high-resolution AnyRes image tiling over an 8,192-token context window. Splitting high-resolution images into dynamic sub-grids alongside a global overview improves fine-grained OCR, dense scene perception, and visual reasoning compared with fixed-resolution pipelines. Note that the Hugging Face card defers licensing terms to upstream base-model and dataset agreements. Dynamic high-resolution image tiling preserves fine visual detail for OCR and chart reading while remaining directly runnable through standard Hugging Face Transformers pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:24142a8828bb9f388dc89238c34440a304e7185526660cd8e10a532750b07b2e",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:24142a8828bb9f388dc89238c34440a304e7185526660cd8e10a532750b07b2e",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:lmms-lab/llava-onevision"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Llama3-LLaVA-NeXT 8B"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "HF card omits standalone SPDX license tag and instructs compliance with base model (Meta-Llama-3-8B-Instruct) and dataset licenses."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:lmms-lab/lmms-lab"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-04-20",
+        "dateStatus": "confirmed",
+        "source": "source:lmms-lab/hf-llama3-llava-next-8b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:lmms-lab/hf-llama3-llava-next-8b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-understanding",
+        "text-generation"
+      ]
+    }
+  ]
+}

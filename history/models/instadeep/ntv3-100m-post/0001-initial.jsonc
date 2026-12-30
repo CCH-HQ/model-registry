@@ -1,0 +1,147 @@
+{
+  "changeId": "model-instadeep-ntv3-100m-post-initial",
+  "subject": "model:instadeep/ntv3-100m-post",
+  "subjectPath": "models/instadeep/ntv3-100m-post/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Nucleotide Transformer v3 100M Post-Trained model record (Round 24).",
+  "sources": [
+    "source:instadeep/hf-ntv3-100m-post"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "InstaDeep NTv3 Non-Commercial License",
+        "weightsUrl": "https://huggingface.co/InstaDeepAI/NTv3_100M_post",
+        "parameters": {
+          "total": {
+            "raw": "120.1M",
+            "exact": 120059060
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "InstaDeep 在 NTv3 100M 预训练底座上完成多任务功能监督后训练的基因组基础模型，总参数量约 1.20 亿。相较基础预训练权重，后训练版本整合了功能基因组轨线预测与基因组注释头，可直接面向染色质可及性、剪接位点、表观遗传信号及跨物种调控功能预测任务，兼顾单碱基精细输出与结构化序列理解，以 InstaDeep 非商业许可协议面向科研社区开放。",
+        "en": "Nucleotide Transformer v3 100M Post-Trained is a 120.1M-parameter post-trained genomic model extending InstaDeep's NTv3 100M backbone with supervised functional-track and genome-annotation heads. Retaining the U-Net convolutional and Transformer hybrid architecture, it directly predicts base-resolution functional genomics tracks alongside sequence representations across species. Designed for epigenetic profiling, regulatory annotation, and biological sequence design research, the checkpoint is released under InstaDeep's non-commercial license. Having supervised track heads pre-attached removes the need to train separate decoding networks when evaluating chromatin accessibility or functional genomic signals."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:d1bb70e5b4a524b2e467619de56337ab517c45587baa87db44f50ffe7d982a0b",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:d1bb70e5b4a524b2e467619de56337ab517c45587baa87db44f50ffe7d982a0b",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:instadeep/nucleotide-transformer"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text",
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Nucleotide Transformer v3 100M Post-Trained"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Hugging Face repository InstaDeepAI/NTv3_100M_post uses gated=auto access terms."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:instadeep/instadeep"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-12-10",
+        "dateStatus": "confirmed",
+        "source": "source:instadeep/hf-ntv3-100m-post",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:instadeep/hf-ntv3-100m-post"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "embedding"
+      ]
+    }
+  ]
+}

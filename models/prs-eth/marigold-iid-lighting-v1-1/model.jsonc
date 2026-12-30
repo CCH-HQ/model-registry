@@ -1,0 +1,73 @@
+{
+  "name": "Marigold IID Lighting v1.1",
+  "family": "family:prs-eth/marigold",
+  "publisher": "org:prs-eth/prs-eth",
+  "tasks": [
+    "image-understanding",
+    "3d-generation"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-12-16",
+    "dateStatus": "confirmed",
+    "source": "source:prs-eth/hf-marigold-iid-light",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "diffusion",
+    "openWeights": true,
+    "license": "CreativeML Open RAIL++-M",
+    "weightsUrl": "https://huggingface.co/prs-eth/marigold-iid-lighting-v1-1",
+    "parameters": {
+      "total": {
+        "raw": "866M",
+        "exact": 865968332
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "image"
+    ],
+    "output": [
+      "image"
+    ]
+  },
+  "description": {
+    "zh-CN": "ETH Zurich PRS 实验室发布的本征图像分解光照估计扩散模型，实测参数量约 8.66 亿，配套 Diffusers MarigoldIntrinsicsPipeline 使用。模型将单张输入照片分解为固有漫反射率（Albedo）、漫反射阴影（Diffuse Shading）与非漫反射高光残差（Residual）三个物理光照分量，支持照片级重打光、去阴影编辑与逆向图形学研究，依据 CreativeML Open RAIL++-M 许可协议开放。",
+    "en": "Marigold IID Lighting v1.1 is an 866.0M-parameter latent-diffusion intrinsic lighting decomposition model from ETH Zurich PRS-ETH. Running through Diffusers' MarigoldIntrinsicsPipeline, it factors a single RGB photograph into albedo, diffuse shading, and non-diffuse specular residual layers to enable photorealistic relighting, shadow editing, and inverse-rendering pipelines. Model weights are governed by the CreativeML Open RAIL++-M license. Isolating diffuse shading and specular residual components enables physically plausible relighting and illumination editing inside existing Diffusers-based graphics pipelines."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:e1e2a6b06c0a0915d5dffd0c3ba11a841c48d08b0b72216af36c0ee89a533b63",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:e1e2a6b06c0a0915d5dffd0c3ba11a841c48d08b0b72216af36c0ee89a533b63",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:prs-eth/hf-marigold-iid-light"
+  ]
+}

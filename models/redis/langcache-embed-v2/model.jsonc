@@ -1,0 +1,77 @@
+{
+  "name": "Redis LangCache Embed v2",
+  "family": "family:redis/langcache",
+  "publisher": "org:redis/redis",
+  "tasks": [
+    "embedding"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-05-21",
+    "dateStatus": "confirmed",
+    "source": "source:redis/hf-langcache-embed-v2",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/redis/langcache-embed-v2",
+    "parameters": {
+      "total": {
+        "raw": "149M",
+        "exact": 149014272
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 8192
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "Redis 基于 langcache-embed-v1 在三元组语义相似数据集上进一步微调的第二代语义缓存嵌入模型，延续约 1.49 亿参数的 22 层 ModernBERT 编码架构，支持最长 8,192 词元输入与 768 维稠密向量输出。模型通过三元组对比学习拉大语义相近与意涵分歧提示词之间的向量边界，减少语义缓存误命中，可直接部署于 Sentence Transformers 与向量索引检索流水线。",
+    "en": "Redis LangCache Embed v2 is a 149.0M-parameter SentenceTransformer embedding model further fine-tuned from redis/langcache-embed-v1 on triplet similarity data. Preserving the 22-layer ModernBERT backbone, 8,192-token input limit, and 768-dimensional CLS-pooled representation, it sharpens separation between equivalent prompts and subtly distinct queries to lower false-positive cache hits in LLM serving stacks. Like v1, the Hugging Face card leaves the license field unspecified. Updated contrastive fine-tuning reduces false positives across subtle prompt variations while staying drop-in compatible with SentenceTransformers and Redis LangCache vector stores."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:ffe7724089ac0d00ffddecc83eb23209a5853b60cd2cdf6aab9f2f5e6f70170b",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:ffe7724089ac0d00ffddecc83eb23209a5853b60cd2cdf6aab9f2f5e6f70170b",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:redis/hf-langcache-embed-v2"
+  ],
+  "notes": "HF card omits explicit license metadata (commented as Unknown); fine-tuned on triplet dataset from langcache-embed-v1."
+}

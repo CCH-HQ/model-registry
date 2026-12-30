@@ -1,0 +1,79 @@
+{
+  "name": "CamemBERTv2 Base",
+  "family": "family:almanach/camembert",
+  "publisher": "org:almanach/almanach",
+  "tasks": [
+    "embedding",
+    "classification"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-11-14",
+    "dateStatus": "confirmed",
+    "source": "source:almanach/hf-camembertv2",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/almanach/camembertv2-base",
+    "parameters": {
+      "total": {
+        "raw": "111.6M",
+        "exact": 111635713
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 1024
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "Inria ALMAnaCH 发布的第二代法语 RoBERTa 编码器模型，参数量约 1.12 亿，将预训练语料扩展至 2,750 亿法语词元并把最大上下文窗口翻倍至 1,024 词元，同时采用针对现代法语优化的新一代分词词表。模型在长段落阅读理解、多领域法语信息抽取与语义分类任务上相较初代架构具备更佳覆盖度，以 MIT 协议开放权重便于无缝替换现有法语编码管线。",
+    "en": "CamemBERTv2 Base is a 111.6M-parameter second-generation French RoBERTa encoder from Inria ALMAnaCH pretrained on 275 billion French tokens. Doubling the usable context length to 1,024 tokens (1,025 positional embeddings) with a refreshed tokenizer and substantially broader training corpus than original CamemBERT, it strengthens French document classification, question answering, and structured extraction while remaining drop-in compatible with encoder fine-tuning stacks under the MIT license. Expanded pretraining coverage and doubled 1,024-token capacity reduce truncation on multi-paragraph French legal, administrative, and news documents during encoder fine-tuning."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:b01d6bff630f1c566c19c0f9ec8f1d690c8b016bf03ca84c27bd7235023ce9cb",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:b01d6bff630f1c566c19c0f9ec8f1d690c8b016bf03ca84c27bd7235023ce9cb",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:almanach/hf-camembertv2"
+  ],
+  "notes": "RoBERTa architecture pretrained on 275B French tokens; config.json max_position_embeddings=1025."
+}

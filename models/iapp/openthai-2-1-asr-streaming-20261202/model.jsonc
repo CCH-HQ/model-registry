@@ -1,0 +1,75 @@
+{
+  "name": "OpenThai 2.1 ASR Streaming (20261202)",
+  "family": "family:iapp/openthai-asr",
+  "publisher": "org:iapp/iapp",
+  "tasks": [
+    "asr",
+    "realtime"
+  ],
+  "positioning": [
+    "fast",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-11-10",
+    "dateStatus": "confirmed",
+    "source": "source:iapp/hf-openthai-asr-stream",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "encoder_decoder",
+    "openWeights": true,
+    "license": "OpenThai Community License 1.1",
+    "weightsUrl": "https://huggingface.co/iapp/OpenThai2.1-ASR-Streaming-20261202",
+    "parameters": {
+      "total": {
+        "raw": "640.4M",
+        "exact": 640400000
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "iApp Technology OpenThai 团队基于 NVIDIA Nemotron 3.5 ASR Streaming 0.6B 微调的实时流式泰语语音识别模型，总参数量约 6.40 亿，采用缓存感知 24 层 FastConformer 编码器搭配提示词条件化 RNN-Transducer 解码器。单一权重支持 80、320、560 与 1,120 毫秒四档可调流式延迟，适配 16 kHz 单声道实时语音交互与高并发字幕服务，遵循 OpenThai Community License 1.1。",
+    "en": "OpenThai 2.1 ASR Streaming (20261202) is a 640.4M-parameter real-time streaming Thai speech-to-text model from iApp Technology fine-tuned from NVIDIA nemotron-3.5-asr-streaming-0.6b. Combining a 24-layer cache-aware FastConformer encoder with a prompt-conditioned RNN-Transducer decoder over 16 kHz mono audio, one checkpoint supports four runtime latency modes (80, 320, 560, and 1,120 ms) under the OpenThai Community License 1.1. Runtime latency switching lets one deployed model serve ultra-responsive voice agents at 80 ms or higher-accuracy live captioning at 560 to 1,120 ms."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:18d8c8a78198da5b40fd473415492f8e3098aa1f0cc9fefc723007ea95f5afaf",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:18d8c8a78198da5b40fd473415492f8e3098aa1f0cc9fefc723007ea95f5afaf",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:iapp/hf-openthai-asr-stream"
+  ],
+  "notes": "README specifies 640.4M total params (609.1M FastConformer encoder + 4.5M prompt layer + RNN-T decoder/joint)."
+}

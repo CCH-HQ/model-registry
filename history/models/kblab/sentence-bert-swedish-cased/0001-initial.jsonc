@@ -1,0 +1,154 @@
+{
+  "changeId": "model-kblab-sentence-bert-swedish-cased-initial",
+  "subject": "model:kblab/sentence-bert-swedish-cased",
+  "subjectPath": "models/kblab/sentence-bert-swedish-cased/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of KB Sentence-BERT Swedish Cased model record (Round 24).",
+  "sources": [
+    "source:kblab/hf-sbert-swedish"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/KBLab/sentence-bert-swedish-cased",
+        "parameters": {
+          "total": {
+            "raw": "124.7M",
+            "exact": 124691456
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "瑞典国家图书馆 KBLab 基于瑞典语 BERT 主干通过跨语言知识蒸馏与句向量微调打造的瑞典语语义嵌入模型，参数量约 1.25 亿，输出 768 维稠密句向量。模型在 Sentence Transformers 默认配置下支持 384 词元序列（底层 BERT 位置编码上限 512 词元），面向瑞典语文档语义检索、主题聚类、FAQ 相似度匹配与知识库向量化，遵循 Apache-2.0 开源协议。",
+        "en": "KB Sentence-BERT Swedish Cased is a 124.7M-parameter Swedish sentence-embedding encoder from KBLab mapping Swedish sentences and paragraphs into a 768-dimensional dense vector space. Configured with a 384-token SentenceTransformer sequence length over a 512-position BERT backbone, it powers semantic search, document clustering, duplicate detection, and retrieval-augmented generation for Swedish collections. Open weights are published under the Apache-2.0 license. Native SentenceTransformers support enables immediate Swedish semantic search, document deduplication, and vector indexing without requiring custom pooling wrappers."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:c174fc36cde110742df755ef20eac0deb91ef153ba2c4b228fa96a093f4dc3ac",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:c174fc36cde110742df755ef20eac0deb91ef153ba2c4b228fa96a093f4dc3ac",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:kblab/kb-swedish-nlp"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 512
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "KB Sentence-BERT Swedish Cased"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "sentence_bert_config.json max_seq_length=384; config.json max_position_embeddings=512."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:kblab/kblab"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:kblab/hf-sbert-swedish",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:kblab/hf-sbert-swedish"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    }
+  ]
+}

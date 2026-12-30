@@ -1,0 +1,150 @@
+{
+  "changeId": "model-dicta-il-dictalm2-0-instruct-initial",
+  "subject": "model:dicta-il/dictalm2-0-instruct",
+  "subjectPath": "models/dicta-il/dictalm2-0-instruct/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of DictaLM 2.0 Instruct model record (Round 24).",
+  "sources": [
+    "source:dicta-il/hf-dictalm2-instruct"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/dicta-il/dictalm2.0-instruct",
+        "parameters": {
+          "total": {
+            "raw": "7.25B",
+            "exact": 7251169280
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Dicta 基于 Mistral-7B 架构在约 2,000 亿希伯来语与英语双语词元上持续预训练并完成指令微调的开源大语言模型，实测参数量约 72.5 亿，支持 32,768 词元上下文窗口。模型面向希伯来语问答、文本摘要、公文撰写、英希双语翻译与对话交互场景优化，提供标准指令对话模板与完整 BF16 权重，以 Apache-2.0 协议开放商业与研究使用。",
+        "en": "DictaLM 2.0 Instruct is a 7.25B-parameter Hebrew-English instruction-tuned language model built by Dicta on the Mistral architecture with a 32,768-token context window. Derived via instruction fine-tuning of the continual-pretrained dicta-il/dictalm2.0 base model, it supports Hebrew dialogue, summarization, drafting, and bilingual Hebrew-English translation using standard chat templates. Full weights are openly licensed under Apache-2.0. Compatibility with standard Mistral inference engines such as vLLM and llama.cpp makes it practical for self-hosted Hebrew summarization, drafting, and bilingual dialogue."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:a959510a3d364670f21b9306fcb6288b96a87eca98839104a42d7ecba0461686",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:a959510a3d364670f21b9306fcb6288b96a87eca98839104a42d7ecba0461686",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:dicta-il/dictalm"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "DictaLM 2.0 Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse",
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:dicta-il/dicta-il"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-04-14",
+        "dateStatus": "confirmed",
+        "source": "source:dicta-il/hf-dictalm2-instruct",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:dicta-il/hf-dictalm2-instruct"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    }
+  ]
+}

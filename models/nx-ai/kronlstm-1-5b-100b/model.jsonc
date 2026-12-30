@@ -1,0 +1,78 @@
+{
+  "name": "KronLSTM 1.5B (100B, 8K)",
+  "family": "family:nx-ai/xlstm",
+  "publisher": "org:nx-ai/nx-ai",
+  "tasks": [
+    "text-generation",
+    "code"
+  ],
+  "positioning": [
+    "workhorse",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-10-16",
+    "dateStatus": "confirmed",
+    "source": "source:nx-ai/hf-kronlstm-8k",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "other",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/NX-AI/KronLSTM-1.5B-100B",
+    "parameters": {
+      "total": {
+        "raw": "1.41B",
+        "exact": 1414272384
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 8192
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "NXAI 推出的克罗内克增量规则线性注意力语言模型基础权重，实测参数量约 14.1 亿，由 24 层 KronLSTM 模块堆叠而成，在 1,000 亿词元语料上以 8,192 词元上下文窗口完成预训练。架构利用 Kronecker Delta Rule 提升线性记忆更新的状态容量与长程检索精度，兼顾循环状态的高效推理吞吐，面向线性注意力架构评测与二次微调研究，以 Apache-2.0 协议开放。",
+    "en": "KronLSTM 1.5B (100B, 8K) is a 1.41B-parameter base language model from NXAI built from 24 KronLSTM layers using the Kronecker Delta Rule for linear attention. Pretrained on 100 billion tokens at an 8,192-token context window, it expands recurrent state expressivity for long-range recall while retaining linear-complexity sequence processing. Released under Apache-2.0, the checkpoint serves architecture comparison studies and downstream adaptation of post-Transformer recurrent models. Open checkpoint availability lets researchers inspect training dynamics, evaluate Kronecker-structured matrix mixing, and benchmark compact recurrent alternatives against Transformer baselines."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:d69d2184eabd84309350f54b0ab143f5cf55d888a8016bbef3a7009c1f113522",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:d69d2184eabd84309350f54b0ab143f5cf55d888a8016bbef3a7009c1f113522",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:nx-ai/hf-kronlstm-8k"
+  ]
+}

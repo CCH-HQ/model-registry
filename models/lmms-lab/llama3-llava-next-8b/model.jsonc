@@ -1,0 +1,79 @@
+{
+  "name": "Llama3-LLaVA-NeXT 8B",
+  "family": "family:lmms-lab/llava-onevision",
+  "publisher": "org:lmms-lab/lmms-lab",
+  "tasks": [
+    "image-understanding",
+    "text-generation"
+  ],
+  "positioning": [
+    "workhorse",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-04-20",
+    "dateStatus": "confirmed",
+    "source": "source:lmms-lab/hf-llama3-llava-next-8b",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/lmms-lab/llama3-llava-next-8b",
+    "parameters": {
+      "total": {
+        "raw": "8.35B",
+        "exact": 8354752512
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 8192
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "LMMs-Lab 基于 Meta-Llama-3-8B-Instruct 语言底座与 CLIP 视觉编码器构建的 LLaVA-NeXT 高分辨率视觉-语言对话模型，总参数量约 83.5 亿，上下文窗口为 8,192 词元。通过 AnyRes 动态高分辨率子图网格编码方案，模型显著改善了细小文字识别、图表细节理解与复杂场景视觉问答能力，适合依托 Llama-3 生态开展多模态推理与指令微调研究。",
+    "en": "Llama3-LLaVA-NeXT 8B is an 8.35B-parameter multimodal chat model from LMMs-Lab adapting Meta-Llama-3-8B-Instruct with high-resolution AnyRes image tiling over an 8,192-token context window. Splitting high-resolution images into dynamic sub-grids alongside a global overview improves fine-grained OCR, dense scene perception, and visual reasoning compared with fixed-resolution pipelines. Note that the Hugging Face card defers licensing terms to upstream base-model and dataset agreements. Dynamic high-resolution image tiling preserves fine visual detail for OCR and chart reading while remaining directly runnable through standard Hugging Face Transformers pipelines."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:24142a8828bb9f388dc89238c34440a304e7185526660cd8e10a532750b07b2e",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:24142a8828bb9f388dc89238c34440a304e7185526660cd8e10a532750b07b2e",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:lmms-lab/hf-llama3-llava-next-8b"
+  ],
+  "notes": "HF card omits standalone SPDX license tag and instructs compliance with base model (Meta-Llama-3-8B-Instruct) and dataset licenses."
+}

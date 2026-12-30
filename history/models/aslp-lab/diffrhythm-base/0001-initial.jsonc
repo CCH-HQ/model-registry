@@ -1,0 +1,142 @@
+{
+  "changeId": "model-aslp-lab-diffrhythm-base-initial",
+  "subject": "model:aslp-lab/diffrhythm-base",
+  "subjectPath": "models/aslp-lab/diffrhythm-base/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of DiffRhythm Base model record (Round 24).",
+  "sources": [
+    "source:aslp-lab/hf-diffrhythm-base"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "diffusion",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/ASLP-lab/DiffRhythm-base"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "西北工业大学音频语音与语言处理研究组 ASLP-Lab 发布的潜空间扩散全曲音乐生成模型（谛韵）基础版本，采用 Diffusion Transformer（DiT）非自回归架构，可根据带时间戳歌词与风格提示端到端生成包含人声与伴奏的立体声歌曲。DiT 主干代码与权重以 Apache-2.0 协议开放，并配套音频自编码器组件（卡片同时标注 Stable Audio Community 协议约束）。",
+        "en": "DiffRhythm Base is a latent-diffusion end-to-end song generation model developed by NWPU's ASLP-Lab. Using a non-autoregressive Diffusion Transformer (DiT) conditioned on timestamped lyrics and style prompts, it synthesizes full musical tracks combining lead vocals and accompaniment in seconds. The DiT model code and weights are published under Apache-2.0, while the Hugging Face card also lists the stable-audio-community license for bundled audio autoencoder components. Generating complete instrumental and vocal arrangements in non-autoregressive latent steps makes it practical for rapid musical prototyping and interactive songwriting tools."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:5531b92f30f4414c62fe2fa735e2db3b665ad8e1bcdc12de4703f50c5cb7b5f8",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:5531b92f30f4414c62fe2fa735e2db3b665ad8e1bcdc12de4703f50c5cb7b5f8",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:aslp-lab/diffrhythm"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "audio"
+        ],
+        "output": [
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "DiffRhythm Base"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "DiT code and weights are Apache-2.0 per README; HF card metadata also lists license_name=stable-audio-community for VAE dependencies."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse",
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:aslp-lab/aslp-lab"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:aslp-lab/hf-diffrhythm-base",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:aslp-lab/hf-diffrhythm-base"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "music",
+        "audio-generation"
+      ]
+    }
+  ]
+}

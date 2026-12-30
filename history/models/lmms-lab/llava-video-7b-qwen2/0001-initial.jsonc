@@ -1,0 +1,153 @@
+{
+  "changeId": "model-lmms-lab-llava-video-7b-qwen2-initial",
+  "subject": "model:lmms-lab/llava-video-7b-qwen2",
+  "subjectPath": "models/lmms-lab/llava-video-7b-qwen2/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of LLaVA-Video 7B Qwen2 model record (Round 24).",
+  "sources": [
+    "source:lmms-lab/hf-llava-video-7b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/lmms-lab/LLaVA-Video-7B-Qwen2",
+        "parameters": {
+          "total": {
+            "raw": "8.03B",
+            "exact": 8030348832
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "LMMs-Lab 专门面向长视频与时序视觉推理打造的开源多模态模型，基于 LLaVA-OneVision Qwen2-7B 底座并在 LLaVA-Video-178K 合成视频指令集上进一步微调，总参数量约 80.3 亿，支持 32,768 词元上下文窗口。模型采用 SlowFast 风格帧池化表征兼顾多帧时空细节与计算效率，适用于长视频字幕生成、事件定位与时序问答，以 Apache-2.0 协议发布。",
+        "en": "LLaVA-Video 7B Qwen2 is an 8.03B-parameter video-specialized multimodal model from LMMs-Lab fine-tuned from LLaVA-OneVision Qwen2 7B on the LLaVA-Video-178K instruction dataset with a 32,768-token context window. Employing efficient multi-frame temporal pooling over dense video frames, it excels at long-video captioning, temporal event reasoning, and video question answering while retaining strong static-image understanding under Apache-2.0. Fine-tuning over long synthetic and human-annotated video caption-QA pairs equips the model for temporal event localization, multi-step video reasoning, and scene summarization."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:40b39bcb84267ffd563c59464b7833af49cceedd415bba8a094092a7f78e36b6",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:40b39bcb84267ffd563c59464b7833af49cceedd415bba8a094092a7f78e36b6",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:lmms-lab/llava-onevision"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "video",
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LLaVA-Video 7B Qwen2"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:lmms-lab/lmms-lab"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-09-02",
+        "dateStatus": "confirmed",
+        "source": "source:lmms-lab/hf-llava-video-7b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:lmms-lab/hf-llava-video-7b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "video-understanding",
+        "image-understanding",
+        "text-generation"
+      ]
+    }
+  ]
+}

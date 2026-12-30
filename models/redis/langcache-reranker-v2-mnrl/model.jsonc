@@ -1,0 +1,77 @@
+{
+  "name": "Redis LangCache Reranker v2 MNRL",
+  "family": "family:redis/langcache",
+  "publisher": "org:redis/redis",
+  "tasks": [
+    "rerank"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-12-06",
+    "dateStatus": "confirmed",
+    "source": "source:redis/hf-langcache-reranker-v2",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/redis/langcache-reranker-v2-mnrl",
+    "parameters": {
+      "total": {
+        "raw": "149.6M",
+        "exact": 149605633
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 8192
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "Redis 发布的第二代语义缓存交叉编码重排模型，保持约 1.50 亿参数的 ModernBERT 主干与 8,192 词元上下文容量，训练目标由二元交叉熵切换为多负样本排序损失（MNRL）。通过批次内多难负例对比优化排序区分度，模型在候选缓存集合重排与语义匹配阈值校准中提供更稳定的相关度排序，以 Apache-2.0 开源协议开放完整权重供生产级检索系统使用。",
+    "en": "Redis LangCache Reranker v2 MNRL is a 149.6M-parameter second-generation ModernBERT cross-encoder reranker trained with Multiple Negatives Ranking Loss from Alibaba-NLP/gte-reranker-modernbert-base. Retaining an 8,192-token context window, it improves candidate ordering and hard-negative discrimination during second-stage semantic cache verification and retrieval reranking. Released under the Apache-2.0 license, it pairs cleanly with Redis LangCache embedding encoders in high-precision caching pipelines. Its ModernBERT long-context encoder accommodates lengthy system prompts and multi-turn queries during pairwise cache verification inside SentenceTransformers and Transformers stacks."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:a105812fa28bc34b284a267eff442940bee07182238786e68e83b2b06ec6200a",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:a105812fa28bc34b284a267eff442940bee07182238786e68e83b2b06ec6200a",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:redis/hf-langcache-reranker-v2"
+  ]
+}

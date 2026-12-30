@@ -1,0 +1,155 @@
+{
+  "changeId": "model-almanach-camembert-bio-base-initial",
+  "subject": "model:almanach/camembert-bio-base",
+  "subjectPath": "models/almanach/camembert-bio-base/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of CamemBERT-bio Base model record (Round 24).",
+  "sources": [
+    "source:almanach/hf-camembert-bio"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/almanach/camembert-bio-base",
+        "parameters": {
+          "total": {
+            "raw": "110.7M",
+            "exact": 110656007
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Inria ALMAnaCH 与医学自然语言处理团队合作推出的法语生物医学编码模型，参数量约 1.11 亿，从 camembert-base 出发在公开法语生物医学文献与临床相关语料上开展持续预训练，序列上限 512 词元。模型显著强化法语医学术语、药物名称与临床表述的语义表征，适用于法语临床实体抽取、医学文本去标识化与医疗文献分类，以 MIT 协议开源发布。",
+        "en": "CamemBERT-bio Base is a 110.7M-parameter French biomedical language encoder produced via continual pretraining from camembert-base on French medical and life-science corpora. Retaining the RoBERTa-style encoder architecture and 512-token effective window (514 positional embeddings), it adapts token representations to clinical terminology, pharmacological concepts, and French health literature for biomedical NER, de-identification, and document classification under the MIT license. Because it preserves exact drop-in compatibility with standard CamemBERT tokenizers and architectures, clinical NLP teams can swap it directly into existing French fine-tuning scripts."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:928879f5edcc0acd596896d763281802521a7843db375f770031cca34fc9348c",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:928879f5edcc0acd596896d763281802521a7843db375f770031cca34fc9348c",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:almanach/camembert"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 512
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "CamemBERT-bio Base"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Continual pretraining from camembert-base on French biomedical text; max_position_embeddings=514."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:almanach/almanach"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-02-23",
+        "dateStatus": "confirmed",
+        "source": "source:almanach/hf-camembert-bio",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:almanach/hf-camembert-bio"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "classification"
+      ]
+    }
+  ]
+}

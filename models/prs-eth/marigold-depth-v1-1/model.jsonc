@@ -1,0 +1,75 @@
+{
+  "name": "Marigold Depth v1.1",
+  "family": "family:prs-eth/marigold",
+  "publisher": "org:prs-eth/prs-eth",
+  "tasks": [
+    "image-understanding",
+    "3d-generation"
+  ],
+  "positioning": [
+    "flagship",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-12-12",
+    "dateStatus": "confirmed",
+    "source": "source:prs-eth/hf-marigold-depth-v1-1",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "diffusion",
+    "openWeights": true,
+    "license": "CreativeML Open RAIL++-M",
+    "weightsUrl": "https://huggingface.co/prs-eth/marigold-depth-v1-1",
+    "parameters": {
+      "total": {
+        "raw": "865.9M",
+        "exact": 865922244
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "image"
+    ],
+    "output": [
+      "image",
+      "3d"
+    ]
+  },
+  "description": {
+    "zh-CN": "ETH Zurich PRS 实验室发布的单目深度估计潜扩散模型 1.1 升级版，保持约 8.66 亿参数规模，修复了初代扩散推理噪声调度偏差并支持端到端单步快速推理与多采样集成模式。相较 v1.0 在保持锋利几何轮廓的同时大幅压缩推理耗时，便于对接 Diffusers MarigoldDepthPipeline 实现高效三维感知，采用 CreativeML Open RAIL++-M 协议发布。",
+    "en": "Marigold Depth v1.1 is an 865.9M-parameter upgraded monocular depth diffusion checkpoint from ETH Zurich PRS-ETH fixing noise-scheduler trailing offsets from v1.0. Compatible with the Diffusers MarigoldDepthPipeline, it supports both rapid single-step inference and multi-sample ensembling for sharper affine-invariant depth maps across real and synthetic scenes. Model weights are licensed under the CreativeML Open RAIL++-M license. Single-step inference dramatically reduces turnaround time for batch image datasets while optional multi-sample ensembling provides uncertainty estimates alongside refined depth maps."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:e238d93220ab4b670b71dfdcf0500ddbbd996d5dc7a443a482c54bd2738d5c4a",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:e238d93220ab4b670b71dfdcf0500ddbbd996d5dc7a443a482c54bd2738d5c4a",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:prs-eth/hf-marigold-depth-v1-1"
+  ]
+}

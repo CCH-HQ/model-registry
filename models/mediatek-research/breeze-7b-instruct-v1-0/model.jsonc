@@ -1,0 +1,79 @@
+{
+  "name": "Breeze 7B Instruct v1.0",
+  "family": "family:mediatek-research/breeze",
+  "publisher": "org:mediatek-research/mediatek-research",
+  "tasks": [
+    "text-generation"
+  ],
+  "positioning": [
+    "workhorse",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-03-05",
+    "dateStatus": "confirmed",
+    "source": "source:mediatek-research/hf-breeze-7b",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/MediaTek-Research/Breeze-7B-Instruct-v1_0",
+    "parameters": {
+      "total": {
+        "raw": "7.49B",
+        "exact": 7487098880
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 8192
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "联发创新基地基于 Mistral-7B-v0.1 架构构建的第一代繁体中文开源大语言指令模型，在原词表基础上扩增 30,000 个繁体中文专属词元，总参数量约 74.9 亿。扩充词表显著提升了繁体中文编码效率与推理速度；文档标定原生有效上下文为 8,192 词元（底层 Mistral 配置上限 32,768），面向繁体中文与英文双语问答、表格理解与摘要生成，采用 Apache-2.0 协议开放。",
+    "en": "Breeze 7B Instruct v1.0 is a 7.49B-parameter Traditional Chinese and English instruction-tuned LLM developed by MediaTek Research atop Mistral-7B-v0.1. Expanding the tokenizer vocabulary by 30,000 Traditional Chinese tokens roughly doubles inference encoding efficiency on Chinese text while strengthening Taiwanese knowledge and tabular reasoning. Documented for an 8,192-token context window (32,768 inherited Mistral max_position_embeddings), weights are published under Apache-2.0. Higher Traditional Chinese character-per-token density reduces both generation latency and memory usage compared with unadapted English-centric Mistral checkpoints on local hardware."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:f17e9143059859d71e5ece147bf9937f6219a404a791ec2e2aea1a8db05f1208",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:f17e9143059859d71e5ece147bf9937f6219a404a791ec2e2aea1a8db05f1208",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:mediatek-research/hf-breeze-7b"
+  ],
+  "notes": "README documents 8k-token context length (Mistral config.json inherits max_position_embeddings=32768); expanded +30K Traditional Chinese vocab."
+}

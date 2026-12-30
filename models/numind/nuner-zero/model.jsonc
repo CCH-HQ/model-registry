@@ -1,0 +1,73 @@
+{
+  "name": "NuNER Zero",
+  "family": "family:numind/nuextract",
+  "publisher": "org:numind/numind",
+  "tasks": [
+    "classification"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-04-26",
+    "dateStatus": "confirmed",
+    "source": "source:numind/hf-nuner-zero",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/numind/NuNER_Zero",
+    "parameters": {
+      "total": {
+        "raw": "448.9M",
+        "exact": 448872192
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "structured-data",
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "NuMind 基于 GLiNER 双向跨度匹配架构训练的零样本命名实体识别（NER）模型，实测参数量约 4.49 亿。模型将用户任意自定义的实体类型标签与待分析文本拼接输入，无需微调即可直接抽取出任意领域实体的精确起止跨度，特别适用于长尾实体抽取、隐私字段标注与低延迟离线结构化预处理管线，采用 MIT 协议完全开源。",
+    "en": "NuNER Zero is a 448.9M-parameter zero-shot named entity recognition model built by NuMind on the GLiNER span-classification architecture. By concatenating arbitrary user-specified entity labels with input text in a single pass, it extracts custom entity spans across new domains without supervised fine-tuning or generative LLM overhead. Designed for lightweight information extraction and entity tagging pipelines, weights are released under the MIT license. Running in milliseconds on standard CPUs or modest GPUs without prompt-engineering instability makes it practical for high-volume streaming entity extraction and compliance tagging."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:ca6af2504c4c86e0dd8dc3f065086ba8d440f40acc24294579aa13e83562823e",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:ca6af2504c4c86e0dd8dc3f065086ba8d440f40acc24294579aa13e83562823e",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:numind/hf-nuner-zero"
+  ]
+}

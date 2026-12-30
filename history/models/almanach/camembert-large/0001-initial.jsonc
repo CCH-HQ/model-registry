@@ -1,0 +1,154 @@
+{
+  "changeId": "model-almanach-camembert-large-initial",
+  "subject": "model:almanach/camembert-large",
+  "subjectPath": "models/almanach/camembert-large/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of CamemBERT Large model record (Round 24).",
+  "sources": [
+    "source:almanach/hf-camembert-large"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/almanach/camembert-large",
+        "parameters": {
+          "total": {
+            "raw": "336.7M",
+            "exact": 336695557
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Inria ALMAnaCH 发布的 CamemBERT 大容量法语掩码语言模型，采用 24 层、1,024 隐藏维度的 RoBERTa-Large 结构，实测参数量约 3.37 亿，在 135 GB CCNet 法语网络语料上完成预训练，最大有效序列长度为 512 词元。相较 Base 版本提供更强的句法与语义表征容量，适用于高精度法语抽取式问答、自然语言推理与复杂文档分类微调任务。",
+        "en": "CamemBERT Large is a 336.7M-parameter 24-layer French masked language encoder from Inria ALMAnaCH built on the RoBERTa-Large architecture with a 1,024 hidden dimension and 512-token effective window (514 positional embeddings). Pretrained on 135 GB of French CCNet text, it offers deeper syntactic and semantic capacity than CamemBERT Base for French extractive question answering, natural language inference, and complex sequence-labeling tasks. The Hugging Face card leaves the license metadata field unspecified. Its deeper 24-layer representation stack captures nuanced French syntax and discourse structure when teams have GPU capacity beyond CamemBERT Base."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:3bfdea099ab6b16fd4c76453a379abc3d3cbd5892487fbdeed811d81bf5781e3",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:3bfdea099ab6b16fd4c76453a379abc3d3cbd5892487fbdeed811d81bf5781e3",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:almanach/camembert"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 512
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "CamemBERT Large"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "HF card omits explicit license field; 24-layer RoBERTa-Large pretrained on 135 GB French CCNet (max_position_embeddings=514)."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:almanach/almanach"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:almanach/hf-camembert-large",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:almanach/hf-camembert-large"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "classification"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "name": "Nucleotide Transformer v2 500M Multi-Species",
+  "family": "family:instadeep/nucleotide-transformer",
+  "publisher": "org:instadeep/instadeep",
+  "tasks": [
+    "embedding",
+    "classification"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2023-07-27",
+    "dateStatus": "confirmed",
+    "source": "source:instadeep/hf-nt-v2-500m-multi",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "CC-BY-NC-SA-4.0",
+    "weightsUrl": "https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-500m-multi-species",
+    "parameters": {
+      "total": {
+        "raw": "498.3M",
+        "exact": 498346364
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 2048
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "InstaDeep 推出的第二代跨物种 DNA 基础模型，总参数量约 4.98 亿，在来自 NCBI 的 850 个物种全基因组序列上完成 6-mer 掩码预训练，支持最高 2,048 个核苷酸词元（约 12 kb 序列）的扩展上下文窗口。相较第一代模型引入旋转位置编码与门控线性单元改进，提升进化保守特征捕获能力，支持跨物种基因组分类、调控区注释与变异效应建模，采用 CC-BY-NC-SA-4.0 许可协议。",
+    "en": "Nucleotide Transformer v2 500M Multi-Species is a 498.3M-parameter genomic foundation model pretrained across 850 species genomes sourced from NCBI. Tokenizing DNA into 6-mer segments up to 2,048 tokens (max_position_embeddings 2,050, spanning roughly 12 kb), it upgrades the v1 ESM backbone for stronger evolutionary conservation modeling across diverse organisms. Widely used for cross-species regulatory prediction and sequence embedding, its weights are released under CC-BY-NC-SA-4.0. Doubling the effective sequence span to 2,048 tokens allows the encoder to capture longer-range promoter and enhancer interactions across diverse genomes."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:77ab142f22d2e41e78fd3e6287be823841cf7746e29f67b125a923039e303673",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:77ab142f22d2e41e78fd3e6287be823841cf7746e29f67b125a923039e303673",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:instadeep/hf-nt-v2-500m-multi"
+  ],
+  "notes": "README documents 2,048 tokenized 6-mer max length (config.json max_position_embeddings=2050)."
+}

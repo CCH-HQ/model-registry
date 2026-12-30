@@ -1,0 +1,79 @@
+{
+  "name": "CamemBERT-bio Base",
+  "family": "family:almanach/camembert",
+  "publisher": "org:almanach/almanach",
+  "tasks": [
+    "embedding",
+    "classification"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2023-02-23",
+    "dateStatus": "confirmed",
+    "source": "source:almanach/hf-camembert-bio",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/almanach/camembert-bio-base",
+    "parameters": {
+      "total": {
+        "raw": "110.7M",
+        "exact": 110656007
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 512
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "Inria ALMAnaCH 与医学自然语言处理团队合作推出的法语生物医学编码模型，参数量约 1.11 亿，从 camembert-base 出发在公开法语生物医学文献与临床相关语料上开展持续预训练，序列上限 512 词元。模型显著强化法语医学术语、药物名称与临床表述的语义表征，适用于法语临床实体抽取、医学文本去标识化与医疗文献分类，以 MIT 协议开源发布。",
+    "en": "CamemBERT-bio Base is a 110.7M-parameter French biomedical language encoder produced via continual pretraining from camembert-base on French medical and life-science corpora. Retaining the RoBERTa-style encoder architecture and 512-token effective window (514 positional embeddings), it adapts token representations to clinical terminology, pharmacological concepts, and French health literature for biomedical NER, de-identification, and document classification under the MIT license. Because it preserves exact drop-in compatibility with standard CamemBERT tokenizers and architectures, clinical NLP teams can swap it directly into existing French fine-tuning scripts."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:928879f5edcc0acd596896d763281802521a7843db375f770031cca34fc9348c",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:928879f5edcc0acd596896d763281802521a7843db375f770031cca34fc9348c",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:almanach/hf-camembert-bio"
+  ],
+  "notes": "Continual pretraining from camembert-base on French biomedical text; max_position_embeddings=514."
+}

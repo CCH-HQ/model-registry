@@ -1,0 +1,78 @@
+{
+  "name": "Sundial Base 128M (Timer 3.0)",
+  "family": "family:thuml/thuml-timer",
+  "publisher": "org:thuml/thuml",
+  "tasks": [
+    "decision"
+  ],
+  "positioning": [
+    "workhorse",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-05-13",
+    "dateStatus": "confirmed",
+    "source": "source:thuml/hf-sundial-base",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/thuml/sundial-base-128m",
+    "parameters": {
+      "total": {
+        "raw": "128.3M",
+        "exact": 128329680
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 10000
+  },
+  "modalities": {
+    "input": [
+      "structured-data"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "description": {
+    "zh-CN": "清华大学机器学习实验室 THUML 推出的生成式时间序列基础模型 Sundial（Timer 3.0），参数量约 1.28 亿，采用 12 层分片自回归 Transformer 结合流匹配（Flow Matching）概率预测头，在 1 万亿时间点语料上预训练，支持最高 10,000 时间步上下文窗口。模型可零样本生成多轨迹概率分布预测而非单一均值点估计，并已集成至 Apache IoTDB，遵循 Apache-2.0 协议开源。",
+    "en": "Sundial Base 128M (Timer 3.0) is a 128.3M-parameter generative time-series foundation model from Tsinghua University's THUML lab, pretrained on 1 trillion time points with a 10,000-step positional capacity. Combining a 12-layer patched autoregressive Transformer with a flow-matching generative head, it produces calibrated probabilistic forecast distributions and zero-shot sample trajectories without task-specific retraining. Released under Apache-2.0, it also integrates with Apache IoTDB. Generating full predictive sample distributions rather than single point estimates supports risk-aware forecasting, uncertainty intervals, and scenario analysis across diverse time-series domains."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:26786466d1db4401e71eaa79ec654f8d25faaf483c472e5f84d857aa143cb32b",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:26786466d1db4401e71eaa79ec654f8d25faaf483c472e5f84d857aa143cb32b",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:thuml/hf-sundial-base"
+  ]
+}

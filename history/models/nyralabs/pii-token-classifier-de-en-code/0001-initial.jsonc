@@ -1,0 +1,157 @@
+{
+  "changeId": "model-nyralabs-pii-token-classifier-de-en-code-initial",
+  "subject": "model:nyralabs/pii-token-classifier-de-en-code",
+  "subjectPath": "models/nyralabs/pii-token-classifier-de-en-code/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Nyra PII Token Classifier (DE/EN/Code) model record (Round 24).",
+  "sources": [
+    "source:nyralabs/hf-pii-classifier"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/nyralabs/pii-token-classifier-de-en-code",
+        "parameters": {
+          "total": {
+            "raw": "277.5M",
+            "exact": 277506117
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Nyra Labs 基于 XLM-RoBERTa 架构微调的德语、英语及代码感知个人身份信息（PII）词元级分类器，参数量约 2.78 亿，支持最长 512 词元序列（514 位置编码）。模型专为医疗文档、开发日志与含代码片段的双语企业文本去标识化设计，能够准确标注姓名、证件号、联系方式及敏感凭据跨度，便于集成到隐私脱敏前置网关，采用 Apache-2.0 协议开放权重。",
+        "en": "Nyra PII Token Classifier (DE/EN/Code) is a 277.5M-parameter XLM-RoBERTa token-classification model fine-tuned by Nyra Labs for German, English, and code-aware personally identifiable information detection. Operating over a 512-token effective window (514 positional embeddings), it flags personal names, identifiers, contact details, and embedded sensitive strings across bilingual text and source-code snippets for automated redaction pipelines under Apache-2.0. Operating as a deterministic token-classification pass lets engineering teams mask names, identifiers, and credentials inside source code and transcripts before downstream LLM logging."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:87e91b6249a03183367ec12bbd5173a307bbcf2eff237beacc77338af926cc92",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:87e91b6249a03183367ec12bbd5173a307bbcf2eff237beacc77338af926cc92",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:nyralabs/nyra-privacy"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 512
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "code"
+        ],
+        "output": [
+          "structured-data",
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Nyra PII Token Classifier (DE/EN/Code)"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "XLM-RoBERTa token classifier fine-tuned from bardsai/eu-pii-anonimization-multilingual; config.json max_position_embeddings=514."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:nyralabs/nyralabs"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-11",
+        "dateStatus": "confirmed",
+        "source": "source:nyralabs/hf-pii-classifier",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:nyralabs/hf-pii-classifier"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification",
+        "moderation"
+      ]
+    }
+  ]
+}

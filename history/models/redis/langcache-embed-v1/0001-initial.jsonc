@@ -1,0 +1,153 @@
+{
+  "changeId": "model-redis-langcache-embed-v1-initial",
+  "subject": "model:redis/langcache-embed-v1",
+  "subjectPath": "models/redis/langcache-embed-v1/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Redis LangCache Embed v1 model record (Round 24).",
+  "sources": [
+    "source:redis/hf-langcache-embed-v1"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/redis/langcache-embed-v1",
+        "parameters": {
+          "total": {
+            "raw": "149M",
+            "exact": 149014272
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Redis 为 LangCache 语义缓存场景微调的第一代稠密文本嵌入模型，基于 Alibaba-NLP gte-modernbert-base 的 22 层 ModernBERT 架构构建，参数量约 1.49 亿，支持最长 8,192 词元输入并输出 768 维 CLS 池化向量。模型专注于识别大模型查询提示之间的语义等价关系，以提升缓存命中精度并减少重复推理调用，适合对接向量数据库构建语义缓存层。",
+        "en": "Redis LangCache Embed v1 is a 149.0M-parameter dense text embedding model fine-tuned from Alibaba-NLP/gte-modernbert-base for semantic LLM prompt caching. Built on a 22-layer ModernBERT encoder supporting up to 8,192 tokens with 768-dimensional CLS pooling, it scores semantic equivalence across paraphrased user queries so cache layers can reuse responses accurately. Note that Redis marks v1 as superseded by newer LangCache embedding iterations and omits an explicit license tag on the card. Its 768-dimensional embeddings plug cleanly into Redis vector indexes and SentenceTransformers pipelines to catch semantically equivalent LLM prompts before upstream model calls."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:c5e707ecad56245aa6a684338372b4ae8db4631a5be257852b3b758c3d832fdc",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:c5e707ecad56245aa6a684338372b4ae8db4631a5be257852b3b758c3d832fdc",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:redis/langcache"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Redis LangCache Embed v1"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "HF card omits explicit license metadata (commented as Unknown); superseded by v2 and v3-small."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:redis/redis"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-03-21",
+        "dateStatus": "confirmed",
+        "source": "source:redis/hf-langcache-embed-v1",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:redis/hf-langcache-embed-v1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    }
+  ]
+}

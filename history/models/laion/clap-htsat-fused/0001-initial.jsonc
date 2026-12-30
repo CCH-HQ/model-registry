@@ -1,0 +1,156 @@
+{
+  "changeId": "model-laion-clap-htsat-fused-initial",
+  "subject": "model:laion/clap-htsat-fused",
+  "subjectPath": "models/laion/clap-htsat-fused/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of LAION CLAP HTSAT-Fused model record (Round 24).",
+  "sources": [
+    "source:laion/hf-clap-htsat-fused"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/laion/clap-htsat-fused",
+        "parameters": {
+          "total": {
+            "raw": "153.6M",
+            "exact": 153558316
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "LAION 发布的对比学习音频-文本双塔表征模型，采用约 1.54 亿参数架构，融合 HTSAT 音频编码器与 RoBERTa 文本编码器，在 LAION-Audio-630K 语料上完成预训练。模型通过特征融合机制把任意长度音频映射到统一语义嵌入空间，支持零样本音频分类、跨模态音文检索与音频事件标注，以 Apache-2.0 协议开放权重，便于直接集成至多模态检索与声音分析管线。",
+        "en": "LAION CLAP HTSAT-Fused is a 153.6M-parameter contrastive language-audio pretraining model combining an HTSAT audio encoder with a RoBERTa text encoder trained on LAION-Audio-630K. Its feature-fusion branch processes variable-length audio inputs alongside text prompts of up to 514 positional tokens into a shared semantic embedding space. Designed for zero-shot audio classification, text-to-audio retrieval, and acoustic event tagging, the checkpoint ships open weights under Apache-2.0 for local inference and retrieval pipelines. It integrates directly with Hugging Face Transformers ClapModel pipelines for batched audio and text vector extraction across heterogeneous clip lengths."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:fc7b0dcf292441ebde35a9b4bae5c05f2bab8d2c172e699e044a6771642090a9",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:fc7b0dcf292441ebde35a9b4bae5c05f2bab8d2c172e699e044a6771642090a9",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:laion/laion-clap"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 514
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio",
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LAION CLAP HTSAT-Fused"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Dual-encoder CLAP checkpoint with HTSAT feature fusion; text_config.max_position_embeddings=514."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:laion/laion"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-02-16",
+        "dateStatus": "confirmed",
+        "source": "source:laion/hf-clap-htsat-fused",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:laion/hf-clap-htsat-fused"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-understanding",
+        "embedding"
+      ]
+    }
+  ]
+}

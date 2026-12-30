@@ -1,0 +1,164 @@
+{
+  "changeId": "model-numind-numarkdown-8b-thinking-initial",
+  "subject": "model:numind/numarkdown-8b-thinking",
+  "subjectPath": "models/numind/numarkdown-8b-thinking/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of NuMarkdown 8B Thinking model record (Round 24).",
+  "sources": [
+    "source:numind/hf-numarkdown-8b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/numind/NuMarkdown-8B-Thinking",
+        "parameters": {
+          "total": {
+            "raw": "8.29B",
+            "exact": 8292166656
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "NuMind 面向文档解析与版面还原推出的推理增强型图像转 Markdown 视觉-语言模型，基于 Qwen2.5-VL-7B-Instruct 微调，实测参数量约 82.9 亿，支持 128,000 词元上下文窗口。模型在输出最终干净 Markdown 前先展开版面结构思考链，准确还原多栏排版、复杂嵌套表格、数学公式与图表标题，专为高质量 RAG 文档入库与电子档案数字化打造，采用 MIT 协议开源。",
+        "en": "NuMarkdown 8B Thinking is an 8.29B-parameter reasoning-augmented document-to-Markdown VLM developed by NuMind from Qwen2.5-VL-7B-Instruct with a 128,000-token context window. Generating an explicit layout-planning thinking trace before producing final Markdown output, it preserves multi-column reading order, nested tables, mathematical formulas, and document hierarchy for clean RAG ingestion and archival digitization under the MIT license. Separating internal layout reasoning from final Markdown output improves fidelity on rotated scans, merged table cells, and dense technical papers prior to vector indexing."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning"
+          ],
+          "factFingerprint": "sha256:5e8092e23c1fe3e806a4f73c1a94010ce3fe6e42b6bc90bc9bbed8b8a5dc4a13",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning"
+          ],
+          "factFingerprint": "sha256:5e8092e23c1fe3e806a4f73c1a94010ce3fe6e42b6bc90bc9bbed8b8a5dc4a13",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:numind/nuextract"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 128000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "document"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "NuMarkdown 8B Thinking"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "reasoning",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:numind/numind"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-07-29",
+        "dateStatus": "confirmed",
+        "source": "source:numind/hf-numarkdown-8b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:numind/hf-numarkdown-8b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "ocr",
+        "image-understanding",
+        "reasoning",
+        "text-generation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "changeId": "model-kblab-bert-base-swedish-cased-initial",
+  "subject": "model:kblab/bert-base-swedish-cased",
+  "subjectPath": "models/kblab/bert-base-swedish-cased/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of KB-BERT Swedish Cased model record (Round 24).",
+  "sources": [
+    "source:kblab/hf-bert-swedish"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "CC0-1.0",
+        "weightsUrl": "https://huggingface.co/KBLab/bert-base-swedish-cased",
+        "parameters": {
+          "total": {
+            "raw": "125.3M",
+            "exact": 125333397
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "瑞典国家图书馆 KBLab 研发的代表性瑞典语区分大小写 BERT 基础编码器，参数量约 1.25 亿，上下文窗口为 512 词元。模型在超过 15 GB 涵盖历史报纸、官方政府公报、学术文献与瑞典语维基百科的多样化国家馆藏文本上预训练，广泛服务于瑞典语命名实体识别、词性标注、情感分析与政务文档检索，采用 CC0-1.0 协议向公众开放。",
+        "en": "KB-BERT Swedish Cased is a 125.3M-parameter cased BERT-base encoder trained by KBLab on Swedish books, news archives, government reports, legal corpora, and Wikipedia. Supporting sequences up to 512 tokens, it serves as a core Swedish natural-language backbone for named entity recognition, part-of-speech tagging, document classification, and downstream fine-tuning across public-sector and academic workflows. Weights are released under the CC0-1.0 public-domain license. Retaining case sensitivity helps preserve Swedish proper nouns, acronyms, and morphological distinctions across news, government, and parliamentary text-processing pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:4504aa1f36f7ba544205e542a1e623adf30d925f8b923695acf9f8490447092c",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:4504aa1f36f7ba544205e542a1e623adf30d925f8b923695acf9f8490447092c",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:kblab/kb-swedish-nlp"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 512
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "KB-BERT Swedish Cased"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:kblab/kblab"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:kblab/hf-bert-swedish",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:kblab/hf-bert-swedish"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "classification"
+      ]
+    }
+  ]
+}

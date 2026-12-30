@@ -1,0 +1,143 @@
+{
+  "changeId": "model-prs-eth-pager-initial",
+  "subject": "model:prs-eth/pager",
+  "subjectPath": "models/prs-eth/pager/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of PaGeR model record (Round 24).",
+  "sources": [
+    "source:prs-eth/hf-pager"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "CC-BY-NC-4.0",
+        "weightsUrl": "https://huggingface.co/prs-eth/PaGeR",
+        "parameters": {
+          "total": {
+            "raw": "1.41B",
+            "exact": 1414126099
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ETH Zurich PRS 实验室推出的统一全景 360 度几何估计基础模型，实测参数量约 14.1 亿，基于 Depth Anything 3 的 ViT-Giant（da3-giant）主干面向立方体贴图全景几何任务改造而成。模型可从单张等距柱状全景图像直接统一恢复无接缝的三维深度、表面法线与全景几何结构，适用于街景三维测绘、数字孪生室内扫描与空间计算研究，遵循 CC-BY-NC-4.0 非商业协议。",
+        "en": "PaGeR is a 1.41B-parameter unified panoramic 360-degree geometry estimation model from ETH Zurich PRS-ETH repurposing the Depth Anything 3 ViT-Giant (da3-giant) backbone for cubemap-based omnidirectional perception. Predicting seamless spherical depth and geometric structure directly from equirectangular panoramas without seam artifacts, it supports 3D indoor mapping, digital twins, and spatial computing research under the CC-BY-NC-4.0 license. Operating across cubemap projections avoids polar distortion at panorama zenith and nadir regions, yielding coherent omnidirectional geometry for 3D Gaussian splatting and mapping."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:5b0d2b6edd9cd16d19ce22fb4ef71a1fcb1f6083481987a7e4a98b5fab85b88c",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:5b0d2b6edd9cd16d19ce22fb4ef71a1fcb1f6083481987a7e4a98b5fab85b88c",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:prs-eth/marigold"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "image",
+          "3d"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "PaGeR"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:prs-eth/prs-eth"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-05-22",
+        "dateStatus": "confirmed",
+        "source": "source:prs-eth/hf-pager",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:prs-eth/hf-pager"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-understanding",
+        "3d-generation"
+      ]
+    }
+  ]
+}

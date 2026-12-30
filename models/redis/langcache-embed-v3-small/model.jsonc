@@ -1,0 +1,79 @@
+{
+  "name": "Redis LangCache Embed v3 Small",
+  "family": "family:redis/langcache",
+  "publisher": "org:redis/redis",
+  "tasks": [
+    "embedding"
+  ],
+  "positioning": [
+    "lightweight",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-10-15",
+    "dateStatus": "confirmed",
+    "source": "source:redis/hf-langcache-embed-v3-small",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/redis/langcache-embed-v3-small",
+    "parameters": {
+      "total": {
+        "raw": "22.6M",
+        "exact": 22565376
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 512
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "Redis 面向低延迟语义缓存部署推出的第三代轻量化文本嵌入模型，基于 MiniLM BERT 架构微调，参数量仅约 2,260 万，在 Sentence Transformers 默认配置下处理 128 词元短查询（底层位置编码上限 512 词元）。相较前代 ModernBERT 版本大幅压缩计算开销与内存占用，适合高并发边缘节点或纯 CPU 环境下的实时提示词缓存匹配，以 Apache-2.0 协议开放权重。",
+    "en": "Redis LangCache Embed v3 Small is a lightweight 22.6M-parameter semantic caching embedding model fine-tuned from sentence-transformers/all-MiniLM on a BERT backbone. Configured with a 128-token SentenceTransformer sequence length (512 maximum positional embeddings in config.json), it trades heavy encoder overhead for low-latency CPU and high-throughput prompt matching in LangCache deployments. Open weights are distributed under the Apache-2.0 license for production semantic caching pipelines. Its tiny 22.6M parameter footprint fits comfortably in CPU-only microservices and edge gateways where millisecond-level cache lookup latency matters most."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:704e447b3a11e3c603e08939b3c2693fdbccaa62d43ded47e5ab8b8561369ac8",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:704e447b3a11e3c603e08939b3c2693fdbccaa62d43ded47e5ab8b8561369ac8",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:redis/hf-langcache-embed-v3-small"
+  ],
+  "notes": "sentence_bert_config.json sets default max_seq_length=128; config.json max_position_embeddings=512."
+}

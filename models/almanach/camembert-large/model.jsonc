@@ -1,0 +1,78 @@
+{
+  "name": "CamemBERT Large",
+  "family": "family:almanach/camembert",
+  "publisher": "org:almanach/almanach",
+  "tasks": [
+    "embedding",
+    "classification"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2022-03-02",
+    "dateStatus": "confirmed",
+    "source": "source:almanach/hf-camembert-large",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/almanach/camembert-large",
+    "parameters": {
+      "total": {
+        "raw": "336.7M",
+        "exact": 336695557
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 512
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "Inria ALMAnaCH 发布的 CamemBERT 大容量法语掩码语言模型，采用 24 层、1,024 隐藏维度的 RoBERTa-Large 结构，实测参数量约 3.37 亿，在 135 GB CCNet 法语网络语料上完成预训练，最大有效序列长度为 512 词元。相较 Base 版本提供更强的句法与语义表征容量，适用于高精度法语抽取式问答、自然语言推理与复杂文档分类微调任务。",
+    "en": "CamemBERT Large is a 336.7M-parameter 24-layer French masked language encoder from Inria ALMAnaCH built on the RoBERTa-Large architecture with a 1,024 hidden dimension and 512-token effective window (514 positional embeddings). Pretrained on 135 GB of French CCNet text, it offers deeper syntactic and semantic capacity than CamemBERT Base for French extractive question answering, natural language inference, and complex sequence-labeling tasks. The Hugging Face card leaves the license metadata field unspecified. Its deeper 24-layer representation stack captures nuanced French syntax and discourse structure when teams have GPU capacity beyond CamemBERT Base."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:3bfdea099ab6b16fd4c76453a379abc3d3cbd5892487fbdeed811d81bf5781e3",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:3bfdea099ab6b16fd4c76453a379abc3d3cbd5892487fbdeed811d81bf5781e3",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:almanach/hf-camembert-large"
+  ],
+  "notes": "HF card omits explicit license field; 24-layer RoBERTa-Large pretrained on 135 GB French CCNet (max_position_embeddings=514)."
+}

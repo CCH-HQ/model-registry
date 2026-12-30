@@ -1,0 +1,146 @@
+{
+  "changeId": "model-nx-ai-xlstm-7b-initial",
+  "subject": "model:nx-ai/xlstm-7b",
+  "subjectPath": "models/nx-ai/xlstm-7b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of xLSTM-7B model record (Round 24).",
+  "sources": [
+    "source:nx-ai/hf-xlstm-7b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": true,
+        "license": "NXAI Community License",
+        "weightsUrl": "https://huggingface.co/NX-AI/xLSTM-7b",
+        "parameters": {
+          "total": {
+            "raw": "6.87B",
+            "exact": 6865424896
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "NXAI 发布的扩展长短期记忆网络大语言基础模型，总参数量约 68.7 亿，基于矩阵记忆单元 mLSTM 构建纯循环自回归主干，摒弃传统二次复杂度自注意力层。模型借助 xlstm-jax 框架在 DCLM 及精选高质量语料上累计完成约 2.3 万亿词元预训练，推理阶段保持线性序列复杂度与恒定内存状态，配套 Triton mLSTM 内核加速，遵循 NXAI Community License 发布。",
+        "en": "xLSTM-7B is a 6.87B-parameter recurrent foundation language model developed by NXAI using matrix-memory mLSTM blocks rather than quadratic self-attention. Pretrained on approximately 2.3 trillion tokens from DCLM and curated text corpora via xlstm-jax, it achieves linear-time sequence scaling and constant-memory recurrent generation with dedicated Triton mLSTM kernels. Designed for research and downstream fine-tuning on long-sequence workloads, weights are released under the NXAI Community License. Its recurrent cell state avoids quadratic KV-cache growth during extended generation, making it well suited to long-sequence inference studies and linear-time LLM deployment."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:90153d4db362c4bb4d3d4519d97452bea24032b2a184d9f8f7cb21926586eb09",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:90153d4db362c4bb4d3d4519d97452bea24032b2a184d9f8f7cb21926586eb09",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:nx-ai/xlstm"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "xLSTM-7B"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "mLSTM recurrent causal LM (embedding_dim=4096, vocab_size=50304); LICENSE file specifies NXAI Community License Agreement."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:nx-ai/nx-ai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-12-11",
+        "dateStatus": "confirmed",
+        "source": "source:nx-ai/hf-xlstm-7b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:nx-ai/hf-xlstm-7b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "code"
+      ]
+    }
+  ]
+}

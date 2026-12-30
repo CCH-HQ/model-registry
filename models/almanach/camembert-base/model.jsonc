@@ -1,0 +1,79 @@
+{
+  "name": "CamemBERT Base",
+  "family": "family:almanach/camembert",
+  "publisher": "org:almanach/almanach",
+  "tasks": [
+    "embedding",
+    "classification"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2022-03-02",
+    "dateStatus": "confirmed",
+    "source": "source:almanach/hf-camembert-base",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/almanach/camembert-base",
+    "parameters": {
+      "total": {
+        "raw": "111.2M",
+        "exact": 111246085
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 512
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "法国国家信息与自动化研究所 Inria ALMAnaCH 团队基于 RoBERTa 架构预训练的法语基础编码器模型，参数量约 1.11 亿，使用 OSCAR 138 GB 法语语料与 SentencePiece 分词训练，支持 512 词元序列长度。模型广泛用于法语命名实体识别、词性标注、文本分类与语义特征提取，是法语自然语言处理社区的标准基线模型之一，采用 MIT 协议开放权重。",
+    "en": "CamemBERT Base is a 111.2M-parameter French masked language model developed by Inria's ALMAnaCH team on the RoBERTa architecture. Pretrained on 138 GB of French text from the OSCAR corpus with SentencePiece tokenization and a 512-token sequence limit (514 positional embeddings), it serves as a foundational encoder for French POS tagging, named entity recognition, dependency parsing, and text classification under the MIT license. Wide adoption across Hugging Face Transformers and spaCy pipelines makes it a dependable default backbone for lightweight French NLP fine-tuning and inference."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:d1a7d89d34d57da612486a96059c3a91a44279ac751f64065d5fb0c97e4919c7",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:d1a7d89d34d57da612486a96059c3a91a44279ac751f64065d5fb0c97e4919c7",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:almanach/hf-camembert-base"
+  ],
+  "notes": "RoBERTa-based French encoder; config.json max_position_embeddings=514 (512 effective tokens)."
+}

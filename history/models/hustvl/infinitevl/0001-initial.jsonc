@@ -1,0 +1,159 @@
+{
+  "changeId": "model-hustvl-infinitevl-initial",
+  "subject": "model:hustvl/infinitevl",
+  "subjectPath": "models/hustvl/infinitevl/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of InfiniteVL model record (Round 24).",
+  "sources": [
+    "source:hustvl/hf-infinitevl"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "hybrid",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/hustvl/InfiniteVL",
+        "parameters": {
+          "total": {
+            "raw": "4.41B",
+            "exact": 4408381536
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "华中科技大学 HUSTVL 推出的线性复杂度无限上下文视觉-语言多模态模型，实测参数量约 44.1 亿，架构基于 Qwen2.5-VL 衍生改造，巧妙协同滑动窗口注意力（SWA）的局部精细感知与门控 DeltaNet（Gated DeltaNet）的线性长程记忆机制。配置位置上限 128,000 词元且实测可扩展至 50 万词元以上长序列推理而不发生显存溢出，完整代码与权重均以 Apache-2.0 协议开源。",
+        "en": "InfiniteVL is a 4.41B-parameter linear-complexity vision-language model from HUSTVL built on a hybrid InfiniteVL-Qwen2.5-VL architecture synergizing Sliding Window Attention for fine local visual perception with Gated DeltaNet recurrent memory for long-horizon retention. Configured with 128,000 max_position_embeddings and validated past 500K tokens without KV-cache OOM blowups, its training code and open weights are fully released under Apache-2.0. Linear-time recurrent state compression keeps throughput steady across long videos and dense multi-page document streams without linear KV-cache memory growth."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:18903c58e4ffc2d28f3497b4ad23b69fc7a50e913642e4fecd1924936864a6e5",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:18903c58e4ffc2d28f3497b4ad23b69fc7a50e913642e4fecd1924936864a6e5",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:hustvl/infinitevl"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 128000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "video",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "InfiniteVL"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Hybrid SWA + Gated DeltaNet VLM (config.json max_position_embeddings=128000; README reports >500K effective extrapolation)."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:hustvl/hustvl"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-12-03",
+        "dateStatus": "confirmed",
+        "source": "source:hustvl/hf-infinitevl",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:hustvl/hf-infinitevl"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-understanding",
+        "video-understanding",
+        "text-generation"
+      ]
+    }
+  ]
+}

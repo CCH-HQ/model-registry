@@ -1,0 +1,141 @@
+{
+  "changeId": "model-mediatek-research-breeze-asr-25-initial",
+  "subject": "model:mediatek-research/breeze-asr-25",
+  "subjectPath": "models/mediatek-research/breeze-asr-25/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Breeze-ASR-25 model record (Round 24).",
+  "sources": [
+    "source:mediatek-research/hf-breeze-asr-25"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder_decoder",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/MediaTek-Research/Breeze-ASR-25",
+        "parameters": {
+          "total": {
+            "raw": "1.54B",
+            "exact": 1543304960
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "联发创新基地（MediaTek Research）基于 OpenAI Whisper large-v2 编码器-解码器架构微调的台湾华语与中英夹杂语音识别模型，实测参数量约 15.4 亿，支持 1,500 声学帧窗口与 448 解码词元。模型专门针对台湾口音、在地专有名词及中英文代码切换对话优化，降低通用多语种 ASR 在台湾日常口语场景的转写误差，遵循 Apache-2.0 协议开放权重。",
+        "en": "Breeze-ASR-25 is a 1.54B-parameter automatic speech recognition model from MediaTek Research fine-tuned on OpenAI Whisper large-v2 for Taiwanese Mandarin and Mandarin-English code-switching speech. Using Whisper's encoder-decoder architecture (1,500 source mel frames, 448 target token positions), it improves transcription fidelity on regional accents, local entities, and bilingual conversational phrasing. Full weights are released openly under Apache-2.0. Full drop-in compatibility with Whisper and Transformers speech pipelines lets engineering teams transcribe Taiwanese meetings, podcasts, and customer calls without custom decoding code."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:faf86b883ca0ce395aa3484de66cc6807aa53093753d674699d7299a5703c498",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:faf86b883ca0ce395aa3484de66cc6807aa53093753d674699d7299a5703c498",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:mediatek-research/breeze-asr"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Breeze-ASR-25"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse",
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:mediatek-research/mediatek-research"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-06-06",
+        "dateStatus": "confirmed",
+        "source": "source:mediatek-research/hf-breeze-asr-25",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:mediatek-research/hf-breeze-asr-25"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "asr"
+      ]
+    }
+  ]
+}

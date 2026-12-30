@@ -1,0 +1,141 @@
+{
+  "changeId": "model-nyralabs-crisperwhisper-2-0-turbo-initial",
+  "subject": "model:nyralabs/crisperwhisper-2-0-turbo",
+  "subjectPath": "models/nyralabs/crisperwhisper-2-0-turbo/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of CrisperWhisper 2.0 Turbo model record (Round 24).",
+  "sources": [
+    "source:nyralabs/hf-crisperwhisper-2-turbo"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder_decoder",
+        "openWeights": true,
+        "license": "Nyra Health Non-Commercial Research License",
+        "weightsUrl": "https://huggingface.co/nyralabs/CrisperWhisper2.0_turbo",
+        "parameters": {
+          "total": {
+            "raw": "808.9M",
+            "exact": 808919041
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Nyra Health 发布的第二代多语言可控逐字语音识别模型高吞吐加速版本，采用带注意力对齐损失的精简解码器 Whisper 架构，参数量约 8.09 亿。模型支持按需在逐字保留口语特征与规范文本输出之间切换，并提供高精度词级时间戳对齐，显著缩短临床评估、访谈听写与多语言生产流水线的推理延迟，依据 Nyra Health 非商业研究许可协议开放权重。",
+        "en": "CrisperWhisper 2.0 Turbo is an 808.9M-parameter fast multilingual verbatim ASR model from Nyra Health built on a pruned-decoder Whisper architecture trained with attention-alignment loss. It offers controllable output modes—preserving exact disfluencies and speech fillers or clean prose—together with precise word-level timing across multiple languages for low-latency transcription and clinical voice analysis under the Nyra Health Non-Commercial Research License. Reducing decoder depth from 32 to 4 layers lowers inference latency for interactive verbatim transcription while preserving disfluency capture and timestamp precision."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:2b31c0b5d061ab23fdde2060a62eacda1cd3541a3ec12ce9e09d6af4c462e6fd",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:2b31c0b5d061ab23fdde2060a62eacda1cd3541a3ec12ce9e09d6af4c462e6fd",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:nyralabs/crisperwhisper"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "CrisperWhisper 2.0 Turbo"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "fast",
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:nyralabs/nyralabs"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-07-15",
+        "dateStatus": "confirmed",
+        "source": "source:nyralabs/hf-crisperwhisper-2-turbo",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:nyralabs/hf-crisperwhisper-2-turbo"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "asr"
+      ]
+    }
+  ]
+}

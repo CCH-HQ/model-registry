@@ -1,0 +1,74 @@
+{
+  "name": "LAION CLAP HTSAT-Unfused",
+  "family": "family:laion/laion-clap",
+  "publisher": "org:laion/laion",
+  "tasks": [
+    "audio-understanding",
+    "embedding"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2023-02-16",
+    "dateStatus": "confirmed",
+    "source": "source:laion/hf-clap-htsat-unfused",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/laion/clap-htsat-unfused"
+  },
+  "limits": {
+    "contextWindow": 514
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "LAION 发布的对比学习音频-文本表征模型无融合变体，结合 HTSAT 音频主干与 RoBERTa 文本编码器，在 LAION-Audio-630K 数据集上预训练，用于对齐固定时窗音频片段与自然语言描述。相较于特征融合版本，该权重结构更简洁，适合对推理图结构有严格一致性要求的零样本音频分类、声音检索与声学特征提取任务，以 Apache-2.0 协议开放完整权重。",
+    "en": "LAION CLAP HTSAT-Unfused is the non-fusion counterpart of LAION's contrastive language-audio pretraining model, pairing an HTSAT audio backbone with a RoBERTa text encoder trained on LAION-Audio-630K. Operating without the variable-length feature-fusion module while preserving the 514-position text encoder, it maps fixed-window audio clips and natural-language descriptions into a shared embedding space for zero-shot classification, cross-modal audio retrieval, and downstream acoustic feature extraction under the Apache-2.0 license. Removing the fusion overhead keeps inference predictable for fixed-duration audio clips while maintaining full compatibility with standard Hugging Face Transformers CLAP pipelines."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:24c7cf6c8ab03c91df1f9e4c11de3bceabb04bc3ea84709a0c50b957134b664a",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:24c7cf6c8ab03c91df1f9e4c11de3bceabb04bc3ea84709a0c50b957134b664a",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:laion/hf-clap-htsat-unfused"
+  ],
+  "notes": "Unfused HTSAT CLAP checkpoint; text_config.max_position_embeddings=514."
+}

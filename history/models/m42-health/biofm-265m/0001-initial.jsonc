@@ -1,0 +1,150 @@
+{
+  "changeId": "model-m42-health-biofm-265m-initial",
+  "subject": "model:m42-health/biofm-265m",
+  "subjectPath": "models/m42-health/biofm-265m/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of BioFM 265M model record (Round 24).",
+  "sources": [
+    "source:m42-health/hf-biofm-265m"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "CC-BY-NC-4.0",
+        "weightsUrl": "https://huggingface.co/m42-health/BioFM-265M",
+        "parameters": {
+          "total": {
+            "raw": "264.5M",
+            "exact": 264467840
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "M42 Health 研发的生物学先验引导基因组基础模型，采用 23 层 Mistral 架构与仅 512 词表大小的创新 BioToken 生物变异分词方案，实测参数量约 2.65 亿，支持长达 32,770 位置的长程基因序列建模。BioToken 直接在词元层面显式编码单核苷酸变异与基因组结构信息，以较小参数预算实现高效基因组功能预测与临床变异解读研究，遵循 CC-BY-NC-4.0 协议开放。",
+        "en": "BioFM 265M is a 264.5M-parameter genomic foundation model developed by M42 Health on a 23-layer Mistral backbone supporting sequences up to 32,770 positions. Introducing the BioToken tokenization scheme (512-entry vocabulary), it encodes genomic sequence context and genetic variants directly at the token level for efficient variant effect prediction and genomic sequence modeling research. Weights are distributed under CC-BY-NC-4.0. Its 32,770-position context window allows computational biologists to encode broad multi-kilobase genomic neighborhoods for variant effect prediction and epigenomic annotation."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:2ee6b57a55ea78462c06f30c6e5892c782d3eb0726ed6929f7573959273ced28",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:2ee6b57a55ea78462c06f30c6e5892c782d3eb0726ed6929f7573959273ced28",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:m42-health/m42-biomedical"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32770
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "BioFM 265M"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:m42-health/m42-health"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-03-21",
+        "dateStatus": "confirmed",
+        "source": "source:m42-health/hf-biofm-265m",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:m42-health/hf-biofm-265m"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "classification"
+      ]
+    }
+  ]
+}

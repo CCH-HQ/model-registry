@@ -1,0 +1,159 @@
+{
+  "changeId": "model-numind-nuextract-2-0-4b-initial",
+  "subject": "model:numind/nuextract-2-0-4b",
+  "subjectPath": "models/numind/nuextract-2-0-4b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of NuExtract 2.0 4B model record (Round 24).",
+  "sources": [
+    "source:numind/hf-nuextract-2-4b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Qwen Research License",
+        "weightsUrl": "https://huggingface.co/numind/NuExtract-2.0-4B",
+        "parameters": {
+          "total": {
+            "raw": "3.75B",
+            "exact": 3754622976
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "NuMind 推出的第二代中等规模多模态结构化信息抽取模型，基于 Qwen2.5-VL-3B-Instruct 视觉-语言架构微调，实测参数量约 37.5 亿，上下文窗口达 128,000 词元。模型支持从多页文档图像与长文本中依据自定义模式抽取嵌套 JSON 实体与字段，推荐零温度稳定解码；需注意虽然卡片标签标注 MIT，但 README 明确说明其受基座模型 Qwen Research License 非商业条款约束。",
+        "en": "NuExtract 2.0 4B is a 3.75B-parameter multimodal structured-extraction checkpoint from NuMind fine-tuned atop Qwen2.5-VL-3B-Instruct with a 128,000-token context window. Supporting schema-guided JSON extraction across both document images and long texts with near-zero decoding temperature, it balances extraction quality against moderate VRAM usage. Although the card metadata tag lists MIT, NuMind's README table explicitly notes the upstream Qwen Research License (non-commercial) terms. Handling native document images alongside raw text removes brittle external OCR preprocessing steps in research evaluations of schema-constrained multimodal extraction."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:04231bbad27d6c96ce3a8e4d4264177ffea8714ee1fe4d0a15ca836aee3bdce4",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:04231bbad27d6c96ce3a8e4d4264177ffea8714ee1fe4d0a15ca836aee3bdce4",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:numind/nuextract"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 128000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "document",
+          "text"
+        ],
+        "output": [
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "NuExtract 2.0 4B"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "README table explicitly specifies Qwen Research License (non-commercial) inherited from Qwen2.5-VL-3B-Instruct despite MIT frontmatter tag."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse",
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:numind/numind"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-05-26",
+        "dateStatus": "confirmed",
+        "source": "source:numind/hf-nuextract-2-4b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:numind/hf-nuextract-2-4b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "ocr",
+        "image-understanding",
+        "text-generation"
+      ]
+    }
+  ]
+}

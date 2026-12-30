@@ -1,0 +1,149 @@
+{
+  "changeId": "model-redis-langcache-reranker-v1-bce-initial",
+  "subject": "model:redis/langcache-reranker-v1-bce",
+  "subjectPath": "models/redis/langcache-reranker-v1-bce/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Redis LangCache Reranker v1 BCE model record (Round 24).",
+  "sources": [
+    "source:redis/hf-langcache-reranker-v1"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/redis/langcache-reranker-v1-bce",
+        "parameters": {
+          "total": {
+            "raw": "149.6M",
+            "exact": 149605633
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Redis 推出的第一代语义缓存交叉编码重排模型，基于 Alibaba-NLP gte-reranker-modernbert-base 微调，参数量约 1.50 亿，支持最长 8,192 词元上下文窗口。模型采用二元交叉熵（BCE）目标训练，用于对向量召回的候选缓存提示词对进行精细语义一致性打分与二阶段重排，过滤表面相似但意图不同的错误缓存命中，遵循 Apache-2.0 协议开放权重。",
+        "en": "Redis LangCache Reranker v1 BCE is a 149.6M-parameter ModernBERT cross-encoder reranker fine-tuned from Alibaba-NLP/gte-reranker-modernbert-base using binary cross-entropy loss. Supporting up to 8,192 input tokens, it performs second-stage verification over vector-retrieved cache candidates, distinguishing genuinely equivalent prompts from near-miss queries with divergent constraints. Distributed under the Apache-2.0 license, the checkpoint integrates into two-stage semantic caching and retrieval pipelines. Running as a focused second-stage scorer over top vector candidates lets caching services tighten precision without paying cross-encoder compute over the full index."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:e60dbbea29138485a98a6186ac00430dc5e5566978a3aa5a3ccdcc5cc6b1d17e",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:e60dbbea29138485a98a6186ac00430dc5e5566978a3aa5a3ccdcc5cc6b1d17e",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:redis/langcache"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Redis LangCache Reranker v1 BCE"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:redis/redis"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-08-13",
+        "dateStatus": "confirmed",
+        "source": "source:redis/hf-langcache-reranker-v1",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:redis/hf-langcache-reranker-v1"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "rerank"
+      ]
+    }
+  ]
+}

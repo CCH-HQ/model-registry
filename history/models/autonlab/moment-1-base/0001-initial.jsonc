@@ -1,0 +1,153 @@
+{
+  "changeId": "model-autonlab-moment-1-base-initial",
+  "subject": "model:autonlab/moment-1-base",
+  "subjectPath": "models/autonlab/moment-1-base/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of MOMENT-1 Base model record (Round 24).",
+  "sources": [
+    "source:autonlab/hf-moment-base"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/AutonLab/MOMENT-1-base",
+        "parameters": {
+          "total": {
+            "raw": "113.5M",
+            "exact": 113481608
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "卡内基梅隆大学 Auton Lab 发布的通用时间序列基础模型中量级版本，参数量约 1.135 亿，采用 512 时间步分片 Transformer 编码架构。通过在跨领域大规模时间序列集合上开展自监督掩码建模，模型为工业遥测、医疗生理信号、能源负荷与金融序列提供开箱即用的零样本嵌入与少样本微调底座，统一覆盖预测、分类、插补与异常识别任务，遵循 MIT 协议。",
+        "en": "MOMENT-1 Base is the 113.5M-parameter mid-sized checkpoint in CMU Auton Lab's MOMENT time-series foundation model series, operating on 512-step patched temporal sequences. Pretrained self-supervised across diverse domains in the Time Series Pile, it balances representation richness and compute efficiency across zero-shot embedding extraction, short- and long-horizon forecasting, imputation, classification, and anomaly detection under the permissive MIT license. Standardized 512-step patching and masked reconstruction pretraining allow practitioners to extract fixed-length embeddings or attach linear heads for forecasting and anomaly scoring."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:de5304c3bac040843ad9d8887ff04dda06e44c080ad9f90e473b3979785bde74",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:de5304c3bac040843ad9d8887ff04dda06e44c080ad9f90e473b3979785bde74",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:autonlab/moment"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 512
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "structured-data"
+        ],
+        "output": [
+          "structured-data",
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "MOMENT-1 Base"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse",
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:autonlab/autonlab"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-10-12",
+        "dateStatus": "confirmed",
+        "source": "source:autonlab/hf-moment-base",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:autonlab/hf-moment-base"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "classification",
+        "embedding"
+      ]
+    }
+  ]
+}

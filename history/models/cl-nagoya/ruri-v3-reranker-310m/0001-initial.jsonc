@@ -1,0 +1,150 @@
+{
+  "changeId": "model-cl-nagoya-ruri-v3-reranker-310m-initial",
+  "subject": "model:cl-nagoya/ruri-v3-reranker-310m",
+  "subjectPath": "models/cl-nagoya/ruri-v3-reranker-310m/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Ruri v3 Reranker 310M model record (Round 24).",
+  "sources": [
+    "source:cl-nagoya/hf-ruri-v3-reranker"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/cl-nagoya/ruri-v3-reranker-310m",
+        "parameters": {
+          "total": {
+            "raw": "315.2M",
+            "exact": 315203329
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "名古屋大学 CL-Nagoya 配套 Ruri v3 嵌入家族推出的日语交叉编码重排模型，同样基于 ModernBERT-Ja 架构微调，实测参数量约 3.15 亿，支持最高 8,192 词元查询-文档联合上下文输入。通过查询与候选段落间的全层细粒度交互注意力计算精准相关性得分，显著改善日语检索召回后的顶部排序准确率与问答证据筛选质量，采用 Apache-2.0 协议开源。",
+        "en": "Ruri v3 Reranker 310M is a 315.2M-parameter Japanese cross-encoder reranker developed by CL-Nagoya atop ModernBERT-Ja with an 8,192-token joint query-passage context window. Jointly encoding query-document pairs through full cross-attention layers, it refines first-stage dense or BM25 retrieval lists to improve top-k relevance in Japanese enterprise search and RAG pipelines. Open weights are released under the Apache-2.0 license. Scoring query-document pairs jointly up to 8,192 tokens makes it straightforward to refine top Japanese retrieval candidates returned by first-stage dense or lexical search."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:05081b256986286e27940cd85206ced0c9ca1a3c901d13e96cd518caad8d7684",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:05081b256986286e27940cd85206ced0c9ca1a3c901d13e96cd518caad8d7684",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:cl-nagoya/ruri"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Ruri v3 Reranker 310M"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:cl-nagoya/cl-nagoya"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-04-06",
+        "dateStatus": "confirmed",
+        "source": "source:cl-nagoya/hf-ruri-v3-reranker",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:cl-nagoya/hf-ruri-v3-reranker"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "rerank"
+      ]
+    }
+  ]
+}

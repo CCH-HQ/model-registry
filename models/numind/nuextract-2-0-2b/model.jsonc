@@ -1,0 +1,82 @@
+{
+  "name": "NuExtract 2.0 2B",
+  "family": "family:numind/nuextract",
+  "publisher": "org:numind/numind",
+  "tasks": [
+    "ocr",
+    "image-understanding",
+    "text-generation"
+  ],
+  "positioning": [
+    "lightweight",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-05-28",
+    "dateStatus": "confirmed",
+    "source": "source:numind/hf-nuextract-2-2b",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/numind/NuExtract-2.0-2B",
+    "parameters": {
+      "total": {
+        "raw": "2.21B",
+        "exact": 2208985600
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 32768
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "document",
+      "text"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "description": {
+    "zh-CN": "NuMind 面向结构化信息抽取推出的第二代轻量级多模态模型，基于 Qwen2-VL-2B-Instruct 架构微调，实测参数量约 22.1 亿，支持 32,768 词元上下文窗口。模型特意选用许可更宽松的 Qwen2-VL 底座以确保商用友好，可直接接收纯文本或扫描件图像与 JSON Schema 模板并输出严格结构化字段，推荐低温度确定性解码，权重遵循 MIT 协议完全开源。",
+    "en": "NuExtract 2.0 2B is a 2.21B-parameter lightweight multimodal extraction model from NuMind fine-tuned on Qwen2-VL-2B-Instruct with a 32,768-token context window. Built on Qwen2-VL specifically to preserve permissive commercial licensing across both text and document-image inputs, it populates user-supplied JSON templates directly from raw prose or page scans with low-temperature deterministic decoding. Open weights are published under the MIT license. Its compact 2.21B size runs comfortably on single entry-level GPUs for high-throughput invoice parsing, form extraction, and structured text normalization."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:ffbb411b39797529ebf8ec4579452cd8b5d8400545bba8019053e07d53d4e855",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:ffbb411b39797529ebf8ec4579452cd8b5d8400545bba8019053e07d53d4e855",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:numind/hf-nuextract-2-2b"
+  ]
+}

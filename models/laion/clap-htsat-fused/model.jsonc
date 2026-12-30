@@ -1,0 +1,80 @@
+{
+  "name": "LAION CLAP HTSAT-Fused",
+  "family": "family:laion/laion-clap",
+  "publisher": "org:laion/laion",
+  "tasks": [
+    "audio-understanding",
+    "embedding"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2023-02-16",
+    "dateStatus": "confirmed",
+    "source": "source:laion/hf-clap-htsat-fused",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/laion/clap-htsat-fused",
+    "parameters": {
+      "total": {
+        "raw": "153.6M",
+        "exact": 153558316
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 514
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "LAION 发布的对比学习音频-文本双塔表征模型，采用约 1.54 亿参数架构，融合 HTSAT 音频编码器与 RoBERTa 文本编码器，在 LAION-Audio-630K 语料上完成预训练。模型通过特征融合机制把任意长度音频映射到统一语义嵌入空间，支持零样本音频分类、跨模态音文检索与音频事件标注，以 Apache-2.0 协议开放权重，便于直接集成至多模态检索与声音分析管线。",
+    "en": "LAION CLAP HTSAT-Fused is a 153.6M-parameter contrastive language-audio pretraining model combining an HTSAT audio encoder with a RoBERTa text encoder trained on LAION-Audio-630K. Its feature-fusion branch processes variable-length audio inputs alongside text prompts of up to 514 positional tokens into a shared semantic embedding space. Designed for zero-shot audio classification, text-to-audio retrieval, and acoustic event tagging, the checkpoint ships open weights under Apache-2.0 for local inference and retrieval pipelines. It integrates directly with Hugging Face Transformers ClapModel pipelines for batched audio and text vector extraction across heterogeneous clip lengths."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:fc7b0dcf292441ebde35a9b4bae5c05f2bab8d2c172e699e044a6771642090a9",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:fc7b0dcf292441ebde35a9b4bae5c05f2bab8d2c172e699e044a6771642090a9",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:laion/hf-clap-htsat-fused"
+  ],
+  "notes": "Dual-encoder CLAP checkpoint with HTSAT feature fusion; text_config.max_position_embeddings=514."
+}

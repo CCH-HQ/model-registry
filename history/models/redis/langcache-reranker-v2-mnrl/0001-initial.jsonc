@@ -1,0 +1,149 @@
+{
+  "changeId": "model-redis-langcache-reranker-v2-mnrl-initial",
+  "subject": "model:redis/langcache-reranker-v2-mnrl",
+  "subjectPath": "models/redis/langcache-reranker-v2-mnrl/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Redis LangCache Reranker v2 MNRL model record (Round 24).",
+  "sources": [
+    "source:redis/hf-langcache-reranker-v2"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/redis/langcache-reranker-v2-mnrl",
+        "parameters": {
+          "total": {
+            "raw": "149.6M",
+            "exact": 149605633
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Redis 发布的第二代语义缓存交叉编码重排模型，保持约 1.50 亿参数的 ModernBERT 主干与 8,192 词元上下文容量，训练目标由二元交叉熵切换为多负样本排序损失（MNRL）。通过批次内多难负例对比优化排序区分度，模型在候选缓存集合重排与语义匹配阈值校准中提供更稳定的相关度排序，以 Apache-2.0 开源协议开放完整权重供生产级检索系统使用。",
+        "en": "Redis LangCache Reranker v2 MNRL is a 149.6M-parameter second-generation ModernBERT cross-encoder reranker trained with Multiple Negatives Ranking Loss from Alibaba-NLP/gte-reranker-modernbert-base. Retaining an 8,192-token context window, it improves candidate ordering and hard-negative discrimination during second-stage semantic cache verification and retrieval reranking. Released under the Apache-2.0 license, it pairs cleanly with Redis LangCache embedding encoders in high-precision caching pipelines. Its ModernBERT long-context encoder accommodates lengthy system prompts and multi-turn queries during pairwise cache verification inside SentenceTransformers and Transformers stacks."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:a105812fa28bc34b284a267eff442940bee07182238786e68e83b2b06ec6200a",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:a105812fa28bc34b284a267eff442940bee07182238786e68e83b2b06ec6200a",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:redis/langcache"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Redis LangCache Reranker v2 MNRL"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:redis/redis"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-12-06",
+        "dateStatus": "confirmed",
+        "source": "source:redis/hf-langcache-reranker-v2",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:redis/hf-langcache-reranker-v2"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "rerank"
+      ]
+    }
+  ]
+}

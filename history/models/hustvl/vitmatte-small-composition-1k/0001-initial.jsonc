@@ -1,0 +1,141 @@
+{
+  "changeId": "model-hustvl-vitmatte-small-composition-1k-initial",
+  "subject": "model:hustvl/vitmatte-small-composition-1k",
+  "subjectPath": "models/hustvl/vitmatte-small-composition-1k/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of ViTMatte Small (Composition-1k) model record (Round 24).",
+  "sources": [
+    "source:hustvl/hf-vitmatte-small"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/hustvl/vitmatte-small-composition-1k",
+        "parameters": {
+          "total": {
+            "raw": "25.8M",
+            "exact": 25816417
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "华中科技大学 HUSTVL 推出的轻量级纯视觉 Transformer 图像精细抠图（Image Matting）模型，实测参数量约 2,580 万，基于 ViTDet-Small 主干并在 Composition-1k 抠图基准上训练。模型通过紧凑细节捕获模块融合三元图（Trimap）先验与高层语义表征，在发丝、半透明玻璃与复杂边缘场景下输出高精度 Alpha 透明遮罩，遵循 Apache-2.0 开源协议。",
+        "en": "ViTMatte Small (Composition-1k) is a lightweight 25.8M-parameter image matting model from HUSTVL built atop a plain ViTDet-Small backbone and trained on Composition-1k. Pairing pretrained Vision Transformer semantics with a compact detail-capture decoder conditioned on trimap inputs, it predicts crisp alpha mattes across hair strands, smoke, and semi-transparent boundaries with low inference overhead under the Apache-2.0 license. Easy invocation through Hugging Face Transformers VitMatteForImageMatting makes it straightforward to embed high-detail foreground extraction inside interactive web or desktop editors."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:c718880ae4ed2ba446aedc60de3e213a6fdabc5184b0d6fe432382fc5d7f37ce",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:c718880ae4ed2ba446aedc60de3e213a6fdabc5184b0d6fe432382fc5d7f37ce",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:hustvl/vitmatte"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ViTMatte Small (Composition-1k)"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "lightweight",
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:hustvl/hustvl"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-09-10",
+        "dateStatus": "confirmed",
+        "source": "source:hustvl/hf-vitmatte-small",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:hustvl/hf-vitmatte-small"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-understanding"
+      ]
+    }
+  ]
+}

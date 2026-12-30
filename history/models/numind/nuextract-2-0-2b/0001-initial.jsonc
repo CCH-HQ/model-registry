@@ -1,0 +1,154 @@
+{
+  "changeId": "model-numind-nuextract-2-0-2b-initial",
+  "subject": "model:numind/nuextract-2-0-2b",
+  "subjectPath": "models/numind/nuextract-2-0-2b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of NuExtract 2.0 2B model record (Round 24).",
+  "sources": [
+    "source:numind/hf-nuextract-2-2b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/numind/NuExtract-2.0-2B",
+        "parameters": {
+          "total": {
+            "raw": "2.21B",
+            "exact": 2208985600
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "NuMind 面向结构化信息抽取推出的第二代轻量级多模态模型，基于 Qwen2-VL-2B-Instruct 架构微调，实测参数量约 22.1 亿，支持 32,768 词元上下文窗口。模型特意选用许可更宽松的 Qwen2-VL 底座以确保商用友好，可直接接收纯文本或扫描件图像与 JSON Schema 模板并输出严格结构化字段，推荐低温度确定性解码，权重遵循 MIT 协议完全开源。",
+        "en": "NuExtract 2.0 2B is a 2.21B-parameter lightweight multimodal extraction model from NuMind fine-tuned on Qwen2-VL-2B-Instruct with a 32,768-token context window. Built on Qwen2-VL specifically to preserve permissive commercial licensing across both text and document-image inputs, it populates user-supplied JSON templates directly from raw prose or page scans with low-temperature deterministic decoding. Open weights are published under the MIT license. Its compact 2.21B size runs comfortably on single entry-level GPUs for high-throughput invoice parsing, form extraction, and structured text normalization."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:ffbb411b39797529ebf8ec4579452cd8b5d8400545bba8019053e07d53d4e855",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:ffbb411b39797529ebf8ec4579452cd8b5d8400545bba8019053e07d53d4e855",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:numind/nuextract"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "document",
+          "text"
+        ],
+        "output": [
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "NuExtract 2.0 2B"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "lightweight",
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:numind/numind"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-05-28",
+        "dateStatus": "confirmed",
+        "source": "source:numind/hf-nuextract-2-2b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:numind/hf-nuextract-2-2b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "ocr",
+        "image-understanding",
+        "text-generation"
+      ]
+    }
+  ]
+}
