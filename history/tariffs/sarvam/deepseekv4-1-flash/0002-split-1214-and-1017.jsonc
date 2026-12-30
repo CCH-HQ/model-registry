@@ -1,0 +1,43 @@
+{
+  "changeId": "chg:tariffs/sarvam/deepseekv4-1-flash/0002-split-1214-and-1017",
+  "subject": "service:sarvam/sarvam-api/token-factory#prices/deepseekv4-1-flash",
+  "subjectPath": "providers/sarvam/sarvam-api/services/token-factory/prices/deepseekv4-1-flash.jsonc",
+  "revision": "2026-12-30.2",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "fact_update",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T23:02:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "maintainer:cch-hq-core",
+    "role": "maintainer",
+    "identity": "ding113"
+  },
+  "reason": "Retarget Sarvam deepseekv4.1-flash-1214 tariff explicitly to model:deepseek/deepseek-v4.1-flash-1214 and split deepseekv4.1-flash-1017 into its own tariff targeting model:deepseek/deepseek-v4.1-flash-1017.",
+  "sources": [
+    "source:sarvam/docs-pricing",
+    "source:sarvam/api-v2-models"
+  ],
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/callIds",
+      "oldValue": [
+        "deepseekv4.1-flash-1214",
+        "deepseekv4.1-flash-1017"
+      ],
+      "newValue": [
+        "deepseekv4.1-flash-1214"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/target",
+      "oldValue": "model:deepseek/deepseek-v4.1-flash",
+      "newValue": "model:deepseek/deepseek-v4.1-flash-1214"
+    }
+  ]
+}
