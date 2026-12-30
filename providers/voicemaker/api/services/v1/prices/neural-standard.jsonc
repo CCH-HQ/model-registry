@@ -1,0 +1,54 @@
+{
+  "offer": "neural-standard",
+  "service": "service:voicemaker/api/v1",
+  "target": "model:voicemaker/neural-standard",
+  "seller": "org:voicemaker/voicemaker",
+  "billingEntity": "org:voicemaker/voicemaker",
+  "callIds": [
+    "neural"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_characters",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:voicemaker/pricing-page",
+      "sources": [
+        "source:voicemaker/pricing-page",
+        "source:voicemaker/api-docs"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_M_characters",
+      "charges": {
+        "tts": {
+          "price": "20",
+          "unit": "per_M_characters",
+          "note": "1x credit multiplier for non-CJK scripts across default neural voices (AI1–AI6); 2x ($40/1M) for CJK languages"
+        }
+      },
+      "rules": {
+        "cjk_multiplier": {
+          "kind": "service_tier",
+          "tier": "cjk",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "40"
+          },
+          "unit": "per_M_characters",
+          "source": "source:voicemaker/api-docs",
+          "note": "CJK (Chinese, Japanese, Korean) character billing multiplier (2x credits = $40/1M chars)"
+        }
+      }
+    }
+  },
+  "notes": "Voicemaker Default Neural voices (AI1–AI6 via Engine=neural) consume 1x credits ($20/1M chars) for non-CJK scripts and 2x credits ($40/1M chars) for CJK languages per developer.voicemaker.in/apidocs/."
+}

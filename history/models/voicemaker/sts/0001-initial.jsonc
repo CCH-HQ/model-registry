@@ -1,0 +1,138 @@
+{
+  "changeId": "chg:models/voicemaker/sts/0001-initial",
+  "subject": "model:voicemaker/sts",
+  "subjectPath": "models/voicemaker/sts/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T19:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:voicemaker/sts in Round 21 (Wave 10/11 Multidomain Labs).",
+  "sources": [
+    "source:voicemaker/api-docs",
+    "source:voicemaker/pricing-page",
+    "source:voicemaker/api-changelog"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Voicemaker Speech-to-Speech 是面向表演级音色替换的语音到语音转换引擎，按输入音频每秒消耗 100 积分计量。开发者可直接上传真人录制的原始干声，模型在保留原说话人语速、停顿、笑声与细腻情感重音的基础上将其精准转换为目标角色声线。相较纯文本转语音，它让配音导演能够通过真实人声演绎精细控制每一处语气转折，适合动画配音、播客匿声与广告创意变声。",
+        "en": "Voicemaker Speech-to-Speech is a performance-preserving voice conversion engine metered at 100 credits per audio second for studio-style vocal restyling. By ingesting a recorded human dry vocal track and transferring it onto a chosen target voice identity, it keeps the original speaker's exact timing, inflection, laughter, whispers, and emotional emphasis intact. Compared with text-prompted TTS, STS gives voice directors hands-on vocal control over subtle comedic or dramatic beats for animation dubbing, speaker anonymization, and creative audio production."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:aa887b89cc13d32d58c2068236f17f22d5e45ed969fe2075d871cb67c9606670",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:aa887b89cc13d32d58c2068236f17f22d5e45ed969fe2075d871cb67c9606670",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:voicemaker/voicemaker-audio"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "audio-input": true,
+        "audio-output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Voicemaker Speech-to-Speech"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:voicemaker/voicemaker"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:voicemaker/api-docs",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:voicemaker/api-docs",
+        "source:voicemaker/pricing-page",
+        "source:voicemaker/api-changelog"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-generation"
+      ]
+    }
+  ]
+}

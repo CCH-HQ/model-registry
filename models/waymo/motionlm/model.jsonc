@@ -1,0 +1,64 @@
+{
+  "name": "Waymo MotionLM",
+  "family": "family:waymo/waymo-foundation",
+  "publisher": "org:waymo/waymo",
+  "tasks": [
+    "time-series-forecasting",
+    "robotics-control"
+  ],
+  "stage": "research",
+  "release": {
+    "date": "2023-09-28",
+    "dateStatus": "confirmed",
+    "source": "source:waymo/motionlm-paper",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "other"
+    ],
+    "output": [
+      "other"
+    ]
+  },
+  "description": {
+    "zh-CN": "MotionLM 是 Waymo 研究团队于 2023 年 9 月在 ICCV 发表的多智能体交互运动预测自回归序列模型。模型将道路上多辆汽车、行人与骑行者的连续二维运动轨迹离散化为动作词元序列，从而把复杂的多车博弈预测转化为标准语言建模任务，无需手工预设锚点轨迹或后置启发式交互打分。单一自回归解码过程即可直接生成时间因果一致的联合多智能体未来演化分布，便于条件化规划推演。",
+    "en": "MotionLM is Waymo Research's September 2023 ICCV multi-agent autonomous driving motion forecasting model that discretizes continuous road-agent trajectories into discrete motion vocabulary tokens and formulates interactive traffic prediction as standard autoregressive language modeling. Removing hand-crafted trajectory anchor sets and post-hoc interaction heuristics, MotionLM decodes temporally causal joint future motion distributions across interacting vehicles, cyclists, and pedestrians in one unified pass—enabling conditional counterfactual scenario rollouts directly inside autonomous vehicle motion planning stacks."
+  },
+  "sources": [
+    "source:waymo/motionlm-paper",
+    "source:waymo/research-page"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:e9e723f069346ac836dd7657f22557a6c6a2e129188ca89dd19c20c53f5698e8",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:e9e723f069346ac836dd7657f22557a6c6a2e129188ca89dd19c20c53f5698e8",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

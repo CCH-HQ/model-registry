@@ -1,0 +1,54 @@
+{
+  "offer": "hashcode",
+  "service": "service:voicemaker/api/v1",
+  "target": "model:voicemaker/hashcode",
+  "seller": "org:voicemaker/voicemaker",
+  "billingEntity": "org:voicemaker/voicemaker",
+  "callIds": [
+    "ai13"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_characters",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:voicemaker/pricing-page",
+      "sources": [
+        "source:voicemaker/pricing-page",
+        "source:voicemaker/api-docs"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_M_characters",
+      "charges": {
+        "tts": {
+          "price": "20",
+          "unit": "per_M_characters",
+          "note": "Legacy 1x credit multiplier for non-CJK scripts (2x / $40 per 1M chars for CJK); scheduled for retirement on 2027-01-15 per v1.4.1 changelog"
+        }
+      },
+      "rules": {
+        "cjk_multiplier": {
+          "kind": "service_tier",
+          "tier": "cjk",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "40"
+          },
+          "unit": "per_M_characters",
+          "source": "source:voicemaker/api-docs",
+          "note": "CJK (Chinese, Japanese, Korean) character billing multiplier (2x credits = $40/1M chars)"
+        }
+      }
+    }
+  },
+  "notes": "Voicemaker legacy HashCode (ai13-*) voice tier follows the default-voice schedule at 1x ($20/1M chars) for non-CJK scripts and 2x ($40/1M chars) for CJK languages per developer.voicemaker.in/apidocs/, deprecated on 2026-12-28 with retirement set for 2027-01-15."
+}

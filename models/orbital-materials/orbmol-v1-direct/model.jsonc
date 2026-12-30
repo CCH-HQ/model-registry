@@ -1,0 +1,71 @@
+{
+  "name": "OrbMol v1 Direct",
+  "family": "family:orbital-materials/orb",
+  "publisher": "org:orbital-materials/orbital-materials",
+  "tasks": [
+    "scientific-prediction"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-03-04",
+    "dateStatus": "confirmed",
+    "source": "source:orbital-materials/orb-models-github",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "other",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://github.com/orbital-materials/orb-models"
+  },
+  "modalities": {
+    "input": [
+      "other"
+    ],
+    "output": [
+      "other"
+    ]
+  },
+  "features": {
+    "open-weights": true
+  },
+  "description": {
+    "zh-CN": "OrbMol v1 Direct 是与保守力版本同步于 2026 年 3 月开源的直接力预测分子原子势模型，采用 Apache-2.0 协议发布。模型通过独立输出头直接回归每个原子的三维受力矢量，省去了反向求导所需的额外计算图开销，因而推理速度显著快于 Conservative 变体。尽管直接力输出在极端长时微正则积分中可能积累轻微能量误差，但它在大规模分子库几何初筛与快速结构优化中极具吞吐优势。",
+    "en": "OrbMol v1 Direct is the March 2026 Apache-2.0 direct-force companion to OrbMol v1 Conservative, regressing three-dimensional atomic force vectors directly through dedicated graph readout heads rather than backpropagating scalar potential energy gradients. Eliminating the extra analytical gradient graph substantially accelerates per-step inference throughput and noticeably trims GPU memory consumption—making it especially effective for high-throughput virtual conformer library screening and rapid initial molecular geometry optimization where throughput takes priority over strict microcanonical energy conservation."
+  },
+  "sources": [
+    "source:orbital-materials/orb-models-github",
+    "source:orbital-materials/orb-models-github",
+    "source:orbital-materials/homepage"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:8e1b0ddc6851110c4b246a44428b5656a1fc770c4551ed7357ee3f4c83a259ab",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:8e1b0ddc6851110c4b246a44428b5656a1fc770c4551ed7357ee3f4c83a259ab",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

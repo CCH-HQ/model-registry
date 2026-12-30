@@ -1,0 +1,54 @@
+{
+  "offer": "pro1",
+  "service": "service:voicemaker/api/v1",
+  "target": "model:voicemaker/pro1",
+  "seller": "org:voicemaker/voicemaker",
+  "billingEntity": "org:voicemaker/voicemaker",
+  "callIds": [
+    "pro1"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_characters",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:voicemaker/pricing-page",
+      "sources": [
+        "source:voicemaker/pricing-page",
+        "source:voicemaker/api-docs"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_M_characters",
+      "charges": {
+        "tts": {
+          "price": "20",
+          "unit": "per_M_characters",
+          "note": "1x credit multiplier for Latin/standard scripts; 2x ($40/1M) for CJK languages"
+        }
+      },
+      "rules": {
+        "cjk_multiplier": {
+          "kind": "service_tier",
+          "tier": "cjk",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "40"
+          },
+          "unit": "per_M_characters",
+          "source": "source:voicemaker/pricing-page",
+          "note": "CJK character billing multiplier (2x credits)"
+        }
+      }
+    }
+  },
+  "notes": "Voicemaker Pro1 bills at 1x credits ($20/1M chars) for non-CJK scripts and 2x credits ($40/1M chars) for CJK languages per voicemaker.in/pricing."
+}

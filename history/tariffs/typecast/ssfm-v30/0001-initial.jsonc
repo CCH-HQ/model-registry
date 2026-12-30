@@ -1,0 +1,170 @@
+{
+  "changeId": "chg:tariffs/typecast/ssfm-v30/0001-initial",
+  "subject": "service:typecast/api/v1#prices/ssfm-v30",
+  "subjectPath": "providers/typecast/api/services/v1/prices/ssfm-v30.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T19:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of tariff service:typecast/api/v1#prices/ssfm-v30 in Round 21 (Wave 10/11 Multidomain Labs).",
+  "sources": [
+    "source:typecast/pricing-api",
+    "source:typecast/api-changelog"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:typecast/typecast"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "ssfm-v30"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Typecast SSFM v3.0 TTS uses Typecast's 1-credit-per-character metering: $90/1M chars on Lite overage, $80/1M on Plus overage, and $75/$70 per 1M chars within Lite and Plus monthly credit packs."
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "ssfm-v30"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:typecast/pricing-api",
+          "sources": [
+            "source:typecast/pricing-api",
+            "source:typecast/api-changelog"
+          ],
+          "pricingStatus": "public",
+          "unit": "per_M_characters",
+          "charges": {
+            "tts": {
+              "price": "90",
+              "unit": "per_M_characters",
+              "note": "Lite plan PAYG overage ($0.09/1K chars; 1 credit = 1 char)"
+            }
+          },
+          "rules": {
+            "plus_overage": {
+              "kind": "service_tier",
+              "tier": "plus_overage",
+              "effect": "absolute_replace",
+              "affects": [
+                "tts"
+              ],
+              "charges": {
+                "tts": "80"
+              },
+              "unit": "per_M_characters",
+              "source": "source:typecast/pricing-api",
+              "note": "Plus plan PAYG overage ($0.08/1K chars)"
+            },
+            "lite_bundle": {
+              "kind": "service_tier",
+              "tier": "lite_plan",
+              "effect": "absolute_replace",
+              "affects": [
+                "tts"
+              ],
+              "charges": {
+                "tts": "75"
+              },
+              "unit": "per_M_characters",
+              "source": "source:typecast/pricing-api",
+              "note": "Lite monthly bundle effective rate ($75/1M chars)"
+            },
+            "plus_bundle": {
+              "kind": "service_tier",
+              "tier": "plus_plan",
+              "effect": "absolute_replace",
+              "affects": [
+                "tts"
+              ],
+              "charges": {
+                "tts": "70"
+              },
+              "unit": "per_M_characters",
+              "source": "source:typecast/pricing-api",
+              "note": "Plus monthly bundle effective rate ($70/1M chars)"
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "plus_overage",
+                "lite_bundle",
+                "plus_bundle"
+              ],
+              "charges": [
+                "tts"
+              ],
+              "source": "source:typecast/pricing-api"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:typecast/typecast"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:typecast/api/v1"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:typecast/ssfm-v30"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_characters"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "changeId": "chg:tariffs/viggle/viggle-image/0001-initial",
+  "subject": "service:viggle/api/v1#prices/viggle-image",
+  "subjectPath": "providers/viggle/api/services/v1/prices/viggle-image.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T19:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of tariff service:viggle/api/v1#prices/viggle-image in Round 21 (Wave 10/11 Multidomain Labs).",
+  "sources": [
+    "source:viggle/pricing-doc",
+    "source:viggle/models-doc"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:viggle/viggle"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "viggle-image"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Viggle Image API generation billed per image at 1 credit ($0.01 USD) for 1K output and 2 credits ($0.02 USD) for 2K output."
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "viggle-image"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:viggle/pricing-doc",
+          "sources": [
+            "source:viggle/pricing-doc",
+            "source:viggle/models-doc"
+          ],
+          "pricingStatus": "public",
+          "unit": "per_image",
+          "charges": {
+            "image_output": {
+              "price": "0.01",
+              "unit": "per_image",
+              "note": "1K image generation (1 credit/image)"
+            }
+          },
+          "rules": {
+            "resolution_2k": {
+              "kind": "service_tier",
+              "tier": "2k",
+              "effect": "absolute_replace",
+              "affects": [
+                "image_output"
+              ],
+              "charges": {
+                "image_output": "0.02"
+              },
+              "unit": "per_image",
+              "source": "source:viggle/pricing-doc",
+              "note": "2K image generation (2 credits/image)"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:viggle/viggle"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:viggle/api/v1"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:viggle/viggle-image"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_image"
+    }
+  ]
+}

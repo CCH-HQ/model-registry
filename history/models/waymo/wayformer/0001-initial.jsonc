@@ -1,0 +1,130 @@
+{
+  "changeId": "chg:models/waymo/wayformer/0001-initial",
+  "subject": "model:waymo/wayformer",
+  "subjectPath": "models/waymo/wayformer/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2022-07-12"
+  },
+  "recordedAt": "2026-12-30T19:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:waymo/wayformer in Round 21 (Wave 10/11 Multidomain Labs).",
+  "sources": [
+    "source:waymo/wayformer-paper",
+    "source:waymo/research-page"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Wayformer 是 Waymo 研究团队于 2022 年 7 月发表的统一注意力架构自动驾驶运动预测模型，系统研究了道路几何拓扑、交通信号灯状态及多车历史轨迹的早期、晚期与分层多模态融合方式。通过简洁同构的分解注意力与潜在查询编码解码结构，模型摆脱了传统拼装式异构子模块难以扩展调优的桎梏，以简洁的早期融合设计兼顾推理效率与多模态轨迹预测精度，成为自动驾驶运动预测领域的经典基线。",
+        "en": "Wayformer is Waymo Research's July 2022 unified attention-based autonomous driving motion forecasting architecture that replaces brittle modality-specific sub-networks with a clean, homogeneous scene encoder and latent-query transformer decoder. Systematically comparing early, late, and hierarchical multimodal fusion strategies across road lane geometry, traffic-signal states, and multi-agent historical tracks, Wayformer demonstrated that modality-agnostic early fusion with factorized attention delivers strong efficiency-accuracy tradeoffs and became a widely referenced foundation across autonomous trajectory prediction research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:7cf47822a9d4751b0b400f9dce99a83237838e72e10c591789079f228a95e201",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:7cf47822a9d4751b0b400f9dce99a83237838e72e10c591789079f228a95e201",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:waymo/waymo-foundation"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "other"
+        ],
+        "output": [
+          "other"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Waymo Wayformer"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:waymo/waymo"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-07-12",
+        "dateStatus": "confirmed",
+        "source": "source:waymo/wayformer-paper",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:waymo/wayformer-paper",
+        "source:waymo/research-page"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "research"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "time-series-forecasting",
+        "robotics-control"
+      ]
+    }
+  ]
+}

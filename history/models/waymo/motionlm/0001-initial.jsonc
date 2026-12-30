@@ -1,0 +1,130 @@
+{
+  "changeId": "chg:models/waymo/motionlm/0001-initial",
+  "subject": "model:waymo/motionlm",
+  "subjectPath": "models/waymo/motionlm/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2023-09-28"
+  },
+  "recordedAt": "2026-12-30T19:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:waymo/motionlm in Round 21 (Wave 10/11 Multidomain Labs).",
+  "sources": [
+    "source:waymo/motionlm-paper",
+    "source:waymo/research-page"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "MotionLM 是 Waymo 研究团队于 2023 年 9 月在 ICCV 发表的多智能体交互运动预测自回归序列模型。模型将道路上多辆汽车、行人与骑行者的连续二维运动轨迹离散化为动作词元序列，从而把复杂的多车博弈预测转化为标准语言建模任务，无需手工预设锚点轨迹或后置启发式交互打分。单一自回归解码过程即可直接生成时间因果一致的联合多智能体未来演化分布，便于条件化规划推演。",
+        "en": "MotionLM is Waymo Research's September 2023 ICCV multi-agent autonomous driving motion forecasting model that discretizes continuous road-agent trajectories into discrete motion vocabulary tokens and formulates interactive traffic prediction as standard autoregressive language modeling. Removing hand-crafted trajectory anchor sets and post-hoc interaction heuristics, MotionLM decodes temporally causal joint future motion distributions across interacting vehicles, cyclists, and pedestrians in one unified pass—enabling conditional counterfactual scenario rollouts directly inside autonomous vehicle motion planning stacks."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:e9e723f069346ac836dd7657f22557a6c6a2e129188ca89dd19c20c53f5698e8",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:e9e723f069346ac836dd7657f22557a6c6a2e129188ca89dd19c20c53f5698e8",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:waymo/waymo-foundation"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "other"
+        ],
+        "output": [
+          "other"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Waymo MotionLM"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:waymo/waymo"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-09-28",
+        "dateStatus": "confirmed",
+        "source": "source:waymo/motionlm-paper",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:waymo/motionlm-paper",
+        "source:waymo/research-page"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "research"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "time-series-forecasting",
+        "robotics-control"
+      ]
+    }
+  ]
+}

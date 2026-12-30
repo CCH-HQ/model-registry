@@ -1,0 +1,186 @@
+{
+  "offer": "viggle-h3",
+  "service": "service:viggle/api/v1",
+  "target": "model:viggle/viggle-h3",
+  "seller": "org:viggle/viggle",
+  "billingEntity": "org:viggle/viggle",
+  "callIds": [
+    "viggle-h3"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:viggle/pricing-doc",
+      "sources": [
+        "source:viggle/pricing-doc",
+        "source:viggle/models-doc"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_second",
+      "charges": {
+        "video_output": {
+          "price": "0.02",
+          "unit": "per_second",
+          "note": "Standard 480p/768p with enhance=true (default, 2 credits/s at $0.01/credit; $0.01/s with enhance=false)"
+        }
+      },
+      "rules": {
+        "standard_480p_768p_no_enhance": {
+          "kind": "service_tier",
+          "tier": "480p_768p_no_enhance",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.01"
+          },
+          "unit": "per_second",
+          "source": "source:viggle/pricing-doc",
+          "note": "Standard 480p or 768p with enhance=false (1 credit/s)"
+        },
+        "standard_1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.03"
+          },
+          "unit": "per_second",
+          "source": "source:viggle/pricing-doc",
+          "note": "Standard 1080p with enhance=true default (3 credits/s)"
+        },
+        "standard_1080p_no_enhance": {
+          "kind": "service_tier",
+          "tier": "1080p_no_enhance",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.02"
+          },
+          "unit": "per_second",
+          "source": "source:viggle/pricing-doc",
+          "note": "Standard 1080p with enhance=false (2 credits/s)"
+        },
+        "standard_2k": {
+          "kind": "service_tier",
+          "tier": "2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.04"
+          },
+          "unit": "per_second",
+          "source": "source:viggle/pricing-doc",
+          "note": "Standard 2K with enhance=true default (4 credits/s)"
+        },
+        "standard_2k_no_enhance": {
+          "kind": "service_tier",
+          "tier": "2k_no_enhance",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.03"
+          },
+          "unit": "per_second",
+          "source": "source:viggle/pricing-doc",
+          "note": "Standard 2K with enhance=false (3 credits/s)"
+        },
+        "standard_4k": {
+          "kind": "service_tier",
+          "tier": "4k",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.06"
+          },
+          "unit": "per_second",
+          "source": "source:viggle/pricing-doc",
+          "note": "Standard 4K with enhance=true default (6 credits/s)"
+        },
+        "standard_4k_no_enhance": {
+          "kind": "service_tier",
+          "tier": "4k_no_enhance",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.05"
+          },
+          "unit": "per_second",
+          "source": "source:viggle/pricing-doc",
+          "note": "Standard 4K with enhance=false (5 credits/s)"
+        },
+        "ultrafast_480p": {
+          "kind": "service_tier",
+          "tier": "ultrafast_480p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.022"
+          },
+          "unit": "per_second",
+          "source": "source:viggle/pricing-doc",
+          "note": "Ultrafast 480p (2.2 credits/s; enhance not applied; billed across output + reference-video seconds plus 1.1 cr/img beyond 5 reference images)"
+        },
+        "ultrafast_768p": {
+          "kind": "service_tier",
+          "tier": "ultrafast_768p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.03"
+          },
+          "unit": "per_second",
+          "source": "source:viggle/pricing-doc",
+          "note": "Ultrafast 768p (3 credits/s; enhance not applied; billed across output + reference-video seconds plus 1.5 cr/img beyond 5 reference images)"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "standard_480p_768p_no_enhance",
+            "standard_1080p",
+            "standard_1080p_no_enhance",
+            "standard_2k",
+            "standard_2k_no_enhance",
+            "standard_4k",
+            "standard_4k_no_enhance",
+            "ultrafast_480p",
+            "ultrafast_768p"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "source": "source:viggle/pricing-doc"
+        }
+      ]
+    }
+  },
+  "notes": "Viggle H3 billed per ceil(duration_s) at 1 credit = $0.01 USD: standard without enhance is $0.01/s (480p/768p), $0.02/s (1080p), $0.03/s (2k), $0.05/s (4k), plus +$0.01/s when enhance is enabled (default ON: $0.02/$0.03/$0.04/$0.06 per s). Ultrafast (no enhance) bills $0.022/s (480p) or $0.03/s (768p) across output + reference-video seconds, plus $0.011/$0.015 per reference image past the first 5."
+}

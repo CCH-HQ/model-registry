@@ -1,0 +1,81 @@
+{
+  "offer": "viggle-remake",
+  "service": "service:viggle/api/v1",
+  "target": "model:viggle/viggle-remake",
+  "seller": "org:viggle/viggle",
+  "billingEntity": "org:viggle/viggle",
+  "callIds": [
+    "viggle-remake"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:viggle/pricing-doc",
+      "sources": [
+        "source:viggle/pricing-doc",
+        "source:viggle/models-doc"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_second",
+      "charges": {
+        "video_output": {
+          "price": "0.02",
+          "unit": "per_second",
+          "note": "Remake Lite tier (2 credits/s at $0.01/credit)"
+        }
+      },
+      "rules": {
+        "remake_planner": {
+          "kind": "service_tier",
+          "tier": "planner",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.05"
+          },
+          "unit": "per_second",
+          "source": "source:viggle/pricing-doc",
+          "note": "Remake Planner tier (5 credits/s)"
+        },
+        "remake_agent": {
+          "kind": "service_tier",
+          "tier": "agent",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.10"
+          },
+          "unit": "per_second",
+          "source": "source:viggle/pricing-doc",
+          "note": "Remake Agent tier (10 credits/s)"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "remake_planner",
+            "remake_agent"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "source": "source:viggle/pricing-doc"
+        }
+      ]
+    }
+  },
+  "notes": "Viggle Remake video-to-video editing billed per output second at $0.02/s (Lite, 2 cr/s), $0.05/s (Planner, 5 cr/s), and $0.10/s (Agent, 10 cr/s) via Viggle v1 API."
+}

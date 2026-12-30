@@ -1,0 +1,135 @@
+{
+  "changeId": "chg:models/waymo/emma/0001-initial",
+  "subject": "model:waymo/emma",
+  "subjectPath": "models/waymo/emma/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-10-30"
+  },
+  "recordedAt": "2026-12-30T19:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:waymo/emma in Round 21 (Wave 10/11 Multidomain Labs).",
+  "sources": [
+    "source:waymo/emma-blog",
+    "source:waymo/research-page",
+    "source:waymo/emma-paper"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "EMMA（End-to-End Multimodal Model for Autonomous Driving）是 Waymo 于 2024 年 10 月公布的基于 Gemini 多模态大语言模型构建的端到端自动驾驶通用模型。它将原始车载多摄像头图像与导航文本指令统一映射到自然语言表征空间，直接输出规划轨迹、三维目标检测框与道路拓扑图元，并通过多任务联合训练实现感知、建图与规划能力的互相促进，验证了通用视觉语言世界知识迁移至复杂长尾道路决策的潜力。",
+        "en": "EMMA (End-to-End Multimodal Model for Autonomous Driving) is Waymo's October 2024 generalist autonomous driving research model built directly atop a Gemini multimodal LLM backbone. Representing navigation instructions, ego-vehicle telemetry, 3D object detections, road-graph topology, and future motion trajectories uniformly as natural language tokens, EMMA maps raw surround-camera frames directly into driving outputs. Multi-task co-training across perception, mapping, and planning demonstrated mutual gains and showed how broad VLM world knowledge strengthens complex traffic reasoning."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:96cfb9836a276e97b7d3b5e9edefb427498563c4beb9b4e63fe3b0fb76271182",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:96cfb9836a276e97b7d3b5e9edefb427498563c4beb9b4e63fe3b0fb76271182",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:waymo/waymo-foundation"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "video",
+          "text"
+        ],
+        "output": [
+          "text",
+          "other"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Waymo EMMA"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:waymo/waymo"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-10-30",
+        "dateStatus": "confirmed",
+        "source": "source:waymo/emma-blog",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:waymo/emma-blog",
+        "source:waymo/research-page",
+        "source:waymo/emma-paper"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "research"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "multimodal-reasoning",
+        "robotics-control"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "JST-2 Multi-View Scene Synthesis",
+  "owner": "org:viggle/viggle",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Viggle JST-2 多视角场景渲染服务，按合成机位视角数量计量输出空间一致的多角度图像。",
+    "en": "Viggle JST-2 multi-view scene rendering pipeline billed per synthesized camera view."
+  },
+  "meter": "per_view",
+  "applicableServices": [
+    "service:viggle/api/v1"
+  ],
+  "sources": [
+    "source:viggle/pricing-doc",
+    "source:viggle/models-doc"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:viggle/pricing-doc",
+      "sources": [
+        "source:viggle/pricing-doc",
+        "source:viggle/models-doc"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_image",
+      "charges": {
+        "image_output": {
+          "price": "0.01",
+          "unit": "per_image",
+          "note": "1 credit per synthesized camera view ($0.01/view)"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "changeId": "chg:models/waymo/waymo-world-model/0001-initial",
+  "subject": "model:waymo/waymo-world-model",
+  "subjectPath": "models/waymo/waymo-world-model/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-02-06"
+  },
+  "recordedAt": "2026-12-30T19:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:waymo/waymo-world-model in Round 21 (Wave 10/11 Multidomain Labs).",
+  "sources": [
+    "source:waymo/waymo-world-model-blog",
+    "source:waymo/research-page"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "diffusion",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Waymo World Model 是 Waymo 于 2026 年 2 月发布的自动驾驶多传感器生成式世界模型，基于 Google DeepMind 的 Genie 3 通用世界模型针对严苛道路驾驶场景深度适配而成。模型不仅能同步生成高度逼真的多视角车载摄像头视频与三维激光雷达点云数据，还支持通过自然语言提示、驾驶动作与场景布局精准操控天气、突发逆行车辆或罕见长尾障碍物，并可将普通行车记录仪视频转化为闭环仿真环境，助力安全验证。",
+        "en": "The Waymo World Model is Waymo's February 2026 generative multi-sensor simulation foundation model adapted from Google DeepMind's Genie 3 specifically for rigorous autonomous driving safety validation. Moving beyond camera-only video generators, it jointly synthesizes photorealistic multi-camera imagery and 3D LiDAR point clouds while offering controllable language prompts, driving actions, and editable scene layouts. Engineers can even transform everyday dashcam footage into closed-loop interactive rollouts to stress-test the Waymo Driver against rare long-tail road hazards."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:bc41452947f7f490cee295ff2ab82576b33033ce56b8e2025232422a1a2a10c5",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:bc41452947f7f490cee295ff2ab82576b33033ce56b8e2025232422a1a2a10c5",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:waymo/waymo-foundation"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "video",
+          "image",
+          "other"
+        ],
+        "output": [
+          "video",
+          "3d",
+          "other"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Waymo World Model"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:waymo/waymo"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-02-06",
+        "dateStatus": "confirmed",
+        "source": "source:waymo/waymo-world-model-blog",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:waymo/waymo-world-model-blog",
+        "source:waymo/research-page"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "research"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "world-simulation"
+      ]
+    }
+  ]
+}

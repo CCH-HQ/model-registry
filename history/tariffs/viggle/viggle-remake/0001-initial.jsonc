@@ -1,0 +1,155 @@
+{
+  "changeId": "chg:tariffs/viggle/viggle-remake/0001-initial",
+  "subject": "service:viggle/api/v1#prices/viggle-remake",
+  "subjectPath": "providers/viggle/api/services/v1/prices/viggle-remake.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T19:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of tariff service:viggle/api/v1#prices/viggle-remake in Round 21 (Wave 10/11 Multidomain Labs).",
+  "sources": [
+    "source:viggle/pricing-doc",
+    "source:viggle/models-doc"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:viggle/viggle"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "viggle-remake"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Viggle Remake video-to-video editing billed per output second at $0.02/s (Lite, 2 cr/s), $0.05/s (Planner, 5 cr/s), and $0.10/s (Agent, 10 cr/s) via Viggle v1 API."
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "viggle-remake"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:viggle/pricing-doc",
+          "sources": [
+            "source:viggle/pricing-doc",
+            "source:viggle/models-doc"
+          ],
+          "pricingStatus": "public",
+          "unit": "per_second",
+          "charges": {
+            "video_output": {
+              "price": "0.02",
+              "unit": "per_second",
+              "note": "Remake Lite tier (2 credits/s at $0.01/credit)"
+            }
+          },
+          "rules": {
+            "remake_planner": {
+              "kind": "service_tier",
+              "tier": "planner",
+              "effect": "absolute_replace",
+              "affects": [
+                "video_output"
+              ],
+              "charges": {
+                "video_output": "0.05"
+              },
+              "unit": "per_second",
+              "source": "source:viggle/pricing-doc",
+              "note": "Remake Planner tier (5 credits/s)"
+            },
+            "remake_agent": {
+              "kind": "service_tier",
+              "tier": "agent",
+              "effect": "absolute_replace",
+              "affects": [
+                "video_output"
+              ],
+              "charges": {
+                "video_output": "0.10"
+              },
+              "unit": "per_second",
+              "source": "source:viggle/pricing-doc",
+              "note": "Remake Agent tier (10 credits/s)"
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "remake_planner",
+                "remake_agent"
+              ],
+              "charges": [
+                "video_output"
+              ],
+              "source": "source:viggle/pricing-doc"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:viggle/viggle"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:viggle/api/v1"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:viggle/viggle-remake"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_second"
+    }
+  ]
+}

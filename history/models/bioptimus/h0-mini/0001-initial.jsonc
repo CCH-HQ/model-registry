@@ -1,0 +1,150 @@
+{
+  "changeId": "chg:models/bioptimus/h0-mini/0001-initial",
+  "subject": "model:bioptimus/h0-mini",
+  "subjectPath": "models/bioptimus/h0-mini/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-02-26"
+  },
+  "recordedAt": "2026-12-30T19:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:bioptimus/h0-mini in Round 21 (Wave 10/11 Multidomain Labs).",
+  "sources": [
+    "source:bioptimus/hf-h0-mini",
+    "source:bioptimus/hf-org",
+    "source:bioptimus/homepage"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "CC-BY-NC-ND-4.0",
+        "weightsUrl": "https://huggingface.co/bioptimus/H0-mini",
+        "parameters": {
+          "total": {
+            "raw": "86M",
+            "exact": 85739520
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "H0-mini 是 Bioptimus 于 2025 年 2 月推出的轻量蒸馏病理视觉编码器（ViT-B/14 架构，约 85.7M 参数，CC-BY-NC-ND-4.0 许可），从十亿级教师模型 H-optimus-0 蒸馏而来。模型将参数规模压缩至原版的不到十分之一，大幅降低高分辨率全视野切片海量图块的显存占用与提取耗时，同时保留绝大部分组织形态判别力与染色不变性，适合算力受限实验室及需要高吞吐实时病理预览的场景。",
+        "en": "H0-mini is Bioptimus' February 2025 distilled ViT-B/14 digital histopathology vision encoder carrying 85.7M parameters under CC-BY-NC-ND-4.0, compressed directly from the billion-scale H-optimus-0 teacher model. Shrinking parameter count by more than an order of magnitude dramatically accelerates tile-level feature extraction across gigapixel whole-slide tissue images and substantially trims GPU memory consumption while preserving strong cellular representation quality and stain invariance for compute-constrained academic research labs and high-throughput digital pathology slide triage."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:096a40abed86f61b8cce55077cedeac84c613fb01f9b8076eefd26bb54c20b56",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:096a40abed86f61b8cce55077cedeac84c613fb01f9b8076eefd26bb54c20b56",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:bioptimus/h-optimus"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "vision": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "H0-mini"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:bioptimus/bioptimus"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-02-26",
+        "dateStatus": "confirmed",
+        "source": "source:bioptimus/hf-h0-mini",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:bioptimus/hf-h0-mini",
+        "source:bioptimus/hf-org",
+        "source:bioptimus/homepage"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "image-classification"
+      ]
+    }
+  ]
+}

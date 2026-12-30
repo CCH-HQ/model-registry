@@ -1,0 +1,54 @@
+{
+  "offer": "viggle-image",
+  "service": "service:viggle/api/v1",
+  "target": "model:viggle/viggle-image",
+  "seller": "org:viggle/viggle",
+  "billingEntity": "org:viggle/viggle",
+  "callIds": [
+    "viggle-image"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_image",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:viggle/pricing-doc",
+      "sources": [
+        "source:viggle/pricing-doc",
+        "source:viggle/models-doc"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_image",
+      "charges": {
+        "image_output": {
+          "price": "0.01",
+          "unit": "per_image",
+          "note": "1K image generation (1 credit/image)"
+        }
+      },
+      "rules": {
+        "resolution_2k": {
+          "kind": "service_tier",
+          "tier": "2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.02"
+          },
+          "unit": "per_image",
+          "source": "source:viggle/pricing-doc",
+          "note": "2K image generation (2 credits/image)"
+        }
+      }
+    }
+  },
+  "notes": "Viggle Image API generation billed per image at 1 credit ($0.01 USD) for 1K output and 2 credits ($0.02 USD) for 2K output."
+}
