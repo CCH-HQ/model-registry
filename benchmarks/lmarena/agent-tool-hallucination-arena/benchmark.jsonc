@@ -1,0 +1,32 @@
+{
+  "id": "benchmark:lmarena/agent-tool-hallucination-arena",
+  "name": "LMArena Agent Tool Hallucination Arena",
+  "maintainer": "org:lmarena/lmarena",
+  "version": "2026-12",
+  "task": "live interactive arena track measuring agent resistance to fabricated tool names and invalid tool calls",
+  "subsets": [
+    {
+      "key": "overall",
+      "name": "Overall Agent Tool Hallucination Resistance"
+    }
+  ],
+  "metric": "ips_score",
+  "unit": "score",
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "LMArena 智能体工具幻觉抗性榜是 LMArena Agent Arena 专门追踪智能体虚构工具名称、伪造参数模式或错误调用不存在接口行为的专项评测轨道。平台基于千万级真实匿名工具调用观测记录，通过逆倾向加权模型计算越高越好的去偏得分及置信区间，直观刻画模型在复杂长上下文多工具协作过程中严格遵循工具接口契约与避免工具幻觉的可靠程度。",
+    "en": "LMArena Agent Tool Hallucination Arena is a live telemetry track in LMArena Agent Arena measuring how reliably interactive agents adhere to declared tool schemas without fabricating nonexistent tools or invalid arguments. Estimated from millions of anonymous tool-call observations using inverse-propensity-weighted modeling, higher signed scores indicate stronger resistance to tool hallucination with confidence intervals. The track isolates protocol compliance during long, complex multi-tool agent trajectories."
+  },
+  "sources": [
+    "source:benchmarks/lmarena-agent-signals",
+    "source:benchmarks/lmarena-hf-agent-tool-hallucination"
+  ],
+  "homepage": "https://arena.ai/resources/agent-arena-signals",
+  "kind": "arena",
+  "tags": [
+    "arena",
+    "agent",
+    "tool-hallucination",
+    "reliability"
+  ]
+}

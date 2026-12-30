@@ -1,0 +1,33 @@
+{
+  "id": "benchmark:lmarena/agent-bash-reliability-arena",
+  "name": "LMArena Agent Bash Reliability Arena",
+  "maintainer": "org:lmarena/lmarena",
+  "version": "2026-12",
+  "task": "live interactive arena track measuring agent shell command reliability and error-free bash execution",
+  "subsets": [
+    {
+      "key": "overall",
+      "name": "Overall Agent Bash Reliability"
+    }
+  ],
+  "metric": "ips_score",
+  "unit": "score",
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "LMArena 智能体 Bash 可靠性榜是 LMArena Agent Arena 面向终端命令行执行稳定性的专项评测轨道，监测代理模型在真实开发环境中编写与运行 Shell 命令的准确度。系统汇总数十万条匿名终端命令观测日志与退出状态反馈，采用逆倾向加权方法计算越高越好的去偏可靠性得分与置信区间，有效区分擅长一次写出健壮命令行指令与频繁触发语法和路径报错的模型。",
+    "en": "LMArena Agent Bash Reliability Arena is a live evaluation track inside LMArena Agent Arena dedicated to shell execution stability in real developer workflows. Aggregating hundreds of thousands of anonymous command invocations and shell exit telemetry across interactive sessions, LMArena computes higher-is-better debiased inverse-propensity-weighted reliability scores with confidence bounds. The metric separates agents that execute clean, syntax-valid shell commands from models prone to brittle terminal errors."
+  },
+  "sources": [
+    "source:benchmarks/lmarena-agent-signals",
+    "source:benchmarks/lmarena-hf-agent-bash-reliability"
+  ],
+  "homepage": "https://arena.ai/resources/agent-arena-signals",
+  "kind": "arena",
+  "tags": [
+    "arena",
+    "agent",
+    "bash",
+    "shell",
+    "reliability"
+  ]
+}
