@@ -1,0 +1,44 @@
+{
+  "name": "LongCat Unified Inference API",
+  "seller": "org:meituan/meituan",
+  "operator": "org:meituan/meituan",
+  "billingEntity": "org:meituan/meituan",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-chat-completions",
+    "openai-responses",
+    "anthropic-messages"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.longcat.chat/openai/v1",
+      "protocol": "openai-chat-completions",
+      "accessRegion": "global",
+      "processingScope": "global"
+    },
+    {
+      "url": "https://api.longcat.chat/openai/v1/responses",
+      "protocol": "openai-responses",
+      "accessRegion": "global",
+      "processingScope": "global"
+    },
+    {
+      "url": "https://api.longcat.chat/anthropic/v1",
+      "protocol": "anthropic-messages",
+      "accessRegion": "global",
+      "processingScope": "global"
+    }
+  ],
+  "sources": [
+    "source:meituan/api-docs",
+    "source:meituan/api-model-params",
+    "source:meituan/api-models-list"
+  ],
+  "notes": "Supports Bearer Authorization and x-api-key headers; GET /openai/v1/models and /anthropic/v1/models list active LongCat-2.5 and LongCat-2.6-Flash-Preview models."
+}

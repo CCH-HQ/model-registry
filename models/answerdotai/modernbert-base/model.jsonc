@@ -1,0 +1,92 @@
+{
+  "name": "ModernBERT-base",
+  "publisher": "org:answerdotai/answerdotai",
+  "family": "family:answerdotai/modernbert",
+  "positioning": [
+    "embedding"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-12-19",
+    "dateStatus": "confirmed",
+    "source": "source:answerdotai/blog-modernbert",
+    "sourceKind": "official_blog",
+    "earlierSignals": [
+      {
+        "date": "2024-12-11",
+        "source": "source:answerdotai/hf-modernbert-base",
+        "sourceKind": "model_card",
+        "note": "Hugging Face repository created on 2024-12-11 before the 2024-12-19 launch post."
+      },
+      {
+        "date": "2024-12-18",
+        "source": "source:answerdotai/paper-modernbert",
+        "sourceKind": "benchmark_paper",
+        "note": "arXiv:2412.13663 submitted on 2024-12-18 ahead of the 2024-12-19 blog announcement."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "transformer_encoder",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/answerdotai/ModernBERT-base",
+    "modelCardUrl": "https://huggingface.co/answerdotai/ModernBERT-base",
+    "parameters": {
+      "total": {
+        "raw": "150M",
+        "exact": 149655216
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "limits": {
+    "contextWindow": 8192
+  },
+  "description": {
+    "zh-CN": "ModernBERT-base 是 Answer.AI 与 LightOn 联合发布的 1.50 亿参数开放权重双向编码器基础模型，采用 22 层 Transformer 架构，引入旋转位置编码、GeGLU 激活、交替局部与全局注意力以及去填充 Flash Attention 优化。该模型基于 2 万亿英文与代码语料令牌预训练，原生支持 8,192 令牌长上下文输入，以 Apache-2.0 协议公开发布，适用于检索微调、文本分类、命名实体识别、重排与代码理解等下游编码器任务。",
+    "en": "ModernBERT-base is a 150-million-parameter open-weight bidirectional encoder foundation model co-developed by Answer.AI and LightOn with a 22-layer architecture combining rotary position embeddings, GeGLU activations, alternating local and global attention, and unpadded Flash Attention. Pretrained on 2 trillion tokens of English text and source code with a native 8,192-token context length, it is distributed under the Apache-2.0 license for downstream fine-tuning across semantic retrieval, reranking, sequence classification, token labeling, and long-document representation tasks."
+  },
+  "sources": [
+    "source:answerdotai/hf-modernbert-base",
+    "source:answerdotai/blog-modernbert",
+    "source:answerdotai/paper-modernbert"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:114fda3a6287aa80af9161458d347aa718503bfd1c9a05bb4e1c6a82e8624722",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:114fda3a6287aa80af9161458d347aa718503bfd1c9a05bb4e1c6a82e8624722",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

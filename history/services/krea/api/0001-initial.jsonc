@@ -1,0 +1,87 @@
+{
+  "changeId": "krea-service-api-0001",
+  "subject": "service:krea/krea-api/api",
+  "subjectPath": "providers/krea/krea-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Krea Media Generation API service (Q-OpenVideoOctad R16).",
+  "sources": [
+    "source:krea/api-intro",
+    "source:krea/api-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Krea Media Generation API"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:krea/krea"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:krea/krea"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:krea/krea"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "krea-rest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.krea.ai",
+          "protocol": "krea-rest",
+          "accessRegion": "global",
+          "processingScope": "global"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:krea/api-intro",
+        "source:krea/api-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Bearer token auth; asynchronous job lifecycle POST /generate/... returning job_id polled via GET /jobs/{job_id} or webhooks; 0% markup with no monthly minimum or seat fee."
+    }
+  ]
+}

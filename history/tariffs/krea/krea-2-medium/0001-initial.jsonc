@@ -1,0 +1,148 @@
+{
+  "changeId": "krea-tariff-krea-2-medium-0001",
+  "subject": "service:krea/krea-api/api#prices/krea-2-medium",
+  "subjectPath": "providers/krea/krea-api/services/api/prices/krea-2-medium.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of krea-2-medium tariff on krea-api/api (Q-OpenVideoOctad R16).",
+  "sources": [
+    "source:krea/api-krea-2-medium"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "krea-2-medium"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:krea/krea-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:krea/krea-2-medium"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:krea/krea"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:krea/krea"
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/market",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_image"
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "pricingStatus": "public",
+          "unit": "per_image",
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "charges": {
+            "image": "0.03"
+          },
+          "rules": {
+            "style-references": {
+              "kind": "surcharge",
+              "name": "Image generation with style references",
+              "effect": "absolute_replace",
+              "affects": [
+                "image"
+              ],
+              "charges": {
+                "image": "0.035"
+              },
+              "when": {
+                "field": "mode",
+                "op": "eq",
+                "value": "style_references"
+              },
+              "source": "source:krea/api-krea-2-medium"
+            },
+            "moodboards": {
+              "kind": "surcharge",
+              "name": "Image generation with moodboards",
+              "effect": "absolute_replace",
+              "affects": [
+                "image"
+              ],
+              "charges": {
+                "image": "0.04"
+              },
+              "when": {
+                "field": "mode",
+                "op": "eq",
+                "value": "moodboards"
+              },
+              "source": "source:krea/api-krea-2-medium"
+            }
+          },
+          "source": "source:krea/api-krea-2-medium",
+          "notes": "Fixed USD per-image API tiers from Krea 2 Medium reference docs: text-to-image $0.03, style references $0.035, moodboards $0.04."
+        }
+      }
+    }
+  ]
+}

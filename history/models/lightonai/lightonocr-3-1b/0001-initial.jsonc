@@ -1,0 +1,157 @@
+{
+  "changeId": "lightonai-model-lightonocr-3-1b-0001",
+  "subject": "model:lightonai/lightonocr-3-1b",
+  "subjectPath": "models/lightonai/lightonocr-3-1b/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of LightOnOCR-3-1B model (Q-OpenVideoOctad R16).",
+  "sources": [
+    "source:lightonai/hf-lightonocr-3-1b",
+    "source:lightonai/blog-lightonocr-3"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LightOnOCR-3-1B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:lightonai/lightonai"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:lightonai/lightonocr"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "ocr",
+        "vision"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-08",
+        "dateStatus": "confirmed",
+        "source": "source:lightonai/blog-lightonocr-3",
+        "sourceKind": "official_blog",
+        "earlierSignals": [
+          {
+            "date": "2026-10-06",
+            "source": "source:lightonai/hf-lightonocr-3-1b",
+            "sourceKind": "model_card",
+            "note": "Hugging Face repository created on 2026-10-06 prior to the 2026-10-08 release blog."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "multimodal_vlm",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/lightonai/LightOnOCR-3-1B",
+        "modelCardUrl": "https://huggingface.co/lightonai/LightOnOCR-3-1B",
+        "parameters": {
+          "total": {
+            "raw": "1.01B",
+            "exact": 1010773376
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 16384
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "LightOnOCR-3-1B 是 LightOn 发布的 10.1 亿参数紧凑型端到端多语言文档 OCR 视觉语言开放权重模型，面向高吞吐 PDF 与扫描件解析场景设计。该模型采用 16,384 令牌上下文窗口，直接从输入页面图像生成保留阅读顺序、标题层级、表格结构与公式标记的 Markdown 输出，替代传统分段式 OCR 流水线。权重以 Apache-2.0 许可发布，便于在单卡消费级或数据中心 GPU 上批量执行文档解析任务。",
+        "en": "LightOnOCR-3-1B is a 1.01-billion-parameter compact end-to-end multilingual document OCR vision-language open-weight model from LightOn built for high-throughput PDF and scanned page conversion. Operating over a 16,384-token context window, it translates input page images directly into clean reading-order Markdown preserving section headings, complex multi-row tables, and mathematical notation without separate layout detection stages. Released on Hugging Face under the permissive Apache-2.0 license, it enables self-hosted batch document ingestion and digitization on single consumer or datacenter GPUs."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:lightonai/hf-lightonocr-3-1b",
+        "source:lightonai/blog-lightonocr-3"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:9cc0b4b94f79ed264612fcbedc72a116b331968c6155f552de7d8bedb812de64",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:9cc0b4b94f79ed264612fcbedc72a116b331968c6155f552de7d8bedb812de64",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "name": "answerai-colbert-small-v1",
+  "publisher": "org:answerdotai/answerdotai",
+  "family": "family:answerdotai/colbert",
+  "positioning": [
+    "embedding",
+    "rerank"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-08-13",
+    "dateStatus": "confirmed",
+    "source": "source:answerdotai/blog-colbert-small",
+    "sourceKind": "official_blog",
+    "earlierSignals": [
+      {
+        "date": "2024-08-12",
+        "source": "source:answerdotai/hf-colbert-small-v1",
+        "sourceKind": "model_card",
+        "note": "Hugging Face repository created on 2024-08-12 one day before the 2024-08-13 official post."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "transformer_encoder",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/answerdotai/answerai-colbert-small-v1",
+    "modelCardUrl": "https://huggingface.co/answerdotai/answerai-colbert-small-v1",
+    "parameters": {
+      "total": {
+        "raw": "33.4M",
+        "exact": 33409280
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "limits": {
+    "contextWindow": 512
+  },
+  "description": {
+    "zh-CN": "answerai-colbert-small-v1 是 Answer.AI 发布的 3,340 万参数轻量级开放权重 ColBERT 延迟交互检索模型，基于 6 层紧凑双向编码器骨干并在英文检索与重排数据集上采用蒸馏训练构建。该模型输出 96 维词元级多向量表示并支持 512 令牌输入窗口，在保持极小模型体积与低索引存储占用的同时完成细粒度词元匹配，以 Apache-2.0 许可发布，适用于 RAGatouille 等框架下的轻量检索与二级重排。",
+    "en": "answerai-colbert-small-v1 is a 33.4-million-parameter lightweight open-weight ColBERT late-interaction retrieval model released by Answer.AI, distilled onto a compact 6-layer bidirectional encoder backbone from larger English retrieval teachers. It produces 96-dimensional token-level multi-vector representations across a 512-token sequence length to preserve fine-grained lexical and semantic matching with minimal memory and index storage overhead. Distributed on Hugging Face under the Apache-2.0 license, it integrates directly with RAGatouille and PyLate pipelines for lightweight first-stage retrieval and document reranking."
+  },
+  "sources": [
+    "source:answerdotai/hf-colbert-small-v1",
+    "source:answerdotai/blog-colbert-small"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:0985b0858a46a9e317279cece6a8607fb789fad3e0be6def2d9d712140e813b8",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:0985b0858a46a9e317279cece6a8607fb789fad3e0be6def2d9d712140e813b8",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "offer": "krea-enhance",
+  "service": "service:krea/krea-api/api",
+  "target": "model:krea/krea-enhance",
+  "seller": "org:krea/krea",
+  "billingEntity": "org:krea/krea",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_image",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "unit": "per_image",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "charges": {
+        "image": "0.0081"
+      },
+      "rules": {
+        "res-2k": {
+          "kind": "surcharge",
+          "name": "2K output step",
+          "effect": "absolute_replace",
+          "affects": [
+            "image"
+          ],
+          "charges": {
+            "image": "0.0162"
+          },
+          "when": {
+            "field": "resolution",
+            "op": "eq",
+            "value": "2K"
+          },
+          "source": "source:krea/api-krea-enhance"
+        },
+        "res-3k": {
+          "kind": "surcharge",
+          "name": "3K output step",
+          "effect": "absolute_replace",
+          "affects": [
+            "image"
+          ],
+          "charges": {
+            "image": "0.027"
+          },
+          "when": {
+            "field": "resolution",
+            "op": "eq",
+            "value": "3K"
+          },
+          "source": "source:krea/api-krea-enhance"
+        },
+        "res-4k": {
+          "kind": "surcharge",
+          "name": "4K output step",
+          "effect": "absolute_replace",
+          "affects": [
+            "image"
+          ],
+          "charges": {
+            "image": "0.054"
+          },
+          "when": {
+            "field": "resolution",
+            "op": "eq",
+            "value": "4K"
+          },
+          "source": "source:krea/api-krea-enhance"
+        },
+        "res-6k": {
+          "kind": "surcharge",
+          "name": "6K output step",
+          "effect": "absolute_replace",
+          "affects": [
+            "image"
+          ],
+          "charges": {
+            "image": "0.0742"
+          },
+          "when": {
+            "field": "resolution",
+            "op": "eq",
+            "value": "6K"
+          },
+          "source": "source:krea/api-krea-enhance"
+        },
+        "res-8k": {
+          "kind": "surcharge",
+          "name": "8K output step",
+          "effect": "absolute_replace",
+          "affects": [
+            "image"
+          ],
+          "charges": {
+            "image": "0.135"
+          },
+          "when": {
+            "field": "resolution",
+            "op": "eq",
+            "value": "8K"
+          },
+          "source": "source:krea/api-krea-enhance"
+        }
+      },
+      "source": "source:krea/api-krea-enhance",
+      "notes": "Fixed USD per-output-resolution rates from https://www.krea.ai/docs/api-reference/image-enhance/krea-enhance.md (1K $0.0081 through 8K $0.135)."
+    }
+  }
+}

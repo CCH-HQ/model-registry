@@ -1,0 +1,71 @@
+{
+  "offer": "krea-3",
+  "service": "service:krea/krea-api/api",
+  "target": "model:krea/krea-3",
+  "seller": "org:krea/krea",
+  "billingEntity": "org:krea/krea",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_image",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "unit": "per_image",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "charges": {
+        "image": "0.03"
+      },
+      "rules": {
+        "res-2k": {
+          "kind": "surcharge",
+          "name": "2K output resolution base rate",
+          "effect": "absolute_replace",
+          "affects": [
+            "image"
+          ],
+          "charges": {
+            "image": "0.06"
+          },
+          "when": {
+            "field": "resolution",
+            "op": "eq",
+            "value": "2K"
+          },
+          "source": "source:krea/dev-krea-3-overview"
+        },
+        "res-4k": {
+          "kind": "surcharge",
+          "name": "4K output resolution base rate (2K + $0.04)",
+          "effect": "absolute_replace",
+          "affects": [
+            "image"
+          ],
+          "charges": {
+            "image": "0.10"
+          },
+          "when": {
+            "field": "resolution",
+            "op": "eq",
+            "value": "4K"
+          },
+          "source": "source:krea/dev-krea-3-overview"
+        }
+      },
+      "source": "source:krea/dev-krea-3-overview",
+      "notes": "Base per-image USD rates from https://www.krea.ai/docs/developers/krea-3/overview.md: 1K $0.03, 2K $0.06, 4K $0.10. Add-ons per generation: +$0.02 per 1K reference image, +$0.07 per 2K reference image, +$0.02 for high thinking mode, +$0.20 for ultra thinking mode (2K only; first 4 refs billed at $0.07 each, additional at $0.02)."
+    }
+  }
+}

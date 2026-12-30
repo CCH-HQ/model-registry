@@ -1,0 +1,153 @@
+{
+  "changeId": "meituan-model-longcat-flash-chat-0001",
+  "subject": "model:meituan/longcat-flash-chat",
+  "subjectPath": "models/meituan/longcat-flash-chat/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of LongCat-Flash-Chat model (Q-OpenVideoOctad R16).",
+  "sources": [
+    "source:meituan/hf-longcat-flash-chat",
+    "source:meituan/paper-flash-chat"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LongCat-Flash-Chat"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:meituan/meituan"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:meituan/longcat-flash"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "chat",
+        "agent",
+        "coding"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-08-29",
+        "dateStatus": "confirmed",
+        "source": "source:meituan/hf-longcat-flash-chat",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/meituan-longcat/LongCat-Flash-Chat",
+        "modelCardUrl": "https://huggingface.co/meituan-longcat/LongCat-Flash-Chat",
+        "parameters": {
+          "total": {
+            "raw": "562B",
+            "exact": 561918175232
+          },
+          "activePerToken": {
+            "raw": "18.6B-31.3B (~27B avg)",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "LongCat-Flash-Chat 是美团 LongCat 发布的 5,620 亿总参数非思考型稀疏混合专家开放权重对话语言模型，其架构与训练细节发表于技术报告 arXiv:2509.01322。该模型引入零计算专家动态路由机制，根据上下文复杂度为每个令牌激活 186 亿至 313 亿参数（平均约 270 亿），配备 131,072 令牌上下文窗口与跨层快捷连接设计。权重以 MIT 许可公开发布，面向高吞吐通用对话、代码生成与多轮智能体调用场景。",
+        "en": "LongCat-Flash-Chat is a 562-billion-total-parameter non-thinking sparse Mixture-of-Experts open-weight conversational language model from Meituan LongCat documented in technical report arXiv:2509.01322. Using zero-computation experts to dynamically activate between 18.6 billion and 31.3 billion parameters per token (averaging roughly 27 billion) together with shortcut-connected MoE layers over a 131,072-token context window, it is released publicly under the MIT license on Hugging Face for high-throughput conversational serving, software coding assistance, and multi-turn agentic tool execution."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:meituan/hf-longcat-flash-chat",
+        "source:meituan/paper-flash-chat"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 131072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0bc7668c86074da00a8b0bb3877b48dcd75f3a702115695cfda06d5ad4954e39",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:0bc7668c86074da00a8b0bb3877b48dcd75f3a702115695cfda06d5ad4954e39",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "name": "LongCat-Flash-Lite",
+  "publisher": "org:meituan/meituan",
+  "family": "family:meituan/longcat-flash",
+  "positioning": [
+    "chat",
+    "coding",
+    "agent"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-01-27",
+    "dateStatus": "confirmed",
+    "source": "source:meituan/hf-longcat-flash-lite",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/meituan-longcat/LongCat-Flash-Lite",
+    "modelCardUrl": "https://huggingface.co/meituan-longcat/LongCat-Flash-Lite",
+    "parameters": {
+      "total": {
+        "raw": "69.1B",
+        "exact": 69081132032
+      },
+      "activePerToken": {
+        "raw": "~3B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "LongCat-Flash-Lite 是美团 LongCat 发布的 691 亿总参数轻量级稀疏混合专家开放权重语言模型，每令牌仅激活约 30 亿参数，技术方案详见论文 arXiv:2601.21204。该模型探索了面向效率的 N-gram 嵌入参数扩展范式，在 691 亿总参数中将大量容量分配给低延迟查找式 N-gram 嵌入表，支持 327,680 令牌长上下文窗口。权重以 MIT 许可公开发布，适用于高并发代码补全、长文档处理与轻量智能体任务。",
+    "en": "LongCat-Flash-Lite is a 69.1-billion-total-parameter lightweight sparse Mixture-of-Experts open-weight language model from Meituan LongCat activating roughly 3 billion parameters per token, detailed in technical report arXiv:2601.21204. Featuring an N-gram embedding scaling architecture that shifts substantial parameter capacity into fast lookup embedding tables alongside sparse routed experts over a 327,680-token context window, it is released publicly on Hugging Face under the MIT license for low-latency coding assistance, long-document processing, and lightweight agentic execution."
+  },
+  "sources": [
+    "source:meituan/hf-longcat-flash-lite",
+    "source:meituan/paper-flash-lite"
+  ],
+  "limits": {
+    "contextWindow": 327680
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:0e76591cbbe6738411de180967b3f9b020be6cd531dd8740c16478df84bfd046",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:0e76591cbbe6738411de180967b3f9b020be6cd531dd8740c16478df84bfd046",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

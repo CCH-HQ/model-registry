@@ -1,0 +1,163 @@
+{
+  "changeId": "answerdotai-model-modernbert-large-0001",
+  "subject": "model:answerdotai/modernbert-large",
+  "subjectPath": "models/answerdotai/modernbert-large/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of ModernBERT-large model (Q-OpenVideoOctad R16).",
+  "sources": [
+    "source:answerdotai/hf-modernbert-large",
+    "source:answerdotai/blog-modernbert",
+    "source:answerdotai/paper-modernbert"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ModernBERT-large"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:answerdotai/answerdotai"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:answerdotai/modernbert"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "embedding"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-12-19",
+        "dateStatus": "confirmed",
+        "source": "source:answerdotai/blog-modernbert",
+        "sourceKind": "official_blog",
+        "earlierSignals": [
+          {
+            "date": "2024-12-11",
+            "source": "source:answerdotai/hf-modernbert-large",
+            "sourceKind": "model_card",
+            "note": "Hugging Face repository created on 2024-12-11 before the 2024-12-19 launch post."
+          },
+          {
+            "date": "2024-12-18",
+            "source": "source:answerdotai/paper-modernbert",
+            "sourceKind": "benchmark_paper",
+            "note": "arXiv:2412.13663 submitted on 2024-12-18 ahead of the 2024-12-19 blog announcement."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer_encoder",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/answerdotai/ModernBERT-large",
+        "modelCardUrl": "https://huggingface.co/answerdotai/ModernBERT-large",
+        "parameters": {
+          "total": {
+            "raw": "396M",
+            "exact": 395882416
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ModernBERT-large 是 Answer.AI 与 LightOn 联合发布的 3.96 亿参数开放权重双向编码器大尺寸版本，采用 28 层深层架构、旋转位置编码、交替局部与全局注意力以及 GeGLU 前馈网络。模型基于 2 万亿英文文本与代码令牌预训练，原生支持 8,192 令牌长上下文，以 Apache-2.0 许可发布开放权重，面向需要高表示容量的稠密与多向量检索微调、长文档分类、自然语言推理及代码检索等编码器场景。",
+        "en": "ModernBERT-large is a 396-million-parameter open-weight bidirectional encoder co-developed by Answer.AI and LightOn featuring 28 transformer layers, rotary position embeddings, alternating local and global attention, and GeGLU feed-forward blocks. Pretrained on 2 trillion tokens of English documents and source code with a native 8,192-token sequence length, it is released under the Apache-2.0 license on Hugging Face as a high-capacity encoder backbone for fine-tuning dense embeddings, late-interaction retrievers, cross-encoder rerankers, long-document classifiers, and code understanding models."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:answerdotai/hf-modernbert-large",
+        "source:answerdotai/blog-modernbert",
+        "source:answerdotai/paper-modernbert"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:f0d87f0c4008b84d815274e774555babc4af27ae9a4c25cbb8fcbe93f8e3f493",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:f0d87f0c4008b84d815274e774555babc4af27ae9a4c25cbb8fcbe93f8e3f493",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

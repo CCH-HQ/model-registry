@@ -1,0 +1,156 @@
+{
+  "changeId": "lightonai-model-colbert-zero-0001",
+  "subject": "model:lightonai/colbert-zero",
+  "subjectPath": "models/lightonai/colbert-zero/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of ColBERT-Zero model (Q-OpenVideoOctad R16).",
+  "sources": [
+    "source:lightonai/hf-colbert-zero",
+    "source:lightonai/paper-colbert-zero"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ColBERT-Zero"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:lightonai/lightonai"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:lightonai/colbert-embed"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "embedding",
+        "rerank"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-02-19",
+        "dateStatus": "confirmed",
+        "source": "source:lightonai/hf-colbert-zero",
+        "sourceKind": "model_card",
+        "earlierSignals": [
+          {
+            "date": "2026-02-18",
+            "source": "source:lightonai/paper-colbert-zero",
+            "sourceKind": "benchmark_paper",
+            "note": "arXiv:2602.16609 submitted on 2026-02-18 one day before the Hugging Face checkpoint upload."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer_encoder",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/lightonai/ColBERT-Zero",
+        "modelCardUrl": "https://huggingface.co/lightonai/ColBERT-Zero",
+        "parameters": {
+          "total": {
+            "raw": "149M",
+            "exact": 149144064
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ColBERT-Zero 是 LightOn 基于系统消融研究论文 arXiv:2602.16609 发布的 1.49 亿参数开放权重多向量检索模型，探索了无需依赖封闭教师模型或复杂多阶段启发式流程的端到端 ColBERT 训练配方。模型采用 ModernBERT 双向编码器主干与 8,192 令牌长上下文输入，原生支持 PyLate 索引与重排框架。权重以 Apache-2.0 许可公开发布，为开放科学社区提供可复现的多向量检索基线与通用搜索模型。",
+        "en": "ColBERT-Zero is a 149-million-parameter open-weight ColBERT multi-vector retrieval model from LightOn accompanying arXiv:2602.16609, which systematically investigates pre-training and supervised multi-vector retrieval training recipes from scratch without relying on opaque teacher pipelines. Built on a ModernBERT bidirectional encoder supporting an 8,192-token long-context window, it outputs token-level embeddings directly compatible with PyLate retrieval and reranking workflows. Distributed on Hugging Face under the Apache-2.0 license, it provides a reproducible open baseline for late-interaction semantic search."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:lightonai/hf-colbert-zero",
+        "source:lightonai/paper-colbert-zero"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:6f93323229dff69d312857d0141ee4bcbefaae2907158d3f28772ed528c1d612",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:6f93323229dff69d312857d0141ee4bcbefaae2907158d3f28772ed528c1d612",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

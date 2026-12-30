@@ -1,0 +1,54 @@
+{
+  "name": "Hedra GPU Sandbox — NVIDIA B300",
+  "owner": "provider:hedra/hedra-api",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Hedra GPU Sandbox — NVIDIA B300 是 Hedra Developer 平台提供的云端容器化 GPU 计算沙盒资源，规格为 24 vCPU, 400 GB VRAM, 100 GB disk (on-demand) / 22 vCPU, 400 GB VRAM, 100 GB disk (spot)，适用于模型推理、视频管线执行与自定义后训练作业。",
+    "en": "Hedra GPU Sandbox — NVIDIA B300 is a containerized cloud GPU compute sandbox on the Hedra Developer platform provisioned with 24 vCPU, 400 GB VRAM, 100 GB disk (on-demand) / 22 vCPU, 400 GB VRAM, 100 GB disk (spot) for custom inference, media pipelines, and post-training jobs."
+  },
+  "meter": "gpu_hour",
+  "applicableServices": [
+    "service:hedra/hedra-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "unit": "per_hour",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "charges": {
+        "compute": "8.25"
+      },
+      "source": "source:hedra/docs-sandbox-resources",
+      "notes": "Billed per GPU-second ($0.00229167/sec, equivalent to $8.25/hr on-demand) from prepaid USD wallet; hardware spec: 24 vCPU, 400 GB VRAM, 100 GB disk (on-demand) / 22 vCPU, 400 GB VRAM, 100 GB disk (spot). Spot tier available at $7.08/hr ($0.00196667/sec).",
+      "rules": {
+        "spot-tier": {
+          "kind": "service_tier",
+          "tier": "spot",
+          "effect": "absolute_replace",
+          "affects": [
+            "compute"
+          ],
+          "charges": {
+            "compute": "7.08"
+          },
+          "when": {
+            "field": "tier",
+            "op": "eq",
+            "value": "spot"
+          },
+          "source": "source:hedra/docs-sandbox-resources",
+          "note": "NVIDIA B300 Spot GPU Sandbox rate (22 vCPU, 400 GB VRAM, 100 GB disk)"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:hedra/docs-sandbox-resources",
+    "source:hedra/pricing-page",
+    "source:hedra/docs-billing"
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "changeId": "meituan-model-longcat-2-5-0001",
+  "subject": "model:meituan/longcat-2-5",
+  "subjectPath": "models/meituan/longcat-2-5/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of LongCat-2.5 model (Q-OpenVideoOctad R16).",
+  "sources": [
+    "source:meituan/api-changelog",
+    "source:meituan/hf-longcat-2-5",
+    "source:meituan/api-model-params",
+    "source:meituan/pricing-longcat-2-5"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LongCat-2.5"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:meituan/meituan"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:meituan/longcat-2"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "chat",
+        "coding",
+        "agent",
+        "reasoning",
+        "vision"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-02",
+        "dateStatus": "confirmed",
+        "source": "source:meituan/api-changelog",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/meituan-longcat/LongCat-2.5",
+        "modelCardUrl": "https://huggingface.co/meituan-longcat/LongCat-2.5",
+        "parameters": {
+          "total": {
+            "raw": "1.78T",
+            "exact": 1781178799616
+          },
+          "activePerToken": {
+            "raw": "~48B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": true,
+        "budgetRange": {
+          "max": 65536
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "streaming": true,
+        "toolCalling": true,
+        "promptCaching": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 1048576,
+        "maxOutputTokens": 262144
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "LongCat-2.5 是美团 LongCat 发布的万亿参数级原生多模态稀疏混合专家旗舰语言模型，开放权重检查点总参数量达 1.78 万亿（官方报告规模约 1.6 万亿、每令牌激活约 480 亿参数）并以 MIT 协议公开发布。该模型在官方 API 平台支持 1,048,576 令牌上下文窗口、262,144 令牌输出上限、可切换思考模式与视觉视频理解，兼具长程软件工程智能体执行、多工具协同与前端视觉构建能力，同时支持开放权重自托管部署。",
+        "en": "LongCat-2.5 is Meituan LongCat's flagship trillion-scale native multimodal sparse Mixture-of-Experts language model, shipping both on the official LongCat API platform and as MIT-licensed open weights with 1.78 trillion safetensors parameters (~1.6 trillion reported, ~48 billion activated per token). On the hosted platform it supports a 1,048,576-token context window, 262,144 max output tokens, toggleable 65,536-token thinking, prompt caching, tool calling, and image/video understanding for long-horizon coding agents and multimodal engineering tasks."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:meituan/api-changelog",
+        "source:meituan/hf-longcat-2-5",
+        "source:meituan/api-model-params",
+        "source:meituan/pricing-longcat-2-5"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Hosted API launched 2026-11-02 (1,048,576 context); open weights uploaded to Hugging Face on 2026-11-04 (524,288 default config max_position_embeddings)."
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/reasoning",
+            "/features",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:5ad6a9bb32d3078dd489a4d203666e2fd3fe9d9daa06aa98dea8155a2542ca01",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/reasoning",
+            "/features",
+            "/limits"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:5ad6a9bb32d3078dd489a4d203666e2fd3fe9d9daa06aa98dea8155a2542ca01",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}

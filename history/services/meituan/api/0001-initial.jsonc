@@ -1,0 +1,103 @@
+{
+  "changeId": "meituan-service-api-0001",
+  "subject": "service:meituan/longcat-api/api",
+  "subjectPath": "providers/meituan/longcat-api/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T11:10:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of LongCat Unified Inference API service (Q-OpenVideoOctad R16).",
+  "sources": [
+    "source:meituan/api-docs",
+    "source:meituan/api-model-params",
+    "source:meituan/api-models-list"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LongCat Unified Inference API"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:meituan/meituan"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:meituan/meituan"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:meituan/meituan"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-chat-completions",
+        "openai-responses",
+        "anthropic-messages"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.longcat.chat/openai/v1",
+          "protocol": "openai-chat-completions",
+          "accessRegion": "global",
+          "processingScope": "global"
+        },
+        {
+          "url": "https://api.longcat.chat/openai/v1/responses",
+          "protocol": "openai-responses",
+          "accessRegion": "global",
+          "processingScope": "global"
+        },
+        {
+          "url": "https://api.longcat.chat/anthropic/v1",
+          "protocol": "anthropic-messages",
+          "accessRegion": "global",
+          "processingScope": "global"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:meituan/api-docs",
+        "source:meituan/api-model-params",
+        "source:meituan/api-models-list"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Supports Bearer Authorization and x-api-key headers; GET /openai/v1/models and /anthropic/v1/models list active LongCat-2.5 and LongCat-2.6-Flash-Preview models."
+    }
+  ]
+}

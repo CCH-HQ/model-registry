@@ -1,0 +1,88 @@
+{
+  "name": "LongCat-Next",
+  "publisher": "org:meituan/meituan",
+  "family": "family:meituan/longcat-next",
+  "positioning": [
+    "vision",
+    "audio",
+    "image_gen",
+    "chat"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-03-25",
+    "dateStatus": "confirmed",
+    "source": "source:meituan/hf-longcat-next",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/meituan-longcat/LongCat-Next",
+    "modelCardUrl": "https://huggingface.co/meituan-longcat/LongCat-Next",
+    "parameters": {
+      "total": {
+        "raw": "74.3B",
+        "exact": 74316093568
+      },
+      "activePerToken": {
+        "raw": "~3B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "audio"
+    ],
+    "output": [
+      "text",
+      "image",
+      "audio"
+    ]
+  },
+  "description": {
+    "zh-CN": "LongCat-Next 是美团 LongCat 发布的 743 亿总参数（每令牌激活约 30 亿参数）原生离散多模态自回归基础模型，技术路线详见论文 arXiv:2603.27538。模型在统一的自回归语言建模目标下利用语义完备的离散词元表示，同时覆盖文本、图像与音频的理解与生成任务，支持 131,072 令牌上下文窗口，将视觉理解、视觉创作与语音对话整合至单一模型骨干。权重以 MIT 协议在 Hugging Face 公开发布。",
+    "en": "LongCat-Next is a 74.3-billion-total-parameter (~3B active) native discrete multimodal autoregressive foundation model from Meituan LongCat documented in technical report arXiv:2603.27538. Processing text, vision, and audio inputs and outputs under a unified autoregressive modeling objective using semantically complete discrete tokenizers across a 131,072-token context window, it consolidates multimodal comprehension, image synthesis, and spoken interaction inside one sparse Mixture-of-Experts backbone distributed as open weights on Hugging Face under the permissive MIT license."
+  },
+  "sources": [
+    "source:meituan/hf-longcat-next",
+    "source:meituan/paper-next"
+  ],
+  "limits": {
+    "contextWindow": 131072
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:8450ac2e294fb38d68ea7a093788a62dd7fa0b0b34cffc477fa69dd8a568b996",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:8450ac2e294fb38d68ea7a093788a62dd7fa0b0b34cffc477fa69dd8a568b996",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}
