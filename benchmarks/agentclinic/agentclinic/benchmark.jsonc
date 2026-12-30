@@ -1,0 +1,40 @@
+{
+  "id": "benchmark:agentclinic/agentclinic",
+  "name": "AgentClinic",
+  "maintainer": "org:agentclinic/agentclinic",
+  "version": "1.0",
+  "task": "Interactive multi-turn clinical agent diagnostic simulation over MedQA and MIMIC-IV patient cases",
+  "subsets": [
+    {
+      "key": "medqa",
+      "name": "AgentClinic-MedQA"
+    },
+    {
+      "key": "mimic-iv",
+      "name": "AgentClinic-MIMIC-IV"
+    }
+  ],
+  "metric": "diagnostic_accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "AgentClinic 是面向医疗代理系统的交互式临床问诊仿真基准，将静态医学病例转化为多角色、多轮对话诊疗环境。评测中，医生代理需主动向患者代理询问病史、向检验代理申请针对性体格与化验检查并在有限轮次内得出最终诊断，涵盖基于 MedQA 与真实重症数据库 MIMIC-IV 构建的两大评测子集，以最终诊断准确率衡量交互临床决策能力。",
+    "en": "AgentClinic is an interactive multi-turn diagnostic benchmark that evaluates language models as clinical agents in simulated patient encounters. Doctor agents must gather histories from patient simulators, order targeted examinations from measurement agents, and produce final diagnoses within turn budgets across MedQA and MIMIC-IV case subsets, scored by diagnostic accuracy."
+  },
+  "sources": [
+    "source:benchmarks/agentclinic-paper",
+    "source:benchmarks/agentclinic-repo"
+  ],
+  "homepage": "https://github.com/SamuelSchmidgall/AgentClinic",
+  "kind": "static_dataset",
+  "tags": [
+    "medical",
+    "agentic",
+    "clinical",
+    "multi-turn"
+  ]
+}

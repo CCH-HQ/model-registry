@@ -1,0 +1,42 @@
+{
+  "id": "benchmark:allenai/winogrande",
+  "name": "WinoGrande",
+  "maintainer": "org:allenai/allenai",
+  "version": "1.1",
+  "task": "Adversarially filtered commonsense pronoun coreference resolution at scale",
+  "subsets": [
+    {
+      "key": "xl-dev",
+      "name": "XL Validation Split",
+      "sampleCount": 1267
+    },
+    {
+      "key": "test",
+      "name": "Test Split",
+      "sampleCount": 1767
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "WinoGrande 是艾伦人工智能研究所构建的大规模对抗过滤常识共指消解基准，受经典 Winograd 模式挑战启发并扩展至四万四千道双选填空题。数据集通过 AFLite 算法剔除浅层词面统计捷径，迫使语言模型依赖物理、社会与因果常识判断代词指代对象，业界广泛采用其验证集准确率作为基础语言模型常识推理能力的标准指标。",
+    "en": "WinoGrande is a large-scale commonsense pronoun resolution benchmark created by the Allen Institute for AI, expanding the classic Winograd Schema Challenge to forty-four thousand binary fill-in-the-blank items. Adversarially filtered with AFLite to reduce superficial statistical artifacts, it evaluates grounded causal and social commonsense reasoning via binary accuracy."
+  },
+  "sources": [
+    "source:benchmarks/winogrande-paper",
+    "source:benchmarks/winogrande-repo"
+  ],
+  "homepage": "https://github.com/allenai/winogrande",
+  "kind": "static_dataset",
+  "tags": [
+    "commonsense",
+    "reasoning",
+    "nlp",
+    "coreference"
+  ]
+}

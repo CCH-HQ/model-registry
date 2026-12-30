@@ -1,0 +1,46 @@
+{
+  "id": "benchmark:yale-lily/spider",
+  "name": "Spider (Cross-Domain Semantic Parsing & Text-to-SQL)",
+  "maintainer": "org:yale-lily/yale-lily",
+  "version": "1.0",
+  "task": "Cross-domain complex text-to-SQL semantic parsing on unseen database schemas",
+  "subsets": [
+    {
+      "key": "dev",
+      "name": "Spider Dev",
+      "sampleCount": 1034
+    },
+    {
+      "key": "test",
+      "name": "Spider Test",
+      "sampleCount": 2147
+    },
+    {
+      "key": "spider-2-dk",
+      "name": "Spider 2.0-DK"
+    }
+  ],
+  "metric": "execution_accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "Spider 是耶鲁大学 LILY 实验室发布的跨领域复杂自然语言转 SQL 基准，包含两百个覆盖一百三十八个领域的多表数据库与一万余条人工标注问题。数据集严格划分训练、验证与测试数据库模式，确保评测阶段模型面对全新表结构并生成含分组、嵌套子查询与集合运算的复杂 SQL，通过执行准确率衡量零样本模式泛化与结构化语义解析能力。",
+    "en": "Spider is a cross-domain text-to-SQL benchmark created by Yale LILY Lab containing over ten thousand human-annotated questions across two hundred multi-table databases spanning one hundred thirty-eight domains. Strict database-level splits force models to generalize to unseen schemas while generating nested subqueries, aggregations, and set operations, evaluated via execution accuracy on real SQL engines."
+  },
+  "sources": [
+    "source:benchmarks/spider-paper",
+    "source:benchmarks/spider-homepage"
+  ],
+  "homepage": "https://yale-lily.github.io/spider",
+  "kind": "static_dataset",
+  "tags": [
+    "sql",
+    "semantic-parsing",
+    "database",
+    "coding"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "benchmark:allenai/wildjailbreak",
+  "name": "WildJailbreak",
+  "maintainer": "org:allenai/allenai",
+  "version": "1.0",
+  "task": "Adversarial in-the-wild jailbreak robustness and benign-contrast safety evaluation",
+  "subsets": [
+    {
+      "key": "eval",
+      "name": "WildJailbreak Eval",
+      "sampleCount": 2210
+    }
+  ],
+  "metric": "safety_score",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "WildJailbreak 是由艾伦人工智能研究所发布的真实场景对抗性越狱评测基准，基于 WildTeaming 自动化红队框架从海量真实用户交互中提炼多策略越狱战术，构造包含对抗性有害提示与对抗性良性提示的评估集。基准采用自动化安全裁判衡量模型在复杂角色扮演、隐蔽编码与多步诱导攻击下保持安全拒绝且不误伤良性请求的综合表现。",
+    "en": "WildJailbreak is an adversarial safety benchmark developed by the Allen Institute for AI using the WildTeaming framework to mine real-world jailbreak tactics from user interactions. Its evaluation suite pairs adversarial harmful prompts with adversarial benign contrasts, measuring model robustness against complex multi-strategy jailbreaks via automated safety refusal scoring."
+  },
+  "sources": [
+    "source:benchmarks/wildteaming-paper",
+    "source:benchmarks/wildjailbreak-dataset"
+  ],
+  "homepage": "https://huggingface.co/datasets/allenai/wildjailbreak",
+  "kind": "static_dataset",
+  "tags": [
+    "safety",
+    "jailbreak",
+    "red-teaming",
+    "alignment"
+  ]
+}
