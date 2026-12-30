@@ -1,0 +1,120 @@
+{
+  "changeId": "chg-2026-12-30-fal-fal-fal-ai-vidu-q3-text-to-video-0001",
+  "subject": "service:fal/fal-ai/serverless#prices/fal-ai-vidu-q3-text-to-video",
+  "subjectPath": "providers/fal/fal-ai/services/serverless/prices/fal-ai-vidu-q3-text-to-video.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:00:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial tariff record for fal-fal-ai-vidu-q3-text-to-video verified from official fal primary pricing source on 2026-12-30.",
+  "sources": [
+    "source:fal/ep-fal-ai-vidu-q3-text-to-video",
+    "source:fal/pricing",
+    "source:fal/tos"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:fal/fal"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "fal-ai/vidu/q3/text-to-video"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "fal-fal-ai-vidu-q3-text-to-video"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:fal/ep-fal-ai-vidu-q3-text-to-video",
+          "sources": [
+            "source:fal/ep-fal-ai-vidu-q3-text-to-video",
+            "source:fal/pricing",
+            "source:fal/tos"
+          ],
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_second",
+          "pricingStatus": "public",
+          "charges": {
+            "video_output": "0.07"
+          },
+          "rateTables": {
+            "by_resolution": {
+              "360p_540p": "0.07",
+              "720p_1080p": "0.154"
+            }
+          },
+          "rules": {
+            "hd-720p-1080p": {
+              "kind": "service_tier",
+              "tier": "hd_720p_1080p",
+              "effect": "multiplier",
+              "multiplier": "2.2",
+              "affects": [
+                "video_output"
+              ],
+              "note": "720p and 1080p resolution billed at 2.2x base rate ($0.154/s).",
+              "source": "source:fal/ep-fal-ai-vidu-q3-text-to-video"
+            }
+          },
+          "notes": "Verbatim fal.ai pricing: $0.07/s for 360p and 540p, 2.2x ($0.154/s) for 720p and 1080p."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:fal/fal"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:fal/fal-ai/serverless"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:vidu/viduq3"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_second"
+    }
+  ]
+}

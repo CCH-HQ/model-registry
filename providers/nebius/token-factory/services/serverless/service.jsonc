@@ -1,0 +1,47 @@
+{
+  "name": "Nebius Token Factory Serverless API",
+  "provider": "provider:nebius/token-factory",
+  "seller": "org:nebius/nebius",
+  "operator": "org:nebius/nebius",
+  "billingEntity": "org:nebius/nebius",
+  "channel": {
+    "origin": "external",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "openai-compatible"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.tokenfactory.nebius.com/v1/",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Global OpenAI-compatible base URL (Bearer NEBIUS_API_KEY); regional endpoints also available at https://api.tokenfactory.<region>.nebius.com/v1/."
+    },
+    {
+      "url": "https://api.tokenfactory.nebius.com/v1/responses",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "OpenAI Responses-compatible endpoint supported on flagged serverless models."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:nebius/models-api",
+    "source:nebius/models-catalog",
+    "source:nebius/docs-quickstart",
+    "source:nebius/docs-serverless",
+    "source:nebius/docs-cached-tokens",
+    "source:nebius/docs-billing"
+  ],
+  "notes": "Pay-as-you-go serverless inference billed in USD (tax-exclusive; VAT/sales tax may apply per billing documentation). Automatic implicit prefix prompt caching discounts cached input tokens on supported models. Dedicated isolated endpoints are billed separately per replica-minute."
+}

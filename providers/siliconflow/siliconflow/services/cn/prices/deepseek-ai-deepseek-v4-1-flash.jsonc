@@ -1,0 +1,68 @@
+{
+  "offer": "siliconflow-cn-deepseek-ai-deepseek-v4-1-flash",
+  "service": "service:siliconflow/siliconflow/cn",
+  "target": "model:deepseek/deepseek-v4.1-flash",
+  "seller": "org:siliconflow/siliconflow",
+  "billingEntity": "org:siliconflow/siliconflow",
+  "callIds": [
+    "deepseek-ai/DeepSeek-V4.1-Flash"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_inclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:siliconflow/cn-pricing",
+      "sources": [
+        "source:siliconflow/cn-pricing",
+        "source:siliconflow/cn-tos"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "peak": {
+        "input": "2",
+        "output": "8",
+        "cache_read": "0.04"
+      },
+      "offPeak": {
+        "input": "1",
+        "output": "4",
+        "cache_read": "0.02"
+      },
+      "rules": {
+        "peak_offpeak": {
+          "kind": "schedule",
+          "timezone": "Asia/Shanghai",
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "windows": [
+            {
+              "start": "02:00",
+              "end": "08:00",
+              "rate": "offPeak",
+              "label": "Daily off-peak window (02:00-08:00 Asia/Shanghai, 50% discount)"
+            }
+          ],
+          "defaultRate": "peak",
+          "timeBasis": "request_start",
+          "source": "source:siliconflow/cn-pricing",
+          "note": "SiliconFlow China live pricing table: peak hours 00:00-02:00 & 08:00-24:00 CST (CNY 2.00 in / 0.04 cached / 8.00 out per 1M); daily off-peak 02:00-08:00 CST at 50% off (CNY 1.00 in / 0.02 cached / 4.00 out per 1M)."
+        }
+      },
+      "notes": "SiliconFlow China live real-time pricing in native CNY (tax-inclusive) with daily 02:00-08:00 Asia/Shanghai 50% off-peak discount per siliconflow.cn/pricing."
+    }
+  }
+}

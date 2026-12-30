@@ -1,0 +1,83 @@
+{
+  "offer": "fal-kling-v4-5-preview-text-to-video",
+  "service": "service:fal/fal-ai/serverless",
+  "target": "model:kling/kling-4-5-preview",
+  "seller": "org:fal/fal",
+  "billingEntity": "org:fal/fal",
+  "callIds": [
+    "kling/v4.5-preview/text-to-video"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fal/ep-kling-v4-5-preview-text-to-video",
+      "sources": [
+        "source:fal/ep-kling-v4-5-preview-text-to-video",
+        "source:fal/pricing",
+        "source:fal/tos"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.246"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "480p_draft": "0.066",
+          "1080p": "0.246"
+        }
+      },
+      "rules": {
+        "draft-480p": {
+          "kind": "service_tier",
+          "tier": "480p_draft",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.066"
+          },
+          "note": "480p Draft Mode: $0.066/s.",
+          "source": "source:fal/ep-kling-v4-5-preview-text-to-video"
+        },
+        "standard-1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.246"
+          },
+          "note": "1080p standard: $0.246/s.",
+          "source": "source:fal/ep-kling-v4-5-preview-text-to-video"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "draft-480p",
+            "standard-1080p"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "note": "Single output resolution per generation.",
+          "source": "source:fal/ep-kling-v4-5-preview-text-to-video"
+        }
+      ],
+      "notes": "Verbatim fal.ai pricing: $0.066/s at 480p (Draft Mode) and $0.246/s at 1080p."
+    }
+  }
+}

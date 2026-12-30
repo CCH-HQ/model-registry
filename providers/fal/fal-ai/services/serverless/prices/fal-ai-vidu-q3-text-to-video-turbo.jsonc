@@ -1,0 +1,54 @@
+{
+  "offer": "fal-fal-ai-vidu-q3-text-to-video-turbo",
+  "service": "service:fal/fal-ai/serverless",
+  "target": "model:vidu/viduq3-turbo",
+  "seller": "org:fal/fal",
+  "billingEntity": "org:fal/fal",
+  "callIds": [
+    "fal-ai/vidu/q3/text-to-video/turbo"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fal/ep-fal-ai-vidu-q3-text-to-video-turbo",
+      "sources": [
+        "source:fal/ep-fal-ai-vidu-q3-text-to-video-turbo",
+        "source:fal/pricing",
+        "source:fal/tos"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.035"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "360p_540p": "0.035",
+          "720p_1080p": "0.077"
+        }
+      },
+      "rules": {
+        "hd-720p-1080p": {
+          "kind": "service_tier",
+          "tier": "hd_720p_1080p",
+          "effect": "multiplier",
+          "multiplier": "2.2",
+          "affects": [
+            "video_output"
+          ],
+          "note": "720p and 1080p resolution billed at 2.2x base rate ($0.077/s).",
+          "source": "source:fal/ep-fal-ai-vidu-q3-text-to-video-turbo"
+        }
+      },
+      "notes": "Verbatim fal.ai pricing: $0.035/s for 360p and 540p, 2.2x ($0.077/s) for 720p and 1080p."
+    }
+  }
+}

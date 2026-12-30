@@ -1,0 +1,47 @@
+{
+  "name": "fal.ai Managed Model APIs",
+  "provider": "provider:fal/fal-ai",
+  "seller": "org:fal/fal",
+  "operator": "org:fal/fal",
+  "billingEntity": "org:fal/fal",
+  "channel": {
+    "origin": "external",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "fal-rest"
+  ],
+  "endpoints": [
+    {
+      "url": "https://fal.run",
+      "protocol": "fal-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Synchronous REST inference endpoint (POST https://fal.run/{endpoint_id}); Authorization: Key $FAL_KEY."
+    },
+    {
+      "url": "https://queue.fal.run",
+      "protocol": "fal-rest",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Asynchronous queue REST endpoint (POST https://queue.fal.run/{endpoint_id}) with status polling and webhook delivery; queue wait time is not billed."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "global"
+  ],
+  "sources": [
+    "source:fal/pricing",
+    "source:fal/models-api",
+    "source:fal/docs-quickstart",
+    "source:fal/docs-inference-api",
+    "source:fal/docs-pricing-api",
+    "source:fal/tos"
+  ],
+  "notes": "Prepaid USD credit billing, tax-exclusive per fal Terms of Service ('Prices shown on the Sites exclude all taxes'). Queue wait time, cold starts, and HTTP 5xx server failures are not billed. Platform hosts both self-hosted open-weight models and partner-integrated proprietary media endpoints."
+}

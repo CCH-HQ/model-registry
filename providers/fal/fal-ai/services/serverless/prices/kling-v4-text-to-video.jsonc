@@ -1,0 +1,102 @@
+{
+  "offer": "fal-kling-v4-text-to-video",
+  "service": "service:fal/fal-ai/serverless",
+  "target": "model:kling/kling-4-0",
+  "seller": "org:fal/fal",
+  "billingEntity": "org:fal/fal",
+  "callIds": [
+    "kling/v4/text-to-video"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fal/ep-kling-v4-text-to-video",
+      "sources": [
+        "source:fal/ep-kling-v4-text-to-video",
+        "source:fal/pricing",
+        "source:fal/tos"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.157"
+      },
+      "rateTables": {
+        "by_resolution_and_hdr": {
+          "720p_sdr": "0.157",
+          "1080p_sdr": "0.235",
+          "1080p_hdr": "0.282",
+          "4k_sdr": "0.549",
+          "4k_hdr": "0.627",
+          "hdr_addon_1080p": "0.047",
+          "hdr_addon_4k": "0.078"
+        }
+      },
+      "rules": {
+        "res-720p": {
+          "kind": "service_tier",
+          "tier": "720p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.157"
+          },
+          "note": "720p SDR: $0.157/s.",
+          "source": "source:fal/ep-kling-v4-text-to-video"
+        },
+        "res-1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.235"
+          },
+          "note": "1080p SDR: $0.235/s (+$0.047/s HDR).",
+          "source": "source:fal/ep-kling-v4-text-to-video"
+        },
+        "res-4k": {
+          "kind": "service_tier",
+          "tier": "4k",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.549"
+          },
+          "note": "4K SDR: $0.549/s (+$0.078/s HDR).",
+          "source": "source:fal/ep-kling-v4-text-to-video"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-720p",
+            "res-1080p",
+            "res-4k"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "note": "Single output resolution per generation.",
+          "source": "source:fal/ep-kling-v4-text-to-video"
+        }
+      ],
+      "notes": "Verbatim fal.ai pricing: $0.157/s at 720p, $0.235/s at 1080p (+$0.047/s HDR = $0.282/s), $0.549/s at 4K (+$0.078/s HDR = $0.627/s)."
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "offer": "fal-kling-v4-text-to-image",
+  "service": "service:fal/fal-ai/serverless",
+  "target": "model:kling/kling-image-4-0",
+  "seller": "org:fal/fal",
+  "billingEntity": "org:fal/fal",
+  "callIds": [
+    "kling/v4/text-to-image"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_image",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fal/ep-kling-v4-text-to-image",
+      "sources": [
+        "source:fal/ep-kling-v4-text-to-image",
+        "source:fal/pricing",
+        "source:fal/tos"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_image",
+      "pricingStatus": "public",
+      "charges": {
+        "image_output": "0.063"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "2k": "0.063",
+          "4k": "0.094",
+          "8k": "0.157"
+        }
+      },
+      "rules": {
+        "res-2k": {
+          "kind": "service_tier",
+          "tier": "2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.063"
+          },
+          "note": "2K resolution: $0.063 per image.",
+          "source": "source:fal/ep-kling-v4-text-to-image"
+        },
+        "res-4k": {
+          "kind": "service_tier",
+          "tier": "4k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.094"
+          },
+          "note": "4K resolution: $0.094 per image.",
+          "source": "source:fal/ep-kling-v4-text-to-image"
+        },
+        "res-8k": {
+          "kind": "service_tier",
+          "tier": "8k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.157"
+          },
+          "note": "8K resolution: $0.157 per image.",
+          "source": "source:fal/ep-kling-v4-text-to-image"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-2k",
+            "res-4k",
+            "res-8k"
+          ],
+          "charges": [
+            "image_output"
+          ],
+          "note": "Each image generation request selects one output resolution (2K, 4K, or 8K).",
+          "source": "source:fal/ep-kling-v4-text-to-image"
+        }
+      ],
+      "notes": "Verbatim fal.ai pricing: $0.063/image at 2K, $0.094/image at 4K, and $0.157/image at 8K. Failed requests are not charged."
+    }
+  }
+}

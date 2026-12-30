@@ -1,0 +1,124 @@
+{
+  "offer": "fal-blackforestlabs-flux-3-1-text-to-video",
+  "service": "service:fal/fal-ai/serverless",
+  "target": "model:bfl/flux-3-1-video",
+  "seller": "org:fal/fal",
+  "billingEntity": "org:fal/fal",
+  "callIds": [
+    "blackforestlabs/flux-3.1/text-to-video"
+  ],
+  "observedOn": "2026-12-30",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fal/ep-blackforestlabs-flux-3-1-text-to-video",
+      "sources": [
+        "source:fal/ep-blackforestlabs-flux-3-1-text-to-video",
+        "source:fal/pricing",
+        "source:fal/tos"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.12"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "720p": "0.12",
+          "1080p": "0.22",
+          "1440p": "0.28",
+          "4k": "0.41"
+        }
+      },
+      "rules": {
+        "res-720p": {
+          "kind": "service_tier",
+          "tier": "720p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.12"
+          },
+          "note": "720p list: $0.12/s.",
+          "source": "source:fal/ep-blackforestlabs-flux-3-1-text-to-video"
+        },
+        "res-1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.22"
+          },
+          "note": "1080p list: $0.22/s.",
+          "source": "source:fal/ep-blackforestlabs-flux-3-1-text-to-video"
+        },
+        "res-1440p": {
+          "kind": "service_tier",
+          "tier": "1440p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.28"
+          },
+          "note": "1440p list: $0.28/s.",
+          "source": "source:fal/ep-blackforestlabs-flux-3-1-text-to-video"
+        },
+        "res-4k": {
+          "kind": "service_tier",
+          "tier": "4k",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.41"
+          },
+          "note": "4K list: $0.41/s.",
+          "source": "source:fal/ep-blackforestlabs-flux-3-1-text-to-video"
+        },
+        "promo-25-off": {
+          "kind": "promotion",
+          "name": "FLUX 3.1 25% Launch Promotional Discount",
+          "effect": "multiplier",
+          "multiplier": "0.75",
+          "affects": [
+            "video_output"
+          ],
+          "note": "Limited-time offer: 25% off from 2026-12-23T08:00:00Z until 2027-01-06T08:00:00Z (following 50% off through 2026-12-23T08:00:00Z).",
+          "source": "source:fal/ep-blackforestlabs-flux-3-1-text-to-video"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-720p",
+            "res-1080p",
+            "res-1440p",
+            "res-4k"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "note": "Single output resolution per generation; promotional discount multiplies selected resolution rate.",
+          "source": "source:fal/ep-blackforestlabs-flux-3-1-text-to-video"
+        }
+      ],
+      "notes": "Verbatim fal.ai list pricing: $0.12/s (720p), $0.22/s (1080p), $0.28/s (1440p), $0.41/s (4K), with limited-time 25% promotional discount active through 2027-01-06T08:00:00Z."
+    }
+  }
+}
