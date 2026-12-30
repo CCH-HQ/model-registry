@@ -1,0 +1,45 @@
+{
+  "id": "benchmark:vchitect/vbench-i2v",
+  "name": "VBench-I2V (Image-to-Video Generation)",
+  "maintainer": "org:vchitect/vchitect",
+  "version": "vbench-plus-plus",
+  "task": "image_to_video_generation",
+  "subsets": [
+    {
+      "key": "total",
+      "name": "VBench-I2V Total Score"
+    },
+    {
+      "key": "i2v-score",
+      "name": "VBench-I2V Consistency Score"
+    },
+    {
+      "key": "quality",
+      "name": "VBench-I2V Visual Quality Score"
+    }
+  ],
+  "metric": "vbench_i2v_score",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "VBench-I2V 是 VBench++ 视频生成综合评测体系中专为图生视频任务设计的细粒度自动化基准，独立于文生视频主榜 VBench。该基准结合自适应长宽比图像条件输入与动态运动强度评估维度，从主体外观一致性、背景保持能力、相机运镜控制、时间连贯性、运动平滑度与画面美学质量等多个可解释子指标对生成视频进行量化评分，并以百分制综合总分衡量图生视频模型在忠实还原参考图与呈现自然物理动态之间的平衡能力。",
+    "en": "VBench-I2V is the dedicated image-to-video evaluation suite within the VBench++ video generation benchmark framework, maintained separately from text-to-video VBench. Using adaptive aspect-ratio image prompts and fine-grained automated evaluators, it quantifies subject preservation, background consistency, camera motion control, temporal coherence, motion smoothness, and visual aesthetics. Aggregated into a 0 to 100 percentage total score alongside consistency and quality sub-scores, VBench-I2V measures how faithfully models animate reference images with realistic dynamics."
+  },
+  "sources": [
+    "source:benchmarks/vbench-plusplus-paper",
+    "source:benchmarks/vbench-space",
+    "source:benchmarks/vbench-space-config"
+  ],
+  "homepage": "https://huggingface.co/spaces/Vchitect/VBench_Leaderboard",
+  "kind": "dynamic_leaderboard",
+  "tags": [
+    "video",
+    "image-to-video",
+    "generation",
+    "multimodal"
+  ]
+}

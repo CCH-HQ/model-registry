@@ -1,0 +1,36 @@
+{
+  "id": "benchmark:vectara/hallucination-leaderboard",
+  "name": "Vectara Hallucination Leaderboard",
+  "maintainer": "org:vectara/vectara",
+  "version": "hhem-2.1",
+  "task": "hallucination_evaluation",
+  "subsets": [
+    {
+      "key": "overall",
+      "name": "Overall Document Summarization Hallucination Rate"
+    }
+  ],
+  "metric": "hallucination_rate",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "lower_is_better",
+  "description": {
+    "zh-CN": "Vectara Hallucination Leaderboard 是由 Vectara 团队持续维护的大语言模型文档摘要幻觉率评测基准，通过向参评模型提供标准新闻与多领域源文档并要求其生成忠实摘要，随后使用专门训练的幻觉检测评估模型 HHEM 逐句判定摘要内容是否存在违背或超出原文事实的表述。该基准以摘要幻觉率百分比作为核心指标，数值越低代表模型在封闭文档摘要任务中的事实一致性越高、编造信息倾向越低，适用于对比各类商用与开源模型的事实忠实度。",
+    "en": "The Vectara Hallucination Leaderboard is a continuously maintained benchmark developed by Vectara to measure factual hallucination rates of large language models in document summarization. Evaluated models summarize standardized source documents, and each generated summary is scored by Vectara's Hughes Hallucination Evaluation Model (HHEM) to detect unsupported or contradictory claims. Reported as a hallucination rate percentage where lower values indicate stronger factual grounding, the benchmark tracks truthfulness and adherence to source context across commercial and open-weight models."
+  },
+  "sources": [
+    "source:benchmarks/vectara-hallucination-repo",
+    "source:benchmarks/vectara-hallucination-readme"
+  ],
+  "homepage": "https://github.com/vectara/hallucination-leaderboard",
+  "kind": "dynamic_leaderboard",
+  "tags": [
+    "hallucination",
+    "factuality",
+    "summarization",
+    "faithfulness"
+  ]
+}
