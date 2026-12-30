@@ -1,0 +1,146 @@
+{
+  "changeId": "chg:models/semantic-router-labs/mmbert32k-intent-classifier/0001-initial",
+  "subject": "model:semantic-router-labs/mmbert32k-intent-classifier",
+  "subjectPath": "models/semantic-router-labs/mmbert32k-intent-classifier/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-01-31"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:semantic-router-labs/mmbert32k-intent-classifier in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:semantic-router-labs/hf-mmbert32k-intent-classifier",
+    "source:semantic-router-labs/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/vllm-sr/mmbert32k-intent-classifier-merged"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "vLLM-SR mmBERT 32K Intent Classifier 是基于 ModernBERT 长上下文编码器训练的 Apache-2.0 多语言意图分类模型，支持完整 32K 窗口。与传统仅支持 512 词元、面对长提示词不得不截断丢弃关键信息的旧式编码路由器不同，它能够端到端完整阅读长达数万词的多轮对话历史与附带长文档，精准识别业务领域与任务类别，直接驱动模型分流、策略匹配与相关工具预加载。",
+        "en": "vLLM-SR mmBERT 32K Intent Classifier is an Apache-2.0 multilingual ModernBERT encoder trained to classify user intent across full 32K-token prompts in one forward pass. Eliminating the 512-token truncation bottleneck of legacy BERT routers, it reads extended conversation histories and attached reference documents end-to-end without dropping late-turn context. Gateway and platform engineering teams use it to dispatch incoming requests to specialized domain models or preload relevant tool schemas before downstream generation starts."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:ce85d13d3c279a6385f5b473e3b610d4e215d584e5ab20439d86c1ec98062550",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:ce85d13d3c279a6385f5b473e3b610d4e215d584e5ab20439d86c1ec98062550",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/vllm-sr/mmbert32k-intent-classifier-merged"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:semantic-router-labs/mmbert-32k"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "vLLM-SR mmBERT 32K Intent Classifier"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:semantic-router-labs/semantic-router-labs"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-31",
+        "dateStatus": "confirmed",
+        "source": "source:semantic-router-labs/hf-mmbert32k-intent-classifier",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:semantic-router-labs/hf-mmbert32k-intent-classifier",
+        "source:semantic-router-labs/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification",
+        "routing"
+      ]
+    }
+  ]
+}

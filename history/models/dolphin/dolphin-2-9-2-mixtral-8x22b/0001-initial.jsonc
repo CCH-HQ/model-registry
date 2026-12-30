@@ -1,0 +1,155 @@
+{
+  "changeId": "chg:models/dolphin/dolphin-2-9-2-mixtral-8x22b/0001-initial",
+  "subject": "model:dolphin/dolphin-2-9-2-mixtral-8x22b",
+  "subjectPath": "models/dolphin/dolphin-2-9-2-mixtral-8x22b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-05-28"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:dolphin/dolphin-2-9-2-mixtral-8x22b in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:dolphin/hf-dolphin-2-9-2-mixtral-8x22b",
+    "source:dolphin/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/dphn/dolphin-2.9.2-mixtral-8x22b",
+        "parameters": {
+          "total": {
+            "raw": "141B",
+            "exact": 140620658688
+          },
+          "activePerToken": {
+            "raw": "39B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Dolphin 2.9.2 Mixtral 8x22B 是 dphn 基于 Mistral 稀疏混合专家基座 Mixtral 8x22B 微调的 141B 模型（单词元激活约 39B），采用 Apache-2.0 许可并支持 64K 长上下文窗口。作为早期 Dolphin 2.6 Mixtral 8x7B 的高阶扩展，它融合多语言、编程与函数调用微调语料，以稀疏激活架构在长文档综合推理、技术方案撰写与多轮专业问答中兼顾大容量与高吞吐，适合重视商业开源自由度与多卡本地部署灵活性的企业团队。",
+        "en": "Dolphin 2.9.2 Mixtral 8x22B is an Apache-2.0 licensed 141B-total (~39B-active) sparse Mixture-of-Experts fine-tune built by dphn atop Mixtral 8x22B with a 64K context window. Scaling substantially beyond Dolphin 2.6 Mixtral 8x7B, it blends multilingual, software-engineering, and tool-use instruction datasets while retaining Dolphin's prompt-steerable alignment style. Teams operating multi-GPU private servers adopt it for long-context analysis, technical drafting, and high-throughput self-hosted assistants where Apache-2.0 commercial freedom and sparse serving efficiency matter."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:e3311940af9705f45dee4d29574dd084bbd3016e71a763dd0bf95e8f9b2595e1",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:e3311940af9705f45dee4d29574dd084bbd3016e71a763dd0bf95e8f9b2595e1",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/dphn/dolphin-2.9.2-mixtral-8x22b"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:dolphin/dolphin-2"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 65536
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Dolphin 2.9.2 Mixtral 8x22B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:dolphin/dolphin"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-05-28",
+        "dateStatus": "confirmed",
+        "source": "source:dolphin/hf-dolphin-2-9-2-mixtral-8x22b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:dolphin/hf-dolphin-2-9-2-mixtral-8x22b",
+        "source:dolphin/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "coding"
+      ]
+    }
+  ]
+}

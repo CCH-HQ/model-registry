@@ -1,0 +1,144 @@
+{
+  "changeId": "chg:models/fastino/gliguard-llm-guardrails-300m/0001-initial",
+  "subject": "model:fastino/gliguard-llm-guardrails-300m",
+  "subjectPath": "models/fastino/gliguard-llm-guardrails-300m/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-05-09"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:fastino/gliguard-llm-guardrails-300m in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:fastino/hf-gliguard-llm-guardrails-300m",
+    "source:fastino/models-docs",
+    "source:fastino/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/fastino/gliguard-LLMGuardrails-300M",
+        "parameters": {
+          "total": {
+            "raw": "300M"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GLiGuard LLM Guardrails 300M 是 Fastino 以 Apache-2.0 许可开源并纳入 Pioneer 可微调编码器目录的 300M 参数大语言模型安全护栏分类器。它专为生产级对话与智能体系统设计，用于实时拦截提示词注入、越狱诱导、有害输出与违规策略绕过；借助紧凑的编码器前向推理架构，它有效规避了调用第二套大语言模型充当裁判带来的显著延迟膨胀，兼顾本地私有化推理与 Pioneer 托管微调工作流。",
+        "en": "GLiGuard LLM Guardrails 300M is Fastino's Apache-2.0 300M-parameter safety classifier, distributed as open weights on Hugging Face and listed as a trainable encoder on Fastino Pioneer. Purpose-built to flag prompt injection, jailbreak attempts, unsafe content, and policy violations before or after LLM generation, its compact encoder architecture avoids the heavy latency tax of secondary generative LLM judges. Security and platform teams embed it inline at local API gateways or fine-tune custom guardrail checkpoints via Pioneer."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:7d79dd8eb85d0532a8670427c84012d7a601f5f15903d79eca56a7d59cb96d44",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:7d79dd8eb85d0532a8670427c84012d7a601f5f15903d79eca56a7d59cb96d44",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/fastino/gliguard-LLMGuardrails-300M"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:fastino/gliguard"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "GLiGuard LLM Guardrails 300M"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:fastino/fastino"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-05-09",
+        "dateStatus": "confirmed",
+        "source": "source:fastino/hf-gliguard-llm-guardrails-300m",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:fastino/hf-gliguard-llm-guardrails-300m",
+        "source:fastino/models-docs",
+        "source:fastino/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "safety-classification",
+        "guardrails"
+      ]
+    }
+  ]
+}

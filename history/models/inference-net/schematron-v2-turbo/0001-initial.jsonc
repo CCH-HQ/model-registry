@@ -1,0 +1,152 @@
+{
+  "changeId": "chg:models/inference-net/schematron-v2-turbo/0001-initial",
+  "subject": "model:inference-net/schematron-v2-turbo",
+  "subjectPath": "models/inference-net/schematron-v2-turbo/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-04-16"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:inference-net/schematron-v2-turbo in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:inference-net/schematron-v2-turbo",
+    "source:inference-net/schematron-hub",
+    "source:inference-net/models-json"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false,
+        "parameters": {
+          "total": {
+            "raw": "3B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Schematron V2 Turbo 是 Inference.net 推出的第二代高吞吐 3B 稠密结构化抽取模型，正式接替已退役的初代 Schematron 3B。模型具备 128K 长网页上下文与 8K 输出上限，开发者无需编写繁复提示词，仅传入目标 JSON Schema 即可直接把杂乱原始 HTML 网页转化为严格校验通过的结构化 JSON；相比主打复杂嵌套精度的 V2 Small，它更适合高吞吐网页抓取、电商目录入库与高速数据清洗。",
+        "en": "Schematron V2 Turbo is Inference.net's second-generation high-throughput 3B dense extraction model superseding the retired Schematron 3B, pairing a 128K context window with up to 8K output tokens. Driven solely by a target JSON Schema without hand-crafted prompt templates, it converts messy raw HTML pages directly into validated JSON objects. Compared with accuracy-focused sibling Schematron V2 Small, its larger output budget and speed orientation make it ideal for high-volume web scraping, product-catalog ingestion, and continuous structured-data ETL."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:10096093d5277d3b8faa09db238634155cb3023a51362036db9f9d60ebfd3b3f",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:10096093d5277d3b8faa09db238634155cb3023a51362036db9f9d60ebfd3b3f",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://inference.net/models/schematron-v2-turbo/"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:inference-net/schematron"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 128000,
+        "maxOutputTokens": 8192
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Schematron V2 Turbo"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:inference-net/inference-net"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-04-16",
+        "dateStatus": "confirmed",
+        "source": "source:inference-net/schematron-v2-turbo",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:inference-net/schematron-v2-turbo",
+        "source:inference-net/schematron-hub",
+        "source:inference-net/models-json"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "structured-extraction",
+        "html-parsing"
+      ]
+    }
+  ]
+}

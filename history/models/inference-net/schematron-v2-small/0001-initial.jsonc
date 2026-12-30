@@ -1,0 +1,152 @@
+{
+  "changeId": "chg:models/inference-net/schematron-v2-small/0001-initial",
+  "subject": "model:inference-net/schematron-v2-small",
+  "subjectPath": "models/inference-net/schematron-v2-small/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-04-16"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:inference-net/schematron-v2-small in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:inference-net/schematron-v2-small",
+    "source:inference-net/schematron-hub",
+    "source:inference-net/models-json"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false,
+        "parameters": {
+          "total": {
+            "raw": "3B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Schematron V2 Small 是 Inference.net 第二代结构化抽取系列中主打高准确度的 3B 稠密模型，接替已退役初代 8B 版本，具备 128K 长网页上下文与 4K 输出上限。相较偏重极速吞吐与 8K 输出的兄弟版本 Turbo，它更擅长依据目标数据模式解析深层嵌套字段、不规则复杂表格及多区块长篇网页，适合对字段完整性要求严格的金融、房产与企业目录抽取流水线。",
+        "en": "Schematron V2 Small is the accuracy-focused 3B dense extraction model in Inference.net's Schematron V2 lineup, succeeding the retired Schematron 8B with a 128K context window and 4K maximum output. Driven directly by a target JSON Schema without prompt-engineering boilerplate, it trades the longer 8K output ceiling of its sibling Schematron V2 Turbo for stricter conformance on deeply nested schemas and irregular long-form HTML layouts. Data teams deploy it for financial filings, real-estate listings, and enterprise directory extraction."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:59c197454d6e935dac7e5642cbd324075c5f13e871a17fd3bd537b4a93db57ad",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:59c197454d6e935dac7e5642cbd324075c5f13e871a17fd3bd537b4a93db57ad",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://inference.net/models/schematron-v2-small/"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:inference-net/schematron"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 128000,
+        "maxOutputTokens": 4096
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Schematron V2 Small"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:inference-net/inference-net"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-04-16",
+        "dateStatus": "confirmed",
+        "source": "source:inference-net/schematron-v2-small",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:inference-net/schematron-v2-small",
+        "source:inference-net/schematron-hub",
+        "source:inference-net/models-json"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "structured-extraction",
+        "html-parsing"
+      ]
+    }
+  ]
+}

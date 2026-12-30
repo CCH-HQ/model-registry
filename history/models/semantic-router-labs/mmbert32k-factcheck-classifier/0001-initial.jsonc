@@ -1,0 +1,147 @@
+{
+  "changeId": "chg:models/semantic-router-labs/mmbert32k-factcheck-classifier/0001-initial",
+  "subject": "model:semantic-router-labs/mmbert32k-factcheck-classifier",
+  "subjectPath": "models/semantic-router-labs/mmbert32k-factcheck-classifier/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-01-31"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:semantic-router-labs/mmbert32k-factcheck-classifier in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:semantic-router-labs/hf-mmbert32k-factcheck-classifier",
+    "source:semantic-router-labs/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/vllm-sr/mmbert32k-factcheck-classifier-merged"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "vLLM-SR mmBERT 32K Fact-Check Classifier 是 Semantic Router Labs 下载量居首的 Apache-2.0 开源多语言事实核查分类器，基于现代长上下文编码器架构打造。它能够一次性审阅长达 32K 词元的检索证据上下文与模型生成回答，以纯编码器低延迟快速识别潜在幻觉、引文错配与事实冲突，作为检索增强生成管道与推理网关的高效事后核验守门员，显著降低人工复核开销。",
+        "en": "vLLM-SR mmBERT 32K Fact-Check Classifier is Semantic Router Labs' most widely downloaded Apache-2.0 ModernBERT encoder, supporting a full 32K multilingual context window for hallucination and factual-consistency verification. Evaluating lengthy retrieved evidence passages alongside generated answers in a single encoder pass, it avoids the slow decode cycle of generative LLM judges. RAG engineers and vLLM platform operators deploy it inline as a fast, deterministic factuality verification gate right ahead of user-facing responses."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:7a77c4560eb13fb7c558c1eab549d2f92a5b0591760ed160afd1868d1a255853",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:7a77c4560eb13fb7c558c1eab549d2f92a5b0591760ed160afd1868d1a255853",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/vllm-sr/mmbert32k-factcheck-classifier-merged"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:semantic-router-labs/mmbert-32k"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "vLLM-SR mmBERT 32K Fact-Check Classifier"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:semantic-router-labs/semantic-router-labs"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-31",
+        "dateStatus": "confirmed",
+        "source": "source:semantic-router-labs/hf-mmbert32k-factcheck-classifier",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:semantic-router-labs/hf-mmbert32k-factcheck-classifier",
+        "source:semantic-router-labs/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "fact-checking",
+        "classification",
+        "guardrails"
+      ]
+    }
+  ]
+}

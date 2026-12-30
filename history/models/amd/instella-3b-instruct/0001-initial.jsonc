@@ -1,0 +1,152 @@
+{
+  "changeId": "chg:models/amd/instella-3b-instruct/0001-initial",
+  "subject": "model:amd/instella-3b-instruct",
+  "subjectPath": "models/amd/instella-3b-instruct/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-03-05"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:amd/instella-3b-instruct in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:amd/hf-instella-3b-instruct",
+    "source:amd/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "AMD-Instella-Research",
+        "weightsUrl": "https://huggingface.co/amd/Instella-3B-Instruct",
+        "parameters": {
+          "total": {
+            "raw": "3.1B",
+            "exact": 3112675840
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Instella-3B-Instruct 是 AMD 完全在 Instinct MI300X GPU 上从零训练并开放的 3.1B 参数通用指令语言模型，承接早期 AMD-OLMo 1B 探索迈向更高容量的全开源体系。模型经过多阶段预训练、监督微调与偏好优化，支持 4K 上下文窗口，主打透明可复现的训练配方与轻量级单卡部署体积，相比专攻长文档的 Long-Instruct 或数学专用分支，它更适合作为端侧通用助手与基础指令改写基线。",
+        "en": "Instella-3B-Instruct is AMD's fully open 3.1B-parameter instruction-tuned language model trained end-to-end on Instinct MI300X GPUs, scaling AMD's open-training lineage beyond the earlier 1B AMD-OLMo series. Following multi-stage pretraining, supervised fine-tuning, and preference alignment within a 4K context window, it delivers a compact, reproducible checkpoint for local chat assistants, summarization, and lightweight coding help. Compared with its Long-Instruct and Math siblings, it serves as the balanced everyday instruction baseline for transparent post-training research and edge deployment."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:942dca3f34f3caeeb32660607aecfa5f0a22c98a61ea642351e63bbf553ee031",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:942dca3f34f3caeeb32660607aecfa5f0a22c98a61ea642351e63bbf553ee031",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/amd/Instella-3B-Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:amd/instella"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 4096
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Instella-3B-Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:amd/amd"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-03-05",
+        "dateStatus": "confirmed",
+        "source": "source:amd/hf-instella-3b-instruct",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:amd/hf-instella-3b-instruct",
+        "source:amd/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "coding"
+      ]
+    }
+  ]
+}

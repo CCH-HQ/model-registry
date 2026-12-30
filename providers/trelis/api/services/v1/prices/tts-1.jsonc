@@ -1,0 +1,56 @@
+{
+  "offer": "trelis-tts-1",
+  "service": "service:trelis/api/v1",
+  "target": "model:trelis/tts-1",
+  "seller": "org:trelis/trelis",
+  "billingEntity": "org:trelis/trelis",
+  "callIds": [
+    "tts-1"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_hour",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:trelis/api-pricing",
+      "sources": [
+        "source:trelis/api-pricing",
+        "source:trelis/api-models"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_hour",
+      "charges": {
+        "output_audio": {
+          "unit": "per_hour",
+          "price": "0.25"
+        }
+      },
+      "rules": {
+        "batch-mode": {
+          "kind": "service_tier",
+          "tier": "batch-mode",
+          "effect": "absolute_replace",
+          "affects": [
+            "output_audio"
+          ],
+          "charges": {
+            "output_audio": "0.12"
+          },
+          "unit": "per_hour",
+          "when": {
+            "field": "service_tier",
+            "op": "eq",
+            "value": "batch"
+          },
+          "source": "source:trelis/api-pricing"
+        }
+      }
+    }
+  }
+}

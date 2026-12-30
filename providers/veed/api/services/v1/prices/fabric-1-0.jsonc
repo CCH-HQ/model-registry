@@ -1,0 +1,57 @@
+{
+  "offer": "veed-fabric-1-0",
+  "service": "service:veed/api/v1",
+  "target": "model:veed/fabric-1-0",
+  "seller": "org:veed/veed",
+  "billingEntity": "org:veed/veed",
+  "callIds": [
+    "fabric-1.0"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:veed/api-pricing",
+      "sources": [
+        "source:veed/api-pricing",
+        "source:veed/fabric-1-doc"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_second",
+      "charges": {
+        "output_video": {
+          "unit": "per_second",
+          "price": "0.15"
+        }
+      },
+      "rules": {
+        "res-480p": {
+          "kind": "service_tier",
+          "tier": "res-480p",
+          "effect": "absolute_replace",
+          "affects": [
+            "output_video"
+          ],
+          "charges": {
+            "output_video": "0.08"
+          },
+          "unit": "per_second",
+          "when": {
+            "field": "resolution",
+            "op": "eq",
+            "value": "480p"
+          },
+          "source": "source:veed/api-pricing"
+        }
+      }
+    }
+  },
+  "notes": "Billed per second of generated video: 480p $0.08/s, 720p (default) $0.15/s."
+}

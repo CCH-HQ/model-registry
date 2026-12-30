@@ -1,0 +1,77 @@
+{
+  "name": "AMD-Llama-135m",
+  "family": "family:amd/amd-llama",
+  "publisher": "org:amd/amd",
+  "tasks": [
+    "text-generation"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-07-19",
+    "dateStatus": "confirmed",
+    "source": "source:amd/hf-amd-llama-135m",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/amd/AMD-Llama-135m",
+    "parameters": {
+      "total": {
+        "raw": "134M",
+        "exact": 134105856
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 2048
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "AMD-Llama-135m 是 AMD 以 Apache-2.0 许可发布的 134M 参数超轻量从零预训练语言模型，上下文长度为 2K Token。它并非定位为独立主力对话模型，而是专门设计为大参数 Llama 家族的投机采样草稿模型与代码补全加速器，凭借极小参数体量在极低延迟下提出候选词元，经目标大模型并行无损校验后显著提升解码吞吐，同时便于团队研究轻量词表对齐与小规模预训练动态。",
+    "en": "AMD-Llama-135m is an Apache-2.0 licensed 134M-parameter language model trained from scratch by AMD with a 2K context window. Rather than serving as a standalone chat assistant, it is purpose-built as a speculative-decoding draft model for larger Llama-family targets, proposing candidate tokens at minimal compute cost so inference engines can accelerate long-form text and code generation without altering target-model output distributions. Its open checkpoint also provides a fast, reproducible testbed for studying speculative acceptance rates and compact pretraining dynamics on Instinct accelerators."
+  },
+  "docsUrl": "https://huggingface.co/amd/AMD-Llama-135m",
+  "sources": [
+    "source:amd/hf-amd-llama-135m",
+    "source:amd/hf-org"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:85634c55009f0e45a6c6199b2537544c37e1ea85e0b1ce34f9bf55f1c63dccfe",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:85634c55009f0e45a6c6199b2537544c37e1ea85e0b1ce34f9bf55f1c63dccfe",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

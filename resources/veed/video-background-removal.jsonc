@@ -1,0 +1,45 @@
+{
+  "name": "VEED Video Background Removal",
+  "owner": "provider:veed/api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "VEED API 的视频背景抠像管线，支持 Standard、Fast 与 Green Screen 模式及边缘精细化开关，按输出视频每 30 帧块向上取整计费。",
+    "en": "VEED API's video matting and background-removal pipeline supporting Standard, Fast, and Green Screen variants with optional foreground edge refinement, metered in rounded-up blocks of 30 output frames."
+  },
+  "meter": "output_30_frames",
+  "applicableServices": [
+    "service:veed/api/v1"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:veed/api-pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "standard_refined": {
+          "unit": "per_30_frames",
+          "price": "0.0225"
+        },
+        "standard_unrefined": {
+          "unit": "per_30_frames",
+          "price": "0.015"
+        },
+        "fast_refined": {
+          "unit": "per_30_frames",
+          "price": "0.012"
+        },
+        "fast_unrefined": {
+          "unit": "per_30_frames",
+          "price": "0.008"
+        },
+        "green_screen": {
+          "unit": "per_30_frames",
+          "price": "0.025"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:veed/api-pricing",
+    "source:veed/api-models"
+  ]
+}

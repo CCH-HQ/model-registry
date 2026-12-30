@@ -1,0 +1,32 @@
+{
+  "name": "Relace Core Code API",
+  "provider": "provider:relace/api",
+  "seller": "org:relace/relace",
+  "operator": "org:relace/relace",
+  "billingEntity": "org:relace/relace",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "relace-apply",
+    "openai-chat-completions"
+  ],
+  "endpoints": [
+    {
+      "url": "https://instantapply.endpoint.relace.run/v1/code/apply",
+      "protocol": "relace-apply"
+    },
+    {
+      "url": "https://search.endpoint.relace.run/v1/search/chat/completions",
+      "protocol": "openai-chat-completions"
+    }
+  ],
+  "sources": [
+    "source:relace/apply-api",
+    "source:relace/search-api"
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "changeId": "chg:models/octen-team/octen-embedding-4b/0001-initial",
+  "subject": "model:octen-team/octen-embedding-4b",
+  "subjectPath": "models/octen-team/octen-embedding-4b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-12-30"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:octen-team/octen-embedding-4b in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:octen-team/hf-octen-embedding-4b",
+    "source:octen-team/embedding-docs",
+    "source:octen-team/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/Octen/Octen-Embedding-4B",
+        "parameters": {
+          "total": {
+            "raw": "4.02B",
+            "exact": 4021774336
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Octen Embedding 4B 是 Octen 开源文本嵌入家族中下载量居首的均衡主力版本，采用 Apache-2.0 许可，拥有 4.02B 参数、40K 长上下文窗口与 2560 维稠密向量输出。它在 8B 旗舰模型的召回深度与 0.6B 轻量版的极速索引吞吐之间取得了理想平衡，既可部署于单卡私有推理节点支撑海量多语言文档库构建，也可直接通过 Octen 托管接口服务生产级企业知识检索与问答系统。",
+        "en": "Octen Embedding 4B is the most widely adopted mid-size tier in Octen's Apache-2.0 text embedding series, packing 4.02B parameters, a 40K context window, and 2560-dimensional dense vector outputs. Striking a practical middle ground between the recall depth of the 8B flagship and the lightweight throughput of the 0.6B tier, it handles long multilingual documents without aggressive chunk splitting. Engineering teams deploy it both on single-GPU self-hosted indexing clusters and via the managed Octen API for production RAG."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a3f2e3ab6f977a59264e62cfac7f8f73e4593ea00e287cd4fd656c4389d56401",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a3f2e3ab6f977a59264e62cfac7f8f73e4593ea00e287cd4fd656c4389d56401",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.octen.ai/capabilities/embedding"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:octen-team/octen-embedding"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 40960,
+        "embeddingDimensions": [
+          2560
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Octen Embedding 4B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:octen-team/octen-team"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-12-30",
+        "dateStatus": "confirmed",
+        "source": "source:octen-team/hf-octen-embedding-4b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:octen-team/hf-octen-embedding-4b",
+        "source:octen-team/embedding-docs",
+        "source:octen-team/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-embedding",
+        "retrieval"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "VEED Video Reframe",
+  "owner": "provider:veed/api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "VEED API 提供的智能视频画幅重构管线，自动追踪主体以适配竖屏或横屏比例，按输入视频整分钟向上取整计费（最低一分钟）。",
+    "en": "VEED API's intelligent aspect-ratio reframing pipeline that tracks active subjects across crops, metered per rounded-up minute of input video with a one-minute minimum."
+  },
+  "meter": "input_video_minute",
+  "applicableServices": [
+    "service:veed/api/v1"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:veed/api-pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "reframe": {
+          "unit": "per_minute",
+          "price": "0.50"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:veed/api-pricing",
+    "source:veed/api-models"
+  ]
+}

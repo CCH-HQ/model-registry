@@ -1,0 +1,72 @@
+{
+  "name": "vLLM-SR mmBERT 32K Jailbreak Detector",
+  "family": "family:semantic-router-labs/mmbert-32k",
+  "publisher": "org:semantic-router-labs/semantic-router-labs",
+  "tasks": [
+    "safety-classification",
+    "guardrails"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-01-31",
+    "dateStatus": "confirmed",
+    "source": "source:semantic-router-labs/hf-mmbert32k-jailbreak-detector",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/vllm-sr/mmbert32k-jailbreak-detector-merged"
+  },
+  "limits": {
+    "contextWindow": 32768
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "json"
+    ]
+  },
+  "description": {
+    "zh-CN": "vLLM-SR mmBERT 32K Jailbreak Detector 是 Semantic Router Labs 开源的 Apache-2.0 长上下文多语言越狱与提示注入检测编码器，支持完整 32K 窗口单次扫描。它专门针对藏匿于超长上下文尾部、多轮渐进式诱导或夹杂于检索外部文档中的间接提示注入攻击进行防御，以编码器级别极低延迟拦截高危输入，避免依赖二次大语言模型审核，稳健守护 vLLM 推理服务入口安全。",
+    "en": "vLLM-SR mmBERT 32K Jailbreak Detector is an Apache-2.0 multilingual ModernBERT safety encoder engineered to detect jailbreaks and indirect prompt injections across full 32K-token inputs. Catching adversarial payloads buried deep inside lengthy RAG documents or escalating multi-turn transcripts without incurring slow generative-judge latency, it protects production inference endpoints inline. Security and platform infrastructure teams pair it directly with vLLM gateways as a fast, self-hosted front-door defense across diverse multilingual prompt traffic."
+  },
+  "docsUrl": "https://huggingface.co/vllm-sr/mmbert32k-jailbreak-detector-merged",
+  "sources": [
+    "source:semantic-router-labs/hf-mmbert32k-jailbreak-detector",
+    "source:semantic-router-labs/hf-org"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:3fddb9a9401adade1b31f729d2a5428c6fa86ec8447fa4b2d61bc5eed3f71031",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:3fddb9a9401adade1b31f729d2a5428c6fa86ec8447fa4b2d61bc5eed3f71031",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

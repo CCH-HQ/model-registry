@@ -1,0 +1,71 @@
+{
+  "name": "Morph Compactor",
+  "family": "family:morph/compact",
+  "publisher": "org:morph/morph",
+  "tasks": [
+    "text-generation",
+    "context-compression"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026",
+    "dateStatus": "pending",
+    "source": "source:morph/compact",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 1000000
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "Morph Compactor 是 Morph 为长周期编程与搜索智能体打造的专用上下文删减引擎模型，运行于高吞吐定制推理栈之上。不同于传统改写式摘要容易丢失文件路径、报错堆栈与早期约束，它通过识别并删除冗余填充内容来大幅缩减上下文体积，确保保留下来的每一句原文与输入逐字节一致。开发者可在每次上游大模型调用前内联执行压缩，稳健支撑跨越数小时的多轮长会话工程流。",
+    "en": "Morph Compactor is Morph's specialized context-compression engine designed to keep long-running coding and research agents clear of context-rot cliffs on a high-throughput custom inference stack. Instead of paraphrasing conversation history—which can distort file paths, stack traces, and earlier design decisions—it deletes filler so every surviving sentence remains byte-identical to the original input. Engineering teams can invoke it inline ahead of downstream LLM calls or to trim verbose web-search dumps before reasoning across multi-hour agent sessions."
+  },
+  "docsUrl": "https://www.morphllm.com/products/compact",
+  "sources": [
+    "source:morph/compact",
+    "source:morph/pricing",
+    "source:morph/models-json"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:eb98fa961a4b2c10b24e458b1dcfd2299bdc094d904aaa048257ef0bc95cdddf",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:eb98fa961a4b2c10b24e458b1dcfd2299bdc094d904aaa048257ef0bc95cdddf",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

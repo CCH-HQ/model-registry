@@ -1,0 +1,36 @@
+{
+  "name": "Parallel Search API",
+  "owner": "provider:parallel-web-systems/api",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Parallel 为 AI 智能体设计的语义网页搜索 API，区分 turbo/fast 与 basic/advanced 模式按每千次请求（含前 10 条结果）计费，超出结果按每千条附加计费。",
+    "en": "Parallel's agent-oriented web search API metered per 1,000 requests (up to 10 results) across turbo/fast and basic/advanced modes, plus per-1k additional results."
+  },
+  "meter": "1k_requests",
+  "applicableServices": [
+    "service:parallel-web-systems/api/v1"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:parallel-web-systems/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "search_turbo_fast": {
+          "unit": "per_1k_requests",
+          "price": "1"
+        },
+        "search_basic_advanced": {
+          "unit": "per_1k_requests",
+          "price": "5"
+        },
+        "additional_results": {
+          "unit": "per_1k_results",
+          "price": "1"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:parallel-web-systems/pricing"
+  ]
+}

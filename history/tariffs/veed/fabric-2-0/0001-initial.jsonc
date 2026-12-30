@@ -1,0 +1,163 @@
+{
+  "changeId": "chg:tariffs/veed/fabric-2-0/0001-initial",
+  "subject": "service:veed/api/v1#prices/fabric-2-0",
+  "subjectPath": "providers/veed/api/services/v1/prices/fabric-2-0.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of tariff service:veed/api/v1#prices/fabric-2-0 in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:veed/api-pricing",
+    "source:veed/fabric-2-doc"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:veed/veed"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "fabric-2.0"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Billed per second of generated video on completion: 720p $0.10/s, 1080p (default) $0.15/s, 2k $0.25/s."
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "veed-fabric-2-0"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:veed/api-pricing",
+          "sources": [
+            "source:veed/api-pricing",
+            "source:veed/fabric-2-doc"
+          ],
+          "pricingStatus": "public",
+          "unit": "per_second",
+          "charges": {
+            "output_video": {
+              "unit": "per_second",
+              "price": "0.15"
+            }
+          },
+          "rules": {
+            "res-720p": {
+              "kind": "service_tier",
+              "tier": "res-720p",
+              "effect": "absolute_replace",
+              "affects": [
+                "output_video"
+              ],
+              "charges": {
+                "output_video": "0.10"
+              },
+              "unit": "per_second",
+              "when": {
+                "field": "resolution",
+                "op": "eq",
+                "value": "720p"
+              },
+              "source": "source:veed/api-pricing"
+            },
+            "res-2k": {
+              "kind": "service_tier",
+              "tier": "res-2k",
+              "effect": "absolute_replace",
+              "affects": [
+                "output_video"
+              ],
+              "charges": {
+                "output_video": "0.25"
+              },
+              "unit": "per_second",
+              "when": {
+                "field": "resolution",
+                "op": "eq",
+                "value": "2k"
+              },
+              "source": "source:veed/api-pricing"
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "res-720p",
+                "res-2k"
+              ],
+              "charges": [
+                "output_video"
+              ],
+              "source": "source:veed/api-pricing",
+              "note": "Resolution selects one mutually exclusive per-second rate (default 1080p = $0.15/s)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:veed/veed"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:veed/api/v1"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:veed/fabric-2-0"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_second"
+    }
+  ]
+}

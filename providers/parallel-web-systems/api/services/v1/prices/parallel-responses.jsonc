@@ -1,0 +1,88 @@
+{
+  "offer": "parallel-responses",
+  "service": "service:parallel-web-systems/api/v1",
+  "target": "model:parallel-web-systems/parallel-responses",
+  "seller": "org:parallel-web-systems/parallel-web-systems",
+  "billingEntity": "org:parallel-web-systems/parallel-web-systems",
+  "callIds": [
+    "parallel"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_1k_requests",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:parallel-web-systems/pricing",
+      "sources": [
+        "source:parallel-web-systems/pricing",
+        "source:parallel-web-systems/responses-quickstart"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_1k_requests",
+      "charges": {
+        "request": {
+          "unit": "per_1k_requests",
+          "price": "50"
+        }
+      },
+      "rules": {
+        "effort-low": {
+          "kind": "service_tier",
+          "tier": "effort-low",
+          "effect": "absolute_replace",
+          "affects": [
+            "request"
+          ],
+          "charges": {
+            "request": "10"
+          },
+          "unit": "per_1k_requests",
+          "when": {
+            "field": "reasoning_effort",
+            "op": "eq",
+            "value": "low"
+          },
+          "source": "source:parallel-web-systems/pricing"
+        },
+        "effort-high": {
+          "kind": "service_tier",
+          "tier": "effort-high",
+          "effect": "absolute_replace",
+          "affects": [
+            "request"
+          ],
+          "charges": {
+            "request": "250"
+          },
+          "unit": "per_1k_requests",
+          "when": {
+            "field": "reasoning_effort",
+            "op": "eq",
+            "value": "high"
+          },
+          "source": "source:parallel-web-systems/pricing"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "effort-low",
+            "effort-high"
+          ],
+          "charges": [
+            "request"
+          ],
+          "source": "source:parallel-web-systems/pricing",
+          "note": "reasoning.effort selects one tier: low $10/1k, medium (default) $50/1k, high $250/1k."
+        }
+      ]
+    }
+  }
+}

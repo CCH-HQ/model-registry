@@ -1,0 +1,146 @@
+{
+  "changeId": "chg:models/semantic-router-labs/mmbert32k-jailbreak-detector/0001-initial",
+  "subject": "model:semantic-router-labs/mmbert32k-jailbreak-detector",
+  "subjectPath": "models/semantic-router-labs/mmbert32k-jailbreak-detector/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-01-31"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:semantic-router-labs/mmbert32k-jailbreak-detector in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:semantic-router-labs/hf-mmbert32k-jailbreak-detector",
+    "source:semantic-router-labs/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/vllm-sr/mmbert32k-jailbreak-detector-merged"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "vLLM-SR mmBERT 32K Jailbreak Detector 是 Semantic Router Labs 开源的 Apache-2.0 长上下文多语言越狱与提示注入检测编码器，支持完整 32K 窗口单次扫描。它专门针对藏匿于超长上下文尾部、多轮渐进式诱导或夹杂于检索外部文档中的间接提示注入攻击进行防御，以编码器级别极低延迟拦截高危输入，避免依赖二次大语言模型审核，稳健守护 vLLM 推理服务入口安全。",
+        "en": "vLLM-SR mmBERT 32K Jailbreak Detector is an Apache-2.0 multilingual ModernBERT safety encoder engineered to detect jailbreaks and indirect prompt injections across full 32K-token inputs. Catching adversarial payloads buried deep inside lengthy RAG documents or escalating multi-turn transcripts without incurring slow generative-judge latency, it protects production inference endpoints inline. Security and platform infrastructure teams pair it directly with vLLM gateways as a fast, self-hosted front-door defense across diverse multilingual prompt traffic."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:3fddb9a9401adade1b31f729d2a5428c6fa86ec8447fa4b2d61bc5eed3f71031",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:3fddb9a9401adade1b31f729d2a5428c6fa86ec8447fa4b2d61bc5eed3f71031",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/vllm-sr/mmbert32k-jailbreak-detector-merged"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:semantic-router-labs/mmbert-32k"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "vLLM-SR mmBERT 32K Jailbreak Detector"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:semantic-router-labs/semantic-router-labs"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-31",
+        "dateStatus": "confirmed",
+        "source": "source:semantic-router-labs/hf-mmbert32k-jailbreak-detector",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:semantic-router-labs/hf-mmbert32k-jailbreak-detector",
+        "source:semantic-router-labs/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "safety-classification",
+        "guardrails"
+      ]
+    }
+  ]
+}

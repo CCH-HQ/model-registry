@@ -1,0 +1,80 @@
+{
+  "name": "Instella-MoE-16B-A3B-Base",
+  "family": "family:amd/instella-moe",
+  "publisher": "org:amd/amd",
+  "tasks": [
+    "text-generation"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-07-23",
+    "dateStatus": "confirmed",
+    "source": "source:amd/hf-instella-moe-16b-a3b-base",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "AMD-Instella-Research",
+    "weightsUrl": "https://huggingface.co/amd/Instella-MoE-16B-A3B-Base",
+    "parameters": {
+      "total": {
+        "raw": "15.9B",
+        "exact": 15862789248
+      },
+      "activePerToken": {
+        "raw": "3B"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 65536
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "Instella-MoE-16B-A3B-Base 是 AMD 在 Instinct 加速器上从零预训练的开源混合专家基座模型，总参数约 15.9B、单词元激活约 3B，原生提供 64K 长上下文窗口。作为整个 Instella-MoE 家族的预训练起点，它完整开放权重与稀疏路由结构定义，不绑定特定对话模板，适合工程团队与高校实验室开展领域继续预训练、长文档建模、专家负载均衡消融以及定制化指令与偏好对齐研究。",
+    "en": "Instella-MoE-16B-A3B-Base is the pretrained sparse Mixture-of-Experts foundation trained from scratch by AMD on Instinct accelerators, combining roughly 15.9B total parameters with around 3B active per token and a native 64K context window. Released without conversational templating constraints, it exposes the raw sparse routing architecture behind the SFT, DPO, and Think checkpoints. Research teams and enterprises can build directly atop it for domain continued pretraining, long-document modeling, expert-routing ablations, and custom post-training pipelines."
+  },
+  "docsUrl": "https://huggingface.co/amd/Instella-MoE-16B-A3B-Base",
+  "sources": [
+    "source:amd/hf-instella-moe-16b-a3b-base",
+    "source:amd/hf-org"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:f2b8431ad6964dee228641af99591a92300572683c1a21db3ea0ff34a77f88b1",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:f2b8431ad6964dee228641af99591a92300572683c1a21db3ea0ff34a77f88b1",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "changeId": "chg:models/amd/zebra-llama-3b-6mla-22mamba-dpo/0001-initial",
+  "subject": "model:amd/zebra-llama-3b-6mla-22mamba-dpo",
+  "subjectPath": "models/amd/zebra-llama-3b-6mla-22mamba-dpo/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-06-11"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:amd/zebra-llama-3b-6mla-22mamba-dpo in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:amd/hf-zebra-llama-3b-6mla-22mamba-dpo",
+    "source:amd/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "hybrid",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/amd/Zebra-Llama-3B-6MLA-22Mamba-DPO",
+        "parameters": {
+          "total": {
+            "raw": "3.8B",
+            "exact": 3783594544
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Zebra-Llama-3B-6MLA-22Mamba-DPO 是 AMD 以 Apache-2.0 许可发布的 3.8B 混合架构语言模型，采用 6 层多头潜注意力与 22 层 Mamba2 状态空间交替堆叠的斑马式设计，原生支持 128K 超长上下文。通过将绝大部分二次复杂度传统注意力层替换为线性复杂度状态空间层并经偏好对齐，模型显著压缩长序列键值缓存显存占用，在保持长文召回的同时提升长上下文解码吞吐，适合效率导向的长序列架构研究。",
+        "en": "Zebra-Llama-3B-6MLA-22Mamba-DPO is an Apache-2.0 licensed 3.8B hybrid language model from AMD that interleaves 6 Multi-Head Latent Attention (MLA) layers with 22 Mamba2 state-space layers across a 128K context window. By replacing most quadratic attention layers with linear-time state-space blocks and finishing with direct preference optimization, it sharply shrinks KV-cache memory during long-context generation while retaining retrieval and chat quality. It offers an instructive open checkpoint for studying sub-quadratic scaling and memory-bound long-sequence inference."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:ac939fd5cfbad02f467ce4af98618d4a65c96c9c4f9ea1687be1341589396d98",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:ac939fd5cfbad02f467ce4af98618d4a65c96c9c4f9ea1687be1341589396d98",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/amd/Zebra-Llama-3B-6MLA-22Mamba-DPO"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:amd/zebra"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 131072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Zebra-Llama-3B-6MLA-22Mamba-DPO"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:amd/amd"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-06-11",
+        "dateStatus": "confirmed",
+        "source": "source:amd/hf-zebra-llama-3b-6mla-22mamba-dpo",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:amd/hf-zebra-llama-3b-6mla-22mamba-dpo",
+        "source:amd/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    }
+  ]
+}

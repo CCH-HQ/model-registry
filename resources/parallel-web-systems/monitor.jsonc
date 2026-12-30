@@ -1,0 +1,36 @@
+{
+  "name": "Parallel Monitor API",
+  "owner": "provider:parallel-web-systems/api",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Parallel 持续网页变更监控与事件触发管线，按每千次轮询检测（lite、base 与 core 三档处理器）透明计费。",
+    "en": "Parallel's scheduled web-change monitoring service metered per 1,000 monitor checks across lite, base, and core processor tiers."
+  },
+  "meter": "1k_checks",
+  "applicableServices": [
+    "service:parallel-web-systems/api/v1"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:parallel-web-systems/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "monitor_lite": {
+          "unit": "per_1k_requests",
+          "price": "3"
+        },
+        "monitor_base": {
+          "unit": "per_1k_requests",
+          "price": "10"
+        },
+        "monitor_core": {
+          "unit": "per_1k_requests",
+          "price": "25"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:parallel-web-systems/pricing"
+  ]
+}

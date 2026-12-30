@@ -1,0 +1,146 @@
+{
+  "changeId": "chg:models/morph/morph-warp-grep-v2-1/0001-initial",
+  "subject": "model:morph/morph-warp-grep-v2-1",
+  "subjectPath": "models/morph/morph-warp-grep-v2-1/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-12-21"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:morph/morph-warp-grep-v2-1 in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:morph/warp-grep",
+    "source:morph/pricing",
+    "source:morph/models-json"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Morph WarpGrep v2.1 是 Morph 推出的专用代码库检索子智能体模型，旨在把繁琐的仓库探索隔离在独立上下文窗口内，避免原始检索日志与无效文件读取污染主推理模型的上下文。模型无需预先构建嵌入向量或维护向量索引库，即可在少量轮次内并行发起数十次工具调用，快速定位函数定义、调用链、日志线索与依赖源码，并仅将高相关代码片段交还给上游编程智能体。",
+        "en": "Morph WarpGrep v2.1 is Morph's specialized repository-search subagent model built to keep raw grep output and dead-end file reads out of a coding agent's primary context window. Operating without embeddings, vector databases, or upfront index synchronization, it fans out parallel search tool calls across compact turns to locate symbol definitions, call sites, runtime logs, and dependency internals. Returning only high-signal code spans to the orchestrating model lets coding harnesses inspect large monorepos quickly without bloating reasoning context."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:37fb260a15b580a0db50f6b2e1e0b5b19f23b359fe887106d840bcb1f7e63679",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:37fb260a15b580a0db50f6b2e1e0b5b19f23b359fe887106d840bcb1f7e63679",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://www.morphllm.com/products/warpgrep"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:morph/warp-grep"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 131072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Morph WarpGrep v2.1"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:morph/morph"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-12-21",
+        "dateStatus": "confirmed",
+        "source": "source:morph/warp-grep",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:morph/warp-grep",
+        "source:morph/pricing",
+        "source:morph/models-json"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "coding",
+        "code-search"
+      ]
+    }
+  ]
+}

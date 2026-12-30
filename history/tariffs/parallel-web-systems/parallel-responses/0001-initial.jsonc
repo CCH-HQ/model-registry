@@ -1,0 +1,158 @@
+{
+  "changeId": "chg:tariffs/parallel-web-systems/parallel-responses/0001-initial",
+  "subject": "service:parallel-web-systems/api/v1#prices/parallel-responses",
+  "subjectPath": "providers/parallel-web-systems/api/services/v1/prices/parallel-responses.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of tariff service:parallel-web-systems/api/v1#prices/parallel-responses in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:parallel-web-systems/pricing",
+    "source:parallel-web-systems/responses-quickstart"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:parallel-web-systems/parallel-web-systems"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "parallel"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "parallel-responses"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:parallel-web-systems/pricing",
+          "sources": [
+            "source:parallel-web-systems/pricing",
+            "source:parallel-web-systems/responses-quickstart"
+          ],
+          "pricingStatus": "public",
+          "unit": "per_1k_requests",
+          "charges": {
+            "request": {
+              "unit": "per_1k_requests",
+              "price": "50"
+            }
+          },
+          "rules": {
+            "effort-low": {
+              "kind": "service_tier",
+              "tier": "effort-low",
+              "effect": "absolute_replace",
+              "affects": [
+                "request"
+              ],
+              "charges": {
+                "request": "10"
+              },
+              "unit": "per_1k_requests",
+              "when": {
+                "field": "reasoning_effort",
+                "op": "eq",
+                "value": "low"
+              },
+              "source": "source:parallel-web-systems/pricing"
+            },
+            "effort-high": {
+              "kind": "service_tier",
+              "tier": "effort-high",
+              "effect": "absolute_replace",
+              "affects": [
+                "request"
+              ],
+              "charges": {
+                "request": "250"
+              },
+              "unit": "per_1k_requests",
+              "when": {
+                "field": "reasoning_effort",
+                "op": "eq",
+                "value": "high"
+              },
+              "source": "source:parallel-web-systems/pricing"
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "effort-low",
+                "effort-high"
+              ],
+              "charges": [
+                "request"
+              ],
+              "source": "source:parallel-web-systems/pricing",
+              "note": "reasoning.effort selects one tier: low $10/1k, medium (default) $50/1k, high $250/1k."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:parallel-web-systems/parallel-web-systems"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:parallel-web-systems/api/v1"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:parallel-web-systems/parallel-responses"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_1k_requests"
+    }
+  ]
+}

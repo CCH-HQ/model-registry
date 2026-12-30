@@ -1,0 +1,77 @@
+{
+  "name": "Morph v3 Fast",
+  "family": "family:morph/fast-apply",
+  "publisher": "org:morph/morph",
+  "tasks": [
+    "coding",
+    "code-editing"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2025",
+    "dateStatus": "pending",
+    "source": "source:morph/fast-apply",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": false,
+    "parameters": {
+      "total": {
+        "raw": "7B"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 262144,
+    "maxOutputTokens": 131072
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "Morph v3 Fast 是 Morph 推出的 7B 轻量高速代码合并专用模型，支持 256K 上下文与 128K 输出窗口，运行于定制手写内核推理引擎之上。它专门承接前沿编程模型产出的简略修改片段与省略标记，以极高吞吐将改动精准融回原始源码文件，避免全文件重写造成的延迟与上下文污染。相较同族 14B 的 Morph v3 Large，它更侧重低延迟实时编辑器与高并发编程智能体流水线。",
+    "en": "Morph v3 Fast is Morph's 7B high-speed code-merge model offering a 256K context window and 128K maximum output on a custom-kernel inference stack. Rather than asking a frontier LLM to rewrite entire source files, coding agents emit compact lazy edits and let Morph v3 Fast deterministically merge them back into existing code at extreme throughput. Compared with its 14B sibling Morph v3 Large, it prioritizes minimal edit latency for interactive IDEs and high-concurrency coding agents."
+  },
+  "docsUrl": "https://www.morphllm.com/products/fastapply",
+  "sources": [
+    "source:morph/fast-apply",
+    "source:morph/pricing",
+    "source:morph/models-json"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:e61c090fb075a59d5e3fc656313f4dc5bf5c89137a905ac933bd4acc60acdcf4",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:e61c090fb075a59d5e3fc656313f4dc5bf5c89137a905ac933bd4acc60acdcf4",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

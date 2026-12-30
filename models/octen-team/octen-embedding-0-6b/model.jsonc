@@ -1,0 +1,82 @@
+{
+  "name": "Octen Embedding 0.6B",
+  "family": "family:octen-team/octen-embedding",
+  "publisher": "org:octen-team/octen-team",
+  "tasks": [
+    "text-embedding",
+    "retrieval"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2026-01-10",
+    "dateStatus": "confirmed",
+    "source": "source:octen-team/hf-octen-embedding-0-6b",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/Octen/Octen-Embedding-0.6B",
+    "parameters": {
+      "total": {
+        "raw": "0.6B",
+        "exact": 595776512
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 40960,
+    "embeddingDimensions": [
+      1024
+    ]
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "Octen Embedding 0.6B 是 Octen 面向超大规模索引与低延迟在线检索推出的 596M 参数轻量级 Apache-2.0 开源文本嵌入模型，保留 40K 长上下文窗口并输出 1024 维紧凑稠密向量。相较 4B 与 8B 高维兄弟版本，它大幅压缩向量数据库内存占用与实时查询延迟，适合亿级文档语料初筛、实时流式去重、端侧本地语义搜索、多租户知识库召回以及高并发 RAG 检索底座。",
+    "en": "Octen Embedding 0.6B is Octen's compact 596M-parameter Apache-2.0 text embedding model, preserving the family's 40K context window while emitting lean 1024-dimensional dense vectors. Cutting vector-index storage and online query latency substantially below its 4B and 8B siblings, it fits web-scale corpus indexing, real-time deduplication, edge semantic search, and high-concurrency RAG first-stage retrieval. Developers can deploy it cheaply on modest GPUs or CPU-assisted clusters while staying compatible with the rest of the Octen retrieval lineup."
+  },
+  "docsUrl": "https://docs.octen.ai/capabilities/embedding",
+  "sources": [
+    "source:octen-team/hf-octen-embedding-0-6b",
+    "source:octen-team/embedding-docs",
+    "source:octen-team/pricing"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:59fcd963a04ccff60832c1a78e14de6d27a6f3a49bd90fb1d3f2a49b95d4327a",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:59fcd963a04ccff60832c1a78e14de6d27a6f3a49bd90fb1d3f2a49b95d4327a",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

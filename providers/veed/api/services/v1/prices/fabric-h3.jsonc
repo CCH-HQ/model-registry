@@ -1,0 +1,89 @@
+{
+  "offer": "veed-fabric-h3",
+  "service": "service:veed/api/v1",
+  "target": "model:veed/fabric-h3",
+  "seller": "org:veed/veed",
+  "billingEntity": "org:veed/veed",
+  "callIds": [
+    "fabric-h3"
+  ],
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:veed/api-pricing",
+      "sources": [
+        "source:veed/api-pricing",
+        "source:veed/fabric-h3-doc"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_second",
+      "charges": {
+        "output_video": {
+          "unit": "per_second",
+          "price": "0.125"
+        }
+      },
+      "rules": {
+        "res-1080p": {
+          "kind": "service_tier",
+          "tier": "res-1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "output_video"
+          ],
+          "charges": {
+            "output_video": "0.20"
+          },
+          "unit": "per_second",
+          "when": {
+            "field": "resolution",
+            "op": "eq",
+            "value": "1080p"
+          },
+          "source": "source:veed/api-pricing"
+        },
+        "res-2k": {
+          "kind": "service_tier",
+          "tier": "res-2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "output_video"
+          ],
+          "charges": {
+            "output_video": "0.25"
+          },
+          "unit": "per_second",
+          "when": {
+            "field": "resolution",
+            "op": "eq",
+            "value": "2k"
+          },
+          "source": "source:veed/api-pricing"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-1080p",
+            "res-2k"
+          ],
+          "charges": [
+            "output_video"
+          ],
+          "source": "source:veed/api-pricing",
+          "note": "Resolution selects one mutually exclusive per-second rate (default 768p = $0.125/s; 5-second minimum billed duration)."
+        }
+      ]
+    }
+  },
+  "notes": "Duration rounded to nearest whole second with a 5-second minimum: 768p (default) $0.125/s, 1080p $0.20/s, 2k $0.25/s."
+}

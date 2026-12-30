@@ -1,0 +1,81 @@
+{
+  "name": "Instella-MoE-16B-A3B-SFT",
+  "family": "family:amd/instella-moe",
+  "publisher": "org:amd/amd",
+  "tasks": [
+    "text-generation",
+    "coding"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-07-23",
+    "dateStatus": "confirmed",
+    "source": "source:amd/hf-instella-moe-16b-a3b-sft",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "AMD-Instella-Research",
+    "weightsUrl": "https://huggingface.co/amd/Instella-MoE-16B-A3B-SFT",
+    "parameters": {
+      "total": {
+        "raw": "15.9B",
+        "exact": 15862789248
+      },
+      "activePerToken": {
+        "raw": "3B"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 32768
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "Instella-MoE-16B-A3B-SFT 是 AMD 针对 Instella-MoE-16B-A3B-Base 完成监督微调的开源对话检查点，总参数约 15.9B、单词元激活约 3B，上下文窗口为 32K。它在保持稀疏路由高吞吐特性的同时强化了多轮指令遵循、技术知识问答与实用代码生成能力；既可直接部署用于轻量级本地指令执行，也可作为研究团队复现或替换 AMD 后续 DPO 偏好对齐与强化思考阶段的干净中间对照基线。",
+    "en": "Instella-MoE-16B-A3B-SFT is the supervised fine-tuned instruction checkpoint built by AMD atop Instella-MoE-16B-A3B-Base, preserving the 15.9B-total, roughly 3B-active sparse architecture with a 32K context window. Tuned for multi-turn instruction following, technical question answering, and practical coding assistance, it runs cleanly on modest serving budgets thanks to sparse token activation. Beyond direct local use, it functions as the clean intermediate stage for practitioners reproducing, auditing, or replacing AMD's downstream DPO preference-alignment and reasoning-branch recipes."
+  },
+  "docsUrl": "https://huggingface.co/amd/Instella-MoE-16B-A3B-SFT",
+  "sources": [
+    "source:amd/hf-instella-moe-16b-a3b-sft",
+    "source:amd/hf-org"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:1bffd6585e319c9f14d5a6031a5bbd06a05e3f8313217f14cbb1a8767a3dd18b",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:1bffd6585e319c9f14d5a6031a5bbd06a05e3f8313217f14cbb1a8767a3dd18b",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

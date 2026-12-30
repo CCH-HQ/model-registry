@@ -1,0 +1,71 @@
+{
+  "name": "Morph WarpGrep v2.1",
+  "family": "family:morph/warp-grep",
+  "publisher": "org:morph/morph",
+  "tasks": [
+    "coding",
+    "code-search"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2025-12-21",
+    "dateStatus": "confirmed",
+    "source": "source:morph/warp-grep",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": false
+  },
+  "limits": {
+    "contextWindow": 131072
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "Morph WarpGrep v2.1 是 Morph 推出的专用代码库检索子智能体模型，旨在把繁琐的仓库探索隔离在独立上下文窗口内，避免原始检索日志与无效文件读取污染主推理模型的上下文。模型无需预先构建嵌入向量或维护向量索引库，即可在少量轮次内并行发起数十次工具调用，快速定位函数定义、调用链、日志线索与依赖源码，并仅将高相关代码片段交还给上游编程智能体。",
+    "en": "Morph WarpGrep v2.1 is Morph's specialized repository-search subagent model built to keep raw grep output and dead-end file reads out of a coding agent's primary context window. Operating without embeddings, vector databases, or upfront index synchronization, it fans out parallel search tool calls across compact turns to locate symbol definitions, call sites, runtime logs, and dependency internals. Returning only high-signal code spans to the orchestrating model lets coding harnesses inspect large monorepos quickly without bloating reasoning context."
+  },
+  "docsUrl": "https://www.morphllm.com/products/warpgrep",
+  "sources": [
+    "source:morph/warp-grep",
+    "source:morph/pricing",
+    "source:morph/models-json"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:37fb260a15b580a0db50f6b2e1e0b5b19f23b359fe887106d840bcb1f7e63679",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:37fb260a15b580a0db50f6b2e1e0b5b19f23b359fe887106d840bcb1f7e63679",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

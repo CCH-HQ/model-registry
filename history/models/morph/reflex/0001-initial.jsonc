@@ -1,0 +1,147 @@
+{
+  "changeId": "chg:models/morph/reflex/0001-initial",
+  "subject": "model:morph/reflex",
+  "subjectPath": "models/morph/reflex/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:morph/reflex in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:morph/reflex-docs",
+    "source:morph/pricing",
+    "source:morph/models-json"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Morph Reflex 是 Morph System One 架构下的多模态概率决策模型，支持 64K 上下文并原生接收文本、结构化状态对象与图像输入。模型不生成任何自由文本输出词元，而是直接针对开发者提交的一组布尔、枚举或条件问题返回校准后的概率分布，彻底省去正则提取与容错解析环节。它专为工单分流、告警定级、内容安全审核、智能体路由门控与图像合规判定等高并发低延迟判断任务打造。",
+        "en": "Morph Reflex is Morph's System One probability-scoring decision engine supporting a 64K context window over text, structured JSON state payloads, and images. Rather than generating prose tokens that downstream services must parse and validate, it evaluates developer-defined typed questions directly over an input state and returns calibrated probabilities with zero output-token generation. Product teams deploy it for high-throughput routing gates, support-ticket triage, content moderation, and multimodal agent guardrails where deterministic latency and structured outputs matter most."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:ac6b6e167fcd9be0533092b06e5dbd0a858ba6304b967da3681a14e6c89e5ce6",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:ac6b6e167fcd9be0533092b06e5dbd0a858ba6304b967da3681a14e6c89e5ce6",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.morphllm.com/models/reflex"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:morph/system-one"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 65536
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Morph Reflex"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:morph/morph"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026",
+        "dateStatus": "pending",
+        "source": "source:morph/reflex-docs",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:morph/reflex-docs",
+        "source:morph/pricing",
+        "source:morph/models-json"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification",
+        "vision-understanding"
+      ]
+    }
+  ]
+}

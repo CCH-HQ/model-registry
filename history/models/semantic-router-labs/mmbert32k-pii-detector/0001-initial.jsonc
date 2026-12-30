@@ -1,0 +1,147 @@
+{
+  "changeId": "chg:models/semantic-router-labs/mmbert32k-pii-detector/0001-initial",
+  "subject": "model:semantic-router-labs/mmbert32k-pii-detector",
+  "subjectPath": "models/semantic-router-labs/mmbert32k-pii-detector/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-01-31"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:semantic-router-labs/mmbert32k-pii-detector in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:semantic-router-labs/hf-mmbert32k-pii-detector",
+    "source:semantic-router-labs/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/vllm-sr/mmbert32k-pii-detector-merged"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "vLLM-SR mmBERT 32K PII Detector 是基于 ModernBERT 词元级序列标注架构打造的 MIT 许可多语言个人隐私实体识别模型，支持高达 32K 长上下文无分段整篇扫描。它能在推理网关入口处精准定位姓名、邮箱、电话、证件号与金融账户等敏感词元跨度，无缝触发上游脱敏掩码替换或策略拦截，保障企业在长文档多轮问答中既不切碎上下文、又不发生隐私数据外泄。",
+        "en": "vLLM-SR mmBERT 32K PII Detector is an MIT-licensed ModernBERT token-classification model scanning up to 32K multilingual tokens in a single unchunked pass for personally identifiable information. Pinpointing exact spans for personal names, contact details, government IDs, and financial identifiers directly at the inference proxy layer, it enables inline redaction or policy blocking on lengthy enterprise prompts. Organizations gain fast, permissively licensed privacy protection across long-context RAG pipelines and enterprise chat traffic."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:3d446c33ea9798fddab2a9f309fee00ab1fa1982a6617731cf5ad5062f23fa73",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:3d446c33ea9798fddab2a9f309fee00ab1fa1982a6617731cf5ad5062f23fa73",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/vllm-sr/mmbert32k-pii-detector-merged"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:semantic-router-labs/mmbert-32k"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "vLLM-SR mmBERT 32K PII Detector"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:semantic-router-labs/semantic-router-labs"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-31",
+        "dateStatus": "confirmed",
+        "source": "source:semantic-router-labs/hf-mmbert32k-pii-detector",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:semantic-router-labs/hf-mmbert32k-pii-detector",
+        "source:semantic-router-labs/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "pii-detection",
+        "ner",
+        "guardrails"
+      ]
+    }
+  ]
+}

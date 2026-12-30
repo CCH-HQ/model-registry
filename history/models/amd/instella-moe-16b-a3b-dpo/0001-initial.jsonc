@@ -1,0 +1,155 @@
+{
+  "changeId": "chg:models/amd/instella-moe-16b-a3b-dpo/0001-initial",
+  "subject": "model:amd/instella-moe-16b-a3b-dpo",
+  "subjectPath": "models/amd/instella-moe-16b-a3b-dpo/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-07-23"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:amd/instella-moe-16b-a3b-dpo in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:amd/hf-instella-moe-16b-a3b-dpo",
+    "source:amd/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "AMD-Instella-Research",
+        "weightsUrl": "https://huggingface.co/amd/Instella-MoE-16B-A3B-DPO",
+        "parameters": {
+          "total": {
+            "raw": "15.9B",
+            "exact": 15862789248
+          },
+          "activePerToken": {
+            "raw": "3B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Instella-MoE-16B-A3B-DPO 是 AMD 在 Instella-MoE 监督微调检查点基础上进一步施加直接偏好优化对齐后的通用指令版本，总参数约 15.9B、单词元激活约 3B，上下文长度为 32K。相较仅经监督微调的 SFT 检查点，它在回复条理性、指令贴合度与多轮对话稳定性方面更进一步，同时不像 Think 分支那样引入冗长推理链延迟，非常适合日常写作、摘要整理与高吞吐本地编程辅助。",
+        "en": "Instella-MoE-16B-A3B-DPO extends AMD's Instella-MoE supervised checkpoint with Direct Preference Optimization (DPO), keeping the 15.9B-total, roughly 3B-active sparse footprint and 32K context window. Compared with the intermediate SFT stage, preference alignment sharpens response formatting, instruction fidelity, and multi-turn conversational coherence while avoiding the extended chain-of-thought latency introduced by the Think variant. It serves as the primary general-purpose chat checkpoint in the Instella-MoE release for teams seeking sparse inference speed without reasoning-token overhead."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:f6f7c6836357eb72881b08f1984ad46db3016533a94fd79fe469813b877452fa",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:f6f7c6836357eb72881b08f1984ad46db3016533a94fd79fe469813b877452fa",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/amd/Instella-MoE-16B-A3B-DPO"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:amd/instella-moe"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Instella-MoE-16B-A3B-DPO"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:amd/amd"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-07-23",
+        "dateStatus": "confirmed",
+        "source": "source:amd/hf-instella-moe-16b-a3b-dpo",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:amd/hf-instella-moe-16b-a3b-dpo",
+        "source:amd/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "coding"
+      ]
+    }
+  ]
+}

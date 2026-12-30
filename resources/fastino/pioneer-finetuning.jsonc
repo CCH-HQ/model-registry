@@ -1,0 +1,33 @@
+{
+  "name": "Fastino Pioneer Custom Model Training",
+  "owner": "provider:fastino/api",
+  "category": "fine_tuning",
+  "description": {
+    "zh-CN": "Fastino Pioneer 平台的定制化 GLiNER2 与 GLiDE 领域微调训练服务，按 GPU 分钟透明计费并支持部署后按词元托管推理。",
+    "en": "Fastino Pioneer's managed domain fine-tuning service for custom GLiNER2 and GLiDE extractors, billed per GPU-minute of training compute."
+  },
+  "meter": "gpu_minute",
+  "applicableServices": [
+    "service:fastino/api/v1"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:fastino/pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "gliner2_training": {
+          "unit": "per_minute",
+          "price": "0.07"
+        },
+        "glide_training": {
+          "unit": "per_minute",
+          "price": "0.13"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:fastino/pricing",
+    "source:fastino/models-docs"
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "changeId": "chg:tariffs/parallel-web-systems/parallel-task/0001-initial",
+  "subject": "service:parallel-web-systems/api/v1#prices/parallel-task",
+  "subjectPath": "providers/parallel-web-systems/api/services/v1/prices/parallel-task.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of tariff service:parallel-web-systems/api/v1#prices/parallel-task in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:parallel-web-systems/pricing",
+    "source:parallel-web-systems/task-processors"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:parallel-web-systems/parallel-web-systems"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "parallel-task"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "parallel-task"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:parallel-web-systems/pricing",
+          "sources": [
+            "source:parallel-web-systems/pricing",
+            "source:parallel-web-systems/task-processors"
+          ],
+          "pricingStatus": "public",
+          "unit": "per_1k_requests",
+          "charges": {
+            "request": {
+              "unit": "per_1k_requests",
+              "price": "10"
+            }
+          },
+          "rules": {
+            "proc-lite": {
+              "kind": "service_tier",
+              "tier": "proc-lite",
+              "effect": "absolute_replace",
+              "affects": [
+                "request"
+              ],
+              "charges": {
+                "request": "5"
+              },
+              "unit": "per_1k_requests",
+              "when": {
+                "field": "processor",
+                "op": "eq",
+                "value": "lite"
+              },
+              "source": "source:parallel-web-systems/pricing"
+            },
+            "proc-core": {
+              "kind": "service_tier",
+              "tier": "proc-core",
+              "effect": "absolute_replace",
+              "affects": [
+                "request"
+              ],
+              "charges": {
+                "request": "25"
+              },
+              "unit": "per_1k_requests",
+              "when": {
+                "field": "processor",
+                "op": "eq",
+                "value": "core"
+              },
+              "source": "source:parallel-web-systems/pricing"
+            },
+            "proc-core2x": {
+              "kind": "service_tier",
+              "tier": "proc-core2x",
+              "effect": "absolute_replace",
+              "affects": [
+                "request"
+              ],
+              "charges": {
+                "request": "50"
+              },
+              "unit": "per_1k_requests",
+              "when": {
+                "field": "processor",
+                "op": "eq",
+                "value": "core2x"
+              },
+              "source": "source:parallel-web-systems/pricing"
+            },
+            "proc-pro": {
+              "kind": "service_tier",
+              "tier": "proc-pro",
+              "effect": "absolute_replace",
+              "affects": [
+                "request"
+              ],
+              "charges": {
+                "request": "100"
+              },
+              "unit": "per_1k_requests",
+              "when": {
+                "field": "processor",
+                "op": "eq",
+                "value": "pro"
+              },
+              "source": "source:parallel-web-systems/pricing"
+            },
+            "proc-ultra": {
+              "kind": "service_tier",
+              "tier": "proc-ultra",
+              "effect": "absolute_replace",
+              "affects": [
+                "request"
+              ],
+              "charges": {
+                "request": "300"
+              },
+              "unit": "per_1k_requests",
+              "when": {
+                "field": "processor",
+                "op": "eq",
+                "value": "ultra"
+              },
+              "source": "source:parallel-web-systems/pricing"
+            },
+            "proc-ultra2x": {
+              "kind": "service_tier",
+              "tier": "proc-ultra2x",
+              "effect": "absolute_replace",
+              "affects": [
+                "request"
+              ],
+              "charges": {
+                "request": "600"
+              },
+              "unit": "per_1k_requests",
+              "when": {
+                "field": "processor",
+                "op": "eq",
+                "value": "ultra2x"
+              },
+              "source": "source:parallel-web-systems/pricing"
+            },
+            "proc-ultra4x": {
+              "kind": "service_tier",
+              "tier": "proc-ultra4x",
+              "effect": "absolute_replace",
+              "affects": [
+                "request"
+              ],
+              "charges": {
+                "request": "1200"
+              },
+              "unit": "per_1k_requests",
+              "when": {
+                "field": "processor",
+                "op": "eq",
+                "value": "ultra4x"
+              },
+              "source": "source:parallel-web-systems/pricing"
+            },
+            "proc-ultra8x": {
+              "kind": "service_tier",
+              "tier": "proc-ultra8x",
+              "effect": "absolute_replace",
+              "affects": [
+                "request"
+              ],
+              "charges": {
+                "request": "2400"
+              },
+              "unit": "per_1k_requests",
+              "when": {
+                "field": "processor",
+                "op": "eq",
+                "value": "ultra8x"
+              },
+              "source": "source:parallel-web-systems/pricing"
+            }
+          },
+          "combinations": [
+            {
+              "kind": "exclusive",
+              "members": [
+                "proc-lite",
+                "proc-core",
+                "proc-core2x",
+                "proc-pro",
+                "proc-ultra",
+                "proc-ultra2x",
+                "proc-ultra4x",
+                "proc-ultra8x"
+              ],
+              "charges": [
+                "request"
+              ],
+              "source": "source:parallel-web-systems/pricing",
+              "note": "Processor tier selects one mutually exclusive per-1k-run rate across all 9 tiers (default base = $10/1k)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:parallel-web-systems/parallel-web-systems"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:parallel-web-systems/api/v1"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:parallel-web-systems/parallel-task"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_1k_requests"
+    }
+  ]
+}

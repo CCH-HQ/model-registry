@@ -1,0 +1,145 @@
+{
+  "changeId": "chg:models/fastino/glide-2b/0001-initial",
+  "subject": "model:fastino/glide-2b",
+  "subjectPath": "models/fastino/glide-2b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-10-31"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:fastino/glide-2b in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:fastino/hf-glide-2b",
+    "source:fastino/models-docs",
+    "source:fastino/pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Fastino-GLiDE",
+        "weightsUrl": "https://huggingface.co/fastino/GLiDE-2B",
+        "parameters": {
+          "total": {
+            "raw": "2B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GLiDE 2B 是 Fastino 面向高吞吐、低延迟结构化抽取推出的 2B 参数轻量级多模态模型，同时支持 Pioneer 接口托管与本地私有化部署。在延续 GLiDE 系列灵活模式定义与零样本字段提取能力的基础上，它以远小于 27B 旗舰版的显存开销处理表单、收据、网页片段与图文短文档的实时抽取，适合大规模实时数据清洗、电商商品属性归一化与边缘端文档预处理工作流。",
+        "en": "GLiDE 2B is Fastino's compact 2B-parameter multimodal extraction model built for high-throughput, low-latency schema parsing across both the Pioneer API and self-hosted local deployments. Preserving GLiDE's zero-shot structured JSON interface at a fraction of the 27B flagship's memory footprint, it handles multimodal inputs such as receipts, scanned forms, and catalog cards without datacenter GPU clusters. Engineering teams adopt it for real-time form parsing, e-commerce attribute normalization, and high-volume document ETL pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:3d272e9ca2954acfd513d5848af707dbc5694cfd0de7ad0e50792a07422f3750",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:3d272e9ca2954acfd513d5848af707dbc5694cfd0de7ad0e50792a07422f3750",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/fastino/GLiDE-2B"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:fastino/glide"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "GLiDE 2B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:fastino/fastino"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-31",
+        "dateStatus": "confirmed",
+        "source": "source:fastino/hf-glide-2b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:fastino/hf-glide-2b",
+        "source:fastino/models-docs",
+        "source:fastino/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "structured-extraction",
+        "document-understanding"
+      ]
+    }
+  ]
+}

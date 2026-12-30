@@ -1,0 +1,146 @@
+{
+  "changeId": "chg:models/semantic-router-labs/mmbert-embed-32k-2d-matryoshka/0001-initial",
+  "subject": "model:semantic-router-labs/mmbert-embed-32k-2d-matryoshka",
+  "subjectPath": "models/semantic-router-labs/mmbert-embed-32k-2d-matryoshka/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-01-26"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:semantic-router-labs/mmbert-embed-32k-2d-matryoshka in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:semantic-router-labs/hf-mmbert-embed-32k-2d-matryoshka",
+    "source:semantic-router-labs/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/vllm-sr/mmbert-embed-32k-2d-matryoshka"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "vLLM-SR mmBERT Embed 32K 2D Matryoshka 是 Semantic Router Labs 开源的 Apache-2.0 长上下文二维套娃多语言文本嵌入模型，原生支持 32K 窗口。借助二维套娃表征训练，部署者在推理时既能灵活截断输出向量维度以压缩索引内存，又能按延迟预算动态早退中间编码层；这种双向弹性使其天然适配语义缓存命中、快速路由检索与分级延迟控制的多语言长文档检索管道。",
+        "en": "vLLM-SR mmBERT Embed 32K 2D Matryoshka is an Apache-2.0 multilingual 32K-context embedding encoder trained with 2D Matryoshka representation learning. Unlike rigid fixed-width embedders, it lets deployers adaptively truncate both output vector dimensions and intermediate transformer layers at inference time to balance index memory and query latency on demand. Infrastructure engineering teams pair it cleanly with vLLM semantic caching, fast gateway routing lookups, and latency-tiered multilingual retrieval pipelines over lengthy enterprise documents."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:b54546383a86b9413b26aafee8a0620b7bfd429e9f4f42223cd781bc7b2e03eb",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:b54546383a86b9413b26aafee8a0620b7bfd429e9f4f42223cd781bc7b2e03eb",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/vllm-sr/mmbert-embed-32k-2d-matryoshka"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:semantic-router-labs/mmbert-32k"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "vLLM-SR mmBERT Embed 32K 2D Matryoshka"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:semantic-router-labs/semantic-router-labs"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-26",
+        "dateStatus": "confirmed",
+        "source": "source:semantic-router-labs/hf-mmbert-embed-32k-2d-matryoshka",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:semantic-router-labs/hf-mmbert-embed-32k-2d-matryoshka",
+        "source:semantic-router-labs/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-embedding",
+        "retrieval"
+      ]
+    }
+  ]
+}

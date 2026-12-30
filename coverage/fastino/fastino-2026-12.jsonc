@@ -1,0 +1,118 @@
+{
+  "lab": "org:fastino/fastino",
+  "group": "vertical",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": true,
+    "includeOpenWeightsOnly": true,
+    "includePreview": true
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://docs.fastino.ai/concepts/models.md",
+      "kind": "models_docs",
+      "label": "Fastino Models Docs",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://docs.fastino.ai/pricing.md",
+      "kind": "pricing_page",
+      "label": "Fastino Pricing",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://huggingface.co/fastino",
+      "kind": "model_hub",
+      "label": "Fastino Hugging Face",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "GLiDE 27B",
+      "callId": "fastino/GLiDE",
+      "modelRef": "model:fastino/glide-27b",
+      "status": "covered"
+    },
+    {
+      "officialName": "GLiDE 9B",
+      "modelRef": "model:fastino/glide-9b",
+      "status": "covered"
+    },
+    {
+      "officialName": "GLiDE 2B",
+      "callId": "fastino/GLiDE-2B",
+      "modelRef": "model:fastino/glide-2b",
+      "status": "covered"
+    },
+    {
+      "officialName": "GLiDE 0.4B",
+      "modelRef": "model:fastino/glide-0-4b",
+      "status": "covered"
+    },
+    {
+      "officialName": "GLiNER 2.5 Base v1",
+      "callId": "fastino/gliner2.5-base-v1",
+      "modelRef": "model:fastino/gliner2-5-base-v1",
+      "status": "covered"
+    },
+    {
+      "officialName": "GLiNER 2.5 Multi v1",
+      "modelRef": "model:fastino/gliner2-5-multi-v1",
+      "status": "covered"
+    },
+    {
+      "officialName": "GLiNER 2.5 Decide",
+      "modelRef": "model:fastino/gliner2-5-decide",
+      "status": "covered"
+    },
+    {
+      "officialName": "GLiNER2 Large v1",
+      "modelRef": "model:fastino/gliner2-large-v1",
+      "status": "covered"
+    },
+    {
+      "officialName": "GLiNER2 Privacy Filter PII Multi",
+      "modelRef": "model:fastino/gliner2-privacy-filter-pii-multi",
+      "status": "covered"
+    },
+    {
+      "officialName": "GLiGuard LLM Guardrails 300M",
+      "callId": "fastino/gliguard-LLMGuardrails-300M",
+      "modelRef": "model:fastino/gliguard-llm-guardrails-300m",
+      "status": "covered"
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "fastino/GLiDE",
+      "serviceRef": "service:fastino/api/v1",
+      "tariffOffer": "fastino-glide-27b",
+      "status": "covered"
+    },
+    {
+      "unit": "fastino/GLiDE-2B",
+      "serviceRef": "service:fastino/api/v1",
+      "tariffOffer": "fastino-glide-2b",
+      "status": "covered"
+    },
+    {
+      "unit": "fastino/gliner2.5-base-v1",
+      "serviceRef": "service:fastino/api/v1",
+      "tariffOffer": "fastino-gliner2-5-base-v1",
+      "status": "covered"
+    },
+    {
+      "unit": "fastino/gliguard-LLMGuardrails-300M",
+      "serviceRef": "service:fastino/api/v1",
+      "status": "unpriced",
+      "reason": "Listed as a trainable encoder on Pioneer ($0.07/GPU-min via pioneer-finetuning resource) without a published hosted per-token inference tariff."
+    },
+    {
+      "unit": "pioneer-finetuning",
+      "serviceRef": "service:fastino/api/v1",
+      "status": "covered",
+      "reason": "Covered as Fastino Pioneer fine_tuning resource."
+    }
+  ]
+}

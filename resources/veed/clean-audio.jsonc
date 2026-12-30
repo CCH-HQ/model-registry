@@ -1,0 +1,29 @@
+{
+  "name": "VEED Clean Audio",
+  "owner": "provider:veed/api",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "VEED API 的人声降噪与音质净化管线，同时支持纯音频与含音轨视频文件，按输入音频整分钟向上取整计费（最低一分钟）。",
+    "en": "VEED API's background-noise removal and speech-cleanup pipeline for standalone audio or video soundtracks, metered per rounded-up minute of input audio with a one-minute minimum."
+  },
+  "meter": "input_audio_minute",
+  "applicableServices": [
+    "service:veed/api/v1"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:veed/api-pricing",
+      "pricingStatus": "public",
+      "charges": {
+        "clean_audio": {
+          "unit": "per_minute",
+          "price": "0.0125"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:veed/api-pricing",
+    "source:veed/api-models"
+  ]
+}

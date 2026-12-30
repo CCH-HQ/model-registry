@@ -1,0 +1,137 @@
+{
+  "changeId": "chg:models/knowledgator/gliclass-v4-edge/0001-initial",
+  "subject": "model:knowledgator/gliclass-v4-edge",
+  "subjectPath": "models/knowledgator/gliclass-v4-edge/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-10-16"
+  },
+  "recordedAt": "2026-12-30T13:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:knowledgator/gliclass-v4-edge in Round 17 (delta02-labs-w2).",
+  "sources": [
+    "source:knowledgator/hf-gliclass-v4-edge",
+    "source:knowledgator/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/knowledgator/gliclass-v4-edge"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GLiClass v4 Edge 是 Knowledgator 第四代零样本分类架构中专为端侧硬件与极低延迟生产推理优化的 Apache-2.0 模型。它在单次编码器前向传播内同步完成输入文本与全部动态候选标签的语义交互，彻底避开传统交叉编码器随标签数量线性膨胀的计算瓶颈，相较更大容量的 Large 版本显著压低推理开销，非常适合边缘设备意图路由、实时工单分拣与在线流式内容打标。",
+        "en": "GLiClass v4 Edge is Knowledgator's fourth-generation Apache-2.0 zero-shot classifier tuned specifically for edge hardware and ultra-low-latency production routing. Scoring a document against an entire dynamic label set in a single encoder pass—avoiding the linear per-label compute bottleneck of traditional cross-encoders—it keeps latency predictable even as taxonomies grow. Product and infrastructure teams deploy it for on-device intent triage, live customer-ticket categorization, alert routing, and high-throughput stream tagging on modest CPU footprints."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:fa3e5afaafbfd96c33a81d93963f4d5df8b98157fc6f494719ae23c87a166037",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:fa3e5afaafbfd96c33a81d93963f4d5df8b98157fc6f494719ae23c87a166037",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/knowledgator/gliclass-v4-edge"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:knowledgator/gliclass"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "GLiClass v4 Edge"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:knowledgator/knowledgator"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-16",
+        "dateStatus": "confirmed",
+        "source": "source:knowledgator/hf-gliclass-v4-edge",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:knowledgator/hf-gliclass-v4-edge",
+        "source:knowledgator/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification",
+        "routing"
+      ]
+    }
+  ]
+}
