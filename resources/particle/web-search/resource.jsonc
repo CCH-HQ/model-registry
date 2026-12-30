@@ -1,0 +1,47 @@
+{
+  "name": "Particle Hosted Web Search",
+  "owner": "provider:particle/particle-api",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Particle Hosted Web Search 是 Particle 推理平台内置的托管网络搜索工具，支持模型在响应生成过程中自动检索实时网页信息并将结果回传推理上下文。该工具作为模型令牌之外的独立按查询计量资源在 Particle Serverless API 中提供，且不受峰谷时段或 Flex 队列折扣规则影响。",
+    "en": "Particle Hosted Web Search is a built-in web retrieval tool provided by the Particle Inference Platform that lets models execute live internet searches during inference and incorporate retrieved results into their reasoning context. Metered independently of token consumption on the Particle Serverless Inference API, web search queries are billed at a flat per-thousand-searches schedule unaffected by Off-Peak or Flex discounts."
+  },
+  "meter": "search_query",
+  "invocationModes": [
+    "tool_call"
+  ],
+  "applicableModels": [
+    "model:particle/particle-1",
+    "model:deepseek/deepseek-v4.1-flash-1214",
+    "model:deepseek/deepseek-v4.1-flash",
+    "model:zhipu/glm-5.3-flash",
+    "model:moonshot/kimi-k3.1-pro",
+    "model:moonshot/kimi-k3"
+  ],
+  "applicableServices": [
+    "service:particle/particle-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:particle/pricing-api-json",
+      "sources": [
+        "source:particle/pricing",
+        "source:particle/docs-billing"
+      ],
+      "unit": "per_k_search_units",
+      "charges": {
+        "web_search": {
+          "price": "2.5",
+          "unit": "per_k_search_units",
+          "meter": "search_query",
+          "note": "$2.50 per 1,000 searches ($0.0025 per search); not discounted by Off-Peak or Flex."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:particle/pricing-api-json",
+    "source:particle/pricing",
+    "source:particle/docs-billing"
+  ]
+}

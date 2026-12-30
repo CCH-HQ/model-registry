@@ -1,0 +1,134 @@
+{
+  "changeId": "chg-2026-12-30-models-prismml-bonsai-27b-0001",
+  "subject": "model:prismml/bonsai-27b",
+  "subjectPath": "models/prismml/bonsai-27b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T04:20:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified model record for Bonsai 27B.",
+  "sources": [
+    "source:prismml/blog-b27b",
+    "source:prismml/hf-b27b"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/prism-ml/Bonsai-27B-gguf",
+        "parameters": {
+          "total": {
+            "raw": "27B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Bonsai 27B 是 PrismML 于 2026 年 7 月发布的 270 亿参数 1-bit 超低比特开源大语言模型，基于 Qwen3.6-27B 通过端到端 1-bit 量化感知训练压缩而成，将 27B 级语言模型装入智能手机与消费级硬件的可用内存预算内。该模型面向文本生成、推理与本地交互场景，官方以 Apache 2.0 协议在 Hugging Face 提供 GGUF 与 Apple MLX 格式权重及配套内核，供 llama.cpp 与端侧应用离线运行，不设官方托管云端按令牌计费接口。",
+        "en": "Bonsai 27B is a 27-billion-parameter 1-bit open-weight large language model released by PrismML in July 2026 through end-to-end 1-bit quantization-aware training of Qwen3.6-27B, fitting a 27B-class model into smartphone and consumer laptop memory budgets. Designed for local text generation and reasoning workloads, it ships in GGUF and Apple MLX formats with custom low-bit kernels for llama.cpp and on-device runtimes. PrismML distributes the weights openly on Hugging Face under the Apache 2.0 license without an official hosted commercial API."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:7e41a16264eb0d4a80d9f882f1f918ea02bc93a5bbbb995543568f0e1b3bb5bc",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:7e41a16264eb0d4a80d9f882f1f918ea02bc93a5bbbb995543568f0e1b3bb5bc",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:prismml/bonsai"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Bonsai 27B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:prismml/prismml"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-07-14",
+        "dateStatus": "confirmed",
+        "source": "source:prismml/blog-b27b",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:prismml/blog-b27b",
+        "source:prismml/hf-b27b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    }
+  ]
+}

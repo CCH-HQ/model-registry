@@ -1,0 +1,81 @@
+{
+  "lab": "org:humansand/humansand",
+  "group": "intl_frontier",
+  "baselineDate": "2026-12-30",
+  "scope": {
+    "includeRetired": false,
+    "includeOpenWeightsOnly": true,
+    "includePreview": true,
+    "regions": [
+      "global"
+    ],
+    "notes": "Covers all published humans& models (ampersand-v0.1, ampersand-tutor-v0.1, ampersand-tutor-v0.2, persimmon-v0.1) and Ampersand API tariffs. Boba is a consumer group-chat product powered by Ampersand rather than a distinct model checkpoint."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://ampersand.humansand.ai/docs/PRICING.html.md",
+      "kind": "pricing_page",
+      "label": "Ampersand API Pricing Documentation",
+      "checkedAt": "2026-12-30"
+    },
+    {
+      "url": "https://persimmon.humansand.ai/docs",
+      "kind": "models_docs",
+      "label": "Persimmon Simulation API Documentation",
+      "checkedAt": "2026-12-30"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "ampersand-v0.1",
+      "modelRef": "model:humansand/ampersand-v0-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "ampersand-tutor-v0.1",
+      "modelRef": "model:humansand/ampersand-tutor-v0-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "ampersand-tutor-v0.2",
+      "modelRef": "model:humansand/ampersand-tutor-v0-2",
+      "status": "covered"
+    },
+    {
+      "officialName": "persimmon-v0.1",
+      "modelRef": "model:humansand/persimmon-v0-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "Boba",
+      "status": "excluded",
+      "reason": "Consumer group-chat product powered by ampersand-v0.1 rather than a separate underlying model checkpoint."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:humansand/humansand-api/api",
+      "tariffOffer": "ampersand-v0-1",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:humansand/humansand-api/api",
+      "tariffOffer": "ampersand-tutor-v0-1",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:humansand/humansand-api/api",
+      "tariffOffer": "ampersand-tutor-v0-2",
+      "status": "covered"
+    },
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:humansand/humansand-api/api",
+      "status": "unpriced",
+      "reason": "persimmon-v0.1 is offered as a research preview with no published commercial per-token tariff."
+    }
+  ]
+}

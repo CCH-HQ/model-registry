@@ -1,0 +1,44 @@
+{
+  "name": "Particle Serverless Inference API",
+  "provider": "provider:particle/particle-api",
+  "seller": "org:particle/particle",
+  "operator": "org:particle/particle",
+  "billingEntity": "org:particle/particle",
+  "channel": {
+    "origin": "external",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "openai-compatible",
+    "openai-responses"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "endpoints": [
+    {
+      "url": "https://api.particle.ai/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Default global routing endpoint (zero data retention, Bearer API key auth)."
+    },
+    {
+      "url": "https://us.api.particle.ai/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "us",
+      "processingScope": "us",
+      "notes": "US-locked regional processing endpoint documented in regional-endpoints.md."
+    }
+  ],
+  "sources": [
+    "source:particle/docs-models",
+    "source:particle/docs-billing",
+    "source:particle/docs-regional",
+    "source:particle/docs-tiers",
+    "source:particle/pricing-api-json"
+  ],
+  "notes": "Serves both first-party particle-1 and self-hosted third-party open-weight models. Supports peak/off-peak scheduling (America/New_York, 20:30–04:00 off-peak at 0.5x) and Flex tier (0.5x)."
+}

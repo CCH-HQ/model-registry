@@ -1,0 +1,81 @@
+{
+  "offer": "particle-1",
+  "service": "service:particle/particle-api/api",
+  "target": "model:particle/particle-1",
+  "seller": "org:particle/particle",
+  "billingEntity": "org:particle/particle",
+  "callIds": [
+    "particle-ai/particle-1",
+    "particle-1"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "unknown",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:particle/pricing-api-json",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "peak": {
+        "input": "0.07",
+        "cache_read": "0.03",
+        "output": "0.5"
+      },
+      "offPeak": {
+        "input": "0.035",
+        "cache_read": "0.015",
+        "output": "0.25"
+      },
+      "rules": {
+        "peak_offpeak": {
+          "kind": "schedule",
+          "timezone": "America/New_York",
+          "windows": [
+            {
+              "start": "20:30",
+              "end": "04:00",
+              "rate": "offPeak",
+              "label": "Particle Off-Peak Window (20:30–04:00 America/New_York, 50% off token rates)"
+            }
+          ],
+          "defaultRate": "peak",
+          "timeBasis": "request_start",
+          "source": "source:particle/docs-billing",
+          "note": "Official Particle schedule follows America/New_York DST: Peak 04:00–20:30 ET, Off-Peak 20:30–04:00 ET at 0.5x token rates."
+        },
+        "flex_tier": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:particle/pricing",
+          "note": "Requests routed on Particle Flex receive 50% off applicable token prices."
+        }
+      },
+      "notes": "Verbatim Particle public USD/1M rates from platform.particle.ai/api/pricing?scope=public. Off-Peak (20:30–04:00 America/New_York) applies 0.5x across input, cache_read, and output."
+    }
+  },
+  "combinations": [
+    {
+      "kind": "unconfirmed",
+      "members": [
+        "peak_offpeak",
+        "flex_tier"
+      ],
+      "reason": "Particle public docs state Flex receives 50% off applicable token prices without explicitly confirming whether Flex and Off-Peak discounts stack multiplicatively."
+    }
+  ]
+}
