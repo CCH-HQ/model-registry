@@ -1,0 +1,31 @@
+{
+  "name": "E2B Sandbox vCPU Compute",
+  "owner": "provider:e2b/e2b",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "E2B AI 沙箱微虚拟机 vCPU 计算时长计量资源，按每个 vCPU 每秒计费。",
+    "en": "Firecracker microVM vCPU execution compute on E2B sandboxes metered per vCPU-second."
+  },
+  "meter": "1_vcpu_second",
+  "applicableServices": [
+    "service:e2b/e2b/sandboxes"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:e2b/pricing",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "vcpu_second": {
+          "price": "0.000014",
+          "unit": "per_second",
+          "note": "$0.000014 per vCPU-second ($0.0504/vCPU-hour) on e2b.dev/pricing."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:e2b/pricing",
+    "source:e2b/docs"
+  ]
+}

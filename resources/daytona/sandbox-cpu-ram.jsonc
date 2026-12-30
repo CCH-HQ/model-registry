@@ -1,0 +1,57 @@
+{
+  "name": "Daytona Sandbox CPU, Memory & OS Compute",
+  "owner": "provider:daytona/daytona",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Daytona 沙箱核心 CPU、内存及操作系统授权按小时计费资源，可抢占实例享受核心与内存七折优惠。",
+    "en": "Daytona sandbox CPU cores, RAM, and macOS/Windows OS licenses metered per hour, with preemptible capacity discounted 30% on cores and memory."
+  },
+  "meter": "1_hour",
+  "applicableServices": [
+    "service:daytona/daytona/sandboxes"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:daytona/pricing",
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "cpu_standard_core": {
+          "price": "0.0706",
+          "unit": "per_hour",
+          "note": "Standard CPU core/hour."
+        },
+        "cpu_performance_core": {
+          "price": "0.118",
+          "unit": "per_hour",
+          "note": "Performance CPU core/hour."
+        },
+        "cpu_high_freq_core": {
+          "price": "0.164",
+          "unit": "per_hour",
+          "note": "High-frequency CPU core/hour."
+        },
+        "ram_gib": {
+          "price": "0.0113",
+          "unit": "per_hour",
+          "note": "RAM per GiB/hour."
+        },
+        "os_macos_core": {
+          "price": "0.00574",
+          "unit": "per_hour",
+          "note": "macOS per core/hour (Linux is $0.000)."
+        },
+        "os_windows_core": {
+          "price": "0.12",
+          "unit": "per_hour",
+          "note": "Windows per core/hour."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:daytona/pricing",
+    "source:daytona/docs"
+  ],
+  "notes": "Preemptible sandboxes discount CPU cores and memory by 30% per daytona.com/pricing."
+}

@@ -1,0 +1,45 @@
+{
+  "name": "WaveSpeedAI LLM Web Search Grounding",
+  "owner": "provider:wavespeed-ai/wavespeed-ai",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "WaveSpeedAI LLM 接口内置的服务端联网搜索附加计费资源，按上游模型家族与单次搜索调用计费。",
+    "en": "Server-side web search grounding surcharge on WaveSpeedAI LLM API metered per search invocation across supported upstream model families."
+  },
+  "meter": "1_request",
+  "applicableServices": [
+    "service:wavespeed-ai/wavespeed-ai/llm"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:wavespeed-ai/llm-models-api",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "xai_web_search": {
+          "price": "0.005",
+          "unit": "per_request",
+          "note": "$0.005 per search request on x-ai/grok-4.* models."
+        },
+        "openai_anthropic_web_search": {
+          "price": "0.01",
+          "unit": "per_request",
+          "note": "$0.01 per search request on OpenAI GPT and Anthropic Claude models."
+        },
+        "google_web_search": {
+          "price": "0.014",
+          "unit": "per_request",
+          "note": "$0.014 per search request on Google Gemini models."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:wavespeed-ai/llm-models-api",
+    "source:wavespeed-ai/llm-overview"
+  ],
+  "invocationModes": [
+    "server_tool"
+  ],
+  "notes": "Verbatim web_search_price values parsed from https://llm.wavespeed.ai/v1/models."
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Deno Deploy Active CPU Runtime",
+  "owner": "provider:deno-deploy/deno-deploy",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Deno Deploy 活跃 CPU 计算时长计量资源，仅在实际执行代码时计费，等待网络 I/O 或空闲时不计费。",
+    "en": "Active CPU execution time on Deno Deploy, billed only while code actively executes and excluding network I/O wait or scale-to-zero idle time."
+  },
+  "meter": "1_hour",
+  "applicableServices": [
+    "service:deno-deploy/deno-deploy/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:deno-deploy/pricing",
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "active_cpu": {
+          "price": "0.1",
+          "unit": "per_hour",
+          "note": "$0.10 per active CPU hour beyond included plan quota (Pro 50 hr, Builder 500 hr)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:deno-deploy/pricing"
+  ]
+}

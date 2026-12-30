@@ -1,0 +1,61 @@
+{
+  "name": "Northflank Managed NVIDIA GPU Compute",
+  "owner": "provider:northflank/northflank",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Northflank 托管云端 NVIDIA GPU 算力资源，按小时费率以秒粒度计费，覆盖 L4、A100、H100、RTX PRO 6000、H200 与 B200。",
+    "en": "Managed NVIDIA GPU containers on Northflank billed by the second at hourly rates spanning L4, A100 40GB/80GB, H100, RTX PRO 6000, H200, and B200."
+  },
+  "meter": "1_gpu_hour",
+  "applicableServices": [
+    "service:northflank/northflank/cloud"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:northflank/pricing",
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "l4": {
+          "price": "0.8",
+          "unit": "per_hour",
+          "note": "NVIDIA L4 24GB VRAM ($0.80/GPU-hr)."
+        },
+        "a100_40gb": {
+          "price": "1.42",
+          "unit": "per_hour",
+          "note": "NVIDIA A100 40GB VRAM ($1.42/GPU-hr)."
+        },
+        "a100_80gb": {
+          "price": "1.76",
+          "unit": "per_hour",
+          "note": "NVIDIA A100 80GB VRAM ($1.76/GPU-hr)."
+        },
+        "h100": {
+          "price": "2.74",
+          "unit": "per_hour",
+          "note": "NVIDIA H100 80GB VRAM ($2.74/GPU-hr)."
+        },
+        "rtx_pro_6000": {
+          "price": "3",
+          "unit": "per_hour",
+          "note": "NVIDIA RTX PRO 6000 96GB VRAM ($3.00/GPU-hr)."
+        },
+        "h200": {
+          "price": "3.14",
+          "unit": "per_hour",
+          "note": "NVIDIA H200 141GB VRAM ($3.14/GPU-hr; 8x)."
+        },
+        "b200": {
+          "price": "5.87",
+          "unit": "per_hour",
+          "note": "NVIDIA B200 180GB VRAM ($5.87/GPU-hr; 8x)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:northflank/pricing",
+    "source:northflank/docs"
+  ]
+}

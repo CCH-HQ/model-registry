@@ -1,0 +1,35 @@
+{
+  "name": "Upstash Vector Storage & Bandwidth",
+  "owner": "provider:upstash/upstash",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Upstash Vector 持久化向量索引存储与 Pro 套餐流量带宽计量，按日均存储容量与出站字节计费。",
+    "en": "Persistent block-backed vector index storage and egress bandwidth on Upstash Vector, billed on daily average GB stored and transferred."
+  },
+  "meter": "1_gb_month",
+  "applicableServices": [
+    "service:upstash/upstash/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:upstash/pricing-vector",
+      "unit": "per_gb_month",
+      "pricingStatus": "public",
+      "charges": {
+        "storage": {
+          "price": "0.25",
+          "unit": "per_gb_month",
+          "note": "$0.25 per GB total storage per month."
+        },
+        "bandwidth": {
+          "price": "0.03",
+          "unit": "per_gb",
+          "note": "$0.03 per GB bandwidth on fixed/Pro tiers (free on PAYG)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:upstash/pricing-vector"
+  ]
+}

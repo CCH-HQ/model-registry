@@ -1,0 +1,31 @@
+{
+  "name": "Upstash Vector Query & Upsert Requests",
+  "owner": "provider:upstash/upstash",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Upstash Vector 按量计费的向量查询与写入请求计量，查询与写入采用统一单价。",
+    "en": "Pay-as-you-go vector similarity query and upsert requests on Upstash Vector, metered identically across query and upsert operations."
+  },
+  "meter": "100000_requests",
+  "applicableServices": [
+    "service:upstash/upstash/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:upstash/pricing-vector",
+      "unit": "per_100000_requests",
+      "pricingStatus": "public",
+      "charges": {
+        "vector_request": {
+          "price": "0.4",
+          "unit": "per_100000_requests",
+          "note": "$0.40 per 100,000 query or upsert requests ($4.00 per 1M)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:upstash/pricing-vector",
+    "source:upstash/docs-vector"
+  ]
+}

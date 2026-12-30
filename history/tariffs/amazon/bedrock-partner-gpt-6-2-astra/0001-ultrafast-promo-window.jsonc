@@ -1,0 +1,48 @@
+{
+  "changeId": "2026-12-30-tariff-service-amazon-bedrock-partner-models-prices-gpt-6-2-astra-0001",
+  "subject": "service:amazon/bedrock/partner-models#prices/gpt-6-2-astra",
+  "subjectPath": "providers/amazon/bedrock/services/partner-models/prices/gpt-6-2-astra.jsonc",
+  "revision": "1",
+  "changeKind": "fact_update",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T00:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Record verified live promotion window update for service:amazon/bedrock/partner-models#prices/gpt-6-2-astra.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/quotes/USD/notes",
+      "oldValue": "AWS Bedrock OpenAI || OpenAI GPT-6.2 Astra us-east-1 Global CRIS baseline pricing parsed programmatically from official AWS Price List JSON (AmazonBedrockFoundationModels). 30-minute cache write rate ($10/1M) recorded in rateTables.cache_write_30m.",
+      "newValue": "AWS Bedrock OpenAI || OpenAI GPT-6.2 Astra us-east-1 Global CRIS baseline pricing parsed programmatically from official AWS Price List JSON (AmazonBedrockFoundationModels). 30-minute cache write rate ($10/1M) recorded in rateTables.cache_write_30m. Per aws.amazon.com/bedrock/pricing/, Ultrafast mode is priced at a 3x promotional rate through February 28, 2027, increasing to 6x Standard starting March 1, 2027."
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/rules/ultrafast/note",
+      "oldValue": "AWS Bedrock ultrafast inference tier rates from us-east-1 Price List JSON.",
+      "newValue": "AWS Bedrock Ultrafast tier promotional rate of 3x Standard ($24/1M input, $1.20/1M cache read, $120/1M output) active through 2027-02-28; starting 2027-03-01, Ultrafast pricing moves to 6x Standard per aws.amazon.com/bedrock/pricing/."
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/rules/ultrafast/term",
+      "newValue": {
+        "kind": "effective",
+        "effectiveUntil": "2027-02-28"
+      }
+    }
+  ],
+  "sources": [
+    "source:amazon/bedrock-fm-pricing-json",
+    "source:amazon/bedrock-pricing",
+    "source:amazon/bedrock-endpoint-availability",
+    "source:amazon/bedrock-cris-profiles",
+    "source:amazon/bedrock-service-tiers",
+    "source:amazon/bedrock-prompt-caching"
+  ]
+}

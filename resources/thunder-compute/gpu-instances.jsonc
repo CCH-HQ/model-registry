@@ -1,0 +1,51 @@
+{
+  "name": "Thunder Compute On-Demand GPU Instances",
+  "owner": "provider:thunder-compute/thunder-compute",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Thunder Compute 按小时计费的 NVIDIA GPU 云实例，包含配套 vCPU、内存与每卡 100 GB 基础磁盘空间。",
+    "en": "Hourly NVIDIA GPU cloud instances on Thunder Compute including bundled vCPUs, RAM, and 100 GB disk per GPU."
+  },
+  "meter": "1_gpu_hour",
+  "applicableServices": [
+    "service:thunder-compute/thunder-compute/cloud"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:thunder-compute/pricing",
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "rtx_a6000": {
+          "price": "0.35",
+          "unit": "per_hour",
+          "note": "RTX A6000 48GB ($0.35/GPU-hr)."
+        },
+        "l40": {
+          "price": "0.79",
+          "unit": "per_hour",
+          "note": "NVIDIA L40 48GB ($0.79/GPU-hr)."
+        },
+        "a100_80gb": {
+          "price": "1.09",
+          "unit": "per_hour",
+          "note": "NVIDIA A100 80GB ($1.09/GPU-hr)."
+        },
+        "h100_sxm": {
+          "price": "3.2",
+          "unit": "per_hour",
+          "note": "NVIDIA H100 SXM 80GB ($3.20/GPU-hr)."
+        },
+        "extra_vcpu": {
+          "price": "0.04",
+          "unit": "per_hour",
+          "note": "Extra vCPU above included allocation ($0.04/vCPU-hr)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:thunder-compute/pricing",
+    "source:thunder-compute/docs"
+  ]
+}

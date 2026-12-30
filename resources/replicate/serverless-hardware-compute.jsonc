@@ -1,0 +1,117 @@
+{
+  "name": "Replicate Serverless CPU & GPU Hardware Compute",
+  "owner": "provider:replicate/replicate",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Replicate 托管推理与私有 Cog 模型部署所用的按秒计费 CPU 与 NVIDIA GPU 硬件实例，涵盖 T4、L40S、A100 80GB、H100 与 H200 的单卡及多卡配置。",
+    "en": "Per-second serverless CPU and NVIDIA GPU hardware instances powering public and private Cog model deployments on Replicate across T4, L40S, A100 80GB, H100, and H200 single-GPU and multi-GPU configurations."
+  },
+  "meter": "1_second",
+  "applicableServices": [
+    "service:replicate/replicate/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:replicate/pricing",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "cpu": {
+          "price": "0.0001",
+          "unit": "per_second",
+          "note": "4x CPU, 8GB RAM ($0.36/hr)."
+        },
+        "gpu_t4": {
+          "price": "0.000225",
+          "unit": "per_second",
+          "note": "1x NVIDIA T4 16GB ($0.81/hr)."
+        },
+        "gpu_l40s": {
+          "price": "0.000975",
+          "unit": "per_second",
+          "note": "1x NVIDIA L40S 48GB ($3.51/hr)."
+        },
+        "gpu_l40s_2x": {
+          "price": "0.00195",
+          "unit": "per_second",
+          "note": "2x NVIDIA L40S 96GB ($7.02/hr)."
+        },
+        "gpu_l40s_4x": {
+          "price": "0.0039",
+          "unit": "per_second",
+          "note": "4x NVIDIA L40S 192GB ($14.04/hr; committed spend)."
+        },
+        "gpu_l40s_8x": {
+          "price": "0.0078",
+          "unit": "per_second",
+          "note": "8x NVIDIA L40S 384GB ($28.08/hr; committed spend)."
+        },
+        "gpu_a100_large": {
+          "price": "0.0014",
+          "unit": "per_second",
+          "note": "1x NVIDIA A100 80GB ($5.04/hr)."
+        },
+        "gpu_a100_large_2x": {
+          "price": "0.0028",
+          "unit": "per_second",
+          "note": "2x NVIDIA A100 80GB ($10.08/hr)."
+        },
+        "gpu_a100_large_4x": {
+          "price": "0.0056",
+          "unit": "per_second",
+          "note": "4x NVIDIA A100 80GB ($20.16/hr; committed spend)."
+        },
+        "gpu_a100_large_8x": {
+          "price": "0.0112",
+          "unit": "per_second",
+          "note": "8x NVIDIA A100 80GB ($40.32/hr; committed spend)."
+        },
+        "gpu_h100": {
+          "price": "0.001525",
+          "unit": "per_second",
+          "note": "1x NVIDIA H100 80GB ($5.49/hr)."
+        },
+        "gpu_h100_2x": {
+          "price": "0.00305",
+          "unit": "per_second",
+          "note": "2x NVIDIA H100 80GB ($10.98/hr; committed spend)."
+        },
+        "gpu_h100_4x": {
+          "price": "0.0061",
+          "unit": "per_second",
+          "note": "4x NVIDIA H100 80GB ($21.96/hr; committed spend)."
+        },
+        "gpu_h100_8x": {
+          "price": "0.0122",
+          "unit": "per_second",
+          "note": "8x NVIDIA H100 80GB ($43.92/hr; committed spend)."
+        },
+        "gpu_h200": {
+          "price": "0.001525",
+          "unit": "per_second",
+          "note": "1x NVIDIA H200 ($5.49/hr; committed spend)."
+        },
+        "gpu_h200_2x": {
+          "price": "0.00305",
+          "unit": "per_second",
+          "note": "2x NVIDIA H200 ($10.98/hr; committed spend)."
+        },
+        "gpu_h200_4x": {
+          "price": "0.0061",
+          "unit": "per_second",
+          "note": "4x NVIDIA H200 ($21.96/hr; committed spend)."
+        },
+        "gpu_h200_8x": {
+          "price": "0.0122",
+          "unit": "per_second",
+          "note": "8x NVIDIA H200 ($43.92/hr; committed spend)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:replicate/pricing",
+    "source:replicate/docs"
+  ],
+  "notes": "Verbatim hardware SKUs and per-second USD rates from https://replicate.com/pricing."
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Northflank BYOC GPU Control Plane Fee",
+  "owner": "provider:northflank/northflank",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Northflank 自有云（BYOC）GPU 编排控制面费用，按已调度显存 GB 月费以秒计费。",
+    "en": "Northflank BYOC GPU control plane management fee billed per GB of GPU VRAM per month (metered by the second) while the underlying cloud bills GPU hardware directly."
+  },
+  "meter": "1_gb_month",
+  "applicableServices": [
+    "service:northflank/northflank/cloud"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:northflank/pricing",
+      "unit": "per_gb_month",
+      "pricingStatus": "public",
+      "charges": {
+        "byoc_vram_gb_month": {
+          "price": "1",
+          "unit": "per_gb_month",
+          "note": "$1.00 per GB VRAM per month on BYOC across AWS, GCP, Azure, Oracle, CoreWeave, and Nebius."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:northflank/pricing"
+  ]
+}

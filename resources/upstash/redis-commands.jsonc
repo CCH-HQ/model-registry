@@ -1,0 +1,30 @@
+{
+  "name": "Upstash Serverless Redis Commands",
+  "owner": "provider:upstash/upstash",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Upstash Serverless Redis 按量计费命令执行资源，用于 AI 会话记忆、语义缓存与限流状态管理。",
+    "en": "Pay-as-you-go serverless Redis command execution on Upstash for AI chat memory, semantic caching, and rate limiting."
+  },
+  "meter": "100000_requests",
+  "applicableServices": [
+    "service:upstash/upstash/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:upstash/pricing-redis",
+      "unit": "per_100000_requests",
+      "pricingStatus": "public",
+      "charges": {
+        "redis_command": {
+          "price": "0.2",
+          "unit": "per_100000_requests",
+          "note": "$0.20 per 100,000 commands ($2.00 per 1M)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:upstash/pricing-redis"
+  ]
+}

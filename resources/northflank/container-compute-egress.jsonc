@@ -1,0 +1,40 @@
+{
+  "name": "Northflank Container vCPU, Memory & Egress",
+  "owner": "provider:northflank/northflank",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Northflank 通用容器服务 vCPU、内存与出站网络流量按量计费资源。",
+    "en": "Pay-as-you-go container vCPU, RAM, and outbound network egress metering on Northflank."
+  },
+  "meter": "1_hour",
+  "applicableServices": [
+    "service:northflank/northflank/cloud"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:northflank/pricing",
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "vcpu": {
+          "price": "0.01667",
+          "unit": "per_hour",
+          "note": "$0.01667 per vCPU-hour."
+        },
+        "memory_gib": {
+          "price": "0.00833",
+          "unit": "per_hour",
+          "note": "$0.00833 per GiB-hour."
+        },
+        "egress_gb": {
+          "price": "0.06",
+          "unit": "per_gb",
+          "note": "$0.06 per GB egress bandwidth."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:northflank/pricing"
+  ]
+}

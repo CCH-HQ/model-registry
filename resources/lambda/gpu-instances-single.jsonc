@@ -1,0 +1,66 @@
+{
+  "name": "Lambda Cloud 1x Single-GPU On-Demand Instances",
+  "owner": "provider:lambda/lambda-cloud",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Lambda Cloud 单卡按需 NVIDIA GPU 实例按每卡每小时计费，涵盖 B200 SXM6、GH200、H100 SXM/PCIe、A100、A10、A6000 与 Quadro RTX 6000。",
+    "en": "Single-GPU on-demand NVIDIA instances on Lambda Cloud billed per GPU-hour across B200 SXM6, GH200, H100 SXM/PCIe, A100, A10, A6000, and Quadro RTX 6000."
+  },
+  "meter": "1_gpu_hour",
+  "applicableServices": [
+    "service:lambda/lambda-cloud/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:lambda/instances",
+      "unit": "per_hour",
+      "pricingStatus": "public",
+      "charges": {
+        "1x_b200_sxm6": {
+          "price": "7.99",
+          "unit": "per_hour",
+          "note": "1x NVIDIA B200 SXM6 180GB ($7.99/GPU/hr)."
+        },
+        "1x_gh200": {
+          "price": "2.59",
+          "unit": "per_hour",
+          "note": "1x NVIDIA GH200 96GB ($2.59/GPU/hr)."
+        },
+        "1x_h100_sxm": {
+          "price": "4.89",
+          "unit": "per_hour",
+          "note": "1x NVIDIA H100 SXM 80GB ($4.89/GPU/hr)."
+        },
+        "1x_h100_pcie": {
+          "price": "3.79",
+          "unit": "per_hour",
+          "note": "1x NVIDIA H100 PCIe 80GB ($3.79/GPU/hr)."
+        },
+        "1x_a100_40gb": {
+          "price": "1.99",
+          "unit": "per_hour",
+          "note": "1x NVIDIA A100 SXM/PCIe 40GB ($1.99/GPU/hr)."
+        },
+        "1x_a10": {
+          "price": "1.29",
+          "unit": "per_hour",
+          "note": "1x NVIDIA A10 24GB ($1.29/GPU/hr)."
+        },
+        "1x_a6000": {
+          "price": "1.09",
+          "unit": "per_hour",
+          "note": "1x NVIDIA A6000 48GB ($1.09/GPU/hr)."
+        },
+        "1x_rtx_6000": {
+          "price": "0.69",
+          "unit": "per_hour",
+          "note": "1x NVIDIA Quadro RTX 6000 24GB ($0.69/GPU/hr)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:lambda/instances"
+  ],
+  "notes": "Verbatim 1x per-GPU-hour USD rates from https://lambda.com/instances; 2x and 4x intermediate node tiers also published on the same page."
+}

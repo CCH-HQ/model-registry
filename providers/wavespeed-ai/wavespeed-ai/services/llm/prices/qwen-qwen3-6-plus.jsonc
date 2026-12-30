@@ -1,0 +1,71 @@
+{
+  "offer": "wavespeed-qwen-qwen3-6-plus",
+  "service": "service:wavespeed-ai/wavespeed-ai/llm",
+  "target": "model:alibaba/qwen3.6-plus",
+  "seller": "org:wavespeed-ai/wavespeed-ai",
+  "billingEntity": "org:wavespeed-ai/wavespeed-ai",
+  "callIds": [
+    "qwen/qwen3.6-plus"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "pay_as_you_go",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:wavespeed-ai/llm-models-api",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.325",
+        "output": "1.95",
+        "cache_write": "0.40625"
+      },
+      "sources": [
+        "source:wavespeed-ai/llm-overview"
+      ],
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "bands": {
+            "standard": {
+              "lte": 255999,
+              "charges": {
+                "input": "0.325",
+                "output": "1.95"
+              }
+            },
+            "long_context": {
+              "gt": 255999,
+              "charges": {
+                "input": "1.3",
+                "output": "3.9"
+              }
+            }
+          },
+          "source": "source:wavespeed-ai/llm-models-api",
+          "note": "Long-context conditional token pricing parsed directly from https://llm.wavespeed.ai/v1/models."
+        }
+      },
+      "notes": "Verbatim USD per-1M-token pricing from https://llm.wavespeed.ai/v1/models for qwen/qwen3.6-plus."
+    }
+  }
+}

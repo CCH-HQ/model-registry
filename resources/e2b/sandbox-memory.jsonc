@@ -1,0 +1,30 @@
+{
+  "name": "E2B Sandbox RAM Memory",
+  "owner": "provider:e2b/e2b",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "E2B AI 沙箱微虚拟机内存容量时长计量资源，按每 GiB 每秒计费。",
+    "en": "Firecracker microVM memory allocation on E2B sandboxes metered per GiB-second."
+  },
+  "meter": "1_gib_second",
+  "applicableServices": [
+    "service:e2b/e2b/sandboxes"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:e2b/pricing",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "ram_gib_second": {
+          "price": "0.0000045",
+          "unit": "per_second",
+          "note": "$0.0000045 per GiB-second ($0.0162/GiB-hour) on e2b.dev/pricing."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:e2b/pricing"
+  ]
+}

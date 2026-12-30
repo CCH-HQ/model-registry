@@ -1,0 +1,30 @@
+{
+  "name": "Deno Deploy HTTP Requests Overage",
+  "owner": "provider:deno-deploy/deno-deploy",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Deno Deploy Pro 与 Builder 套餐超出包含额度后的入站 HTTP 请求计量资源。",
+    "en": "Inbound HTTP request overage metering on Deno Deploy Pro and Builder plans beyond included monthly quotas."
+  },
+  "meter": "1000000_requests",
+  "applicableServices": [
+    "service:deno-deploy/deno-deploy/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:deno-deploy/pricing",
+      "unit": "per_1000000_requests",
+      "pricingStatus": "public",
+      "charges": {
+        "requests": {
+          "price": "2",
+          "unit": "per_1000000_requests",
+          "note": "$2 per 1M HTTP requests beyond included plan quota (Pro 5M, Builder 25M)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:deno-deploy/pricing"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Thunder Compute Instance Disk, Snapshots & Egress",
+  "owner": "provider:thunder-compute/thunder-compute",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Thunder Compute 实例超出赠送额度的附加磁盘、快照存储与零费用数据出站计量。",
+    "en": "Additional instance disk storage beyond 100 GB per GPU, persistent disk snapshots, and zero-fee data egress on Thunder Compute."
+  },
+  "meter": "1_gb_month",
+  "applicableServices": [
+    "service:thunder-compute/thunder-compute/cloud"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:thunder-compute/pricing",
+      "unit": "per_gb_month",
+      "pricingStatus": "public",
+      "charges": {
+        "instance_disk": {
+          "price": "0.219",
+          "unit": "per_gb_month",
+          "note": "$0.219/GB/month (metered hourly while running; first 100 GB per GPU included)."
+        },
+        "snapshots": {
+          "price": "0.05",
+          "unit": "per_gb_month",
+          "note": "$0.05/GB/month for saved disk snapshots."
+        },
+        "data_egress": {
+          "price": "0",
+          "unit": "per_gb",
+          "note": "$0.00/GB — no data egress fees."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:thunder-compute/pricing"
+  ]
+}

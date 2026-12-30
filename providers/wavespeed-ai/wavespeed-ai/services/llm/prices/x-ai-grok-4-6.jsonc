@@ -1,0 +1,74 @@
+{
+  "offer": "wavespeed-x-ai-grok-4-6",
+  "service": "service:wavespeed-ai/wavespeed-ai/llm",
+  "target": "model:xai/grok-4.6",
+  "seller": "org:wavespeed-ai/wavespeed-ai",
+  "billingEntity": "org:wavespeed-ai/wavespeed-ai",
+  "callIds": [
+    "x-ai/grok-4.6"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "pay_as_you_go",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:wavespeed-ai/llm-models-api",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2",
+        "output": "6",
+        "cache_read": "0.5"
+      },
+      "sources": [
+        "source:wavespeed-ai/llm-overview"
+      ],
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "bands": {
+            "standard": {
+              "lte": 199999,
+              "charges": {
+                "input": "2",
+                "output": "6"
+              }
+            },
+            "long_context": {
+              "gt": 199999,
+              "charges": {
+                "input": "4",
+                "output": "12"
+              }
+            }
+          },
+          "source": "source:wavespeed-ai/llm-models-api",
+          "note": "Long-context conditional token pricing parsed directly from https://llm.wavespeed.ai/v1/models."
+        }
+      },
+      "notes": "Verbatim USD per-1M-token pricing from https://llm.wavespeed.ai/v1/models for x-ai/grok-4.6. Optional web search grounding billed at $0.005/request (see resource:wavespeed-ai/llm-web-search)."
+    }
+  },
+  "resourceRefs": [
+    "resource:wavespeed-ai/llm-web-search"
+  ]
+}

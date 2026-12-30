@@ -1,0 +1,35 @@
+{
+  "name": "Supabase Egress & Cached Egress Bandwidth",
+  "owner": "provider:supabase/supabase",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Supabase 数据库、接口与 CDN 缓存出站流量超出套餐额度后的按 GB 计费资源。",
+    "en": "Uncached and CDN-cached outbound egress bandwidth overages on Supabase metered per GB."
+  },
+  "meter": "1_gb",
+  "applicableServices": [
+    "service:supabase/supabase/platform"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:supabase/pricing",
+      "unit": "per_gb",
+      "pricingStatus": "public",
+      "charges": {
+        "egress": {
+          "price": "0.09",
+          "unit": "per_gb",
+          "note": "$0.09 per GB standard egress overage."
+        },
+        "cached_egress": {
+          "price": "0.03",
+          "unit": "per_gb",
+          "note": "$0.03 per GB cached egress overage."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:supabase/pricing"
+  ]
+}

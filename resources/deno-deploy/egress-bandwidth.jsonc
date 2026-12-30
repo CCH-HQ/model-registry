@@ -1,0 +1,30 @@
+{
+  "name": "Deno Deploy Egress Bandwidth",
+  "owner": "provider:deno-deploy/deno-deploy",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Deno Deploy 出站数据传输带宽计量资源，入站请求流量不计入额度。",
+    "en": "Outbound egress data transfer overage metering on Deno Deploy; inbound request traffic is excluded."
+  },
+  "meter": "1_gib",
+  "applicableServices": [
+    "service:deno-deploy/deno-deploy/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:deno-deploy/pricing",
+      "unit": "per_gib",
+      "pricingStatus": "public",
+      "charges": {
+        "egress": {
+          "price": "0.2",
+          "unit": "per_gib",
+          "note": "$0.20 per GiB outbound egress beyond included plan quota (Pro 200 GiB, Builder 2,000 GiB)."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:deno-deploy/pricing"
+  ]
+}
