@@ -1,0 +1,71 @@
+{
+  "name": "Optio-Qwen3-Omni-30B-A3B",
+  "family": "family:idiap/optio",
+  "publisher": "org:idiap/idiap",
+  "tasks": [
+    "audio-understanding",
+    "classification",
+    "decision"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-15",
+    "dateStatus": "confirmed",
+    "source": "source:idiap/card-optio-qwen3-omni",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "multimodal-adapter",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/Idiap/Optio-Qwen3-Omni-30B-A3B"
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "description": {
+    "zh-CN": "Optio-Qwen3-Omni-30B-A3B 是瑞士 Idiap 研究所面向 Qwen/Qwen3-Omni-30B-A3B-Instruct 基座发布的开源权重音频决策适配器与读出头检查点，遵循 Apache-2.0 许可证。该检查点接收音频与文本输入并输出校准后的结构化分类决策分数，在不重写完整 MoE 主干权重的情况下为全模态基座扩展可靠音频判别能力。",
+    "en": "Optio-Qwen3-Omni-30B-A3B is an open-weight adapter and calibrated readout checkpoint released by Idiap Research Institute for the Qwen/Qwen3-Omni-30B-A3B-Instruct multimodal backbone under the Apache-2.0 license. Processing audio clips and text instructions to emit probability-calibrated structured decision scores, it separates lightweight decision heads from the underlying mixture-of-experts omni backbone. Researchers load the adapter and readout tensors atop the base weights to perform calibrated audio classification and uncertainty-aware decision modeling without redistributing full backbone parameters."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:6ec30c0743b490aa530ef8a44d352abc1ea2017e8ba4887f94d0dfe424ac71bc",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:6ec30c0743b490aa530ef8a44d352abc1ea2017e8ba4887f94d0dfe424ac71bc",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "docsUrl": "https://huggingface.co/Idiap/Optio-Qwen3-Omni-30B-A3B",
+  "sources": [
+    "source:idiap/card-optio-qwen3-omni"
+  ],
+  "notes": "Repository publishes adapter.safetensors and readout.safetensors atop Qwen/Qwen3-Omni-30B-A3B-Instruct rather than standalone full backbone weights."
+}

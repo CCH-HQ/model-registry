@@ -1,0 +1,76 @@
+{
+  "name": "ProteinGLM-1B-MLM",
+  "family": "family:biomap/proteinglm",
+  "publisher": "org:biomap/biomap",
+  "tasks": [
+    "embedding",
+    "classification"
+  ],
+  "positioning": [
+    "lightweight",
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-07-06",
+    "dateStatus": "confirmed",
+    "source": "source:biomap/card-proteinglm-1b",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "masked-protein-language-model",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/biomap-research/proteinglm-1b-mlm",
+    "parameters": {
+      "total": {
+        "raw": "1.21B",
+        "exact": 1209144048
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding",
+      "structured-data"
+    ]
+  },
+  "description": {
+    "zh-CN": "ProteinGLM-1B-MLM 是 BioMap 联合清华大学发布的 1.21B 参数开源权重掩码蛋白质语言模型，采用 ProteinGLMModel 双向编码架构对氨基酸序列进行掩码预训练。模型接收蛋白质序列文本并输出残基级嵌入向量与概率预测，适用于突变效应评估、功能分类及单卡生物序列特征提取，其模型卡未声明标准 SPDX 许可证。",
+    "en": "ProteinGLM-1B-MLM is a 1.21-billion-parameter open-weight masked protein language model developed by BioMap and Tsinghua University on the bidirectional ProteinGLMModel transformer architecture. Pretrained on large-scale evolutionary amino-acid sequence corpora, it accepts protein sequence strings to produce per-residue embedding vectors and masked-token probability distributions. Its compact parameter scale supports single-GPU variant effect estimation, protein property classification, and sequence representation workflows; no standard SPDX license identifier is declared on the Hugging Face model card."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:8652e7d5593b15b3258af7e9d86f83bace309237bc9704d189dfc55078e8f464",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:8652e7d5593b15b3258af7e9d86f83bace309237bc9704d189dfc55078e8f464",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "docsUrl": "https://huggingface.co/biomap-research/proteinglm-1b-mlm",
+  "sources": [
+    "source:biomap/card-proteinglm-1b"
+  ],
+  "notes": "No SPDX license field declared in Hugging Face cardData; architecture.license intentionally omitted."
+}

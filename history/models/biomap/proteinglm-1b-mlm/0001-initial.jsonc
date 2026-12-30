@@ -1,0 +1,152 @@
+{
+  "changeId": "model-biomap-proteinglm-1b-mlm-initial",
+  "subject": "model:biomap/proteinglm-1b-mlm",
+  "subjectPath": "models/biomap/proteinglm-1b-mlm/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T23:55:00Z",
+  "actor": {
+    "id": "author-3d",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of ProteinGLM-1B-MLM model record (Round 27).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "masked-protein-language-model",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/biomap-research/proteinglm-1b-mlm",
+        "parameters": {
+          "total": {
+            "raw": "1.21B",
+            "exact": 1209144048
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ProteinGLM-1B-MLM 是 BioMap 联合清华大学发布的 1.21B 参数开源权重掩码蛋白质语言模型，采用 ProteinGLMModel 双向编码架构对氨基酸序列进行掩码预训练。模型接收蛋白质序列文本并输出残基级嵌入向量与概率预测，适用于突变效应评估、功能分类及单卡生物序列特征提取，其模型卡未声明标准 SPDX 许可证。",
+        "en": "ProteinGLM-1B-MLM is a 1.21-billion-parameter open-weight masked protein language model developed by BioMap and Tsinghua University on the bidirectional ProteinGLMModel transformer architecture. Pretrained on large-scale evolutionary amino-acid sequence corpora, it accepts protein sequence strings to produce per-residue embedding vectors and masked-token probability distributions. Its compact parameter scale supports single-GPU variant effect estimation, protein property classification, and sequence representation workflows; no standard SPDX license identifier is declared on the Hugging Face model card."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:8652e7d5593b15b3258af7e9d86f83bace309237bc9704d189dfc55078e8f464",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:8652e7d5593b15b3258af7e9d86f83bace309237bc9704d189dfc55078e8f464",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/biomap-research/proteinglm-1b-mlm"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:biomap/proteinglm"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding",
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ProteinGLM-1B-MLM"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "No SPDX license field declared in Hugging Face cardData; architecture.license intentionally omitted."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "lightweight",
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:biomap/biomap"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-07-06",
+        "dateStatus": "confirmed",
+        "source": "source:biomap/card-proteinglm-1b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:biomap/card-proteinglm-1b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "classification"
+      ]
+    }
+  ],
+  "sources": [
+    "source:biomap/card-proteinglm-1b"
+  ]
+}

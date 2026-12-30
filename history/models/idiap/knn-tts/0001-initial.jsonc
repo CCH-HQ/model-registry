@@ -1,0 +1,140 @@
+{
+  "changeId": "model-idiap-knn-tts-initial",
+  "subject": "model:idiap/knn-tts",
+  "subjectPath": "models/idiap/knn-tts/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T23:55:00Z",
+  "actor": {
+    "id": "author-3d",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of kNN-TTS model record (Round 27).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "acoustic-retrieval-tts",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/Idiap/kNN-TTS"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "kNN-TTS 是瑞士 Idiap 研究所按 MIT 许可证发布的开源权重零样本多说话人语音合成模型。该模型将文本编码与基于自监督语音表示的 k 近邻声学特征检索相结合，接收目标文本与参考说话人音频片段并合成对应音色的语音波形，适用于无需微调的跨说话人语音合成研究与声学检索实验。",
+        "en": "kNN-TTS is an open-weight zero-shot multi-speaker text-to-speech synthesis model released by Idiap Research Institute under the MIT license. Combining neural text-to-acoustic prediction with k-nearest-neighbor retrieval over self-supervised speech feature representations, it takes target text alongside short reference speaker audio clips to synthesize waveforms matching the reference speaker voice identity. Because voice adaptation occurs via feature-space nearest-neighbor retrieval rather than gradient updates, the system enables zero-shot multi-speaker speech synthesis experiments without per-speaker fine-tuning."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:9302cbfe38ef1c86a5af4721b742cf5dd1150c6d1fdfca83dd21af8441eb05bd",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:9302cbfe38ef1c86a5af4721b742cf5dd1150c6d1fdfca83dd21af8441eb05bd",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/Idiap/kNN-TTS"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:idiap/knn-tts"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "audio"
+        ],
+        "output": [
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "kNN-TTS"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:idiap/idiap"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-04-02",
+        "dateStatus": "confirmed",
+        "source": "source:idiap/card-knn-tts",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:idiap/card-knn-tts"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "tts"
+      ]
+    }
+  ],
+  "sources": [
+    "source:idiap/card-knn-tts"
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "changeId": "model-kaist-ai-cot-t5-3b-initial",
+  "subject": "model:kaist-ai/cot-t5-3b",
+  "subjectPath": "models/kaist-ai/cot-t5-3b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T23:55:00Z",
+  "actor": {
+    "id": "author-3d",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of CoT-T5-3B model record (Round 27).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder-decoder-transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/kaist-ai/CoT-T5-3B",
+        "parameters": {
+          "total": {
+            "raw": "3B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "CoT-T5-3B 是韩国 KAIST AI 基于 T5 编码器-解码器架构微调的 3B 规模开源权重推理模型，遵循 Apache-2.0 许可证，默认输入上下文长度为 512 Token。模型在 CoT-Collection 与 FLAN v2 数据集上训练，擅长面向零样本与少样本自然语言问答生成分步思维链解释与最终答案，适合小参数推理蒸馏研究。",
+        "en": "CoT-T5-3B is a 3-billion-parameter open-weight encoder-decoder transformer language model released by KAIST AI under the Apache-2.0 license with a 512-token default input sequence window. Fine-tuned on the CoT-Collection rationale dataset together with FLAN v2 instruction tasks, it takes text queries and generates intermediate step-by-step chain-of-thought rationales prior to producing final answers. The model serves as an open reference checkpoint for studying reasoning distillation, zero-shot generalization, and structured rationale generation in compact sequence-to-sequence architectures."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:1c1b16f7c94eb5fe23fa6c0dcce2579335764ec7edb351d08d48c1a56dd65850",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:1c1b16f7c94eb5fe23fa6c0dcce2579335764ec7edb351d08d48c1a56dd65850",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/kaist-ai/CoT-T5-3B"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:kaist-ai/cot-t5"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 512
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "CoT-T5-3B"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "reasoning",
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:kaist-ai/kaist-ai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-06-26",
+        "dateStatus": "confirmed",
+        "source": "source:kaist-ai/card-cot-t5-3b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:kaist-ai/card-cot-t5-3b"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "reasoning",
+        "text-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:kaist-ai/card-cot-t5-3b"
+  ]
+}

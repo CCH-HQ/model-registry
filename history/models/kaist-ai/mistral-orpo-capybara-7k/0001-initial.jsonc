@@ -1,0 +1,154 @@
+{
+  "changeId": "model-kaist-ai-mistral-orpo-capybara-7k-initial",
+  "subject": "model:kaist-ai/mistral-orpo-capybara-7k",
+  "subjectPath": "models/kaist-ai/mistral-orpo-capybara-7k/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T23:55:00Z",
+  "actor": {
+    "id": "author-3d",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Mistral-ORPO-Capybara-7k model record (Round 27).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense-transformer",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/kaist-ai/mistral-orpo-capybara-7k",
+        "parameters": {
+          "total": {
+            "raw": "7B",
+            "exact": 7241732096
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Mistral-ORPO-Capybara-7k 是韩国 KAIST AI 基于 mistralai/Mistral-7B-v0.1 与 distilabel-capybara-dpo-7k-binarized 多轮对话偏好数据集训练的 7B 参数开源权重模型，采用 MIT 许可证发布，上下文窗口为 32,768 Token。该模型通过单阶段 ORPO 优化同时完成监督微调与多轮偏好对齐，支持纯文本多轮对话生成。",
+        "en": "Mistral-ORPO-Capybara-7k is a 7-billion-parameter open-weight dense transformer language model developed by KAIST AI from mistralai/Mistral-7B-v0.1 under the MIT license with a 32,768-token context window. Trained via monolithic Odds Ratio Preference Optimization on the multi-turn distilabel-capybara-dpo-7k-binarized preference dataset without requiring an auxiliary reference model, it processes single and multi-turn text prompts to produce conversational text outputs. It serves as a compact open-weight baseline for studying data-efficient single-stage preference alignment and conversational instruction following."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:4b943090541766c15c9395321bb2604f2c1723cc7b36d74d97b99c60255bb949",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:4b943090541766c15c9395321bb2604f2c1723cc7b36d74d97b99c60255bb949",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/kaist-ai/mistral-orpo-capybara-7k"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:kaist-ai/orpo"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Mistral-ORPO-Capybara-7k"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "workhorse",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:kaist-ai/kaist-ai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-03-23",
+        "dateStatus": "confirmed",
+        "source": "source:kaist-ai/card-mistral-orpo-capybara",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:kaist-ai/card-mistral-orpo-capybara"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:kaist-ai/card-mistral-orpo-capybara"
+  ]
+}
