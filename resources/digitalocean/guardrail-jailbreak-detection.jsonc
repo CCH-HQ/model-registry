@@ -1,0 +1,34 @@
+{
+  "name": "DigitalOcean Agent Guardrail — Jailbreak Detection",
+  "owner": "org:digitalocean/digitalocean",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "DigitalOcean 智能体平台越狱与提示词注入检测护栏资源，用于识别对抗性输入指令，按处理令牌量计费。",
+    "en": "Prompt-injection and jailbreak detection guardrail screening inputs on DigitalOcean Agent Platform."
+  },
+  "meter": "token",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:digitalocean/gradient-ai/inference"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:digitalocean/inference-pricing",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "0.2",
+          "unit": "per_M_tokens",
+          "note": "DigitalOcean Agent Guardrail — Jailbreak Detection per 1M tokens."
+        }
+      },
+      "notes": "DigitalOcean Agent Guardrails per 1,000,000 processed tokens."
+    }
+  },
+  "sources": [
+    "source:digitalocean/inference-pricing"
+  ]
+}

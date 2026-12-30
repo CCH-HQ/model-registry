@@ -1,0 +1,83 @@
+{
+  "offer": "zenmux-qwen-qwen3-7-flash",
+  "service": "service:zenmux/zenmux/api",
+  "target": "model:alibaba/qwen3.7-flash",
+  "seller": "org:zenmux/zenmux",
+  "billingEntity": "org:zenmux/zenmux",
+  "callIds": [
+    "qwen/qwen3.7-flash"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "partial",
+  "quotes": {
+    "USD": {
+      "source": "source:zenmux/models-api",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.03",
+        "output": "0.13",
+        "cache_read": "0.003",
+        "cache_write": "0.038"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "band_0": {
+              "lte": 32000,
+              "charges": {
+                "input": "0.03",
+                "output": "0.13",
+                "cache_read": "0.003",
+                "cache_write": "0.038"
+              }
+            },
+            "band_1": {
+              "gt": 32000,
+              "charges": {
+                "input": "0.1",
+                "output": "0.4",
+                "cache_read": "0.01",
+                "cache_write": "0.125"
+              },
+              "lte": 256000
+            },
+            "band_2": {
+              "gt": 256000,
+              "charges": {
+                "input": "0.2",
+                "output": "0.8",
+                "cache_read": "0.02",
+                "cache_write": "0.25"
+              }
+            }
+          },
+          "source": "source:zenmux/models-api",
+          "note": "ZenMux multi-band prompt_tokens volume pricing."
+        }
+      },
+      "notes": "Verbatim ZenMux /api/v1/models USD rate (qwen/qwen3.7-flash). ZenMux /api/v1/models returns dual unconditioned input_cache_read rates per tier (<= 32K: $0.003/$0.006; 32K-256K: $0.01/$0.02; > 256K: $0.02/$0.04 per 1M tokens) without a machine-readable explicit-vs-implicit cache discriminator; lower rate encoded in charges and tariff coverage marked partial."
+    }
+  }
+}

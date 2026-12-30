@@ -1,0 +1,40 @@
+{
+  "name": "Public AI Inference Utility",
+  "operator": "org:publicai/publicai",
+  "homepage": "https://platform.publicai.co/docs",
+  "description": {
+    "en": "Public AI Inference Utility provides OpenAI-compatible hosted inference at https://api.publicai.co/v1 for sovereign and public-interest open-weight models with transparent per-million-token USD pricing.",
+    "zh-CN": "Public AI Inference Utility 通过 https://api.publicai.co/v1 提供兼容 OpenAI 协议的主权与公共开源模型托管推理接口，公开透明地按每百万令牌美元费率计费。"
+  },
+  "watchSources": [
+    {
+      "url": "https://api.publicai.co/v1/models",
+      "kind": "models_api",
+      "format": "json",
+      "scope": [
+        "new_models",
+        "model_specs",
+        "pricing"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "Public AI Live Models JSON"
+    },
+    {
+      "url": "https://platform.publicai.co/docs",
+      "kind": "models_docs",
+      "format": "html",
+      "scope": [
+        "new_models",
+        "model_specs"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "Public AI Platform Docs"
+    }
+  ],
+  "sources": [
+    "source:publicai/platform-docs",
+    "source:publicai/models-api"
+  ]
+}

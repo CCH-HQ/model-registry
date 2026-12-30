@@ -1,0 +1,111 @@
+{
+  "offer": "digitalocean-inference-openai-gpt-5-6-luna",
+  "service": "service:digitalocean/gradient-ai/inference",
+  "target": "model:openai/gpt-5.6-luna",
+  "seller": "org:digitalocean/digitalocean",
+  "billingEntity": "org:digitalocean/digitalocean",
+  "callIds": [
+    "openai-gpt-5.6-luna"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:digitalocean/inference-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.2",
+        "output": "1.2",
+        "cache_read": "0.02",
+        "cache_write": "0.25"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 272000,
+              "charges": {
+                "input": "0.2",
+                "output": "1.2",
+                "cache_read": "0.02",
+                "cache_write": "0.25"
+              }
+            },
+            "extended_context": {
+              "gt": 272000,
+              "charges": {
+                "input": "0.4",
+                "output": "1.8",
+                "cache_read": "0.04",
+                "cache_write": "0.5"
+              }
+            }
+          },
+          "source": "source:digitalocean/inference-pricing",
+          "note": "Standard tier long-context pricing above 272K input tokens."
+        },
+        "fast_mode": {
+          "kind": "service_tier",
+          "tier": "fast",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "charges": {
+            "input": "0.4",
+            "output": "2.4",
+            "cache_read": "0.04",
+            "cache_write": "0.5"
+          },
+          "source": "source:digitalocean/inference-pricing",
+          "note": "DigitalOcean Fast Mode serverless processing tier. Above 272K tokens: Input $0.8, Output $3.6 per 1M tokens."
+        },
+        "flex_mode": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "charges": {
+            "input": "0.1",
+            "output": "0.6",
+            "cache_read": "0.01",
+            "cache_write": "0.125"
+          },
+          "source": "source:digitalocean/inference-pricing",
+          "note": "DigitalOcean Flex Mode serverless processing tier. Above 272K tokens: Input $0.2, Output $0.9 per 1M tokens."
+        }
+      },
+      "notes": "Verbatim DigitalOcean Serverless Inference USD rate for GPT-5.6 Luna (openai-gpt-5.6-luna)."
+    }
+  }
+}

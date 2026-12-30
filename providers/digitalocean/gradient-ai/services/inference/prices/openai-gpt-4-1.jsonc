@@ -1,0 +1,54 @@
+{
+  "offer": "digitalocean-inference-openai-gpt-4-1",
+  "service": "service:digitalocean/gradient-ai/inference",
+  "target": "model:openai/gpt-4.1",
+  "seller": "org:digitalocean/digitalocean",
+  "billingEntity": "org:digitalocean/digitalocean",
+  "callIds": [
+    "openai-gpt-4.1"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:digitalocean/inference-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2",
+        "output": "8",
+        "cache_read": "0.5"
+      },
+      "rules": {
+        "fast_mode": {
+          "kind": "service_tier",
+          "tier": "fast",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "charges": {
+            "input": "3.5",
+            "output": "14",
+            "cache_read": "0.875"
+          },
+          "source": "source:digitalocean/inference-pricing",
+          "note": "DigitalOcean Fast Mode serverless processing tier."
+        }
+      },
+      "notes": "Verbatim DigitalOcean Serverless Inference USD rate for GPT-4.1 (openai-gpt-4.1)."
+    }
+  }
+}

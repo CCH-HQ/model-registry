@@ -1,0 +1,77 @@
+{
+  "offer": "digitalocean-inference-anthropic-claude-5-5-haiku",
+  "service": "service:digitalocean/gradient-ai/inference",
+  "target": "model:anthropic/claude-haiku-5-5",
+  "seller": "org:digitalocean/digitalocean",
+  "billingEntity": "org:digitalocean/digitalocean",
+  "callIds": [
+    "anthropic-claude-5.5-haiku"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:digitalocean/inference-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.1",
+        "output": "0.5",
+        "cache_read": "0.01",
+        "cache_write": "0.125",
+        "cache_write_1h": "0.2"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write",
+            "cache_write_1h"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 100000,
+              "charges": {
+                "input": "0.1",
+                "output": "0.5",
+                "cache_read": "0.01",
+                "cache_write": "0.125",
+                "cache_write_1h": "0.2"
+              }
+            },
+            "extended_context": {
+              "gt": 100000,
+              "charges": {
+                "input": "0.5",
+                "output": "2.5",
+                "cache_read": "0.05",
+                "cache_write": "0.625",
+                "cache_write_1h": "1"
+              }
+            }
+          },
+          "source": "source:digitalocean/inference-pricing",
+          "note": "Standard tier long-context pricing above 100K input tokens."
+        }
+      },
+      "notes": "Verbatim DigitalOcean Serverless Inference USD rate for Claude Haiku 5.5 (anthropic-claude-5.5-haiku). Extended 1h prompt cache write is $0.2/1M tokens."
+    }
+  }
+}

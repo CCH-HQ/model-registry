@@ -1,0 +1,34 @@
+{
+  "name": "DigitalOcean Agent Guardrail — Content Moderation",
+  "owner": "org:digitalocean/digitalocean",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "DigitalOcean 智能体平台内容安全审核护栏资源，用于对提示词与模型输出执行自动化安全检测，按处理令牌量计费。",
+    "en": "Automated safety moderation guardrail evaluating agent prompts and responses on DigitalOcean Agent Platform."
+  },
+  "meter": "token",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:digitalocean/gradient-ai/inference"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:digitalocean/inference-pricing",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "0.2",
+          "unit": "per_M_tokens",
+          "note": "DigitalOcean Agent Guardrail — Content Moderation per 1M tokens."
+        }
+      },
+      "notes": "DigitalOcean Agent Guardrails per 1,000,000 processed tokens."
+    }
+  },
+  "sources": [
+    "source:digitalocean/inference-pricing"
+  ]
+}

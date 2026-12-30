@@ -1,0 +1,77 @@
+{
+  "offer": "zenmux-anthropic-claude-haiku-5-5",
+  "service": "service:zenmux/zenmux/api",
+  "target": "model:anthropic/claude-haiku-5-5",
+  "seller": "org:zenmux/zenmux",
+  "billingEntity": "org:zenmux/zenmux",
+  "callIds": [
+    "anthropic/claude-haiku-5.5"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:zenmux/models-api",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.1",
+        "output": "0.5",
+        "cache_read": "0.01",
+        "cache_write": "0.125",
+        "cache_write_1h": "0.2"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write",
+            "cache_write_1h"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 100000,
+              "charges": {
+                "input": "0.1",
+                "output": "0.5",
+                "cache_read": "0.01",
+                "cache_write": "0.125",
+                "cache_write_1h": "0.2"
+              }
+            },
+            "extended_context": {
+              "gt": 100000,
+              "charges": {
+                "input": "0.5",
+                "output": "2.5",
+                "cache_read": "0.05",
+                "cache_write": "0.625",
+                "cache_write_1h": "1"
+              }
+            }
+          },
+          "source": "source:zenmux/models-api",
+          "note": "ZenMux prompt_tokens long-context threshold above 100,000 tokens."
+        }
+      },
+      "notes": "Verbatim ZenMux /api/v1/models USD rate (anthropic/claude-haiku-5.5). Extended 1h prompt cache write is $0.2/1M tokens."
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "name": "Valyu Search API (POST /v1/search)",
+  "owner": "org:valyu/valyu",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Valyu Search API 通过 POST /v1/search 提供按返回结果条数计费的多源检索增强接口，覆盖实时网页新闻、arXiv、PubMed、临床试验、专利、SEC 财报、股票行情及 Wiley 学术出版物。",
+    "en": "Valyu Search API provides pay-per-result search grounding across web, news, arXiv, PubMed, bioRxiv, medRxiv, clinical trials, stock prices, patents, SEC filings, and Wiley publications via POST /v1/search."
+  },
+  "meter": "request",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:valyu/valyu-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:valyu/pricing",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "web_search": {
+          "price": "0.00625",
+          "unit": "per_request",
+          "note": "10 web/news results = 1 credit ($0.00625 PAYG; 0.1 credits/result = 100 credits/1,000 results)."
+        }
+      },
+      "rules": {
+        "academic-arxiv-pubmed": {
+          "kind": "service_tier",
+          "tier": "academic",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "0.003125"
+          },
+          "source": "source:valyu/pricing",
+          "note": "arXiv, PubMed, bioRxiv, medRxiv: 0.05 credits/result (0.5 credits / 10 results = $0.003125 PAYG)."
+        },
+        "clinical-trials": {
+          "kind": "service_tier",
+          "tier": "clinical_trials",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "0.05"
+          },
+          "source": "source:valyu/pricing",
+          "note": "Clinical trials: 0.8 credits/result (8 credits / 10 results = $0.05 PAYG)."
+        },
+        "sec-filings": {
+          "kind": "service_tier",
+          "tier": "sec_filings",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "0.12"
+          },
+          "source": "source:valyu/pricing",
+          "note": "SEC filings: 1.92 credits/result (19.2 credits / 10 results = $0.12 PAYG)."
+        },
+        "patents": {
+          "kind": "service_tier",
+          "tier": "patents",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "0.08"
+          },
+          "source": "source:valyu/pricing",
+          "note": "Patents: 1.28 credits/result (12.8 credits / 10 results = $0.08 PAYG)."
+        },
+        "wiley-publications": {
+          "kind": "service_tier",
+          "tier": "wiley",
+          "effect": "absolute_replace",
+          "affects": [
+            "web_search"
+          ],
+          "charges": {
+            "web_search": "0.3"
+          },
+          "source": "source:valyu/pricing",
+          "note": "Wiley publications: 4.8 credits/result (48 credits / 10 results = $0.30 PAYG)."
+        }
+      },
+      "notes": "PAYG base rate is 1,600 credits per $10 ($0.00625/credit). Monthly plans ($29/5,000cr, $99/18,000cr, $499/100,000cr) grant 8%-25% more credits. Stock prices bill 0.96 credits/result."
+    }
+  },
+  "sources": [
+    "source:valyu/pricing",
+    "source:valyu/search-ref"
+  ]
+}

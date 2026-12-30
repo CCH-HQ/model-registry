@@ -1,0 +1,69 @@
+{
+  "offer": "zenmux-z-ai-glm-5-turbo",
+  "service": "service:zenmux/zenmux/api",
+  "target": "model:zhipu/glm-5-turbo",
+  "seller": "org:zenmux/zenmux",
+  "billingEntity": "org:zenmux/zenmux",
+  "callIds": [
+    "z-ai/glm-5-turbo"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:zenmux/models-api",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.73",
+        "output": "3.19",
+        "cache_read": "0.174"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 32000,
+              "charges": {
+                "input": "0.73",
+                "output": "3.19",
+                "cache_read": "0.174"
+              }
+            },
+            "extended_context": {
+              "gt": 32000,
+              "charges": {
+                "input": "1.02",
+                "output": "3.77",
+                "cache_read": "0.261"
+              }
+            }
+          },
+          "source": "source:zenmux/models-api",
+          "note": "ZenMux prompt_tokens long-context threshold above 32,000 tokens."
+        }
+      },
+      "notes": "Verbatim ZenMux /api/v1/models USD rate (z-ai/glm-5-turbo)."
+    }
+  }
+}

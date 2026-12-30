@@ -1,0 +1,99 @@
+{
+  "changeId": "provider-nano-gpt-nano-gpt-0001",
+  "subject": "provider:nano-gpt/nano-gpt",
+  "subjectPath": "providers/nano-gpt/nano-gpt/provider.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T00:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of NanoGPT provider metadata.",
+  "sources": [
+    "source:nano-gpt/docs",
+    "source:nano-gpt/pricing",
+    "source:nano-gpt/models-api"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "NanoGPT"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:nano-gpt/nano-gpt"
+    },
+    {
+      "op": "add",
+      "path": "/homepage",
+      "newValue": "https://nano-gpt.com/"
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "en": "NanoGPT OpenAI-compatible multi-provider API at https://nano-gpt.com/api/v1 aggregating frontier and open-weight models with live USD token, cache, and long-context pricing.",
+        "zh-CN": "NanoGPT 兼容 OpenAI 协议的多供应商推理聚合接口（https://nano-gpt.com/api/v1），提供实时美元令牌、缓存读写及长上下文分层报价。"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/watchSources",
+      "newValue": [
+        {
+          "url": "https://nano-gpt.com/api/v1/models?detailed=true",
+          "kind": "models_api",
+          "format": "json",
+          "scope": [
+            "new_models",
+            "model_specs",
+            "pricing"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "NanoGPT Detailed Models JSON"
+        },
+        {
+          "url": "https://nano-gpt.com/pricing",
+          "kind": "pricing_page",
+          "format": "html",
+          "scope": [
+            "pricing"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "NanoGPT Pricing"
+        },
+        {
+          "url": "https://docs.nano-gpt.com/introduction",
+          "kind": "models_docs",
+          "format": "html",
+          "scope": [
+            "new_models",
+            "model_specs"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "NanoGPT Docs"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:nano-gpt/docs",
+        "source:nano-gpt/pricing",
+        "source:nano-gpt/models-api"
+      ]
+    }
+  ]
+}

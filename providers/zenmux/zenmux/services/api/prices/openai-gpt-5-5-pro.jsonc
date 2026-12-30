@@ -1,0 +1,65 @@
+{
+  "offer": "zenmux-openai-gpt-5-5-pro",
+  "service": "service:zenmux/zenmux/api",
+  "target": "model:openai/gpt-5.5-pro",
+  "seller": "org:zenmux/zenmux",
+  "billingEntity": "org:zenmux/zenmux",
+  "callIds": [
+    "openai/gpt-5.5-pro"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:zenmux/models-api",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "30",
+        "output": "180"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 272000,
+              "charges": {
+                "input": "30",
+                "output": "180"
+              }
+            },
+            "extended_context": {
+              "gt": 272000,
+              "charges": {
+                "input": "60",
+                "output": "270"
+              }
+            }
+          },
+          "source": "source:zenmux/models-api",
+          "note": "ZenMux prompt_tokens long-context threshold above 272,000 tokens."
+        }
+      },
+      "notes": "Verbatim ZenMux /api/v1/models USD rate (openai/gpt-5.5-pro)."
+    }
+  }
+}

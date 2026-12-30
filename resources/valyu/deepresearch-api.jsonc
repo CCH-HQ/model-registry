@@ -1,0 +1,89 @@
+{
+  "name": "Valyu DeepResearch API (POST /v1/deepresearch/tasks)",
+  "owner": "org:valyu/valyu",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Valyu DeepResearch API 提供按任务档位（instant、fast、standard、heavy、max）固定积分计费的多步自主深度研究接口，支持引用报告与图表交付。",
+    "en": "Valyu DeepResearch API executes multi-step autonomous research workflows with fixed credit tiers (instant, fast, standard, heavy, max) returning cited reports and charts."
+  },
+  "meter": "request",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:valyu/valyu-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:valyu/pricing",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "research": {
+          "price": "0.625",
+          "unit": "per_request",
+          "note": "Standard DeepResearch task = 100 credits ($0.625 PAYG at $0.00625/credit)."
+        }
+      },
+      "rules": {
+        "instant": {
+          "kind": "service_tier",
+          "tier": "instant",
+          "effect": "absolute_replace",
+          "affects": [
+            "research"
+          ],
+          "charges": {
+            "research": "0.05"
+          },
+          "source": "source:valyu/pricing",
+          "note": "Instant mode (short cited answer <30s): 8 credits ($0.05 PAYG)."
+        },
+        "fast": {
+          "kind": "service_tier",
+          "tier": "fast",
+          "effect": "absolute_replace",
+          "affects": [
+            "research"
+          ],
+          "charges": {
+            "research": "0.15625"
+          },
+          "source": "source:valyu/pricing",
+          "note": "Fast mode (narrow investigation/batches): 25 credits ($0.15625 PAYG)."
+        },
+        "heavy": {
+          "kind": "service_tier",
+          "tier": "heavy",
+          "effect": "absolute_replace",
+          "affects": [
+            "research"
+          ],
+          "charges": {
+            "research": "3.125"
+          },
+          "source": "source:valyu/pricing",
+          "note": "Heavy mode (complex multi-step briefs): 500 credits ($3.125 PAYG)."
+        },
+        "max": {
+          "kind": "service_tier",
+          "tier": "max",
+          "effect": "absolute_replace",
+          "affects": [
+            "research"
+          ],
+          "charges": {
+            "research": "15.625"
+          },
+          "source": "source:valyu/pricing",
+          "note": "Max mode (largest demanding research budget): 2,500 credits ($15.625 PAYG)."
+        }
+      },
+      "notes": "Fixed per-task credit pricing at $0.00625/credit PAYG: instant 8cr, fast 25cr, standard 100cr, heavy 500cr, max 2,500cr. Charts and PDF deliverables included."
+    }
+  },
+  "sources": [
+    "source:valyu/pricing",
+    "source:valyu/docs-home"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "offer": "nanogpt-qwen-qwen3-7-flash",
+  "service": "service:nano-gpt/nano-gpt/api",
+  "target": "model:alibaba/qwen3.7-flash",
+  "seller": "org:nano-gpt/nano-gpt",
+  "billingEntity": "org:nano-gpt/nano-gpt",
+  "callIds": [
+    "qwen/qwen3.7-flash"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:nano-gpt/models-api",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.03",
+        "output": "0.13",
+        "cache_read": "0.006",
+        "cache_write": "0.038",
+        "cache_write_1h": "0.038"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write",
+            "cache_write_1h"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 32000,
+              "charges": {
+                "input": "0.03",
+                "output": "0.13",
+                "cache_read": "0.006",
+                "cache_write": "0.038",
+                "cache_write_1h": "0.038"
+              }
+            },
+            "mid_context": {
+              "gt": 32000,
+              "lte": 256000,
+              "charges": {
+                "input": "0.1",
+                "output": "0.4",
+                "cache_read": "0.02",
+                "cache_write": "0.125",
+                "cache_write_1h": "0.125"
+              }
+            },
+            "extended_context": {
+              "gt": 256000,
+              "charges": {
+                "input": "0.2",
+                "output": "0.8",
+                "cache_read": "0.04",
+                "cache_write": "0.25",
+                "cache_write_1h": "0.25"
+              }
+            }
+          },
+          "source": "source:nano-gpt/models-api",
+          "note": "NanoGPT 3-tier prompt-length thresholds at 32,000 and 256,000 tokens."
+        }
+      },
+      "notes": "Verbatim NanoGPT /api/v1/models?detailed=true USD rate (qwen/qwen3.7-flash). Extended 1h cache write is $0.038/1M tokens."
+    }
+  }
+}

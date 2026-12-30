@@ -1,0 +1,99 @@
+{
+  "changeId": "provider-featherless-featherless-0001",
+  "subject": "provider:featherless/featherless",
+  "subjectPath": "providers/featherless/featherless/provider.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T00:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of Featherless AI provider metadata.",
+  "sources": [
+    "source:featherless/docs",
+    "source:featherless/pricing",
+    "source:featherless/models-api"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Featherless AI"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:featherless/featherless"
+    },
+    {
+      "op": "add",
+      "path": "/homepage",
+      "newValue": "https://featherless.ai/"
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "en": "Featherless AI serverless OpenAI-compatible inference API at https://api.featherless.ai/v1 exposing open-weight foundation models with live USD per-million-token pricing.",
+        "zh-CN": "Featherless AI 兼容 OpenAI 协议的无服务器推理接口（https://api.featherless.ai/v1），面向主流开源基础模型提供实时每百万令牌美元报价。"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/watchSources",
+      "newValue": [
+        {
+          "url": "https://api.featherless.ai/v1/models",
+          "kind": "models_api",
+          "format": "json",
+          "scope": [
+            "new_models",
+            "model_specs",
+            "pricing"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "Featherless Live Models JSON"
+        },
+        {
+          "url": "https://featherless.ai/pricing",
+          "kind": "pricing_page",
+          "format": "html",
+          "scope": [
+            "pricing"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "Featherless Pricing"
+        },
+        {
+          "url": "https://featherless.ai/docs/overview",
+          "kind": "models_docs",
+          "format": "html",
+          "scope": [
+            "new_models",
+            "model_specs"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "Featherless Documentation"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:featherless/docs",
+        "source:featherless/pricing",
+        "source:featherless/models-api"
+      ]
+    }
+  ]
+}

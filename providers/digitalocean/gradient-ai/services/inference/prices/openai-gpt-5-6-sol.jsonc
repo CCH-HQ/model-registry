@@ -1,0 +1,111 @@
+{
+  "offer": "digitalocean-inference-openai-gpt-5-6-sol",
+  "service": "service:digitalocean/gradient-ai/inference",
+  "target": "model:openai/gpt-5.6-sol",
+  "seller": "org:digitalocean/digitalocean",
+  "billingEntity": "org:digitalocean/digitalocean",
+  "callIds": [
+    "openai-gpt-5.6-sol"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:digitalocean/inference-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "5",
+        "output": "30",
+        "cache_read": "0.5",
+        "cache_write": "6.25"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 272000,
+              "charges": {
+                "input": "5",
+                "output": "30",
+                "cache_read": "0.5",
+                "cache_write": "6.25"
+              }
+            },
+            "extended_context": {
+              "gt": 272000,
+              "charges": {
+                "input": "10",
+                "output": "45",
+                "cache_read": "1",
+                "cache_write": "12.5"
+              }
+            }
+          },
+          "source": "source:digitalocean/inference-pricing",
+          "note": "Standard tier long-context pricing above 272K input tokens."
+        },
+        "fast_mode": {
+          "kind": "service_tier",
+          "tier": "fast",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "charges": {
+            "input": "10",
+            "output": "60",
+            "cache_read": "1",
+            "cache_write": "12.5"
+          },
+          "source": "source:digitalocean/inference-pricing",
+          "note": "DigitalOcean Fast Mode serverless processing tier. Above 272K tokens: Input $20, Output $90 per 1M tokens."
+        },
+        "flex_mode": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "charges": {
+            "input": "2.5",
+            "output": "15",
+            "cache_read": "0.25",
+            "cache_write": "3.125"
+          },
+          "source": "source:digitalocean/inference-pricing",
+          "note": "DigitalOcean Flex Mode serverless processing tier. Above 272K tokens: Input $5, Output $22.5 per 1M tokens."
+        }
+      },
+      "notes": "Verbatim DigitalOcean Serverless Inference USD rate for GPT-5.6 Sol (openai-gpt-5.6-sol)."
+    }
+  }
+}

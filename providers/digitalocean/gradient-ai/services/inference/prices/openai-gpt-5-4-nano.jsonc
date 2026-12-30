@@ -1,0 +1,54 @@
+{
+  "offer": "digitalocean-inference-openai-gpt-5-4-nano",
+  "service": "service:digitalocean/gradient-ai/inference",
+  "target": "model:openai/gpt-5.4-nano",
+  "seller": "org:digitalocean/digitalocean",
+  "billingEntity": "org:digitalocean/digitalocean",
+  "callIds": [
+    "openai-gpt-5.4-nano"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:digitalocean/inference-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.2",
+        "output": "1.25",
+        "cache_read": "0.02"
+      },
+      "rules": {
+        "flex_mode": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "charges": {
+            "input": "0.1",
+            "output": "0.625",
+            "cache_read": "0.01"
+          },
+          "source": "source:digitalocean/inference-pricing",
+          "note": "DigitalOcean Flex Mode serverless processing tier."
+        }
+      },
+      "notes": "Verbatim DigitalOcean Serverless Inference USD rate for GPT-5.4 nano (openai-gpt-5.4-nano)."
+    }
+  }
+}

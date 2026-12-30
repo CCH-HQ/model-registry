@@ -1,0 +1,54 @@
+{
+  "offer": "telnyx-ai-zai-org-glm-5-3-flash",
+  "service": "service:telnyx/telnyx-ai/inference",
+  "target": "model:zhipu/glm-5.3-flash",
+  "seller": "org:telnyx/telnyx",
+  "billingEntity": "org:telnyx/telnyx",
+  "callIds": [
+    "zai-org/GLM-5.3-Flash"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:telnyx/inference-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.135",
+        "cache_read": "0.027",
+        "output": "0.45"
+      },
+      "rules": {
+        "priority_tier": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "charges": {
+            "input": "1.35",
+            "cache_read": "0.27",
+            "output": "4.5"
+          },
+          "source": "source:telnyx/inference-pricing",
+          "note": "Telnyx Priority service_tier='priority' low-latency serving rate."
+        }
+      },
+      "notes": "Verbatim Telnyx Inference API USD rate for zai-org/GLM-5.3-Flash."
+    }
+  }
+}

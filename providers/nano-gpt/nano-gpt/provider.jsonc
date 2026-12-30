@@ -1,0 +1,52 @@
+{
+  "name": "NanoGPT",
+  "operator": "org:nano-gpt/nano-gpt",
+  "homepage": "https://nano-gpt.com/",
+  "description": {
+    "en": "NanoGPT OpenAI-compatible multi-provider API at https://nano-gpt.com/api/v1 aggregating frontier and open-weight models with live USD token, cache, and long-context pricing.",
+    "zh-CN": "NanoGPT 兼容 OpenAI 协议的多供应商推理聚合接口（https://nano-gpt.com/api/v1），提供实时美元令牌、缓存读写及长上下文分层报价。"
+  },
+  "watchSources": [
+    {
+      "url": "https://nano-gpt.com/api/v1/models?detailed=true",
+      "kind": "models_api",
+      "format": "json",
+      "scope": [
+        "new_models",
+        "model_specs",
+        "pricing"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "NanoGPT Detailed Models JSON"
+    },
+    {
+      "url": "https://nano-gpt.com/pricing",
+      "kind": "pricing_page",
+      "format": "html",
+      "scope": [
+        "pricing"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "NanoGPT Pricing"
+    },
+    {
+      "url": "https://docs.nano-gpt.com/introduction",
+      "kind": "models_docs",
+      "format": "html",
+      "scope": [
+        "new_models",
+        "model_specs"
+      ],
+      "authRequired": false,
+      "official": true,
+      "label": "NanoGPT Docs"
+    }
+  ],
+  "sources": [
+    "source:nano-gpt/docs",
+    "source:nano-gpt/pricing",
+    "source:nano-gpt/models-api"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "name": "Valyu DeepResearch Optional Capabilities & Deliverables",
+  "owner": "org:valyu/valyu",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Valyu DeepResearch 可选工具与文档交付附加资源，涵盖沙箱代码执行、无头浏览器会话、网页截图、X 检索、扫描件 OCR 以及 Office/HTML 报告导出。",
+    "en": "Valyu optional agentic tool and deliverable add-ons for DeepResearch tasks covering sandboxed code execution, headless browser sessions, screenshots, X search, OCR, and structured document exports."
+  },
+  "meter": "request",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:valyu/valyu-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:valyu/pricing",
+      "unit": "per_request",
+      "pricingStatus": "public",
+      "charges": {
+        "code_execution": {
+          "price": "0.1",
+          "unit": "per_request",
+          "note": "Code execution = 16 credits per successful run ($0.10 PAYG)."
+        }
+      },
+      "rules": {
+        "screenshots": {
+          "kind": "service_tier",
+          "tier": "screenshots",
+          "effect": "absolute_replace",
+          "affects": [
+            "code_execution"
+          ],
+          "charges": {
+            "code_execution": "0.05"
+          },
+          "source": "source:valyu/pricing",
+          "note": "Screenshots: 8 credits per successful screenshot ($0.05 PAYG)."
+        },
+        "browser-use": {
+          "kind": "service_tier",
+          "tier": "browser_use",
+          "effect": "absolute_replace",
+          "affects": [
+            "code_execution"
+          ],
+          "charges": {
+            "code_execution": "0.3"
+          },
+          "source": "source:valyu/pricing",
+          "note": "Browser use: 48 credits per successful session ($0.30 PAYG)."
+        },
+        "x-search": {
+          "kind": "service_tier",
+          "tier": "x_search",
+          "effect": "absolute_replace",
+          "affects": [
+            "code_execution"
+          ],
+          "charges": {
+            "code_execution": "0.2"
+          },
+          "source": "source:valyu/pricing",
+          "note": "X search: 32 credits per call returning posts ($0.20 PAYG)."
+        },
+        "office-deliverables": {
+          "kind": "service_tier",
+          "tier": "office_files",
+          "effect": "absolute_replace",
+          "affects": [
+            "code_execution"
+          ],
+          "charges": {
+            "code_execution": "0.34375"
+          },
+          "source": "source:valyu/pricing",
+          "note": "Excel/PowerPoint/Word deliverables: 55 credits per file ($0.34375 PAYG); HTML deliverables 100cr ($0.625); OCR 2.4cr/page ($0.015)."
+        }
+      },
+      "notes": "Optional DeepResearch capability charges at $0.00625/credit PAYG: screenshots 8cr, code execution 16cr, X search 32cr, browser use 48cr, Office deliverables 55cr, HTML 100cr, OCR 2.4cr/page."
+    }
+  },
+  "sources": [
+    "source:valyu/pricing",
+    "source:valyu/docs-home"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "offer": "zenmux-openai-gpt-5-6-luna",
+  "service": "service:zenmux/zenmux/api",
+  "target": "model:openai/gpt-5.6-luna",
+  "seller": "org:zenmux/zenmux",
+  "billingEntity": "org:zenmux/zenmux",
+  "callIds": [
+    "openai/gpt-5.6-luna"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:zenmux/models-api",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.2",
+        "output": "1.2",
+        "cache_read": "0.02",
+        "cache_write": "0.25"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 272000,
+              "charges": {
+                "input": "0.2",
+                "output": "1.2",
+                "cache_read": "0.02",
+                "cache_write": "0.25"
+              }
+            },
+            "extended_context": {
+              "gt": 272000,
+              "charges": {
+                "input": "0.4",
+                "output": "1.8",
+                "cache_read": "0.04",
+                "cache_write": "0.5"
+              }
+            }
+          },
+          "source": "source:zenmux/models-api",
+          "note": "ZenMux prompt_tokens long-context threshold above 272,000 tokens."
+        }
+      },
+      "notes": "Verbatim ZenMux /api/v1/models USD rate (openai/gpt-5.6-luna)."
+    }
+  }
+}

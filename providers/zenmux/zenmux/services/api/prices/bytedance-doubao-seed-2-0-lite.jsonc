@@ -1,0 +1,79 @@
+{
+  "offer": "zenmux-bytedance-doubao-seed-2-0-lite",
+  "service": "service:zenmux/zenmux/api",
+  "target": "model:bytedance/doubao-seed-2-0-lite",
+  "seller": "org:zenmux/zenmux",
+  "billingEntity": "org:zenmux/zenmux",
+  "callIds": [
+    "bytedance/doubao-seed-2.0-lite"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:zenmux/models-api",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.09",
+        "output": "0.51",
+        "cache_read": "0.02",
+        "cache_write_1h": "0.0024"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "band_0": {
+              "lte": 32000,
+              "charges": {
+                "input": "0.09",
+                "output": "0.51",
+                "cache_read": "0.02"
+              }
+            },
+            "band_1": {
+              "gt": 32000,
+              "charges": {
+                "input": "0.13",
+                "output": "0.76",
+                "cache_read": "0.03"
+              },
+              "lte": 128000
+            },
+            "band_2": {
+              "gt": 128000,
+              "charges": {
+                "input": "0.25",
+                "output": "1.51",
+                "cache_read": "0.05"
+              }
+            }
+          },
+          "source": "source:zenmux/models-api",
+          "note": "ZenMux multi-band prompt_tokens volume pricing."
+        }
+      },
+      "notes": "Verbatim ZenMux /api/v1/models USD rate (bytedance/doubao-seed-2.0-lite). Extended 1h prompt cache write is $0.0024/1M tokens."
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "changeId": "service-zenmux-zenmux-api-0001",
+  "subject": "service:zenmux/zenmux/api",
+  "subjectPath": "providers/zenmux/zenmux/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T00:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of ZenMux Unified Inference API service definition.",
+  "sources": [
+    "source:zenmux/docs",
+    "source:zenmux/pricing",
+    "source:zenmux/models-api"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ZenMux Unified Inference API"
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:zenmux/zenmux"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:zenmux/zenmux"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:zenmux/zenmux"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:zenmux/zenmux"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "external",
+        "sale": "resale",
+        "operation": "upstream",
+        "routing": "aggregate",
+        "authorization": "unverified"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-compatible",
+        "anthropic-messages"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://zenmux.ai/api/v1",
+          "protocol": "openai-compatible",
+          "accessRegion": "global",
+          "processingScope": "global"
+        },
+        {
+          "url": "https://zenmux.ai/api/anthropic",
+          "protocol": "anthropic-messages",
+          "accessRegion": "global",
+          "processingScope": "global"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:zenmux/docs",
+        "source:zenmux/pricing",
+        "source:zenmux/models-api"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Telnyx Embeddings (gte-large)",
+  "owner": "org:telnyx/telnyx",
+  "category": "other",
+  "description": {
+    "zh-CN": "Telnyx 托管的 gte-large 文本向量嵌入资源，通过 POST /v2/ai/openai/embeddings 接口按每千输入令牌计费。",
+    "en": "Telnyx hosted text embedding resource backed by thenlper/gte-large on POST /v2/ai/openai/embeddings."
+  },
+  "meter": "token",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:telnyx/telnyx-ai/inference"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:telnyx/inference-pricing",
+      "unit": "per_1k_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "0.0001",
+          "unit": "per_1k_tokens",
+          "note": "$0.0001 per 1K tokens ($0.10 per 1M tokens)."
+        }
+      },
+      "notes": "Verbatim rate from Telnyx Inference API 'Other services' pricing table."
+    }
+  },
+  "sources": [
+    "source:telnyx/inference-pricing",
+    "source:telnyx/inference-models"
+  ]
+}

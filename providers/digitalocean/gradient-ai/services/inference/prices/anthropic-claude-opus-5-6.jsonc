@@ -1,0 +1,60 @@
+{
+  "offer": "digitalocean-inference-anthropic-claude-opus-5-6",
+  "service": "service:digitalocean/gradient-ai/inference",
+  "target": "model:anthropic/claude-opus-5-6",
+  "seller": "org:digitalocean/digitalocean",
+  "billingEntity": "org:digitalocean/digitalocean",
+  "callIds": [
+    "anthropic-claude-opus-5.6"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:digitalocean/inference-pricing",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "4",
+        "output": "20",
+        "cache_read": "0.4",
+        "cache_write": "5",
+        "cache_write_1h": "8"
+      },
+      "rules": {
+        "fast_mode": {
+          "kind": "service_tier",
+          "tier": "fast",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write",
+            "cache_write_1h"
+          ],
+          "charges": {
+            "input": "8",
+            "output": "40",
+            "cache_read": "0.8",
+            "cache_write": "10",
+            "cache_write_1h": "16"
+          },
+          "source": "source:digitalocean/inference-pricing",
+          "note": "DigitalOcean Fast Mode serverless processing tier."
+        }
+      },
+      "notes": "Verbatim DigitalOcean Serverless Inference USD rate for Claude Opus 5.6 (anthropic-claude-opus-5.6). Extended 1h prompt cache write is $8/1M tokens."
+    }
+  }
+}

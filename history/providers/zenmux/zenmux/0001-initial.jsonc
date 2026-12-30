@@ -1,0 +1,99 @@
+{
+  "changeId": "provider-zenmux-zenmux-0001",
+  "subject": "provider:zenmux/zenmux",
+  "subjectPath": "providers/zenmux/zenmux/provider.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T00:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of ZenMux provider metadata.",
+  "sources": [
+    "source:zenmux/docs",
+    "source:zenmux/pricing",
+    "source:zenmux/models-api"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ZenMux"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:zenmux/zenmux"
+    },
+    {
+      "op": "add",
+      "path": "/homepage",
+      "newValue": "https://zenmux.ai/"
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "en": "ZenMux unified multi-provider inference aggregator at https://zenmux.ai/api/v1 exposing frontier text, reasoning, image, audio, and video models with live USD per-million-token and cache pricing.",
+        "zh-CN": "ZenMux 多供应商统一推理聚合服务（https://zenmux.ai/api/v1），覆盖文本、推理、图像、音频与视频前沿模型，并提供实时美元令牌及提示词缓存报价。"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/watchSources",
+      "newValue": [
+        {
+          "url": "https://zenmux.ai/api/v1/models",
+          "kind": "models_api",
+          "format": "json",
+          "scope": [
+            "new_models",
+            "model_specs",
+            "pricing"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "ZenMux Live Models JSON"
+        },
+        {
+          "url": "https://zenmux.ai/pricing",
+          "kind": "pricing_page",
+          "format": "html",
+          "scope": [
+            "pricing"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "ZenMux Pricing"
+        },
+        {
+          "url": "https://zenmux.ai/docs/",
+          "kind": "models_docs",
+          "format": "html",
+          "scope": [
+            "new_models",
+            "model_specs"
+          ],
+          "authRequired": false,
+          "official": true,
+          "label": "ZenMux Documentation"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:zenmux/docs",
+        "source:zenmux/pricing",
+        "source:zenmux/models-api"
+      ]
+    }
+  ]
+}

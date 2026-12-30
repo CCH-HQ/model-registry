@@ -1,0 +1,63 @@
+{
+  "name": "Valyu Monitor API",
+  "owner": "org:valyu/valyu",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Valyu Monitor API 面向科研预印本、PubMed 生物医学文献、临床试验库及欧美专利数据库提供按天固定积分计费的自动化追踪监测服务。",
+    "en": "Valyu Monitor API continuously watches scientific preprint servers, PubMed, clinical trial registries, and US/EU patent feeds on a fixed daily credit schedule."
+  },
+  "meter": "request",
+  "invocationModes": [
+    "api_endpoint"
+  ],
+  "applicableServices": [
+    "service:valyu/valyu-api/api"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:valyu/pricing",
+      "unit": "per_day",
+      "pricingStatus": "public",
+      "charges": {
+        "monitor": {
+          "price": "0.25",
+          "unit": "per_day",
+          "note": "arXiv monitor = 40 credits/day ($0.25/day PAYG at $0.00625/credit)."
+        }
+      },
+      "rules": {
+        "pubmed": {
+          "kind": "service_tier",
+          "tier": "pubmed",
+          "effect": "absolute_replace",
+          "affects": [
+            "monitor"
+          ],
+          "charges": {
+            "monitor": "0.125"
+          },
+          "source": "source:valyu/pricing",
+          "note": "PubMed daily monitor: 20 credits/day ($0.125/day PAYG)."
+        },
+        "specialty-feeds": {
+          "kind": "service_tier",
+          "tier": "specialty",
+          "effect": "absolute_replace",
+          "affects": [
+            "monitor"
+          ],
+          "charges": {
+            "monitor": "0.03125"
+          },
+          "source": "source:valyu/pricing",
+          "note": "bioRxiv, medRxiv, chemRxiv, clinicaltrials, patents_us, patents_eu: 5 credits/day each ($0.03125/day PAYG)."
+        }
+      },
+      "notes": "Daily source monitoring rates at $0.00625/credit PAYG: arXiv 40cr/day, PubMed 20cr/day, bioRxiv/medRxiv/chemRxiv/clinicaltrials/patents_us/patents_eu 5cr/day each."
+    }
+  },
+  "sources": [
+    "source:valyu/pricing",
+    "source:valyu/docs-home"
+  ]
+}
