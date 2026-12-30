@@ -1,0 +1,89 @@
+{
+  "changeId": "audioshake-service-api-0001",
+  "subject": "service:audioshake/audioshake/api",
+  "subjectPath": "providers/audioshake/audioshake/services/api/service.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T13:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of AudioShake Tasks REST API service (EXT-WAVE14-ORGS-A R18).",
+  "sources": [
+    "source:audioshake/docs-quickstart",
+    "source:audioshake/docs-models",
+    "source:audioshake/docs-billing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "AudioShake Tasks REST API"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:audioshake/audioshake"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:audioshake/audioshake"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:audioshake/audioshake"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "audioshake-rest"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.audioshake.ai/tasks",
+          "protocol": "audioshake-rest",
+          "accessRegion": "global",
+          "processingScope": "global"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:audioshake/docs-quickstart",
+        "source:audioshake/docs-models",
+        "source:audioshake/docs-billing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Credit-metered per minute of source audio rounded up to the nearest whole minute. Dashboard credit purchase USD unit rate is not publicly listed on developer.audioshake.ai/billing.md, so bindings use pricingStatus='unpriced' with exact credit multipliers recorded in notes."
+    }
+  ]
+}

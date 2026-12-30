@@ -1,0 +1,74 @@
+{
+  "name": "Whisper-NER Tag-and-Mask v1",
+  "publisher": "org:aiola/aiola",
+  "family": "family:aiola/whisper-ner",
+  "positioning": [
+    "asr",
+    "open_weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-10-31",
+    "dateStatus": "confirmed",
+    "sourceKind": "model_card",
+    "source": "source:aiola/hf-whisper-ner-tag-mask"
+  },
+  "architecture": {
+    "kind": "encoder_decoder_asr",
+    "openWeights": true,
+    "license": "mit",
+    "weightsUrl": "https://huggingface.co/aiola/whisper-ner-tag-and-mask-v1",
+    "modelCardUrl": "https://huggingface.co/aiola/whisper-ner-tag-and-mask-v1",
+    "parameters": {
+      "total": {
+        "raw": "1.55B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "Whisper-NER Tag-and-Mask v1 是 aiOla 基于 Whisper-NER 联合架构推出的隐私实体标注与掩码脱敏专用变体。模型在一次音频解码过程中同步执行语音转写、敏感实体识别与自动脱敏掩码替换，可根据提示词对个人身份信息、医疗字段或财务敏感词执行即时遮蔽，减少敏感明文在中间日志中暴露的风险。模型权重以 MIT 许可在 Hugging Face 发布，面向医疗问诊、呼叫中心质检及受监管行业的合规语音转写场景。",
+    "en": "Whisper-NER Tag-and-Mask v1 is a specialized privacy-redaction variant of aiOla's joint Whisper-NER architecture that performs speech transcription, sensitive entity tagging, and automated masking within a single end-to-end decoding pass. Accepting audio and target redaction entity prompts, it detects personally identifiable, financial, or clinical terms directly during transcription and replaces or tags them before downstream storage, limiting raw sensitive-text exposure. Published under the MIT license on Hugging Face, it targets regulated contact centers, healthcare documentation, and compliance-focused voice pipelines."
+  },
+  "sources": [
+    "source:aiola/hf-whisper-ner-tag-mask",
+    "source:aiola/arxiv-whisper-ner"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:7d9bdd29d6fd9513c6dde24d9b3f6f0e5f6c35f99d0fdbf515831c1c88e64303",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:7d9bdd29d6fd9513c6dde24d9b3f6f0e5f6c35f99d0fdbf515831c1c88e64303",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

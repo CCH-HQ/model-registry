@@ -1,0 +1,76 @@
+{
+  "name": "Spark-TTS-0.5B",
+  "publisher": "org:sparkaudio/sparkaudio",
+  "family": "family:sparkaudio/spark-tts",
+  "positioning": [
+    "tts",
+    "voice_cloning",
+    "open_weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-02-27",
+    "dateStatus": "confirmed",
+    "sourceKind": "model_card",
+    "source": "source:sparkaudio/hf-spark-tts-0-5b"
+  },
+  "architecture": {
+    "kind": "llm_tts",
+    "openWeights": true,
+    "license": "cc-by-nc-sa-4.0",
+    "weightsUrl": "https://huggingface.co/SparkAudio/Spark-TTS-0.5B",
+    "modelCardUrl": "https://huggingface.co/SparkAudio/Spark-TTS-0.5B",
+    "parameters": {
+      "total": {
+        "raw": "0.5B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "audio"
+    ],
+    "output": [
+      "audio"
+    ]
+  },
+  "description": {
+    "zh-CN": "Spark-TTS-0.5B 是 SparkAudio 基于 Qwen2.5-0.5B-Instruct 主干与 BiCodec 单流解耦声学编解码器构建的开源文本转语音模型，参数规模约 5 亿。模型将语音分解为低比特率语义标记与全局说话人属性标记，无需额外声码器即可由大语言模型直接重建音频波形，支持中英双语零样本音色克隆及性别、音高、语速等虚拟声线定制。代码基于 Apache-2.0 开放，模型权重遵循 CC-BY-NC-SA-4.0 许可，适合学术研究与非商业语音合成。",
+    "en": "Spark-TTS-0.5B is an open-weight text-to-speech model from SparkAudio built directly on a Qwen2.5-0.5B-Instruct backbone paired with the BiCodec single-stream decoupled speech tokenizer, totaling roughly 500 million parameters. By decomposing audio into low-bitrate semantic tokens and fixed-length global speaker attribute tokens, the language model reconstructs speech waveforms directly without a separate diffusion or flow-matching acoustic decoder. Supporting Chinese and English zero-shot voice cloning alongside controllable gender, pitch, and speaking-rate synthesis, its code is Apache-2.0 while weights are licensed under CC-BY-NC-SA-4.0 for non-commercial and academic workflows."
+  },
+  "sources": [
+    "source:sparkaudio/hf-spark-tts-0-5b",
+    "source:sparkaudio/github-spark-tts",
+    "source:sparkaudio/arxiv-spark-tts"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:8bfb2e1af2e16af156197117747f5f98c999219d147532df742719bb95cee480",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:8bfb2e1af2e16af156197117747f5f98c999219d147532df742719bb95cee480",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

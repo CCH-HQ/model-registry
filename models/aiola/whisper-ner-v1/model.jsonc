@@ -1,0 +1,74 @@
+{
+  "name": "Whisper-NER v1",
+  "publisher": "org:aiola/aiola",
+  "family": "family:aiola/whisper-ner",
+  "positioning": [
+    "asr",
+    "open_weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-09-23",
+    "dateStatus": "confirmed",
+    "sourceKind": "model_card",
+    "source": "source:aiola/hf-whisper-ner-v1"
+  },
+  "architecture": {
+    "kind": "encoder_decoder_asr",
+    "openWeights": true,
+    "license": "mit",
+    "weightsUrl": "https://huggingface.co/aiola/whisper-ner-v1",
+    "modelCardUrl": "https://huggingface.co/aiola/whisper-ner-v1",
+    "parameters": {
+      "total": {
+        "raw": "1.55B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "Whisper-NER v1 是 aiOla 发布的端到端联合语音识别与开放域命名实体识别开源模型，配套论文 arXiv:2409.08107。模型在单个编码器-解码器框架内接收音频及用户指定的目标实体类别提示，同步完成语音转写与内联实体边界标注，避免了传统先转写后抽实体级联管线带来的误差累积与延迟叠加。权重采用 MIT 许可协议在 Hugging Face 开放，适合企业工单记录、金融合规质检以及语音触发式结构化信息抽取工作流。",
+    "en": "Whisper-NER v1 is an open-weight unified speech recognition and open-domain named entity recognition model from aiOla accompanying arXiv:2409.08107. Within a single encoder-decoder pass, it accepts speech audio together with user-supplied entity-type prompts and emits transcribed text annotated inline with entity spans, eliminating error propagation and extra latency from cascaded ASR-plus-NLP pipelines. Released under the MIT license on Hugging Face, Whisper-NER v1 supports custom entity schemas for enterprise voice logging, compliance auditing, and structured information extraction directly from spoken audio."
+  },
+  "sources": [
+    "source:aiola/hf-whisper-ner-v1",
+    "source:aiola/arxiv-whisper-ner"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:a88bcea0138c450da30a69fd800714334352d80e97b421360fe0d6306f7e292e",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:a88bcea0138c450da30a69fd800714334352d80e97b421360fe0d6306f7e292e",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

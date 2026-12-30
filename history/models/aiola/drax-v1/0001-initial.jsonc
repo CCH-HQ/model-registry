@@ -1,0 +1,139 @@
+{
+  "changeId": "aiola-model-drax-v1-0001",
+  "subject": "model:aiola/drax-v1",
+  "subjectPath": "models/aiola/drax-v1/model.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T13:15:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial onboarding of DRAX v1 model (EXT-WAVE14-ORGS-A R18).",
+  "sources": [
+    "source:aiola/hf-drax-v1",
+    "source:aiola/arxiv-drax"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "DRAX v1"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:aiola/aiola"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:aiola/drax"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "asr",
+        "open_weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-09-30",
+        "dateStatus": "confirmed",
+        "sourceKind": "model_card",
+        "source": "source:aiola/hf-drax-v1"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "discrete_flow_matching_asr",
+        "openWeights": true,
+        "license": "cc-by-4.0",
+        "weightsUrl": "https://huggingface.co/aiola/drax-v1",
+        "modelCardUrl": "https://huggingface.co/aiola/drax-v1",
+        "parameters": {
+          "total": {
+            "raw": "1.2B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "DRAX v1 是 aiOla 发布的离散流匹配非自回归语音识别开源模型，参数规模约 12 亿，将预训练 Whisper Large 声学编码器与基于 DiT 的并行文本解码器相结合，以少量去噪步并行生成完整转写文本。模型官方支持英语、德语、西班牙语、法语、意大利语、葡萄牙语、荷兰语与波兰语共 8 种语言，输入音频波形并输出转写文本。其权重按 CC-BY-4.0 协议在 Hugging Face 公开发布并配套 arXiv:2510.04162 技术论文，适合高吞吐离线转写与低延迟语音研究。",
+        "en": "DRAX v1 is an open-weight non-autoregressive automatic speech recognition model from aiOla with roughly 1.2 billion parameters, combining a pretrained Whisper Large acoustic encoder with a Diffusion Transformer decoder trained via discrete flow matching to emit full transcripts in parallel. Officially supporting eight languages—English, German, Spanish, French, Italian, Portuguese, Dutch, and Polish—it accepts raw speech audio and outputs text transcriptions. Published under CC-BY-4.0 on Hugging Face alongside arXiv:2510.04162, DRAX v1 targets high-throughput batch transcription and parallel speech decoding research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:aiola/hf-drax-v1",
+        "source:aiola/arxiv-drax"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:19d41bbc42ccdc37335f369560f5319680757fe39be21abe20164f606e4b94b5",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:19d41bbc42ccdc37335f369560f5319680757fe39be21abe20164f606e4b94b5",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    }
+  ]
+}
