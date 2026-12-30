@@ -1,0 +1,144 @@
+{
+  "changeId": "model-robbyant-lingbot-map-v2-base-streaming-initial",
+  "subject": "model:robbyant/lingbot-map-v2-base-streaming",
+  "subjectPath": "models/robbyant/lingbot-map-v2-base-streaming/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of LingBot-Map v2 Base Streaming model record (Round 22).",
+  "sources": [
+    "source:robbyant/hf-map-v2",
+    "source:robbyant/home"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "vision",
+        "openWeights": true,
+        "license": "CC-BY-NC-4.0",
+        "parameters": {
+          "total": {
+            "raw": "1.16B",
+            "exact": 1156796676
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "LingBot-Map v2 Base Streaming 是 Robbyant 第二代流式在线三维建图基础模型，精确参数量约十一点五七亿并采用 CC-BY-NC-4.0 许可发布。模型支持按帧增量流式更新持久空间记忆，在机器人持续移动探索未知环境过程中实时维护低漂移三维地图与相机位姿估计，适用于长时序具身导航研究。",
+        "en": "LingBot-Map v2 Base Streaming is Robbyant's 1.16-billion-parameter CC-BY-NC-4.0 second-generation streaming 3D spatial mapping model tailored for continuous embodied exploration. Rather than re-running offline full-sequence batch optimization, it maintains persistent incremental spatial memory frame by frame as a robot traverses unfamiliar rooms and corridors, updating local geometry and global camera pose estimates online with reduced cumulative drift. Designed for academic robotics stacks, it supports long-horizon visual navigation, mobile manipulation, and real-time geometric scene reconstruction."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:0f8d24908420925aa076a806a4a23dd3dbb969726972ea0795c7efa963351ffb",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:0f8d24908420925aa076a806a4a23dd3dbb969726972ea0795c7efa963351ffb",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:robbyant/lingbot"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "video"
+        ],
+        "output": [
+          "image"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LingBot-Map v2 Base Streaming"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized",
+        "realtime"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:robbyant/robbyant"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-26",
+        "dateStatus": "confirmed",
+        "source": "source:robbyant/hf-map-v2",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:robbyant/hf-map-v2",
+        "source:robbyant/home"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-understanding",
+        "3d-generation"
+      ]
+    }
+  ]
+}

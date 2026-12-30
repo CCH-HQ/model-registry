@@ -1,0 +1,143 @@
+{
+  "changeId": "model-isaacus-kanon-2-reranker-initial",
+  "subject": "model:isaacus/kanon-2-reranker",
+  "subjectPath": "models/isaacus/kanon-2-reranker/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Kanon 2 Reranker model record (Round 22).",
+  "sources": [
+    "source:isaacus/docs-pricing",
+    "source:isaacus/docs"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Kanon 2 Reranker 是 Isaacus 专为法律检索精排阶段设计的交叉编码器重排模型，用于对初筛召回的判例段落、合同条款与监管指引进行精细相关性打分。模型通过联合交互编码查询与候选文档，精准识别法律问题要点、适用条件与反例信息，显著提升法律检索增强生成系统与案例研究平台的顶部召回质量。",
+        "en": "Kanon 2 Reranker is Isaacus's legal-domain cross-encoder reranking model built for second-stage relevance scoring over candidate court decisions, statutory sections, and contract clauses. By jointly attending across query-document pairs up to 16,384 tokens, it resolves subtle doctrinal applicability, jurisdictional constraints, and carve-outs that dense bi-encoders can miss, improving top-k precision in legal search engines, litigation research platforms, and citation-grounded RAG workflows where surfacing authoritative legal passages directly governs downstream answer reliability."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:c6d2e0fa5f8a6f1ab0c9b4f13563c600110a0b1798736c6ddc038211ab94463d",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:c6d2e0fa5f8a6f1ab0c9b4f13563c600110a0b1798736c6ddc038211ab94463d",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:isaacus/kanon"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 16384
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Kanon 2 Reranker"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:isaacus/isaacus"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-11-01",
+        "dateStatus": "pending",
+        "source": "source:isaacus/docs-pricing",
+        "sourceKind": "pricing_page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:isaacus/docs-pricing",
+        "source:isaacus/docs"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "rerank",
+        "search"
+      ]
+    }
+  ]
+}

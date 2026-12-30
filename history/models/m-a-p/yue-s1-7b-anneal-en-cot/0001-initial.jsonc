@@ -1,0 +1,143 @@
+{
+  "changeId": "model-m-a-p-yue-s1-7b-anneal-en-cot-initial",
+  "subject": "model:m-a-p/yue-s1-7b-anneal-en-cot",
+  "subjectPath": "models/m-a-p/yue-s1-7b-anneal-en-cot/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of YuE-s1-7B (Stage 1 EN CoT) model record (Round 22).",
+  "sources": [
+    "source:m-a-p/hf-yue-s1",
+    "source:m-a-p/github-yue"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "audio",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "parameters": {
+          "total": {
+            "raw": "6.22B",
+            "exact": 6224613376
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "YuE-s1-7B（Stage 1 EN CoT）是 M-A-P 开源全曲音乐生成框架 YuE 的第一阶段主干语义令牌模型，参数量约六十二点二亿并以 Apache-2.0 协议开放权重。模型引入双轨人声与伴奏交替令牌建模及思维链风格控制机制，根据完整歌词与曲风描述生成长达数分钟的连贯音乐语义骨架，供第二阶段声学模型细化还原。",
+        "en": "YuE-s1-7B (Stage 1 EN CoT) is the 6.22-billion-parameter Apache-2.0 first-stage semantic music language model in Multimodal Art Projection's two-stage YuE full-song generation system. Combining track-decoupled vocal and accompaniment token prediction with chain-of-thought musical planning and annealed English post-training, it translates structured lyrics, vocal style prompts, and genre descriptors into coherent multi-minute semantic song skeletons. Designed to feed directly into YuE Stage 2 acoustic upsampling models, it anchors fully permissive self-hosted open-source songwriting and music generation pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:ba4463339b04f83b063a5fffd379e9951911ee1084f5b6f5353f6f380a13ccee",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:ba4463339b04f83b063a5fffd379e9951911ee1084f5b6f5353f6f380a13ccee",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:m-a-p/yue"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "audio"
+        ],
+        "output": [
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "YuE-s1-7B (Stage 1 EN CoT)"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:m-a-p/m-a-p"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-01-26",
+        "dateStatus": "confirmed",
+        "source": "source:m-a-p/hf-yue-s1",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:m-a-p/hf-yue-s1",
+        "source:m-a-p/github-yue"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "music",
+        "audio-generation"
+      ]
+    }
+  ]
+}

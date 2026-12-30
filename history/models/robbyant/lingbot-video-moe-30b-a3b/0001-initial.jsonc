@@ -1,0 +1,147 @@
+{
+  "changeId": "model-robbyant-lingbot-video-moe-30b-a3b-initial",
+  "subject": "model:robbyant/lingbot-video-moe-30b-a3b",
+  "subjectPath": "models/robbyant/lingbot-video-moe-30b-a3b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of LingBot-Video MoE 30B-A3B model record (Round 22).",
+  "sources": [
+    "source:robbyant/hf-video-moe",
+    "source:robbyant/home"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "parameters": {
+          "total": {
+            "raw": "30.08B",
+            "exact": 30084512320
+          },
+          "activePerToken": {
+            "raw": "3B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "LingBot-Video MoE 30B-A3B 是蚂蚁灵波科技（Robbyant）开源发布的具身视频与物理世界生成稀疏混合专家模型，总参数约三百点八亿、单令牌激活约三十亿参数，采用 Apache-2.0 协议。模型融合稀疏路由容量优势与低激活推理开销，面向机器人仿真推演、可控物理交互视频生成与具身策略评估场景。",
+        "en": "LingBot-Video MoE 30B-A3B is Robbyant's 30.1-billion-parameter sparse mixture-of-experts video and embodied world generation model activating roughly 3 billion parameters per token under Apache-2.0. Pairing large multi-expert representation capacity with lean active compute per forward pass, it generates temporally coherent, physically grounded object-interaction sequences without dense 30B inference cost. Built for embodied AI laboratories and simulation teams, it supports robot manipulation rollouts, closed-loop policy evaluation, synthetic embodied training augmentation, and controllable physical world modeling."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:4bb6b313a26bb9274f1ad34f0668709b811700199420159abf16b35bc30f6a18",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:4bb6b313a26bb9274f1ad34f0668709b811700199420159abf16b35bc30f6a18",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:robbyant/lingbot"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "video"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LingBot-Video MoE 30B-A3B"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized",
+        "flagship"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:robbyant/robbyant"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-07-08",
+        "dateStatus": "confirmed",
+        "source": "source:robbyant/hf-video-moe",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:robbyant/hf-video-moe",
+        "source:robbyant/home"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "video-generation",
+        "world-simulation"
+      ]
+    }
+  ]
+}

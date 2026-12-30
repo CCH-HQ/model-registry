@@ -1,0 +1,142 @@
+{
+  "changeId": "model-birefnet-birefnet-lite-initial",
+  "subject": "model:birefnet/birefnet-lite",
+  "subjectPath": "models/birefnet/birefnet-lite/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of BiRefNet Lite model record (Round 22).",
+  "sources": [
+    "source:birefnet/hf-lite",
+    "source:birefnet/github"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "vision",
+        "openWeights": true,
+        "license": "MIT",
+        "parameters": {
+          "total": {
+            "raw": "44.4M",
+            "exact": 44362660
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "BiRefNet Lite 是 BiRefNet 系列的轻量化紧凑版本，采用 Swin-Tiny 主干将总参数量压缩至约四千四百四十万，并以 MIT 协议开源发布。模型在大幅降低显存消耗与提升推理帧率的同时保留双边参考边缘精修机制，适合消费级显卡实时视频抠像、批量 Web 服务并发处理以及端侧图像处理应用。",
+        "en": "BiRefNet Lite is the compact 44.4-million-parameter MIT-licensed edition of BiRefNet built on a lightweight Swin-Tiny vision backbone rather than Swin-Large. Retaining the bilateral semantic and gradient reference refinement architecture while cutting parameter count to roughly one-fifth of the full 221M checkpoint, it substantially lowers VRAM requirements and accelerates per-frame inference throughput. BiRefNet Lite enables real-time video foreground isolation, high-concurrency web background-removal microservices, large-batch asset preprocessing, and responsive local desktop creative plugins on modest GPUs."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:8f9dea325d7f604971db202e4881b1904d2fd90b629ee80cdcefb604a4c64e94",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:8f9dea325d7f604971db202e4881b1904d2fd90b629ee80cdcefb604a4c64e94",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:birefnet/birefnet"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "BiRefNet Lite"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "efficient",
+        "edge"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:birefnet/birefnet"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-08-02",
+        "dateStatus": "confirmed",
+        "source": "source:birefnet/hf-lite",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:birefnet/hf-lite",
+        "source:birefnet/github"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-understanding"
+      ]
+    }
+  ]
+}

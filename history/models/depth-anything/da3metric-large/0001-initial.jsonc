@@ -1,0 +1,141 @@
+{
+  "changeId": "model-depth-anything-da3metric-large-initial",
+  "subject": "model:depth-anything/da3metric-large",
+  "subjectPath": "models/depth-anything/da3metric-large/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of DA3Metric-Large model record (Round 22).",
+  "sources": [
+    "source:depth-anything/hf-da3-metric",
+    "source:depth-anything/home-da3"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "vision",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "parameters": {
+          "total": {
+            "raw": "334.2M",
+            "exact": 334171394
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "DA3Metric-Large 是 Depth Anything 3 系列面向绝对物理尺度（米制）单目深度估计打造的 Apache-2.0 开源模型，参数量约三点三四亿。与仅输出相对深度的变体不同，该模型可直接结合相机内参恢复真实物理距离并同步支持表面法向推断，适用于室内测绘、机器人抓取避障、工业测量与自动驾驶空间定位任务。",
+        "en": "DA3Metric-Large is the 334-million-parameter Apache-2.0 metric depth specialist in the Depth Anything 3 spatial geometry lineup. Moving beyond scale-ambiguous relative disparity maps, it predicts absolute physical scene distances in real-world metric units alongside surface geometry cues when calibrated with camera intrinsics. Built for applications where true physical scale is mandatory rather than optional, DA3Metric-Large serves autonomous robotics manipulation, indoor architectural floor-plan measurement, mobile obstacle avoidance, industrial dimensioning, and commercial metric 3D perception pipelines under permissive licensing."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:e586dcc7de8556a2928827d6e91fdb596ff8807fe8dd9bbe53a60088cf79500a",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:e586dcc7de8556a2928827d6e91fdb596ff8807fe8dd9bbe53a60088cf79500a",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:depth-anything/depth-anything-3"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "DA3Metric-Large"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:depth-anything/depth-anything"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-11-13",
+        "dateStatus": "confirmed",
+        "source": "source:depth-anything/hf-da3-metric",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:depth-anything/hf-da3-metric",
+        "source:depth-anything/home-da3"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-understanding"
+      ]
+    }
+  ]
+}

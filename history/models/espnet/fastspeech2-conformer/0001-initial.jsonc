@@ -1,0 +1,136 @@
+{
+  "changeId": "model-espnet-fastspeech2-conformer-initial",
+  "subject": "model:espnet/fastspeech2-conformer",
+  "subjectPath": "models/espnet/fastspeech2-conformer/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of FastSpeech2 Conformer (LJSpeech) model record (Round 22).",
+  "sources": [
+    "source:espnet/hf-fs2",
+    "source:espnet/github"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "audio",
+        "openWeights": true,
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ESPnet FastSpeech2 Conformer 是融合 Conformer 局部卷积与全局自注意力模块的开源非自回归文本转语音模型，以 Apache-2.0 协议开放权重。模型通过显式建模音素时长、基频音高与能量方差实现稳定可控的并行声学特征合成，避免自回归架构常见的漏词与重复伪影，适合高效英语语音合成基线与教学实验。",
+        "en": "ESPnet's FastSpeech2 Conformer is an Apache-2.0 open-weight non-autoregressive text-to-speech acoustic model that upgrades the classic FastSpeech2 architecture with Conformer convolution-augmented self-attention layers for richer local-and-global prosody modeling. By explicitly predicting phoneme duration, pitch contour, and energy variance in parallel, it eliminates autoregressive word skipping and repetition artifacts while allowing direct speaking-rate and pitch control. Paired with open neural vocoders inside ESPnet2, it provides deterministic alignment and fast mel-spectrogram synthesis for English TTS baselines and speech synthesis education."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:8217b855f6c632c32ad0e9dc127b4087c2849ef5e6d03ace047851b3632fc50b",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:8217b855f6c632c32ad0e9dc127b4087c2849ef5e6d03ace047851b3632fc50b",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:espnet/owsm"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "FastSpeech2 Conformer (LJSpeech)"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized",
+        "fast"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:espnet/espnet"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-06-06",
+        "dateStatus": "confirmed",
+        "source": "source:espnet/hf-fs2",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:espnet/hf-fs2",
+        "source:espnet/github"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "tts"
+      ]
+    }
+  ]
+}

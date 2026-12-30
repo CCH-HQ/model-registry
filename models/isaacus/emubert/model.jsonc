@@ -1,0 +1,78 @@
+{
+  "name": "EmuBERT",
+  "family": "family:isaacus/open-legal",
+  "publisher": "org:isaacus/isaacus",
+  "tasks": [
+    "classification",
+    "embedding"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-05-14",
+    "dateStatus": "confirmed",
+    "source": "source:isaacus/hf-emubert",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "encoder",
+    "openWeights": true,
+    "license": "MIT",
+    "parameters": {
+      "total": {
+        "raw": "124.7M",
+        "exact": 124697433
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 512
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "EmuBERT 是 Isaacus 开源发布的轻量化法律领域双向编码器模型，参数规模约一点二五亿并采用 MIT 许可协议，基于 RoBERTa 架构在大规模澳大利亚立法与判例文本语料上持续预训练而成。该编码器适用于法律命名实体识别、案件分类、条款标注以及作为低资源环境下法律文本表征微调的基础骨干网络。",
+    "en": "EmuBERT is Isaacus's MIT-licensed 125-million-parameter bidirectional encoder model built on the RoBERTa architecture and domain-pretrained across the Open Australian Legal Corpus of statutes, regulations, and court judgments. Tailoring its vocabulary and masked-language representations specifically to Australian statutory phrasing rather than general web prose, it keeps memory requirements modest within a 512-token encoder design. It provides a practical open-weight backbone for fine-tuning Australian legal document classification, named entity recognition, statutory citation parsing, clause boundary detection, and resource-efficient semantic retrieval on local CPU or GPU hardware."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:1de9ad2e6070624bec2f063fb4bd05acd0bb2996158761b38ad4c8170ce04455",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:1de9ad2e6070624bec2f063fb4bd05acd0bb2996158761b38ad4c8170ce04455",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:isaacus/hf-emubert",
+    "source:isaacus/hf-org"
+  ]
+}

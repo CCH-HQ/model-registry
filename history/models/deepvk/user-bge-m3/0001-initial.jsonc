@@ -1,0 +1,151 @@
+{
+  "changeId": "model-deepvk-user-bge-m3-initial",
+  "subject": "model:deepvk/user-bge-m3",
+  "subjectPath": "models/deepvk/user-bge-m3/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of USER-bge-m3 model record (Round 22).",
+  "sources": [
+    "source:deepvk/hf-user-bge-m3",
+    "source:deepvk/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "parameters": {
+          "total": {
+            "raw": "359M",
+            "exact": 359026688
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "USER-bge-m3 是 deepvk 针对俄语及双语语义检索深度裁剪与微调的 Apache-2.0 开源嵌入模型，通过精简词表将原版 BGE-M3 参数量优化至约三点五九亿同时保留八千余令牌长窗口支持。模型在俄语百科问答、法律新闻检索与跨语种匹配任务中兼顾召回精度与较低显存开销。",
+        "en": "USER-bge-m3 is deepvk's 359-million-parameter Apache-2.0 Russian-specialized adaptation of BGE-M3 created by pruning unused multilingual vocabulary entries and fine-tuning on curated Russian and English retrieval pairs. Removing redundant tokens from non-target scripts substantially trims embedding-table memory while retaining an 8,192-token input window and dense retrieval geometry suited to long passages. Well matched for Russian legal, technical, and encyclopedia corpora, it serves high-recall monolingual search, bilingual cross-lingual retrieval, and enterprise RAG indexing workloads."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:d85ad9d68973822524dea6109dc9e9d753a46929d0976d162fb6fbf84ecabf3f",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:d85ad9d68973822524dea6109dc9e9d753a46929d0976d162fb6fbf84ecabf3f",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:deepvk/user"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "USER-bge-m3"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:deepvk/deepvk"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-07-05",
+        "dateStatus": "confirmed",
+        "source": "source:deepvk/hf-user-bge-m3",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:deepvk/hf-user-bge-m3",
+        "source:deepvk/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "search"
+      ]
+    }
+  ]
+}

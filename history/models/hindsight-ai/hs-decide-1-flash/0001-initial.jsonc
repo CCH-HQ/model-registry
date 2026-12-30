@@ -1,0 +1,143 @@
+{
+  "changeId": "model-hindsight-ai-hs-decide-1-flash-initial",
+  "subject": "model:hindsight-ai/hs-decide-1-flash",
+  "subjectPath": "models/hindsight-ai/hs-decide-1-flash/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of hs-decide-1-flash model record (Round 22).",
+  "sources": [
+    "source:hindsight-ai/hf-decide",
+    "source:hindsight-ai/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "parameters": {
+          "total": {
+            "raw": "853M",
+            "exact": 852985920
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "hs-decide-1-flash 是 Hindsight AI 推出的八点五三亿参数高速智能体记忆决策模型，采用 Apache-2.0 协议开放权重。模型负责在对话运行期间实时判断何时触发长期记忆检索、写入新事实或更新已有记忆状态，以紧凑亚十亿参数开销替代昂贵通用大模型执行高频记忆编排控制，降低多轮代理延迟。",
+        "en": "hs-decide-1-flash is Hindsight AI's Apache-2.0 853-million-parameter fast control model built to govern agentic memory operations in real time. Inspecting incoming conversational turns alongside recent dialogue context, it determines whether an interaction requires long-term memory recall, factual insertion, state consolidation, or no memory action at all. By offloading high-frequency memory routing decisions from large general-purpose chat models onto a dedicated sub-billion checkpoint, it keeps multi-turn agent orchestration responsive and predictable across local and server deployments."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:7a03eec8f1b22900f56ab401b4161f03a9df618e0bfabe0434f42c1a98eeecd9",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:7a03eec8f1b22900f56ab401b4161f03a9df618e0bfabe0434f42c1a98eeecd9",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:hindsight-ai/hindsight"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "hs-decide-1-flash"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized",
+        "fast"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:hindsight-ai/hindsight-ai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-28",
+        "dateStatus": "confirmed",
+        "source": "source:hindsight-ai/hf-decide",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:hindsight-ai/hf-decide",
+        "source:hindsight-ai/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "classification"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "name": "ECAPA-WavLM Joint Speaker Verification (VoxCeleb1+2)",
+  "family": "family:espnet/owsm",
+  "publisher": "org:espnet/espnet",
+  "tasks": [
+    "audio-understanding",
+    "embedding"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2023-11-30",
+    "dateStatus": "confirmed",
+    "source": "source:espnet/hf-spk",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "audio",
+    "openWeights": true,
+    "license": "CC-BY-4.0"
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "ESPnet ECAPA-WavLM Joint 是一款联合微调自监督 WavLM 声学前端与 ECAPA-TDNN 后端的开源说话人验证与声纹表征模型，在 VoxCeleb1 与 VoxCeleb2 联合语料上训练并以 CC-BY-4.0 许可发布。通过端到端联合优化多层语音表征，模型在跨信道、嘈杂背景及短时语音片段中具备稳健的说话人判别能力。",
+    "en": "ESPnet's ECAPA-WavLM Joint checkpoint pairs a pretrained self-supervised WavLM acoustic front end with an ECAPA-TDNN channel-attention aggregation back end, jointly fine-tuned end-to-end on VoxCeleb1 and VoxCeleb2 under CC-BY-4.0. Rather than freezing upstream features, joint optimization adapts weighted multi-layer WavLM speech representations specifically for speaker identity discrimination across short utterances, microphone channel mismatch, reverberant rooms, and background noise. Distributed through the ESPnet-SPK toolkit, it powers speaker verification, multi-speaker diarization clustering, and biometric voiceprint authentication research pipelines."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:b3a0c8e3adfe4fed9c9a856487809566c17903185854c14fbd07ae7a267c54d7",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:b3a0c8e3adfe4fed9c9a856487809566c17903185854c14fbd07ae7a267c54d7",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:espnet/hf-spk",
+    "source:espnet/github"
+  ]
+}

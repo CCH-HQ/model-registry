@@ -1,0 +1,143 @@
+{
+  "changeId": "model-hindsight-ai-hs-rerank-1-initial",
+  "subject": "model:hindsight-ai/hs-rerank-1",
+  "subjectPath": "models/hindsight-ai/hs-rerank-1/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of hs-rerank-1 model record (Round 22).",
+  "sources": [
+    "source:hindsight-ai/hf-rerank",
+    "source:hindsight-ai/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder",
+        "openWeights": true,
+        "license": "MIT",
+        "parameters": {
+          "total": {
+            "raw": "113.8M",
+            "exact": 113794177
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "hs-rerank-1 是 Hindsight AI 开源推出的智能体记忆交叉编码器精排模型，参数规模约一点一四亿，采用 MIT 许可协议。模型对初筛召回的候选历史记忆片段与当前对话查询进行联合相关性打分，过滤过时或干扰记忆条目并将最契合上下文的事实置于提示词前列，与 hs-embed-1 构成完整本地记忆检索栈。",
+        "en": "hs-rerank-1 is Hindsight AI's MIT-licensed 113.8-million-parameter cross-encoder reranker engineered specifically for agentic long-term memory pipelines. Evaluating candidate memory entries jointly against the active conversation turn and surrounding context, it scores fine-grained semantic relevance to elevate directly useful past facts and preferences while filtering outdated or tangential recalls. Designed to pair directly with hs-embed-1 in compact self-hosted retrieval stacks, it improves prompt precision for conversational assistants without requiring heavyweight cloud reranking infrastructure."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:17c509dd3faa88674dbeebe8d2daece60233a27dda17f25fa07977c95891f957",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:17c509dd3faa88674dbeebe8d2daece60233a27dda17f25fa07977c95891f957",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:hindsight-ai/hindsight"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "hs-rerank-1"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized",
+        "efficient"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:hindsight-ai/hindsight-ai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-28",
+        "dateStatus": "confirmed",
+        "source": "source:hindsight-ai/hf-rerank",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:hindsight-ai/hf-rerank",
+        "source:hindsight-ai/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "rerank",
+        "search"
+      ]
+    }
+  ]
+}

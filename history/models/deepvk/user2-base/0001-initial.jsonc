@@ -1,0 +1,152 @@
+{
+  "changeId": "model-deepvk-user2-base-initial",
+  "subject": "model:deepvk/user2-base",
+  "subjectPath": "models/deepvk/user2-base/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of USER2-base model record (Round 22).",
+  "sources": [
+    "source:deepvk/hf-user2-base",
+    "source:deepvk/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "parameters": {
+          "total": {
+            "raw": "149M",
+            "exact": 149014272
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "USER2-base 是 deepvk 团队基于 RuModernBERT-base 架构打造的俄英双语长上下文检索向量模型，参数量约一点四九亿并采用 Apache-2.0 协议开放权重。模型原生支持八千一百九十二令牌输入长度与俄罗斯套娃弹性维度裁剪（Matryoshka），面向俄语长文档检索、语义聚类与企业级检索增强生成系统。",
+        "en": "USER2-base is deepvk's 149-million-parameter Apache-2.0 Russian and English text embedding model built on the RuModernBERT-base encoder backbone. Supporting a native 8,192-token context window, Matryoshka flexible dimensionality truncation down to smaller vector sizes, and task-specific retrieval instruction prefixes, it handles full-length documents without aggressive chunking. Positioned as the primary long-context dense retriever in the USER2 lineup, USER2-base delivers semantic search, topic clustering, and RAG indexing tailored for Russian-first and bilingual enterprise knowledge bases."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:a7eb8ee3ffd9812d6d5192f8a7be4e915523d9dfe668703bc39ad95a393558a4",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:a7eb8ee3ffd9812d6d5192f8a7be4e915523d9dfe668703bc39ad95a393558a4",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:deepvk/user"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 8192
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "USER2-base"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized",
+        "flagship"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:deepvk/deepvk"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-02-25",
+        "dateStatus": "confirmed",
+        "source": "source:deepvk/hf-user2-base",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:deepvk/hf-user2-base",
+        "source:deepvk/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "search"
+      ]
+    }
+  ]
+}

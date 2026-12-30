@@ -1,0 +1,136 @@
+{
+  "changeId": "model-speechbrain-emotion-recognition-wav2vec2-iemocap-initial",
+  "subject": "model:speechbrain/emotion-recognition-wav2vec2-iemocap",
+  "subjectPath": "models/speechbrain/emotion-recognition-wav2vec2-iemocap/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:45:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Wav2Vec2 Speech Emotion Recognition (IEMOCAP) model record (Round 22).",
+  "sources": [
+    "source:speechbrain/hf-emotion",
+    "source:speechbrain/home"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "audio",
+        "openWeights": true,
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "SpeechBrain Wav2Vec2 IEMOCAP 是面向语音情感识别任务的开源声学分类模型，采用 Apache-2.0 协议并在 IEMOCAP 交互式情感双人对话数据集上微调得到。模型直接从原始 16kHz 语音波形提取韵律与副语言表征，对中性、愤怒、愉悦与悲伤等情绪类别进行判定，适用于客服质检分析、人机情感交互与音频行为研究。",
+        "en": "SpeechBrain's Wav2Vec2 IEMOCAP checkpoint is an Apache-2.0 open-weight speech emotion recognition model fine-tuned on the IEMOCAP interactive emotional dyadic motion capture corpus. Operating directly on raw 16 kHz audio waveforms via a pretrained self-supervised Wav2Vec 2.0 acoustic encoder followed by attentive statistical pooling, it removes hand-engineered acoustic feature pipelines while capturing vocal prosody and tonal cues. Classifying utterances across core emotional states including neutral, happy, sad, and angry, it supports call-center analytics, UX monitoring, and affective computing research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:fbf7f254793ce925212a3c53e5c9e67186bcabafa155c8c82b8fd213fc99398c",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:fbf7f254793ce925212a3c53e5c9e67186bcabafa155c8c82b8fd213fc99398c",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:speechbrain/speechbrain-audio"
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Wav2Vec2 Speech Emotion Recognition (IEMOCAP)"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:speechbrain/speechbrain"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:speechbrain/hf-emotion",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:speechbrain/hf-emotion",
+        "source:speechbrain/home"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-understanding",
+        "classification"
+      ]
+    }
+  ]
+}

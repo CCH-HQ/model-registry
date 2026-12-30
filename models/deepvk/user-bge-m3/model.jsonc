@@ -1,0 +1,78 @@
+{
+  "name": "USER-bge-m3",
+  "family": "family:deepvk/user",
+  "publisher": "org:deepvk/deepvk",
+  "tasks": [
+    "embedding",
+    "search"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-07-05",
+    "dateStatus": "confirmed",
+    "source": "source:deepvk/hf-user-bge-m3",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "encoder",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "parameters": {
+      "total": {
+        "raw": "359M",
+        "exact": 359026688
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 8192
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "USER-bge-m3 是 deepvk 针对俄语及双语语义检索深度裁剪与微调的 Apache-2.0 开源嵌入模型，通过精简词表将原版 BGE-M3 参数量优化至约三点五九亿同时保留八千余令牌长窗口支持。模型在俄语百科问答、法律新闻检索与跨语种匹配任务中兼顾召回精度与较低显存开销。",
+    "en": "USER-bge-m3 is deepvk's 359-million-parameter Apache-2.0 Russian-specialized adaptation of BGE-M3 created by pruning unused multilingual vocabulary entries and fine-tuning on curated Russian and English retrieval pairs. Removing redundant tokens from non-target scripts substantially trims embedding-table memory while retaining an 8,192-token input window and dense retrieval geometry suited to long passages. Well matched for Russian legal, technical, and encyclopedia corpora, it serves high-recall monolingual search, bilingual cross-lingual retrieval, and enterprise RAG indexing workloads."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:d85ad9d68973822524dea6109dc9e9d753a46929d0976d162fb6fbf84ecabf3f",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:d85ad9d68973822524dea6109dc9e9d753a46929d0976d162fb6fbf84ecabf3f",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:deepvk/hf-user-bge-m3",
+    "source:deepvk/hf-org"
+  ]
+}
