@@ -1,0 +1,177 @@
+{
+  "changeId": "model-recursive-flint-initial",
+  "subject": "model:recursive/flint",
+  "subjectPath": "models/recursive/flint/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Flint model record (Round 21).",
+  "sources": [
+    "source:recursive/hf-flint",
+    "source:recursive/blog-flint",
+    "source:recursive/github-rec"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "parameters": {
+          "total": {
+            "raw": "39.79B",
+            "exact": 39785287456
+          },
+          "activePerToken": {
+            "raw": "~2.5B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Flint 是 Recursive 面向编码智能体推出的开源稀疏混合专家语言模型，基于定制 FlintForCausalLM 架构构建，总参数规模近四百亿且每令牌仅激活约二十五亿参数，支持二十六万余令牌长上下文。模型聚焦代码库检索分析、缺陷定位修复、新功能实现与自动化测试编写，原生支持多轮工具调用与推理轨迹输出，并可通过开源本地引擎在开发者工作站与私有环境中直接部署运行。",
+        "en": "Flint is Recursive's open-weight sparse mixture-of-experts language model engineered for autonomous coding agents. Built on the custom FlintForCausalLM architecture with 39.8 billion total parameters, 256 routed experts, roughly 2.5 billion active parameters per token, and a 262,144-token context window, it targets repository investigation, bug diagnosis, feature implementation, and test authoring. Released under Apache-2.0 with multi-turn tool calling and native reasoning support, it pairs directly with Recursive's open-source local execution engine for self-hosted developer workflows."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "factFingerprint": "sha256:279d5c89b910f176b19d836a52d3fd8c8fb597b6ca03c664ace11ded229e5c25",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "factFingerprint": "sha256:279d5c89b910f176b19d836a52d3fd8c8fb597b6ca03c664ace11ded229e5c25",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:recursive/flint"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "toolCalling": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 262144
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text",
+          "tool-call"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Flint"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "coding",
+        "reasoning",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:recursive/recursive"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-21T14:20:58Z",
+        "dateStatus": "confirmed",
+        "source": "source:recursive/hf-flint",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:recursive/hf-flint",
+        "source:recursive/blog-flint",
+        "source:recursive/github-rec"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "code",
+        "reasoning",
+        "text-generation"
+      ]
+    }
+  ]
+}

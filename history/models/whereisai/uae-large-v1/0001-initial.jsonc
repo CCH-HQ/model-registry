@@ -1,0 +1,150 @@
+{
+  "changeId": "model-whereisai-uae-large-v1-initial",
+  "subject": "model:whereisai/uae-large-v1",
+  "subjectPath": "models/whereisai/uae-large-v1/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of UAE-Large-V1 model record (Round 21).",
+  "sources": [
+    "source:whereisai/hf-uae-large-v1",
+    "source:whereisai/github-angle"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder",
+        "openWeights": true,
+        "license": "MIT",
+        "parameters": {
+          "total": {
+            "raw": "335.1M",
+            "exact": 335141888
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "UAE-Large-V1（Universal AnglE Embedding）是 WhereIsAI 基于复数平面角度优化目标（AnglE）训练的三点三五亿参数通用英文文本嵌入模型，采用 BERT Large 主干输出一千零二十四维向量。通过优化复数空间角度差异以缓解余弦函数饱和区梯度消失问题，模型显著提升细粒度语义相似度与文本检索表征质量，以 MIT 协议开源发布。",
+        "en": "UAE-Large-V1 (Universal AnglE Embedding) is WhereIsAI's 335-million-parameter English dense text embedding model trained with angle optimization in complex space to mitigate cosine-similarity gradient saturation. Built on a BERT Large encoder outputting 1,024-dimensional vectors across a 512-token context window, it captures fine-grained semantic similarity for passage retrieval, clustering, and reranking workloads. Released under the permissive MIT license alongside the open AnglE toolkit, it offers a clean self-hostable dense encoder for production search and RAG stacks."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:86445a85ebeaffec713ee44d80ec7cd24ae9630f0860af39fb945166479cc3f4",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:86445a85ebeaffec713ee44d80ec7cd24ae9630f0860af39fb945166479cc3f4",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:whereisai/uae"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 512
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "UAE-Large-V1"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:whereisai/whereisai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-12-04T02:03:27Z",
+        "dateStatus": "confirmed",
+        "source": "source:whereisai/hf-uae-large-v1",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:whereisai/hf-uae-large-v1",
+        "source:whereisai/github-angle"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    }
+  ]
+}

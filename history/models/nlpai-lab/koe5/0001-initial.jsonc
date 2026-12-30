@@ -1,0 +1,150 @@
+{
+  "changeId": "model-nlpai-lab-koe5-initial",
+  "subject": "model:nlpai-lab/koe5",
+  "subjectPath": "models/nlpai-lab/koe5/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of KoE5 model record (Round 21).",
+  "sources": [
+    "source:nlpai-lab/hf-koe5",
+    "source:nlpai-lab/home"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder",
+        "openWeights": true,
+        "license": "MIT",
+        "parameters": {
+          "total": {
+            "raw": "559.9M",
+            "exact": 559890432
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "KoE5 是高丽大学 NLP & AI 实验室面向韩语语义检索将 Multilingual E5 Large 进行高质量韩语语料专项微调后的五点六亿参数双塔嵌入模型，输出一千零二十四维稠密向量。模型专注短中篇韩语查询与段落精准语义匹配，延续简洁的 E5 前缀调用习惯并以 MIT 协议开源，适合韩语问答系统与混合搜索引擎。",
+        "en": "KoE5 is Korea University NLP & AI Lab's 560-million-parameter Korean-specialized dense text embedding model fine-tuned from Multilingual E5 Large on curated Korean retrieval datasets. Producing 1,024-dimensional vectors over a 514-token window on an XLM-RoBERTa Large encoder, it sharpens nuanced Korean lexical and semantic alignment for question answering, short-to-medium passage lookup, and hybrid keyword-vector search. Released under the MIT license, it plugs seamlessly into standard E5-prefix indexing tools and self-hosted Korean vector databases."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:7b3c544335ba5cb9b0442bdc6738450d41feae79d8e5ca0d7ded57d320da4490",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:7b3c544335ba5cb9b0442bdc6738450d41feae79d8e5ca0d7ded57d320da4490",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:nlpai-lab/kure"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 514
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "KoE5"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialist",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:nlpai-lab/nlpai-lab"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-09-24T11:25:58Z",
+        "dateStatus": "confirmed",
+        "source": "source:nlpai-lab/hf-koe5",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:nlpai-lab/hf-koe5",
+        "source:nlpai-lab/home"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    }
+  ]
+}

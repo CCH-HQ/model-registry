@@ -1,0 +1,97 @@
+{
+  "changeId": "service-ace-music-acemusic-api-api-initial",
+  "subject": "service:ace-music/acemusic-api/api",
+  "subjectPath": "providers/ace-music/acemusic-api/services/api/service.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of ACE Music Generation API service record (Round 21).",
+  "sources": [
+    "source:ace-music/api-openapi",
+    "source:ace-music/api-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:ace-music/ace-music"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "confirmed"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.acemusic.ai/v1/tasks",
+          "protocol": "protocol:core/custom-http",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "notes": "Asynchronous task submission endpoint with Idempotency-Key support; poll GET /v1/tasks/{task_id}."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ACE Music Generation API"
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:ace-music/ace-music"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "protocol:core/custom-http"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:ace-music/acemusic-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:ace-music/ace-music"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ace-music/api-openapi",
+        "source:ace-music/api-pricing"
+      ]
+    }
+  ]
+}

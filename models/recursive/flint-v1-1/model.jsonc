@@ -1,0 +1,95 @@
+{
+  "name": "Flint v1.1",
+  "family": "family:recursive/flint",
+  "publisher": "org:recursive/recursive",
+  "tasks": [
+    "code",
+    "reasoning",
+    "text-generation"
+  ],
+  "positioning": [
+    "coding",
+    "reasoning",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-02T04:30:48Z",
+    "dateStatus": "confirmed",
+    "source": "source:recursive/hf-flint-v1-1",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "parameters": {
+      "total": {
+        "raw": "39.79B",
+        "exact": 39785287456
+      },
+      "activePerToken": {
+        "raw": "~2.5B"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 262144
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ]
+  },
+  "reasoning": {
+    "supported": true
+  },
+  "features": {
+    "toolCalling": true
+  },
+  "description": {
+    "zh-CN": "Flint v1.1 是 Recursive 继初代 Flint 之后发布的编码智能体稀疏混合专家迭代版本，延续近四百亿总参数、约二十五亿激活参数及二十六万令牌上下文窗口的高效计算形态。该版本重点强化了跨智能体框架泛化能力、复杂多步工具调用稳定性以及长程软件工程修改一致性，并以 Apache-2.0 协议开放完整权重，便于研发团队与自动化编程工具链无缝替换升级。",
+    "en": "Flint v1.1 is Recursive's updated sparse mixture-of-experts coding-agent checkpoint retaining the 39.8-billion-parameter FlintForCausalLM topology, roughly 2.5 billion active parameters per token, and a 262,144-token context window. Compared with the original Flint checkpoint, it refines multi-turn tool orchestration, cross-harness agent generalization, and long-horizon codebase editing reliability across debugging, multi-file feature implementation, refactoring, and automated test generation. Distributed under Apache-2.0, it drops cleanly into local runtimes and self-hosted software engineering harnesses without requiring architectural or serving changes."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "factFingerprint": "sha256:621fa91f096f74a046b2eca250fa0fd26bbf49311dae417bd66b887c62dd66ff",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "factFingerprint": "sha256:621fa91f096f74a046b2eca250fa0fd26bbf49311dae417bd66b887c62dd66ff",
+      "reviewedAt": "2026-12-30"
+    }
+  },
+  "sources": [
+    "source:recursive/hf-flint-v1-1",
+    "source:recursive/docs",
+    "source:recursive/github-rec"
+  ]
+}

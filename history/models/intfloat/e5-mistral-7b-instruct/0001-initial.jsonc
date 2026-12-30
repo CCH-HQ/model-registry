@@ -1,0 +1,150 @@
+{
+  "changeId": "model-intfloat-e5-mistral-7b-instruct-initial",
+  "subject": "model:intfloat/e5-mistral-7b-instruct",
+  "subjectPath": "models/intfloat/e5-mistral-7b-instruct/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of E5 Mistral 7B Instruct model record (Round 21).",
+  "sources": [
+    "source:intfloat/hf-e5-mistral-7b-instruct",
+    "source:intfloat/github-unilm"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "MIT",
+        "parameters": {
+          "total": {
+            "raw": "7.11B",
+            "exact": 7110660096
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "E5 Mistral 7B Instruct 是 intfloat 基于七十一亿参数 Mistral 解码器架构改造的指令驱动长文本嵌入模型，支持三万二千七百六十八令牌超长窗口与四千零九十六维高表达力向量输出。模型结合合成多任务数据与自然语言指令引导，突破传统五百一十二令牌编码器长度限制，以 MIT 协议开放权重服务长文档检索、代码搜索与复杂语义匹配。",
+        "en": "E5 Mistral 7B Instruct is intfloat's 7.11-billion-parameter decoder-based text embedding model adapted from Mistral with a 32,768-token context window and 4,096-dimensional dense vector representations. Trained on diverse synthetic multilingual instruction datasets with natural-language task prompts, it breaks past the 512-token ceiling of classic bidirectional encoders for full-document retrieval, technical code search, and asymmetric semantic matching. Released under the MIT license, it established a widely referenced blueprint for modern LLM-backed open embedding architectures."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:d637cfab37908f08371b4c39da21a00a0dbdd6e1f573aa47cdcce94cf089610b",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:d637cfab37908f08371b4c39da21a00a0dbdd6e1f573aa47cdcce94cf089610b",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:intfloat/e5"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "E5 Mistral 7B Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:intfloat/intfloat"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-12-20T10:17:02Z",
+        "dateStatus": "confirmed",
+        "source": "source:intfloat/hf-e5-mistral-7b-instruct",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:intfloat/hf-e5-mistral-7b-instruct",
+        "source:intfloat/github-unilm"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    }
+  ]
+}

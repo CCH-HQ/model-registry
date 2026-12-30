@@ -1,0 +1,40 @@
+{
+  "name": "VieNeu Cloud Speech API",
+  "provider": "provider:pnnbao-ump/vieneu-api",
+  "seller": "org:pnnbao-ump/pnnbao-ump",
+  "operator": "org:pnnbao-ump/pnnbao-ump",
+  "billingEntity": "org:pnnbao-ump/pnnbao-ump",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-compatible",
+    "protocol:core/custom-http"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "endpoints": [
+    {
+      "url": "https://api.vieneu.io/api/v1/audio/speech",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Synchronous OpenAI-compatible TTS endpoint serving VieNeu v4."
+    },
+    {
+      "url": "https://api.vieneu.io/api/v1/tts",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Native asynchronous TTS job endpoint."
+    }
+  ],
+  "sources": [
+    "source:pnnbao-ump/docs-v4",
+    "source:pnnbao-ump/docs-oai"
+  ]
+}

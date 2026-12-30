@@ -1,0 +1,149 @@
+{
+  "changeId": "model-intfloat-e5-large-v2-initial",
+  "subject": "model:intfloat/e5-large-v2",
+  "subjectPath": "models/intfloat/e5-large-v2/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of E5 Large v2 model record (Round 21).",
+  "sources": [
+    "source:intfloat/hf-e5-large-v2",
+    "source:intfloat/github-unilm"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder",
+        "openWeights": true,
+        "license": "MIT",
+        "parameters": {
+          "total": {
+            "raw": "335.1M",
+            "exact": 335142400
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "E5 Large v2 是 intfloat 面向英语通用语义检索发布的三点三五亿参数第二代稠密嵌入模型，基于 BERT Large 架构生成一千零二十四维向量。通过清洗后的大规模弱监督文本对对比学习与精调，模型在英文问答检索、文档去重、语义聚类与文本分类等任务中表现稳健，以 MIT 协议开源，成为英文检索增强生成系统的经典轻量基石。",
+        "en": "E5 Large v2 is intfloat's 335-million-parameter English dense text embedding encoder built on BERT Large, generating 1,024-dimensional embeddings across a 512-token input window. Trained through cleaned large-scale weakly supervised contrastive pretraining followed by supervised fine-tuning with query and passage prefixes, it delivers consistent semantic representations for passage retrieval, document deduplication, clustering, reranking, and text classification. Published under the permissive MIT license, it remains a dependable lightweight open-weight standard for self-hosted English vector search."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:50ca4b21a10c0dc0b097043a92404fbbca609f34d3853e46a1cdae75134802c7",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:50ca4b21a10c0dc0b097043a92404fbbca609f34d3853e46a1cdae75134802c7",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:intfloat/e5"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 512
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "E5 Large v2"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:intfloat/intfloat"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-05-19T07:23:33Z",
+        "dateStatus": "confirmed",
+        "source": "source:intfloat/hf-e5-large-v2",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:intfloat/hf-e5-large-v2",
+        "source:intfloat/github-unilm"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "changeId": "model-intfloat-multilingual-e5-large-initial",
+  "subject": "model:intfloat/multilingual-e5-large",
+  "subjectPath": "models/intfloat/multilingual-e5-large/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Multilingual E5 Large model record (Round 21).",
+  "sources": [
+    "source:intfloat/hf-multilingual-e5-large",
+    "source:intfloat/github-unilm"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder",
+        "openWeights": true,
+        "license": "MIT",
+        "parameters": {
+          "total": {
+            "raw": "559.9M",
+            "exact": 559890946
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Multilingual E5 Large 是 intfloat 推出的五点六亿参数经典大规格多语种双塔稠密向量编码器，基于 XLM-RoBERTa Large 架构生成一千零二十四维语义向量。通过大规模弱监督对比预训练与监督微调，模型支持约百种语言间的单语与跨语种检索匹配，以 MIT 协议开源，长期作为企业向量数据库与多语种检索增强生成的标准基线。",
+        "en": "Multilingual E5 Large is intfloat's 560-million-parameter MIT-licensed multilingual text embedding model initialized from XLM-RoBERTa Large with 1,024-dimensional dense output vectors and a 514-token context limit. Trained via large-scale weakly supervised contrastive pretraining followed by supervised fine-tuning with explicit query and passage prefixes, it supports both monolingual and cross-lingual semantic retrieval across roughly one hundred languages. It remains a durable open-weight encoder for global vector databases, enterprise RAG indexes, and multilingual semantic clustering."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:34810bbd8cceef49fd301e9f930ef725fc3da4dd055fce0c2a630323eb0b5dc9",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:34810bbd8cceef49fd301e9f930ef725fc3da4dd055fce0c2a630323eb0b5dc9",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:intfloat/e5"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 514
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Multilingual E5 Large"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:intfloat/intfloat"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-06-30T07:38:19Z",
+        "dateStatus": "confirmed",
+        "source": "source:intfloat/hf-multilingual-e5-large",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:intfloat/hf-multilingual-e5-large",
+        "source:intfloat/github-unilm"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    }
+  ]
+}

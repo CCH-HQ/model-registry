@@ -1,0 +1,151 @@
+{
+  "changeId": "model-efficient-large-model-sana-video-2-0-5b-720p-initial",
+  "subject": "model:efficient-large-model/sana-video-2-0-5b-720p",
+  "subjectPath": "models/efficient-large-model/sana-video-2-0-5b-720p/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of SANA-Video 2.0 5B 720p model record (Round 21).",
+  "sources": [
+    "source:efficient-large-model/hf-sana-video-2-0",
+    "source:efficient-large-model/github-sana"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "diffusion-transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "parameters": {
+          "total": {
+            "raw": "4.47B",
+            "exact": 4466980960
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "SANA-Video 2.0 5B 720p 是 Efficient Large Model Lab 发布的约四十四点七亿参数高分辨率视频生成扩散变压器，同时支持文生视频与图文联合生视频两类任务。网络主干融合百分之七十五门控双向线性注意力与周期性稠密注意力锚点，搭配共享注意力残差聚合机制、Gemma 2 文本编码器及百二十八通道高压缩潜空间解码器，面向八秒级七百二十线高清片段的高效合成。",
+        "en": "SANA-Video 2.0 5B 720p is Efficient Large Model Lab's 4.47-billion-parameter diffusion transformer jointly post-trained for text-to-video and text-image-to-video synthesis at 720p resolution over roughly eight-second clips. Its 32-layer backbone blends gated bidirectional linear attention with periodic dense softmax attention anchors and shared attention-residual aggregation, pairing a Gemma 2 2B text encoder with a high-compression 128-channel video VAE. Released under Apache-2.0 as merged inference weights, it prioritizes fast, memory-efficient high-resolution video synthesis on single-accelerator workstations."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:faf22f928296ac9adef9f48f79db10a19b19bc44a7bdb28b72ff230829384659",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:faf22f928296ac9adef9f48f79db10a19b19bc44a7bdb28b72ff230829384659",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:efficient-large-model/sana"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "vision": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "video"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "SANA-Video 2.0 5B 720p"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "fast",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:efficient-large-model/efficient-large-model"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-08-20T04:13:34Z",
+        "dateStatus": "confirmed",
+        "source": "source:efficient-large-model/hf-sana-video-2-0",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:efficient-large-model/hf-sana-video-2-0",
+        "source:efficient-large-model/github-sana"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "video-generation"
+      ]
+    }
+  ]
+}

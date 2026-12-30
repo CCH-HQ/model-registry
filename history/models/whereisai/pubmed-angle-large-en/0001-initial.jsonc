@@ -1,0 +1,150 @@
+{
+  "changeId": "model-whereisai-pubmed-angle-large-en-initial",
+  "subject": "model:whereisai/pubmed-angle-large-en",
+  "subjectPath": "models/whereisai/pubmed-angle-large-en/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of PubMed AnglE Large EN model record (Round 21).",
+  "sources": [
+    "source:whereisai/hf-pubmed-angle-large-en",
+    "source:whereisai/github-angle"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder",
+        "openWeights": true,
+        "license": "MIT",
+        "parameters": {
+          "total": {
+            "raw": "335.1M",
+            "exact": 335141888
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "PubMed AnglE Large EN 是 WhereIsAI 面向生物医学文献检索领域发布的三点三五亿参数专用文本嵌入模型，在 PubMed 医学语料上结合 AnglE 角度优化目标精调 BERT Large 编码器并输出一千零二十四维向量。模型擅长捕捉临床术语、药物机制与生命科学论文摘要间的深层语义关联，以 MIT 协议开源支撑生物医药知识图谱与科研检索系统。",
+        "en": "PubMed AnglE Large EN is WhereIsAI's 335-million-parameter biomedical text embedding model fine-tuned on PubMed scientific literature using the AnglE complex-angle optimization objective. Outputting 1,024-dimensional dense vectors from a BERT Large encoder across a 512-token window, it captures domain-specific relationships across clinical terminology, biomedical abstracts, drug mechanisms, and life-science concepts. Published under the permissive MIT license, it equips healthcare researchers, knowledge graphs, and biomedical search engines with specialized self-hosted literature retrieval."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:663bac8df8bec2a8bfb204de23c0a694a95a32b76876e0c60695e011a8fb726b",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:663bac8df8bec2a8bfb204de23c0a694a95a32b76876e0c60695e011a8fb726b",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:whereisai/uae"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 512
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "PubMed AnglE Large EN"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialist",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:whereisai/whereisai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-07-08T03:39:23Z",
+        "dateStatus": "confirmed",
+        "source": "source:whereisai/hf-pubmed-angle-large-en",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:whereisai/hf-pubmed-angle-large-en",
+        "source:whereisai/github-angle"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding"
+      ]
+    }
+  ]
+}

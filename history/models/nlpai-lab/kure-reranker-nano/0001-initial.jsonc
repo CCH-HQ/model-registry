@@ -1,0 +1,151 @@
+{
+  "changeId": "model-nlpai-lab-kure-reranker-nano-initial",
+  "subject": "model:nlpai-lab/kure-reranker-nano",
+  "subjectPath": "models/nlpai-lab/kure-reranker-nano/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of KURE Reranker Nano model record (Round 21).",
+  "sources": [
+    "source:nlpai-lab/hf-kure-reranker-nano",
+    "source:nlpai-lab/home"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "parameters": {
+          "total": {
+            "raw": "149.3M",
+            "exact": 149323009
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "KURE Reranker Nano 是高丽大学 NLP & AI 实验室与 KURE v2 配套推出的约一点四九亿参数韩语长上下文交叉编码重排模型，采用 ModernBERT 序列分类主干并支持高达一万六千三百八十四令牌的查询与候选长文档联合打分。模型以 Apache-2.0 协议开放，旨在二阶段精排中以极低推理开销显著提升韩语检索上下文相关性。",
+        "en": "KURE Reranker Nano is Korea University NLP & AI Lab's 149-million-parameter cross-encoder reranker built on ModernBertForSequenceClassification with an extended 16,384-token input sequence capacity. Engineered as the dedicated companion second-stage relevance scorer for KURE v2 retrieval stacks, it jointly attends across Korean user queries and lengthy multi-paragraph candidate documents to refine top-k ordering with minimal GPU latency overhead. Published under Apache-2.0, it enables compact, self-hosted end-to-end Korean dense retrieval and cross-encoder reranking deployments."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:8d92bb0325f7ac46fce5d7b6fc8cb8e715971d92c0223c2f8b97bc258ae9ecb5",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:8d92bb0325f7ac46fce5d7b6fc8cb8e715971d92c0223c2f8b97bc258ae9ecb5",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:nlpai-lab/kure"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 16384
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "KURE Reranker Nano"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "fast",
+        "lightweight",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:nlpai-lab/nlpai-lab"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-09-09T11:27:17Z",
+        "dateStatus": "confirmed",
+        "source": "source:nlpai-lab/hf-kure-reranker-nano",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:nlpai-lab/hf-kure-reranker-nano",
+        "source:nlpai-lab/home"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "rerank"
+      ]
+    }
+  ]
+}

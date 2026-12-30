@@ -1,0 +1,32 @@
+{
+  "name": "ACE Music Generation API",
+  "provider": "provider:ace-music/acemusic-api",
+  "seller": "org:ace-music/ace-music",
+  "operator": "org:ace-music/ace-music",
+  "billingEntity": "org:ace-music/ace-music",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "protocol:core/custom-http"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "endpoints": [
+    {
+      "url": "https://api.acemusic.ai/v1/tasks",
+      "protocol": "protocol:core/custom-http",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Asynchronous task submission endpoint with Idempotency-Key support; poll GET /v1/tasks/{task_id}."
+    }
+  ],
+  "sources": [
+    "source:ace-music/api-openapi",
+    "source:ace-music/api-pricing"
+  ]
+}

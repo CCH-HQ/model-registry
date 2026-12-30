@@ -1,0 +1,150 @@
+{
+  "changeId": "model-efficient-large-model-sana-600m-512px-initial",
+  "subject": "model:efficient-large-model/sana-600m-512px",
+  "subjectPath": "models/efficient-large-model/sana-600m-512px/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Sana 600M 512px model record (Round 21).",
+  "sources": [
+    "source:efficient-large-model/hf-sana-600m",
+    "source:efficient-large-model/github-sana"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "diffusion-transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "parameters": {
+          "total": {
+            "raw": "600M"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Sana 600M 512px 是 Efficient Large Model Lab 面向轻量化边缘推理与快速原型实验发布的六亿参数线性注意力文生图检查点。模型沿用 Sana 系列高倍率潜空间压缩自编码器与线性扩散主干，在保持极低显存占用的同时完成五百一十二像素级图像快速生成，以 Apache-2.0 协议开放，适合批量草图探索、本地创意插件与学术研究微调基线。",
+        "en": "Sana 600M 512px is Efficient Large Model Lab's compact 600-million-parameter linear diffusion transformer engineered for lightweight text-to-image generation at 512-pixel resolution. Sharing the Sana deep-compression latent autoencoder, decoder-only text conditioning, and linear-attention design, it sharply lowers compute and VRAM overhead for rapid interactive rendering on modest workstation or edge GPUs. Published under the permissive Apache-2.0 license, it serves as an accessible open checkpoint for rapid ideation pipelines, low-footprint creative plugins, and efficient diffusion architecture research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:45a21152aa3ba6198b921f5a4179370ca3e52474ffd949fac436c5ad36baadc2",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:45a21152aa3ba6198b921f5a4179370ca3e52474ffd949fac436c5ad36baadc2",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:efficient-large-model/sana"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "imageOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "image"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Sana 600M 512px"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "lightweight",
+        "fast",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:efficient-large-model/efficient-large-model"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-11-30T19:58:40Z",
+        "dateStatus": "confirmed",
+        "source": "source:efficient-large-model/hf-sana-600m",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:efficient-large-model/hf-sana-600m",
+        "source:efficient-large-model/github-sana"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-generation"
+      ]
+    }
+  ]
+}

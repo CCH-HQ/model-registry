@@ -1,0 +1,152 @@
+{
+  "changeId": "model-ace-music-acestep-transcriber-initial",
+  "subject": "model:ace-music/acestep-transcriber",
+  "subjectPath": "models/ace-music/acestep-transcriber/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of ACE-Step Transcriber model record (Round 21).",
+  "sources": [
+    "source:ace-music/hf-transcriber",
+    "source:ace-music/github-step-1-5"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "MIT",
+        "parameters": {
+          "total": {
+            "raw": "10.73B",
+            "exact": 10732225408
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ACE-Step Transcriber 是 ACE Music 开源的一百零七亿参数全能音频音乐理解与记谱模型，基于 Qwen2.5-Omni 多模态条件生成架构训练而成。模型能够直接听取完整歌曲音频并提取结构化歌词文本、曲风标签、音乐描述与结构信息，为音乐数据集标注、翻唱重制工作流与逆向提示词分析提供可自托管的 MIT 开源音频解析能力。",
+        "en": "ACE-Step Transcriber is ACE Music's 10.73-billion-parameter MIT-licensed multimodal audio-text understanding model built on Qwen2_5OmniForConditionalGeneration. Taking full-length musical audio tracks and natural-language text instructions as input, it transcribes sung lyrics accurately, identifies musical genres, tempo cues, and instrumentation layers, and generates structured song captions for downstream synthesis or dataset curation. Engineered to close the loop with ACE-Step generation backbones, it supports self-hosted song analysis, lyric extraction, cover preparation, and reverse-prompting pipelines across diverse musical styles."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:5311c1508ed70e3713a92b510825ae76422ee084fde72f70af61618f25d35156",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:5311c1508ed70e3713a92b510825ae76422ee084fde72f70af61618f25d35156",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ace-music/ace-step"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "audioInput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ACE-Step Transcriber"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialist",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ace-music/ace-music"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-23T10:26:27Z",
+        "dateStatus": "confirmed",
+        "source": "source:ace-music/hf-transcriber",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ace-music/hf-transcriber",
+        "source:ace-music/github-step-1-5"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-understanding",
+        "music"
+      ]
+    }
+  ]
+}

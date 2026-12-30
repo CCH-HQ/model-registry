@@ -1,0 +1,162 @@
+{
+  "changeId": "model-ace-music-acestep-v15-xl-sft-initial",
+  "subject": "model:ace-music/acestep-v15-xl-sft",
+  "subjectPath": "models/ace-music/acestep-v15-xl-sft/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:05:00Z",
+  "actor": {
+    "id": "author-3c",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of ACE-Step v1.5 XL SFT model record (Round 21).",
+  "sources": [
+    "source:ace-music/hf-xl-sft",
+    "source:ace-music/github-step-1-5"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "diffusion-transformer",
+        "openWeights": true,
+        "license": "MIT",
+        "parameters": {
+          "total": {
+            "raw": "4.99B",
+            "exact": 4987310726
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ACE-Step v1.5 XL SFT 是 ACE-Step 1.5 约五十亿参数大规模主干的监督微调基础权重，与 XL Turbo 共享二千五百六十维隐层架构及三万二千七百六十八序列长度，但保留完整多步扩散采样空间与更强的风格微调可塑性。以 MIT 协议开源发布的该版本适合全步数精细音频渲染、LoRA 曲风定制以及面向特定乐器与人声美学的二次训练。",
+        "en": "ACE-Step v1.5 XL SFT is the 4.99-billion-parameter supervised fine-tuned acoustic diffusion checkpoint for ACE-Step 1.5, sharing the 2,560-hidden-size AceStepConditionGenerationModel backbone and 32,768-position sequence capacity of XL Turbo without aggressive step distillation. Preserving full multi-step diffusion sampling control, stylistic guidance latitude, and parameter adaptation headroom across diverse instrumentation and vocal styles, this MIT-licensed checkpoint serves as the dedicated open foundation for LoRA genre adapters, custom timbre fine-tuning, and high-control offline music production and audio research workflows."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:c140714784fddedfafaf07c804e4c4841a201f7745a176e023997eaa04b3eeb0",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:c140714784fddedfafaf07c804e4c4841a201f7745a176e023997eaa04b3eeb0",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ace-music/ace-step"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "audioInput": true,
+        "audioOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 32768
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "audio"
+        ],
+        "output": [
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ACE-Step v1.5 XL SFT"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialist",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ace-music/ace-music"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-04-02T05:42:45Z",
+        "dateStatus": "confirmed",
+        "source": "source:ace-music/hf-xl-sft",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ace-music/hf-xl-sft",
+        "source:ace-music/github-step-1-5"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "music",
+        "audio-generation"
+      ]
+    }
+  ]
+}
