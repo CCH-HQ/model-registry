@@ -1,7 +1,7 @@
 {
   "lab": "org:microsoft/microsoft",
   "group": "intl_frontier",
-  "baselineDate": "2026-12-29",
+  "baselineDate": "2026-12-30",
   "scope": {
     "includeRetired": false,
     "includeOpenWeightsOnly": true,
@@ -9,26 +9,26 @@
     "regions": [
       "global"
     ],
-    "notes": "Active Microsoft Phi-4 open-weights models on Azure AI Foundry and in-house MAI models."
+    "notes": "Covers Microsoft's Phi-4 open-weight family, MAI-1/MAI-Voice-1 previews (verified unpriced across Azure Retail Prices API), Microsoft-Decision-1.1 GA, and Microsoft Foundry MAI-Thinking-1, MAI-Code-2-Flash, MAI-Cyber-2-Flash, MAI-Image-2.7/-Flash, MAI-Transcribe-2/-2.5, MAI-Realtime-1, and MAI-Voice-2.1/-Flash first-party models."
   },
   "officialCatalogs": [
     {
-      "url": "https://azure.microsoft.com/en-us/pricing/details/ai-foundry/",
+      "url": "https://azure.microsoft.com/en-us/pricing/details/microsoft-foundry/",
       "kind": "pricing_page",
-      "label": "Azure AI Foundry Pricing",
-      "checkedAt": "2026-12-29"
+      "label": "Microsoft Foundry Pricing",
+      "checkedAt": "2026-12-30"
     },
     {
-      "url": "https://huggingface.co/microsoft",
-      "kind": "model_hub",
-      "label": "Microsoft Official Hugging Face Hub",
-      "checkedAt": "2026-12-29"
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure",
+      "kind": "models_docs",
+      "label": "Foundry Models Sold Directly by Azure",
+      "checkedAt": "2026-12-30"
     },
     {
-      "url": "https://microsoft.ai/news/two-in-house-models-in-support-of-our-mission/",
-      "kind": "release_notes",
-      "label": "Microsoft AI MAI Announcement",
-      "checkedAt": "2026-12-29"
+      "url": "https://prices.azure.com/api/retail/prices",
+      "kind": "api_models_list",
+      "label": "Azure Retail Prices REST API (eastus2 Foundry Models)",
+      "checkedAt": "2026-12-30"
     }
   ],
   "models": [
@@ -59,43 +59,165 @@
     {
       "officialName": "MAI-1-preview",
       "modelRef": "model:microsoft/mai-1-preview",
-      "status": "covered"
+      "status": "covered",
+      "reason": "Consumer/Copilot preview; zero commercial API meters in Azure Retail Prices API."
     },
     {
       "officialName": "MAI-Voice-1",
       "modelRef": "model:microsoft/mai-voice-1",
+      "status": "covered",
+      "reason": "Consumer/Copilot voice preview; zero commercial API meters in Azure Retail Prices API."
+    },
+    {
+      "officialName": "Microsoft-Decision-1.1",
+      "callId": "Microsoft-Decision-1.1",
+      "modelRef": "model:microsoft/microsoft-decision-1-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "MAI-Thinking-1",
+      "callId": "MAI-Thinking-1",
+      "modelRef": "model:microsoft/mai-thinking-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "MAI-Code-2-Flash",
+      "callId": "MAI-Code-2-Flash",
+      "modelRef": "model:microsoft/mai-code-2-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "MAI-Cyber-2-Flash",
+      "callId": "MAI-Cyber-2-Flash",
+      "modelRef": "model:microsoft/mai-cyber-2-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "MAI-Image-2.7",
+      "callId": "MAI-Image-2.7",
+      "modelRef": "model:microsoft/mai-image-2-7",
+      "status": "covered"
+    },
+    {
+      "officialName": "MAI-Image-2.7-Flash",
+      "callId": "MAI-Image-2.7-Flash",
+      "modelRef": "model:microsoft/mai-image-2-7-flash",
+      "status": "covered"
+    },
+    {
+      "officialName": "MAI-Transcribe-2",
+      "callId": "MAI-Transcribe-2",
+      "modelRef": "model:microsoft/mai-transcribe-2",
+      "status": "covered"
+    },
+    {
+      "officialName": "MAI-Transcribe-2.5",
+      "callId": "MAI-Transcribe-2.5",
+      "modelRef": "model:microsoft/mai-transcribe-2-5",
+      "status": "covered"
+    },
+    {
+      "officialName": "MAI-Realtime-1",
+      "callId": "MAI-Realtime-1",
+      "modelRef": "model:microsoft/mai-realtime-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "MAI-Voice-2.1",
+      "callId": "MAI-Voice-2.1",
+      "modelRef": "model:microsoft/mai-voice-2-1",
+      "status": "covered"
+    },
+    {
+      "officialName": "MAI-Voice-2.1-Flash",
+      "callId": "MAI-Voice-2.1-Flash",
+      "modelRef": "model:microsoft/mai-voice-2-1-flash",
       "status": "covered"
     }
   ],
   "pricingUnits": [
     {
-      "unit": "Phi-4 Serverless (USD)",
+      "unit": "Phi-4 Serverless API (USD)",
       "serviceRef": "service:microsoft/azure-ai-foundry/serverless-api",
       "tariffOffer": "azure-foundry-phi-4-paygo",
       "status": "covered"
     },
     {
-      "unit": "Phi-4-mini-instruct Serverless (USD)",
+      "unit": "Phi-4-mini-instruct Serverless API (USD)",
       "serviceRef": "service:microsoft/azure-ai-foundry/serverless-api",
       "tariffOffer": "azure-foundry-phi-4-mini-paygo",
       "status": "covered"
     },
     {
-      "unit": "Phi-4-multimodal-instruct Serverless (USD)",
+      "unit": "Phi-4-multimodal-instruct Serverless API (USD)",
       "serviceRef": "service:microsoft/azure-ai-foundry/serverless-api",
       "tariffOffer": "azure-foundry-phi-4-multimodal-paygo",
       "status": "covered"
     },
     {
-      "unit": "Phi-4-reasoning Serverless (USD)",
+      "unit": "Phi-4-reasoning Serverless API (USD)",
       "serviceRef": "service:microsoft/azure-ai-foundry/serverless-api",
       "tariffOffer": "azure-foundry-phi-4-reasoning-paygo",
       "status": "covered"
     },
     {
       "unit": "MAI-1-preview / MAI-Voice-1",
-      "status": "pending",
-      "reason": "Public standalone API rate cards for MAI models are not yet published."
+      "status": "unpriced",
+      "reason": "Verified 0 commercial API billing meters across all 2,532 Azure Retail Prices API Foundry Models MAI rows (2026-12-30)."
+    },
+    {
+      "unit": "Microsoft-Decision-1.1 Global & Data Zone (USD)",
+      "serviceRef": "service:microsoft/azure-ai-foundry/serverless-api",
+      "tariffOffer": "microsoft-decision-1-1",
+      "status": "covered"
+    },
+    {
+      "unit": "MAI-Thinking-1 Global Standard (USD)",
+      "serviceRef": "service:microsoft/azure-ai-foundry/serverless-api",
+      "tariffOffer": "mai-thinking-1",
+      "status": "covered"
+    },
+    {
+      "unit": "MAI-Code-2-Flash Global Standard (USD)",
+      "serviceRef": "service:microsoft/azure-ai-foundry/serverless-api",
+      "tariffOffer": "mai-code-2-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "MAI-Cyber-2-Flash Global Standard (USD)",
+      "serviceRef": "service:microsoft/azure-ai-foundry/serverless-api",
+      "tariffOffer": "mai-cyber-2-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "MAI-Image-2.7 Global & Data Zone (USD)",
+      "serviceRef": "service:microsoft/azure-ai-foundry/serverless-api",
+      "tariffOffer": "mai-image-2-7",
+      "status": "covered"
+    },
+    {
+      "unit": "MAI-Image-2.7-Flash Global & Data Zone (USD)",
+      "serviceRef": "service:microsoft/azure-ai-foundry/serverless-api",
+      "tariffOffer": "mai-image-2-7-flash",
+      "status": "covered"
+    },
+    {
+      "unit": "MAI-Transcribe-2 Azure Speech / ADM (USD/hr)",
+      "serviceRef": "service:microsoft/azure-ai-foundry/serverless-api",
+      "tariffOffer": "mai-transcribe-2",
+      "status": "covered"
+    },
+    {
+      "unit": "MAI-Realtime-1 Speech-to-Speech & Reasoning (USD)",
+      "serviceRef": "service:microsoft/azure-ai-foundry/serverless-api",
+      "tariffOffer": "mai-realtime-1",
+      "status": "covered"
+    },
+    {
+      "unit": "MAI-Transcribe-2.5 / MAI-Voice-2.1 / MAI-Voice-2.1-Flash Preview",
+      "serviceRef": "service:microsoft/azure-ai-foundry/serverless-api",
+      "status": "unpriced",
+      "reason": "Public preview models without dedicated Azure Retail Prices API meters as of 2026-12-30."
     }
   ]
 }

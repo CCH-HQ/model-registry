@@ -1,0 +1,100 @@
+{
+  "offer": "gemini-2.5-flash-image",
+  "service": "service:google/gemini-api/generativelanguage",
+  "target": "model:google/gemini-2.5-flash-image",
+  "seller": "org:google/deepmind",
+  "billingEntity": "org:google/deepmind",
+  "callIds": [
+    "gemini-2.5-flash-image"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "paid",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "coverage": "complete",
+  "unit": "per_M_tokens",
+  "quotes": {
+    "USD": {
+      "source": "source:google/gemini-api-pricing",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "0.3",
+          "unit": "per_M_tokens",
+          "note": "Text and image input tokens."
+        },
+        "output": {
+          "price": "2.5",
+          "unit": "per_M_tokens",
+          "note": "Text output tokens."
+        },
+        "image_output": {
+          "price": "30",
+          "unit": "per_M_tokens",
+          "note": "Image output tokens ($30/1M tokens; $0.039 per 1024x1024 image at 1,290 output tokens)."
+        }
+      },
+      "rules": {
+        "batch_tier": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "image_output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:google/gemini-api-pricing",
+          "note": "Batch API 50% discount ($0.15 input, $1.25 text output, $15/1M image output / $0.0195 per image)."
+        },
+        "flex_tier": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "image_output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:google/gemini-api-pricing",
+          "note": "Flex tier 50% discount."
+        },
+        "priority_tier": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "image_output"
+          ],
+          "multiplier": "1.8",
+          "source": "source:google/gemini-api-pricing",
+          "note": "Priority tier 1.8x ($0.54 input, $4.50 text output, $54/1M image output / $0.0702 per image)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch_tier",
+            "flex_tier",
+            "priority_tier"
+          ],
+          "source": "source:google/gemini-api-pricing",
+          "note": "Gemini API service tiers (Standard, Batch, Flex, Priority) are mutually exclusive per request."
+        }
+      ],
+      "notes": "Paid Tier rates on aistudio.google.com/docs/pricing: $0.30 input, $2.50 text output, $30/1M image output ($0.039/image); Batch/Flex 0.5x, Priority 1.8x."
+    }
+  }
+}

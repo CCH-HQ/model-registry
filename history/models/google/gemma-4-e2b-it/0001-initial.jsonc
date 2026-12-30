@@ -1,0 +1,188 @@
+{
+  "changeId": "gemma-4-e2b-it-0001-initial",
+  "subject": "model:google/gemma-4-e2b-it",
+  "subjectPath": "models/google/gemma-4-e2b-it/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified google model record for Gemma 4 E2B Instruct (Round 9 existing-lab coverage closure & refresh).",
+  "sources": [
+    "source:google/blog-gemma-4",
+    "source:google/gemma-4-model-card",
+    "source:google/deepmind-gemma-4",
+    "source:google/hf-gemma-4-e2b-it"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dense",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/google/gemma-4-E2B-it",
+        "parameters": {
+          "activePerToken": {
+            "raw": "2.3B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Gemma 4 E2B Instruct 是 Google DeepMind 于 2026 年 4 月以 Apache 2.0 协议开源的超轻量端侧多模态指令模型，归属 Gemma 家族，是第四代 Gemma 中资源占用最小的档位，有效参数量约二十三亿。模型支持 131,072 词元上下文窗口，可在低内存手机、物联网与嵌入式设备上离线接收文本、图像、音频与视频输入，完成端侧语音转写、轻量视觉理解、本地指令跟随与函数调用。模型仅以开放权重形式发布，不提供商业付费托管接口。",
+        "en": "Gemma 4 E2B Instruct is Google DeepMind's smallest fourth-generation open-weights multimodal instruction model in the Gemma family, released in April 2026 under Apache 2.0 with approximately 2.3B effective parameters for resource-constrained smartphones, IoT hardware, and offline edge deployments. Offering a 131,072-token context window, it natively ingests text, images, audio, and video to perform on-device speech understanding, lightweight visual analysis, local assistant workflows, and function calling. Distributed strictly as downloadable open weights, it is not offered as a paid commercial API."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:602429784e3fd327367a773f0dd9c59273868e172618225a66b3a26c1f45746f",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:602429784e3fd327367a773f0dd9c59273868e172618225a66b3a26c1f45746f",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://gemma.ai/models/gemma-4/model-card/"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:google/gemma"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "vision": true,
+        "audio_input": true,
+        "video_input": true,
+        "function_calling": true,
+        "structured_output": true,
+        "reasoning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 131072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "text",
+          "code",
+          "tool-call"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Gemma 4 E2B Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-04-02",
+        "source": "source:google/blog-gemma-4",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:google/blog-gemma-4",
+        "source:google/gemma-4-model-card",
+        "source:google/deepmind-gemma-4",
+        "source:google/hf-gemma-4-e2b-it"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "chat",
+        "multimodal-understanding",
+        "speech-to-text"
+      ]
+    }
+  ]
+}

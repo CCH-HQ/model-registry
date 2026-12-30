@@ -1,0 +1,192 @@
+{
+  "changeId": "gemini-decision-1-0001-initial",
+  "subject": "model:google/gemini-decision-1",
+  "subjectPath": "models/google/gemini-decision-1/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T08:00:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified google model record for Gemini Decision 1 (Round 9 existing-lab coverage closure & refresh).",
+  "sources": [
+    "source:google/docs-gemini-decision-1",
+    "source:google/gemini-api-models",
+    "source:google/gemini-api-pricing",
+    "source:google/gemini-api-changelog"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Gemini Decision 1 是谷歌于 2026 年 8 月在开发者平台推出的首代多模态概率决策模型，归属双子座家族，后续已演进至第二代决策型号。模型专为决策接口设计，具备 262,144 输入词元容量且单次前向预填充不生成输出词元，可在共享文本、图像、视频、音频与 PDF 上下文中并行评估多达一千项布尔判断、分类选择与标尺打分并返回校准结构化概率，适合高吞吐路由分发与策略审计，不支持批处理与上下文缓存。",
+        "en": "Gemini Decision 1 is Google DeepMind's first-generation specialized multimodal decision model launched in August 2026 on the Gemini Developer API within the Gemini family, later succeeded by Gemini Decision 2. Built for the Decisions API, it accepts up to 262,144 input tokens across shared text, image, video, audio, and PDF inputs and evaluates up to 1,000 independent binary, categorical, and rubric questions in a single prefill pass generating zero output tokens. Returning calibrated structured probabilities for routing, triage, and compliance, it omits free-form generation, context caching, and Batch API support."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:b2bf0e8eacd9d38aab3e22642d038333171b14c5dcab24225e9cb2615c42f5f3",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/tasks",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2026-12-30",
+          "factFingerprint": "sha256:b2bf0e8eacd9d38aab3e22642d038333171b14c5dcab24225e9cb2615c42f5f3",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://aistudio.google.com/docs/models/gemini-decision-1"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:google/gemini"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "vision": true,
+        "audio_input": true,
+        "video_input": true,
+        "pdf_input": true,
+        "batch_api": {
+          "state": "unsupported",
+          "source": "source:google/gemini-api-pricing"
+        },
+        "context_caching_explicit": {
+          "state": "unsupported",
+          "source": "source:google/gemini-api-pricing"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 262144,
+        "maxInputTokens": 262144
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "document"
+        ],
+        "output": [
+          "structured-data"
+        ],
+        "inputFormats": [
+          "pdf"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Gemini Decision 1"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Built for the Decisions API (POST /v1beta/decisions). Evaluates up to 1,000 independent typed questions (noul yes/no, choice, and calibrated score) across shared multimodal input in a single prefill forward pass producing 0 output tokens, so maxOutputTokens is intentionally omitted."
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-08-19",
+        "source": "source:google/gemini-api-changelog",
+        "sourceKind": "api_changelog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:google/docs-gemini-decision-1",
+        "source:google/gemini-api-models",
+        "source:google/gemini-api-pricing",
+        "source:google/gemini-api-changelog"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "image-understanding",
+        "video-understanding",
+        "audio-understanding"
+      ]
+    }
+  ]
+}

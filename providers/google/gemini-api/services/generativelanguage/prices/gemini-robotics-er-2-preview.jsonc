@@ -1,0 +1,67 @@
+{
+  "offer": "gemini-robotics-er-2-preview",
+  "service": "service:google/gemini-api/generativelanguage",
+  "target": "model:google/gemini-robotics-er-2-preview",
+  "seller": "org:google/deepmind",
+  "billingEntity": "org:google/deepmind",
+  "callIds": [
+    "gemini-robotics-er-2-preview"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "paid",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "effective",
+    "effectiveUntil": "2027-01-01",
+    "observedOn": "2026-12-30"
+  },
+  "coverage": "complete",
+  "unit": "per_M_tokens",
+  "quotes": {
+    "USD": {
+      "source": "source:google/gemini-api-pricing",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "1",
+          "unit": "per_M_tokens",
+          "note": "Through 2026-12-31 ($2.00 starting 2027-01-01)."
+        },
+        "output": {
+          "price": "5",
+          "unit": "per_M_tokens",
+          "note": "Through 2026-12-31 ($10.00 starting 2027-01-01)."
+        },
+        "cache_read": {
+          "price": "0.1",
+          "unit": "per_M_tokens",
+          "note": "Through 2026-12-31 ($0.20 starting 2027-01-01)."
+        },
+        "cache_storage": {
+          "price": "0.5",
+          "unit": "per_M_tokens_per_hour",
+          "note": "Through 2026-12-31 ($1.00/M/hr starting 2027-01-01)."
+        }
+      },
+      "rules": {
+        "batch_tier": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "multiplier": "0.5",
+          "source": "source:google/gemini-api-pricing",
+          "note": "Batch API 50% discount through 2026-12-31 ($0.50 input, $2.50 output, $0.05 cache read; storage remains $0.50/M/hr)."
+        }
+      },
+      "notes": "Effective through 2026-12-31 (exclusive upper bound 2027-01-01). Scheduled rate increase effective 2027-01-01 modeled in gemini-robotics-er-2-preview-2027."
+    }
+  }
+}

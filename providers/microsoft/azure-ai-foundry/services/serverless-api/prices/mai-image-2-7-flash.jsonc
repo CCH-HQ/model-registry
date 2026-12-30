@@ -1,0 +1,69 @@
+{
+  "offer": "mai-image-2-7-flash",
+  "service": "service:microsoft/azure-ai-foundry/serverless-api",
+  "target": "model:microsoft/mai-image-2-7-flash",
+  "seller": "org:microsoft/microsoft",
+  "billingEntity": "org:microsoft/microsoft",
+  "callIds": [
+    "MAI-Image-2.7-Flash"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "checkedAt": "2026-12-30"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:microsoft/azure-retail-prices-api",
+      "sources": [
+        "source:microsoft/azure-retail-prices-api",
+        "source:microsoft/news-mai-image-2-7"
+      ],
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "1.75",
+          "unit": "per_M_tokens",
+          "note": "Image 2.7 Flash Txt Inp glbl ($1.75/1M tokens)."
+        },
+        "image_input": {
+          "price": "2.5",
+          "unit": "per_M_tokens",
+          "note": "Image 2.7 Flash Image Input glbl ($2.50/1M tokens)."
+        },
+        "image_output": {
+          "price": "10",
+          "unit": "per_M_tokens",
+          "note": "Image 2.7 Flash Image Output glbl ($10/1M tokens; Microsoft AI notes ~$10 per 1,000 generated images)."
+        }
+      },
+      "rules": {
+        "data_zone_processing": {
+          "kind": "region_adjustment",
+          "region": "data_zone",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "image_input",
+            "image_output"
+          ],
+          "charges": {
+            "input": "1.925",
+            "image_input": "2.75",
+            "image_output": "11"
+          },
+          "source": "source:microsoft/azure-retail-prices-api",
+          "note": "Azure Retail Prices API eastus2 Data Zone meters (+10%): Text Input DZ $1.925/1M, Image Input DZ $2.75/1M, Image Output DZ $11/1M."
+        }
+      },
+      "notes": "US baseline (eastus2) Foundry Models Global Standard token rates (effective 2026-11-01) with Data Zone +10% meters."
+    }
+  }
+}
