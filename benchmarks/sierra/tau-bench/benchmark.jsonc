@@ -1,0 +1,42 @@
+{
+  "id": "benchmark:sierra/tau-bench",
+  "name": "tau-bench",
+  "maintainer": "org:sierra/sierra",
+  "version": "1.0",
+  "task": "Dynamic multi-turn tool-agent-user benchmark evaluating policy compliance in simulated airline and retail customer service environments.",
+  "subsets": [
+    {
+      "key": "airline",
+      "name": "Airline Domain",
+      "sampleCount": 50
+    },
+    {
+      "key": "retail",
+      "name": "Retail Domain",
+      "sampleCount": 115
+    }
+  ],
+  "metric": "pass_at_1",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "tau-bench 是由 Sierra Research 推出的第一代工具—智能体—用户交互评测基准，用于在动态模拟环境中衡量语言模型遵循复杂业务政策并正确调用领域接口的可靠性。基准构建了航空订票与零售电商两个具备真实数据库状态的交互环境，由大语言模型驱动的模拟用户与被测智能体进行多轮对话，并在任务结束时严格比对后端数据库最终状态与预期结果，以任务通过率衡量模型在真实企业客服代理场景中的一致性与稳健性。",
+    "en": "tau-bench is Sierra Research's first-generation tool-agent-user benchmark evaluating language model agents in dynamic multi-turn customer service environments. Comprising stateful Airline and Retail domains with domain-specific APIs, policy manuals, and LLM-simulated users, the harness evaluates whether an agent gathers required details, obeys strict business rules, and leaves the backend database in the exact target state at conversation end. Scored by pass rate across trials, it measures realistic enterprise tool-use reliability."
+  },
+  "sources": [
+    "source:benchmarks/tau-bench-paper",
+    "source:benchmarks/tau-bench-repo"
+  ],
+  "homepage": "https://github.com/sierra-research/tau-bench",
+  "kind": "static_dataset",
+  "tags": [
+    "agents",
+    "tool-use",
+    "policy-compliance",
+    "dialogue"
+  ]
+}

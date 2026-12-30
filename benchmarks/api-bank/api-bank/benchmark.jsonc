@@ -1,0 +1,47 @@
+{
+  "id": "benchmark:api-bank/api-bank",
+  "name": "API-Bank",
+  "maintainer": "org:api-bank/api-bank",
+  "version": "1.0",
+  "task": "Executable tool-use benchmark measuring API calling, retrieval, and multi-step planning in a runnable sandbox.",
+  "subsets": [
+    {
+      "key": "overall",
+      "name": "Overall Accuracy"
+    },
+    {
+      "key": "level-1",
+      "name": "Level 1 (Call)"
+    },
+    {
+      "key": "level-2",
+      "name": "Level 2 (Retrieve + Call)"
+    },
+    {
+      "key": "level-3",
+      "name": "Level 3 (Plan + Retrieve + Call)"
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "API-Bank 是由阿里巴巴达摩院推出的可执行工具调用评测基准，用于系统评估语言模型在真实应用程序接口沙箱环境中的工具使用能力。基准内置七十三类可执行接口与多轮用户交互对话，按难度划分为三个评测层级：第一级检验已知接口的正确参数调用，第二级检验海量候选中的接口检索与调用，第三级检验复杂需求下的自主规划、多接口编排与结果汇总，以执行后状态与回答准确率衡量模型的工具调用可靠性。",
+    "en": "API-Bank is an executable benchmark from Alibaba DAMO Academy designed to evaluate tool-augmented language models inside a runnable sandbox of seventy-three real-world APIs. Organized into three progressive levels over annotated multi-turn dialogues, Level 1 tests direct API invocation with valid arguments, Level 2 adds tool search across candidate APIs, and Level 3 requires autonomous multi-step planning, retrieval, and execution. Models are scored by end-to-end correctness of API calls and final sandbox outcomes."
+  },
+  "sources": [
+    "source:benchmarks/api-bank-paper",
+    "source:benchmarks/api-bank-repo"
+  ],
+  "homepage": "https://github.com/AlibabaResearch/DAMO-ConvAI",
+  "kind": "static_dataset",
+  "tags": [
+    "tool-use",
+    "function-calling",
+    "agents"
+  ]
+}
