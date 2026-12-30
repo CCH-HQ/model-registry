@@ -1,0 +1,73 @@
+{
+  "offer": "openrouter-qwen-qwen3-7-plus",
+  "service": "service:openrouter/openrouter/api",
+  "target": "model:alibaba/qwen3.7-plus",
+  "seller": "org:openrouter/openrouter",
+  "billingEntity": "org:openrouter/openrouter",
+  "callIds": [
+    "qwen/qwen3.7-plus"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:openrouter/api-models-json",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.32",
+        "output": "1.28",
+        "cache_read": "0.064",
+        "cache_write": "0.4"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 256000,
+              "charges": {
+                "input": "0.32",
+                "output": "1.28",
+                "cache_read": "0.064",
+                "cache_write": "0.4"
+              }
+            },
+            "extended_context": {
+              "gt": 256000,
+              "charges": {
+                "input": "0.96",
+                "output": "3.84",
+                "cache_read": "0.192",
+                "cache_write": "1.2"
+              }
+            }
+          },
+          "note": "Exact OpenRouter pricing.overrides prompt-length tiers (thresholds: 256000 prompt tokens).",
+          "source": "source:openrouter/api-models-json"
+        }
+      },
+      "notes": "Verbatim OpenRouter baseline aggregated USD/1M rate from /api/v1/models (qwen/qwen3.7-plus); actual routed price may vary when pinning specific upstream providers."
+    }
+  }
+}

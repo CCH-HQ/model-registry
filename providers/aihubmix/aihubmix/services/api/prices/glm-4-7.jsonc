@@ -1,0 +1,69 @@
+{
+  "offer": "aihubmix-glm-4-7",
+  "service": "service:aihubmix/aihubmix/api",
+  "target": "model:zhipu/glm-4.7",
+  "seller": "org:aihubmix/aihubmix",
+  "billingEntity": "org:aihubmix/aihubmix",
+  "callIds": [
+    "glm-4.7"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:aihubmix/api-models-json",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.273974",
+        "output": "1.095896",
+        "cache_read": "0.0547948"
+      },
+      "notes": "Verbatim USD per-million-token pricing from AIHubMix /api/v1/models (glm-4.7).",
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 32000,
+              "charges": {
+                "input": "0.273974",
+                "output": "1.095896",
+                "cache_read": "0.0547948"
+              }
+            },
+            "extended_context": {
+              "gt": 32000,
+              "charges": {
+                "input": "0.547946",
+                "output": "2.191784",
+                "cache_read": "0.109589"
+              }
+            }
+          },
+          "note": "AIHubMix context-window pricing tiers from /api/v1/models (thresholds: 32000 input tokens).",
+          "source": "source:aihubmix/api-models-json"
+        }
+      }
+    }
+  }
+}

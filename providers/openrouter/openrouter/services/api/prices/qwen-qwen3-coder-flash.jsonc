@@ -1,0 +1,83 @@
+{
+  "offer": "openrouter-qwen-qwen3-coder-flash",
+  "service": "service:openrouter/openrouter/api",
+  "target": "model:alibaba/qwen3-coder-flash",
+  "seller": "org:openrouter/openrouter",
+  "billingEntity": "org:openrouter/openrouter",
+  "callIds": [
+    "qwen/qwen3-coder-flash"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:openrouter/api-models-json",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.195",
+        "output": "0.975",
+        "cache_read": "0.039",
+        "cache_write": "0.24375"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 32000,
+              "charges": {
+                "input": "0.195",
+                "output": "0.975",
+                "cache_read": "0.039",
+                "cache_write": "0.24375"
+              }
+            },
+            "extended_context": {
+              "gt": 32000,
+              "charges": {
+                "input": "0.325",
+                "output": "1.625",
+                "cache_read": "0.065",
+                "cache_write": "0.40625"
+              },
+              "lte": 128000
+            },
+            "extended_context_2": {
+              "gt": 128000,
+              "charges": {
+                "input": "0.52",
+                "output": "2.6",
+                "cache_read": "0.104",
+                "cache_write": "0.65"
+              }
+            }
+          },
+          "note": "Exact OpenRouter pricing.overrides prompt-length tiers (thresholds: 32000, 128000 prompt tokens).",
+          "source": "source:openrouter/api-models-json"
+        }
+      },
+      "notes": "Verbatim OpenRouter baseline aggregated USD/1M rate from /api/v1/models (qwen/qwen3-coder-flash); actual routed price may vary when pinning specific upstream providers."
+    }
+  }
+}

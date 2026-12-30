@@ -1,0 +1,48 @@
+{
+  "offer": "livekit-cartesia-ink-2",
+  "service": "service:livekit/inference/gateway",
+  "target": "model:cartesia/ink-2",
+  "seller": "org:livekit/livekit",
+  "billingEntity": "org:livekit/livekit",
+  "callIds": [
+    "cartesia/ink-2"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:livekit/pricing-inference",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_input": "0.009"
+      },
+      "notes": "LiveKit Inference STT rate (Build/Ship base with Scale/Enterprise tier discount), tax-exclusive.",
+      "rules": {
+        "scale_enterprise": {
+          "kind": "service_tier",
+          "tier": "scale_enterprise",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_input"
+          ],
+          "charges": {
+            "audio_input": "0.0068"
+          },
+          "note": "LiveKit Cloud Scale and Enterprise plan tier rate ($0.0068 vs $0.009 on Build/Ship).",
+          "source": "source:livekit/pricing-inference"
+        }
+      }
+    }
+  }
+}

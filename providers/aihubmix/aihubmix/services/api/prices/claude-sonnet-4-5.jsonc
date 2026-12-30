@@ -1,0 +1,73 @@
+{
+  "offer": "aihubmix-claude-sonnet-4-5",
+  "service": "service:aihubmix/aihubmix/api",
+  "target": "model:anthropic/claude-sonnet-4-5",
+  "seller": "org:aihubmix/aihubmix",
+  "billingEntity": "org:aihubmix/aihubmix",
+  "callIds": [
+    "claude-sonnet-4-5"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:aihubmix/api-models-json",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "3.3",
+        "output": "16.5",
+        "cache_read": "0.33",
+        "cache_write": "4.125"
+      },
+      "notes": "Verbatim USD per-million-token pricing from AIHubMix /api/v1/models (claude-sonnet-4-5).",
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 200000,
+              "charges": {
+                "input": "3.3",
+                "output": "16.5",
+                "cache_read": "0.33",
+                "cache_write": "4.125"
+              }
+            },
+            "extended_context": {
+              "gt": 200000,
+              "charges": {
+                "input": "6.6",
+                "output": "24.75",
+                "cache_read": "0.66",
+                "cache_write": "8.25"
+              }
+            }
+          },
+          "note": "AIHubMix context-window pricing tiers from /api/v1/models (thresholds: 200000 input tokens).",
+          "source": "source:aihubmix/api-models-json"
+        }
+      }
+    }
+  }
+}

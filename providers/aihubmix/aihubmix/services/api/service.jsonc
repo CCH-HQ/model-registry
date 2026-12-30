@@ -1,0 +1,49 @@
+{
+  "name": "AIHubMix Unified Multi-Protocol Model API",
+  "provider": "provider:aihubmix/aihubmix",
+  "seller": "org:aihubmix/aihubmix",
+  "operator": "org:aihubmix/aihubmix",
+  "billingEntity": "org:aihubmix/aihubmix",
+  "channel": {
+    "origin": "external",
+    "sale": "resale",
+    "operation": "upstream",
+    "routing": "aggregate",
+    "authorization": "unverified"
+  },
+  "protocols": [
+    "openai-compatible",
+    "anthropic-messages",
+    "google-gemini"
+  ],
+  "endpoints": [
+    {
+      "url": "https://aihubmix.com/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Primary OpenAI-compatible chat, embeddings, and decision gateway."
+    },
+    {
+      "url": "https://aihubmix.com",
+      "protocol": "anthropic-messages",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Anthropic Messages native endpoint (/v1/messages) for Claude models."
+    },
+    {
+      "url": "https://aihubmix.com/gemini",
+      "protocol": "google-gemini",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Google Gemini native endpoint for Gemini models."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "notes": "Prepaid USD balance billed per million tokens as advertised in https://aihubmix.com/api/v1/models (exclusive of third-party payment processing fees and applicable taxes).",
+  "sources": [
+    "source:aihubmix/api-models-json",
+    "source:aihubmix/quick-start"
+  ]
+}

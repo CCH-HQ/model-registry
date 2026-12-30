@@ -1,0 +1,48 @@
+{
+  "offer": "livekit-deepgram-flux-tts",
+  "service": "service:livekit/inference/gateway",
+  "target": "model:deepgram/flux-tts",
+  "seller": "org:livekit/livekit",
+  "billingEntity": "org:livekit/livekit",
+  "callIds": [
+    "deepgram/flux-tts"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_characters",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:livekit/pricing-inference",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_characters",
+      "pricingStatus": "public",
+      "charges": {
+        "tts": "45"
+      },
+      "notes": "LiveKit Inference TTS rate (Build/Ship base with Scale/Enterprise tier discount), tax-exclusive.",
+      "rules": {
+        "scale_enterprise": {
+          "kind": "service_tier",
+          "tier": "scale_enterprise",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "40.5"
+          },
+          "note": "LiveKit Cloud Scale and Enterprise plan tier rate ($40.5 vs $45 on Build/Ship).",
+          "source": "source:livekit/pricing-inference"
+        }
+      }
+    }
+  }
+}

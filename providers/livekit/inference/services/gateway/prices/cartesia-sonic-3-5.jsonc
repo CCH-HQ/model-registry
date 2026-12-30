@@ -1,0 +1,48 @@
+{
+  "offer": "livekit-cartesia-sonic-3-5",
+  "service": "service:livekit/inference/gateway",
+  "target": "model:cartesia/sonic-3.5",
+  "seller": "org:livekit/livekit",
+  "billingEntity": "org:livekit/livekit",
+  "callIds": [
+    "cartesia/sonic-3.5"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_characters",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:livekit/pricing-inference",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_characters",
+      "pricingStatus": "public",
+      "charges": {
+        "tts": "50"
+      },
+      "notes": "LiveKit Inference TTS rate (Build/Ship base with Scale/Enterprise tier discount), tax-exclusive.",
+      "rules": {
+        "scale_enterprise": {
+          "kind": "service_tier",
+          "tier": "scale_enterprise",
+          "effect": "absolute_replace",
+          "affects": [
+            "tts"
+          ],
+          "charges": {
+            "tts": "37.5"
+          },
+          "note": "LiveKit Cloud Scale and Enterprise plan tier rate ($37.5 vs $50 on Build/Ship).",
+          "source": "source:livekit/pricing-inference"
+        }
+      }
+    }
+  }
+}

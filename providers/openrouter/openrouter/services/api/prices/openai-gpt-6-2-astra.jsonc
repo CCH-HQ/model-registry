@@ -1,0 +1,73 @@
+{
+  "offer": "openrouter-openai-gpt-6-2-astra",
+  "service": "service:openrouter/openrouter/api",
+  "target": "model:openai/gpt-6.2-astra",
+  "seller": "org:openrouter/openrouter",
+  "billingEntity": "org:openrouter/openrouter",
+  "callIds": [
+    "openai/gpt-6.2-astra"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:openrouter/api-models-json",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "8",
+        "output": "40",
+        "cache_read": "0.4",
+        "cache_write": "10"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 272000,
+              "charges": {
+                "input": "8",
+                "output": "40",
+                "cache_read": "0.4",
+                "cache_write": "10"
+              }
+            },
+            "extended_context": {
+              "gt": 272000,
+              "charges": {
+                "input": "16",
+                "output": "60",
+                "cache_read": "0.8",
+                "cache_write": "20"
+              }
+            }
+          },
+          "note": "Exact OpenRouter pricing.overrides prompt-length tiers (thresholds: 272000 prompt tokens).",
+          "source": "source:openrouter/api-models-json"
+        }
+      },
+      "notes": "Verbatim OpenRouter baseline aggregated USD/1M rate from /api/v1/models (openai/gpt-6.2-astra); actual routed price may vary when pinning specific upstream providers."
+    }
+  }
+}

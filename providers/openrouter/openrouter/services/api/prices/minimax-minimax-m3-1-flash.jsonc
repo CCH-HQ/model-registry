@@ -1,0 +1,58 @@
+{
+  "offer": "openrouter-minimax-minimax-m3-1-flash",
+  "service": "service:openrouter/openrouter/api",
+  "target": "model:minimax/minimax-m3.1-flash",
+  "seller": "org:openrouter/openrouter",
+  "billingEntity": "org:openrouter/openrouter",
+  "callIds": [
+    "minimax/minimax-m3.1-flash"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:openrouter/api-models-json",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "peak": {
+        "input": "0.15",
+        "output": "0.6",
+        "cache_read": "0.015"
+      },
+      "offPeak": {
+        "input": "0.075",
+        "output": "0.3",
+        "cache_read": "0.0075"
+      },
+      "rules": {
+        "peak_offpeak": {
+          "kind": "schedule",
+          "timezone": "UTC",
+          "windows": [
+            {
+              "start": "15:00",
+              "end": "01:00",
+              "rate": "offPeak",
+              "label": "Daily off-peak window (15:00–01:00 UTC)"
+            }
+          ],
+          "defaultRate": "peak",
+          "timeBasis": "request_start",
+          "note": "Exact OpenRouter pricing.overrides schedule: daily 15:00–01:00 UTC bills 50% off-peak rates; 01:00–15:00 UTC bills standard peak rates.",
+          "source": "source:openrouter/api-models-json"
+        }
+      },
+      "notes": "Verbatim OpenRouter baseline aggregated USD/1M rate from /api/v1/models (minimax/minimax-m3.1-flash); actual routed price may vary when pinning specific upstream providers."
+    }
+  }
+}

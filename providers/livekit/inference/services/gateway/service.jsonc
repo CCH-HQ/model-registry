@@ -1,0 +1,42 @@
+{
+  "name": "LiveKit Inference Unified Model Gateway",
+  "provider": "provider:livekit/inference",
+  "seller": "org:livekit/livekit",
+  "operator": "org:livekit/livekit",
+  "billingEntity": "org:livekit/livekit",
+  "channel": {
+    "origin": "external",
+    "sale": "resale",
+    "operation": "mixed",
+    "routing": "aggregate",
+    "authorization": "confirmed"
+  },
+  "protocols": [
+    "openai-compatible",
+    "openai-realtime"
+  ],
+  "endpoints": [
+    {
+      "url": "https://agent-gateway.livekit.cloud/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "notes": "Global LiveKit Inference gateway for LLM, STT, TTS, and decision requests authenticated with LiveKit Cloud credentials."
+    },
+    {
+      "url": "https://eu.agent-gateway.livekit.cloud/v1",
+      "protocol": "openai-compatible",
+      "accessRegion": "eu",
+      "processingScope": "eu",
+      "notes": "EU region-restricted LiveKit Inference gateway routing eligible models exclusively to EU provider endpoints."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "notes": "LiveKit Inference fees are billed in USD exclusive of applicable taxes (LiveKit Terms §6.4). Gemma 4 31B is hosted directly by LiveKit while partner LLMs, STT, TTS, Realtime, and Decision models route through upstream partners with zero data retention enabled by default. Scale and Enterprise Cloud plans receive discounted STT and TTS rates where published.",
+  "sources": [
+    "source:livekit/pricing-inference",
+    "source:livekit/inference-docs",
+    "source:livekit/decision-docs"
+  ]
+}

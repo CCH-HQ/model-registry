@@ -1,0 +1,78 @@
+{
+  "offer": "aihubmix-doubao-seed-1-6",
+  "service": "service:aihubmix/aihubmix/api",
+  "target": "model:bytedance/doubao-seed-1-6",
+  "seller": "org:aihubmix/aihubmix",
+  "billingEntity": "org:aihubmix/aihubmix",
+  "callIds": [
+    "doubao-seed-1-6"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:aihubmix/api-models-json",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.10959",
+        "output": "1.0959",
+        "cache_read": "0.021918"
+      },
+      "notes": "Verbatim USD per-million-token pricing from AIHubMix /api/v1/models (doubao-seed-1-6).",
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 32000,
+              "charges": {
+                "input": "0.10959",
+                "output": "1.0959",
+                "cache_read": "0.021918"
+              }
+            },
+            "extended_context": {
+              "gt": 32000,
+              "charges": {
+                "input": "0.164384",
+                "output": "2.191239",
+                "cache_read": "0.021863"
+              },
+              "lte": 128000
+            },
+            "extended_context_2": {
+              "gt": 128000,
+              "charges": {
+                "input": "0.328768",
+                "output": "3.28768",
+                "cache_read": "0.022027"
+              }
+            }
+          },
+          "note": "AIHubMix context-window pricing tiers from /api/v1/models (thresholds: 32000, 128000 input tokens).",
+          "source": "source:aihubmix/api-models-json"
+        }
+      }
+    }
+  }
+}

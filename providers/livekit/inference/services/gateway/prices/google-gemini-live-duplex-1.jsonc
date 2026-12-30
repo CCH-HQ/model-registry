@@ -1,0 +1,52 @@
+{
+  "offer": "livekit-google-gemini-live-duplex-1",
+  "service": "service:livekit/inference/gateway",
+  "target": "model:google/gemini-live-duplex-1",
+  "seller": "org:livekit/livekit",
+  "billingEntity": "org:livekit/livekit",
+  "callIds": [
+    "google/gemini-live-duplex-1"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:livekit/pricing-inference",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_input": {
+          "price": "0.09",
+          "unit": "per_minute",
+          "note": "LiveKit Inference realtime_duration_seconds ($0.09/min audio session time)."
+        },
+        "input": {
+          "price": "1.5",
+          "unit": "per_M_tokens",
+          "note": "LiveKit Inference realtime_input_text_tokens ($1.50/1M text input tokens)."
+        },
+        "output": {
+          "price": "7.5",
+          "unit": "per_M_tokens",
+          "note": "LiveKit Inference realtime_output_text_tokens ($7.50/1M text output tokens)."
+        },
+        "cache_read": {
+          "price": "0.075",
+          "unit": "per_M_tokens",
+          "note": "LiveKit Inference realtime_cached_text_tokens ($0.075/1M cached text input tokens)."
+        }
+      },
+      "notes": "LiveKit Inference Realtime full-duplex billing combines per-minute audio session time ($0.09/min) and per-million-token text charges ($1.50 input, $0.075 cached input, $7.50 output), tax-exclusive."
+    }
+  }
+}

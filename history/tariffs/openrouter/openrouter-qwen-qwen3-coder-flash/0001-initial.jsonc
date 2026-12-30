@@ -1,0 +1,159 @@
+{
+  "changeId": "openrouter-qwen-qwen3-coder-flash-initial-2026-12-30",
+  "subject": "service:openrouter/openrouter/api#prices/qwen-qwen3-coder-flash",
+  "subjectPath": "providers/openrouter/openrouter/services/api/prices/qwen-qwen3-coder-flash.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T02:10:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial observed OpenRouter tariff for qwen/qwen3-coder-flash.",
+  "sources": [
+    "source:openrouter/api-models-json"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:openrouter/openrouter"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "qwen/qwen3-coder-flash"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "openrouter-qwen-qwen3-coder-flash"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:openrouter/api-models-json",
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.195",
+            "output": "0.975",
+            "cache_read": "0.039",
+            "cache_write": "0.24375"
+          },
+          "rules": {
+            "long_context": {
+              "kind": "volume",
+              "mode": "whole_request",
+              "basis": "input_tokens",
+              "period": "per_request",
+              "affects": [
+                "input",
+                "output",
+                "cache_read",
+                "cache_write"
+              ],
+              "unit": "per_M_tokens",
+              "bands": {
+                "standard": {
+                  "lte": 32000,
+                  "charges": {
+                    "input": "0.195",
+                    "output": "0.975",
+                    "cache_read": "0.039",
+                    "cache_write": "0.24375"
+                  }
+                },
+                "extended_context": {
+                  "gt": 32000,
+                  "charges": {
+                    "input": "0.325",
+                    "output": "1.625",
+                    "cache_read": "0.065",
+                    "cache_write": "0.40625"
+                  },
+                  "lte": 128000
+                },
+                "extended_context_2": {
+                  "gt": 128000,
+                  "charges": {
+                    "input": "0.52",
+                    "output": "2.6",
+                    "cache_read": "0.104",
+                    "cache_write": "0.65"
+                  }
+                }
+              },
+              "note": "Exact OpenRouter pricing.overrides prompt-length tiers (thresholds: 32000, 128000 prompt tokens).",
+              "source": "source:openrouter/api-models-json"
+            }
+          },
+          "notes": "Verbatim OpenRouter baseline aggregated USD/1M rate from /api/v1/models (qwen/qwen3-coder-flash); actual routed price may vary when pinning specific upstream providers."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:openrouter/openrouter"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:openrouter/openrouter/api"
+    },
+    {
+      "op": "add",
+      "path": "/serviceMode",
+      "newValue": "realtime"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:alibaba/qwen3-coder-flash"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

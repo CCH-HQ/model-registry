@@ -1,0 +1,119 @@
+{
+  "changeId": "livekit-openai-gpt-6-2-sol-initial-2026-12-30",
+  "subject": "service:livekit/inference/gateway#prices/openai-gpt-6-2-sol",
+  "subjectPath": "providers/livekit/inference/services/gateway/prices/openai-gpt-6-2-sol.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T02:10:00Z",
+  "actor": {
+    "id": "author-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial observed LiveKit Inference tariff for openai/gpt-6.2-sol.",
+  "sources": [
+    "source:livekit/pricing-inference"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:livekit/livekit"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "openai/gpt-6.2-sol"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-30"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "livekit-openai-gpt-6-2-sol"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:livekit/pricing-inference",
+          "term": {
+            "kind": "observed_snapshot",
+            "observedOn": "2026-12-30",
+            "checkedAt": "2026-12-30"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "2",
+            "output": "10",
+            "cache_read": "0.1",
+            "cache_write": "2.5",
+            "cache_write_extended": "5"
+          },
+          "notes": "LiveKit Inference LLM list rate (provider: OpenAI), tax-exclusive. Includes standard prompt cache write ($2.50/1M) and extended prompt cache write ($5.00/1M, cache_write_extended_tokens).",
+          "rateTables": {
+            "cache_write_tiers_per_M_tokens_usd": {
+              "cache_write_tokens": "2.5",
+              "cache_write_extended_tokens": "5"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:livekit/livekit"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:livekit/inference/gateway"
+    },
+    {
+      "op": "add",
+      "path": "/serviceMode",
+      "newValue": "realtime"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:openai/gpt-6.2-sol"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "offer": "openrouter-deepseek-deepseek-v4-1-flash-1214",
+  "service": "service:openrouter/openrouter/api",
+  "target": "model:deepseek/deepseek-v4.1-flash",
+  "seller": "org:openrouter/openrouter",
+  "billingEntity": "org:openrouter/openrouter",
+  "callIds": [
+    "deepseek/deepseek-v4.1-flash-1214"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:openrouter/api-models-json",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "peak": {
+        "input": "0.3",
+        "output": "1.2",
+        "cache_read": "0.006"
+      },
+      "offPeak": {
+        "input": "0.15",
+        "output": "0.6",
+        "cache_read": "0.003"
+      },
+      "rules": {
+        "peak_offpeak": {
+          "kind": "schedule",
+          "timezone": "UTC",
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "windows": [
+            {
+              "start": "01:00",
+              "end": "04:00",
+              "rate": "peak",
+              "label": "Weekday peak window 1 (01:00–04:00 UTC)"
+            },
+            {
+              "start": "06:00",
+              "end": "10:00",
+              "rate": "peak",
+              "label": "Weekday peak window 2 (06:00–10:00 UTC)"
+            }
+          ],
+          "defaultRate": "offPeak",
+          "timeBasis": "request_start",
+          "note": "Exact OpenRouter pricing.overrides schedule: Monday–Friday 01:00–04:00 UTC and 06:00–10:00 UTC bill peak rates; weekends and all other UTC hours bill 50% off-peak rates.",
+          "source": "source:openrouter/api-models-json"
+        }
+      },
+      "notes": "Verbatim OpenRouter baseline aggregated USD/1M rate from /api/v1/models (deepseek/deepseek-v4.1-flash-1214); actual routed price may vary when pinning specific upstream providers."
+    }
+  }
+}

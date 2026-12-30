@@ -1,0 +1,73 @@
+{
+  "offer": "aihubmix-gpt-6-3-astra",
+  "service": "service:aihubmix/aihubmix/api",
+  "target": "model:openai/gpt-6.3-astra",
+  "seller": "org:aihubmix/aihubmix",
+  "billingEntity": "org:aihubmix/aihubmix",
+  "callIds": [
+    "gpt-6.3-astra"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-30",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:aihubmix/api-models-json",
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "checkedAt": "2026-12-30"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "8",
+        "output": "40",
+        "cache_read": "0.4",
+        "cache_write": "10"
+      },
+      "notes": "Verbatim USD per-million-token pricing from AIHubMix /api/v1/models (gpt-6.3-astra).",
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read",
+            "cache_write"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "standard": {
+              "lte": 272000,
+              "charges": {
+                "input": "8",
+                "output": "40",
+                "cache_read": "0.4",
+                "cache_write": "10"
+              }
+            },
+            "extended_context": {
+              "gt": 272000,
+              "charges": {
+                "input": "16",
+                "output": "60",
+                "cache_read": "0.8",
+                "cache_write": "20"
+              }
+            }
+          },
+          "note": "AIHubMix context-window pricing tiers from /api/v1/models (thresholds: 272000 input tokens).",
+          "source": "source:aihubmix/api-models-json"
+        }
+      }
+    }
+  }
+}
