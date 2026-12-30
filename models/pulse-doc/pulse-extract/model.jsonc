@@ -1,0 +1,69 @@
+{
+  "name": "Pulse Extract",
+  "family": "family:pulse-doc/pulse-document",
+  "publisher": "org:pulse-doc/pulse-doc",
+  "tasks": [
+    "ocr",
+    "text-generation"
+  ],
+  "stage": "ga",
+  "release": {
+    "dateStatus": "pending",
+    "source": "source:pulse-doc/extract-docs",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "other",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "pdf-input": true,
+    "structured-output": true,
+    "json-schema": true
+  },
+  "description": {
+    "zh-CN": "Pulse 面向模式驱动结构化信息抽取推出的专用接口模型，支持依据用户定义的 JSON Schema 直接从长篇合同、发票、理赔单及财务申报文件中抽取嵌套字段与行项目明细。它既能对接 Ultra-2 解析产物，也能直接处理原始多页文档，并在标准、增强与深度多档提取策略间权衡精度与延迟，返回附带页码引用的结构化结果。与手工拼接通用大语言模型提示词相比，Pulse Extract 原生绑定版面定位与类型约束，适合金融、保险与供应链自动化审核。",
+    "en": "Pulse Extract is a schema-driven structured extraction engine designed to pull strongly typed JSON fields and repeating line-item tables directly from long contracts, invoices, claims, and financial filings. Operating over Ultra-2 parsed layouts or raw multi-page files, it supports selectable extraction tiers that balance speed against multi-pass verification while attaching page-level citations to extracted values. Compared with ad-hoc LLM prompting over raw OCR text, Pulse Extract couples spatial layout grounding with strict JSON Schema validation for production finance and operations pipelines."
+  },
+  "sources": [
+    "source:pulse-doc/extract-docs",
+    "source:pulse-doc/pricing-docs"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:030150ffb957e6d3d02c66b8b3de9e4bb27eb1a9b907f25f24fa2dbe62fa9eb6",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:030150ffb957e6d3d02c66b8b3de9e4bb27eb1a9b907f25f24fa2dbe62fa9eb6",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

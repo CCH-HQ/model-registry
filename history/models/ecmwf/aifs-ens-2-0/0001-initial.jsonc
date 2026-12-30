@@ -1,0 +1,147 @@
+{
+  "changeId": "chg:models/ecmwf/aifs-ens-2-0/0001-initial",
+  "subject": "model:ecmwf/aifs-ens-2-0",
+  "subjectPath": "models/ecmwf/aifs-ens-2-0/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-01-22"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:ecmwf/aifs-ens-2-0 in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:ecmwf/hf-aifs-ens-2-0",
+    "source:ecmwf/paper-aifs-2-0",
+    "source:ecmwf/anemoi-core",
+    "source:ecmwf/aifs-data",
+    "source:ecmwf/paper-aifs-crps"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "CC-BY-4.0",
+        "weightsUrl": "https://huggingface.co/ecmwf/aifs-ens-2.0"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ECMWF 与 AIFS Single 2.0 同期发布的第二代概率集合全球气象预报模型，采用基于连续分级概率评分（CRPS）训练的随机生成式框架，能够从初始场扰动与内部潜变量采样快速生成多成员气象集合轨迹。不同于只输出单一平滑均值的确定性模型，AIFS ENS 2.0 刻画风暴强度、极端高温、风电出力波动及降水尾部不确定性，并以 CC-BY-4.0 协议开放权重。它让能源调度、农业保险和防灾减灾系统能以极低算力生成大规模高可靠概率天气集合。",
+        "en": "AIFS ENS 2.0 is ECMWF's second-generation probabilistic ensemble weather model released alongside AIFS Single 2.0 in January 2026 under CC-BY-4.0. Trained with a Continuous Ranked Probability Score (CRPS) objective, it samples stochastic latent states and perturbed initial conditions to produce calibrated multi-member forecast ensembles rather than a single blurred trajectory. Compared with deterministic runs, AIFS ENS 2.0 captures extreme-wind, precipitation, and storm-intensity tail risk at a fraction of traditional numerical ensemble compute costs."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:715a7dfcc4914c2a65bfc36bdcbe18f334fddab6de2e44ed0b5f4d67ebad1bab",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:715a7dfcc4914c2a65bfc36bdcbe18f334fddab6de2e44ed0b5f4d67ebad1bab",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ecmwf/aifs"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "AIFS ENS 2.0"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ecmwf/ecmwf"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-01-22",
+        "dateStatus": "confirmed",
+        "source": "source:ecmwf/hf-aifs-ens-2-0",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ecmwf/hf-aifs-ens-2-0",
+        "source:ecmwf/paper-aifs-2-0",
+        "source:ecmwf/anemoi-core",
+        "source:ecmwf/aifs-data",
+        "source:ecmwf/paper-aifs-crps"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "world-simulation",
+        "decision"
+      ]
+    }
+  ]
+}

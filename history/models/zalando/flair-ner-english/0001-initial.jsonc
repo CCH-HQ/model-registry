@@ -1,0 +1,142 @@
+{
+  "changeId": "chg:models/zalando/flair-ner-english/0001-initial",
+  "subject": "model:zalando/flair-ner-english",
+  "subjectPath": "models/zalando/flair-ner-english/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2022-03-02"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:zalando/flair-ner-english in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:zalando/hf-flair-ner-english",
+    "source:zalando/flair-github",
+    "source:zalando/flert-paper"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/flair/ner-english"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Zalando Research 开源的英语默认四类命名实体识别模型，基于 Flair 上下文字符语言模型与双向 LSTM-CRF 序列标注器构建，在 CoNLL-03 语料上训练，可识别人名、地名、机构名与杂项实体。该模型体量精巧且推理稳定，无需大型生成式模型即可在 CPU 或轻量 GPU 上实现高吞吐文本实体抽取，长期作为 Flair 框架英语默认管线部署于新闻、搜索与信息抽取系统。相比同系列 Large Transformer 版本，它更侧重低资源消耗与部署简洁性。",
+        "en": "Flair NER English is Zalando Research's default open-weight four-class English named entity recognition tagger trained on CoNLL-2003 to identify person, location, organization, and miscellaneous spans. Built with Flair contextual string embeddings and a BiLSTM-CRF decoding head, it runs smoothly on CPUs or modest GPUs without the overhead of large generative models. Compared with the heavier FLERT transformer siblings in the Flair catalog, this standard checkpoint emphasizes fast throughput, compact memory footprint, and straightforward integration into production NLP extraction pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:5f376fc9e2368eeb6237256d4907b0ffddf47659003a2d2a871a931a989fd5a0",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:5f376fc9e2368eeb6237256d4907b0ffddf47659003a2d2a871a931a989fd5a0",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:zalando/flair-nlp"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Flair NER English"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:zalando/zalando"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:zalando/hf-flair-ner-english",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:zalando/hf-flair-ner-english",
+        "source:zalando/flair-github",
+        "source:zalando/flert-paper"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification"
+      ]
+    }
+  ]
+}

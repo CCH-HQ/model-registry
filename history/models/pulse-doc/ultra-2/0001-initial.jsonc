@@ -1,0 +1,139 @@
+{
+  "changeId": "chg:models/pulse-doc/ultra-2/0001-initial",
+  "subject": "model:pulse-doc/ultra-2",
+  "subjectPath": "models/pulse-doc/ultra-2/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:pulse-doc/ultra-2 in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:pulse-doc/parse-docs",
+    "source:pulse-doc/pricing-docs"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Pulse 在第二代文档解析接口中提供的核心多模态版面解析模型，通过参数 ultra-2 调用，面向包含跨页复杂表格、双栏排版、手写批注与低清扫描件的 PDF、图像及办公文档。它把非结构化页面还原为保留阅读顺序、层级标题、精确表格结构与坐标边界框的 Markdown 或结构化输出，直接服务检索增强生成与下游字段抽取。相比仅输出纯文本的传统 OCR 工具，Ultra-2 在密集财务报表与医疗保单上的版面保真度更高，减少后续切块失真。",
+        "en": "Pulse Ultra-2 is the core multimodal layout parsing model invoked via the ultra-2 parameter on the Pulse v2 Parse API. Built for messy enterprise PDFs, scans, and office documents containing nested multi-page tables, multi-column layouts, and handwritten annotations, it reconstructs clean reading order, hierarchical Markdown, HTML tables, and bounding-box metadata ready for RAG indexing. Compared with plain-text OCR engines, Ultra-2 preserves complex tabular structure and spatial coordinates so downstream chunking and extraction pipelines avoid silent column misalignment."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:6bcdd96be29ed46382b9ae854e527d5e649e97757e8a8fee2c15e2c3aaa8254a",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:6bcdd96be29ed46382b9ae854e527d5e649e97757e8a8fee2c15e2c3aaa8254a",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:pulse-doc/pulse-document"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "pdf-input": true,
+        "vision": true,
+        "structured-output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Pulse Ultra-2"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:pulse-doc/pulse-doc"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:pulse-doc/parse-docs",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:pulse-doc/parse-docs",
+        "source:pulse-doc/pricing-docs"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "ocr",
+        "image-understanding"
+      ]
+    }
+  ]
+}

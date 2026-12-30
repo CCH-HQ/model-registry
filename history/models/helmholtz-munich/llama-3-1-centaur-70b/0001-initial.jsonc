@@ -1,0 +1,159 @@
+{
+  "changeId": "chg:models/helmholtz-munich/llama-3-1-centaur-70b/0001-initial",
+  "subject": "model:helmholtz-munich/llama-3-1-centaur-70b",
+  "subjectPath": "models/helmholtz-munich/llama-3-1-centaur-70b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-10-23"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:helmholtz-munich/llama-3-1-centaur-70b in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:helmholtz-munich/hf-centaur-70b",
+    "source:helmholtz-munich/centaur-paper",
+    "source:helmholtz-munich/hf-marcelbinz"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Llama-3.1",
+        "weightsUrl": "https://huggingface.co/marcelbinz/Llama-3.1-Centaur-70B",
+        "parameters": {
+          "total": {
+            "raw": "70.55B",
+            "exact": 70553706496
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Helmholtz Munich 以人为本人工智能研究所于 2024 年 10 月开源的人类认知行为基础模型，基于 705.5 亿精确参数、131,072 词元窗口的 Llama 3.1 架构，在覆盖 160 项心理学实验、逾千万次人类选择轨迹的 Psych-101 数据集上微调而成。Centaur 能以自然语言模拟人类在风险决策、强化学习、记忆检索与概念归纳中的真实选择分布并泛化至新范式，遵循 Llama 3.1 协议开放权重，供认知科学与计算神经科学研究使用。",
+        "en": "Llama 3.1 Centaur 70B is an open-weight foundation model of human cognition released by Helmholtz Munich's Institute for Human-Centered AI in October 2024 under the Llama 3.1 license. Built on the 70.55B-parameter, 131,072-token Llama architecture and fine-tuned on Psych-101—over ten million human behavioral choices across 160 psychological experiments—Centaur predicts trial-by-trial human decisions across risk-taking, reinforcement learning, memory, and reasoning tasks while generalizing to held-out paradigms. Researchers adopt it as an open cognitive simulator alongside domain-specific behavioral models."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:91b4015d67926d57e3f35414daf1b2147342d1c1437334ca759491a46a2423f9",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:91b4015d67926d57e3f35414daf1b2147342d1c1437334ca759491a46a2423f9",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:helmholtz-munich/centaur"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 131072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Llama 3.1 Centaur 70B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:helmholtz-munich/helmholtz-munich"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-10-23",
+        "dateStatus": "confirmed",
+        "source": "source:helmholtz-munich/hf-centaur-70b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:helmholtz-munich/hf-centaur-70b",
+        "source:helmholtz-munich/centaur-paper",
+        "source:helmholtz-munich/hf-marcelbinz"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "reasoning",
+        "text-generation"
+      ]
+    }
+  ]
+}

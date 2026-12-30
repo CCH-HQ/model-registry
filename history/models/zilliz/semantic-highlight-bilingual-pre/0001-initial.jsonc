@@ -1,0 +1,147 @@
+{
+  "changeId": "chg:models/zilliz/semantic-highlight-bilingual-pre/0001-initial",
+  "subject": "model:zilliz/semantic-highlight-bilingual-pre",
+  "subjectPath": "models/zilliz/semantic-highlight-bilingual-pre/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-12-16"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:zilliz/semantic-highlight-bilingual-pre in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:zilliz/hf-semantic-highlight-pre",
+    "source:zilliz/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/zilliz/semantic-highlight-bilingual-pre",
+        "parameters": {
+          "total": {
+            "raw": "567.8M",
+            "exact": 567757827
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Zilliz 于 2025 年 12 月开源的双语语义高亮预发布版本，参数规模约 5.68 亿，采用 MIT 协议发布，构成了后续 v1 正式版的直接演进基线。它基于 OpenProvence 与双语重排主干训练，面向中英文检索增强生成中的长文档句级去噪和相关证据高亮任务，支持研究者复现上下文工程实验或在自有领域语料上继续微调。对于生产部署通常建议优先评估迭代后的 v1 权重，而该预发布检查点完整保留了早期训练配方与消融对照价值。",
+        "en": "Semantic Highlight Bilingual Pre is the December 2025 MIT-licensed pre-release checkpoint in Zilliz's bilingual RAG context-pruning lineage, containing roughly 568M parameters on the OpenProvence architecture. Trained to identify query-relevant spans across Chinese and English retrieved passages, it serves as the direct precursor to Semantic Highlight Bilingual v1 and provides a clean reference baseline for context-engineering ablations or custom domain fine-tuning. Production RAG builders typically prefer the subsequent v1 release, while researchers use this checkpoint to study pruning behavior across iterations."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:b97aec52f9590ad9849f389d3bf18c016017d4783ab345b860f146454b25e036",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:b97aec52f9590ad9849f389d3bf18c016017d4783ab345b860f146454b25e036",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:zilliz/semantic-highlight"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Semantic Highlight Bilingual Pre"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:zilliz/zilliz"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-12-16",
+        "dateStatus": "confirmed",
+        "source": "source:zilliz/hf-semantic-highlight-pre",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:zilliz/hf-semantic-highlight-pre",
+        "source:zilliz/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "rerank",
+        "classification"
+      ]
+    }
+  ]
+}

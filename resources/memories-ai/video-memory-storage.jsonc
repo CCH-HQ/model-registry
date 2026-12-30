@@ -1,0 +1,40 @@
+{
+  "name": "Memories.ai Indexed Video Storage",
+  "owner": "org:memories-ai/memories-ai",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Memories.ai 为 Visual Search 与 Video Data Lake 提供的持久化视频与记忆索引存储资源，按月度容量计量以支撑跨时段检索与分析。",
+    "en": "Persistent cloud storage for indexed video files and visual memory representations across Visual Search and Video Data Lake workspaces, metered monthly per gigabyte."
+  },
+  "meter": "storage_gb_month",
+  "applicableModels": [
+    "model:memories-ai/memories-data-lake-3",
+    "model:memories-ai/memories-visual-search-2"
+  ],
+  "applicableServices": [
+    "service:memories-ai/api/v1"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:memories-ai/visual-search-pricing",
+      "sources": [
+        "source:memories-ai/visual-search-pricing",
+        "source:memories-ai/v3-pricing"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_month",
+      "charges": {
+        "cache_storage": {
+          "price": "0.03",
+          "unit": "per_month",
+          "note": "Visual Search storage $0.03/GB/month; Data Lake 3.0 storage $0.036/GB/month billed beginning 2027-01-01."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:memories-ai/visual-search-pricing",
+    "source:memories-ai/v3-pricing"
+  ],
+  "notes": "Visual Search 2.0 storage is $0.03/GB/month; Data Lake 3.0 storage is $0.036/GB/month starting January 1, 2027."
+}

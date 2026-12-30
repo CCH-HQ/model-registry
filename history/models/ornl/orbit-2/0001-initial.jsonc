@@ -1,0 +1,148 @@
+{
+  "changeId": "chg:models/ornl/orbit-2/0001-initial",
+  "subject": "model:ornl/orbit-2",
+  "subjectPath": "models/ornl/orbit-2/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-12-04"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:ornl/orbit-2 in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:ornl/hf-orbit-2",
+    "source:ornl/orbit-2-paper",
+    "source:ornl/hf-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/ornl/ORBIT-2",
+        "parameters": {
+          "total": {
+            "raw": "10B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "美国橡树岭国家实验室在百亿亿次超算 Frontier 上训练并于 MIT 许可下开源的 100 亿参数气候与天气空间降尺度视觉基础模型（论文发表于 2025 年 5 月，权重公开于 2025 年 12 月）。ORBIT-2 采用专为超高分辨率地球网格设计的残差细长视觉 Transformer（Reslim）与跨块长序列并行架构，可将粗分辨率全球气候模拟精确重建至精细区域尺度，清晰刻画极端降雨与局地气温梯度。相较常规几亿参数气象降尺度网络，该模型兼顾全球尺度扩展性与开放科研复现价值。",
+        "en": "ORBIT-2 is a 10B-parameter open-weight Earth-system foundation model trained on Oak Ridge National Laboratory's Frontier exascale supercomputer (paper published May 2025; MIT-licensed weights published on Hugging Face in December 2025). Built on a Residual Slim Vision Transformer (Reslim) architecture with sequence parallelism for ultra-high-resolution spatial grids, ORBIT-2 performs global-to-local weather and climate downscaling to reconstruct fine-grained extreme precipitation and surface temperature fields. Compared with smaller regional CNN downscalers, ORBIT-2 scales exascale pretraining into an open scientific checkpoint."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:337b67c9e6f313bca2028d78a4b14b4b14a861baa439c870416411929bb9560a",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:337b67c9e6f313bca2028d78a4b14b4b14a861baa439c870416411929bb9560a",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:ornl/orbit"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ORBIT-2"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:ornl/ornl"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-12-04",
+        "dateStatus": "confirmed",
+        "source": "source:ornl/hf-orbit-2",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:ornl/hf-orbit-2",
+        "source:ornl/orbit-2-paper",
+        "source:ornl/hf-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "world-simulation",
+        "image-understanding"
+      ]
+    }
+  ]
+}

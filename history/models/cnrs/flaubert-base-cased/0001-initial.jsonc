@@ -1,0 +1,158 @@
+{
+  "changeId": "chg:models/cnrs/flaubert-base-cased/0001-initial",
+  "subject": "model:cnrs/flaubert-base-cased",
+  "subjectPath": "models/cnrs/flaubert-base-cased/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2022-03-02"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:cnrs/flaubert-base-cased in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:cnrs/hf-flaubert-base-cased",
+    "source:cnrs/flaubert-paper",
+    "source:cnrs/hf-flaubert-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/flaubert/flaubert_base_cased",
+        "parameters": {
+          "total": {
+            "raw": "138.3M",
+            "exact": 138301817
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "CNRS 开源的法语标准规模区分大小写掩码语言编码器，精确参数量约 1.383 亿，采用 512 词元上下文窗口与 MIT 开源协议，构成 FLUE 法语语言理解生态中的核心默认基座。模型在包含法语维基百科、新闻报道、书籍与网页的多元语料上训练，兼顾词法细节与句法表征能力，广泛用于法语文本检索重排、自然语言推理、命名实体抽取与法务文档分类微调。与不区分大小写版相比，Base Cased 对专有名词与缩写保留更完整的区分信息。",
+        "en": "FlauBERT Base Cased is CNRS's standard 138.3M-parameter cased French masked language model pretrained on the Jean Zay supercomputer and released under the MIT license with a 512-token context window. Trained across diverse French news, books, Wikipedia, and web text, it serves as a foundational French NLP encoder for fine-tuning NER, natural language inference, parsing, and document classification on the FLUE suite. Retaining orthographic casing gives Base Cased a clear advantage over uncased variants on proper nouns, acronyms, and formal legal or journalistic text."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:b58585b57eabfe7af6f4f23ca1095f81aa7c3d29fba4e38fbef586d5834ac476",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:b58585b57eabfe7af6f4f23ca1095f81aa7c3d29fba4e38fbef586d5834ac476",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:cnrs/flaubert"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 512
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "FlauBERT Base Cased"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:cnrs/cnrs"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:cnrs/hf-flaubert-base-cased",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:cnrs/hf-flaubert-base-cased",
+        "source:cnrs/flaubert-paper",
+        "source:cnrs/hf-flaubert-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "embedding",
+        "classification"
+      ]
+    }
+  ]
+}

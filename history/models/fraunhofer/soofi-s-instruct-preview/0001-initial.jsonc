@@ -1,0 +1,152 @@
+{
+  "changeId": "chg:models/fraunhofer/soofi-s-instruct-preview/0001-initial",
+  "subject": "model:fraunhofer/soofi-s-instruct-preview",
+  "subjectPath": "models/fraunhofer/soofi-s-instruct-preview/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-06-16"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:fraunhofer/soofi-s-instruct-preview in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:fraunhofer/hf-soofi-s-instruct-preview",
+    "source:fraunhofer/soofi-paper",
+    "source:fraunhofer/hf-soofi-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "hybrid",
+        "openWeights": true,
+        "license": "closed-beta",
+        "weightsUrl": "https://huggingface.co/Soofi-Project/Soofi-S-Instruct-Preview",
+        "parameters": {
+          "total": {
+            "raw": "31.58B",
+            "exact": 31577937344
+          },
+          "activePerToken": {
+            "raw": "3B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Fraunhofer IAIS 团队基于 Soofi-S 315.8 亿总参混合 Mamba-2 稀疏专家架构推出的通用指令微调预览版，面向德语与英语企业对话、长文档汇总、合规知识问答及办公写作任务。相较尚未经过对话对齐的 Soofi-S Base，该检查点增加了多轮指令遵循与安全对齐训练，同时延续约 30 亿稀疏激活参数的高效推理特性，便于欧洲组织在自有 GPU 集群上部署。其以受控预览许可在 Hugging Face 开放申请，供合作伙伴评估主权对话能力。",
+        "en": "Soofi-S Instruct Preview is the general-purpose instruction-tuned preview checkpoint of Fraunhofer IAIS's 31.58B-total hybrid Mamba-2 MoE model (~3B active parameters per token). Built atop the Soofi-S pretrained foundation, it adds multi-turn dialogue alignment, German and English instruction following, and enterprise summarization readiness while retaining sparse-activation efficiency for on-premises European GPU clusters. Offered through gated closed-beta access on Hugging Face, Instruct Preview provides partners with a turnkey evaluation checkpoint compared with raw pretraining weights."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:63ba946d21197032c6b46ed5973a38ea5c8b8773c806ca1419b58dd844b627a0",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:63ba946d21197032c6b46ed5973a38ea5c8b8773c806ca1419b58dd844b627a0",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:fraunhofer/soofi"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Soofi-S Instruct Preview"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:fraunhofer/fraunhofer"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-06-16",
+        "dateStatus": "confirmed",
+        "source": "source:fraunhofer/hf-soofi-s-instruct-preview",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:fraunhofer/hf-soofi-s-instruct-preview",
+        "source:fraunhofer/soofi-paper",
+        "source:fraunhofer/hf-soofi-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "preview"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning"
+      ]
+    }
+  ]
+}

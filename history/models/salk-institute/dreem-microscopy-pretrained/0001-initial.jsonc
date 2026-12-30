@@ -1,0 +1,143 @@
+{
+  "changeId": "chg:models/salk-institute/dreem-microscopy-pretrained/0001-initial",
+  "subject": "model:salk-institute/dreem-microscopy-pretrained",
+  "subjectPath": "models/salk-institute/dreem-microscopy-pretrained/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2025-06-17"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:salk-institute/dreem-microscopy-pretrained in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:salk-institute/hf-dreem-microscopy",
+    "source:salk-institute/hf-talmolab"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "weightsUrl": "https://huggingface.co/talmolab/dreem-microscopy-pretrained"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "索尔克研究所 Talmo 实验室于 2025 年 6 月在 Hugging Face 开源的显微成像多目标跨帧追踪预训练模型，隶属 DREEM 注意力追踪架构，专门解决活细胞延时显微视频中目标外观高度相似、频繁分裂合并与短时遮挡导致的身份跳变难题。它在多样化细胞与显微追踪数据集上学习跨时间上下文关联特征，无需从零标注即可迁移至新显微镜成像模态。相较传统基于最近邻距离的追踪脚本，DREEM Microscopy 在高密度细胞群体追踪中大幅减少身份交换错误。",
+        "en": "DREEM Microscopy Pretrained is an open-weight transformer multi-object tracking model published by the Salk Institute's Talmo Lab in June 2025 for time-lapse biological microscopy video. Built to maintain consistent object identities when densely packed cells look nearly identical, divide, or briefly occlude one another, it learns global spatiotemporal association features across diverse microscopy datasets. Compared with classical nearest-neighbor or optical-flow cell trackers, DREEM Microscopy transfers smoothly to new imaging modalities while sharply lowering identity-switch errors."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a6c60b787940426ac3057b3e8dfc75f067867682a84886db4ce1842734585763",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a6c60b787940426ac3057b3e8dfc75f067867682a84886db4ce1842734585763",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:salk-institute/talmolab-bioai"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "vision": true,
+        "video-input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "video",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "DREEM Microscopy Pretrained"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:salk-institute/salk-institute"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-06-17",
+        "dateStatus": "confirmed",
+        "source": "source:salk-institute/hf-dreem-microscopy",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:salk-institute/hf-dreem-microscopy",
+        "source:salk-institute/hf-talmolab"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "video-understanding",
+        "image-understanding"
+      ]
+    }
+  ]
+}

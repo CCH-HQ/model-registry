@@ -1,0 +1,68 @@
+{
+  "name": "Pulse Classify",
+  "family": "family:pulse-doc/pulse-document",
+  "publisher": "org:pulse-doc/pulse-doc",
+  "tasks": [
+    "classification",
+    "ocr"
+  ],
+  "stage": "ga",
+  "release": {
+    "dateStatus": "pending",
+    "source": "source:pulse-doc/classify-docs",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "other",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "pdf-input": true,
+    "structured-output": true
+  },
+  "description": {
+    "zh-CN": "Pulse 提供的轻量级文档路由与分类模型，面向需要在解析或抽取前置环节快速判定单据类别的企业自动化流水线。它接收原始文档或已解析内容以及自定义类别说明，同时利用视觉版面特征与文本语义判定归属标签并输出置信信息，从而把发票、税表、身份证明与合同分别导向对应的提取模板。与直接调用重型提取管线逐类试探相比，Pulse Classify 响应迅速且信用点消耗更低，适合高并发收件箱分流与合规归档。",
+    "en": "Pulse Classify is a lightweight document categorization and routing model built for high-volume intake pipelines that must identify document types before invoking heavier extraction schemas. Accepting raw files or parsed layouts alongside custom category definitions, it combines visual layout cues with textual semantics to assign document labels and drive conditional downstream routing. Compared with running full field-extraction schemas speculatively on every uploaded file, Pulse Classify provides fast, lower-credit pre-routing for invoices, tax forms, IDs, and legal agreements."
+  },
+  "sources": [
+    "source:pulse-doc/classify-docs",
+    "source:pulse-doc/pricing-docs"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:28d90173d5551c85d368f146a27a107ab1dd5f0d358b3c8ffdf868b52ef81e19",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:28d90173d5551c85d368f146a27a107ab1dd5f0d358b3c8ffdf868b52ef81e19",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "changeId": "chg:models/riken/fugaku-llm-13b-instruct/0001-initial",
+  "subject": "model:riken/fugaku-llm-13b-instruct",
+  "subjectPath": "models/riken/fugaku-llm-13b-instruct/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-05-07"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:riken/fugaku-llm-13b-instruct in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:riken/hf-fugaku-13b-instruct",
+    "source:riken/fugaku-center",
+    "source:riken/hf-fugaku-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "fugaku-llm-tou",
+        "weightsUrl": "https://huggingface.co/Fugaku-LLM/Fugaku-LLM-13B-instruct",
+        "parameters": {
+          "total": {
+            "raw": "13.17B",
+            "exact": 13167577728
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Fugaku-LLM 联合研发团队于 2024 年 5 月发布的指令微调版本，实际权重参数量约 131.7 亿，在 Fugaku-LLM 13B 主权预训练基座上融合多轮日语指令与人文科学对话数据微调而成。它在日语敬语表达、本土历史文化常识、公文撰写及学术资料总结方面呈现自然地道的语言风格，并沿用 fugaku-llm-tou 协议面向科研与商业机构开放下载。相较纯预训练基座，Instruct 版可直接部署于日语客服、内部知识助手与本地化文档分析工作流。",
+        "en": "Fugaku-LLM 13B Instruct is the May 2024 instruction-tuned checkpoint of Japan's Fugaku-LLM series, carrying 13.17B exact parameters fine-tuned from the Fugaku-LLM 13B sovereign base weights. Enhanced with curated Japanese instruction and dialogue datasets, it excels at natural Japanese register, cultural and humanities knowledge, administrative drafting, and localized summarization while remaining available for both research and commercial applications under the fugaku-llm-tou terms. Compared with the raw base checkpoint, Instruct deploys directly into Japanese enterprise chat and document workflows."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:499eeab2f73199f8ce85ab800fdef6fd7833075d0f957de52eac983dfc8e2b9d",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:499eeab2f73199f8ce85ab800fdef6fd7833075d0f957de52eac983dfc8e2b9d",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:riken/fugaku-llm"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Fugaku-LLM 13B Instruct"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:riken/riken"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-05-07",
+        "dateStatus": "confirmed",
+        "source": "source:riken/hf-fugaku-13b-instruct",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:riken/hf-fugaku-13b-instruct",
+        "source:riken/fugaku-center",
+        "source:riken/hf-fugaku-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning"
+      ]
+    }
+  ]
+}

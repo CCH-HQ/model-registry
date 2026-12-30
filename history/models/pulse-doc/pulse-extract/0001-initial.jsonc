@@ -1,0 +1,139 @@
+{
+  "changeId": "chg:models/pulse-doc/pulse-extract/0001-initial",
+  "subject": "model:pulse-doc/pulse-extract",
+  "subjectPath": "models/pulse-doc/pulse-extract/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:pulse-doc/pulse-extract in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:pulse-doc/extract-docs",
+    "source:pulse-doc/pricing-docs"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Pulse 面向模式驱动结构化信息抽取推出的专用接口模型，支持依据用户定义的 JSON Schema 直接从长篇合同、发票、理赔单及财务申报文件中抽取嵌套字段与行项目明细。它既能对接 Ultra-2 解析产物，也能直接处理原始多页文档，并在标准、增强与深度多档提取策略间权衡精度与延迟，返回附带页码引用的结构化结果。与手工拼接通用大语言模型提示词相比，Pulse Extract 原生绑定版面定位与类型约束，适合金融、保险与供应链自动化审核。",
+        "en": "Pulse Extract is a schema-driven structured extraction engine designed to pull strongly typed JSON fields and repeating line-item tables directly from long contracts, invoices, claims, and financial filings. Operating over Ultra-2 parsed layouts or raw multi-page files, it supports selectable extraction tiers that balance speed against multi-pass verification while attaching page-level citations to extracted values. Compared with ad-hoc LLM prompting over raw OCR text, Pulse Extract couples spatial layout grounding with strict JSON Schema validation for production finance and operations pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:030150ffb957e6d3d02c66b8b3de9e4bb27eb1a9b907f25f24fa2dbe62fa9eb6",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:030150ffb957e6d3d02c66b8b3de9e4bb27eb1a9b907f25f24fa2dbe62fa9eb6",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:pulse-doc/pulse-document"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "pdf-input": true,
+        "structured-output": true,
+        "json-schema": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Pulse Extract"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:pulse-doc/pulse-doc"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:pulse-doc/extract-docs",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:pulse-doc/extract-docs",
+        "source:pulse-doc/pricing-docs"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "ocr",
+        "text-generation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "changeId": "chg:models/cnrs/wav2vec2-fr-3k-large/0001-initial",
+  "subject": "model:cnrs/wav2vec2-fr-3k-large",
+  "subjectPath": "models/cnrs/wav2vec2-fr-3k-large/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2022-03-02"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:cnrs/wav2vec2-fr-3k-large in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:cnrs/hf-wav2vec2-fr-3k-large",
+    "source:cnrs/lebenchmark-paper",
+    "source:cnrs/hf-lebenchmark-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/LeBenchmark/wav2vec2-FR-3K-large",
+        "parameters": {
+          "total": {
+            "raw": "317.4M",
+            "exact": 317390592
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "LeBenchmark 联盟开源的三千小时法语自监督语音编码器 Large 版本，精确参数量约 3.174 亿，遵循 Apache-2.0 许可并在 Jean Zay 超算上完成预训练。3K 语料精选自公开可复现的法语朗读与自发对话音频集合，既保证了充足的音素与语调多样性，又成为学界研究自监督语音数据规模效应（对比 1K、3K、7K 与 14K 小时）的标准受控检查点。研究者常将其用于法语口语理解、自动语音识别微调以及声学表征消融对照实验。",
+        "en": "LeBenchmark wav2vec2 FR 3K Large is an Apache-2.0 French self-supervised wav2vec 2.0 Large encoder with 317.4M exact parameters pretrained on 3,000 hours of curated read and spontaneous French speech on CNRS's Jean Zay supercomputer. Sitting at the midpoint of the LeBenchmark scaling ladder alongside the 1K, 7K, and 14K checkpoints, it is widely used both for downstream French ASR and spoken-language-understanding fine-tuning and for controlled scientific scaling studies comparing pretraining corpus size against downstream speech quality."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:faf6a98e62131e86fa43304780fc9cb264c576a567edc8eab6958abd62c7a375",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:faf6a98e62131e86fa43304780fc9cb264c576a567edc8eab6958abd62c7a375",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:cnrs/lebenchmark"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "audio-input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LeBenchmark wav2vec2 FR 3K Large"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:cnrs/cnrs"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:cnrs/hf-wav2vec2-fr-3k-large",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:cnrs/hf-wav2vec2-fr-3k-large",
+        "source:cnrs/lebenchmark-paper",
+        "source:cnrs/hf-lebenchmark-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "asr",
+        "audio-understanding"
+      ]
+    }
+  ]
+}

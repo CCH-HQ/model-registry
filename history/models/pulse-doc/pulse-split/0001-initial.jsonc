@@ -1,0 +1,138 @@
+{
+  "changeId": "chg:models/pulse-doc/pulse-split/0001-initial",
+  "subject": "model:pulse-doc/pulse-split",
+  "subjectPath": "models/pulse-doc/pulse-split/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:pulse-doc/pulse-split in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:pulse-doc/split-docs",
+    "source:pulse-doc/pricing-docs"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Pulse 专为批量混合扫描件与打包 PDF 设计的智能文档拆分模型，能够在一份包含数十页不同单据的合并文件中自动识别每一份独立文档的起止页码与类型边界。用户只需声明业务主题清单，模型即可结合页眉变化、表格延续性与内容语义完成切分，将贷款材料包、医疗病历包或报关单证精准拆解为可独立入库的子文档。相较依赖固定页数或条码分隔符的传统规则脚本，Pulse Split 适应版式多变的真实扫描包，显著降低人工预分拣成本。",
+        "en": "Pulse Split is a hosted document segmentation model built to automatically locate page boundaries inside bundled multi-document PDF packets such as mortgage folders, medical record packets, and customs dossiers. Given user-defined document categories, it evaluates header transitions, table continuations, and page semantics to return exact start-and-end page spans for every constituent document. Compared with brittle barcode separators or fixed page-count rules, Pulse Split handles heterogeneous real-world scan packets cleanly before downstream parsing or structured field extraction runs."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:1840c55ba2353ccc32462a03a7bd82c06b63865cdec77b33b228ab8fa10efbee",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:1840c55ba2353ccc32462a03a7bd82c06b63865cdec77b33b228ab8fa10efbee",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:pulse-doc/pulse-document"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "pdf-input": true,
+        "structured-output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Pulse Split"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:pulse-doc/pulse-doc"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:pulse-doc/split-docs",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:pulse-doc/split-docs",
+        "source:pulse-doc/pricing-docs"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "ocr",
+        "classification"
+      ]
+    }
+  ]
+}

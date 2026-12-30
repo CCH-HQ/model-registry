@@ -1,0 +1,150 @@
+{
+  "changeId": "chg:models/cnrs/wav2vec2-fr-3k-base/0001-initial",
+  "subject": "model:cnrs/wav2vec2-fr-3k-base",
+  "subjectPath": "models/cnrs/wav2vec2-fr-3k-base/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2022-03-02"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:cnrs/wav2vec2-fr-3k-base in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:cnrs/hf-wav2vec2-fr-3k-base",
+    "source:cnrs/lebenchmark-paper",
+    "source:cnrs/hf-lebenchmark-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/LeBenchmark/wav2vec2-FR-3K-base",
+        "parameters": {
+          "total": {
+            "raw": "94.4M",
+            "exact": 94371712
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "LeBenchmark 开源的三千小时法语自监督语音编码器 Base 版本，精确参数量为 9,437 万，采用 Apache-2.0 协议发布。相较同数据规模的 3K Large，它大幅降低了前向计算与微调显存消耗，适合快速开展法语语音识别、韵律分析、口音分类以及端侧轻量声学特征提取实验。配合 LeBenchmark 统一评测基准使用时，3K Base 为语音研究者提供了在紧凑架构下验证自监督特征迁移效率的清晰基线。",
+        "en": "LeBenchmark wav2vec2 FR 3K Base is the 94.4M-parameter Apache-2.0 wav2vec 2.0 Base checkpoint pretrained on 3,000 hours of French audio as part of the CNRS-backed LeBenchmark suite. Offering much faster fine-tuning and lower inference latency than 3K Large, it works well for rapid prototyping in French ASR, prosody analysis, accent classification, and lightweight acoustic feature extraction. Paired with the standardized LeBenchmark evaluation suite, 3K Base provides a crisp, reproducible baseline for compact self-supervised speech research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a028d5b738102a21bb5df07860f29960fc70e41938b10c82cd202caa197d2ae0",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:a028d5b738102a21bb5df07860f29960fc70e41938b10c82cd202caa197d2ae0",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:cnrs/lebenchmark"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "audio-input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LeBenchmark wav2vec2 FR 3K Base"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:cnrs/cnrs"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:cnrs/hf-wav2vec2-fr-3k-base",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:cnrs/hf-wav2vec2-fr-3k-base",
+        "source:cnrs/lebenchmark-paper",
+        "source:cnrs/hf-lebenchmark-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "asr",
+        "audio-understanding"
+      ]
+    }
+  ]
+}

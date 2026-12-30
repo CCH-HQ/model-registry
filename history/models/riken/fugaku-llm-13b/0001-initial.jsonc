@@ -1,0 +1,148 @@
+{
+  "changeId": "chg:models/riken/fugaku-llm-13b/0001-initial",
+  "subject": "model:riken/fugaku-llm-13b",
+  "subjectPath": "models/riken/fugaku-llm-13b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-04-18"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:riken/fugaku-llm-13b in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:riken/hf-fugaku-13b",
+    "source:riken/fugaku-center",
+    "source:riken/hf-fugaku-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "fugaku-llm-tou",
+        "weightsUrl": "https://huggingface.co/Fugaku-LLM/Fugaku-LLM-13B",
+        "parameters": {
+          "total": {
+            "raw": "13.34B",
+            "exact": 13335349888
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "由日本理化学研究所 R-CCS 联合东京工业大学、东北大学及富士通于 2024 年 4 月开源的 133.4 亿精确参数日语预训练基础模型，全部在“富岳”超算超过一万三千个 Arm CPU 节点上完成 3,800 亿词元训练，其中日语语料占比约六成。模型采用自研日语友好分词器与公开可验证训练语料，通过专属使用条款（fugaku-llm-tou）在 Hugging Face 接受自动审核下载，为日本产学界提供不依赖海外基座权重的主权级微调起点。",
+        "en": "Fugaku-LLM 13B is a 13.34B-exact-parameter Japanese foundation model released in April 2024 by RIKEN R-CCS together with Tokyo Tech, Tohoku University, and Fujitsu. Trained entirely from scratch on 380B tokens—roughly 60 percent Japanese—across 13,824 Arm CPU nodes of the Fugaku supercomputer, it pairs a Japanese-optimized tokenizer with transparent data provenance. Distributed via automated Hugging Face gating under the fugaku-llm-tou terms, it provides Japanese researchers and enterprises with a fully sovereign base checkpoint for domain-specific adaptation."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:09c8de7f5c7768e06fd1d7214ab2502bef43cb932e4da35ecd04590ca4741e0c",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:09c8de7f5c7768e06fd1d7214ab2502bef43cb932e4da35ecd04590ca4741e0c",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:riken/fugaku-llm"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Fugaku-LLM 13B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:riken/riken"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-04-18",
+        "dateStatus": "confirmed",
+        "source": "source:riken/hf-fugaku-13b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:riken/hf-fugaku-13b",
+        "source:riken/fugaku-center",
+        "source:riken/hf-fugaku-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    }
+  ]
+}

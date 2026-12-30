@@ -1,0 +1,143 @@
+{
+  "changeId": "chg:models/cern/particlenet/0001-initial",
+  "subject": "model:cern/particlenet",
+  "subjectPath": "models/cern/particlenet/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2019-02-22"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:cern/particlenet in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:cern/particlenet-paper",
+    "source:cern/particlenet-github",
+    "source:cern/homepage"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://github.com/hqucms/ParticleNet"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "由 CERN 实验物理学者提出并开源的经典粒子云动态图卷积网络，首次系统地把对撞机喷注建模为无序点云并通过多层 EdgeConv 邻域聚合捕捉局部粒子动量关联，取代了传统把探测器信号栅格化为二维图像的卷积方案。ParticleNet 在 CMS 等大型强子对撞机实验中广泛用于夸克胶子区分、重味喷注标记及希格斯玻色子衰变道筛选，拥有极高的置换不变性与物理几何保真度。作为 Particle Transformer 之前的重要基石，它至今仍广泛用于轻量物理触发与对比基线。",
+        "en": "ParticleNet is an influential open-source dynamic graph convolutional network created by CERN experimental physicists that represents LHC particle jets directly as unordered particle clouds rather than rasterized calorimeter images. Applying stacked EdgeConv blocks over k-nearest neighbors in pseudorapidity-azimuth space, it preserves permutation invariance while capturing fine local substructure for heavy-flavor, top-quark, and Higgs decay tagging in CMS analyses. Serving as the foundational precursor to Particle Transformer, ParticleNet remains widely deployed in lighter physics inference pipelines and benchmark baselines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:700b7ceee025371eb401c8a5d98be09f939b489de135d29aee081945834659a8",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:700b7ceee025371eb401c8a5d98be09f939b489de135d29aee081945834659a8",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:cern/jet-tagging"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ParticleNet"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:cern/cern"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2019-02-22",
+        "dateStatus": "confirmed",
+        "source": "source:cern/particlenet-paper",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:cern/particlenet-paper",
+        "source:cern/particlenet-github",
+        "source:cern/homepage"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification",
+        "world-simulation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "changeId": "chg:models/pulse-doc/pulse-classify/0001-initial",
+  "subject": "model:pulse-doc/pulse-classify",
+  "subjectPath": "models/pulse-doc/pulse-classify/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:pulse-doc/pulse-classify in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:pulse-doc/classify-docs",
+    "source:pulse-doc/pricing-docs"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Pulse 提供的轻量级文档路由与分类模型，面向需要在解析或抽取前置环节快速判定单据类别的企业自动化流水线。它接收原始文档或已解析内容以及自定义类别说明，同时利用视觉版面特征与文本语义判定归属标签并输出置信信息，从而把发票、税表、身份证明与合同分别导向对应的提取模板。与直接调用重型提取管线逐类试探相比，Pulse Classify 响应迅速且信用点消耗更低，适合高并发收件箱分流与合规归档。",
+        "en": "Pulse Classify is a lightweight document categorization and routing model built for high-volume intake pipelines that must identify document types before invoking heavier extraction schemas. Accepting raw files or parsed layouts alongside custom category definitions, it combines visual layout cues with textual semantics to assign document labels and drive conditional downstream routing. Compared with running full field-extraction schemas speculatively on every uploaded file, Pulse Classify provides fast, lower-credit pre-routing for invoices, tax forms, IDs, and legal agreements."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:28d90173d5551c85d368f146a27a107ab1dd5f0d358b3c8ffdf868b52ef81e19",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:28d90173d5551c85d368f146a27a107ab1dd5f0d358b3c8ffdf868b52ef81e19",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:pulse-doc/pulse-document"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "pdf-input": true,
+        "structured-output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Pulse Classify"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:pulse-doc/pulse-doc"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:pulse-doc/classify-docs",
+        "sourceKind": "api_docs"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:pulse-doc/classify-docs",
+        "source:pulse-doc/pricing-docs"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification",
+        "ocr"
+      ]
+    }
+  ]
+}

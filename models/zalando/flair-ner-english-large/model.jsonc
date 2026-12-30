@@ -1,0 +1,71 @@
+{
+  "name": "Flair NER English Large",
+  "family": "family:zalando/flair-nlp",
+  "publisher": "org:zalando/zalando",
+  "tasks": [
+    "classification"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2022-03-02",
+    "dateStatus": "confirmed",
+    "source": "source:zalando/hf-flair-ner-english-large",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/flair/ner-english-large"
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open-weights": true
+  },
+  "description": {
+    "zh-CN": "Zalando Research 基于 FLERT 文档级上下文微调方法构建的高精度英语四类命名实体识别模型，采用 XLM-RoBERTa Large 编码器结合跨句上下文窗口，在 CoNLL-03 实体体系上捕捉长距离指代与歧义语境。相比仅看单句局部特征的字符嵌入模型，该模型利用周边文档线索有效区分人名、机构与地理名称的罕见用法，适合新闻知识图谱构建、金融实体消歧与高精度学术语料标注。部署时建议配合 GPU 批处理以发挥其文档级上下文建模优势。",
+    "en": "Flair NER English Large is Zalando Research's document-context English named entity recognition model built with the FLERT fine-tuning recipe on top of an XLM-RoBERTa Large encoder. Trained on CoNLL-2003 four-class entity boundaries, it leverages surrounding cross-sentence context to disambiguate tricky proper nouns, rare organization names, and nested geographical references far more reliably than sentence-only taggers. While heavier than the classic BiLSTM-CRF checkpoints, NER English Large is the preferred Flair choice when annotation precision on long documents matters most."
+  },
+  "sources": [
+    "source:zalando/hf-flair-ner-english-large",
+    "source:zalando/flair-github",
+    "source:zalando/flert-paper"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:d63ced056f1dfa234415e8982633b2183b2b5a196c08409b98af6126746c12ec",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/release/date",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:d63ced056f1dfa234415e8982633b2183b2b5a196c08409b98af6126746c12ec",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

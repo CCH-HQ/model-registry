@@ -1,0 +1,150 @@
+{
+  "changeId": "chg:models/cnrs/wav2vec2-fr-7k-base/0001-initial",
+  "subject": "model:cnrs/wav2vec2-fr-7k-base",
+  "subjectPath": "models/cnrs/wav2vec2-fr-7k-base/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2022-03-02"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:cnrs/wav2vec2-fr-7k-base in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:cnrs/hf-wav2vec2-fr-7k-base",
+    "source:cnrs/lebenchmark-paper",
+    "source:cnrs/hf-lebenchmark-org"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/LeBenchmark/wav2vec2-FR-7K-base",
+        "parameters": {
+          "total": {
+            "raw": "94.4M",
+            "exact": 94371712
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "CNRS 联合法国语音实验室开源的紧凑型七千小时法语自监督语音编码器，基于 9,437 万精确参数的 wav2vec 2.0 Base 结构并以 Apache-2.0 协议发布。它在保持与 7K Large 相同七千小时多元化法语预训练数据覆盖面的同时，将参数规模与显存占用缩减至不足三分之一，使中小团队能够在单卡 GPU 甚至边缘服务器上快速微调和部署实时法语语音识别与关键词检测系统，是兼顾推理速度与法语声学泛化能力的实用基座。",
+        "en": "LeBenchmark wav2vec2 FR 7K Base is the compact 94.4M-parameter sibling of 7K Large, pretrained on the same 7,000 hours of diverse French speech under the Apache-2.0 license on the wav2vec 2.0 Base architecture. Cutting parameter count and memory footprint by more than two-thirds while keeping broad acoustic coverage across read, broadcast, and conversational French, it lets research groups and engineering teams fine-tune responsive French ASR, keyword spotting, and speaker models on modest single-GPU or CPU deployments."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:d51cac125309662690350fec25ba891b563bbda5cbeb97f3c8be4edcffde90cf",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:d51cac125309662690350fec25ba891b563bbda5cbeb97f3c8be4edcffde90cf",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:cnrs/lebenchmark"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "audio-input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LeBenchmark wav2vec2 FR 7K Base"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:cnrs/cnrs"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:cnrs/hf-wav2vec2-fr-7k-base",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:cnrs/hf-wav2vec2-fr-7k-base",
+        "source:cnrs/lebenchmark-paper",
+        "source:cnrs/hf-lebenchmark-org"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "asr",
+        "audio-understanding"
+      ]
+    }
+  ]
+}

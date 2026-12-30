@@ -1,0 +1,68 @@
+{
+  "name": "Pulse Split",
+  "family": "family:pulse-doc/pulse-document",
+  "publisher": "org:pulse-doc/pulse-doc",
+  "tasks": [
+    "ocr",
+    "classification"
+  ],
+  "stage": "ga",
+  "release": {
+    "dateStatus": "pending",
+    "source": "source:pulse-doc/split-docs",
+    "sourceKind": "api_docs"
+  },
+  "architecture": {
+    "kind": "other",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "pdf-input": true,
+    "structured-output": true
+  },
+  "description": {
+    "zh-CN": "Pulse 专为批量混合扫描件与打包 PDF 设计的智能文档拆分模型，能够在一份包含数十页不同单据的合并文件中自动识别每一份独立文档的起止页码与类型边界。用户只需声明业务主题清单，模型即可结合页眉变化、表格延续性与内容语义完成切分，将贷款材料包、医疗病历包或报关单证精准拆解为可独立入库的子文档。相较依赖固定页数或条码分隔符的传统规则脚本，Pulse Split 适应版式多变的真实扫描包，显著降低人工预分拣成本。",
+    "en": "Pulse Split is a hosted document segmentation model built to automatically locate page boundaries inside bundled multi-document PDF packets such as mortgage folders, medical record packets, and customs dossiers. Given user-defined document categories, it evaluates header transitions, table continuations, and page semantics to return exact start-and-end page spans for every constituent document. Compared with brittle barcode separators or fixed page-count rules, Pulse Split handles heterogeneous real-world scan packets cleanly before downstream parsing or structured field extraction runs."
+  },
+  "sources": [
+    "source:pulse-doc/split-docs",
+    "source:pulse-doc/pricing-docs"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:1840c55ba2353ccc32462a03a7bd82c06b63865cdec77b33b228ab8fa10efbee",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/features",
+        "/modalities",
+        "/name",
+        "/stage"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:1840c55ba2353ccc32462a03a7bd82c06b63865cdec77b33b228ab8fa10efbee",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

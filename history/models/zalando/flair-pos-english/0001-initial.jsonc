@@ -1,0 +1,142 @@
+{
+  "changeId": "chg:models/zalando/flair-pos-english/0001-initial",
+  "subject": "model:zalando/flair-pos-english",
+  "subjectPath": "models/zalando/flair-pos-english/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2022-03-02"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:zalando/flair-pos-english in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:zalando/hf-flair-pos-english",
+    "source:zalando/flair-github",
+    "source:zalando/flert-paper"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "other",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/flair/pos-english"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Zalando Research 开源的英语细粒度词性标注模型，基于 Flair 上下文字符嵌入和序列标注架构在 Penn Treebank 词性体系上训练，可对每个英文词元准确标注动词时态、单复数名词、形容词比较级与功能虚词等语法标签。作为句法分析、关键词短语抽取、文本规范化与语音前端处理的基础模块，它体积紧凑且易于与 Flair 命名实体识别管线串联运行。与依赖通用大模型生成词性标签的方式相比，该专用序列标注器输出确定且计算开销极低。",
+        "en": "Flair POS English is Zalando Research's open-weight English part-of-speech tagger trained on the fine-grained Penn Treebank tagset using Flair contextual string embeddings and a BiLSTM-CRF head. It assigns exact morphosyntactic tags covering verb tenses, noun number, comparatives, and function words to every token, serving as a reliable building block for phrase chunking, linguistic corpus analysis, and text normalization. Compared with prompting large generative models for syntactic tagging, Flair POS English delivers deterministic token alignment at negligible compute cost."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:3f8e7e6068402ece98a35ba858230477b30e18462bc049d65ef95ec0bcb26778",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:3f8e7e6068402ece98a35ba858230477b30e18462bc049d65ef95ec0bcb26778",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:zalando/flair-nlp"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Flair POS English"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:zalando/zalando"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-03-02",
+        "dateStatus": "confirmed",
+        "source": "source:zalando/hf-flair-pos-english",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:zalando/hf-flair-pos-english",
+        "source:zalando/flair-github",
+        "source:zalando/flert-paper"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "classification"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Data Lake Semantic Trim & Labeling",
+  "owner": "org:memories-ai/memories-ai",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Memories.ai 视频数据湖可选语义剪辑、任务标签与场景标签标注模块，在基础入库校验之后按源视频时长独立累加计费，输出结构化片段边界与语义标签。",
+    "en": "Optional Memories.ai Video Data Lake annotation passes covering semantic clip trimming, task labeling, and scene labeling, metered additively by processed video duration."
+  },
+  "meter": "input_video_hour",
+  "applicableModels": [
+    "model:memories-ai/memories-data-lake-3"
+  ],
+  "applicableServices": [
+    "service:memories-ai/api/v1"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:memories-ai/v3-pricing",
+      "sources": [
+        "source:memories-ai/v3-pricing"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_hour",
+      "charges": {
+        "video_input": {
+          "price": "0.10",
+          "unit": "per_hour",
+          "note": "Semantic trim $0.10/hr; optional Task labels $0.09/hr and Scene labels $0.07/hr are independently selectable additive passes."
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:memories-ai/v3-pricing"
+  ],
+  "notes": "Additive Video Data Lake 3.0 passes: Semantic trim ($0.10/hr), Task labels ($0.09/hr), Scene labels ($0.07/hr)."
+}

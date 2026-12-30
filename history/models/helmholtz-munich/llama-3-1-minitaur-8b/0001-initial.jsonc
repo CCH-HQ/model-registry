@@ -1,0 +1,159 @@
+{
+  "changeId": "chg:models/helmholtz-munich/llama-3-1-minitaur-8b/0001-initial",
+  "subject": "model:helmholtz-munich/llama-3-1-minitaur-8b",
+  "subjectPath": "models/helmholtz-munich/llama-3-1-minitaur-8b/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2024-12-18"
+  },
+  "recordedAt": "2026-12-30T22:45:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "author-1",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial verified onboarding of model:helmholtz-munich/llama-3-1-minitaur-8b in Round 24 (Wave 23+24 Global Multimodal, Speech, RAG, Industrial & Science Labs).",
+  "sources": [
+    "source:helmholtz-munich/hf-minitaur-8b",
+    "source:helmholtz-munich/centaur-paper",
+    "source:helmholtz-munich/hf-marcelbinz"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "transformer",
+        "openWeights": true,
+        "license": "Llama-3.1",
+        "weightsUrl": "https://huggingface.co/marcelbinz/Llama-3.1-Minitaur-8B",
+        "parameters": {
+          "total": {
+            "raw": "8.03B",
+            "exact": 8030261248
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Helmholtz Munich 研究团队于 2024 年 12 月推出的紧凑版人类认知行为模拟模型，基于 80.3 亿精确参数、32 层 131,072 词元上下文窗口的 Llama 3.1 架构在 Psych-101 心理学行为语料上微调，同样遵循 Llama 3.1 协议公开发布权重。相比需要多卡部署的 Centaur 70B，Minitaur 8B 仅需单张消费级或工作站 GPU 即可流畅执行大批量被试行为模拟、实验设计预验证和表征对齐分析，大幅降低了高校心理学与神经科学实验室复现认知基础模型研究的硬件门槛。",
+        "en": "Llama 3.1 Minitaur 8B is the compact 8.03B-parameter sibling of Centaur released by Helmholtz Munich in December 2024 under the Llama 3.1 license. Retaining the 131,072-token context window of the 32-layer Llama backbone while fine-tuning on the Psych-101 human behavioral corpus, Minitaur brings trial-by-trial human choice prediction and experimental simulation to single-GPU academic workstations. Compared with the multi-GPU Centaur 70B checkpoint, Minitaur 8B lowers compute barriers for rapid behavioral prototyping, cognitive-science teaching, and high-volume Monte Carlo participant simulations."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:9a76cb5eeeb5ebd7a66d8218694bf0e15eb40df1f7df684e73844249c6c270ed",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/architecture",
+            "/family",
+            "/features",
+            "/limits",
+            "/modalities",
+            "/name",
+            "/release/date",
+            "/stage"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:9a76cb5eeeb5ebd7a66d8218694bf0e15eb40df1f7df684e73844249c6c270ed",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:helmholtz-munich/centaur"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 131072
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Llama 3.1 Minitaur 8B"
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:helmholtz-munich/helmholtz-munich"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-12-18",
+        "dateStatus": "confirmed",
+        "source": "source:helmholtz-munich/hf-minitaur-8b",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:helmholtz-munich/hf-minitaur-8b",
+        "source:helmholtz-munich/centaur-paper",
+        "source:helmholtz-munich/hf-marcelbinz"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "reasoning",
+        "text-generation"
+      ]
+    }
+  ]
+}
