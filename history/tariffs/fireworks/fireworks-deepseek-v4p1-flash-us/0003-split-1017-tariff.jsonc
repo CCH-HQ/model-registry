@@ -1,0 +1,36 @@
+{
+  "changeId": "0003-split-1017-tariff",
+  "subject": "service:fireworks/fireworks-api/serverless-us#prices/deepseek-v4p1-flash-us",
+  "subjectPath": "providers/fireworks/fireworks-api/services/serverless-us/prices/deepseek-v4p1-flash-us.jsonc",
+  "revision": "2026-12-30.3",
+  "previousRevision": "2026-12-30.2",
+  "changeKind": "fact_update",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T22:50:00Z",
+  "observedAt": "2026-12-30",
+  "actor": {
+    "id": "maintainer:cch-hq-core",
+    "role": "maintainer",
+    "identity": "ding113"
+  },
+  "reason": "Remove dated 1017 callId (accounts/fireworks/routers/deepseek-v4p1-flash-1017-us) from un-dated DeepSeek-V4.1-Flash tariff so 1017 is isolated to model:deepseek/deepseek-v4.1-flash-1017.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/callIds",
+      "oldValue": [
+        "accounts/fireworks/routers/deepseek-v4p1-flash-us",
+        "accounts/fireworks/routers/deepseek-v4p1-flash-1017-us"
+      ],
+      "newValue": [
+        "accounts/fireworks/routers/deepseek-v4p1-flash-us"
+      ]
+    }
+  ],
+  "sources": [
+    "source:fireworks/docs-serverless-pricing"
+  ]
+}
