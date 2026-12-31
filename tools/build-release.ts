@@ -467,6 +467,9 @@ export function computeModelPricingSummary(
     const baseModel = getBaseModelRef(tRec.data.target);
     if (baseModel) {
       pushMap(tariffsByModel, baseModel, tRec);
+      // Explicit targets are authoritative. A reused call ID or offer must
+      // never attach this tariff to a different checkpoint.
+      continue;
     }
     const tSvc = tRec.data.service ? resolveSvcId(tRec.data.service) : tRec.parentId;
     tariffSvcById.set(tRec.id, tSvc);

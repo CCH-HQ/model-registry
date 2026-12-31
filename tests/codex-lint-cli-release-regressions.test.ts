@@ -632,6 +632,14 @@ describe("Codex review regressions (lint / CLI / release)", () => {
       const liveCatalog = loadRegistry(REPO_ROOT, { includeCoverage: true });
       const summary = computeModelPricingSummary(liveCatalog, "2026-12-29");
 
+      // A rolling call ID can serve different checkpoints at different times.
+      for (const [modelId, entry] of Object.entries(summary)) {
+        for (const ref of entry.tariffRefs) {
+          const target = liveCatalog.tariffs.get(ref)?.data.target;
+          if (target) expect(target.split("#")[0], ref).toBe(modelId);
+        }
+      }
+
       const unpricedModels = Object.entries(summary)
         .filter(([, s]) => s.coveragePricingStatus === "unpriced")
         .map(([id]) => id)
