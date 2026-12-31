@@ -1,0 +1,37 @@
+{
+  "id": "benchmark:google/simpleqa-verified",
+  "name": "SimpleQA Verified",
+  "maintainer": "org:google/deepmind",
+  "version": "1.0",
+  "task": "parametric_factuality",
+  "subsets": [
+    {
+      "key": "full",
+      "name": "Full Verified Set",
+      "sampleCount": 1000
+    }
+  ],
+  "metric": "accuracy",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "SimpleQA Verified 是由 Google DeepMind 与合作研究者发布的千题级参数化事实问答基准，对原始 SimpleQA 进行了严格去重、歧义清洗、答案核验与来源复审，以消除标签噪声和过时争议。该基准专用于衡量无外部检索条件下的封闭式参数知识准确性与事实可靠性，支持包括 Epoch AI 在内的多家独立机构以统一判分协议横向对比各代语言模型。",
+    "en": "SimpleQA Verified is a curated 1,000-question parametric factuality benchmark developed by Google DeepMind researchers to remediate label noise, ambiguity, topic skew, and source drift found in the original SimpleQA set. It evaluates closed-book factual recall without external retrieval under strict grading rubrics, providing a clean accuracy percentage for independent cross-model evaluation suites including Epoch AI."
+  },
+  "sources": [
+    "source:benchmarks/google-simpleqa-verified-paper",
+    "source:benchmarks/epoch-simpleqa-verified"
+  ],
+  "homepage": "https://arxiv.org/abs/2509.07968",
+  "kind": "static_dataset",
+  "tags": [
+    "factuality",
+    "qa",
+    "knowledge",
+    "hallucination"
+  ]
+}

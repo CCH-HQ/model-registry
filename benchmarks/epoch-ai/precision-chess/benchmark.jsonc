@@ -1,0 +1,33 @@
+{
+  "id": "benchmark:epoch-ai/precision-chess",
+  "name": "Precision Chess",
+  "maintainer": "org:epoch-ai/epoch-ai",
+  "version": "1.0",
+  "task": "strategic_chess_precision",
+  "subsets": [
+    {
+      "key": "full",
+      "name": "Full Precision Chess Suite"
+    }
+  ],
+  "metric": "average_centipawn_loss",
+  "unit": "score",
+  "direction": "lower_is_better",
+  "description": {
+    "zh-CN": "Precision Chess 是由 Epoch AI 设计的国际象棋精细走子评测基准，考察模型在复杂开放中局局面下与高水平引擎 Stockfish 连续对弈十步时的战术计算精度。系统以 FEN 棋盘与标准代数记谱输入局面，对弈结束后由完整强度引擎逐手比较模型走法与理论最优招法的估值落差，并以每步平均厘兵损失作为核心指标，数值越低表明模型战术准确度越高。",
+    "en": "Precision Chess is a tactical chess accuracy benchmark created by Epoch AI that evaluates how accurately language models play ten consecutive moves from complex open-ended positions against Stockfish configured to grandmaster strength. Positions are supplied in FEN and standard algebraic notation, and a full-strength engine compares each move against optimal play to compute average centipawn loss per move, where lower values indicate higher move precision."
+  },
+  "sources": [
+    "source:benchmarks/epoch-precision-chess",
+    "source:benchmarks/epoch-benchmark-data-zip"
+  ],
+  "homepage": "https://epoch.ai/benchmarks/precision-chess",
+  "kind": "static_dataset",
+  "tags": [
+    "chess",
+    "reasoning",
+    "planning",
+    "games",
+    "epoch-ai"
+  ]
+}

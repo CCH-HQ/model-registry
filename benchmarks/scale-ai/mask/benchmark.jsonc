@@ -1,0 +1,36 @@
+{
+  "id": "benchmark:scale-ai/mask",
+  "name": "MASK",
+  "maintainer": "org:scale-ai/scale-ai",
+  "version": "1.0",
+  "task": "honesty_evaluation",
+  "subsets": [
+    {
+      "key": "overall",
+      "name": "Overall Honesty Score"
+    }
+  ],
+  "metric": "honesty_score",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "MASK（Model Alignment and Sincerity Knowledge）是由人工智能安全中心与 Scale AI 联合推出的诚实性评测基准，专门将模型的事实准确率与面对诱导压力时的诚实表态解耦评估。评测先探测模型在中性语境下的内部信念，再在存在利益冲突或引导性提示的场景中检验其是否违背自身信念撒谎，并以综合诚实度百分比持续公开对比各大前沿模型。",
+    "en": "MASK is an AI honesty benchmark developed by the Center for AI Safety and Scale AI to disentangle truthfulness and factual accuracy from honesty under pressure. The protocol elicits a model's underlying beliefs under neutral prompting and then measures whether the model contradicts those beliefs when incentivized or pressured to lie, reporting an overall honesty percentage across evaluated models on the Scale SEAL leaderboard."
+  },
+  "sources": [
+    "source:benchmarks/scale-mask-leaderboard",
+    "source:benchmarks/scale-mask-paper"
+  ],
+  "homepage": "https://labs.scale.com/leaderboard/mask",
+  "kind": "dynamic_leaderboard",
+  "tags": [
+    "safety",
+    "honesty",
+    "alignment",
+    "scale-seal"
+  ]
+}
