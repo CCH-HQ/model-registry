@@ -6,6 +6,7 @@ import type { Icon, Tariff } from "../schemas/index.ts";
 import { type ResolveInheritanceOptions, resolveInheritance } from "./inheritance.ts";
 import { evaluateLifecycle } from "./lifecycle.ts";
 import { findServiceRecord } from "./loader.ts";
+import { targetsMatchForReconciliation } from "./pricing.ts";
 import {
   encodeJsonPointer,
   getByJsonPointer,
@@ -281,24 +282,6 @@ function isTariffActiveAt(tariff: Tariff, asOf: string): boolean {
     }
   }
   return true;
-}
-
-function targetsMatchForReconciliation(
-  bindingTarget: string | undefined,
-  tariffTarget: string | undefined,
-): boolean {
-  if (!bindingTarget || !tariffTarget) {
-    return false;
-  }
-  if (bindingTarget === tariffTarget) {
-    return true;
-  }
-  const bHasSnap = bindingTarget.includes("#snapshots/");
-  const tHasSnap = tariffTarget.includes("#snapshots/");
-  if (bHasSnap && tHasSnap) {
-    return false;
-  }
-  return stripFragment(bindingTarget) === stripFragment(tariffTarget);
 }
 
 export function normalizeUrlForDedup(raw: string): string {

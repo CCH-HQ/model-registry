@@ -2413,15 +2413,40 @@ function getEffectiveTermBoundsMs(
   };
 }
 
-function hasActiveOfferBinding(catalog: RegistryCatalog, tariff: Tariff): boolean {
-  const svcId = tariff.service ? findServiceRecord(catalog, tariff.service)?.id : undefined;
+export function targetsMatchForReconciliation(binding?: string, tariff?: string): boolean {
+  if (!binding || !tariff) return false;
+  if (binding === tariff) return true;
+  if (binding.includes("#snapshots/") && tariff.includes("#snapshots/")) return false;
+  return binding.split("#")[0] === tariff.split("#")[0];
+}
+
+function hasActiveOfferBinding(
+  catalog: RegistryCatalog,
+  tariff: Tariff,
+  asOf: { startMs: number; endMs: number },
+): boolean {
+  const svcId = tariff.service
+    ? (findServiceRecord(catalog, tariff.service)?.id ?? tariff.service)
+    : undefined;
   const callIdSet = new Set(tariff.callIds ?? []);
   for (const bRec of catalog.bindings.values()) {
     const b = bRec.data;
     if (b.status !== "active") {
       continue;
     }
-    const bSvcId = b.service ? findServiceRecord(catalog, b.service)?.id : bRec.parentId;
+    if (tariff.target && b.target && !targetsMatchForReconciliation(b.target, tariff.target)) {
+      continue;
+    }
+    const from = b.effective?.from && parseEffectiveBoundaryMs(b.effective.from);
+    const until = b.effective?.until && parseEffectiveBoundaryMs(b.effective.until);
+    if (
+      (typeof from === "number" && from > asOf.endMs) ||
+      (typeof until === "number" && until <= asOf.startMs)
+    )
+      continue;
+    const bSvcId = b.service
+      ? (findServiceRecord(catalog, b.service)?.id ?? b.service)
+      : bRec.parentId;
     if (svcId && bSvcId && bSvcId !== svcId) {
       continue;
     }
@@ -2742,7 +2767,7 @@ export function validatePricing(
         const latestEnded = endedBeforeAsOf[endedBeforeAsOf.length - 1]!;
         const hasFutureSuccessor = sorted.some((e) => e.bounds.fromMs > asOfRange.endMs);
         const offerStillActive =
-          hasFutureSuccessor || hasActiveOfferBinding(catalog, latestEnded.tariff);
+          hasFutureSuccessor || hasActiveOfferBinding(catalog, latestEnded.tariff, asOfRange);
         if (!offerStillActive) {
           continue; // Historical / retired tariff with no active offer — ignore!
         }

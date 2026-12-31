@@ -1,0 +1,87 @@
+{
+  "changeId": "chg-2026-12-31-tariffs-typesafe-jev-1-16-0-0002",
+  "subject": "service:typesafe/typesafe-api/api#prices/jev-1-16-0",
+  "subjectPath": "providers/typesafe/typesafe-api/services/api/prices/jev-1-16-0.jsonc",
+  "revision": "2026-12-31.1",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-31T04:12:14.941Z",
+  "observedAt": "2026-12-31",
+  "actor": {
+    "id": "community:default",
+    "role": "community"
+  },
+  "reason": "Correct December 31 inclusive promotional billing using a January 1 exclusive upper bound; preserve previous history and encode actual payable rates without a second discount.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/combinations",
+      "oldValue": [
+        {
+          "kind": "stack",
+          "order": [
+            "intro_half_price",
+            "us_regional_endpoint"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input"
+          ],
+          "note": "Docs state US regional endpoint costs 1.1x the applicable model rate."
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/charges/input",
+      "oldValue": "0.042",
+      "newValue": "0.021"
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/notes",
+      "oldValue": "Verbatim TypeSafe AI System One input-only billing: $0.042 per 1M input tokens ($42 per billion tokens); output tokens are free ($0).",
+      "newValue": "TypeSafe AI System One input-only billing: the actual introductory rate is $0.021 per 1M input tokens through December 31, 2026 UTC, inclusive. The 50% discount is already included; do not apply another discount. Standard $0.042 pricing starts January 1, 2027 at 00:00 UTC under the separate jev-1-16-0-2027 offer. Output tokens remain free. The US endpoint costs 1.1x the applicable rate."
+    },
+    {
+      "op": "remove",
+      "path": "/quotes/USD/rules/intro_half_price",
+      "oldValue": {
+        "kind": "promotion",
+        "name": "Jev 1.16.0 Introductory 50% Discount",
+        "effect": "multiplier",
+        "affects": [
+          "input"
+        ],
+        "multiplier": "0.5",
+        "term": {
+          "kind": "observed_snapshot",
+          "effectiveUntil": "2026-12-31",
+          "observedOn": "2026-12-30",
+          "checkedAt": "2026-12-30"
+        },
+        "source": "source:typesafe/docs-models",
+        "note": "Introductory 50% discount ($0.021/1M input tokens) active through 2026-12-31 UTC before returning to standard $0.042/1M rate."
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/term/checkedAt",
+      "oldValue": "2026-12-30",
+      "newValue": "2026-12-31"
+    },
+    {
+      "op": "add",
+      "path": "/term/effectiveUntil",
+      "newValue": "2027-01-01T00:00:00Z"
+    }
+  ],
+  "sources": [
+    "source:typesafe/docs-models",
+    "source:typesafe/docs-regional"
+  ]
+}

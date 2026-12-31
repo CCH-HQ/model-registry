@@ -1,0 +1,193 @@
+{
+  "changeId": "deepseek-flash-1017-tariff-0001",
+  "subject": "service:deepseek/api/platform#prices/deepseek-flash-1017",
+  "subjectPath": "providers/deepseek/api/services/platform/prices/deepseek-flash-1017.jsonc",
+  "revision": "2026-12-31.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-10-17"
+  },
+  "recordedAt": "2026-12-31T03:34:29Z",
+  "actor": {
+    "id": "community:default",
+    "role": "community"
+  },
+  "reason": "Record the 1017 routing interval. The October 17 and December 14 API updates confirm that the September 10 rates and calling method did not change.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:deepseek/deepseek"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "deepseek-flash",
+        "deepseek-v4-flash",
+        "deepseek-v4-flash-vision-exp"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/callIds": "source:deepseek/updates-zh",
+        "/term/effectiveFrom": "source:deepseek/updates-zh",
+        "/term/effectiveUntil": "source:deepseek/updates-zh"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-31"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "deepseek-flash-1017"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "cn"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "CNY": {
+          "source": "source:deepseek/pricing-260910-zh",
+          "sources": [
+            "source:deepseek/news-260910",
+            "source:deepseek/updates-zh"
+          ],
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "peak": {
+            "cache_read": "0.04",
+            "input": "2",
+            "output": "8"
+          },
+          "offPeak": {
+            "cache_read": "0.02",
+            "input": "1",
+            "output": "4"
+          },
+          "rules": {
+            "peak_offpeak": {
+              "kind": "schedule",
+              "timezone": "Asia/Shanghai",
+              "calendar": "calendar:cn/statutory-2026",
+              "weekdays": [1, 2, 3, 4, 5],
+              "exclude": ["statutoryHoliday"],
+              "makeupWorkdaysAsWorkdays": false,
+              "windows": [
+                { "start": "09:00", "end": "12:00", "rate": "peak" },
+                { "start": "14:00", "end": "18:00", "rate": "peak" }
+              ],
+              "defaultRate": "offPeak",
+              "timeBasis": "unknown",
+              "source": "source:deepseek/pricing-260910-en"
+            }
+          }
+        },
+        "USD": {
+          "source": "source:deepseek/pricing-260910-en",
+          "sources": [
+            "source:deepseek/updates-en"
+          ],
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "peak": {
+            "cache_read": "0.006",
+            "input": "0.3",
+            "output": "1.2"
+          },
+          "offPeak": {
+            "cache_read": "0.003",
+            "input": "0.15",
+            "output": "0.6"
+          },
+          "rules": {
+            "peak_offpeak": {
+              "kind": "schedule",
+              "timezone": "Asia/Shanghai",
+              "calendar": "calendar:cn/statutory-2026",
+              "weekdays": [1, 2, 3, 4, 5],
+              "exclude": ["statutoryHoliday"],
+              "makeupWorkdaysAsWorkdays": false,
+              "windows": [
+                { "start": "09:00", "end": "12:00", "rate": "peak" },
+                { "start": "14:00", "end": "18:00", "rate": "peak" }
+              ],
+              "defaultRate": "offPeak",
+              "timeBasis": "unknown",
+              "source": "source:deepseek/pricing-260910-en"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:deepseek/deepseek"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:deepseek/api/platform"
+    },
+    {
+      "op": "add",
+      "path": "/serviceMode",
+      "newValue": "realtime"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "unknown"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "effective",
+        "effectiveFrom": "2026-10-17",
+        "effectiveUntil": "2026-12-14",
+        "observedOn": "2026-12-31",
+        "checkedAt": "2026-12-31"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ],
+  "sources": [
+    "source:deepseek/pricing-260910-zh",
+    "source:deepseek/pricing-260910-en",
+    "source:deepseek/news-260910",
+    "source:deepseek/news-261017",
+    "source:deepseek/updates-zh",
+    "source:deepseek/updates-en"
+  ]
+}

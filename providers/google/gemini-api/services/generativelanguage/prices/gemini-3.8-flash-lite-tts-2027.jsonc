@@ -1,0 +1,93 @@
+{
+  "offer": "gemini-3.8-flash-lite-tts-2027",
+  "service": "service:google/gemini-api/generativelanguage",
+  "target": "model:google/gemini-3.8-flash-lite-tts",
+  "seller": "org:google/deepmind",
+  "billingEntity": "org:google/deepmind",
+  "callIds": [
+    "gemini-3.8-flash-lite-tts"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "paid",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2026-12-31",
+  "term": {
+    "kind": "effective",
+    "effectiveFrom": "2027-01-01",
+    "observedOn": "2026-12-31"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:google/gemini-api-pricing",
+      "unit": "per_M_tokens",
+      "charges": {
+        "input": {
+          "price": "1.00",
+          "unit": "per_M_tokens"
+        },
+        "audio_output": {
+          "price": "12.00",
+          "unit": "per_M_tokens"
+        },
+        "batch_input": {
+          "price": "0.50",
+          "unit": "per_M_tokens"
+        },
+        "batch_output": {
+          "price": "6.00",
+          "unit": "per_M_tokens"
+        }
+      },
+      "rules": {
+        "batch_tier": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "audio_output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:google/gemini-api-pricing"
+        },
+        "flex_tier": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "audio_output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:google/gemini-api-pricing"
+        },
+        "priority_tier": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "audio_output"
+          ],
+          "multiplier": "1.8",
+          "source": "source:google/gemini-api-pricing"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch_tier",
+            "flex_tier",
+            "priority_tier"
+          ],
+          "source": "source:google/gemini-api-pricing",
+          "note": "Service tiers (Batch, Flex, Priority) are mutually exclusive per request."
+        }
+      ]
+    }
+  }
+}
