@@ -1,0 +1,63 @@
+{
+  "changeId": "2026-12-31-service-crusoe-crusoe-serverless-inference-prices-nvidia-nemotron-3-5-decision-initial",
+  "subject": "service:crusoe/crusoe/serverless-inference#prices/nvidia-nemotron-3-5-decision",
+  "subjectPath": "providers/crusoe/crusoe/services/serverless-inference/prices/nvidia-nemotron-3-5-decision.jsonc",
+  "revision": "1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-31"
+  },
+  "recordedAt": "2026-12-31T00:00:00Z",
+  "observedAt": "2026-12-31",
+  "actor": {
+    "id": "author-2",
+    "role": "maintainer"
+  },
+  "reason": "Initial published tariff for nvidia-nemotron-3-5-decision.",
+  "sources": [
+    "source:crusoe/cloud-pricing"
+  ],
+  "patches": [
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "nvidia-nemotron-3-5-decision"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:nvidia/nemotron-3-5-decision-8b"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "pricingStatus": "public",
+          "coverage": "complete",
+          "source": "source:crusoe/cloud-pricing",
+          "charges": {
+            "input": {
+              "price": "0.04",
+              "unit": "per_M_tokens"
+            },
+            "output": {
+              "price": "0.00",
+              "unit": "per_M_tokens"
+            },
+            "cache_read": {
+              "price": "0.04",
+              "unit": "per_M_tokens"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "[allow-inverted-io] Input-only Decision API pricing: $0.04/1M input and cached tokens, $0.00/1M output tokens."
+    }
+  ]
+}

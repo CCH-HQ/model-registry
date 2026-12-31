@@ -1,0 +1,54 @@
+{
+  "name": "Crusoe CPU, Storage & Managed Kubernetes",
+  "owner": "org:crusoe/crusoe",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Crusoe Cloud 配套基础设施计费项，包含通用与存储优化型 CPU 实例、持久盘/共享盘/容器镜像仓库/对象存储及托管 Kubernetes 控制平面。",
+    "en": "Crusoe Cloud supporting infrastructure metering covering general-purpose and storage-optimized CPU vCPU-hours, persistent/shared disks, container registry, object storage, and Managed Kubernetes cluster hours."
+  },
+  "meter": "per_gb_month",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:crusoe/cloud-pricing",
+      "charges": {
+        "cpu_general_purpose_vcpu_hour": {
+          "price": "0.04",
+          "unit": "per_hour"
+        },
+        "cpu_storage_optimized_vcpu_hour": {
+          "price": "0.09",
+          "unit": "per_hour"
+        },
+        "managed_kubernetes_cluster_hour": {
+          "price": "0.10",
+          "unit": "per_hour"
+        },
+        "container_registry_gib_month": {
+          "price": "0.10",
+          "unit": "per_gb_month"
+        },
+        "persistent_disks_gib_month": {
+          "price": "0.08",
+          "unit": "per_gb_month"
+        },
+        "shared_disks_gib_month": {
+          "price": "0.07",
+          "unit": "per_gb_month"
+        },
+        "object_storage_gib_month": {
+          "price": "0.06",
+          "unit": "per_gb_month"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:crusoe/cloud-pricing"
+  ],
+  "applicableServices": [
+    "service:crusoe/crusoe/cloud"
+  ],
+  "notes": "Verbatim CPU, storage (per GiB/month), and Managed Kubernetes ($0.10/cluster-hour) rates from https://www.crusoe.ai/cloud/pricing."
+}

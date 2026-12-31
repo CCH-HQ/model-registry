@@ -1,0 +1,38 @@
+{
+  "name": "Composio Plans & Tool Call Metering",
+  "owner": "org:composio/composio",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Composio 平台订阅与工具调用超额费率，覆盖 Free 层（每月 10,000 次调用）、Standard 按席位方案以及超出月度配额后的单次工具调用超额单价。",
+    "en": "Composio workspace plans and tool-call overage rates spanning the Free tier (10,000 tool calls/month), Standard per-seat tier (10,000 calls/seat/month), and per-call overage metering."
+  },
+  "meter": "per_request",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:composio/pricing",
+      "charges": {
+        "free_plan": {
+          "price": "0",
+          "unit": "per_month"
+        },
+        "standard_seat": {
+          "price": "18",
+          "unit": "per_month"
+        },
+        "tool_call_overage": {
+          "price": "0.001",
+          "unit": "per_request"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:composio/pricing"
+  ],
+  "applicableServices": [
+    "service:composio/composio/api"
+  ],
+  "notes": "Verbatim rates from https://composio.dev/pricing/for-you: Free ($0/mo, up to 3 members, 10,000 tool calls/mo, $2 one-time credits), Standard ($18/seat/mo, $18/seat credits, 10,000 calls/seat/mo, then $0.001/call overage)."
+}

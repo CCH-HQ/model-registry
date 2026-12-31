@@ -1,0 +1,50 @@
+{
+  "name": "Vapi Telephony & Network Transport Fees",
+  "owner": "org:vapi/vapi",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Vapi 实时通话网络传输费率，覆盖 Vapi SIP/WebSockets/Daily WebRTC 免费通道及 Twilio、Vonage 与 Telnyx 语音线路每分钟传输费。",
+    "en": "Vapi per-minute voice transport fees spanning free Vapi SIP/WebSockets/Daily WebRTC channels and metered Twilio inbound/outbound, Vonage, and Telnyx telephony legs."
+  },
+  "meter": "per_minute",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:vapi/pricing",
+      "charges": {
+        "vapi_sip_or_websockets": {
+          "price": "0",
+          "unit": "per_minute"
+        },
+        "daily_webrtc": {
+          "price": "0",
+          "unit": "per_minute"
+        },
+        "telnyx": {
+          "price": "0.0055",
+          "unit": "per_minute"
+        },
+        "twilio_inbound": {
+          "price": "0.008",
+          "unit": "per_minute"
+        },
+        "vonage": {
+          "price": "0.00814",
+          "unit": "per_minute"
+        },
+        "twilio_outbound": {
+          "price": "0.014",
+          "unit": "per_minute"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:vapi/pricing"
+  ],
+  "applicableServices": [
+    "service:vapi/vapi/api"
+  ],
+  "notes": "Verbatim transport fees from https://vapi.ai/pricing."
+}

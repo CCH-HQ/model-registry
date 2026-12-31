@@ -1,0 +1,50 @@
+{
+  "name": "Supermemory Memory, SuperRAG & Search Rate Card",
+  "owner": "org:supermemory/supermemory",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Supermemory 全计划统一单价费率卡，覆盖纯文本/富媒体记忆摄取、SuperRAG 文本/富媒体提取、语义搜索图谱遍历以及重排与查询改写操作。",
+    "en": "Supermemory unified rate card across all plans metering plain-text and rich-content memory ingestion, SuperRAG extraction per million SM tokens, semantic search queries, and rerank/rewrite operations."
+  },
+  "meter": "per_M_tokens",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:supermemory/pricing",
+      "charges": {
+        "memory_plain_text_per_1m_sm_tokens": {
+          "price": "5",
+          "unit": "per_M_tokens"
+        },
+        "memory_rich_content_per_1m_sm_tokens": {
+          "price": "10",
+          "unit": "per_M_tokens"
+        },
+        "superrag_text_per_1m_sm_tokens": {
+          "price": "1",
+          "unit": "per_M_tokens"
+        },
+        "superrag_rich_media_per_1m_sm_tokens": {
+          "price": "2",
+          "unit": "per_M_tokens"
+        },
+        "search_and_traversal_per_1k_queries": {
+          "price": "0.005",
+          "unit": "per_1k_requests"
+        },
+        "operations_per_1k_ops": {
+          "price": "0.10",
+          "unit": "per_1k_requests"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:supermemory/pricing"
+  ],
+  "applicableServices": [
+    "service:supermemory/supermemory/api"
+  ],
+  "notes": "Verbatim rate card from https://supermemory.ai/pricing/: Memory Plain text $5 / Rich content $10 per 1M SM tokens; SuperRAG Text $1 / Rich $2 per 1M SM tokens; Search & traversal $5 per 1M queries ($0.005/1k); Operations $100 per 1M ops ($0.10/1k). Unchanged content updates bill $0."
+}

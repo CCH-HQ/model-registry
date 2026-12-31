@@ -1,0 +1,30 @@
+{
+  "name": "Composio Instant Tools Credit Metering",
+  "owner": "org:composio/composio",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Composio 免密钥运行的托管 Instant Tools（如 Google Maps 与外部搜索/富媒体接口），按每次调用从平台余额中扣除对应供应商公布费率。",
+    "en": "Composio credit-billed Instant Tools executing on managed provider accounts without user API keys, starting at published per-call rates such as Google Maps."
+  },
+  "meter": "per_request",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "partial",
+      "source": "source:composio/pricing",
+      "charges": {
+        "google_maps_from": {
+          "price": "0.01",
+          "unit": "per_request"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:composio/pricing"
+  ],
+  "applicableServices": [
+    "service:composio/composio/api"
+  ],
+  "notes": "Verbatim from https://composio.dev/pricing/for-you: Google Maps billed in credits from the first call starting from $0.01/call; other Instant Tools bill at underlying provider rates."
+}

@@ -1,0 +1,47 @@
+{
+  "name": "Crusoe Serverless Fine-Tuning",
+  "owner": "org:crusoe/crusoe",
+  "category": "fine_tuning",
+  "description": {
+    "zh-CN": "Crusoe Intelligence Foundry 按训练百万 token 计费的无服务器微调服务，支持 Gemma 4、GLM-5.x、GPT-OSS、Llama 3.x、Nemotron 3.5 与 Qwen3/3.5/3.6/3.8 系列模型。",
+    "en": "Crusoe Intelligence Foundry serverless fine-tuning billed per million training tokens (dataset tokens multiplied by epochs) across Gemma 4, GLM-5.x, GPT-OSS, Llama 3.x, Nemotron 3.5, and Qwen3/3.5/3.6/3.8 model tiers."
+  },
+  "meter": "per_M_tokens",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:crusoe/cloud-pricing",
+      "charges": {
+        "glm_5_series": {
+          "price": "10.00",
+          "unit": "per_M_tokens"
+        },
+        "large_models_70b_to_235b": {
+          "price": "6.00",
+          "unit": "per_M_tokens"
+        },
+        "medium_models_20b_to_31b": {
+          "price": "2.50",
+          "unit": "per_M_tokens"
+        },
+        "qwen3_6_35b_a3b": {
+          "price": "1.20",
+          "unit": "per_M_tokens"
+        },
+        "small_and_lightning_models": {
+          "price": "0.40",
+          "unit": "per_M_tokens"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:crusoe/cloud-pricing",
+    "source:crusoe/inference-billing"
+  ],
+  "applicableServices": [
+    "service:crusoe/crusoe/cloud"
+  ],
+  "notes": "Verbatim non-DeepSeek fine-tuning tiers from https://www.crusoe.ai/cloud/pricing: GLM-5.2/5.3/5.3 Flash ($10.00/1M), GPT-OSS 120B / Llama 3.3 70B / Qwen3 235B ($6.00/1M), Gemma 4 31B / GPT-OSS 20B / Qwen3.8 27B ($2.50/1M), Qwen3.6 35B A3B ($1.20/1M), Llama 3.1 8B / Nemotron 3.5 Lightning / Qwen3.5 2B-9B / Qwen3 8B ($0.40/1M)."
+}

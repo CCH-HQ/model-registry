@@ -1,0 +1,38 @@
+{
+  "name": "Railway Isolated Sandbox & Agent VMs",
+  "owner": "org:railway/railway",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Railway 面向沙箱、云端 Agent 与 Express 任务的隔离 Linux 虚拟机计费资源，唤醒期间按内存分钟与活跃 CPU 分钟计费，休眠或销毁期间零费用。",
+    "en": "Railway isolated Linux VMs for sandboxes, cloud agents, and Express runs billed per awake memory GB-minute, active vCPU-minute, and egress GB while sleeping or destroyed VMs cost nothing."
+  },
+  "meter": "per_minute",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:railway/pricing",
+      "charges": {
+        "memory_gb_minute": {
+          "price": "0.000463",
+          "unit": "per_minute"
+        },
+        "cpu_vcpu_minute": {
+          "price": "0.000926",
+          "unit": "per_minute"
+        },
+        "egress_gb": {
+          "price": "0.05",
+          "unit": "per_gb"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:railway/pricing"
+  ],
+  "applicableServices": [
+    "service:railway/railway/cloud"
+  ],
+  "notes": "Verbatim VM rates from https://railway.com/pricing: Memory $0.000463/GB-min ($20/GB-month) while awake, CPU $0.000926/vCPU-min ($40/vCPU-month) active use only, Egress $0.05/GB."
+}

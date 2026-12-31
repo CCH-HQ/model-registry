@@ -1,0 +1,46 @@
+{
+  "name": "Railway Deployed Services Compute & Storage",
+  "owner": "org:railway/railway",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Railway 托管部署服务的按秒资源计费项，覆盖内存 GB-秒、CPU vCPU-秒、持久卷 GB-秒、对象存储与网络出站流量。",
+    "en": "Railway deployed service metering billed per second for memory GB-seconds, CPU vCPU-seconds, and persistent volume GB-seconds alongside object storage and service egress."
+  },
+  "meter": "per_second",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:railway/pricing",
+      "charges": {
+        "memory_gb_second": {
+          "price": "0.00000386",
+          "unit": "per_second"
+        },
+        "cpu_vcpu_second": {
+          "price": "0.00000772",
+          "unit": "per_second"
+        },
+        "volumes_gb_second": {
+          "price": "0.00000006",
+          "unit": "per_second"
+        },
+        "object_storage_gb_month": {
+          "price": "0.015",
+          "unit": "per_gb_month"
+        },
+        "egress_gb": {
+          "price": "0.05",
+          "unit": "per_gb"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:railway/pricing"
+  ],
+  "applicableServices": [
+    "service:railway/railway/cloud"
+  ],
+  "notes": "Verbatim service rates from https://railway.com/pricing (object storage includes free egress)."
+}

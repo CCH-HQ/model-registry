@@ -1,0 +1,46 @@
+{
+  "name": "Render Persistent Storage & Cron Compute",
+  "owner": "org:render/render",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Render 持久盘存储、Postgres 可扩展存储以及按分钟按秒折算的定时任务计算资源。",
+    "en": "Render persistent disk storage, expandable Postgres database storage, and per-minute cron job compute profiles prorated by the second."
+  },
+  "meter": "per_gb_month",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:render/pricing",
+      "charges": {
+        "persistent_disk_gb_month": {
+          "price": "0.25",
+          "unit": "per_gb_month"
+        },
+        "postgres_storage_gb_month": {
+          "price": "0.30",
+          "unit": "per_gb_month"
+        },
+        "cron_1c_2g_minute": {
+          "price": "0.00058",
+          "unit": "per_minute"
+        },
+        "cron_4c_8g_minute": {
+          "price": "0.00405",
+          "unit": "per_minute"
+        },
+        "cron_8c_64g_minute": {
+          "price": "0.02315",
+          "unit": "per_minute"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:render/pricing"
+  ],
+  "applicableServices": [
+    "service:render/render/cloud"
+  ],
+  "notes": "Verbatim storage and representative cron job rates from https://render.com/pricing (full cron table covers 0.5c-512mb $0.00016/min through 8c-64g $0.02315/min)."
+}

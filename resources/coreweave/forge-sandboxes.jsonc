@@ -1,0 +1,34 @@
+{
+  "name": "CoreWeave Forge Sandboxes",
+  "owner": "org:coreweave/coreweave",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "CoreWeave Forge 面向不可信代码与 Agent 执行的隔离沙箱环境，按请求的 CPU 核时与内存 GiB 时以毫秒粒度计费，且免收公网出口流量费。",
+    "en": "CoreWeave Forge isolated on-demand sandboxes for executing untrusted agent and RL code, billed by the millisecond on requested CPU core-hours and memory GiB-hours with zero internet egress fees."
+  },
+  "meter": "per_hour",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:coreweave/forge-inference-pricing",
+      "charges": {
+        "cpu_core_hour": {
+          "price": "0.128",
+          "unit": "per_hour"
+        },
+        "memory_gib_hour": {
+          "price": "0.0212",
+          "unit": "per_hour"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:coreweave/forge-inference-pricing"
+  ],
+  "applicableServices": [
+    "service:coreweave/coreweave/cloud"
+  ],
+  "notes": "Verbatim rates from https://www.coreweave.com/forge-pricing/inference-agents: $0.128 per CPU-core/hour and $0.0212 per GiB/hour, metered by millisecond with zero egress fees. GPU sandboxes are in Private Preview."
+}

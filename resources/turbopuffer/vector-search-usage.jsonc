@@ -1,0 +1,38 @@
+{
+  "name": "turbopuffer Storage, Writes & Query Metering",
+  "owner": "org:turbopuffer/turbopuffer",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "turbopuffer 向量与全文搜索按量计费项，按月度逻辑存储量、写入数据量及查询扫描量计费（规模增大时可享阶梯折扣）。",
+    "en": "turbopuffer usage-based metering covering logical storage per GB-month, data writes per GB, and query scan volume with automatic volume discounts at scale."
+  },
+  "meter": "per_gb",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:turbopuffer/pricing",
+      "charges": {
+        "storage_gb_month_max": {
+          "price": "0.33",
+          "unit": "per_gb_month"
+        },
+        "writes_gb_max": {
+          "price": "2.00",
+          "unit": "per_gb"
+        },
+        "queries_pb_max": {
+          "price": "1.00",
+          "unit": "per_unit"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:turbopuffer/pricing"
+  ],
+  "applicableServices": [
+    "service:turbopuffer/turbopuffer/api"
+  ],
+  "notes": "Verbatim ceiling rates from https://turbopuffer.com/pricing: Storage <= $0.33/GB-month, Writes <= $2.00/GB, Queries <= $1.00/PB scanned (per_unit represents 1 PB scanned)."
+}

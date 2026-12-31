@@ -1,0 +1,30 @@
+{
+  "name": "Langfuse Cloud Observation Units Overage",
+  "owner": "org:langfuse/langfuse",
+  "category": "other",
+  "description": {
+    "zh-CN": "Langfuse Cloud 付费计划超出月度包含观测单元后的按量计费项，按每 100,000 观测单元（追踪、Span、评分等）阶梯计费。",
+    "en": "Langfuse Cloud usage-based overage billing beyond included monthly unit allowances on Core, Pro, and Enterprise plans, metered per 100,000 observation units with volume tiers."
+  },
+  "meter": "per_1k_requests",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:langfuse/pricing",
+      "charges": {
+        "additional_per_1k_units": {
+          "price": "0.08",
+          "unit": "per_1k_requests"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:langfuse/pricing"
+  ],
+  "applicableServices": [
+    "service:langfuse/langfuse/cloud"
+  ],
+  "notes": "Verbatim base overage from https://langfuse.com/pricing: $8 per 100k units ($0.08 per 1k units), lower with higher volume."
+}

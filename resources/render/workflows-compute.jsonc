@@ -1,0 +1,58 @@
+{
+  "name": "Render Durable Workflows Compute",
+  "owner": "org:render/render",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Render 全托管持久化工作流执行引擎，提供按活跃 CPU/内存计费的 Flex 模式及 2c-4g 至 8c-32g 固定规格按小时计费模式。",
+    "en": "Render fully managed durable workflow execution offering Flex active CPU/memory metering, fixed instance hourly tiers from 2c-4g up to 8c-32g, and run state retention storage."
+  },
+  "meter": "per_hour",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:render/pricing",
+      "charges": {
+        "flex_active_cpu_hour": {
+          "price": "0.20",
+          "unit": "per_hour"
+        },
+        "flex_active_gb_hour": {
+          "price": "0.05",
+          "unit": "per_hour"
+        },
+        "tier_2c_4g_hour": {
+          "price": "0.40",
+          "unit": "per_hour"
+        },
+        "tier_2c_8g_hour": {
+          "price": "0.70",
+          "unit": "per_hour"
+        },
+        "tier_4c_8g_hour": {
+          "price": "1.00",
+          "unit": "per_hour"
+        },
+        "tier_4c_16g_hour": {
+          "price": "1.50",
+          "unit": "per_hour"
+        },
+        "tier_8c_32g_hour": {
+          "price": "2.50",
+          "unit": "per_hour"
+        },
+        "run_state_retention_gb": {
+          "price": "0.25",
+          "unit": "per_gb_month"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:render/pricing"
+  ],
+  "applicableServices": [
+    "service:render/render/cloud"
+  ],
+  "notes": "Verbatim Render Workflows rates from https://render.com/pricing."
+}

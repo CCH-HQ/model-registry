@@ -1,0 +1,43 @@
+{
+  "name": "Crusoe Self-Serve Model Deployments",
+  "owner": "org:crusoe/crusoe",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Crusoe Intelligence Foundry 自助专属模型推理端点，可按小时计费在 B200、H200、H100 或 AMD MI355X 上快速部署开源或微调模型。",
+    "en": "Crusoe Intelligence Foundry self-serve dedicated model endpoints enabling on-demand hourly GPU hosting on NVIDIA B200, H200, H100, and AMD MI355X for open-weight and fine-tuned models."
+  },
+  "meter": "per_hour",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:crusoe/cloud-pricing",
+      "charges": {
+        "nvidia_b200_180gb_hgx": {
+          "price": "10.20",
+          "unit": "per_hour"
+        },
+        "amd_mi355x_288gb": {
+          "price": "8.20",
+          "unit": "per_hour"
+        },
+        "nvidia_h200_141gb_hgx": {
+          "price": "7.50",
+          "unit": "per_hour"
+        },
+        "nvidia_h100_80gb_hgx": {
+          "price": "6.30",
+          "unit": "per_hour"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:crusoe/cloud-pricing",
+    "source:crusoe/inference-billing"
+  ],
+  "applicableServices": [
+    "service:crusoe/crusoe/cloud"
+  ],
+  "notes": "Verbatim Self-Serve Deployments per-GPU-hour USD rates from https://www.crusoe.ai/cloud/pricing."
+}
