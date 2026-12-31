@@ -1,0 +1,157 @@
+{
+  "changeId": "model-matsuo-lab-tanuki-8x8b-dpo-v1.0-initial",
+  "subject": "model:matsuo-lab/tanuki-8x8b-dpo-v1.0",
+  "subjectPath": "models/matsuo-lab/tanuki-8x8b-dpo-v1.0/model.jsonc",
+  "revision": "2026-12-30.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-30T23:58:00Z",
+  "actor": {
+    "id": "author-3d",
+    "role": "trusted_agent"
+  },
+  "reason": "Initial onboarding of Tanuki-8x8B-dpo-v1.0 model record (Round 34).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe_transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/weblab-GENIAC/Tanuki-8x8B-dpo-v1.0",
+        "parameters": {
+          "total": {
+            "raw": "47B (8x8B MoE)",
+            "exact": 46973325312
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Tanuki-8x8B-dpo-v1.0 是松尾研究室 weblab-GENIAC 发布的开源日语 8x8B 稀疏混合专家语言模型，总计约 470 亿精确参数、每词元激活 2 个专家、支持 4096 上下文窗口，经直接偏好优化对齐并以 Apache-2.0 协议开放商业使用。",
+        "en": "Tanuki-8x8B-dpo-v1.0 is an Apache-2.0 open-weight Japanese sparse Mixture-of-Experts language model built by the Matsuo Lab weblab-GENIAC team and post-trained with direct preference optimization. Using a custom 32-layer Tanuki MoE architecture with 46.97 billion exact parameters, eight local experts per layer, two active experts per token, a 65024-token vocabulary, and a 4096-token context window, it delivers higher representational capacity at sparse inference cost for commercial and research Japanese text generation and complex instruction tasks."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:a294c156a162ef532c63bf8a1c07e5bf0ebb3502ae8df05cdfd4b3569a241f20",
+          "reviewedAt": "2026-12-30"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:a294c156a162ef532c63bf8a1c07e5bf0ebb3502ae8df05cdfd4b3569a241f20",
+          "reviewedAt": "2026-12-30"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/weblab-GENIAC/Tanuki-8x8B-dpo-v1.0"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:matsuo-lab/tanuki"
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 4096
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Tanuki-8x8B-dpo-v1.0"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open_weights",
+        "regional"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:matsuo-lab/matsuo-lab"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:matsuo-lab/card-tanuki-8x8b-dpo",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:matsuo-lab/card-tanuki-8x8b-dpo",
+        "source:matsuo-lab/homepage"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text_generation",
+        "chat",
+        "reasoning"
+      ]
+    }
+  ],
+  "sources": [
+    "source:matsuo-lab/card-tanuki-8x8b-dpo",
+    "source:matsuo-lab/homepage"
+  ]
+}
