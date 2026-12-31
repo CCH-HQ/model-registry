@@ -1,0 +1,110 @@
+{
+  "name": "Inkling-2-Small-GGUF (Unsloth)",
+  "family": "family:unsloth/dynamic-quants",
+  "publisher": "org:unsloth/unsloth",
+  "revision": "r1",
+  "release": {
+    "date": "2026-11-05",
+    "dateStatus": "confirmed",
+    "source": "source:unsloth/hf-inkling-2-small-gguf",
+    "sourceKind": "model_card"
+  },
+  "tasks": [
+    "text-generation",
+    "code",
+    "reasoning",
+    "image-understanding"
+  ],
+  "positioning": [
+    "open-weight",
+    "community-derivative"
+  ],
+  "stage": "open_weights_only",
+  "derivedFrom": [
+    {
+      "baseModel": "model:thinkingmachines/inkling-2-small",
+      "method": "quantization",
+      "author": "org:unsloth/unsloth",
+      "modelCard": "https://huggingface.co/unsloth/Inkling-2-Small-GGUF",
+      "weightsUrl": "https://huggingface.co/unsloth/Inkling-2-Small-GGUF",
+      "license": "Apache-2.0",
+      "quantization": "Unsloth Dynamic GGUF (sharded Q8_0 and lower-bit GGUF)",
+      "note": "Community Unsloth Dynamic GGUF (sharded Q8_0 and lower-bit GGUF) derivative published by unsloth on Hugging Face with upstream base_model provenance."
+    }
+  ],
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/unsloth/Inkling-2-Small-GGUF",
+    "modelCardUrl": "https://huggingface.co/unsloth/Inkling-2-Small-GGUF",
+    "parameters": {
+      "total": {
+        "raw": "594B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 1048576
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ]
+  },
+  "features": {
+    "open_weights": true
+  },
+  "description": {
+    "zh-CN": "Inkling-2-Small-GGUF (Unsloth) 是 Unsloth 基于 Thinking Machines 推出的近六千亿总参数多模态混合专家基座转换发布的社区量化权重版，以 Apache-2.0 协议开放分发并明确标注上游血缘。该仓库保留原模型百万词元级超长上下文窗口以及代码、逻辑推理、图像理解与工具调用结构，提供分片式八比特与多档低比特 GGUF 权重，使多卡本地工作站或大内存服务器能够脱离托管接口开展离线长文档与多模态评估。",
+    "en": "Inkling-2-Small-GGUF (Unsloth) is a community GGUF quantized derivative published by Unsloth from Thinking Machines' 594B-parameter Inkling 2 Small Mixture-of-Experts base model under the Apache-2.0 license. Retaining the upstream multimodal reasoning, coding, tool-use structure, and 1,048,576-token context window across sharded Q8_0 and lower-bit GGUF checkpoints, the release lets high-memory workstations and multi-GPU servers run local llama.cpp inference independent of hosted APIs. Because of the model's sheer total weight count, substantial host RAM or multi-card memory remains necessary even after quantization."
+  },
+  "docsUrl": "https://huggingface.co/unsloth/Inkling-2-Small-GGUF",
+  "tags": [
+    "community-derivative",
+    "quantization",
+    "unsloth-dynamic",
+    "gguf"
+  ],
+  "sources": [
+    "source:unsloth/hf-inkling-2-small-gguf"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "revision": "r1",
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/family",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "factFingerprint": "sha256:c70e4f0fcf2231694c00257a921a950b98283f964cb2377d8b14b26a4ff1c66c",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "revision": "r1",
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/family",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "factFingerprint": "sha256:c70e4f0fcf2231694c00257a921a950b98283f964cb2377d8b14b26a4ff1c66c",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

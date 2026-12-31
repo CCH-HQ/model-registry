@@ -1,0 +1,107 @@
+{
+  "name": "Qwen3-ASR-1.7B-GGUF (ggml-org)",
+  "family": "family:ggml-org/gguf-quants",
+  "publisher": "org:ggml-org/ggml-org",
+  "revision": "r1",
+  "release": {
+    "date": "2026-04-13",
+    "dateStatus": "confirmed",
+    "source": "source:ggml-org/hf-qwen3-asr-1.7b-gguf",
+    "sourceKind": "model_card"
+  },
+  "tasks": [
+    "speech-to-text",
+    "audio-understanding"
+  ],
+  "positioning": [
+    "open-weight",
+    "community-derivative"
+  ],
+  "stage": "open_weights_only",
+  "derivedFrom": [
+    {
+      "baseModel": "model:alibaba/qwen3-asr-1.7b",
+      "method": "quantization",
+      "author": "org:ggml-org/ggml-org",
+      "modelCard": "https://huggingface.co/ggml-org/Qwen3-ASR-1.7B-GGUF",
+      "weightsUrl": "https://huggingface.co/ggml-org/Qwen3-ASR-1.7B-GGUF",
+      "license": "Apache-2.0",
+      "quantization": "GGUF (Q8_0 / BF16 + mmproj)",
+      "note": "Community GGUF (Q8_0 / BF16 + mmproj) derivative published by ggml-org on Hugging Face with upstream base_model provenance."
+    }
+  ],
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/ggml-org/Qwen3-ASR-1.7B-GGUF",
+    "modelCardUrl": "https://huggingface.co/ggml-org/Qwen3-ASR-1.7B-GGUF",
+    "parameters": {
+      "total": {
+        "raw": "2.3B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 65536
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open_weights": true
+  },
+  "description": {
+    "zh-CN": "Qwen3-ASR-1.7B-GGUF (ggml-org) 是 ggml-org 基于阿里巴巴 Qwen3-ASR-1.7B 语音识别与音频理解基座制作的 GGUF 量化权重版本，沿用 Apache-2.0 开源许可协议并保留六万五千余词元上下文能力。仓库同时打包八比特量化与 BF16 语言骨干以及对应的音频多模态投影模块，支持在 llama.cpp 运行时中直接执行本地离线多语言语音转写与音频问答，显著降低边缘设备与桌面端语音管线的部署复杂度。",
+    "en": "Qwen3-ASR-1.7B-GGUF (ggml-org) is a community GGUF quantized release packaged by ggml-org from Alibaba's Qwen3-ASR-1.7B speech recognition and audio-understanding model under the Apache-2.0 license. Including Q8_0 and BF16 backbone checkpoints paired with matching multimodal audio projector files while preserving the 65,536-token context window, it enables standalone offline multilingual speech transcription and audio analysis via llama.cpp on laptops and edge servers without cloud ASR calls. Users must load the accompanying projector file alongside the quantized backbone for audio input."
+  },
+  "docsUrl": "https://huggingface.co/ggml-org/Qwen3-ASR-1.7B-GGUF",
+  "tags": [
+    "community-derivative",
+    "quantization",
+    "gguf",
+    "asr"
+  ],
+  "sources": [
+    "source:ggml-org/hf-qwen3-asr-1.7b-gguf"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "revision": "r1",
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/family",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "factFingerprint": "sha256:3a6ceec4a66fc07f2d09a61da00ba951c5c5133114b03975b98c804ca8413b5e",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "revision": "r1",
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/family",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "factFingerprint": "sha256:3a6ceec4a66fc07f2d09a61da00ba951c5c5133114b03975b98c804ca8413b5e",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

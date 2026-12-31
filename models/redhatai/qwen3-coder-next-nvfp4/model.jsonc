@@ -1,0 +1,106 @@
+{
+  "name": "Qwen3-Coder-Next-NVFP4 (Red Hat AI)",
+  "family": "family:redhatai/enterprise-quants",
+  "publisher": "org:redhatai/redhatai",
+  "revision": "r1",
+  "release": {
+    "date": "2026-02-19",
+    "dateStatus": "confirmed",
+    "source": "source:redhatai/hf-qwen3-coder-next-nvfp4",
+    "sourceKind": "model_card"
+  },
+  "tasks": [
+    "text-generation",
+    "code"
+  ],
+  "positioning": [
+    "open-weight",
+    "community-derivative"
+  ],
+  "stage": "open_weights_only",
+  "derivedFrom": [
+    {
+      "baseModel": "model:alibaba/qwen3-coder-next",
+      "method": "quantization",
+      "author": "org:redhatai/redhatai",
+      "modelCard": "https://huggingface.co/RedHatAI/Qwen3-Coder-Next-NVFP4",
+      "weightsUrl": "https://huggingface.co/RedHatAI/Qwen3-Coder-Next-NVFP4",
+      "license": "Apache-2.0",
+      "quantization": "NVFP4 (llm-compressor 4-bit FP4)",
+      "note": "Community NVFP4 (llm-compressor 4-bit FP4) derivative published by redhatai on Hugging Face with upstream base_model provenance."
+    }
+  ],
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/RedHatAI/Qwen3-Coder-Next-NVFP4",
+    "modelCardUrl": "https://huggingface.co/RedHatAI/Qwen3-Coder-Next-NVFP4",
+    "parameters": {
+      "total": {
+        "raw": "80B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 262144
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open_weights": true
+  },
+  "description": {
+    "zh-CN": "Qwen3-Coder-Next-NVFP4 是 Red Hat AI 基于阿里巴巴八百亿参数混合专家代码基座发布的企业级四比特浮点量化衍生版本，遵循 Apache-2.0 协议开放分发并保留二十六万余词元长上下文窗口。该权重借助开源压缩工具将核心线性投影层转换为四比特浮点表示，专门面向具备原生四比特张量计算单元的 NVIDIA 新一代数据中心显卡与 vLLM 生产推理集群优化，显著压低多并发代码生成显存开销，不适配旧款架构硬件。",
+    "en": "Qwen3-Coder-Next-NVFP4 (Red Hat AI) is an enterprise-quantized NVFP4 derivative published by Red Hat AI from Alibaba's 80B-parameter Qwen3-Coder-Next Mixture-of-Experts coding base model under the Apache-2.0 license, retaining the full 262,144-token context window. Compressed via llm-compressor into 4-bit floating-point format for vLLM production serving on FP4-capable NVIDIA datacenter GPUs, it significantly shrinks memory footprint and boosts batch concurrency for self-hosted repository coding workloads while requiring compatible FP4 hardware kernels rather than legacy GPU architectures."
+  },
+  "docsUrl": "https://huggingface.co/RedHatAI/Qwen3-Coder-Next-NVFP4",
+  "tags": [
+    "community-derivative",
+    "quantization",
+    "nvfp4",
+    "vllm"
+  ],
+  "sources": [
+    "source:redhatai/hf-qwen3-coder-next-nvfp4"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "revision": "r1",
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/family",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "factFingerprint": "sha256:32d29fe51dc595ed9f7036c698a54ff69a3fa491f12dbedfe48ac9c2c27dd9f3",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "revision": "r1",
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/family",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/modalities",
+        "/limits"
+      ],
+      "factFingerprint": "sha256:32d29fe51dc595ed9f7036c698a54ff69a3fa491f12dbedfe48ac9c2c27dd9f3",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "name": "MiniMax-H3-GGUF (Unsloth)",
+  "family": "family:unsloth/dynamic-quants",
+  "publisher": "org:unsloth/unsloth",
+  "revision": "r1",
+  "release": {
+    "date": "2026-08-07",
+    "dateStatus": "confirmed",
+    "source": "source:unsloth/hf-minimax-h3-gguf",
+    "sourceKind": "model_card"
+  },
+  "tasks": [
+    "video-generation"
+  ],
+  "positioning": [
+    "open-weight",
+    "community-derivative"
+  ],
+  "stage": "open_weights_only",
+  "derivedFrom": [
+    {
+      "baseModel": "model:minimax/minimax-h3",
+      "method": "quantization",
+      "author": "org:unsloth/unsloth",
+      "modelCard": "https://huggingface.co/unsloth/MiniMax-H3-GGUF",
+      "weightsUrl": "https://huggingface.co/unsloth/MiniMax-H3-GGUF",
+      "license": "minimax-h3-community-license-agreement",
+      "quantization": "GGUF (pruned Q2_K / Q3_K / Q4_K / Q5_0)",
+      "note": "Community GGUF (pruned Q2_K / Q3_K / Q4_K / Q5_0) derivative published by unsloth on Hugging Face with upstream base_model provenance."
+    }
+  ],
+  "architecture": {
+    "kind": "diffusion",
+    "openWeights": true,
+    "license": "minimax-h3-community-license-agreement",
+    "weightsUrl": "https://huggingface.co/unsloth/MiniMax-H3-GGUF",
+    "modelCardUrl": "https://huggingface.co/unsloth/MiniMax-H3-GGUF",
+    "parameters": {
+      "total": {
+        "raw": "20.1B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "video"
+    ]
+  },
+  "features": {
+    "open_weights": true
+  },
+  "description": {
+    "zh-CN": "MiniMax-H3-GGUF (Unsloth) 是 Unsloth 基于 MiniMax-H3 视频生成扩散基座转换发布的 GGUF 社区量化衍生权重，沿用上游 MiniMax-H3 社区许可协议分发并保持清晰社区归属。该仓库提供二比特至八比特及剪枝后轻量化 GGUF 权重文件，旨在显著降低本地扩散推理对单卡显存容量的硬性门槛，适配社区本地视频生成工作流与消费级 GPU 实验环境，较激进的低比特压缩在复杂运动纹理细节上可能带来画质折损。",
+    "en": "MiniMax-H3-GGUF (Unsloth) is a community GGUF quantized derivative published by Unsloth from MiniMax's MiniMax-H3 video diffusion base model under the MiniMax-H3 Community License Agreement. Offering pruned multi-bit GGUF checkpoints ranging from Q2_K through Q5_0 and higher-precision variants, the package shrinks VRAM requirements so enthusiasts and developers can run local text-to-video and image-to-video pipelines on consumer GPUs rather than datacenter accelerators. Maintaining explicit upstream attribution on Hugging Face, it trades a measure of fine temporal motion detail when operating at the most aggressive low-bit quantizations."
+  },
+  "docsUrl": "https://huggingface.co/unsloth/MiniMax-H3-GGUF",
+  "tags": [
+    "community-derivative",
+    "quantization",
+    "gguf",
+    "video-generation"
+  ],
+  "sources": [
+    "source:unsloth/hf-minimax-h3-gguf"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "revision": "r1",
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/family",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:c6f01e743de287d2d8f46f836f682ba6f530b87331a9969e50ff6b82cb9a8088",
+      "reviewedAt": "2026-12-30"
+    },
+    "en": {
+      "revision": "r1",
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/family",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/modalities"
+      ],
+      "factFingerprint": "sha256:c6f01e743de287d2d8f46f836f682ba6f530b87331a9969e50ff6b82cb9a8088",
+      "reviewedAt": "2026-12-30"
+    }
+  }
+}
