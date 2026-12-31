@@ -22,8 +22,8 @@
       "term": {
         "kind": "observed_snapshot",
         "observedOn": "2026-12-30",
-        "effectiveUntil": "2026-12-31",
-        "checkedAt": "2026-12-30"
+        "effectiveUntil": "2027-01-01",
+        "checkedAt": "2026-12-31"
       },
       "unit": "per_M_tokens",
       "pricingStatus": "public",
@@ -32,7 +32,7 @@
         "output": "3.75",
         "cache_read": "0.075"
       },
-      "notes": "Converted from Databricks published DBU list rates (10.714 DBU input / 53.571 DBU output / 1.071 DBU cache read per 1M tokens) at the official $0.07/DBU baseline (AWS us-east-1, Azure East US, GCP us-central1; tax-exclusive per MCSA Section 5). Official footnote (**): Published rates already reflect a 50% promotional discount valid through 2026-12-31; list pricing doubles starting 2027-01-01.",
+      "notes": "Databricks published DBU rates: 10.714 input / 53.571 output / 1.071 cache read per 1M tokens. USD charges retain the existing rounded-dollar convention at the official $0.07/DBU baseline (AWS us-east-1, Azure East US, GCP us-central1; tax-exclusive per MCSA Section 5); the displayed three-decimal DBU values are rounded and do not imply additional USD precision. Official footnote (**): These rates already include the 50% promotion through December 31, 2026, inclusive; do not discount again. Twice these rates apply from January 1, 2027 under the separate databricks-gemini-3-8-flash-2027 offer. The source gives calendar dates, not an explicit timezone.",
       "rules": {
         "priority": {
           "kind": "service_tier",
@@ -64,7 +64,23 @@
           "source": "source:databricks/proprietary-pricing",
           "note": "Official footnote (⌖): Enabling US or EU regional data residency adds a 10% (1.1x) DBU uplift across token charges."
         }
-      }
+      },
+      "combinations": [
+        {
+          "kind": "stack",
+          "order": [
+            "priority",
+            "regional_residency"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "note": "Official footnote (⌖) applies the 10% residency uplift to the applicable standard or priority DBU rates."
+        }
+      ]
     }
   }
 }

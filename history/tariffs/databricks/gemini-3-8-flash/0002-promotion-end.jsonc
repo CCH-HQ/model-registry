@@ -1,0 +1,64 @@
+{
+  "changeId": "chg-2026-12-31-tariffs-databricks-gemini-3-8-flash-0002",
+  "subject": "service:databricks/mosaic-ai/foundation-model-apis#prices/gemini-3-8-flash",
+  "subjectPath": "providers/databricks/mosaic-ai/services/foundation-model-apis/prices/gemini-3-8-flash.jsonc",
+  "revision": "2026-12-31.1",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2026-12-31T04:12:14.941Z",
+  "observedAt": "2026-12-31",
+  "actor": {
+    "id": "community:default",
+    "role": "community"
+  },
+  "reason": "Correct December 31 inclusive promotional billing using a January 1 exclusive upper bound; preserve previous history and encode actual payable rates without a second discount.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/quotes/USD/combinations",
+      "newValue": [
+        {
+          "kind": "stack",
+          "order": [
+            "priority",
+            "regional_residency"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "note": "Official footnote (⌖) applies the 10% residency uplift to the applicable standard or priority DBU rates."
+        }
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/notes",
+      "oldValue": "Converted from Databricks published DBU list rates (10.714 DBU input / 53.571 DBU output / 1.071 DBU cache read per 1M tokens) at the official $0.07/DBU baseline (AWS us-east-1, Azure East US, GCP us-central1; tax-exclusive per MCSA Section 5). Official footnote (**): Published rates already reflect a 50% promotional discount valid through 2026-12-31; list pricing doubles starting 2027-01-01.",
+      "newValue": "Databricks published DBU rates: 10.714 input / 53.571 output / 1.071 cache read per 1M tokens. USD charges retain the existing rounded-dollar convention at the official $0.07/DBU baseline (AWS us-east-1, Azure East US, GCP us-central1; tax-exclusive per MCSA Section 5); the displayed three-decimal DBU values are rounded and do not imply additional USD precision. Official footnote (**): These rates already include the 50% promotion through December 31, 2026, inclusive; do not discount again. Twice these rates apply from January 1, 2027 under the separate databricks-gemini-3-8-flash-2027 offer. The source gives calendar dates, not an explicit timezone."
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/term/checkedAt",
+      "oldValue": "2026-12-30",
+      "newValue": "2026-12-31"
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/term/effectiveUntil",
+      "oldValue": "2026-12-31",
+      "newValue": "2027-01-01"
+    }
+  ],
+  "sources": [
+    "source:databricks/proprietary-pricing",
+    "source:databricks/open-weights-pricing",
+    "source:databricks/mcsa"
+  ]
+}

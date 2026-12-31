@@ -15,7 +15,8 @@
   "term": {
     "kind": "observed_snapshot",
     "observedOn": "2026-12-30",
-    "checkedAt": "2026-12-30"
+    "effectiveUntil": "2027-01-01T00:00:00Z",
+    "checkedAt": "2026-12-31"
   },
   "unit": "per_M_tokens",
   "coverage": "complete",
@@ -25,7 +26,7 @@
       "unit": "per_M_tokens",
       "pricingStatus": "public",
       "charges": {
-        "input": "0.042"
+        "input": "0.021"
       },
       "rules": {
         "us_regional_endpoint": {
@@ -38,40 +39,9 @@
           "multiplier": "1.1",
           "source": "source:typesafe/docs-regional",
           "note": "Requests routed to the US-locked endpoint https://api.us.typesafe.ai/v1/systemone cost 1.1x the applicable model rate."
-        },
-        "intro_half_price": {
-          "kind": "promotion",
-          "name": "Jev 1.16.0 Introductory 50% Discount",
-          "effect": "multiplier",
-          "affects": [
-            "input"
-          ],
-          "multiplier": "0.5",
-          "term": {
-            "kind": "observed_snapshot",
-            "observedOn": "2026-12-30",
-            "effectiveUntil": "2026-12-31",
-            "checkedAt": "2026-12-30"
-          },
-          "source": "source:typesafe/docs-models",
-          "note": "Introductory 50% discount ($0.021/1M input tokens) active through 2026-12-31 UTC before returning to standard $0.042/1M rate."
         }
       },
-      "notes": "Verbatim TypeSafe AI System One input-only billing: $0.042 per 1M input tokens ($42 per billion tokens); output tokens are free ($0)."
+      "notes": "TypeSafe AI System One input-only billing: the actual introductory rate is $0.021 per 1M input tokens through December 31, 2026 UTC, inclusive. The 50% discount is already included; do not apply another discount. Standard $0.042 pricing starts January 1, 2027 at 00:00 UTC under the separate jev-1-16-0-2027 offer. Output tokens remain free. The US endpoint costs 1.1x the applicable rate."
     }
-  },
-  "combinations": [
-    {
-      "kind": "stack",
-      "order": [
-        "intro_half_price",
-        "us_regional_endpoint"
-      ],
-      "basis": "previous_result",
-      "charges": [
-        "input"
-      ],
-      "note": "Docs state US regional endpoint costs 1.1x the applicable model rate."
-    }
-  ]
+  }
 }

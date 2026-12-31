@@ -1,0 +1,153 @@
+{
+  "changeId": "chg-2026-12-31-tariffs-databricks-gemini-3-8-flash-2027-0001",
+  "subject": "service:databricks/mosaic-ai/foundation-model-apis#prices/gemini-3-8-flash-2027",
+  "subjectPath": "providers/databricks/mosaic-ai/services/foundation-model-apis/prices/gemini-3-8-flash-2027.jsonc",
+  "revision": "2026-12-31.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2027-01-01"
+  },
+  "recordedAt": "2026-12-31T04:12:14.941Z",
+  "observedAt": "2026-12-31",
+  "actor": {
+    "id": "community:default",
+    "role": "community"
+  },
+  "reason": "Record the published post-promotion rates in a separate non-overlapping offer from January 1, retaining the applicable regional and service-tier adjustments.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:databricks/databricks"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "databricks-gemini-3-8-flash"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-31"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "databricks-gemini-3-8-flash-2027"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:databricks/proprietary-pricing",
+          "sources": [
+            "source:databricks/proprietary-pricing",
+            "source:databricks/open-weights-pricing",
+            "source:databricks/mcsa"
+          ],
+          "term": {
+            "kind": "effective",
+            "effectiveFrom": "2027-01-01",
+            "observedOn": "2026-12-31",
+            "checkedAt": "2026-12-31"
+          },
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "1.5",
+            "output": "7.5",
+            "cache_read": "0.15"
+          },
+          "rules": {
+            "priority": {
+              "kind": "service_tier",
+              "tier": "priority",
+              "effect": "absolute_replace",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "charges": {
+                "input": "2.7",
+                "output": "13.5",
+                "cache_read": "0.27"
+              },
+              "source": "source:databricks/proprietary-pricing",
+              "note": "Priority USD charges double from 1.35 / 6.75 / 0.135 after the promotion. Twice the displayed promotional DBU values (19.286 / 96.429 / 1.929) is 38.572 / 192.858 / 3.858 DBU per 1M tokens; these are derived from the rounded table, not independently published exact rates."
+            },
+            "regional_residency": {
+              "kind": "region_adjustment",
+              "region": "regional_residency",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "multiplier": "1.1",
+              "source": "source:databricks/proprietary-pricing",
+              "note": "Official footnote (⌖): Enabling US or EU regional data residency adds a 10% (1.1x) DBU uplift across token charges."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "stack",
+              "order": [
+                "priority",
+                "regional_residency"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "input",
+                "output",
+                "cache_read"
+              ],
+              "note": "Official footnote (⌖) applies the 10% residency uplift to the applicable standard or priority DBU rates."
+            }
+          ],
+          "notes": "Official footnote (**) makes standard rates twice the displayed promotional rates starting January 1, 2027. Twice the displayed three-decimal DBU values (10.714 / 53.571 / 1.071) is 21.428 / 107.142 / 2.142 DBU per 1M input / output / cache-read tokens; these are derived from rounded source values, not separately published higher-precision rates. USD charges double the preceding offer while retaining its rounded-dollar convention at the official $0.07/DBU baseline (AWS us-east-1, Azure East US, GCP us-central1; tax-exclusive per MCSA Section 5). No further promotional multiplier applies. The source gives calendar dates, not an explicit timezone."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:databricks/databricks"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:databricks/mosaic-ai/foundation-model-apis"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:google/gemini-3.8-flash"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ],
+  "sources": [
+    "source:databricks/proprietary-pricing",
+    "source:databricks/open-weights-pricing",
+    "source:databricks/mcsa"
+  ]
+}

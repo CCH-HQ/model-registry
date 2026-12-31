@@ -1,0 +1,125 @@
+{
+  "changeId": "chg-2026-12-31-tariffs-typesafe-jev-1-16-0-2027-0001",
+  "subject": "service:typesafe/typesafe-api/api#prices/jev-1-16-0-2027",
+  "subjectPath": "providers/typesafe/typesafe-api/services/api/prices/jev-1-16-0-2027.jsonc",
+  "revision": "2026-12-31.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2027-01-01T00:00:00Z"
+  },
+  "recordedAt": "2026-12-31T04:12:14.941Z",
+  "observedAt": "2026-12-31",
+  "actor": {
+    "id": "community:default",
+    "role": "community"
+  },
+  "reason": "Record the published post-promotion rates in a separate non-overlapping offer from January 1, retaining the applicable regional and service-tier adjustments.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:typesafe/typesafe"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "jev-1.16.0",
+        "jev-preview"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2026-12-31"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "jev-1-16-0-2027"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:typesafe/docs-models",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "0.042"
+          },
+          "rules": {
+            "us_regional_endpoint": {
+              "kind": "region_adjustment",
+              "region": "us",
+              "effect": "multiplier",
+              "affects": [
+                "input"
+              ],
+              "multiplier": "1.1",
+              "source": "source:typesafe/docs-regional",
+              "note": "Requests routed to the US-locked endpoint https://api.us.typesafe.ai/v1/systemone cost 1.1x the applicable model rate."
+            }
+          },
+          "notes": "TypeSafe AI System One standard input-only rate: $0.042 per 1M input tokens from January 1, 2027 at 00:00 UTC, after the introductory promotion ends. Output tokens remain free. The US endpoint costs 1.1x the applicable rate."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:typesafe/typesafe"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:typesafe/typesafe-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:typesafe/jev-1-16-0"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "effective",
+        "effectiveFrom": "2027-01-01T00:00:00Z",
+        "observedOn": "2026-12-31",
+        "checkedAt": "2026-12-31"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ],
+  "sources": [
+    "source:typesafe/docs-models",
+    "source:typesafe/docs-regional"
+  ]
+}
