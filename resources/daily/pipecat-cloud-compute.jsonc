@@ -1,0 +1,58 @@
+{
+  "name": "Pipecat Cloud Agent Compute & Transport",
+  "owner": "org:daily/daily",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Pipecat Cloud 托管语音与视频 AI 智能体实例，提供 agent-1x、agent-2x、agent-3x 三档活跃与常驻预留分钟计费以及集成 WebRTC 语音视频传输。",
+    "en": "Pipecat Cloud managed runtime for voice and video AI agents metered per active or reserved minute across agent-1x, agent-2x, and agent-3x sizes plus integrated Daily WebRTC transport."
+  },
+  "meter": "per_minute",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:daily/pipecat-pricing",
+      "charges": {
+        "agent_1x_active": {
+          "price": "0.01",
+          "unit": "per_minute"
+        },
+        "agent_1x_reserved": {
+          "price": "0.0005",
+          "unit": "per_minute"
+        },
+        "agent_2x_active": {
+          "price": "0.02",
+          "unit": "per_minute"
+        },
+        "agent_2x_reserved": {
+          "price": "0.0010",
+          "unit": "per_minute"
+        },
+        "agent_3x_active": {
+          "price": "0.03",
+          "unit": "per_minute"
+        },
+        "agent_3x_reserved": {
+          "price": "0.0015",
+          "unit": "per_minute"
+        },
+        "webrtc_voice_transport": {
+          "price": "0.001",
+          "unit": "per_minute"
+        },
+        "webrtc_voice_video_transport": {
+          "price": "0.004",
+          "unit": "per_minute"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:daily/pipecat-pricing"
+  ],
+  "applicableServices": [
+    "service:daily/daily-cloud/api"
+  ],
+  "notes": "agent-1x (0.5 vCPU/1 GB), agent-2x (1 vCPU/2 GB), agent-3x (1.5 vCPU/3 GB). Daily WebRTC Voice transport ($0.001/min) is free for 1:1 voice sessions on Pipecat Cloud; Voice+Video transport ($0.004/min) is free for agent-2x/3x sessions."
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Confident AI Observability Data & Evaluations Overage",
+  "owner": "org:confident-ai/confident-ai",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Confident AI 生产级链路追踪与评测超额计量资源，数据写入按 GB 计费并可按月扩展留存时长，线上与自动化评测按千次结算。",
+    "en": "Confident AI usage overages beyond plan inclusions, metering trace/span observability data per GB (1-month baseline plus per-extra-month retention) and evaluations per 1,000 runs."
+  },
+  "meter": "per_gb",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:confident-ai/pricing",
+      "charges": {
+        "observability_data_1mo_retention": {
+          "price": "1.00",
+          "unit": "per_gb"
+        },
+        "observability_extra_retention_month": {
+          "price": "0.10",
+          "unit": "per_gb_month"
+        },
+        "evaluations_overage_1k": {
+          "price": "1.00",
+          "unit": "per_1000_requests"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:confident-ai/pricing"
+  ],
+  "applicableServices": [
+    "service:confident-ai/confident-cloud/api"
+  ],
+  "notes": "Each GB is charged $1.00 for 1 month retention + $0.10/GB per extra month (~100K traces = 1 GB; 2-month default retention = $1.10/GB). Evaluations past plan allowance: $1.00 per 1,000 (runs on your own model keys are free)."
+}

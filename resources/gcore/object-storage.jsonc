@@ -1,0 +1,50 @@
+{
+  "name": "Gcore S3 Object Storage",
+  "owner": "org:gcore/gcore",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Gcore S3 兼容对象存储（Standard、Fast 与 SFTP），以欧元按月计费存储容量、外网流出流量及百万次 API 请求，内置月度免费存储与流量额度。",
+    "en": "Gcore S3-compatible object storage (Standard, Fast, and SFTP tiers) billed monthly in EUR for storage capacity, external egress traffic, and million-request batches with a monthly free allowance."
+  },
+  "meter": "per_gb_month",
+  "quotes": {
+    "EUR": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:gcore/pricing",
+      "charges": {
+        "s3_standard_storage_gib_month": {
+          "price": "0.014",
+          "unit": "per_gb_month"
+        },
+        "s3_fast_storage_gib_month": {
+          "price": "0.06364",
+          "unit": "per_gb_month"
+        },
+        "s3_standard_egress_gb": {
+          "price": "0.009",
+          "unit": "per_gb"
+        },
+        "s3_fast_egress_gb": {
+          "price": "0.0013",
+          "unit": "per_gb"
+        },
+        "s3_standard_1m_requests": {
+          "price": "1.75",
+          "unit": "per_1000000_requests"
+        },
+        "s3_fast_1m_requests": {
+          "price": "3",
+          "unit": "per_1000000_requests"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:gcore/pricing"
+  ],
+  "applicableServices": [
+    "service:gcore/gcore-cloud/api"
+  ],
+  "notes": "Prices in EUR excluding VAT. Standard & SFTP include 10 GiB storage, 10 GB egress, and 1M requests free per month; internal traffic is free."
+}

@@ -1,0 +1,34 @@
+{
+  "name": "SaladCloud Container CPU Compute",
+  "owner": "org:salad/salad",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Salad Container Engine 纯 CPU 容器组，按 vCPU 核心小时与内存 GB 小时线性计费，支持通用型、计算优化型与内存优化型配比。",
+    "en": "Salad Container Engine CPU-only container groups metered linearly per vCPU-hour and GB-RAM-hour across general-purpose, CPU-optimized, and memory-optimized ratios."
+  },
+  "meter": "per_hour",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:salad/pricing",
+      "charges": {
+        "vcpu_hour": {
+          "price": "0.005",
+          "unit": "per_hour"
+        },
+        "ram_gb_hour": {
+          "price": "0.001",
+          "unit": "per_hour"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:salad/pricing"
+  ],
+  "applicableServices": [
+    "service:salad/saladcloud/api"
+  ],
+  "notes": "Billed at $0.005/vCPU-hour + $0.001/GB-RAM-hour. Examples: 1 vCPU/1 GB $0.006/hr, 4 vCPU/8 GB $0.028/hr, 16 vCPU/16 GB $0.096/hr."
+}

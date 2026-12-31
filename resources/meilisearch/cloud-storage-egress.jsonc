@@ -1,0 +1,34 @@
+{
+  "name": "Meilisearch Cloud Disk Storage & Outbound Bandwidth",
+  "owner": "org:meilisearch/meilisearch",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Meilisearch Cloud 索引磁盘空间与公网流出流量计量项，磁盘按 GiB 按月计费（含最小计费容量），流出流量按实际使用 GB 计费。",
+    "en": "Meilisearch Cloud index disk storage billed per GiB-month (32 GiB minimum) and outbound network bandwidth billed per GB transferred."
+  },
+  "meter": "per_gb_month",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:meilisearch/pricing",
+      "charges": {
+        "disk_gib_month": {
+          "price": "0.165",
+          "unit": "per_gb_month"
+        },
+        "outbound_bandwidth_gb": {
+          "price": "0.15",
+          "unit": "per_gb"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:meilisearch/pricing"
+  ],
+  "applicableServices": [
+    "service:meilisearch/meilisearch-cloud/api"
+  ],
+  "notes": "32 GiB minimum billed disk ($5.28/mo on baseline). Faster disk tiers available as add-on from $52/month."
+}

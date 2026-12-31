@@ -1,0 +1,42 @@
+{
+  "name": "Inngest Serverless Sandbox Compute",
+  "owner": "org:inngest/inngest",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Inngest 按秒计费的无服务器沙箱与工作流算力，支持 1 至 16 vCPU 与 1 至 128 GB 内存自由组合，按单核与单 GB 内存秒级计量。",
+    "en": "Inngest per-second serverless sandbox and agent compute supporting 1 to 16 vCPUs paired with 1 to 128 GB RAM, metered per vCPU-second and GB-RAM-second."
+  },
+  "meter": "per_second",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:inngest/pricing",
+      "charges": {
+        "vcpu_second": {
+          "price": "0.000011",
+          "unit": "per_second"
+        },
+        "memory_gb_second": {
+          "price": "0.000003",
+          "unit": "per_second"
+        },
+        "vcpu_hour_ref": {
+          "price": "0.0396",
+          "unit": "per_hour"
+        },
+        "memory_gb_hour_ref": {
+          "price": "0.0108",
+          "unit": "per_hour"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:inngest/pricing"
+  ],
+  "applicableServices": [
+    "service:inngest/inngest-cloud/api"
+  ],
+  "notes": "Billed per second. Reference hourly machine sizes: 1 vCPU/1 GB $0.0504/hr, 2 vCPU/4 GB $0.1224/hr, 4 vCPU/8 GB $0.2448/hr, 8 vCPU/16 GB $0.4896/hr, 16 vCPU/128 GB $2.0160/hr."
+}

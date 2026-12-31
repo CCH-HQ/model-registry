@@ -1,0 +1,38 @@
+{
+  "name": "Orq.ai Observability Spans, Data Processing & Agent Runs",
+  "owner": "org:orq-ai/orq-ai",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Orq.ai 网关可观测、提示词数据摄取与托管智能体运行时按量计量项，以欧元结算超额 Span、处理数据 GB 与智能体工具调用运行次数。",
+    "en": "Orq.ai EUR pay-as-you-go meters beyond free monthly allowances for observability spans, processed input/output data GB, and managed agent runtime executions with tools."
+  },
+  "meter": "per_request",
+  "quotes": {
+    "EUR": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:orq-ai/pricing",
+      "charges": {
+        "spans_per_100k": {
+          "price": "7.00",
+          "unit": "per_100000_requests"
+        },
+        "processed_data_per_gb": {
+          "price": "3.00",
+          "unit": "per_gb"
+        },
+        "managed_agent_run": {
+          "price": "0.01",
+          "unit": "per_request"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:orq-ai/pricing"
+  ],
+  "applicableServices": [
+    "service:orq-ai/orq-cloud/api"
+  ],
+  "notes": "Pay-as-you-go free monthly allowances: 100K spans (then EUR 7/100K), 5 GB processed data (then EUR 3/GB), 500 managed agent runs (then EUR 0.01/run with tools). BYOK is unlimited; Orq-managed model credits carry a 4.5% platform fee."
+}

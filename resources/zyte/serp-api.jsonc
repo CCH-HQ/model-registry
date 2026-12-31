@@ -1,0 +1,42 @@
+{
+  "name": "Zyte Search SERP API",
+  "owner": "org:zyte/zyte",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Zyte 搜索引擎结果页结构化抓取 API，区分首页与第 2 至 10 页按千次请求计费，并随月度消费承诺档位享受阶梯折扣。",
+    "en": "Zyte Search SERP API returning structured search engine results per 1,000 requests with separate pricing for first pages and pages 2 through 10 across PAYG and monthly commitment tiers."
+  },
+  "meter": "per_1000_requests",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:zyte/pricing",
+      "charges": {
+        "payg_first_page": {
+          "price": "0.85",
+          "unit": "per_1000_requests"
+        },
+        "payg_pages_2_to_10": {
+          "price": "0.61",
+          "unit": "per_1000_requests"
+        },
+        "commit_500_first_page": {
+          "price": "0.40",
+          "unit": "per_1000_requests"
+        },
+        "commit_500_pages_2_to_10": {
+          "price": "0.29",
+          "unit": "per_1000_requests"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:zyte/pricing"
+  ],
+  "applicableServices": [
+    "service:zyte/zyte-api/api"
+  ],
+  "notes": "Commitment tiers: $100/mo ($0.63/$0.45), $200/mo ($0.51/$0.36), $350/mo ($0.43/$0.31), $500/mo ($0.40/$0.29) per 1,000 pages."
+}

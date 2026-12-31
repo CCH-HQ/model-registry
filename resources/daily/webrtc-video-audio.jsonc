@@ -1,0 +1,50 @@
+{
+  "name": "Daily WebRTC Video SDK, Recording & Streaming",
+  "owner": "org:daily/daily",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Daily WebRTC 音视频房间、云端录制与 RTMP/HLS 直播转码服务，按参会者分钟数与录制编码分钟数计费，支持纯音频自动降档计费。",
+    "en": "Daily WebRTC real-time video/audio rooms, cloud recording, and RTMP/HLS live streaming metered per participant-minute and recorded or encoded minute with automatic audio-only rate downgrading."
+  },
+  "meter": "per_minute",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:daily/webrtc-pricing",
+      "charges": {
+        "video_participant_minute": {
+          "price": "0.004",
+          "unit": "per_minute"
+        },
+        "audio_only_participant_minute": {
+          "price": "0.00099",
+          "unit": "per_minute"
+        },
+        "cloud_video_recording": {
+          "price": "0.01349",
+          "unit": "per_minute"
+        },
+        "audio_only_recording": {
+          "price": "0.005",
+          "unit": "per_minute"
+        },
+        "rtmp_live_streaming": {
+          "price": "0.015",
+          "unit": "per_minute"
+        },
+        "hls_live_streaming": {
+          "price": "0.03",
+          "unit": "per_minute"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:daily/webrtc-pricing"
+  ],
+  "applicableServices": [
+    "service:daily/daily-cloud/api"
+  ],
+  "notes": "Starts with 10,000 free participant-minutes/month. Additional cloud recording storage rate: $0.003/min. SIP dial-in/dial-out $0.003-$0.02/min; PSTN $0.018-$0.03/min."
+}

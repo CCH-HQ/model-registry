@@ -1,0 +1,34 @@
+{
+  "name": "Temporal Cloud Active & Retained Storage",
+  "owner": "org:temporal/temporal",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Temporal Cloud 运行中工作流的活跃状态存储与已关闭工作流的历史留存存储，分别按 GB-小时计费。",
+    "en": "Temporal Cloud storage for open running workflows (Active Storage) and closed workflow event histories (Retained Storage), metered per GB-hour."
+  },
+  "meter": "per_gb_hour",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:temporal/pricing-md",
+      "charges": {
+        "active_storage": {
+          "price": "0.042",
+          "unit": "per_gb_hour"
+        },
+        "retained_storage": {
+          "price": "0.00105",
+          "unit": "per_gb_hour"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:temporal/pricing-md"
+  ],
+  "applicableServices": [
+    "service:temporal/temporal-cloud/api"
+  ],
+  "notes": "Business plan ($500/mo min) includes 2.5 GB Active Storage (1,860 GBh) and 100 GB Retained Storage (74,400 GBh); Enterprise includes 10 GB Active and 400 GB Retained."
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Trigger.dev Managed Worker Compute",
+  "owner": "org:trigger-dev/trigger-dev",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Trigger.dev 托管任务执行节点算力，涵盖 Micro 至 Large 2x 七档 CPU/内存规格，仅在代码活跃执行期间按秒计费，另加每次任务运行触发费用。",
+    "en": "Trigger.dev managed worker compute across seven machine profiles (Micro 0.25 vCPU/0.25 GB through Large 2x 8 vCPU/16 GB) billed per executing second plus a per-run invocation fee."
+  },
+  "meter": "per_second",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:trigger-dev/pricing",
+      "charges": {
+        "micro_0_25vcpu_0_25gb": {
+          "price": "0.0000169",
+          "unit": "per_second"
+        },
+        "small_1x_0_5vcpu_0_5gb": {
+          "price": "0.0000338",
+          "unit": "per_second"
+        },
+        "small_2x_1vcpu_1gb": {
+          "price": "0.0000675",
+          "unit": "per_second"
+        },
+        "medium_1x_1vcpu_2gb": {
+          "price": "0.0000850",
+          "unit": "per_second"
+        },
+        "medium_2x_2vcpu_4gb": {
+          "price": "0.0001700",
+          "unit": "per_second"
+        },
+        "large_1x_4vcpu_8gb": {
+          "price": "0.0003400",
+          "unit": "per_second"
+        },
+        "large_2x_8vcpu_16gb": {
+          "price": "0.0006800",
+          "unit": "per_second"
+        },
+        "per_run_invocation": {
+          "price": "0.000025",
+          "unit": "per_request"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:trigger-dev/pricing"
+  ],
+  "applicableServices": [
+    "service:trigger-dev/trigger-cloud/api"
+  ],
+  "notes": "You are only charged while tasks are actively executing (waiting/sleeping tasks do not consume compute or concurrency). Invocation fee: $0.000025 per run."
+}

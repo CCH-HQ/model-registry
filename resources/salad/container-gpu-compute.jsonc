@@ -1,0 +1,70 @@
+{
+  "name": "SaladCloud Container GPU Compute",
+  "owner": "org:salad/salad",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Salad Container Engine 分布式 GPU 容器实例，按运行秒数计费且随卡附带 vCPU 与内存，提供 High、Medium、Low、Lowest 四档抢占优先级。",
+    "en": "Salad Container Engine distributed GPU instances billed per running second with bundled vCPU and RAM across four preemption priority tiers (High, Medium, Low, Lowest)."
+  },
+  "meter": "per_hour",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:salad/pricing",
+      "charges": {
+        "rtx_5090_32g_high": {
+          "price": "0.600",
+          "unit": "per_hour"
+        },
+        "rtx_5090_32g_lowest": {
+          "price": "0.250",
+          "unit": "per_hour"
+        },
+        "rtx_4090_24g_high": {
+          "price": "0.440",
+          "unit": "per_hour"
+        },
+        "rtx_4090_24g_lowest": {
+          "price": "0.160",
+          "unit": "per_hour"
+        },
+        "rtx_5080_16g_high": {
+          "price": "0.320",
+          "unit": "per_hour"
+        },
+        "rtx_5080_16g_lowest": {
+          "price": "0.150",
+          "unit": "per_hour"
+        },
+        "rtx_4080_16g_high": {
+          "price": "0.270",
+          "unit": "per_hour"
+        },
+        "rtx_5070_ti_16g_high": {
+          "price": "0.270",
+          "unit": "per_hour"
+        },
+        "rtx_3090_24g_high": {
+          "price": "0.200",
+          "unit": "per_hour"
+        },
+        "rtx_4070_12g_high": {
+          "price": "0.165",
+          "unit": "per_hour"
+        },
+        "rtx_5060_8g_high": {
+          "price": "0.115",
+          "unit": "per_hour"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:salad/pricing"
+  ],
+  "applicableServices": [
+    "service:salad/saladcloud/api"
+  ],
+  "notes": "Per GPU-hour billed per second in running state (allocation/download/cold start free). Full table covers 17 GPU classes across High/Medium/Low/Lowest priorities (RTX 5090 $0.600/$0.483/$0.367/$0.250; RTX 4090 $0.440/$0.347/$0.253/$0.160; RTX 5080 $0.320/$0.263/$0.207/$0.150; RTX 4080 $0.270/$0.217/$0.163/$0.110; RTX 5070 Ti $0.270/$0.213/$0.157/$0.100; RTX 3090 $0.200/$0.163/$0.127/$0.090; RTX 5060 $0.115/$0.098/$0.082/$0.065; portal classes from $0.015/hr)."
+}

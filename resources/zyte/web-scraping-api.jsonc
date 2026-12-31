@@ -1,0 +1,46 @@
+{
+  "name": "Zyte API Web Scraping & Browser Rendering",
+  "owner": "org:zyte/zyte",
+  "category": "search_grounding",
+  "description": {
+    "zh-CN": "Zyte API 按量与月度承诺档位网页提取服务，涵盖 HTTP 正文抓取、完整浏览器渲染以及 15 秒浏览器交互动作请求，按千次成功响应起价计费。",
+    "en": "Zyte API pay-as-you-go web extraction metered per 1,000 successful responses across HTTP response body, browser-rendered HTML, and 15-second scripted browser-action REST requests."
+  },
+  "meter": "per_1000_requests",
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "source": "source:zyte/pricing",
+      "charges": {
+        "payg_http_body_from": {
+          "price": "0.13",
+          "unit": "per_1000_requests"
+        },
+        "payg_browser_rendered_from": {
+          "price": "1.01",
+          "unit": "per_1000_requests"
+        },
+        "payg_rest_browser_actions_15s_from": {
+          "price": "2.21",
+          "unit": "per_1000_requests"
+        },
+        "commit_500_http_body_from": {
+          "price": "0.06",
+          "unit": "per_1000_requests"
+        },
+        "commit_500_cdp_session_15s_from": {
+          "price": "0.48",
+          "unit": "per_1000_requests"
+        }
+      }
+    }
+  },
+  "sources": [
+    "source:zyte/pricing"
+  ],
+  "applicableServices": [
+    "service:zyte/zyte-api/api"
+  ],
+  "notes": "Rates vary by target site complexity tier (T1-T5): PAYG HTTP $0.13-$1.27/1K, Browser rendered $1.01-$16.08/1K, REST w/ 15s actions $2.21-$17.28/1K. Monthly commitment tiers ($100/$200/$350/$500/mo) unlock lower rates and CDP API ($0.75/1K at $100/mo down to $0.48/1K at $500/mo). Includes $5 free credit."
+}
