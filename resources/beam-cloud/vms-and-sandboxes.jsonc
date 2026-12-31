@@ -1,0 +1,58 @@
+{
+  "name": "Beam Cloud VMs, Sandboxes & BYOC Compute",
+  "owner": "org:beam-cloud/beam-cloud",
+  "category": "container_runtime",
+  "description": {
+    "zh-CN": "Beam Cloud Spot、Shared 与 Performance 三个档位的微虚拟机/代码沙箱 CPU 与内存小时费率，以及 BYOC 托管管理费率。",
+    "en": "Beam Cloud VM, sandbox, and CPU function hourly vCPU and GiB RAM rates across Spot, Shared, and Performance tiers, plus Bring Your Own Cloud (BYOC) flat management fees."
+  },
+  "meter": "per_hour",
+  "applicableServices": [
+    "service:beam-cloud/beam-cloud/api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "charges": {
+        "spot_vcpu": {
+          "price": "0.0063",
+          "unit": "per_hour"
+        },
+        "spot_ram_gib": {
+          "price": "0.00135",
+          "unit": "per_hour"
+        },
+        "shared_vcpu": {
+          "price": "0.011",
+          "unit": "per_hour"
+        },
+        "shared_ram_gib": {
+          "price": "0.0055",
+          "unit": "per_hour"
+        },
+        "performance_vcpu": {
+          "price": "0.05",
+          "unit": "per_hour"
+        },
+        "performance_ram_gib": {
+          "price": "0.01",
+          "unit": "per_hour"
+        },
+        "byoc_vcpu_mgmt": {
+          "price": "0.019",
+          "unit": "per_hour"
+        },
+        "byoc_ram_gb_mgmt": {
+          "price": "0.009",
+          "unit": "per_hour"
+        }
+      },
+      "source": "source:beam-cloud/pricing",
+      "notes": "US and EU hosted, SOC 2 Type II; no egress/bandwidth charges on any plan."
+    }
+  },
+  "sources": [
+    "source:beam-cloud/pricing"
+  ]
+}

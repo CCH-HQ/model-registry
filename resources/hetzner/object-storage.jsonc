@@ -1,0 +1,34 @@
+{
+  "name": "Hetzner S3-Compatible Object Storage Overages",
+  "owner": "org:hetzner/hetzner",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Hetzner S3 兼容对象存储超出包含额度后的按 TB-小时存储与按 TB 出口流量原生欧元费率（不含增值税）。",
+    "en": "Hetzner S3-compatible Object Storage overage rates beyond included monthly quotas for TB-hour storage and TB egress traffic in native EUR excluding VAT."
+  },
+  "meter": "per_1_tb_hour",
+  "applicableServices": [
+    "service:hetzner/hetzner-cloud/api"
+  ],
+  "quotes": {
+    "EUR": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "charges": {
+        "storage_overage_tb_hour": {
+          "price": "0.0087",
+          "unit": "per_1_tb_hour"
+        },
+        "egress_overage_tb": {
+          "price": "1.0000",
+          "unit": "per_1_tb"
+        }
+      },
+      "source": "source:hetzner/object-storage",
+      "notes": "Native EUR prices excluding VAT; minimum billable object size is 64 KB and storage/traffic are billed to 4 decimal places."
+    }
+  },
+  "sources": [
+    "source:hetzner/object-storage"
+  ]
+}

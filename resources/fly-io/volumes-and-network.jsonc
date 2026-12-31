@@ -1,0 +1,51 @@
+{
+  "name": "Fly Volumes, Additional RAM & Networking",
+  "owner": "org:fly-io/fly-io",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Fly.io 附加内存、已停止微虚拟机根文件系统、NVMe 持久化卷、卷快照与专用/静态出口 IP 计费资源。",
+    "en": "Fly.io metered resources for additional Machine RAM, stopped rootfs storage, NVMe volumes, volume snapshots, and dedicated or static egress IP addresses."
+  },
+  "meter": "per_gb_month",
+  "applicableServices": [
+    "service:fly-io/fly-cloud/api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "charges": {
+        "additional_ram_gb_month": {
+          "price": "6.00",
+          "unit": "per_gb_month"
+        },
+        "stopped_machine_rootfs_gb_month": {
+          "price": "0.15",
+          "unit": "per_gb_month"
+        },
+        "volume_provisioned_gb_month": {
+          "price": "0.15",
+          "unit": "per_gb_month"
+        },
+        "volume_snapshot_gb_month": {
+          "price": "0.08",
+          "unit": "per_gb_month"
+        },
+        "dedicated_ipv4_month": {
+          "price": "2",
+          "unit": "per_month"
+        },
+        "static_egress_ip_hour": {
+          "price": "0.005",
+          "unit": "per_hour"
+        }
+      },
+      "source": "source:fly-io/docs-pricing",
+      "notes": "First 10 GB of volume snapshots included free monthly; shared IPv4 and IPv6 addresses are free."
+    }
+  },
+  "sources": [
+    "source:fly-io/docs-pricing",
+    "source:fly-io/pricing"
+  ]
+}

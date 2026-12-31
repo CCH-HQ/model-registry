@@ -1,0 +1,58 @@
+{
+  "name": "Neon Lakebase Postgres Compute, Storage & Transfer",
+  "owner": "org:neon/neon",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Neon Launch 与 Scale 档位下的 Lakebase Postgres 计算单元小时（CU-hr）、分支小时、存储、历史恢复窗口、快照与流量按量费率。",
+    "en": "Neon Lakebase Postgres usage-based compute unit-hours (CU-hr), extra branch-hours, database storage, restore history, snapshots, and egress/private transfer rates across Launch and Scale."
+  },
+  "meter": "per_hour",
+  "applicableServices": [
+    "service:neon/neon-cloud/api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "charges": {
+        "launch_compute_cu_hour": {
+          "price": "0.106",
+          "unit": "per_hour"
+        },
+        "scale_compute_cu_hour": {
+          "price": "0.222",
+          "unit": "per_hour"
+        },
+        "scale_branch_hour": {
+          "price": "0.002",
+          "unit": "per_hour"
+        },
+        "storage_gb_month": {
+          "price": "0.35",
+          "unit": "per_gb_month"
+        },
+        "history_gb_month": {
+          "price": "0.20",
+          "unit": "per_gb_month"
+        },
+        "snapshot_gb_month": {
+          "price": "0.09",
+          "unit": "per_gb_month"
+        },
+        "egress_overage_gb": {
+          "price": "0.09",
+          "unit": "per_gb"
+        },
+        "private_network_transfer_gb": {
+          "price": "0.01",
+          "unit": "per_gb"
+        }
+      },
+      "source": "source:neon/pricing",
+      "notes": "Free tier includes 100 CU-hrs/mo, 1 GB storage, and 5 GB egress per project (up to 100 projects). Launch and Scale include 500 GB egress per project."
+    }
+  },
+  "sources": [
+    "source:neon/pricing"
+  ]
+}

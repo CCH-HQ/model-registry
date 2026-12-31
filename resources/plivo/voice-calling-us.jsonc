@@ -1,0 +1,54 @@
+{
+  "name": "Plivo US Voice Calls & Phone Number Rental",
+  "owner": "org:plivo/plivo",
+  "category": "media_pipeline",
+  "description": {
+    "zh-CN": "Plivo 美国地区本地与免费电话呼出/呼入、浏览器 SDK 与 SIP 通话按分钟费率及本地/免费号码月租费。",
+    "en": "Plivo United States pay-as-you-go local and toll-free outbound/inbound calling, Browser SDK and SIP calling per-minute rates, and monthly local/toll-free phone number rentals."
+  },
+  "meter": "per_minute",
+  "applicableServices": [
+    "service:plivo/plivo-voice/api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "charges": {
+        "local_outbound": {
+          "price": "0.0115",
+          "unit": "per_minute"
+        },
+        "local_inbound": {
+          "price": "0.0055",
+          "unit": "per_minute"
+        },
+        "toll_free_outbound": {
+          "price": "0.0060",
+          "unit": "per_minute"
+        },
+        "toll_free_inbound": {
+          "price": "0.0180",
+          "unit": "per_minute"
+        },
+        "browser_sdk_and_sip": {
+          "price": "0.0033",
+          "unit": "per_minute"
+        },
+        "local_number_rental": {
+          "price": "0.50",
+          "unit": "per_month"
+        },
+        "toll_free_number_rental": {
+          "price": "1.00",
+          "unit": "per_month"
+        }
+      },
+      "source": "source:plivo/voice-pricing",
+      "notes": "Audio streaming and noise cancellation included on calls; US Hawaii outbound $0.0125/min, US Alaska outbound $0.0850/min."
+    }
+  },
+  "sources": [
+    "source:plivo/voice-pricing"
+  ]
+}

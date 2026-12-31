@@ -1,0 +1,74 @@
+{
+  "name": "Turso Storage, Syncs & Row Operations Overages",
+  "owner": "org:turso/turso",
+  "category": "storage_cache",
+  "description": {
+    "zh-CN": "Turso 付费套餐超出内置配额后的存储容量、嵌入式同步流量、行读取与行写入阶梯按量费率。",
+    "en": "Turso tiered overage usage rates beyond plan allowances for database storage, embedded replica syncs, billion rows read, and million rows written across Developer, Scaler, and Scaler Pro."
+  },
+  "meter": "per_gb_month",
+  "applicableServices": [
+    "service:turso/turso-cloud/api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "charges": {
+        "storage_developer_gb": {
+          "price": "0.75",
+          "unit": "per_gb_month"
+        },
+        "storage_scaler_gb": {
+          "price": "0.50",
+          "unit": "per_gb_month"
+        },
+        "storage_pro_gb": {
+          "price": "0.45",
+          "unit": "per_gb_month"
+        },
+        "syncs_developer_gb": {
+          "price": "0.35",
+          "unit": "per_gb"
+        },
+        "syncs_scaler_gb": {
+          "price": "0.25",
+          "unit": "per_gb"
+        },
+        "syncs_pro_gb": {
+          "price": "0.15",
+          "unit": "per_gb"
+        },
+        "rows_written_developer_1m": {
+          "price": "1",
+          "unit": "per_1000000_requests"
+        },
+        "rows_written_scaler_1m": {
+          "price": "0.80",
+          "unit": "per_1000000_requests"
+        },
+        "rows_written_pro_1m": {
+          "price": "0.75",
+          "unit": "per_1000000_requests"
+        },
+        "rows_read_developer_1b": {
+          "price": "1",
+          "unit": "per_1000000000_requests"
+        },
+        "rows_read_scaler_1b": {
+          "price": "0.80",
+          "unit": "per_1000000000_requests"
+        },
+        "rows_read_pro_1b": {
+          "price": "0.75",
+          "unit": "per_1000000000_requests"
+        }
+      },
+      "source": "source:turso/pricing",
+      "notes": "Overage rates apply beyond each plan's included storage (9/24/50 GB), syncs (10/24/100 GB), rows read (2.5B/100B/250B), and rows written (25M/100M/250M)."
+    }
+  },
+  "sources": [
+    "source:turso/pricing"
+  ]
+}

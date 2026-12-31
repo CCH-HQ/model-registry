@@ -1,0 +1,38 @@
+{
+  "name": "Browser Use Hosted Web Agents Metering",
+  "owner": "org:browser-use/browser-use",
+  "category": "builtin_tool",
+  "description": {
+    "zh-CN": "Browser Use 托管网页智能体在 BU Fast 与 BU Ultrafast 引擎下的按任务与按 Token 参考费率。",
+    "en": "Browser Use hosted web agent execution rates covering BU Ultrafast median task pricing and BU Fast input/output token billing."
+  },
+  "meter": "per_request",
+  "applicableServices": [
+    "service:browser-use/browser-use-cloud/api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "charges": {
+        "median_task_bu_ultrafast": {
+          "price": "0.006",
+          "unit": "per_request"
+        },
+        "bu_fast_input_1m_tokens": {
+          "price": "0.12",
+          "unit": "per_M_tokens"
+        },
+        "bu_fast_output_1m_tokens": {
+          "price": "0.60",
+          "unit": "per_M_tokens"
+        }
+      },
+      "source": "source:browser-use/pricing",
+      "notes": "Web agent executions also consume cloud browser runtime ($0.06/hr) and traffic ($5/GB home-IP or $0.20/GB proxy-off) at the same infrastructure rates."
+    }
+  },
+  "sources": [
+    "source:browser-use/pricing"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Beam Cloud Serverless GPUs & Paired Host Resources",
+  "owner": "org:beam-cloud/beam-cloud",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Beam Cloud 按毫秒计费的无服务器 NVIDIA GPU（RTX 4090、H100、H200、B200、B300）及随 GPU 分配的宿主 CPU 与内存小时费率。",
+    "en": "Beam Cloud millisecond-billed serverless GPU hourly rates (RTX 4090, H100, H200, B200, B300) and paired host vCPU and GiB RAM rates."
+  },
+  "meter": "per_hour",
+  "applicableServices": [
+    "service:beam-cloud/beam-cloud/api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "charges": {
+        "rtx_4090_24gb": {
+          "price": "0.69",
+          "unit": "per_hour"
+        },
+        "h100_80gb": {
+          "price": "3.4992",
+          "unit": "per_hour"
+        },
+        "h200_141gb": {
+          "price": "3.99",
+          "unit": "per_hour"
+        },
+        "b200_180gb": {
+          "price": "5.71",
+          "unit": "per_hour"
+        },
+        "b300_288gb": {
+          "price": "8.75",
+          "unit": "per_hour"
+        },
+        "gpu_paired_vcpu": {
+          "price": "0.18972",
+          "unit": "per_hour"
+        },
+        "gpu_paired_ram_gib": {
+          "price": "0.0198",
+          "unit": "per_hour"
+        }
+      },
+      "source": "source:beam-cloud/pricing",
+      "notes": "Billed by the millisecond while code executes; no egress or bandwidth fees; whole dedicated GPU machines also available."
+    }
+  },
+  "sources": [
+    "source:beam-cloud/pricing"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "Neon Object Storage & Serverless Functions",
+  "owner": "org:neon/neon",
+  "category": "deployment_compute",
+  "description": {
+    "zh-CN": "Neon 集成的对象存储容量与无服务器函数活跃/等待容量小时及每百万次调用计费资源。",
+    "en": "Neon integrated Object Storage capacity and Serverless Functions active/waiting capacity-hour and per-million-invocation metered rates."
+  },
+  "meter": "per_hour",
+  "applicableServices": [
+    "service:neon/neon-cloud/api"
+  ],
+  "quotes": {
+    "USD": {
+      "pricingStatus": "public",
+      "coverage": "complete",
+      "charges": {
+        "object_storage_gb_month": {
+          "price": "0.023",
+          "unit": "per_gb_month"
+        },
+        "launch_active_capacity_hour": {
+          "price": "0.10",
+          "unit": "per_hour"
+        },
+        "launch_waiting_capacity_hour": {
+          "price": "0.025",
+          "unit": "per_hour"
+        },
+        "scale_active_capacity_hour": {
+          "price": "0.12",
+          "unit": "per_hour"
+        },
+        "scale_waiting_capacity_hour": {
+          "price": "0.03",
+          "unit": "per_hour"
+        },
+        "functions_1m_invocations": {
+          "price": "0.60",
+          "unit": "per_1000000_requests"
+        }
+      },
+      "source": "source:neon/pricing",
+      "notes": "Updated December 23, 2026 on neon.com/pricing; Free plan includes 5 GB of Object Storage."
+    }
+  },
+  "sources": [
+    "source:neon/pricing"
+  ]
+}
