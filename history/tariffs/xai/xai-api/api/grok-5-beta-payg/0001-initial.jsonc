@@ -1,0 +1,203 @@
+{
+  "changeId": "service-xai-xai-api-api-prices-grok-5-beta-payg-0001",
+  "subject": "service:xai/xai-api/api#prices/grok-5-beta-payg",
+  "subjectPath": "providers/xai/xai-api/services/api/prices/grok-5-beta-payg.jsonc",
+  "revision": "2027-01-01",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01"
+  },
+  "recordedAt": "2027-01-01T09:20:00Z",
+  "observedAt": "2027-01-01",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified USD tariff record for Grok 5 Beta including 256k long-context band and 50% beta promotional discount (CCH-HQ/model-registry#2).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:xai/xai"
+    },
+    {
+      "op": "add",
+      "path": "/callIds",
+      "newValue": [
+        "grok-5-beta"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/coverage",
+      "newValue": "complete"
+    },
+    {
+      "op": "add",
+      "path": "/observedOn",
+      "newValue": "2027-01-01"
+    },
+    {
+      "op": "add",
+      "path": "/offer",
+      "newValue": "grok-5-beta-payg"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/quotes",
+      "newValue": {
+        "USD": {
+          "source": "source:xai/docs-pricing",
+          "sources": [
+            "source:xai/docs-pricing",
+            "source:xai/docs-grok-5-beta",
+            "source:xai/docs-models-grok-5-beta",
+            "source:xai/news-grok-5"
+          ],
+          "coverage": "complete",
+          "unit": "per_M_tokens",
+          "pricingStatus": "public",
+          "charges": {
+            "input": "2",
+            "cache_read": "0.2",
+            "output": "6"
+          },
+          "rules": {
+            "long_context": {
+              "kind": "volume",
+              "mode": "whole_request",
+              "basis": "input_tokens",
+              "includesCacheRead": true,
+              "period": "per_request",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "bands": {
+                "standard": {
+                  "gte": 0,
+                  "lt": 256000,
+                  "charges": {
+                    "input": "2",
+                    "cache_read": "0.2",
+                    "output": "6"
+                  },
+                  "note": "List rates for requests with fewer than 256,000 total prompt tokens ($1.00/$0.10/$3.00 per 1M tokens under 50% beta promotional pricing)."
+                },
+                "long_context": {
+                  "gte": 256000,
+                  "charges": {
+                    "input": "4",
+                    "cache_read": "0.4",
+                    "output": "12"
+                  },
+                  "note": "Whole-request 2x list rate when prompt tokens reach 256,000 or more ($2.00/$0.20/$6.00 per 1M tokens under 50% beta promotional pricing)."
+                }
+              },
+              "source": "source:xai/docs-grok-5-beta"
+            },
+            "beta_promo": {
+              "kind": "promotion",
+              "name": "Grok 5 Beta 50% Promotional Discount",
+              "effect": "multiplier",
+              "affects": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "multiplier": "0.5",
+              "source": "source:xai/docs-grok-5-beta",
+              "note": "Promotional pricing during beta: 50% off list prices ($1.00/$0.10/$3.00 per 1M tokens for < 256k prompt tokens; $2.00/$0.20/$6.00 per 1M tokens for >= 256k prompt tokens)."
+            }
+          },
+          "combinations": [
+            {
+              "kind": "stack",
+              "order": [
+                "long_context",
+                "beta_promo"
+              ],
+              "basis": "previous_result",
+              "charges": [
+                "input",
+                "cache_read",
+                "output"
+              ],
+              "source": "source:xai/docs-grok-5-beta",
+              "note": "The 50% beta promotional multiplier applies on top of both standard (< 256k) and long-context (>= 256k) whole-request list rates."
+            }
+          ],
+          "notes": "Standard list USD rates are recorded in charges and long_context bands; active beta promotional pricing applies 50% off via rules.beta_promo. Reasoning tokens are billed at the output token rate; prompt caching is automatic with no separate cache write fee. Batch API and US regional endpoint are not supported on grok-5-beta. SpaceXSI also notes in its launch post that 1M long-context pricing will be 3x standard list after the beta period."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/resourceRefs",
+      "newValue": [
+        "resource:xai/web-search",
+        "resource:xai/x-search",
+        "resource:xai/code-execution",
+        "resource:xai/collections-search",
+        "resource:xai/attachment-search"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:xai/xai"
+    },
+    {
+      "op": "add",
+      "path": "/service",
+      "newValue": "service:xai/xai-api/api"
+    },
+    {
+      "op": "add",
+      "path": "/serviceMode",
+      "newValue": "realtime"
+    },
+    {
+      "op": "add",
+      "path": "/target",
+      "newValue": "model:xai/grok-5-beta"
+    },
+    {
+      "op": "add",
+      "path": "/taxBehavior",
+      "newValue": "tax_exclusive"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2027-01-01",
+        "checkedAt": "2027-01-01"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/unit",
+      "newValue": "per_M_tokens"
+    }
+  ],
+  "sources": [
+    "source:xai/docs-pricing",
+    "source:xai/docs-grok-5-beta",
+    "source:xai/docs-models-grok-5-beta",
+    "source:xai/news-grok-5"
+  ]
+}

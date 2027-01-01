@@ -1,0 +1,281 @@
+{
+  "changeId": "xai-grok-5-beta-2027-01-01-001",
+  "subject": "model:xai/grok-5-beta",
+  "subjectPath": "models/xai/grok-5-beta/model.jsonc",
+  "revision": "2026-12-31",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01"
+  },
+  "recordedAt": "2027-01-01T09:20:00Z",
+  "observedAt": "2027-01-01",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for Grok 5 Beta (CCH-HQ/model-registry#2).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "looped-transformer",
+        "openWeights": false,
+        "parameters": {
+          "total": {
+            "raw": "1.8T",
+            "exact": 1800000000000,
+            "approximate": true,
+            "unit": "parameters"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Grok 5 Beta 是 xAI 在 Grok 家族中推出的预览阶段闭源旗舰推理模型，承接 Grok 4.7 并采用 1.8 万亿参数循环 Transformer 架构，面向软件工程、多步智能体与复杂知识工作。支持文本和图像原生输入，提供 576K 上下文窗口与默认 128K 输出上限（含推理与工具调用），具备不可关闭的四档推理强度（low/medium 默认/high/max）、自动前缀缓存、函数调用、结构化输出及服务端搜索和代码执行，不支持 Batch API 与多采样。",
+        "en": "Grok 5 Beta is a closed-weight preview-stage frontier reasoning model in the Grok family from xAI (SpaceX Super Intelligence), succeeding Grok 4.7 with a 1.8-trillion-parameter looped transformer architecture tailored for software engineering, multi-step agentic workflows, and complex knowledge work. Supporting native text and image inputs alongside text and structured outputs, it offers a 576,000-token context window and a 128,000-token default output cap covering reasoning and tool calls. Key capabilities include always-on reasoning across low, medium (default), high, and max effort levels, encrypted multi-turn reasoning state, automatic prefix caching, function calling, and server-side search and code execution, while excluding Batch API jobs and multi-sample (n > 1) generation."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/stage",
+            "/release/date",
+            "/architecture/kind",
+            "/architecture/openWeights",
+            "/architecture/parameters/total/raw",
+            "/limits/contextWindow",
+            "/limits/maxOutputTokens",
+            "/modalities/input",
+            "/modalities/output",
+            "/reasoning/effortLevels",
+            "/reasoning/defaultEffort",
+            "/features"
+          ],
+          "revision": "2026-12-31",
+          "factFingerprint": "sha256:9d21b455f64bcf08dcdabe491cab6ce438cab83eaf2c9396ea1ec75aa55ef6af",
+          "reviewedAt": "2027-01-01"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/stage",
+            "/release/date",
+            "/architecture/kind",
+            "/architecture/openWeights",
+            "/architecture/parameters/total/raw",
+            "/limits/contextWindow",
+            "/limits/maxOutputTokens",
+            "/modalities/input",
+            "/modalities/output",
+            "/reasoning/effortLevels",
+            "/reasoning/defaultEffort",
+            "/features"
+          ],
+          "revision": "2026-12-31",
+          "factFingerprint": "sha256:9d21b455f64bcf08dcdabe491cab6ce438cab83eaf2c9396ea1ec75aa55ef6af",
+          "reviewedAt": "2027-01-01"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://docs.grok.com/developers/grok-5-beta"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:xai/grok"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "function_calling": true,
+        "parallel_function_calling": true,
+        "prompt_caching": true,
+        "context_caching_implicit": true,
+        "structured_output": true,
+        "json_schema": true,
+        "stream": true,
+        "vision": true,
+        "web_search": true,
+        "code_execution": true,
+        "batch_api": false,
+        "reasoning": true,
+        "extended_thinking": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 576000,
+        "maxOutputTokens": 128000,
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "tool-call"
+        ],
+        "output": [
+          "text",
+          "tool-call",
+          "structured-data"
+        ],
+        "ingestionPaths": {
+          "image": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Grok 5 Beta"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "API access is limited to selected enterprise teams during the beta on the global endpoint (https://api.grok.com/v1); not available on the US regional endpoint (https://us.api.grok.com/v1). Default max_output_tokens of 128,000 counts reasoning, tool calls, and visible answer, and does not apply when server-side tools or file attachments are used. Official knowledge cutoff is not published."
+    },
+    {
+      "op": "add",
+      "path": "/parameters",
+      "newValue": {
+        "logprobs": {
+          "behavior": "ignored",
+          "note": "Silently ignored on grok-4.20 and newer models per SpaceXSI REST API documentation."
+        },
+        "presence_penalty": {
+          "behavior": "rejected",
+          "note": "Not supported by current Grok models (returns 400 on Chat Completions; ignored on Responses API)."
+        },
+        "frequency_penalty": {
+          "behavior": "rejected",
+          "note": "Not supported by current Grok models (returns 400 on Chat Completions; ignored on Responses API)."
+        },
+        "stop": {
+          "behavior": "rejected",
+          "note": "Not supported by reasoning models (returns 400 on Chat Completions; ignored on Responses API)."
+        },
+        "n": {
+          "behavior": "rejected",
+          "note": "Batch sampling (n > 1) is not supported on grok-5-beta and returns a 400 error."
+        },
+        "reasoning_effort": {
+          "behavior": "effective",
+          "defaultValue": "medium",
+          "note": "Accepts low, medium (default), high, and max; reasoning cannot be disabled (none returns 400)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship",
+        "frontier",
+        "reasoning"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:xai/xai"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": false,
+        "defaultEffort": "medium",
+        "effortLevels": [
+          "low",
+          "medium",
+          "high",
+          "max"
+        ],
+        "thinkingIncludedInOutput": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-31",
+        "dateStatus": "confirmed",
+        "source": "source:xai/news-grok-5",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2026-12-31"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:xai/news-grok-5",
+        "source:xai/docs-grok-5-beta",
+        "source:xai/docs-models-grok-5-beta",
+        "source:xai/docs-models",
+        "source:xai/docs-reasoning"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "preview"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "flagship",
+        "reasoning",
+        "coding",
+        "agentic",
+        "beta",
+        "looped-transformer"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "code",
+        "reasoning",
+        "image-understanding",
+        "decision"
+      ]
+    }
+  ],
+  "sources": [
+    "source:xai/news-grok-5",
+    "source:xai/docs-grok-5-beta",
+    "source:xai/docs-models-grok-5-beta"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "service": "service:xai/xai-api/api",
+  "target": "model:xai/grok-5-beta",
+  "seller": "org:xai/xai",
+  "billingEntity": "org:xai/xai",
+  "callIds": [
+    "grok-5-beta"
+  ],
+  "offer": "grok-5-beta-payg",
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "resourceRefs": [
+    "resource:xai/web-search",
+    "resource:xai/x-search",
+    "resource:xai/code-execution",
+    "resource:xai/collections-search",
+    "resource:xai/attachment-search"
+  ],
+  "quotes": {
+    "USD": {
+      "source": "source:xai/docs-pricing",
+      "sources": [
+        "source:xai/docs-pricing",
+        "source:xai/docs-grok-5-beta",
+        "source:xai/docs-models-grok-5-beta",
+        "source:xai/news-grok-5"
+      ],
+      "coverage": "complete",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "2",
+        "cache_read": "0.2",
+        "output": "6"
+      },
+      "rules": {
+        "long_context": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "includesCacheRead": true,
+          "period": "per_request",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "bands": {
+            "standard": {
+              "gte": 0,
+              "lt": 256000,
+              "charges": {
+                "input": "2",
+                "cache_read": "0.2",
+                "output": "6"
+              },
+              "note": "List rates for requests with fewer than 256,000 total prompt tokens ($1.00/$0.10/$3.00 per 1M tokens under 50% beta promotional pricing)."
+            },
+            "long_context": {
+              "gte": 256000,
+              "charges": {
+                "input": "4",
+                "cache_read": "0.4",
+                "output": "12"
+              },
+              "note": "Whole-request 2x list rate when prompt tokens reach 256,000 or more ($2.00/$0.20/$6.00 per 1M tokens under 50% beta promotional pricing)."
+            }
+          },
+          "source": "source:xai/docs-grok-5-beta"
+        },
+        "beta_promo": {
+          "kind": "promotion",
+          "name": "Grok 5 Beta 50% Promotional Discount",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "multiplier": "0.5",
+          "source": "source:xai/docs-grok-5-beta",
+          "note": "Promotional pricing during beta: 50% off list prices ($1.00/$0.10/$3.00 per 1M tokens for < 256k prompt tokens; $2.00/$0.20/$6.00 per 1M tokens for >= 256k prompt tokens)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "stack",
+          "order": [
+            "long_context",
+            "beta_promo"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "cache_read",
+            "output"
+          ],
+          "source": "source:xai/docs-grok-5-beta",
+          "note": "The 50% beta promotional multiplier applies on top of both standard (< 256k) and long-context (>= 256k) whole-request list rates."
+        }
+      ],
+      "notes": "Standard list USD rates are recorded in charges and long_context bands; active beta promotional pricing applies 50% off via rules.beta_promo. Reasoning tokens are billed at the output token rate; prompt caching is automatic with no separate cache write fee. Batch API and US regional endpoint are not supported on grok-5-beta. SpaceXSI also notes in its launch post that 1M long-context pricing will be 3x standard list after the beta period."
+    }
+  }
+}
