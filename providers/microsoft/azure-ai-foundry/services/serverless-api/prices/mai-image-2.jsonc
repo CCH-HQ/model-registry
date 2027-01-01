@@ -1,0 +1,62 @@
+{
+  "offer": "mai-image-2",
+  "service": "service:microsoft/azure-ai-foundry/serverless-api",
+  "target": "model:microsoft/mai-image-2",
+  "seller": "org:microsoft/microsoft",
+  "billingEntity": "org:microsoft/microsoft",
+  "callIds": [
+    "MAI-Image-2"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:microsoft/azure-retail-prices-api",
+      "sources": [
+        "source:microsoft/azure-retail-prices-api",
+        "source:microsoft/news-mai-image-2"
+      ],
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "5",
+          "unit": "per_M_tokens",
+          "note": "Image 2 Txt Input glbl ($0.005/1K = $5/1M tokens)."
+        },
+        "image_output": {
+          "price": "33",
+          "unit": "per_M_tokens",
+          "note": "Image 2 Output glbl ($0.033/1K = $33/1M tokens)."
+        }
+      },
+      "notes": "US baseline (eastus2) Foundry Models MAI Models Global Standard meters (effective 2026-09-01) with Data Zone +10% meters.",
+      "rules": {
+        "data_zone_processing": {
+          "kind": "region_adjustment",
+          "region": "data_zone",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "image_output"
+          ],
+          "charges": {
+            "input": "5.5",
+            "image_output": "36.3"
+          },
+          "source": "source:microsoft/azure-retail-prices-api",
+          "note": "Azure Retail Prices API eastus2 Data Zone meters (+10%): Image 2 Txt Input DZ $5.50/1M ($0.0055/1K), Image 2 Output DZ $36.30/1M ($0.0363/1K)."
+        }
+      }
+    }
+  }
+}

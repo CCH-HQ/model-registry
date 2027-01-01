@@ -1,0 +1,102 @@
+{
+  "offer": "bedrock-deepseek-v3-1",
+  "service": "service:amazon/bedrock/partner-models",
+  "target": "model:deepseek/deepseek-v3.1",
+  "seller": "org:amazon/aws",
+  "billingEntity": "org:amazon/aws",
+  "callIds": [
+    "deepseek.v3-v1:0"
+  ],
+  "accessRegion": "us-west-2",
+  "processingScope": "us",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:amazon/bedrock-pricing-json",
+      "sources": [
+        "source:amazon/bedrock-pricing-json",
+        "source:amazon/bedrock-pricing",
+        "source:amazon/bedrock-service-tiers"
+      ],
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.58",
+        "output": "1.68"
+      },
+      "rules": {
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "charges": {
+            "input": "0.29",
+            "output": "0.84"
+          },
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "Bedrock Batch inference rate ($0.29/1M input, $0.84/1M output)."
+        },
+        "flex": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "charges": {
+            "input": "0.29",
+            "output": "0.84"
+          },
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "Bedrock Flex service tier rate ($0.29/1M input, $0.84/1M output)."
+        },
+        "priority_tier": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "charges": {
+            "input": "1.015",
+            "output": "2.94"
+          },
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "Bedrock Priority service tier rate ($1.015/1M input, $2.94/1M output)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch",
+            "flex",
+            "priority_tier"
+          ],
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-service-tiers",
+          "note": "A request uses one service tier (Standard, Batch, Flex, or Priority)."
+        }
+      ],
+      "notes": "Verified from live AWS Price List API (AmazonBedrock us-west-2). Legacy status, scheduled EOL 2027-03-30."
+    }
+  }
+}

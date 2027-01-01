@@ -1,0 +1,57 @@
+{
+  "offer": "avatar-iii",
+  "service": "service:heygen/api/v3",
+  "target": "model:heygen/avatar-iii",
+  "seller": "org:heygen/heygen",
+  "billingEntity": "org:heygen/heygen",
+  "callIds": [
+    "avatar_iii"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "pay_as_you_go",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:heygen/help-api-pricing",
+      "sources": [
+        "source:heygen/help-api-pricing",
+        "source:heygen/docs-avatar-iii",
+        "source:heygen/docs-pricing-estimate"
+      ],
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": {
+          "price": "0.99",
+          "unit": "per_minute",
+          "note": "Avatar III Studio Avatar & Photo Avatar PAYG API rate: $0.99/minute (20 credits/minute), billed by actual seconds generated."
+        }
+      },
+      "rules": {
+        "digital-twin": {
+          "kind": "service_tier",
+          "tier": "digital_twin",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.60"
+          },
+          "source": "source:heygen/help-api-pricing",
+          "note": "Avatar III Digital Twin PAYG API rate: $0.60/minute (12 credits/minute), billed by actual seconds generated."
+        }
+      },
+      "notes": "HeyGen self-serve PAYG API pricing (no subscription required, $5 minimum credit purchase) per help.heygen.com/en/articles/10060327-heygen-api-pricing-credits-explained: Digital Twin $0.60/min (12 cr/min), Studio Avatar $0.99/min (20 cr/min), Photo Avatar $0.99/min (20 cr/min). Exact pre-call estimates are also available via POST /v3/pricing/estimate."
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "offer": "qwen-image-3.5",
+  "service": "service:alibaba/bailian/dashscope",
+  "target": "model:alibaba/qwen-image-3.5",
+  "seller": "org:alibaba/alibaba-cloud",
+  "billingEntity": "org:alibaba/alibaba-cloud",
+  "callIds": [
+    "qwen-image-3.5"
+  ],
+  "accessRegion": "cn-beijing",
+  "processingScope": "cn",
+  "serviceMode": "realtime",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_image",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:alibaba/pricing-zh",
+      "unit": "per_image",
+      "pricingStatus": "public",
+      "charges": {
+        "image_input": "0.05",
+        "image_output": "0.08"
+      },
+      "rules": {
+        "resolution-2k": {
+          "kind": "service_tier",
+          "tier": "2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.16"
+          },
+          "source": "source:alibaba/pricing-zh",
+          "note": "cn-beijing / Global 2K output image rate: 0.16 CNY per image."
+        },
+        "intl": {
+          "kind": "region_adjustment",
+          "region": "ap-southeast-1",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_input",
+            "image_output"
+          ],
+          "charges": {
+            "image_input": "0.058334",
+            "image_output": "0.087501"
+          },
+          "source": "source:alibaba/pricing-zh",
+          "note": "Singapore International 1K rate: input 0.058334 CNY/image, output 0.087501 CNY/image."
+        },
+        "intl-2k": {
+          "kind": "region_adjustment",
+          "region": "ap-southeast-1",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_input",
+            "image_output"
+          ],
+          "charges": {
+            "image_input": "0.058334",
+            "image_output": "0.175002"
+          },
+          "source": "source:alibaba/pricing-zh",
+          "note": "Singapore International 2K rate: input 0.058334 CNY/image, output 0.175002 CNY/image."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "resolution-2k",
+            "intl",
+            "intl-2k"
+          ],
+          "charges": [
+            "image_input",
+            "image_output"
+          ],
+          "source": "source:alibaba/pricing-zh",
+          "note": "Selects cn-beijing 2K, Singapore International 1K, or Singapore International 2K rate table."
+        }
+      ],
+      "notes": "Base rate is cn-beijing / Global 1K (input 0.05 CNY/image, output 0.08 CNY/image); text input tokens are not billed."
+    }
+  }
+}

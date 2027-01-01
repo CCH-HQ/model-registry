@@ -1,0 +1,65 @@
+{
+  "offer": "xiaomi-mimo-v2.5-pro",
+  "service": "service:alibaba/bailian/dashscope",
+  "target": "model:xiaomi/mimo-v2.5-pro",
+  "seller": "org:alibaba/alibaba-cloud",
+  "billingEntity": "org:alibaba/alibaba-cloud",
+  "callIds": [
+    "xiaomi/mimo-v2.5-pro"
+  ],
+  "accessRegion": "cn-beijing",
+  "processingScope": "cn",
+  "serviceMode": "realtime",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:alibaba/pricing-zh",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "7",
+        "output": "21"
+      },
+      "rules": {
+        "context_length_tiers": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "0_256k": {
+              "gt": 0,
+              "lte": 256000,
+              "charges": {
+                "input": "7",
+                "output": "21"
+              }
+            },
+            "256k_1m": {
+              "gt": 256000,
+              "lte": 1000000,
+              "charges": {
+                "input": "14",
+                "output": "42"
+              }
+            }
+          },
+          "source": "source:alibaba/pricing-zh",
+          "note": "cn-beijing tiered pricing: 0 < input <= 256K tokens is 7 / 21 CNY/1M; 256K < input <= 1M tokens is 14 / 42 CNY/1M."
+        }
+      }
+    }
+  }
+}

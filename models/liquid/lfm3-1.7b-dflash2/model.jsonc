@@ -1,0 +1,77 @@
+{
+  "name": "LFM3-1.7B-DFlash2",
+  "family": "family:liquid/lfm3",
+  "publisher": "org:liquid/liquid",
+  "revision": "2027-01-01.1",
+  "tasks": [
+    "speculative-decoding"
+  ],
+  "positioning": [
+    "open-weights",
+    "lightweight",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-21",
+    "source": "source:liquid/blog-lfm3-dflash2",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "diffusion-draft-model",
+    "openWeights": true,
+    "license": "LFM Open License v1.0",
+    "weightsUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2",
+    "modelCardUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2",
+    "parameters": {
+      "total": {
+        "raw": "338.8M",
+        "exact": 338797824
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "LFM3-1.7B-DFlash2 是 Liquid AI 为 LFM3-1.7B 目标模型专门开源的块扩散树状投机解码草稿模型，精确参数规模为 3.388 亿，采用 LFM Open License v1.0 协议发布。该草稿模型直接读取目标模型隐藏层特征，通过并行块扩散采样一次性生成多分支候选令牌树，并在不改变目标模型输出分布的前提下显著提升本地与云端解码吞吐，适合低延迟推理加速部署。",
+    "en": "LFM3-1.7B-DFlash2 is an open-weight block-diffusion tree speculative decoding draft model released by Liquid AI specifically for accelerating LiquidAI/LFM3-1.7B under the LFM Open License v1.0. Containing 338.8 million parameters, it reads hidden states from the target LFM3 backbone to draft parallel multi-branch candidate token trees in a single forward pass for target-model verification. Because token acceptance strictly preserves the target model's output distribution, it provides lossless decoding speedups for latency-sensitive local, edge, and server deployments."
+  },
+  "sources": [
+    "source:liquid/blog-lfm3-dflash2",
+    "source:liquid/hf-lfm3-1-7b-dflash2"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "revision": "2027-01-01.1",
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/stage"
+      ],
+      "factFingerprint": "sha256:232f3c413b26d0f345f9a0b436af83b666cc13b124fd62b3abe159b97487c5bd",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "revision": "2027-01-01.1",
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/stage"
+      ],
+      "factFingerprint": "sha256:232f3c413b26d0f345f9a0b436af83b666cc13b124fd62b3abe159b97487c5bd",
+      "reviewedAt": "2027-01-01"
+    }
+  }
+}

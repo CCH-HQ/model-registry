@@ -1,0 +1,149 @@
+{
+  "offer": "bedrock-nova-2-pro",
+  "service": "service:amazon/bedrock/nova-first-party",
+  "target": "model:amazon/nova-2-pro",
+  "seller": "org:amazon/aws",
+  "billingEntity": "org:amazon/aws",
+  "callIds": [
+    "amazon.nova-2-pro-preview-20251202-v1:0",
+    "global.amazon.nova-2-pro-preview-20251202-v1:0",
+    "us.amazon.nova-2-pro-preview-20251202-v1:0"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:amazon/bedrock-pricing-json",
+      "sources": [
+        "source:amazon/bedrock-pricing-json",
+        "source:amazon/bedrock-pricing",
+        "source:amazon/bedrock-service-tiers"
+      ],
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.25",
+        "output": "10"
+      },
+      "rules": {
+        "regional_us_east_1": {
+          "kind": "region_adjustment",
+          "region": "us-east-1",
+          "effect": "multiplier",
+          "multiplier": "1.1",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "Regional / US geographic cross-region inference adds +10% ($1.375/1M input, $11/1M output)."
+        },
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "multiplier": "0.5",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "Bedrock Batch inference 50% discount ($0.625/$5 Global; $0.6875/$5.50 Regional)."
+        },
+        "flex": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "multiplier",
+          "multiplier": "0.5",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "Bedrock Flex service tier 50% discount ($0.625/$5 Global; $0.6875/$5.50 Regional)."
+        },
+        "priority_tier": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "multiplier": "1.75",
+          "affects": [
+            "input",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "Bedrock Priority service tier +75% ($2.1875/$17.50 Global; $2.40625/$19.25 Regional)."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "batch",
+            "flex",
+            "priority_tier"
+          ],
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-service-tiers",
+          "note": "A request uses one service tier (Standard, Batch, Flex, or Priority)."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "regional_us_east_1",
+            "batch"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "Regional +10% and Batch 50% stack multiplicatively ($0.6875/$5.50)."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "regional_us_east_1",
+            "flex"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "Regional +10% and Flex 50% stack multiplicatively ($0.6875/$5.50)."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "regional_us_east_1",
+            "priority_tier"
+          ],
+          "basis": "previous_result",
+          "charges": [
+            "input",
+            "output"
+          ],
+          "source": "source:amazon/bedrock-pricing-json",
+          "note": "Regional +10% and Priority 1.75x stack multiplicatively ($2.40625/$19.25)."
+        }
+      ],
+      "notes": "Verified from live AWS Price List API (AmazonBedrock us-east-1, effective 2026-12-01). Text, image, video, and audio input tokens share the same $1.25/1M Global ($1.375/1M Regional) rate."
+    }
+  }
+}

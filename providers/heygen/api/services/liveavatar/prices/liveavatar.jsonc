@@ -1,0 +1,82 @@
+{
+  "offer": "liveavatar",
+  "service": "service:heygen/api/liveavatar",
+  "target": "model:heygen/liveavatar",
+  "seller": "org:heygen/heygen",
+  "billingEntity": "org:heygen/heygen",
+  "callIds": [
+    "liveavatar"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "essential",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_minute",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:heygen/liveavatar-pricing",
+      "sources": [
+        "source:heygen/liveavatar-pricing",
+        "source:heygen/liveavatar-docs"
+      ],
+      "unit": "per_minute",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": {
+          "price": "0.19",
+          "unit": "per_minute",
+          "note": "Essential plan ($99/mo, 1,100 credits) FULL mode overage rate: $0.19/minute (2 credits/minute; included credit rate is $0.18/min)."
+        }
+      },
+      "rules": {
+        "essential-lite-overage": {
+          "kind": "service_tier",
+          "tier": "essential_lite_overage",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.095"
+          },
+          "source": "source:heygen/liveavatar-pricing",
+          "note": "Essential plan ($99/mo) LITE mode overage rate: $0.095/minute (1 credit/minute; included credit rate is $0.09/min)."
+        },
+        "business-full-overage": {
+          "kind": "service_tier",
+          "tier": "business_full_overage",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.18"
+          },
+          "source": "source:heygen/liveavatar-pricing",
+          "note": "Business plan ($475/mo, 6,000 credits) FULL mode overage rate: $0.18/minute (2 credits/minute; included credit rate is ~$0.158/min)."
+        },
+        "business-lite-overage": {
+          "kind": "service_tier",
+          "tier": "business_lite_overage",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.09"
+          },
+          "source": "source:heygen/liveavatar-pricing",
+          "note": "Business plan ($475/mo, 6,000 credits) LITE mode overage rate: $0.09/minute (1 credit/minute; included credit rate is ~$0.079/min)."
+        }
+      },
+      "notes": "LiveAvatar uses separate credits from HeyGen API (Free: 10 cr/mo; Essential $99/mo: 1,100 cr/mo -> included $0.09/min LITE, $0.18/min FULL, overage $0.095/min LITE, $0.19/min FULL; Business $475/mo: 6,000 cr/mo -> included ~$0.079/min LITE, ~$0.158/min FULL, overage $0.09/min LITE, $0.18/min FULL). LITE consumes 1 credit/min, FULL consumes 2 credits/min."
+    }
+  }
+}

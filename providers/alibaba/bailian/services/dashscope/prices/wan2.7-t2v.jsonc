@@ -1,0 +1,88 @@
+{
+  "offer": "wan2.7-t2v",
+  "service": "service:alibaba/bailian/dashscope",
+  "target": "model:alibaba/wan2.7-t2v",
+  "seller": "org:alibaba/alibaba-cloud",
+  "billingEntity": "org:alibaba/alibaba-cloud",
+  "callIds": [
+    "wan2.7-t2v"
+  ],
+  "accessRegion": "cn-beijing",
+  "processingScope": "cn",
+  "serviceMode": "realtime",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:alibaba/pricing-zh",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.6"
+      },
+      "rules": {
+        "resolution-1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "1"
+          },
+          "source": "source:alibaba/pricing-zh",
+          "note": "cn-beijing / Global 1080P rate: 1 CNY/s."
+        },
+        "intl": {
+          "kind": "region_adjustment",
+          "region": "ap-southeast-1",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.74942"
+          },
+          "source": "source:alibaba/pricing-zh",
+          "note": "Singapore International 720P rate: 0.74942 CNY/s."
+        },
+        "intl-1080p": {
+          "kind": "region_adjustment",
+          "region": "ap-southeast-1",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "1.12413"
+          },
+          "source": "source:alibaba/pricing-zh",
+          "note": "Singapore International 1080P rate: 1.12413 CNY/s."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "resolution-1080p",
+            "intl",
+            "intl-1080p"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "source": "source:alibaba/pricing-zh",
+          "note": "Selects cn-beijing 1080P, Singapore International 720P, or Singapore International 1080P rate."
+        }
+      ],
+      "notes": "Base rate is cn-beijing / Global 720P (0.6 CNY/s); 1080P is 1 CNY/s (Singapore International: 0.74942 CNY/s 720P, 1.12413 CNY/s 1080P)."
+    }
+  }
+}

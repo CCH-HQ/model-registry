@@ -1,0 +1,80 @@
+{
+  "offer": "glm-4.6v-flashx",
+  "service": "service:zhipu/bigmodel/api",
+  "target": "model:zhipu/glm-4.6v-flashx",
+  "seller": "org:zhipu/zhipu",
+  "billingEntity": "org:zhipu/zhipu",
+  "callIds": [
+    "glm-4.6v-flashx"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceMode": "realtime",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:zhipu/pricing-zh",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.15",
+        "output": "1.5",
+        "cache_read": "0.03"
+      },
+      "rules": {
+        "volume": {
+          "kind": "volume",
+          "mode": "whole_request",
+          "basis": "input_tokens",
+          "period": "per_request",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "unit": "per_M_tokens",
+          "bands": {
+            "0_to_32k": {
+              "gte": 0,
+              "lt": 32000,
+              "charges": {
+                "input": "0.15",
+                "output": "1.5",
+                "cache_read": "0.03"
+              }
+            },
+            "32k_to_128k": {
+              "gte": 32000,
+              "lte": 128000,
+              "charges": {
+                "input": "0.3",
+                "output": "3",
+                "cache_read": "0.03"
+              }
+            }
+          },
+          "source": "source:zhipu/pricing-zh",
+          "note": "BigModel CN tiered pricing by input length: [0,32K) 0.15/1.5/0.03 CNY/1M; [32K,128K] 0.3/3/0.03 CNY/1M."
+        }
+      }
+    },
+    "USD": {
+      "source": "source:zhipu/pricing-en",
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "0.04",
+        "cache_read": "0.004",
+        "output": "0.4"
+      },
+      "notes": "Official Z.AI international native USD rate card for GLM-4.6V-FlashX."
+    }
+  }
+}

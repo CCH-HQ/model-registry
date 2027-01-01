@@ -685,8 +685,13 @@ describe("Codex review regressions (lint / CLI / release)", () => {
       );
 
       // Deprecated models without explicit pricing status must be "unknown", NOT "unpriced"
+      // (while deprecated models that gain a verified 3P public tariff accurately flip to "covered").
       expect(summary["model:google/gemini-2.5-flash"]?.coveragePricingStatus).toBe("unknown");
-      expect(summary["model:moonshot/kimi-k2.7-code"]?.coveragePricingStatus).toBe("unknown");
+      const kimiK27CodeSummary = summary["model:moonshot/kimi-k2.7-code"];
+      expect(kimiK27CodeSummary).toBeDefined();
+      expect(kimiK27CodeSummary!.coveragePricingStatus).toBe(
+        kimiK27CodeSummary!.hasPublicTariff ? "covered" : "unknown",
+      );
     },
     { timeout: 120_000 },
   );

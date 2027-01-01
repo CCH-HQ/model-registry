@@ -1,0 +1,88 @@
+{
+  "name": "Whittle 9B",
+  "family": "family:literal-labs/whittle",
+  "publisher": "org:literal-labs/literal-labs",
+  "revision": "2027-01-01.1",
+  "tasks": [
+    "chat",
+    "vision",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "lightweight",
+    "long-context",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-01",
+    "source": "source:literal-labs/blog-whittle-9b",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "ternary-vlm",
+    "openWeights": true,
+    "license": "Literal Labs Non-Production License 1.0",
+    "weightsUrl": "https://huggingface.co/literal-labs/whittle-9b",
+    "modelCardUrl": "https://huggingface.co/literal-labs/whittle-9b",
+    "parameters": {
+      "total": {
+        "raw": "9B ternary ({-1, 0, +1})",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 262144
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "Whittle 9B 是 Literal Labs 基于 Qwen3.5-9B 通过三值权重（{-1, 0, +1}）量化感知蒸馏构建的紧凑型视觉语言模型，遵循 Literal Labs 非生产许可协议在 Hugging Face 审批分发并配套 GGUF 与 MLX 权重。模型将 90 亿参数体量压缩至约 2.1 至 2.5 GB 内存占用，保留 262,144 令牌长上下文能力并内置多令牌预测（MTP）头，适合笔记本电脑与端侧设备的低功耗多模态推理评估。",
+    "en": "Whittle 9B is a ternary-weight ({-1, 0, +1}) vision-language model distilled from Qwen3.5-9B by Literal Labs and released under the gated Literal Labs Non-Production License 1.0 alongside native GGUF and MLX builds. Compressing a 9-billion-parameter multimodal transformer down to roughly 2.1 to 2.5 GB of memory while retaining a 262,144-token context window and a multi-token prediction head, it targets energy-constrained laptops, Apple Silicon workstations, and local edge multimodal inference research."
+  },
+  "docsUrl": "https://literal-labs.ai/docs/whittle/",
+  "sources": [
+    "source:literal-labs/blog-whittle-9b",
+    "source:literal-labs/docs-whittle",
+    "source:literal-labs/hf-whittle-9b"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "revision": "2027-01-01.1",
+      "factPaths": [
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/stage"
+      ],
+      "factFingerprint": "sha256:a1d6ff1e2b09756aab46d142a7f5103a4207983f3ae5e0612ef4f98d6aeba7f7",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "revision": "2027-01-01.1",
+      "factPaths": [
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/stage"
+      ],
+      "factFingerprint": "sha256:a1d6ff1e2b09756aab46d142a7f5103a4207983f3ae5e0612ef4f98d6aeba7f7",
+      "reviewedAt": "2027-01-01"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "offer": "mxbai-rerank-v4",
+  "service": "service:mixedbread/mixedbread-api/api",
+  "target": "model:mixedbread/mxbai-rerank-v4",
+  "seller": "org:mixedbread/mixedbread",
+  "billingEntity": "org:mixedbread/mixedbread",
+  "callIds": [
+    "mxbai-rerank-v4"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_k_calls",
+  "coverage": "partial",
+  "quotes": {
+    "USD": {
+      "source": "source:mixedbread/pricing",
+      "sources": [
+        "source:mixedbread/pricing",
+        "source:mixedbread/docs-stores-rerank",
+        "source:mixedbread/docs-billing"
+      ],
+      "coverage": "partial",
+      "coverageDomain": "store_search_rerank_addon",
+      "unit": "per_k_calls",
+      "pricingStatus": "public",
+      "charges": {
+        "rerank": {
+          "price": "3.50",
+          "unit": "per_k_calls",
+          "meter": "1000_queries",
+          "note": "Optional Store Search rerank add-on: +$3.50 per 1,000 queries on top of Semantic Store Search ($4.00/1K queries)."
+        }
+      },
+      "rules": {
+        "toast-1-rerank-addon": {
+          "kind": "service_tier",
+          "tier": "toast_1",
+          "effect": "absolute_replace",
+          "affects": [
+            "rerank"
+          ],
+          "charges": {
+            "rerank": "1.50"
+          },
+          "source": "source:mixedbread/pricing",
+          "note": "Store Search rerank add-on with Toast 1: +$1.50 per 1,000 queries on top of Toast 1 search ($1.00/1K queries)."
+        }
+      },
+      "notes": "Default Store Search listwise reranker (mixedbread-ai/mxbai-rerank-v4); billed as Store Search rerank add-on (+$3.50/1K queries; +$1.50/1K with Toast 1) on top of base Store Search."
+    }
+  },
+  "resourceRefs": [
+    "resource:mixedbread/managed-search"
+  ]
+}

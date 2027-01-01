@@ -1,0 +1,89 @@
+{
+  "name": "llm-jp-live-v1",
+  "family": "family:llm-jp/llm-jp-live",
+  "publisher": "org:llm-jp/llm-jp",
+  "revision": "2027-01-01.1",
+  "tasks": [
+    "speech-to-speech",
+    "chat",
+    "audio-understanding"
+  ],
+  "positioning": [
+    "open-weights",
+    "realtime",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-25",
+    "source": "source:llm-jp/nii-press-live-v1",
+    "sourceKind": "press_release"
+  },
+  "architecture": {
+    "kind": "duplex-speech-lm",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/llm-jp/llm-jp-live-v1",
+    "modelCardUrl": "https://huggingface.co/llm-jp/llm-jp-live-v1",
+    "parameters": {
+      "total": {
+        "raw": "~0.96B trained adapter + LLM-jp-4-8B-Instruct backbone",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "sampleRatesHz": [
+      24000
+    ]
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "audio",
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "llm-jp-live-v1 是日本国立信息学研究所联合 LLM-jp 开源的日语全双工实时语音对话模型，以 Apache 2.0 协议发布权重与推理代码。模型以 LLM-jp-4-8B-Instruct 为语言主干，结合 Whisper 声学编码器、24 kHz Mimi 神经音频编解码器及约 9.6 亿参数深度变换器适配模块，以 80 毫秒步长同步监听并生成语音，原生支持日语自然插话、附和应答与流式对话轮替。",
+    "en": "llm-jp-live-v1 is an open-weight Japanese full-duplex spoken dialogue model published by the National Institute of Informatics and the LLM-jp community under the Apache 2.0 license. Pairing an LLM-jp-4-8B-Instruct language backbone with a Whisper acoustic frontend, 24 kHz Mimi neural audio codec, and roughly 0.96 billion trained adapter and Depth Transformer parameters, it advances in 80-millisecond frames to listen and speak simultaneously. It natively handles Japanese backchanneling, user interruptions, and fluid turn-taking for interactive spoken dialogue research."
+  },
+  "sources": [
+    "source:llm-jp/nii-press-live-v1",
+    "source:llm-jp/hf-live-v1",
+    "source:llm-jp/gh-live-v1"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "revision": "2027-01-01.1",
+      "factPaths": [
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/stage"
+      ],
+      "factFingerprint": "sha256:b6933642e18c60d79c46df1a3d653f1583f3a9c913fd751dc4f5fac6535488da",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "revision": "2027-01-01.1",
+      "factPaths": [
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/stage"
+      ],
+      "factFingerprint": "sha256:b6933642e18c60d79c46df1a3d653f1583f3a9c913fd751dc4f5fac6535488da",
+      "reviewedAt": "2027-01-01"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "FlashVSR Plus",
+  "family": "family:openimaginglab/flashvsr",
+  "publisher": "org:openimaginglab/openimaginglab",
+  "tasks": [
+    "video-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "fast",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-10-13",
+    "dateStatus": "confirmed",
+    "source": "source:openimaginglab/flashvsr-plus-arxiv",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "diffusion",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/ruchangyao/FlashVSR_plus",
+    "modelCardUrl": "https://github.com/OpenImagingLab/FlashVSR_Plus",
+    "parameters": {
+      "total": {
+        "raw": "1.3B"
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "video"
+    ],
+    "output": [
+      "video"
+    ]
+  },
+  "docsUrl": "https://github.com/OpenImagingLab/FlashVSR_Plus",
+  "description": {
+    "zh-CN": "FlashVSR Plus（FlashVSR+）是 OpenImagingLab 发布的开源单步扩散实时视频超分辨率模型，基于 Wan2.1-T2V-1.3B 视频扩散基座结合混合注意力机制与 RY-DMD 单步蒸馏方法构建。模型在单张 24GB 显存显卡上即可完成无需分块的原生 4K 高清视频复原，有效消除传统分块超分产生的拼接边界伪影并保持时序帧间一致性，权重与推理代码以 Apache 2.0 协议开放。",
+    "en": "FlashVSR Plus (FlashVSR+) is OpenImagingLab's open-source one-step diffusion video super-resolution model built upon the 1.3-billion-parameter Wan2.1-T2V video diffusion backbone using Hybrid Attention and RY-DMD single-step distillation. By collapsing iterative denoising into a single forward pass while controlling spatial-temporal attention complexity, it performs untiled native 4K video restoration on a single 24GB consumer GPU, avoiding tile-boundary seams while preserving fine spatial detail and frame-to-frame temporal stability. Its model weights and inference codebase are released under the Apache 2.0 license."
+  },
+  "sources": [
+    "source:openimaginglab/flashvsr-plus-arxiv",
+    "source:openimaginglab/flashvsr-plus-github",
+    "source:openimaginglab/flashvsr-plus-hf"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "revision": "2027-01-01.1",
+      "factFingerprint": "sha256:93b92701038e7cf5af2fb63a64698b29121a98f8c5baaef0e4ef4752039d1ad6",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities"
+      ],
+      "revision": "2027-01-01.1",
+      "factFingerprint": "sha256:93b92701038e7cf5af2fb63a64698b29121a98f8c5baaef0e4ef4752039d1ad6",
+      "reviewedAt": "2027-01-01"
+    }
+  }
+}

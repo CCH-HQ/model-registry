@@ -1,0 +1,71 @@
+{
+  "offer": "affinda-extract",
+  "service": "service:affinda/api/api",
+  "target": "model:affinda/affinda-extract",
+  "seller": "org:affinda/affinda",
+  "billingEntity": "org:affinda/affinda",
+  "callIds": [
+    "affinda-extract"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "pay_as_you_go",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_page",
+  "coverage": "partial",
+  "quotes": {
+    "USD": {
+      "source": "source:affinda/pricing",
+      "coverage": "partial",
+      "coverageDomain": "pay_as_you_go_up_to_10k_pages_per_month",
+      "unit": "per_page",
+      "pricingStatus": "public",
+      "charges": {
+        "document_page": {
+          "price": "0.15",
+          "unit": "per_page",
+          "meter": "document_page",
+          "note": "Monthly by card PAYG rate (up to 10,000 pages/month): US$0.15 per page."
+        }
+      },
+      "rules": {
+        "prepaid-credits": {
+          "kind": "service_tier",
+          "tier": "prepaid_credits",
+          "effect": "absolute_replace",
+          "affects": [
+            "document_page"
+          ],
+          "charges": {
+            "document_page": "0.20"
+          },
+          "source": "source:affinda/pricing",
+          "note": "Prepaid credits PAYG rate (USD only; credit packs from $20 to $2,000): US$0.20 per page."
+        }
+      },
+      "notes": "Self-serve Pay as you go USD rate published on affinda.com/extract/pricing-plans/ (up to 10,000 pages/month; 200-credit 14-day free trial; custom pricing above 10,000 pages/month)."
+    },
+    "AUD": {
+      "source": "source:affinda/pricing",
+      "coverage": "partial",
+      "coverageDomain": "pay_as_you_go_up_to_10k_pages_per_month",
+      "unit": "per_page",
+      "pricingStatus": "public",
+      "charges": {
+        "document_page": {
+          "price": "0.20",
+          "unit": "per_page",
+          "meter": "document_page",
+          "note": "Monthly by card PAYG rate (up to 10,000 pages/month): A$0.20 per page (native AUD quote, zero FX conversion)."
+        }
+      },
+      "notes": "Native AUD self-serve Pay as you go rate published on affinda.com/extract/pricing-plans/ (monthly by card, up to 10,000 pages/month; prepaid credits are USD-only)."
+    }
+  }
+}

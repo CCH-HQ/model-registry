@@ -1,0 +1,83 @@
+{
+  "name": "Kairos 3.2 WAM-14B Base",
+  "family": "family:acerobotics/kairos",
+  "publisher": "org:acerobotics/acerobotics",
+  "revision": "2027-01-01.1",
+  "tasks": [
+    "robotics",
+    "video-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "base",
+    "embodied",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-11",
+    "source": "source:acerobotics/press-kairos-3-2",
+    "sourceKind": "press_release"
+  },
+  "architecture": {
+    "kind": "world-action-diffusion",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/ACERobotics/Kairos3.2-WAM-14B-Base",
+    "modelCardUrl": "https://huggingface.co/ACERobotics/Kairos3.2-WAM-14B-Base",
+    "parameters": {
+      "total": {
+        "raw": "14B unified (4.05B Video DiT + 1.24B Action DiT + frozen Qwen3.5-9B & Wan2.2 VAE)",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "video",
+      "action"
+    ]
+  },
+  "description": {
+    "zh-CN": "Kairos 3.2 WAM-14B Base 是 ACE Robotics 联合中南大学人工智能学院以 Apache 2.0 协议开源的具身智能世界-动作预训练基础模型。模型在二十万小时第一人称视角视频与物理交互数据上预训练，融合冻结的 Qwen3.5-9B 语义编码主干、Wan2.2 视频编解码器、40.5 亿参数视频扩散变换器及 12.4 亿参数动作扩散变换器，为下游机器人任务微调提供统一物理世界预测与动作生成底座。",
+    "en": "Kairos 3.2 WAM-14B Base is an Apache 2.0 pretrained embodied World-Action Model released by ACE Robotics in partnership with Central South University's School of Artificial Intelligence. Pretrained on 200,000 hours of egocentric human and physical interaction video, it combines a frozen Qwen3.5-9B semantic backbone and Wan2.2 VAE with a 4.05B Video DiT and 1.24B Action DiT totaling 5.29 billion trainable diffusion parameters. It serves as an open physical-dynamics foundation for downstream robot manipulation fine-tuning and sim-to-real transfer."
+  },
+  "sources": [
+    "source:acerobotics/press-kairos-3-2",
+    "source:acerobotics/arxiv-kairos-3-2",
+    "source:acerobotics/hf-kairos-3-2-wam-14b-base"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "revision": "2027-01-01.1",
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/stage"
+      ],
+      "factFingerprint": "sha256:423a80a46462d6291965208fdc2942be50d146cd3d0a14162501c89958763d21",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "revision": "2027-01-01.1",
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/stage"
+      ],
+      "factFingerprint": "sha256:423a80a46462d6291965208fdc2942be50d146cd3d0a14162501c89958763d21",
+      "reviewedAt": "2027-01-01"
+    }
+  }
+}

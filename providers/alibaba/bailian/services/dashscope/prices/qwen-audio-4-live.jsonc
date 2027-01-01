@@ -1,0 +1,60 @@
+{
+  "offer": "qwen-audio-4-live",
+  "service": "service:alibaba/bailian/dashscope",
+  "target": "model:alibaba/qwen-audio-4-live",
+  "seller": "org:alibaba/alibaba-cloud",
+  "billingEntity": "org:alibaba/alibaba-cloud",
+  "callIds": [
+    "qwen-audio-4-live"
+  ],
+  "accessRegion": "cn-beijing",
+  "processingScope": "cn",
+  "serviceMode": "realtime",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:alibaba/pricing-zh",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "audio_input": {
+          "price": "0.003",
+          "unit": "per_second",
+          "note": "Active live session duration in cn-beijing (0.003 CNY/s); standby session duration is 0.0015 CNY/s. Delegated text/reasoning model tokens billed separately."
+        }
+      },
+      "rateTables": {
+        "live_session_duration_cny_per_second": {
+          "active": "0.003",
+          "standby": "0.0015"
+        },
+        "intl_live_session_duration_cny_per_second": {
+          "active": "0.00474",
+          "standby": "0.00237"
+        }
+      },
+      "rules": {
+        "intl": {
+          "kind": "region_adjustment",
+          "region": "ap-southeast-1",
+          "effect": "absolute_replace",
+          "affects": [
+            "audio_input"
+          ],
+          "charges": {
+            "audio_input": "0.00474"
+          },
+          "source": "source:alibaba/pricing-zh",
+          "note": "Singapore International deployment: active session 0.00474 CNY/s, standby session 0.00237 CNY/s."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "name": "Kanana-2-audio-encoder-tiny",
+  "family": "family:kakao/kanana-2",
+  "publisher": "org:kakao/kakao",
+  "revision": "2027-01-01.1",
+  "tasks": [
+    "audio-understanding",
+    "embedding"
+  ],
+  "positioning": [
+    "open-weights",
+    "lightweight",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-04",
+    "source": "source:kakao/press-kanana-2-audio-encoder",
+    "sourceKind": "press_release"
+  },
+  "architecture": {
+    "kind": "encoder-only",
+    "openWeights": true,
+    "license": "Kanana Open License",
+    "weightsUrl": "https://huggingface.co/kakaocorp/kanana-2-audio-encoder-tiny",
+    "modelCardUrl": "https://huggingface.co/kakaocorp/kanana-2-audio-encoder-tiny",
+    "parameters": {
+      "total": {
+        "raw": "121.6M",
+        "exact": 121617024
+      }
+    }
+  },
+  "limits": {
+    "embeddingDimensions": [
+      512
+    ],
+    "defaultEmbeddingDimension": 512,
+    "sampleRatesHz": [
+      16000
+    ]
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "description": {
+    "zh-CN": "Kanana-2-audio-encoder-tiny 是 Kakao 面向语音理解与多模态大模型前端接入开源的轻量级音频编码器，精确参数规模为 1.216 亿。编码器接收 16 kHz 单声道音频输入并输出 512 维声学表征，采用分块因果注意力机制同时兼容流式与非流式推理模式，适合在资源受限设备或高并发语音前端流水线中作为 Kanana-2 及其他多模态语言模型的低开销声学特征提取模块。",
+    "en": "Kanana-2-audio-encoder-tiny is a compact open-weight audio encoder released by Kakao as the lightweight counterpart to Kanana-2-audio-encoder-mediumplus under the Kanana Open License. At 121.6 million parameters, it processes 16 kHz mono audio waveforms into 512-dimensional acoustic feature sequences using block-causal attention that works cleanly in both low-latency streaming and offline non-streaming modes. Designed as a drop-in speech frontend for Kanana-2 and custom multimodal language models, it fits resource-constrained devices and high-concurrency audio pipelines where heavier encoders exceed compute budgets."
+  },
+  "sources": [
+    "source:kakao/press-kanana-2-audio-encoder",
+    "source:kakao/hf-kanana-2-audio-encoder-tiny"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "revision": "2027-01-01.1",
+      "factPaths": [
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/stage"
+      ],
+      "factFingerprint": "sha256:6844bfeac17b3db00aa65e822e44e2b883a4d79c759a5aace73ceb2c137667d9",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "revision": "2027-01-01.1",
+      "factPaths": [
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/stage"
+      ],
+      "factFingerprint": "sha256:6844bfeac17b3db00aa65e822e44e2b883a4d79c759a5aace73ceb2c137667d9",
+      "reviewedAt": "2027-01-01"
+    }
+  }
+}

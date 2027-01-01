@@ -1,0 +1,70 @@
+{
+  "offer": "mai-image-2-5-flash",
+  "service": "service:microsoft/azure-ai-foundry/serverless-api",
+  "target": "model:microsoft/mai-image-2-5-flash",
+  "seller": "org:microsoft/microsoft",
+  "billingEntity": "org:microsoft/microsoft",
+  "callIds": [
+    "MAI-Image-2.5-Flash"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:microsoft/azure-retail-prices-api",
+      "sources": [
+        "source:microsoft/azure-retail-prices-api",
+        "source:microsoft/learn-mai-image",
+        "source:microsoft/news-mai-image-2-5"
+      ],
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": {
+          "price": "1.75",
+          "unit": "per_M_tokens",
+          "note": "Image 2.5 Flash Txt Inp glbl ($0.00175/1K = $1.75/1M tokens)."
+        },
+        "image_input": {
+          "price": "1.75",
+          "unit": "per_M_tokens",
+          "note": "Image 2.5 Flash Img Inp glbl ($0.00175/1K = $1.75/1M tokens)."
+        },
+        "image_output": {
+          "price": "19.5",
+          "unit": "per_M_tokens",
+          "note": "Image 2.5 Flash Img Out glbl ($0.0195/1K = $19.50/1M tokens)."
+        }
+      },
+      "notes": "US baseline (eastus2) Foundry Models MAI Models Global Standard meters (effective 2026-06-01) with Data Zone +10% meters.",
+      "rules": {
+        "data_zone_processing": {
+          "kind": "region_adjustment",
+          "region": "data_zone",
+          "effect": "absolute_replace",
+          "affects": [
+            "input",
+            "image_input",
+            "image_output"
+          ],
+          "charges": {
+            "input": "1.925",
+            "image_input": "1.925",
+            "image_output": "21.45"
+          },
+          "source": "source:microsoft/azure-retail-prices-api",
+          "note": "Azure Retail Prices API eastus2 Data Zone meters (+10%): Txt Inp DZ $1.925/1M, Img Inp DZ $1.925/1M, Img Out DZ $21.45/1M."
+        }
+      }
+    }
+  }
+}
