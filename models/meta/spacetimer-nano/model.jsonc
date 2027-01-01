@@ -1,0 +1,178 @@
+{
+  "name": "Spacetimer-Nano",
+  "family": "family:meta/spacetimer",
+  "publisher": "org:meta/meta",
+  "revision": "2027-01-01.1",
+  "tasks": [
+    "video-editing",
+    "video-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "lightweight",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-31",
+    "dateStatus": "confirmed",
+    "source": "source:meta/hf-spacetimer-nano",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2026-12-29",
+        "source": "source:meta/arxiv-2612-47338",
+        "sourceKind": "benchmark_paper",
+        "note": "Technical paper arXiv:2612.47338 submitted on 2026-12-29T20:39:26Z prior to public project page, inference code, and Hugging Face delta-weight release on 2026-12-31."
+      }
+    ]
+  },
+  "derivedFrom": [
+    {
+      "baseModel": "model:nvidia/cosmos-3-nano",
+      "method": "finetune",
+      "author": "org:meta/meta",
+      "modelCard": "https://huggingface.co/facebook/spacetimer-nano",
+      "weightsUrl": "https://huggingface.co/facebook/spacetimer-nano",
+      "license": "fair-noncommercial-research-license",
+      "note": "Flow-matching fine-tune of the ~7B trainable diffusion parameters (6,965,486,784 BF16 delta parameters across 3 safetensors shards, 13.9 GB) loaded on top of nvidia/Cosmos3-Nano revision 45666784803b3a7ad577e0def405f9afcc3bddb2 (OpenMDW-1.1), applying the identical correspondence-only conditioning architecture as Spacetimer."
+    }
+  ],
+  "architecture": {
+    "kind": "mixture-of-transformers",
+    "openWeights": true,
+    "license": "fair-noncommercial-research-license",
+    "weightsUrl": "https://huggingface.co/facebook/spacetimer-nano",
+    "modelCardUrl": "https://huggingface.co/facebook/spacetimer-nano",
+    "parameters": {
+      "total": {
+        "raw": "16B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "resolutions": [
+      "832x480",
+      "480x832",
+      "736x544",
+      "544x736",
+      "640x640"
+    ],
+    "aspectRatios": [
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1"
+    ],
+    "frameRates": [
+      "15",
+      "24"
+    ]
+  },
+  "modalities": {
+    "input": [
+      "video",
+      "text",
+      "structured-data"
+    ],
+    "output": [
+      "video"
+    ],
+    "inputFormats": [
+      "mp4"
+    ],
+    "outputFormats": [
+      "mp4"
+    ],
+    "ingestionPaths": {
+      "video": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "video_input": true
+  },
+  "description": {
+    "zh-CN": "Spacetimer-Nano 是 Meta Reality Labs 在 Spacetimer 家族推出的轻量化时空视频重拍模型，基于 16B 参数 NVIDIA Cosmos 3 Nano 底座微调约 7B 可训练参数，以 13.9 GB 增量权重遵循 FAIR 非商业研究许可开放。它沿用标准版 Spacetimer 相同的无相机矩阵与无时间嵌入对应关系条件机制，输入源视频、锚点视频、文本描述与目标视角 3D 词元位置，生成 81 帧 480p 五画幅无声视频，可在单张 40 GB 显存 GPU 上本地运行重拍与定格任务。",
+    "en": "Spacetimer-Nano is Meta Reality Labs' lightweight space-time video reshooting variant in the Spacetimer family, fine-tuning ~7B trainable parameters via flow matching on the 16B-parameter NVIDIA Cosmos 3 Nano Mixture-of-Transformers backbone and releasing 13.9 GB of BF16 delta weights under the FAIR Noncommercial Research License alongside separate OpenMDW-1.1 base weights. Sharing the exact correspondence-only conditioning recipe, Wan2.2 VAE tokenization, and inference codebase of the 64B Spacetimer model without camera matrices or timestamps, it maps a source clip, retimed anchor video, caption, and projected target-view token positions to 81-frame 480p silent MP4 outputs across five aspect ratios. Designed for single-40GB-GPU execution (37 GiB peak memory), it brings bullet-time, camera reshooting, and retiming to accessible research hardware."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01.1",
+      "factFingerprint": "sha256:1c5ccc2e3103ba466d00c40c4577bee90444919d85ca96b9759608587dfca939",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01.1",
+      "factFingerprint": "sha256:1c5ccc2e3103ba466d00c40c4577bee90444919d85ca96b9759608587dfca939",
+      "reviewedAt": "2027-01-01"
+    }
+  },
+  "docsUrl": "https://facebookresearch.github.io/spacetimer/",
+  "tags": [
+    "meta",
+    "meta-reality-labs",
+    "spacetimer",
+    "spacetimer-nano",
+    "video-reshooting",
+    "video-editing",
+    "video-generation",
+    "4d-video",
+    "cosmos-3",
+    "cosmos-3-nano",
+    "flow-matching",
+    "delta-weights",
+    "lightweight",
+    "open-weights",
+    "fair-noncommercial-research-license"
+  ],
+  "sources": [
+    "source:meta/hf-spacetimer-nano",
+    "source:meta/github-spacetimer",
+    "source:meta/project-spacetimer",
+    "source:meta/arxiv-2612-47338"
+  ],
+  "evidence": {
+    "/release/date": {
+      "source": "source:meta/hf-spacetimer-nano",
+      "locator": "Hugging Face facebook/spacetimer-nano weights commit 9409db3db2179664862bdedf362f80e137af2a7a pushed 2026-12-31T16:13:25Z; GitHub facebookresearch/spacetimer code commit e6f5ba96 pushed 2026-12-31T16:13:09Z; project-page release 2026-12-31T09:56:34Z"
+    },
+    "/architecture/parameters/total": {
+      "source": "source:meta/arxiv-2612-47338",
+      "locator": "Section 4 (Models and implementation): Cosmos 3 Nano backbone (16B parameters, ~7B trainable); Hugging Face facebook/spacetimer-nano safetensors holds exact 6,965,486,784 BF16 fine-tuned delta parameters (13.9 GB, 3 shards, 405 tensors)"
+    },
+    "/architecture/license": {
+      "source": "source:meta/hf-spacetimer-nano",
+      "locator": "README.md License section and LICENSE: FAIR Noncommercial Research License v1 (Dec 22, 2025) for Spacetimer-Nano delta weights and inference code; nvidia/Cosmos3-Nano base weights downloaded separately under OpenMDW-1.1"
+    },
+    "/limits/resolutions": {
+      "source": "source:meta/hf-spacetimer-nano",
+      "locator": "README.md Model Details: 81 frames at 480p (24 or 15 fps, no audio) on five canvases: 16:9 (832x480), 9:16 (480x832), 4:3 (736x544), 3:4 (544x736), and 1:1 (640x640)"
+    }
+  },
+  "notes": "Distributed exclusively as 13.9 GB BF16 delta weights (6,965,486,784 parameters across 405 tensors) that overlay nvidia/Cosmos3-Nano revision 45666784803b3a7ad577e0def405f9afcc3bddb2 (~30 GB, OpenMDW-1.1), paired with the Qwen3-VL tokenizer and Wan2.2 VAE (81 frames -> 21 latent frames, 32x32 pixel patches = 8,190 tokens per 480p clip). Request directories bundle source.mp4, anchor.mp4, caption.txt, and token_positions.npy (target-view 3D projections estimated via VGGT-Omega or MapAnything). Default sampler uses 30 steps, CFG 6.0, shift 5.0; runs on a single 40 GB+ GPU (37 GiB peak on 1 GPU; ~64 s on 1x B200 or ~15 s on 8x B200 with context parallelism). Trained 20k steps on 80 B200 GPUs (~20 h, ~1,600 B200 GPU-hours). Non-commercial research license only; no hosted API or commercial tariff exists as of 2027-01-01."
+}

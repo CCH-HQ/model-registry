@@ -1,0 +1,175 @@
+{
+  "name": "Spacetimer",
+  "family": "family:meta/spacetimer",
+  "publisher": "org:meta/meta",
+  "revision": "2027-01-01.1",
+  "tasks": [
+    "video-editing",
+    "video-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-31",
+    "dateStatus": "confirmed",
+    "source": "source:meta/hf-spacetimer",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2026-12-29",
+        "source": "source:meta/arxiv-2612-47338",
+        "sourceKind": "benchmark_paper",
+        "note": "Technical paper arXiv:2612.47338 submitted on 2026-12-29T20:39:26Z prior to public project page, inference code, and Hugging Face delta-weight release on 2026-12-31."
+      }
+    ]
+  },
+  "derivedFrom": [
+    {
+      "baseModel": "model:nvidia/cosmos-3-super",
+      "method": "finetune",
+      "author": "org:meta/meta",
+      "modelCard": "https://huggingface.co/facebook/spacetimer",
+      "weightsUrl": "https://huggingface.co/facebook/spacetimer",
+      "license": "fair-noncommercial-research-license",
+      "note": "Flow-matching fine-tune of the ~31B trainable diffusion parameters (31,235,805,376 BF16 delta parameters across 13 safetensors shards, 62.5 GB) loaded on top of nvidia/Cosmos3-Super revision 73d5746645961a0ec9607123a003bd9c1f8a0282 (OpenMDW-1.1), removing explicit camera conditioning in favor of anchor-video and projected 3D token-position correspondence."
+    }
+  ],
+  "architecture": {
+    "kind": "mixture-of-transformers",
+    "openWeights": true,
+    "license": "fair-noncommercial-research-license",
+    "weightsUrl": "https://huggingface.co/facebook/spacetimer",
+    "modelCardUrl": "https://huggingface.co/facebook/spacetimer",
+    "parameters": {
+      "total": {
+        "raw": "64B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "resolutions": [
+      "832x480",
+      "480x832",
+      "736x544",
+      "544x736",
+      "640x640"
+    ],
+    "aspectRatios": [
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1"
+    ],
+    "frameRates": [
+      "15",
+      "24"
+    ]
+  },
+  "modalities": {
+    "input": [
+      "video",
+      "text",
+      "structured-data"
+    ],
+    "output": [
+      "video"
+    ],
+    "inputFormats": [
+      "mp4"
+    ],
+    "outputFormats": [
+      "mp4"
+    ],
+    "ingestionPaths": {
+      "video": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "video_input": true
+  },
+  "description": {
+    "zh-CN": "Spacetimer 是 Meta Reality Labs 推出的开放权重时空视频重拍模型，基于 64B 参数 NVIDIA Cosmos 3 Super 底座以流匹配微调约 31B 可训练参数（以 62.5 GB 增量权重遵循 FAIR 非商业研究许可发布）。模型摒弃显式相机矩阵、光线与时间嵌入，仅凭按时间映射挑选的锚点视频与投影至目标视角的 3D 词元位置联合自注意力生成 81 帧 480p（15/24 fps、五种画幅）无声视频，支持子弹时间、倒放、慢动作及零样本防抖与立体转换。",
+    "en": "Spacetimer is an open-weights space-time video reshooting model from Meta Reality Labs built by flow-matching fine-tuning of ~31B trainable parameters on the 64B-parameter NVIDIA Cosmos 3 Super Mixture-of-Transformers backbone, distributed as 62.5 GB BF16 delta weights under the FAIR Noncommercial Research License alongside separate OpenMDW-1.1 base weights. Rather than taking explicit camera matrices, ray encodings, or timestamps, it feeds the source video, a retimed anchor video, a caption, and projected target-view 3D token positions into joint self-attention with Wan2.2 VAE tokenization. Generating 81-frame 480p silent MP4 clips at 15 or 24 fps across five aspect ratios, it unifies novel camera trajectories, bullet-time freezes, time reversal, handheld stabilization, and zero-shot stereo conversion."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01.1",
+      "factFingerprint": "sha256:217934b6635468c7f3d8f556daa24795ed8b194de703ca32910471e33ffece58",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/derivedFrom",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01.1",
+      "factFingerprint": "sha256:217934b6635468c7f3d8f556daa24795ed8b194de703ca32910471e33ffece58",
+      "reviewedAt": "2027-01-01"
+    }
+  },
+  "docsUrl": "https://facebookresearch.github.io/spacetimer/",
+  "tags": [
+    "meta",
+    "meta-reality-labs",
+    "spacetimer",
+    "video-reshooting",
+    "video-editing",
+    "video-generation",
+    "4d-video",
+    "cosmos-3",
+    "cosmos-3-super",
+    "flow-matching",
+    "delta-weights",
+    "open-weights",
+    "fair-noncommercial-research-license"
+  ],
+  "sources": [
+    "source:meta/hf-spacetimer",
+    "source:meta/github-spacetimer",
+    "source:meta/project-spacetimer",
+    "source:meta/arxiv-2612-47338"
+  ],
+  "evidence": {
+    "/release/date": {
+      "source": "source:meta/hf-spacetimer",
+      "locator": "Hugging Face facebook/spacetimer weights commit 58d474d5d82c8dcfacd6e812cdaf98f8fa64be98 pushed 2026-12-31T16:13:24Z; GitHub facebookresearch/spacetimer code commit e6f5ba96 pushed 2026-12-31T16:13:09Z; project-page release 2026-12-31T09:56:34Z"
+    },
+    "/architecture/parameters/total": {
+      "source": "source:meta/arxiv-2612-47338",
+      "locator": "Section 4 (Models and implementation): Cosmos 3 Super backbone (64B parameters, ~31B trainable); Hugging Face facebook/spacetimer safetensors holds exact 31,235,805,376 BF16 fine-tuned delta parameters (62.5 GB, 13 shards, 713 tensors)"
+    },
+    "/architecture/license": {
+      "source": "source:meta/hf-spacetimer",
+      "locator": "README.md License section and LICENSE: FAIR Noncommercial Research License v1 (Dec 22, 2025) for Spacetimer delta weights and inference code; nvidia/Cosmos3-Super base weights downloaded separately under OpenMDW-1.1"
+    },
+    "/limits/resolutions": {
+      "source": "source:meta/hf-spacetimer",
+      "locator": "README.md Model Details: 81 frames at 480p (24 or 15 fps, no audio) on five canvases: 16:9 (832x480), 9:16 (480x832), 4:3 (736x544), 3:4 (544x736), and 1:1 (640x640)"
+    }
+  },
+  "notes": "Distributed exclusively as 62.5 GB BF16 delta weights (31,235,805,376 parameters across 713 tensors) that overlay nvidia/Cosmos3-Super revision 73d5746645961a0ec9607123a003bd9c1f8a0282 (~128 GB, OpenMDW-1.1), paired with the Qwen3-VL tokenizer and Wan2.2 VAE (81 frames -> 21 latent frames, 32x32 pixel patches = 8,190 tokens per 480p clip). Request directories bundle source.mp4, anchor.mp4, caption.txt, and token_positions.npy (target-view 3D projections estimated via VGGT-Omega or MapAnything). Default sampler uses 30 steps, CFG 6.0, shift 5.0; hardware requirements are 1x180 GB, 2x80 GB, or 8x40 GB GPUs. Trained 20k steps (40 clips/step) on 80 GB300 GPUs (~42 h). Paper supplementary also demonstrates zero-shot 720p inference. Non-commercial research license only; no hosted API or commercial tariff exists as of 2027-01-01."
+}

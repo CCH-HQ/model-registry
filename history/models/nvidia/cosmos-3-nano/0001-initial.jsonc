@@ -1,0 +1,256 @@
+{
+  "changeId": "chg-2027-01-01-models-nvidia-cosmos-3-nano-0001",
+  "subject": "model:nvidia/cosmos-3-nano",
+  "subjectPath": "models/nvidia/cosmos-3-nano/model.jsonc",
+  "revision": "2027-01-01.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01"
+  },
+  "recordedAt": "2027-01-01T14:21:17Z",
+  "observedAt": "2027-01-01",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for NVIDIA Cosmos 3 Nano (required traceable base model for Meta Spacetimer-Nano, CCH-HQ/model-registry#14).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "mixture-of-transformers",
+        "openWeights": true,
+        "license": "OpenMDW-1.1",
+        "weightsUrl": "https://huggingface.co/nvidia/Cosmos3-Nano",
+        "modelCardUrl": "https://huggingface.co/nvidia/Cosmos3-Nano",
+        "parameters": {
+          "total": {
+            "raw": "16B",
+            "exact": 15750057456
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "NVIDIA Cosmos 3 Nano 是英伟达在 Cosmos 系列推出的轻量化全模态开放权重世界基础模型，与旗舰 64B 版本同属第三代架构并接续前代 Cosmos 预测与迁移能力。模型采用 16B 参数（精确 15,750,057,456 参数）双塔混合 Transformer，推理塔支持 256K 上下文，扩散生成塔支持 256p 至 720p 图视频、48kHz 立体声音频及机器人动作轨迹，遵循 OpenMDW-1.1 许可，面向低延迟物理仿真与多模态后训练基座。",
+        "en": "NVIDIA Cosmos 3 Nano is NVIDIA's lightweight open-weights omnimodal world foundation model in the Cosmos 3 generation, consolidating earlier Cosmos prediction and transfer capabilities into a compact 16B-parameter (15,750,057,456 exact BF16 parameters) counterpart to the 64B Cosmos 3 Super. Built on a dual-tower Mixture-of-Transformers architecture pairing a 256K-context autoregressive reasoning tower with a continuous diffusion generation tower, it accepts and synthesizes text, 256p to 720p images and video, 48kHz stereo audio, and robot action trajectories across common aspect ratios under the OpenMDW-1.1 license. It targets low-latency physical AI video and action reasoning, robotics simulation, synthetic data generation, and efficient downstream fine-tuning."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-01.1",
+          "factFingerprint": "sha256:873615da57e87db2ecbefd3435081193bbc9a6be620395e86bece3139cd8d717",
+          "reviewedAt": "2027-01-01"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-01.1",
+          "factFingerprint": "sha256:873615da57e87db2ecbefd3435081193bbc9a6be620395e86bece3139cd8d717",
+          "reviewedAt": "2027-01-01"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://www.nvidia.com/en-us/ai/cosmos/"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": {
+          "source": "source:nvidia/cosmos-3-press-release",
+          "locator": "NVIDIA press release (2026-05-31): Cosmos 3 Super and Cosmos 3 Nano available on Hugging Face and GitHub; confirmed by nvidia/Cosmos3-Nano README Release Date 05/31/2026"
+        },
+        "/architecture/parameters/total": {
+          "source": "source:nvidia/hf-cosmos-3-nano",
+          "locator": "README.md lists 16B trainable parameters; Hugging Face safetensors metadata reports exact BF16 parameter count 15,750,057,456 (31.5 GB totalFileSize)"
+        },
+        "/limits/contextWindow": {
+          "source": "source:nvidia/hf-cosmos-3-nano",
+          "locator": "README.md Reasoner Input: Up to 256K tokens (context window); config.json text_config.max_position_embeddings = 262144 (36 layers, hidden_size 4096)"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:nvidia/cosmos"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "vision": true,
+        "video_input": true,
+        "audio_input": true,
+        "audio_output": true,
+        "image_output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": {
+          "raw": "256K",
+          "exact": 262144
+        },
+        "maxInputTokens": 4096,
+        "resolutions": [
+          "256p",
+          "480p",
+          "720p"
+        ],
+        "aspectRatios": [
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "sampleRatesHz": [
+          48000
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "structured-data"
+        ],
+        "output": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "structured-data"
+        ],
+        "inputFormats": [
+          "jpeg",
+          "png",
+          "webp",
+          "mp4",
+          "json"
+        ],
+        "outputFormats": [
+          "jpeg",
+          "mp4",
+          "json"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "NVIDIA Cosmos 3 Nano"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "lightweight",
+        "specialized",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:nvidia/nvidia"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-05-31",
+        "dateStatus": "confirmed",
+        "source": "source:nvidia/cosmos-3-press-release",
+        "sourceKind": "press_release"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-01.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:nvidia/cosmos-3-press-release",
+        "source:nvidia/hf-cosmos-3-nano",
+        "source:nvidia/cosmos-portal"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "cosmos",
+        "cosmos-3",
+        "cosmos-3-nano",
+        "physical-ai",
+        "world-model",
+        "omnimodal",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "world-simulation",
+        "video-generation",
+        "image-generation",
+        "video-understanding",
+        "image-understanding"
+      ]
+    }
+  ],
+  "sources": [
+    "source:nvidia/cosmos-3-press-release",
+    "source:nvidia/hf-cosmos-3-nano",
+    "source:nvidia/cosmos-portal"
+  ]
+}
