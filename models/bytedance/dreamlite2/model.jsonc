@@ -1,0 +1,143 @@
+{
+  "name": "DreamLite2",
+  "family": "family:bytedance/dreamlite",
+  "publisher": "org:bytedance/bytedance",
+  "revision": "2027-01-01.1",
+  "tasks": [
+    "image-generation",
+    "image-editing"
+  ],
+  "positioning": [
+    "open-weights",
+    "lightweight",
+    "edge",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-30",
+    "dateStatus": "confirmed",
+    "source": "source:bytedance/hf-dreamlite2",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2026-12-08",
+        "source": "source:bytedance/arxiv-2612-12225",
+        "sourceKind": "benchmark_paper",
+        "note": "Technical paper arXiv:2612.12225 submitted on 2026-12-08 (v1, revised 2026-12-10 v3) prior to public inference code and Hugging Face weight release on 2026-12-30."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "hybrid-dit",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://huggingface.co/ByteDance/DreamLite2/tree/main/DreamLite2-base",
+    "modelCardUrl": "https://huggingface.co/ByteDance/DreamLite2",
+    "parameters": {
+      "total": {
+        "raw": "0.39B",
+        "exact": 387136096
+      }
+    }
+  },
+  "limits": {
+    "resolutions": [
+      "512x512",
+      "1024x1024",
+      "512x2048"
+    ]
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "image_output": true
+  },
+  "description": {
+    "zh-CN": "DreamLite2 是字节跳动在 DreamLite 家族发布的开放权重端侧统一图像生成与编辑模型（DreamLite2-base），权重遵循 CC BY-NC 4.0。承接一代剪枝 U-Net，它升级为 0.39B 参数混合扩散 Transformer（首尾全注意力、中间 16 层线性注意力），经 TAEF2 与潜空间下采样实现 32 倍压缩，配 Qwen3.5-0.8B 编码器与 3D-RoPE，20 步流匹配覆盖文生图、单图及多图指令编辑与手绘标注编辑，支持多宽高比输出。",
+    "en": "DreamLite2 is ByteDance's open-weights on-device unified image generation and editing model (released as the DreamLite2-base checkpoint under CC BY-NC 4.0), succeeding the pruned U-Net architecture of DreamLite. Built around a 0.39B-parameter Hybrid Diffusion Transformer (two initial and two final full-attention blocks bracketing sixteen linear-attention blocks) paired with a Qwen3.5-0.8B text encoder, 3D-RoPE conditioning, and a TAEF2 autoencoder with convolutional downsampling wings, it achieves 32x overall spatial downsampling so 1024x1024 inputs compress to 32x32 visual tokens. Trained via progressive omni pretraining and task-routed multi-teacher on-policy distillation, the 20-step flow-matching base model unifies text-to-image synthesis, instruction-guided single-image editing, interactive freehand-annotation editing, and ordered multi-image composition across flexible resolutions and aspect ratios."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01.1",
+      "factFingerprint": "sha256:efd43a2c3ebc34bd2131ffdae1e92182133cf85e7c783a1fafef50bc4d15931f",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01.1",
+      "factFingerprint": "sha256:efd43a2c3ebc34bd2131ffdae1e92182133cf85e7c783a1fafef50bc4d15931f",
+      "reviewedAt": "2027-01-01"
+    }
+  },
+  "docsUrl": "https://github.com/bytedance/DreamLite2",
+  "tags": [
+    "bytedance",
+    "dreamlite",
+    "dreamlite2",
+    "dreamlite2-base",
+    "hybrid-dit",
+    "flow-matching",
+    "on-device",
+    "mobile",
+    "image-generation",
+    "image-editing",
+    "multi-image-editing",
+    "open-weights",
+    "cc-by-nc-4.0"
+  ],
+  "sources": [
+    "source:bytedance/hf-dreamlite2",
+    "source:bytedance/github-dreamlite2",
+    "source:bytedance/arxiv-2612-12225"
+  ],
+  "evidence": {
+    "/release/date": {
+      "source": "source:bytedance/hf-dreamlite2",
+      "locator": "Hugging Face ByteDance/DreamLite2 createdAt 2026-12-30T12:01:33Z and model bundle upload 2026-12-30T13:32:46Z; GitHub bytedance/DreamLite2 standalone inference release finalized 2026-12-30T11:28:41Z (News: [2026.12])"
+    },
+    "/architecture/parameters/total": {
+      "source": "source:bytedance/hf-dreamlite2",
+      "locator": "DreamLite2-base/transformer/diffusion_pytorch_model.safetensors: 387,136,096 FP32 parameters (604 tensors) for the 0.39B Hybrid DiT denoising backbone; bundled alongside Qwen3.5-0.8B text encoder and TAEF2 VAE"
+    },
+    "/architecture/license": {
+      "source": "source:bytedance/hf-dreamlite2",
+      "locator": "README.md License section and WEIGHTS_LICENSE: CC BY-NC 4.0 (commercial use not permitted); inference code is Apache-2.0 and TAESD is MIT"
+    },
+    "/limits/resolutions": {
+      "source": "source:bytedance/github-dreamlite2",
+      "locator": "README.md: supports flexible resolutions and aspect ratios including 1024x1024 and panoramic 512x2048; arXiv:2612.12225 Section 4.1 trains on 512px and 1024px aspect-ratio buckets"
+    }
+  },
+  "notes": "Published as the DreamLite2-base checkpoint inside huggingface.co/ByteDance/DreamLite2 (DreamLite2Pipeline, default 20 flow-matching steps with CFG / 3-branch dual-CFG for editing). The 0.39B (387,136,096 exact) parameter figure refers to the Hybrid DiT denoising backbone (DreamLite2Transformer2DModel: 2 initial full-attention + 16 middle linear-attention + 2 final full-attention blocks, down_blocks=3, up_blocks=3, in_channels=32, cross_attention_dim=1152); the full Diffusers bundle also includes Qwen3.5-0.8B (Qwen3_5ForConditionalGeneration) as text encoder and TAEF2 as VAE. Supports up to 4 ordered reference images for editing/composition. Weights are CC BY-NC 4.0 (non-commercial); no hosted API or commercial tariff exists as of 2027-01-01."
+}

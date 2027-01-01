@@ -1,0 +1,158 @@
+{
+  "name": "DreamLite2-mobile",
+  "family": "family:bytedance/dreamlite",
+  "publisher": "org:bytedance/bytedance",
+  "revision": "2027-01-01.1",
+  "tasks": [
+    "image-generation",
+    "image-editing"
+  ],
+  "positioning": [
+    "open-weights",
+    "lightweight",
+    "edge",
+    "fast",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-30",
+    "dateStatus": "confirmed",
+    "source": "source:bytedance/hf-dreamlite2",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2026-12-08",
+        "source": "source:bytedance/arxiv-2612-12225",
+        "sourceKind": "benchmark_paper",
+        "note": "Technical paper arXiv:2612.12225 submitted on 2026-12-08 (v1, revised 2026-12-10 v3) prior to public inference code and Hugging Face weight release on 2026-12-30."
+      }
+    ]
+  },
+  "derivedFrom": [
+    {
+      "baseModel": "model:bytedance/dreamlite2",
+      "method": "step_distillation",
+      "author": "org:bytedance/bytedance",
+      "modelCard": "https://huggingface.co/ByteDance/DreamLite2",
+      "weightsUrl": "https://huggingface.co/ByteDance/DreamLite2/tree/main/DreamLite2-mobile",
+      "license": "CC-BY-NC-4.0",
+      "note": "Two-stage step distillation (OPD step distillation followed by DMD2) compressing 20-step CFG inference into 4-step single-branch CFG-free inference."
+    }
+  ],
+  "architecture": {
+    "kind": "hybrid-dit",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://huggingface.co/ByteDance/DreamLite2/tree/main/DreamLite2-mobile",
+    "modelCardUrl": "https://huggingface.co/ByteDance/DreamLite2",
+    "parameters": {
+      "total": {
+        "raw": "0.39B",
+        "exact": 387136096
+      }
+    }
+  },
+  "limits": {
+    "resolutions": [
+      "512x512",
+      "1024x1024",
+      "512x2048"
+    ]
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "image_output": true
+  },
+  "description": {
+    "zh-CN": "DreamLite2-mobile 是字节跳动由 DreamLite2 基础版经两阶段步数蒸馏得到的端侧加速图像生成与编辑模型，归属 DreamLite 家族，权重遵循 CC BY-NC 4.0。它沿用 0.39B 参数混合注意力 DiT、32 倍压缩 TAEF2 与 Qwen3.5-0.8B 文本编码器，通过 OPD 与 DMD2 蒸馏压缩至默认 4 步单分支免 CFG 流匹配推理，保留文生图、单图与最多四图参考编辑及手绘标注编辑，面向手机端本地离线创作。",
+    "en": "DreamLite2-mobile is ByteDance's four-step distilled mobile variant of DreamLite2 in the DreamLite family, distributed as CC BY-NC 4.0 open weights for low-latency on-device visual synthesis and editing. Retaining the 0.39B-parameter Hybrid Diffusion Transformer backbone (full and linear attention), Qwen3.5-0.8B text encoder, 3D-RoPE conditioning, and 32x spatial downsampling TAEF2 pipeline, it applies two-stage step distillation combining on-policy distillation with DMD2 to replace 20-step multi-branch guidance with single-branch, CFG-free four-step flow matching. It preserves unified text-to-image generation, instruction-guided single-image editing, freehand-annotation editing, and ordered multi-image composition across flexible aspect ratios and 1024x1024 outputs, targeting responsive offline mobile creative tools and edge editing workflows."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01.1",
+      "factFingerprint": "sha256:62dee5ac4b82592c5f8f53a4e810e0d71c4f7a11b66bd8567d5e16d525c8b97e",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01.1",
+      "factFingerprint": "sha256:62dee5ac4b82592c5f8f53a4e810e0d71c4f7a11b66bd8567d5e16d525c8b97e",
+      "reviewedAt": "2027-01-01"
+    }
+  },
+  "docsUrl": "https://github.com/bytedance/DreamLite2",
+  "tags": [
+    "bytedance",
+    "dreamlite",
+    "dreamlite2",
+    "dreamlite2-mobile",
+    "distilled",
+    "4-step",
+    "cfg-free",
+    "hybrid-dit",
+    "flow-matching",
+    "on-device",
+    "mobile",
+    "image-generation",
+    "image-editing",
+    "multi-image-editing",
+    "open-weights",
+    "cc-by-nc-4.0"
+  ],
+  "sources": [
+    "source:bytedance/hf-dreamlite2",
+    "source:bytedance/github-dreamlite2",
+    "source:bytedance/arxiv-2612-12225"
+  ],
+  "evidence": {
+    "/release/date": {
+      "source": "source:bytedance/hf-dreamlite2",
+      "locator": "Hugging Face ByteDance/DreamLite2 createdAt 2026-12-30T12:01:33Z and model bundle upload 2026-12-30T13:32:46Z; GitHub bytedance/DreamLite2 standalone inference release finalized 2026-12-30T11:28:41Z (News: [2026.12])"
+    },
+    "/architecture/parameters/total": {
+      "source": "source:bytedance/hf-dreamlite2",
+      "locator": "DreamLite2-mobile/transformer/diffusion_pytorch_model.safetensors: 387,136,096 BF16 parameters (604 tensors) for the 0.39B Hybrid DiT denoising backbone; bundled alongside Qwen3.5-0.8B text encoder and TAEF2 VAE"
+    },
+    "/architecture/license": {
+      "source": "source:bytedance/hf-dreamlite2",
+      "locator": "README.md License section and WEIGHTS_LICENSE: CC BY-NC 4.0 (commercial use not permitted); inference code is Apache-2.0 and TAESD is MIT"
+    },
+    "/limits/resolutions": {
+      "source": "source:bytedance/github-dreamlite2",
+      "locator": "README.md: supports flexible resolutions and aspect ratios including 1024x1024 and panoramic 512x2048; arXiv:2612.12225 Section 4.1 trains on 512px and 1024px aspect-ratio buckets"
+    }
+  },
+  "notes": "Published as the DreamLite2-mobile checkpoint inside huggingface.co/ByteDance/DreamLite2 (DreamLite2MobilePipeline, default 4 flow-matching steps, single conditional branch, CFG-free). Shares the identical 0.39B (387,136,096 exact, BF16 safetensors) Hybrid DiT backbone architecture with DreamLite2 alongside Qwen3.5-0.8B text encoder and TAEF2 VAE. Official on-device 1024x1024 latency reported in GitHub README / arXiv:2612.12225: iPhone 17 Pro 1.926s T2I (1791.0 MiB peak) and 2.782s 1-input editing (2458.0 MiB peak, 1485.55 MiB deployed model size); Xiaomi 15 Pro 2.069s T2I (1385.3 MiB peak) and 6.866s 1-input editing (1245.25 MiB deployed model size). Weights are CC BY-NC 4.0 (non-commercial); no hosted API or commercial tariff exists as of 2027-01-01."
+}
