@@ -1,0 +1,75 @@
+{
+  "lab": "org:river-ai/river-ai",
+  "group": "open_weights",
+  "baselineDate": "2027-01-01",
+  "scope": {
+    "includeRetired": false,
+    "includeOpenWeightsOnly": true,
+    "includePreview": true,
+    "notes": "Audited River AI first-party foundation releases across river.ai/blog, huggingface.co/riverai-org, docs.river.ai/guides/inference-models/, and console.river.ai/api/public/pricing on 2027-01-01. Third-party open models hosted on River Cloud are excluded from River AI's first-party model catalog."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://huggingface.co/riverai-org",
+      "kind": "model_hub",
+      "label": "River AI Hugging Face Organization",
+      "checkedAt": "2027-01-01"
+    },
+    {
+      "url": "https://river.ai/blog",
+      "kind": "release_notes",
+      "label": "River AI Official Blog",
+      "checkedAt": "2027-01-01"
+    },
+    {
+      "url": "https://docs.river.ai/guides/inference-models/",
+      "kind": "models_docs",
+      "label": "River AI Supported Models Documentation",
+      "checkedAt": "2027-01-01"
+    },
+    {
+      "url": "https://river.ai/pricing",
+      "kind": "pricing_page",
+      "label": "River AI Pricing Page",
+      "checkedAt": "2027-01-01"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "River-1-Base",
+      "modelRef": "model:river-ai/river-1-base",
+      "status": "covered"
+    },
+    {
+      "officialName": "River-0-Base",
+      "status": "excluded",
+      "reason": "Internal earlier research checkpoint (23.4B active, 6.5T tokens) cited for scaling comparison in the River-1-Base blog post; weights and API are not publicly released."
+    },
+    {
+      "officialName": "river-decider-v0",
+      "status": "pending",
+      "reason": "Apache-2.0 fine-tune based on Qwen3.8-27B-FP8 published at huggingface.co/riverai-org/river-decider-v0 on 2026-12-31; outside initial River-1-Base onboarding scope and tracked for follow-up."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "River-1-Base hosted inference",
+      "status": "unpriced",
+      "reason": "Open-weights-only foundation base checkpoint published on Hugging Face; not listed in River AI's public inference pricing API (console.river.ai/api/public/pricing) as of 2027-01-01."
+    }
+  ],
+  "pendingItems": [
+    {
+      "kind": "icon",
+      "subject": "org:river-ai/river-ai",
+      "reason": "River AI Terms of Service §3 and River Open Model License §6 reserve trademark and logo rights without an open redistribution license; linkOnly icon metadata recorded.",
+      "source": "source:river-ai/terms-of-service"
+    },
+    {
+      "kind": "model",
+      "subject": "riverai-org/river-decider-v0",
+      "reason": "Fine-tuned Qwen3.8-27B-FP8 checkpoint on Hugging Face riverai-org; deferred to follow-up.",
+      "source": "source:river-ai/hf-org"
+    }
+  ]
+}

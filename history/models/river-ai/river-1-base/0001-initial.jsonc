@@ -1,0 +1,232 @@
+{
+  "changeId": "model-river-ai-river-1-base-0001-initial",
+  "subject": "model:river-ai/river-1-base",
+  "subjectPath": "models/river-ai/river-1-base/model.jsonc",
+  "revision": "2027-01-01.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-12-31"
+  },
+  "recordedAt": "2027-01-01T09:22:06Z",
+  "observedAt": "2027-01-01",
+  "actor": {
+    "id": "maintainer:cch-hq-core",
+    "role": "maintainer",
+    "identity": "ding113"
+  },
+  "reason": "Initial onboarding of River-1-Base open-weight foundation base model released 2026-12-31 (Ref CCH-HQ/model-registry#3).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "River Open Model License Agreement",
+        "weightsUrl": "https://huggingface.co/riverai-org/River-1-Base",
+        "modelCardUrl": "https://huggingface.co/riverai-org/River-1-Base",
+        "parameters": {
+          "total": {
+            "raw": "2.66T",
+            "exact": 2661500656025
+          },
+          "activePerToken": {
+            "raw": "52.8B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "River-1-Base 是 River AI 在 River Open Model License 许可下发布的 2.66 万亿总参数、单步激活 528 亿参数的稀疏潜空间混合专家开源预训练基座模型，承接内部 River-0-Base 架构路线并支持百万词元原生上下文。全模型采用 62 层无稠密层 Latent MoE 骨干、4 流 DS-mHC 连接、3:1 局部 GQA 与全局投影 MLA 混合注意力及 2347 亿 Engram 条件记忆表，专攻代码、数学、科学推理与长上下文，面向后训练、强化学习与蒸馏，未经对话指令微调。",
+        "en": "River-1-Base is River AI's 2.66-trillion-parameter open-weight sparse Latent Mixture-of-Experts foundation base model activating 52.8 billion parameters per token across a native 1,048,576-token context window, released under the River Open Model License. Scaling up from River AI's earlier internal River-0-Base research lineage, all 62 layers run top-16 of 1,536 routed SwiGLU experts in a 4,096-dim latent space with two shared experts, paired with 4-stream DS-mHC connections, 3:1 local sliding-window GQA and global Projected MLA attention, and 234.7B Engram conditional memory tables. Trained on 15.42T tokens as a pure pretrained base checkpoint without instruction tuning, it prioritizes code, mathematics, scientific reasoning, long-context workloads, and custom SFT, RL, or distillation pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/family",
+            "/tasks",
+            "/positioning",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:928cb4fa18dd45324694b3a97b65f591c41f1428f150708444bc12a99cef1eb4",
+          "reviewedAt": "2027-01-01"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/family",
+            "/tasks",
+            "/positioning",
+            "/stage",
+            "/release",
+            "/architecture",
+            "/limits",
+            "/modalities"
+          ],
+          "factFingerprint": "sha256:928cb4fa18dd45324694b3a97b65f591c41f1428f150708444bc12a99cef1eb4",
+          "reviewedAt": "2027-01-01"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://river.ai/river-1-base"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:river-ai/blog-river-1-base",
+          "source:river-ai/hf-river-1-base"
+        ],
+        "/architecture/parameters/total": [
+          "source:river-ai/hf-river-1-base",
+          "source:river-ai/blog-river-1-base"
+        ],
+        "/architecture/parameters/activePerToken": [
+          "source:river-ai/blog-river-1-base"
+        ],
+        "/architecture/license": [
+          "source:river-ai/hf-river-1-base",
+          "source:river-ai/blog-river-1-base"
+        ],
+        "/limits/contextWindow": [
+          "source:river-ai/hf-river-1-base",
+          "source:river-ai/blog-river-1-base"
+        ],
+        "/stage": [
+          "source:river-ai/hf-river-1-base",
+          "source:river-ai/pricing"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:river-ai/river"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 1048576
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "River-1-Base"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Pure pretrained foundation base checkpoint (Hugging Face repo riverai-org/River-1-Base, 254 safetensors shards, 5.32 TB BF16+F32). Active non-embedding matmul parameter count is 52.80B per token (53.10B including gated norms/gates/convs; 54.15B including the untied 128,256-vocab LM head). River Open Model License Agreement (effective 2026-12-31) permits commercial use, fine-tuning, RL, distillation, and redistribution provided externally distributed derivative models include 'River' in their name (§10)."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "frontier",
+        "open-weights",
+        "reasoning"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:river-ai/river-ai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-31",
+        "dateStatus": "confirmed",
+        "source": "source:river-ai/blog-river-1-base",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-01.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:river-ai/blog-river-1-base",
+        "source:river-ai/hf-river-1-base",
+        "source:river-ai/pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "open-weights",
+        "base-model",
+        "moe",
+        "latent-moe",
+        "long-context",
+        "code",
+        "math"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "code",
+        "reasoning"
+      ]
+    }
+  ],
+  "sources": [
+    "source:river-ai/blog-river-1-base",
+    "source:river-ai/hf-river-1-base",
+    "source:river-ai/pricing"
+  ]
+}
