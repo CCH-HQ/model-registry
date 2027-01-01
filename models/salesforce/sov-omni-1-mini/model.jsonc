@@ -1,0 +1,143 @@
+{
+  "name": "SOV-Omni-1-Mini",
+  "family": "family:salesforce/sov-omni",
+  "publisher": "org:salesforce/salesforce",
+  "revision": "2027-01-01.1",
+  "tasks": [
+    "audio-understanding",
+    "chat",
+    "reasoning",
+    "text-generation"
+  ],
+  "positioning": [
+    "specialized",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-03",
+    "dateStatus": "confirmed",
+    "source": "source:salesforce/blog-sov-omni-1-mini",
+    "sourceKind": "official_blog"
+  },
+  "derivedFrom": [
+    {
+      "baseModel": "model:google/gemma-4-31b-it",
+      "method": "ultravox-multimodal-alignment-sft-dpo-grpo",
+      "author": "org:salesforce/salesforce",
+      "modelCard": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+      "weightsUrl": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+      "license": "Apache-2.0",
+      "note": "Dense 60-layer Gemma 4 31B Instruct language backbone adapted via merged rank-8 LoRA through text/speech SFT, DPO, and GRPO reinforcement learning in simulated customer-service environments."
+    },
+    {
+      "baseModel": "model:openai/whisper-large-v3-turbo",
+      "method": "audio-encoder-lora-and-swiglu-projector",
+      "author": "org:salesforce/salesforce",
+      "modelCard": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+      "weightsUrl": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+      "license": "Apache-2.0",
+      "note": "Whisper Large v3 Turbo 16 kHz mono audio encoder (128 mel bins) adapted with rank-8 LoRA and bridged into Gemma 4 31B via 8x frame stacking (~6.25 audio embeddings/s, 375 audio tokens/min) and a SwiGLU projector."
+    }
+  ],
+  "architecture": {
+    "kind": "audio-llm",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+    "modelCardUrl": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+    "parameters": {
+      "total": {
+        "raw": "31.4B",
+        "exact": 31387279676
+      },
+      "activePerToken": {
+        "raw": "31.4B",
+        "exact": 31387279676
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 32768,
+    "sampleRatesHz": [
+      16000
+    ]
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ],
+    "ingestionPaths": {
+      "audio": "native"
+    }
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true
+  },
+  "features": {
+    "audio_input": true,
+    "function_calling": true,
+    "structured_output": true,
+    "reasoning": true,
+    "stream": true,
+    "open_weights": true
+  },
+  "docsUrl": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+  "sources": [
+    "source:salesforce/blog-sov-omni-1-mini",
+    "source:salesforce/hf-sov-omni-1-mini"
+  ],
+  "notes": "UltravoxModel architecture combining openai/whisper-large-v3-turbo (16 kHz mono, 128 mel bins) + 8x frame stacking (~6.25 audio embeddings/s, 375 audio tokens/min) + SwiGLU projector + google/gemma-4-31B-it (total 31,387,279,676 BF16 parameters). Documented serving context window is 32,768 tokens (--max-model-len 32768, ~87 min audio upper bound minus system prompt, tools, history, and reply), while text_config.max_position_embeddings inherits 262,144 from Gemma 4 31B. English-only audio in this initial release. Ships with an optional companion logistic reasoning router head (router/head.safetensors over google/embeddinggemma-2) to toggle enable_thinking per turn.",
+  "description": {
+    "zh-CN": "SOV-Omni-1-Mini 是 Salesforce 旗下 Sovereign AI 团队于 2026 年 12 月以 Apache 2.0 开源的音频原生语言模型，作为 SOV-Omni 家族首发版专为语音智能体构建。模型约 314 亿参数，融合 Whisper Large v3 Turbo 与 Gemma 4 31B 主干，支持 32K 上下文、16 kHz 英语语音及文本输入与文本/工具调用输出；端到端架构取代转写级联，经 SFT、DPO 与 GRPO 训练并支持可控思考及路由，适合多轮语音客服。",
+    "en": "SOV-Omni-1-Mini is an open-weight audio-native language model released under the Apache 2.0 license in December 2026 by Salesforce's Missionforce Sovereign AI team as the inaugural checkpoint in the SOV-Omni family for production voice agents. Totaling 31.4B parameters, it couples a Whisper Large v3 Turbo encoder with a Gemma 4 31B Instruct backbone via 8x frame stacking and a SwiGLU projector, offering a 32K-token context window that natively ingests 16 kHz mono English speech and text to produce text and tool calls. Unlike traditional ASR-plus-LLM cascades, its end-to-end audio-native architecture and SFT, DPO, and GRPO training in simulated customer-service environments support toggleable reasoning with an optional per-turn router for multi-turn spoken instruction following and policy-grounded tool use."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/release",
+        "/derivedFrom",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:fcb176db210dde215ba466655af5c1a1c81a12d1814a400a344d4bf3ce0a01e3",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/release",
+        "/derivedFrom",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/tasks",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:fcb176db210dde215ba466655af5c1a1c81a12d1814a400a344d4bf3ce0a01e3",
+      "reviewedAt": "2027-01-01"
+    }
+  }
+}
