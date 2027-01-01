@@ -1,0 +1,192 @@
+{
+  "name": "Agnes 3.1 Flash",
+  "family": "family:agnes-ai/agnes-text",
+  "publisher": "org:agnes-ai/agnes-ai",
+  "revision": "2027-01-01",
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "code",
+    "image-understanding",
+    "video-understanding"
+  ],
+  "positioning": [
+    "workhorse",
+    "fast",
+    "reasoning",
+    "open-weights"
+  ],
+  "stage": "preview",
+  "release": {
+    "date": "2026-12-31T09:49:42Z",
+    "dateStatus": "confirmed",
+    "source": "source:agnes-ai/hf-agnes-31-flash",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2026-12-31T09:49:16Z",
+        "source": "source:agnes-ai/hf-agnes-31-flash",
+        "sourceKind": "model_card",
+        "note": "Hugging Face repository Agnes-AI/Agnes-3.1-Flash created prior to the 'Release Agnes-3.1-Flash' commit at 2026-12-31T09:49:42Z (model card notes Snapshot 2026-12-31)."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+    "modelCardUrl": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+    "parameters": {
+      "total": {
+        "raw": "63.6B",
+        "exact": 63622313235,
+        "unit": "parameters"
+      },
+      "activePerToken": {
+        "raw": "4.4B",
+        "approximate": true,
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 1048576,
+    "maxOutputTokens": 65536
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "video": "native"
+    }
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true,
+    "defaultEffort": "xhigh",
+    "effortLevels": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "reasoning": true,
+    "function_calling": true,
+    "vision": true,
+    "video_input": true,
+    "stream": true,
+    "prompt_caching": true,
+    "context_caching_implicit": true
+  },
+  "description": {
+    "zh-CN": "Agnes 3.1 Flash 是 Agnes AI 的高效率 Apache-2.0 开放权重多模态稀疏混合专家模型，承接 Agnes 3.0 Flash 将上下文翻倍至 1M 并拓展图文视频理解。其 48 层解码器交替编排门控 DeltaNet 与稀疏注意力，结合权重共享循环中段块、约 42B 主体与 4.4B 激活参数、20B 主机内存 n-gram 表及 0.9B 单层多词元预测头兼顾吞吐与稳定，面向高频工具调用、敏捷代码迭代与 3D 原型开发，支持可调节思考强度与原生函数调用。",
+    "en": "Agnes 3.1 Flash is Agnes AI's high-efficiency, Apache-2.0 open-weight multimodal Mixture-of-Experts model, succeeding Agnes 3.0 Flash by doubling the context window to 1,048,576 tokens while adding native image and video inputs. Its 48-layer hybrid decoder interleaves Gated DeltaNet blocks with sparse attention and a weight-shared recurrent middle stage, activating about 4.4B parameters from a 42B language backbone alongside a 20B host-memory n-gram table and a 0.9B multi-token prediction head for fast decoding. Tailored for recurring tool-driven agent workflows, rapid coding iterations, and interactive 3D prototyping, it combines toggleable reasoning effort, native function calling, and long-context stability for self-hosted and API workloads."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/tasks",
+        "/positioning",
+        "/stage",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:ead61d8b6d9d4e17639f0511914bb2fbe093a46e52455a1528c3338176cf808e",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/tasks",
+        "/positioning",
+        "/stage",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:ead61d8b6d9d4e17639f0511914bb2fbe093a46e52455a1528c3338176cf808e",
+      "reviewedAt": "2027-01-01"
+    }
+  },
+  "docsUrl": "https://wiki.agnes-ai.com/en/docs/agnes-31-flash.md",
+  "tags": [
+    "agent",
+    "coding",
+    "3d-programming",
+    "moe",
+    "hybrid-attention",
+    "deltanet",
+    "mtp",
+    "long-context",
+    "multimodal",
+    "open-weights"
+  ],
+  "sources": [
+    "source:agnes-ai/docs-agnes-31-flash",
+    "source:agnes-ai/hf-agnes-31-flash",
+    "source:agnes-ai/docs-models",
+    "source:agnes-ai/docs-pricing"
+  ],
+  "evidence": {
+    "/release/date": {
+      "source": "source:agnes-ai/hf-agnes-31-flash",
+      "locator": "Hugging Face Agnes-AI/Agnes-3.1-Flash commit 'Release Agnes-3.1-Flash' at 2026-12-31T09:49:42Z (README explicitly cites Snapshot 2026-12-31)"
+    },
+    "/architecture/license": {
+      "source": "source:agnes-ai/hf-agnes-31-flash",
+      "locator": "Hugging Face cardData.license = apache-2.0 and repository LICENSE file (Apache License 2.0)"
+    },
+    "/architecture/parameters/total": {
+      "source": "source:agnes-ai/hf-agnes-31-flash",
+      "locator": "Hugging Face safetensors metadata (63,622,313,235 parameters across 37 BF16 shards, 127.2 GB): ~42B MoE LM + 20B host-memory n-gram table + 0.9B 1-layer MTP head + 0.45B 27-layer ViT"
+    },
+    "/architecture/parameters/activePerToken": {
+      "source": "source:agnes-ai/hf-agnes-31-flash",
+      "locator": "README.md Architecture summary: ~4.4B active parameters per token (256 routed experts, top-8 + 1 shared expert)"
+    },
+    "/limits/contextWindow": {
+      "source": "source:agnes-ai/hf-agnes-31-flash",
+      "locator": "README.md Architecture table: configured 1M context window (1,048,576 tokens)"
+    },
+    "/limits/maxOutputTokens": {
+      "source": "source:agnes-ai/docs-agnes-31-flash",
+      "locator": "Model Specs table: Max Output 65,536 tokens"
+    },
+    "/modalities": {
+      "source": "source:agnes-ai/docs-agnes-31-flash",
+      "locator": "Model Specs & Multimodal Input: text, image (image_url), and video (video_url MP4 / frames); native 27-layer ViT vision encoder in Agnes-3.1-Flash weights"
+    },
+    "/reasoning": {
+      "source": "source:agnes-ai/docs-agnes-31-flash",
+      "locator": "API docs list reasoning effort values none/low/high/xhigh with toggleable thinking (enable_thinking / Messages thinking); HF open-weights chat encoder exposes low/medium/xhigh with default xhigh"
+    }
+  },
+  "notes": "Parameter composition from official Agnes-AI/Agnes-3.1-Flash model card and safetensors metadata (63,622,313,235 total BF16/I64 parameters across 37 shards, 127.2 GB): ~42B language model (~4.4B active/token across 48 decoder layers arranged as 12 x [3 Gated DeltaNet + 1 Sparse Attention] with weight-shared recurrent middle block layers 16-27, 256 routed top-8 + 1 shared experts, and 4-stream hyper-connections), 20B 10M-entry n-gram embedding table resident in host memory, 0.9B 1-layer MTP speculative decoding head, and 0.45B 27-layer ViT vision encoder. First-party API (agnes-3.1-flash) is documented as 'Limited rollout' to eligible accounts over Chat Completions, Responses, and Messages protocols."
+}
