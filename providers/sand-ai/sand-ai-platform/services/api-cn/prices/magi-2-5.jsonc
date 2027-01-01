@@ -1,0 +1,71 @@
+{
+  "offer": "magi-2-5",
+  "service": "service:sand-ai/sand-ai-platform/api-cn",
+  "target": "model:sand-ai/magi-2.5",
+  "seller": "org:sand-ai/sand-ai",
+  "billingEntity": "org:sand-ai/sand-ai",
+  "callIds": [
+    "magi-2-5"
+  ],
+  "accessRegion": "cn-mainland",
+  "processingScope": "cn-mainland",
+  "market": "CN",
+  "taxBehavior": "unknown",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:sand-ai/platform-cn-pricing",
+      "sources": [
+        "source:sand-ai/platform-cn-faq"
+      ],
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": {
+          "price": "0.5",
+          "status": "priced",
+          "unit": "per_second",
+          "requestScope": "successful_only",
+          "note": "1080p native audio-video output billed per whole output second (outputVideoDuration); failed, canceled, or moderated tasks are refunded."
+        },
+        "video_input": {
+          "price": "0.3",
+          "status": "priced",
+          "unit": "per_second",
+          "requestScope": "successful_only",
+          "note": "Reference video input billed per input second (inputVideoDuration, up to 3 decimal places)."
+        },
+        "image_input": {
+          "status": "free",
+          "unit": "per_image",
+          "note": "Reference image inputs are listed as limited-time free (限时免费) on the official Sand AI CN pricing page."
+        }
+      },
+      "rules": {
+        "batch_api": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output",
+            "video_input"
+          ],
+          "charges": {
+            "video_output": "0.3",
+            "video_input": "0.18"
+          },
+          "source": "source:sand-ai/platform-cn-pricing",
+          "note": "Offline Batch API (POST /v2/batches, completionWindow 1h-168h, default 72h): CNY 0.3/s output video and CNY 0.18/s input video."
+        }
+      },
+      "notes": "Official Sand AI CN Open Platform pricing for magi-2.5 (API call ID: magi-2-5, 1080p): realtime output CNY 0.5/s (Batch CNY 0.3/s), input video CNY 0.3/s (Batch CNY 0.18/s), reference images limited-time free."
+    }
+  }
+}

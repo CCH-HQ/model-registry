@@ -1,0 +1,57 @@
+{
+  "offer": "magi-2",
+  "service": "service:sand-ai/sand-ai-platform/api-cn",
+  "target": "model:sand-ai/magi-2",
+  "seller": "org:sand-ai/sand-ai",
+  "billingEntity": "org:sand-ai/sand-ai",
+  "callIds": [
+    "magi-2"
+  ],
+  "accessRegion": "cn-mainland",
+  "processingScope": "cn-mainland",
+  "market": "CN",
+  "taxBehavior": "unknown",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "CNY": {
+      "source": "source:sand-ai/platform-cn-pricing",
+      "sources": [
+        "source:sand-ai/platform-cn-faq"
+      ],
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": {
+          "price": "0.5",
+          "status": "priced",
+          "unit": "per_second",
+          "requestScope": "successful_only",
+          "note": "1080p native audio-video output billed per whole output second; input reference assets are not billed for MAGI-2 per official CN FAQ."
+        }
+      },
+      "rules": {
+        "batch_api": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.3"
+          },
+          "source": "source:sand-ai/platform-cn-faq",
+          "note": "Offline Batch API (POST /v2/batches): CNY 0.3/s output video per official CN FAQ."
+        }
+      },
+      "notes": "Official Sand AI CN Open Platform pricing for magi-2 (1080p): realtime output CNY 0.5/s, Batch API CNY 0.3/s; reference inputs not billed."
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "offer": "magi-2",
+  "service": "service:sand-ai/sand-ai-platform/api-global",
+  "target": "model:sand-ai/magi-2",
+  "seller": "org:sand-ai/sand-ai",
+  "billingEntity": "org:sand-ai/sand-ai",
+  "callIds": [
+    "magi-2"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "market": "GLOBAL",
+  "taxBehavior": "unknown",
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:sand-ai/platform-global-pricing",
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": {
+          "price": "0.08",
+          "status": "priced",
+          "unit": "per_second",
+          "requestScope": "successful_only",
+          "note": "1080p native audio-video output billed at USD 0.08/s on the Sand AI Global Platform."
+        }
+      },
+      "rules": {
+        "batch_api": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.05"
+          },
+          "source": "source:sand-ai/platform-global-pricing",
+          "note": "Offline Batch API (POST /v2/batches): USD 0.05/s output video on the Sand AI Global Platform."
+        }
+      },
+      "notes": "Official Sand AI Global Platform pricing for magi-2 (1080p): realtime output USD 0.08/s, Batch API USD 0.05/s."
+    }
+  }
+}

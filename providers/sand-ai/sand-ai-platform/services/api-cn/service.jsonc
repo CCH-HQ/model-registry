@@ -1,0 +1,57 @@
+{
+  "name": "Sand AI Open Platform China API",
+  "provider": "provider:sand-ai/sand-ai-platform",
+  "seller": "org:sand-ai/sand-ai",
+  "operator": "org:sand-ai/sand-ai",
+  "billingEntity": "org:sand-ai/sand-ai",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "sand-rest-v2",
+    "volcengine-ark-compatible"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.sandai.cn",
+      "accessRegion": "cn-mainland",
+      "processingScope": "cn-mainland",
+      "protocol": "sand-rest-v2",
+      "notes": "Native Sand API endpoints: POST /v2/generations, GET /v2/generations/{id}, POST /v2/batches, POST /v1/assets, GET /v1/balance."
+    },
+    {
+      "url": "https://api.sandai.cn/compatible/ark/api/v3",
+      "accessRegion": "cn-mainland",
+      "processingScope": "cn-mainland",
+      "protocol": "volcengine-ark-compatible",
+      "notes": "Volcengine Ark-compatible base URL for contents/generations/tasks, including first_frame and last_frame image roles."
+    }
+  ],
+  "accessRegion": "cn-mainland",
+  "processingScope": "cn-mainland",
+  "markets": [
+    "CN"
+  ],
+  "serviceLimits": [
+    {
+      "accountTier": "default",
+      "region": "cn-mainland",
+      "rpm": 20,
+      "concurrency": 5,
+      "window": "60s",
+      "source": "source:sand-ai/platform-cn-limits"
+    }
+  ],
+  "sources": [
+    "source:sand-ai/platform-cn-api-reference",
+    "source:sand-ai/platform-cn-create-generation",
+    "source:sand-ai/platform-cn-pricing",
+    "source:sand-ai/platform-cn-limits",
+    "source:sand-ai/platform-cn-faq"
+  ],
+  "notes": "China mainland site (platform.sandai.cn) operated by 上海三呆科技有限公司; CNY prepaid settlement via Alipay or corporate bank transfer."
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Sand AI Open Platform Global API",
+  "provider": "provider:sand-ai/sand-ai-platform",
+  "seller": "org:sand-ai/sand-ai",
+  "operator": "org:sand-ai/sand-ai",
+  "billingEntity": "org:sand-ai/sand-ai",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "sand-rest-v2",
+    "volcengine-ark-compatible"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.sand.ai",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "sand-rest-v2",
+      "notes": "Native Sand API endpoints: POST /v2/generations, GET /v2/generations/{id}, POST /v2/batches, POST /v1/assets, GET /v1/balance."
+    },
+    {
+      "url": "https://api.sand.ai/compatible/ark/api/v3",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "volcengine-ark-compatible",
+      "notes": "Volcengine Ark-compatible base URL for contents/generations/tasks."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "markets": [
+    "GLOBAL"
+  ],
+  "serviceLimits": [
+    {
+      "accountTier": "default",
+      "region": "global",
+      "rpm": 20,
+      "concurrency": 5,
+      "window": "60s",
+      "source": "source:sand-ai/platform-global-api-reference"
+    }
+  ],
+  "sources": [
+    "source:sand-ai/platform-global-api-reference",
+    "source:sand-ai/platform-global-pricing"
+  ],
+  "notes": "Global site (platform.sand.ai) operated by SandAI Pte. Limited (Singapore); USD prepaid settlement via Stripe."
+}

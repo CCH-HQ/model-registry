@@ -1,0 +1,249 @@
+{
+  "changeId": "chg-2027-01-01-models-sand-ai-magi-2-5-0001",
+  "subject": "model:sand-ai/magi-2.5",
+  "subjectPath": "models/sand-ai/magi-2.5/model.jsonc",
+  "revision": "2027-01-01.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01"
+  },
+  "recordedAt": "2027-01-01T14:25:00Z",
+  "observedAt": "2027-01-01",
+  "actor": {
+    "id": "maintainer:cch-hq-core",
+    "role": "maintainer",
+    "identity": "ding113"
+  },
+  "reason": "Initial verified model record for Sand.ai MAGI-2.5 (model:sand-ai/magi-2.5) from official Sand.ai homepage and Sand AI CN Open Platform API docs.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "unknown",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "MAGI-2.5 是 Sand.ai 推出的 MAGI 系列旗舰原生音画视频模型，延续 MAGI-2 的世界模拟路线，以商业 API 提供单次最长 30 秒的 1080p 25 FPS 音画同步生成。相比前代 MAGI-2，该版本将多模态参考上限扩展至 50 张图片、10 段视频与 10 段音频（合计 70 项），强化复杂构图、长镜头时空一致性、精准编辑与自主运镜，适用于影视短片、商业广告与多角色镜头调度场景。",
+        "en": "MAGI-2.5 is Sand.ai's flagship native audio-video generation model in the MAGI family, building on MAGI-2's world-simulation foundation as a proprietary API model capable of producing up to 30 seconds of 1080p 25 FPS synchronized audio-video in a single pass. Compared with MAGI-2, it expands multimodal reference capacity to up to 50 images, 10 videos, and 10 audio clips (70 combined references per task) alongside 20,000-character prompts and six standard aspect ratios. Its core strengths center on high-precision instruction following, complex scene composition, long-video spatiotemporal consistency, targeted video editing, and autonomous camera planning for film, commercial production, and multi-character storytelling."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:5e754a8a8ec87df03cad5506c15d0c9d95ae20c8827539394cf6649aad53ed98",
+          "reviewedAt": "2027-01-01"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "factFingerprint": "sha256:5e754a8a8ec87df03cad5506c15d0c9d95ae20c8827539394cf6649aad53ed98",
+          "reviewedAt": "2027-01-01"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://platform.sandai.cn/docs/create-generation/"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:sand-ai/magi"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "vision": true,
+        "video-input": true,
+        "audio-input": true,
+        "audio-output": true,
+        "batch-api": true,
+        "open-weights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "resolutions": [
+          "1080p"
+        ],
+        "aspectRatios": [
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "maxDurationSeconds": "30",
+        "frameRates": [
+          "25"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "output": [
+          "video",
+          "audio"
+        ],
+        "inputFormats": [
+          "jpeg",
+          "png",
+          "webp",
+          "gif",
+          "bmp",
+          "tiff",
+          "heic",
+          "heif",
+          "mp4",
+          "mov",
+          "mp3",
+          "wav"
+        ],
+        "outputFormats": [
+          "mp4"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "MAGI-2.5"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Supports up to 70 combined reference assets per task (50 images, 10 videos, 10 audios; reference video and audio clips 2-30s each with <=30s combined duration per modality), 20,000-char prompt limit, and MP4/H.264 1080p 25 FPS output. Official CN Open Platform API call ID is magi-2-5; no open weights published."
+    },
+    {
+      "op": "add",
+      "path": "/parameters",
+      "newValue": {
+        "duration": {
+          "behavior": "effective",
+          "note": "Integer output duration from 4 to 30 seconds, or -1 for model-selected duration within the valid range."
+        },
+        "aspectRatio": {
+          "behavior": "effective",
+          "note": "Supports 21:9, 16:9, 4:3, 1:1, 3:4, 9:16, or adaptive."
+        },
+        "resolution": {
+          "behavior": "effective",
+          "defaultValue": "1080p",
+          "note": "Only 1080p is supported; omitting or passing null defaults to 1080p."
+        },
+        "generateAudio": {
+          "behavior": "effective",
+          "defaultValue": true,
+          "note": "Native synchronized audio generation enabled by default; reference audio can still be passed when false."
+        },
+        "enhancePrompt": {
+          "behavior": "effective",
+          "defaultValue": true,
+          "note": "Prompt enhancement enabled by default; set to false to preserve detailed prompts verbatim."
+        },
+        "seed": {
+          "behavior": "effective",
+          "defaultValue": -1,
+          "note": "Fixed seed from 0 to 4294967295, or -1/omitted for random selection."
+        },
+        "watermark": {
+          "behavior": "effective",
+          "defaultValue": false,
+          "note": "Explicit visible watermark disabled by default."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "flagship"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:sand-ai/sand-ai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "dateStatus": "pending",
+        "source": "source:sand-ai/platform-cn-create-generation",
+        "sourceKind": "api_docs",
+        "timezoneNote": "Official Sand.ai homepage banners and platform.sandai.cn docs publish MAGI-2.5 without a dated launch announcement; awaiting a dated primary announcement to confirm the exact release date."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:sand-ai/homepage",
+        "source:sand-ai/cn-homepage",
+        "source:sand-ai/platform-cn-create-generation",
+        "source:sand-ai/platform-cn-pricing"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "ga"
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "video-generation",
+        "world-simulation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:sand-ai/homepage",
+    "source:sand-ai/cn-homepage",
+    "source:sand-ai/platform-cn-create-generation",
+    "source:sand-ai/platform-cn-pricing"
+  ]
+}
