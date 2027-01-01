@@ -1,0 +1,54 @@
+{
+  "id": "benchmark:sigsep/musdb18-hq",
+  "name": "MUSDB18-HQ",
+  "maintainer": "org:sigsep/sigsep",
+  "version": "1.0",
+  "task": "music",
+  "subsets": [
+    {
+      "key": "average",
+      "name": "4-Stem Test Average",
+      "sampleCount": 50
+    },
+    {
+      "key": "vocals",
+      "name": "Vocals Stem (Test)",
+      "sampleCount": 50
+    },
+    {
+      "key": "drums",
+      "name": "Drums Stem (Test)",
+      "sampleCount": 50
+    },
+    {
+      "key": "bass",
+      "name": "Bass Stem (Test)",
+      "sampleCount": 50
+    },
+    {
+      "key": "other",
+      "name": "Other Accompaniment Stem (Test)",
+      "sampleCount": 50
+    }
+  ],
+  "metric": "cSDR (BSSEval v4 median-of-medians)",
+  "unit": "dB",
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "MUSDB18-HQ 是由 SigSep 维护的音乐源分离无损评测数据集，包含 150 首不同风格的完整立体声 44.1 kHz WAV 曲目（100 首训练集与 50 首测试集，总时长约 10 小时），每首曲目均提供混音以及鼓组、贝斯、人声与其他伴奏四条独立分轨。相比采用有损压缩且带宽受限于 16 kHz 的标准 MUSDB18，该无损版本完整保留最高 22 kHz 频宽，常配合 museval 套件按分轨失真比（cSDR，单位 dB）衡量音乐分轨质量。",
+    "en": "MUSDB18-HQ is an uncompressed music source separation benchmark maintained by SigSep, comprising 150 full-length 44.1 kHz stereo WAV songs (~10 hours total, split into 100 training and 50 test tracks) paired with isolated drums, bass, vocals, and other accompaniment stems. Unlike lossy AAC-compressed MUSDB18 capped at 16 kHz bandwidth, MUSDB18-HQ preserves full spectral bandwidth up to 22 kHz and is evaluated with the museval BSSEval v4 toolkit using per-stem and four-stem average cSDR in decibels."
+  },
+  "sources": [
+    "source:benchmarks/sigsep-musdb18-hq",
+    "source:benchmarks/sigsep-museval"
+  ],
+  "homepage": "https://sigsep.github.io/datasets/musdb.html",
+  "kind": "static_dataset",
+  "tags": [
+    "audio",
+    "music",
+    "source-separation",
+    "stems",
+    "musdb18-hq"
+  ]
+}

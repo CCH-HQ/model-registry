@@ -1,0 +1,146 @@
+{
+  "name": "Stem Fission v1-Large",
+  "family": "family:meta/stem-fission",
+  "publisher": "org:meta/meta",
+  "revision": "2027-01-01.1",
+  "tasks": [
+    "audio-separation",
+    "audio-generation",
+    "music"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized",
+    "flagship"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-26T08:13:32Z",
+    "dateStatus": "confirmed",
+    "source": "source:meta/hf-stem-fission",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2026-12-17T00:42:47Z",
+        "source": "source:meta/arxiv-2612-27694",
+        "sourceKind": "benchmark_paper",
+        "note": "Technical paper arXiv:2612.27694 ('Stem Fission: Source Separation Using Pre-learned Embeddings', v1) submitted on 2026-12-17T00:42:47Z ahead of the public MIT code and weight release on 2026-12-26 (GitHub c8c32fd8 at 08:12:37Z, Hugging Face ae009a93 at 08:13:32Z) and lead author announcement on 2026-12-28T21:28:47Z."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "mel-band-roformer",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/facebook/stem-fission",
+    "modelCardUrl": "https://huggingface.co/facebook/stem-fission",
+    "parameters": {
+      "total": {
+        "raw": "1034M",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "sampleRatesHz": [
+      44100
+    ]
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "audio"
+    ],
+    "inputFormats": [
+      "wav",
+      "flac",
+      "mp3"
+    ],
+    "outputFormats": [
+      "wav"
+    ],
+    "ingestionPaths": {
+      "audio": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "audio_input": true,
+    "audio_output": true
+  },
+  "description": {
+    "zh-CN": "Stem Fission v1-Large 是 Meta 发布的 MIT 许可旗舰开放权重音乐源分离模型，演进自 Meta 早期 Demucs 分轨体系，并与轻量版 v1-Small 及去混响版 dereverb-v1-Large 互补。模型总计约 1034M 参数，将冻结的 840M PupuM2D-Huge 编码器与三套 256 频带 Mel-Band RoFormer 结合，在 44.1 kHz 立体声上经三轮精修分离人声、鼓组、贝斯及残差伴奏，擅长高保真母带分轨。",
+    "en": "Stem Fission v1-Large is Meta's MIT-licensed flagship open-weights music source separation model, advancing Meta's music-separation lineage beyond Demucs alongside the faster v1-Small and dedicated dereverb-v1-Large siblings. Totaling roughly 1034M parameters across four checkpoints (4.1 GB storage, 7 GB bf16 vRAM), it couples a frozen 840M-parameter 24 kHz PupuM2D-Huge audio encoder with three dedicated 256-band SFC-CA Mel-Band RoFormer separators running three-pass MIMO refinement at 44.1 kHz stereo. By conditioning spectrogram masking on pre-learned musical embeddings, v1-Large separates vocals, drums, and bass while deriving the other stem as the residual, targeting studio-grade remixing, archival stems, and high-fidelity vocal extraction."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01.1",
+      "factFingerprint": "sha256:acee4631b0a51820e447c3245adafdd8b6417b58424866e993e212b4e4628afe",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01.1",
+      "factFingerprint": "sha256:acee4631b0a51820e447c3245adafdd8b6417b58424866e993e212b4e4628afe",
+      "reviewedAt": "2027-01-01"
+    }
+  },
+  "docsUrl": "https://stemfission.com/",
+  "tags": [
+    "meta",
+    "stem-fission",
+    "music",
+    "audio-separation",
+    "source-separation",
+    "mel-band-roformer",
+    "pupum2d",
+    "open-weights",
+    "mit"
+  ],
+  "sources": [
+    "source:meta/hf-stem-fission",
+    "source:meta/github-stem-fission",
+    "source:meta/arxiv-2612-27694",
+    "source:meta/project-stem-fission",
+    "source:meta/hn-stem-fission"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:meta/hf-stem-fission",
+      "source:meta/github-stem-fission"
+    ],
+    "/architecture/parameters/total": [
+      "source:meta/hf-stem-fission",
+      "source:meta/arxiv-2612-27694"
+    ],
+    "/architecture/license": [
+      "source:meta/hf-stem-fission",
+      "source:meta/github-stem-fission"
+    ],
+    "/limits/sampleRatesHz": [
+      "source:meta/github-stem-fission"
+    ]
+  },
+  "notes": "Default model in facebook/stem-fission (MIT license). Comprises 4 PyTorch checkpoint files totaling 4.1 GB storage (~7 GB vRAM at bf16): stem-fission-v1-Large-encoder-8045edcd.pt (3,358,700,595 B), vocals-9b7b98a7.pt (259,305,076 B), drums-d6cba0a7.pt (259,293,975 B), and bass-ebeedc44.pt (259,293,690 B). Audio encoder weights (32-layer dim=1280 24 kHz log-mel encoder, ~840M params) are derived from PupuM2D (https://github.com/sizigi/PupuM2D, MIT license, LICENSE_PupuM2D); each of the three single-stem separators is a 256-band SFC-CA Mel-Band RoFormer (dim=512, heads=8, spectral_dim=192, feature_layers=33, refinement_passes=3; 57.4M backbone + 8.0M gated MLP adapters = ~65.5M per stem) operating at 44.1 kHz stereo STFT (N_FFT=2048, hop=441, 8-second chunks), with 'other' computed as the residual mixture minus vocals, drums, and bass. Default inference quality is 'highest' (3 passes, 4x overlap). WAV works out of the box; FLAC/MP3 require ffmpeg via TorchCodec; outputs 32-bit float stereo WAV stems."
+}

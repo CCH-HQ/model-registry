@@ -1,0 +1,246 @@
+{
+  "changeId": "chg-2027-01-01-models-meta-stem-fission-dereverb-v1-large-0001",
+  "subject": "model:meta/stem-fission-dereverb-v1-large",
+  "subjectPath": "models/meta/stem-fission-dereverb-v1-large/model.jsonc",
+  "revision": "2027-01-01.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01"
+  },
+  "recordedAt": "2027-01-01T15:15:32Z",
+  "observedAt": "2027-01-01",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for Meta Stem Fission dereverb-v1-Large (CCH-HQ/model-registry#18).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "mel-band-roformer",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://huggingface.co/facebook/stem-fission",
+        "modelCardUrl": "https://huggingface.co/facebook/stem-fission",
+        "parameters": {
+          "total": {
+            "raw": "909M",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Stem Fission dereverb-v1-Large 是 Meta 发布的 MIT 许可开放权重人声去混响专用模型，与四轨分轨型号 v1-Large 及 v1-Small 串联协作，专门承接独立人声进行干湿声剥离。模型总计约 909M 参数（bf16 显存约 7 GB），将 32 层 PupuM2D-Huge 编码器与单阶段 256 频带频谱分离网络结合，在 44.1 kHz 立体声上直接分离干声人声与残差混响，适用于二次混音、翻唱重制与人声后期净化。",
+        "en": "Stem Fission dereverb-v1-Large is Meta's MIT-licensed open-weights vocal dereverberation model, built as a specialized companion to the four-stem music separators v1-Large and v1-Small for downstream dry-vocal cleanup. Totaling roughly 909M parameters (3.6 GB storage, 7 GB bf16 vRAM), it pairs a 32-layer PupuM2D-Huge encoder configured for loudest-channel extraction with a single-pass 256-band spectrogram separator featuring learned value gain and band-pair attention bias. Accepting isolated vocal recordings at 44.1 kHz stereo, dereverb-v1-Large separates dry vocals while outputting room reflections as the residual reverb stem, fitting remix production, vocal remastering, and post-production singing or dialogue cleanup."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-01.1",
+          "factFingerprint": "sha256:afda7d7950a7d0bf046882b1abd77554799166d9011ac1caeb3098f950f111da",
+          "reviewedAt": "2027-01-01"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-01.1",
+          "factFingerprint": "sha256:afda7d7950a7d0bf046882b1abd77554799166d9011ac1caeb3098f950f111da",
+          "reviewedAt": "2027-01-01"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://stemfission.com/"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:meta/hf-stem-fission",
+          "source:meta/github-stem-fission"
+        ],
+        "/architecture/parameters/total": [
+          "source:meta/hf-stem-fission"
+        ],
+        "/architecture/license": [
+          "source:meta/hf-stem-fission",
+          "source:meta/github-stem-fission"
+        ],
+        "/limits/sampleRatesHz": [
+          "source:meta/github-stem-fission"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:meta/stem-fission"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "audio_input": true,
+        "audio_output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "sampleRatesHz": [
+          44100
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "audio"
+        ],
+        "inputFormats": [
+          "wav",
+          "flac",
+          "mp3"
+        ],
+        "outputFormats": [
+          "wav"
+        ],
+        "ingestionPaths": {
+          "audio": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Stem Fission dereverb-v1-Large"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Isolated-vocal dereverberation model in facebook/stem-fission (MIT license). Comprises 2 PyTorch checkpoint files totaling 3.6 GB storage (~7 GB vRAM at bf16): stem-fission-dereverb-v1-Large-encoder-1b0c2502.pt (3,358,700,595 B) and stem-fission-dereverb-v1-Large-separator-c089cc9b.pt (275,979,659 B). Audio encoder weights (32-layer dim=1280 24 kHz log-mel encoder with loudest_channel=True) are derived from PupuM2D (https://github.com/sizigi/PupuM2D, MIT license, LICENSE_PupuM2D); single-pass 256-band separator (stems=1, dim=512, heads=8, spectral_dim=192, spectral_heads=8, feature_layers=33, value_gain=True, band_bias=True, extend_edges=False) operates at 44.1 kHz stereo STFT, taking isolated vocals as input and returning dry 'vocals' plus residual 'reverb'. Default quality is 'highest' (1 pass, 4x overlap)."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:meta/meta"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-26T08:13:32Z",
+        "dateStatus": "confirmed",
+        "source": "source:meta/hf-stem-fission",
+        "sourceKind": "model_card",
+        "earlierSignals": [
+          {
+            "date": "2026-12-17T00:42:47Z",
+            "source": "source:meta/arxiv-2612-27694",
+            "sourceKind": "benchmark_paper",
+            "note": "Stem Fission technical paper arXiv:2612.27694 submitted on 2026-12-17T00:42:47Z ahead of the public MIT release of all three model checkpoints (v1-Large, v1-Small, dereverb-v1-Large) on 2026-12-26."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-01.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:meta/hf-stem-fission",
+        "source:meta/github-stem-fission",
+        "source:meta/arxiv-2612-27694",
+        "source:meta/project-stem-fission",
+        "source:meta/hn-stem-fission"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "meta",
+        "stem-fission",
+        "music",
+        "audio-separation",
+        "dereverb",
+        "vocal-dereverberation",
+        "mel-band-roformer",
+        "pupum2d",
+        "open-weights",
+        "mit"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-separation",
+        "audio-generation",
+        "music"
+      ]
+    }
+  ],
+  "sources": [
+    "source:meta/hf-stem-fission",
+    "source:meta/github-stem-fission",
+    "source:meta/arxiv-2612-27694",
+    "source:meta/project-stem-fission",
+    "source:meta/hn-stem-fission"
+  ]
+}

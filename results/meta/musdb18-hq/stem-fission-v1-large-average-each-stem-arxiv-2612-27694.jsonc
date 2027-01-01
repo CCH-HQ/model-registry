@@ -1,0 +1,32 @@
+{
+  "target": {
+    "model": "model:meta/stem-fission-v1-large"
+  },
+  "benchmark": "benchmark:sigsep/musdb18-hq",
+  "subset": "average",
+  "resultKind": "benchmark_score",
+  "score": {
+    "value": "14.97",
+    "metric": "cSDR",
+    "unit": "dB",
+    "sampleSize": 50,
+    "rawDisplay": "14.97 dB"
+  },
+  "reporter": "org:meta/meta",
+  "executor": "org:meta/meta",
+  "reporterRelation": "self_reported",
+  "method": "official_harness",
+  "config": {
+    "harnessVersion": "museval v0.4.1",
+    "extra": {
+      "protocol": "each_stem_alone",
+      "otherStemMode": "residual"
+    }
+  },
+  "evaluatedAt": "2026-12-17",
+  "observedAt": "2027-01-01",
+  "comparabilityNote": "Evaluated with museval v0.4.1 under the 'each stem alone' protocol (dropping a 1-second window only when that stem's reference or estimate is silent); 'other' is computed as residual mix - (vocals + drums + bass). Trained with zero MUSDB18-HQ or MoisesDB tracks. Under the strictest 'all 4 jointly' protocol, the same model scores 14.48 dB avg (14.66 dB under SiSEC 2018 museval standard).",
+  "redistribution": "public_score_fact",
+  "source": "source:meta/arxiv-2612-27694",
+  "locator": "arXiv:2612.27694 Table 1 (MUSDB18-HQ test, 50 songs, each stem alone): Avg = 14.97 dB (vocals 15.30, drums 16.84, bass 15.68, other 12.05)"
+}
