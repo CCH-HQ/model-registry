@@ -8,6 +8,12 @@
     "gemini-robotics-er-2-preview"
   ],
   "observedOn": "2026-12-30",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30",
+    "effectiveUntil": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
   "taxBehavior": "tax_exclusive",
   "unit": "per_M_tokens",
   "coverage": "complete",
@@ -16,19 +22,26 @@
       "source": "source:google/vertex-pricing",
       "sources": [
         "source:google/vertex-pricing",
-        "source:google/vertex-google-models"
+        "source:google/vertex-google-models",
+        "source:google/vertex-context-caching"
       ],
       "term": {
         "kind": "observed_snapshot",
         "observedOn": "2026-12-30",
-        "checkedAt": "2026-12-30"
+        "effectiveUntil": "2027-01-01",
+        "checkedAt": "2027-01-01"
       },
       "unit": "per_M_tokens",
       "pricingStatus": "public",
       "charges": {
         "input": "1",
         "cache_read": "0.1",
-        "output": "5"
+        "output": "5",
+        "cache_storage": {
+          "price": "0.50",
+          "unit": "per_M_tokens_per_hour",
+          "note": "Explicit context caching storage through 2026-12-31 ($0.0000005 / token / hour = $0.50 / 1M tokens / hour)."
+        }
       },
       "rateTables": {
         "scheduled_2027_01_01": {
@@ -37,7 +50,7 @@
           "output": "10"
         }
       },
-      "notes": "Introductory pricing ($1.00 input, $0.10 cache read, $5.00 output) valid through 2026-12-31; transitions to $2.00/$0.20/$10.00 starting 2027-01-01."
+      "notes": "Historical introductory Standard PayGo pricing ($1.00 input, $0.10 cache read, $5.00 output, $0.50/M/hr explicit cache storage; Global endpoint only) valid through 2026-12-31 (effectiveUntil 2027-01-01). Post-promo rates ($2.00/$0.20/$10.00, cache storage $1.00/M/hr) effective 2027-01-01 are recorded in offer vertex-1p-gemini-robotics-er-2-preview-2027."
     }
   }
 }

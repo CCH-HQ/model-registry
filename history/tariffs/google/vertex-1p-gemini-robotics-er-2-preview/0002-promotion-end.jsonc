@@ -1,0 +1,74 @@
+{
+  "changeId": "chg-vertex-1p-gemini-robotics-er-2-preview-0002",
+  "subject": "service:google/vertex-ai/first-party#prices/gemini-robotics-er-2-preview",
+  "subjectPath": "providers/google/vertex-ai/services/first-party/prices/gemini-robotics-er-2-preview.jsonc",
+  "revision": "2027-01-01.1",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "pricing_change",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2026-12-30"
+  },
+  "recordedAt": "2027-01-01T09:30:00Z",
+  "observedAt": "2027-01-01",
+  "actor": {
+    "id": "maintainer:ding113",
+    "role": "maintainer"
+  },
+  "reason": "Close Vertex AI Gemini Robotics ER 2 Preview 2026 introductory promotional tariff at effectiveUntil 2027-01-01 and record verified explicit cache storage rate ($0.50/M/hr); standard rates take effect in vertex-1p-gemini-robotics-er-2-preview-2027.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/quotes/USD/charges/cache_storage",
+      "newValue": {
+        "price": "0.50",
+        "unit": "per_M_tokens_per_hour",
+        "note": "Explicit context caching storage through 2026-12-31 ($0.0000005 / token / hour = $0.50 / 1M tokens / hour)."
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/notes",
+      "oldValue": "Introductory pricing ($1.00 input, $0.10 cache read, $5.00 output) valid through 2026-12-31; transitions to $2.00/$0.20/$10.00 starting 2027-01-01.",
+      "newValue": "Historical introductory Standard PayGo pricing ($1.00 input, $0.10 cache read, $5.00 output, $0.50/M/hr explicit cache storage; Global endpoint only) valid through 2026-12-31 (effectiveUntil 2027-01-01). Post-promo rates ($2.00/$0.20/$10.00, cache storage $1.00/M/hr) effective 2027-01-01 are recorded in offer vertex-1p-gemini-robotics-er-2-preview-2027."
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/sources",
+      "oldValue": [
+        "source:google/vertex-pricing",
+        "source:google/vertex-google-models"
+      ],
+      "newValue": [
+        "source:google/vertex-pricing",
+        "source:google/vertex-google-models",
+        "source:google/vertex-context-caching"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/quotes/USD/term/checkedAt",
+      "oldValue": "2026-12-30",
+      "newValue": "2027-01-01"
+    },
+    {
+      "op": "add",
+      "path": "/quotes/USD/term/effectiveUntil",
+      "newValue": "2027-01-01"
+    },
+    {
+      "op": "add",
+      "path": "/term",
+      "newValue": {
+        "kind": "observed_snapshot",
+        "observedOn": "2026-12-30",
+        "effectiveUntil": "2027-01-01",
+        "checkedAt": "2027-01-01"
+      }
+    }
+  ],
+  "sources": [
+    "source:google/vertex-pricing",
+    "source:google/vertex-context-caching"
+  ]
+}

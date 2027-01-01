@@ -1,0 +1,174 @@
+{
+  "offer": "vertex-1p-gemini-3-6-flash-2027",
+  "service": "service:google/vertex-ai/first-party",
+  "target": "model:google/gemini-3.6-flash",
+  "seller": "org:google/deepmind",
+  "billingEntity": "org:google/deepmind",
+  "callIds": [
+    "gemini-3.6-flash"
+  ],
+  "observedOn": "2027-01-01",
+  "term": {
+    "kind": "effective",
+    "effectiveFrom": "2027-01-01",
+    "observedOn": "2027-01-01",
+    "checkedAt": "2027-01-01"
+  },
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_M_tokens",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:google/vertex-pricing",
+      "sources": [
+        "source:google/vertex-pricing",
+        "source:google/vertex-priority",
+        "source:google/vertex-flex",
+        "source:google/vertex-batch",
+        "source:google/vertex-context-caching"
+      ],
+      "term": {
+        "kind": "effective",
+        "effectiveFrom": "2027-01-01",
+        "observedOn": "2027-01-01",
+        "checkedAt": "2027-01-01"
+      },
+      "unit": "per_M_tokens",
+      "pricingStatus": "public",
+      "charges": {
+        "input": "1.50",
+        "output": "7.50",
+        "cache_read": "0.15",
+        "cache_storage": {
+          "price": "1",
+          "unit": "per_M_tokens_per_hour",
+          "note": "Explicit context caching storage ($0.000001 / token / hour = $1.00 / 1M tokens / hour)."
+        }
+      },
+      "rateTables": {
+        "non_global_standard": {
+          "input": "1.65",
+          "cache_read": "0.165",
+          "output": "8.25"
+        }
+      },
+      "rules": {
+        "regional_endpoint": {
+          "kind": "region_adjustment",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "multiplier": "1.1",
+          "region": "non-global",
+          "source": "source:google/vertex-pricing",
+          "note": "Non-global (regional/multi-region) endpoints incur a +10% surcharge over Global baseline rates."
+        },
+        "priority": {
+          "kind": "service_tier",
+          "tier": "priority",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "multiplier": "1.8",
+          "source": "source:google/vertex-pricing",
+          "note": "Priority PayGo tier is billed at 1.8x Standard rates."
+        },
+        "flex": {
+          "kind": "service_tier",
+          "tier": "flex",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "multiplier": "0.5",
+          "source": "source:google/vertex-pricing",
+          "note": "Flex PayGo tier is billed at 0.5x Standard rates."
+        },
+        "batch": {
+          "kind": "service_tier",
+          "tier": "batch",
+          "effect": "multiplier",
+          "affects": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "multiplier": "0.5",
+          "source": "source:google/vertex-pricing",
+          "note": "Batch inference is billed at 0.5x Standard rates."
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "priority",
+            "flex",
+            "batch"
+          ],
+          "charges": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "source": "source:google/vertex-pricing",
+          "note": "A request selects at most one consumption tier (Standard, Priority, Flex, or Batch)."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "regional_endpoint",
+            "priority"
+          ],
+          "charges": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "basis": "previous_result",
+          "source": "source:google/vertex-pricing",
+          "note": "Non-global (+10%) stacks multiplicatively with priority."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "regional_endpoint",
+            "flex"
+          ],
+          "charges": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "basis": "previous_result",
+          "source": "source:google/vertex-pricing",
+          "note": "Non-global (+10%) stacks multiplicatively with flex."
+        },
+        {
+          "kind": "stack",
+          "order": [
+            "regional_endpoint",
+            "batch"
+          ],
+          "charges": [
+            "input",
+            "output",
+            "cache_read"
+          ],
+          "basis": "previous_result",
+          "source": "source:google/vertex-pricing",
+          "note": "Non-global (+10%) stacks multiplicatively with batch."
+        }
+      ],
+      "notes": "Standard Global pricing ($1.50 input, $7.50 output, $0.15 cache read, $1.00/M/hr explicit cache storage) effective 2027-01-01 after introductory promotional pricing ended on 2026-12-31. Non-global +10% ($1.65/$8.25/$0.165), Priority 1.8x ($2.70/$13.50/$0.27; non-global $2.97/$14.85/$0.297), Flex/Batch 0.5x ($0.75/$3.75/$0.075; non-global $0.825/$4.125/$0.0825). Vertex AI docs list Gemini 3.6 Flash retirement on 2027-01-28 (blocked for new/inactive projects since 2026-11-19)."
+    }
+  }
+}
