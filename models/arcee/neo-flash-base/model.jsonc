@@ -1,0 +1,121 @@
+{
+  "name": "Neo-Flash-Base",
+  "family": "family:arcee/neo",
+  "publisher": "org:arcee/arcee",
+  "revision": "2027-01-01",
+  "tasks": [
+    "text-generation",
+    "code"
+  ],
+  "positioning": [
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2027-01-01",
+    "dateStatus": "confirmed",
+    "source": "source:arcee/blog-neo-flash-and-neo-lite-base",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "OpenMDW-1.1",
+    "weightsUrl": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+    "modelCardUrl": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+    "parameters": {
+      "total": {
+        "raw": "426B",
+        "exact": 426064281027,
+        "unit": "parameters"
+      },
+      "activePerToken": {
+        "raw": "7.04B (single pass) / 13.19B (looped)",
+        "approximate": true,
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 524288
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "stream": true
+  },
+  "description": {
+    "zh-CN": "Neo-Flash-Base 是 Arcee AI 继 Trinity 系列之后推出的第二代 Arcee Neo 开放权重预训练基座模型，总参数约 426B，以 144× 超高专家稀疏度（每层 576 路路由专家与 1 个共享专家）结合原生 512K 上下文窗口。该模型引入门控层循环架构，将中间 24 层权重共享循环三次，使等效深度从 48 层翻倍至 96 层（单遍激活 7.04B、含循环每 Token 激活 13.19B 权重），经 18T Token（约 40% 代码）训练且未经指令微调，适合代码与长上下文继续预训练及后训练研发。",
+    "en": "Neo-Flash-Base is a 426B-parameter open-weight pretrained base model in Arcee AI's second-generation Arcee Neo family succeeding Trinity, combining 144x Mixture-of-Experts sparsity (576 routed plus 1 shared expert per MoE layer) with a native 512K-token context window. Its LoopedAfmoe2 architecture runs three tokenwise-gated passes through the middle 24 layers to double effective depth from 48 to 96 layers—activating 7.04B parameters in a single pass and 13.19B weight activations per token with looping—stabilized via Exact Quantile Balancing (EQB). Pretrained on 18 trillion tokens (roughly 40% repository and synthetic code data) without instruction tuning and released under OpenMDW-1.1, it targets text completion, coding-focused continued pretraining, fine-tuning, and custom post-training pipelines."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/tasks",
+        "/positioning",
+        "/stage",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:a6de6f83a51be5d09a70152d4b719fe68e7494a2691a1d38dfdc52c1fe04aad5",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/tasks",
+        "/positioning",
+        "/stage",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:a6de6f83a51be5d09a70152d4b719fe68e7494a2691a1d38dfdc52c1fe04aad5",
+      "reviewedAt": "2027-01-01"
+    }
+  },
+  "docsUrl": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+  "tags": [
+    "arcee",
+    "neo",
+    "moe",
+    "looped-transformer",
+    "ultra-sparse",
+    "base-model",
+    "open-weights",
+    "long-context",
+    "code"
+  ],
+  "sources": [
+    "source:arcee/blog-neo-flash-and-neo-lite-base",
+    "source:arcee/hf-neo-flash-base"
+  ],
+  "evidence": {
+    "/release": "source:arcee/blog-neo-flash-and-neo-lite-base",
+    "/architecture": [
+      "source:arcee/blog-neo-flash-and-neo-lite-base",
+      "source:arcee/hf-neo-flash-base"
+    ],
+    "/limits": "source:arcee/hf-neo-flash-base"
+  },
+  "notes": "Uninstructed pretrained base checkpoint (no chat template; no first-party hosted API pricing). Architecture LoopedAfmoe2ForCausalLM: 48 physical layers (2 dense + 46 MoE) with middle 24 layers (indices 12..35) looped 3x via tokenwise GLM write gate for 96 effective layers; hidden_size=2304; 576 routed + 1 shared experts per MoE layer (top-4 routed + 1 shared active, 144x sparsity, EQB load balancing); GQA 48Q/8KV with 7:1 512-token sliding window and full-attention global layers using NoPE + biased Scalable-Softmax; 200,004-token vocabulary (200,192 embedding rows). Trained on 18T tokens (15T at 64K + 3T mid-training at 512K; layer looping enabled for the final 7.5T tokens; ~40% code; ~19 days on 2,016 NVIDIA GB300 GPUs). Published in BF16 (~852 GB) and prepacked EP4 (~340 GB) weight formats."
+}

@@ -1,0 +1,217 @@
+{
+  "changeId": "arcee-model-neo-lite-base-2027-01-01-001",
+  "subject": "model:arcee/neo-lite-base",
+  "subjectPath": "models/arcee/neo-lite-base/model.jsonc",
+  "revision": "2027-01-01",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01"
+  },
+  "recordedAt": "2027-01-01T18:10:00Z",
+  "observedAt": "2027-01-01",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified model record for Arcee Neo-Lite-Base (CCH-HQ/model-registry#23).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "OpenMDW-1.1",
+        "weightsUrl": "https://huggingface.co/arcee-ai/Neo-Lite-Base",
+        "modelCardUrl": "https://huggingface.co/arcee-ai/Neo-Lite-Base",
+        "parameters": {
+          "total": {
+            "raw": "206B",
+            "exact": 206323722112,
+            "unit": "parameters"
+          },
+          "activePerToken": {
+            "raw": "4.07B",
+            "approximate": true,
+            "unit": "parameters"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Neo-Lite-Base 是 Arcee AI 第二代 Arcee Neo 家族的轻量化开放权重稀疏混合专家预训练基座模型，原用于内部研发并与 Neo-Flash-Base 同期公开。模型总参数约 206B，每 Token 激活 4.07B 参数，在 Trinity Large 架构基础上将每层路由专家翻倍至 512 路（128× 稀疏度、40 层与 512K 上下文），借助软钳位动量专家偏置更新（SMEBU）维持均衡。该模型经 65 万亿 Token 预训练且未经指令微调，适合低激活成本的长上下文补全与领域微调。",
+        "en": "Neo-Lite-Base is the lighter open-weight sparse Mixture-of-Experts pretrained base checkpoint in Arcee AI's second-generation Arcee Neo family, originally trained for internal use and released alongside Neo-Flash-Base. Packing 206B total parameters while activating just 4.07B per token across 40 Afmoe layers and a 512K-token context window, it doubles Trinity Large's per-layer routed expert count to 512 (128x sparsity) using Soft-clamped Momentum Expert Bias Updates (SMEBU) for load balancing. Trained on 65 trillion tokens expanded through Arcee's synthetic data generation pipeline and released uninstructed under OpenMDW-1.1 with BF16 and MXFP8 EP4 weights, it serves text completion, low-activation long-context fine-tuning, and custom post-training pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/tasks",
+            "/positioning",
+            "/stage",
+            "/release/date",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-01",
+          "factFingerprint": "sha256:43e7ed82b3021340bf9398dc3b29e870f95c196a6c77608cd8a6632cc2bdf598",
+          "reviewedAt": "2027-01-01"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/tasks",
+            "/positioning",
+            "/stage",
+            "/release/date",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-01",
+          "factFingerprint": "sha256:43e7ed82b3021340bf9398dc3b29e870f95c196a6c77608cd8a6632cc2bdf598",
+          "reviewedAt": "2027-01-01"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/arcee-ai/Neo-Lite-Base"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release": "source:arcee/blog-neo-flash-and-neo-lite-base",
+        "/architecture": [
+          "source:arcee/blog-neo-flash-and-neo-lite-base",
+          "source:arcee/hf-neo-lite-base"
+        ],
+        "/limits": "source:arcee/hf-neo-lite-base"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:arcee/neo"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "stream": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 524288
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Neo-Lite-Base"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Uninstructed pretrained base checkpoint originally trained for internal use (no chat template; no first-party hosted API pricing). Architecture AfmoeForCausalLM: 40 layers (4 dense + 36 MoE); hidden_size=1920; 512 routed + 1 shared experts per MoE layer (top-4 routed + 1 shared active, 128x sparsity, SMEBU load balancing); GQA 32Q/8KV with 7:1 128-token sliding window and full-attention global layers using NoPE + biased Scalable-Softmax; 200,004-token vocabulary (200,192 embedding rows). Trained on 65T tokens with expanded synthetic data generation. Published in BF16 (~413 GB) and prepacked EP4 MXFP8 (~215 GB) weight formats."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "lightweight",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:arcee/arcee"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2027-01-01",
+        "dateStatus": "confirmed",
+        "source": "source:arcee/blog-neo-flash-and-neo-lite-base",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-01"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:arcee/blog-neo-flash-and-neo-lite-base",
+        "source:arcee/hf-neo-lite-base"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "arcee",
+        "neo",
+        "moe",
+        "ultra-sparse",
+        "base-model",
+        "open-weights",
+        "long-context"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:arcee/blog-neo-flash-and-neo-lite-base",
+    "source:arcee/hf-neo-lite-base"
+  ]
+}

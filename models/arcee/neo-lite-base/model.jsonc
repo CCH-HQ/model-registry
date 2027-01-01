@@ -1,0 +1,119 @@
+{
+  "name": "Neo-Lite-Base",
+  "family": "family:arcee/neo",
+  "publisher": "org:arcee/arcee",
+  "revision": "2027-01-01",
+  "tasks": [
+    "text-generation"
+  ],
+  "positioning": [
+    "lightweight",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2027-01-01",
+    "dateStatus": "confirmed",
+    "source": "source:arcee/blog-neo-flash-and-neo-lite-base",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "OpenMDW-1.1",
+    "weightsUrl": "https://huggingface.co/arcee-ai/Neo-Lite-Base",
+    "modelCardUrl": "https://huggingface.co/arcee-ai/Neo-Lite-Base",
+    "parameters": {
+      "total": {
+        "raw": "206B",
+        "exact": 206323722112,
+        "unit": "parameters"
+      },
+      "activePerToken": {
+        "raw": "4.07B",
+        "approximate": true,
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 524288
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "stream": true
+  },
+  "description": {
+    "zh-CN": "Neo-Lite-Base 是 Arcee AI 第二代 Arcee Neo 家族的轻量化开放权重稀疏混合专家预训练基座模型，原用于内部研发并与 Neo-Flash-Base 同期公开。模型总参数约 206B，每 Token 激活 4.07B 参数，在 Trinity Large 架构基础上将每层路由专家翻倍至 512 路（128× 稀疏度、40 层与 512K 上下文），借助软钳位动量专家偏置更新（SMEBU）维持均衡。该模型经 65 万亿 Token 预训练且未经指令微调，适合低激活成本的长上下文补全与领域微调。",
+    "en": "Neo-Lite-Base is the lighter open-weight sparse Mixture-of-Experts pretrained base checkpoint in Arcee AI's second-generation Arcee Neo family, originally trained for internal use and released alongside Neo-Flash-Base. Packing 206B total parameters while activating just 4.07B per token across 40 Afmoe layers and a 512K-token context window, it doubles Trinity Large's per-layer routed expert count to 512 (128x sparsity) using Soft-clamped Momentum Expert Bias Updates (SMEBU) for load balancing. Trained on 65 trillion tokens expanded through Arcee's synthetic data generation pipeline and released uninstructed under OpenMDW-1.1 with BF16 and MXFP8 EP4 weights, it serves text completion, low-activation long-context fine-tuning, and custom post-training pipelines."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/tasks",
+        "/positioning",
+        "/stage",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:43e7ed82b3021340bf9398dc3b29e870f95c196a6c77608cd8a6632cc2bdf598",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/tasks",
+        "/positioning",
+        "/stage",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:43e7ed82b3021340bf9398dc3b29e870f95c196a6c77608cd8a6632cc2bdf598",
+      "reviewedAt": "2027-01-01"
+    }
+  },
+  "docsUrl": "https://huggingface.co/arcee-ai/Neo-Lite-Base",
+  "tags": [
+    "arcee",
+    "neo",
+    "moe",
+    "ultra-sparse",
+    "base-model",
+    "open-weights",
+    "long-context"
+  ],
+  "sources": [
+    "source:arcee/blog-neo-flash-and-neo-lite-base",
+    "source:arcee/hf-neo-lite-base"
+  ],
+  "evidence": {
+    "/release": "source:arcee/blog-neo-flash-and-neo-lite-base",
+    "/architecture": [
+      "source:arcee/blog-neo-flash-and-neo-lite-base",
+      "source:arcee/hf-neo-lite-base"
+    ],
+    "/limits": "source:arcee/hf-neo-lite-base"
+  },
+  "notes": "Uninstructed pretrained base checkpoint originally trained for internal use (no chat template; no first-party hosted API pricing). Architecture AfmoeForCausalLM: 40 layers (4 dense + 36 MoE); hidden_size=1920; 512 routed + 1 shared experts per MoE layer (top-4 routed + 1 shared active, 128x sparsity, SMEBU load balancing); GQA 32Q/8KV with 7:1 128-token sliding window and full-attention global layers using NoPE + biased Scalable-Softmax; 200,004-token vocabulary (200,192 embedding rows). Trained on 65T tokens with expanded synthetic data generation. Published in BF16 (~413 GB) and prepacked EP4 MXFP8 (~215 GB) weight formats."
+}
