@@ -1,0 +1,46 @@
+{
+  "changeId": "chg-2027-01-01-models-baidu-ernie-5.5-flash-preview-0003",
+  "subject": "model:baidu/ernie-5.5-flash-preview",
+  "subjectPath": "models/baidu/ernie-5.5-flash-preview/model.jsonc",
+  "revision": "2027-01-01.1",
+  "previousRevision": "2026-12-30.2",
+  "changeKind": "fact_update",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01"
+  },
+  "recordedAt": "2027-01-01T16:15:00Z",
+  "observedAt": "2027-01-01",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Link ERNIE 5.5 Flash Preview to its newly recorded pre-training base model model:baidu/ernie-5.5-flash-base via derivedFrom (verified from official Hugging Face model card base_model: baidu/ERNIE-5.5-Flash-Base; Ref CCH-HQ/model-registry#19).",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/revision",
+      "oldValue": "2026-12-30.1",
+      "newValue": "2027-01-01.1"
+    },
+    {
+      "op": "add",
+      "path": "/derivedFrom",
+      "newValue": [
+        {
+          "baseModel": "model:baidu/ernie-5.5-flash-base",
+          "method": "finetune",
+          "author": "org:baidu/baidu",
+          "modelCard": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+          "weightsUrl": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+          "license": "Apache-2.0",
+          "note": "First mid-trained and post-trained preview checkpoint built on ERNIE-5.5-Flash-Base, extending training context from 128K to 1M tokens."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "source:baidu/hf-ernie-5-5-flash-preview",
+    "source:baidu/blog-ernie-5-5-flash-base"
+  ]
+}

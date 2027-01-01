@@ -1,0 +1,242 @@
+{
+  "changeId": "chg-2027-01-01-models-baidu-ernie-5.5-flash-base-0001",
+  "subject": "model:baidu/ernie-5.5-flash-base",
+  "subjectPath": "models/baidu/ernie-5.5-flash-base/model.jsonc",
+  "revision": "2027-01-01.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "effective",
+    "from": "2026-11-05"
+  },
+  "recordedAt": "2027-01-01T16:15:00Z",
+  "observedAt": "2027-01-01",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for Baidu ERNIE-5.5-Flash-Base (280B total / 14B active text-only MoE pre-training base model, released 2026-11-05; Ref CCH-HQ/model-registry#19).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe",
+        "openWeights": true,
+        "license": "ERNIE-5.5-Flash-Base-Model-License-v1.0",
+        "weightsUrl": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
+        "modelCardUrl": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
+        "parameters": {
+          "total": {
+            "raw": "280B",
+            "exact": 286245697882
+          },
+          "activePerToken": {
+            "raw": "14B"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ERNIE-5.5-Flash-Base 是百度文心 ERNIE Flash 分支开源的纯文本稀疏混合专家预训练基座模型，总参数 280B、单词元激活 14B，未经中期训练与后训练，为领域适配、指令微调和强化学习提供基座起点，也是 ERNIE 5.5 Flash Preview 的底层基础。其 43 层架构融合 37 层 HCA 与 6 层 MLA-DSA 混合注意力、潜在 MoE、mHC 与 ECHO，基于 33.5T 词元以 128K 上下文从零预训练，发布配置支持微调与推理扩展至 1M，以 FP8 和 BF16 按自定义协议开源。",
+        "en": "ERNIE-5.5-Flash-Base is a text-only sparse Mixture-of-Experts pre-training base checkpoint in Baidu's ERNIE Flash branch, featuring 280B total parameters with 14B active per token and serving as the foundation behind ERNIE 5.5 Flash Preview. Released prior to mid-training or post-training, it offers a clean starting point for domain adaptation, instruction tuning, and reinforcement-learning research. Its 43-layer architecture combines 37 Heavily Compressed Attention layers with 6 MLA-DSA layers, 512-expert top-10 Multi-Router Latent MoE, mHC residual connections, and ECHO reuse, pre-trained from scratch on 33.5T tokens emphasizing repository-scale code and long documents. Pre-trained up to 128K context with released configs supporting 1M context for fine-tuning and inference, weights ship in FP8 and BF16 under the ERNIE 5.5 Flash Base Model License v1.0 for completions serving."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:bb2abc9d3a212986f49d581a946098a7b5da7aabbbc8e2a3aa2f74ed6e57f859",
+          "reviewedAt": "2027-01-01"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "r1",
+          "factFingerprint": "sha256:bb2abc9d3a212986f49d581a946098a7b5da7aabbbc8e2a3aa2f74ed6e57f859",
+          "reviewedAt": "2027-01-01"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://ernie.baidu.com/release/ernie-5-5-flash-base/"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release": {
+          "source": "source:baidu/blog-ernie-5-5-flash-base",
+          "locator": "Page header <time datetime=\"2026-11-05\">Nov 5, 2026</time> & Introduction"
+        },
+        "/architecture/kind": {
+          "source": "source:baidu/hf-ernie-5-5-flash-base",
+          "locator": "Model Overview table: 43 layers (1 dense + 42 Multi-Router Latent MoE), 512 routed (top-10) + 1 shared expert, 37 HCA + 6 MLA-DSA attention layers"
+        },
+        "/architecture/license": {
+          "source": "source:baidu/hf-ernie-5-5-flash-base",
+          "locator": "YAML frontmatter license_name: ernie-5.5-flash-base-model-license-v1.0 & LICENSE header 'ERNIE 5.5 Flash Base Model License Agreement v1.0'"
+        },
+        "/architecture/parameters/total": {
+          "source": "source:baidu/hf-ernie-5-5-flash-base",
+          "locator": "Model Overview table ('Total Params: 280B', including input embedding and output head, excluding 0.36B ECHO params) & Hugging Face safetensors metadata (FP8: 286,245,697,882 params; BF16 repo: 286,245,622,106 params)"
+        },
+        "/architecture/parameters/activePerToken": {
+          "source": "source:baidu/hf-ernie-5-5-flash-base",
+          "locator": "Model Overview table ('Activated Params per Token: 14B', counting output head, excluding embedding lookup and 0.36B ECHO params)"
+        },
+        "/limits/contextWindow": {
+          "source": "source:baidu/hf-ernie-5-5-flash-base",
+          "locator": "Model Overview table ('131,072 (max training) / 1,048,576 (fine-tuning & inference; the released config enables 1M context)') & config.json (max_position_embeddings: 1048576, YaRN factor 16 from 65536)"
+        },
+        "/modalities": {
+          "source": "source:baidu/hf-ernie-5-5-flash-base",
+          "locator": "Model Overview table ('Modality: Text', 'ERNIE-5.5-Flash-Base is a text-only MoE base model')"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:baidu/ernie-flash"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": {
+          "raw": "1M",
+          "exact": 1048576,
+          "unit": "tokens"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ERNIE-5.5-Flash-Base"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Pre-training base checkpoint released simultaneously in FP8 (baidu/ERNIE-5.5-Flash-Base, 286,245,697,882 safetensors params) and BF16 (baidu/ERNIE-5.5-Flash-Base-BF16, 286,245,622,106 safetensors params) on Hugging Face and ModelScope. Pre-trained from scratch on 33.5T tokens with distributed Muon optimizer and FlashMask-4 up to 128K context (131,072 tokens); released config.json enables 1M context (1,048,576 tokens) via YaRN scaling for fine-tuning and inference. Expects a BOS token at input start (add_special_tokens=True) and is served via /v1/completions in SGLang and vLLM. Official headline parameter counts (280B total / 14B active) exclude 0.36B ECHO parameters."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "fast"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:baidu/baidu"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-11-05",
+        "dateStatus": "confirmed",
+        "source": "source:baidu/blog-ernie-5-5-flash-base",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-01.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:baidu/blog-ernie-5-5-flash-base",
+        "source:baidu/blog-ernie-5-5-flash-base-zh",
+        "source:baidu/hf-ernie-5-5-flash-base",
+        "source:baidu/hf-ernie-5-5-flash-base-bf16",
+        "source:baidu/ms-ernie-5-5-flash-base"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "ernie-5.5",
+        "base-model",
+        "moe",
+        "hybrid-attention",
+        "mla",
+        "hca",
+        "fp8",
+        "bf16",
+        "1m-context"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "code"
+      ]
+    }
+  ],
+  "sources": [
+    "source:baidu/blog-ernie-5-5-flash-base",
+    "source:baidu/blog-ernie-5-5-flash-base-zh",
+    "source:baidu/hf-ernie-5-5-flash-base",
+    "source:baidu/hf-ernie-5-5-flash-base-bf16",
+    "source:baidu/ms-ernie-5-5-flash-base"
+  ]
+}
