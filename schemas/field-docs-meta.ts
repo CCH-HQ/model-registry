@@ -963,13 +963,14 @@ export const META_FIELD_DOCS: Pick<
       },
       redistribution: {
         ruleId: "ICN-004",
-        zh: "再分发许可状态：`allowed`、`originalOnly`、`linkOnly`、`pending`。`linkOnly`/`pending` 严禁在仓库提交本地 SVG。",
-        en: "Redistribution permission (`allowed`, `originalOnly`, `linkOnly`, `pending`); `linkOnly`/`pending` forbids committing a local `file`.",
+        zh: "再分发许可状态：`allowed`（开源/显式授权）、`attributed`（开源项目指示性标识分发，须在 SVG 注释中注明原链接与版权商标归属）、`originalOnly`、`linkOnly`、`pending`。`linkOnly`/`pending` 严禁在仓库提交本地 SVG。",
+        en: "Redistribution permission (`allowed`, `attributed`, `originalOnly`, `linkOnly`, `pending`); `attributed` requires an XML source + copyright/trademark attribution comment inside the SVG, while `linkOnly`/`pending` forbids committing a local `file`.",
         required: true,
-        goodExamples: ['"allowed"', '"linkOnly"'],
+        goodExamples: ['"allowed"', '"attributed"', '"linkOnly"'],
         badExamples: ['"public"'],
-        evidenceRule: "未确认可再分发前不得向仓库提交 SVG 文件。",
-        fixHint: "选择 4 个枚举值之一，并在 `linkOnly`/`pending` 时删除 `file` 字段。",
+        evidenceRule:
+          "若无开源许可或明确授权，须注明原链接并以 `attributed` 附带版权与商标归属注释，或标记为 `linkOnly`。",
+        fixHint: "选择 5 个枚举值之一，并在 `linkOnly`/`pending` 时删除 `file` 字段。",
       },
       modification: {
         ruleId: "ICN-005",
@@ -993,7 +994,7 @@ export const META_FIELD_DOCS: Pick<
       },
       file: {
         ruleId: "ICN-007",
-        zh: "同目录下提交的清洗后 SVG 文件相对名（仅当 `redistribution` 为 `allowed` 或 `originalOnly` 时允许）。",
+        zh: "同目录下提交的清洗后 SVG 文件相对名（仅当 `redistribution` 为 `allowed`、`attributed` 或 `originalOnly` 时允许）。",
         en: "Relative SVG filename in the icons directory (disallowed when `redistribution` is `linkOnly` or `pending`).",
         required: false,
         goodExamples: ['"color.svg"', '"mono.svg"'],

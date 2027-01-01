@@ -21,7 +21,7 @@
 **贡献者声明：**
 - 仅提交您基于经核实公开事实**原创撰写**的描述文案，严禁整段照搬厂商营销介绍或受版权保护的模型卡原文。
 - 严格区分一手来源 URL、简短事实摘录（`rawStatusText`、`locator`）与按 CC0 奉献的原创描述文本。
-- 除非已核实明确的再分发授权（`redistribution` 为 `allowed` 或 `originalOnly`），否则严禁向仓库提交第三方 `.svg` 文件；当授权状态为 `linkOnly` 或 `pending` 时，仅可提交 `<variant>.jsonc` 元数据文件，**绝不可提交 `.svg` 原图**。
+- 仅在 `redistribution` 为 `allowed`、`attributed`（用于指名识别品牌的官方商标 SVG，且顶部包含规范的 XML 来源与版权/商标归属注释）或 `originalOnly` 时方可向仓库提交第三方 `.svg` 文件；当授权状态为 `linkOnly` 或 `pending` 时，仅可提交 `<variant>.jsonc` 元数据文件，**绝不可提交 `.svg` 原图**。
 
 ---
 
@@ -34,7 +34,7 @@
 | **定价与计费资源** | 独立核算的官方原生币种价目表（`CNY`、`USD`、`EUR` 等）、独立计量计费资源（联网搜索、代码容器、文件/向量存储、微调等）、整单换档（`whole_request`）与分段累进（`graduated`）阶梯价、法定节假日峰谷分时规则与显式折扣组合规则。 | 经汇率换算得出的价格；为未定价、候补名单或需商务询价的模型编造 `"0"` / `$0` 假价格；抄录其他卖家或渠道报价。 | 静默汇率换算与虚假 `"0"` 价格会直接破坏下游计费核算，掩盖真实的商业计价规则。 |
 | **模型描述** | 基于结构化事实原创撰写、按 `descriptionBasis` 数值指纹追踪的简体中文（`zh-CN`）与英文（`en`）双语描述。 | 原文抄袭厂商营销文案；写入当前价格、折扣、评测分数/排名、实时可用性/开放状态，或会随时间失效的最高级宣传词（`最新`、`最先进`、`最强`、`SOTA`、`latest`、`state-of-the-art`）。 | 保障文案符合 CC0-1.0 版权洁净要求、长期有效，且永不与结构化字段冲突。 |
 | **评测与生命周期** | 严格三层隔离的评测成绩（`self_reported`、`third_party_independent`、`benchmark_maintainer`）、带观测日期的排行榜快照，以及作用域明确的官方生命周期事件。 | 将不同思考预算或脚手架混算为一个均分；把竞技场偏好分标成静态数据集成绩；仅凭新模型发布、`legacy` 标识、页面 404 或聚合站状态推断退役。 | 维护评测方法论的可比性，杜绝误报停服与下线。 |
-| **图标、词表与构建产物** | 为每个模型厂商 `org` 与 API `provider` 强制提供图标记录（CI 强制检查 `VENDOR_MISSING_ICON`），强烈建议提供安全净化的 **SVG** 格式并覆盖本仓库 3 个核心变体（`color`、`mono`、`square-bg`）；同时收录开放词表（`vocab/`）与永久双时态变更日志（`history/`）。 | 缺少图标的模型厂商或提供商；`redistribution: "allowed"` 但缺少核心变体的不完整 SVG 集（`ICON_SVG_INCOMPLETE_VARIANTS`）；未获授权的第三方 `.svg` 文件（`linkOnly` / `pending`）；下游 CPT 导出器、前端 UI 应用、网页爬虫代码，或提交进 git 的 `dist/` / `generated/` 构建产物。 | 确保所有模型厂商与提供商均具备完整视觉品牌覆盖，同时严守商标版权合规底线并保持仓库历史清晰。 |
+| **图标、词表与构建产物** | 为每个模型厂商 `org` 与 API `provider` 强制提供图标记录（CI 强制检查 `VENDOR_MISSING_ICON`），优先提供安全净化的 **SVG** 资产（开放授权 `allowed` 覆盖 `color`、`mono`、`square-bg` 3 个核心变体，或官方品牌标志 `attributed` 并在顶部附规范 XML 来源与版权/商标归属注释）；同时收录开放词表（`vocab/`）与永久双时态变更日志（`history/`）。 | 缺少图标的模型厂商或提供商；`allowed` / `attributed` 缺少所需核心变体的不完整 SVG 集（`ICON_SVG_INCOMPLETE_VARIANTS`）；`attributed` SVG 缺少规范 XML 归属注释（`MISSING_ATTRIBUTION_COMMENT`）；在 `linkOnly` / `pending` 下提交 `.svg` 文件；下游 CPT 导出器、前端 UI 应用、网页爬虫代码，或提交进 git 的 `dist/` / `generated/` 构建产物。 | 确保所有模型厂商与提供商均具备完整视觉品牌覆盖，同时严守商标版权署名合规底线并保持仓库历史清晰。 |
 
 ---
 
@@ -148,8 +148,8 @@ bun run build:json
    - 严格区分研发/维护主体（`org`）、API 平台品牌（`provider`）与实际运营主体（`operator`）。
    - **为每个新增模型厂商 `org` 与 API `provider` 提供图标（CI 强制检查 `VENDOR_MISSING_ICON`）**：
      - 每个模型厂商 `org`（`roles` 含 `lab`、`provider`、`cloud`、`reseller`、`aggregator` 或 `community_author`，或名下拥有至少 1 个 `model`/`family`）**必须**在 `org/<ns>/<id>/icons/<variant>.jsonc` 提供图标；每个 `provider` **必须**提供自有 `providers/<ns>/<id>/icons/<variant>.jsonc`，或将 `iconFallbackOrg` / `brandOwner` / `operator` 指向已有图标的 `org`。
-     - **强烈建议**：提供安全净化的 **SVG** 格式（经核实授权可设为 `redistribution: "allowed"`，如官方开放品牌包 SVG、MIT 协议 `@lobehub/icons-static-svg` 或 CC0 协议 `simple-icons`），并覆盖本仓库 **3 个核心变体**：**`color.svg`**、**`mono.svg`** 与 **`square-bg.svg`**（可直接提交净化后的 `.svg`，或提交经 `bun run icons:build && bun run icons:check` 验证的确定性 `recipe` JSONC；提交了 `redistribution: "allowed"` 但缺少核心变体将触发 CI 硬错误 `ICON_SVG_INCOMPLETE_VARIANTS`）。
-     - 若官方商标条款禁止第三方再分发，请提交经核验的官方 SVG / 品牌指南 `linkOnly` 图标元数据（含 `rightsUrl`），切勿省略图标，也绝不提交未授权的专有 `.svg`。
+     - **强烈建议**：提供安全净化的 **SVG** 资产：开放授权使用 `redistribution: "allowed"`（官方开放品牌包 SVG、MIT `@lobehub/icons-static-svg` 或 CC0 `simple-icons`）并覆盖 **3 个核心变体**（`color.svg`、`mono.svg`、`square-bg.svg`）；专有/受商标保护的官方品牌标志使用 `redistribution: "attributed"`（`modification: "prohibited"`、`origin: "official"`），并在 SVG 顶部附规范的 XML 来源与版权/商标归属注释（`MISSING_ATTRIBUTION_COMMENT`）。
+     - `redistribution: "linkOnly"`（仅提交含 `rightsUrl` 的元数据、零 `.svg`）仅保留给尚无官方 SVG 或品牌方明确要求下架的场景——切勿省略图标。
    - **为每个模型厂商 `org` 与每个 API `provider` 填写 `watchSources[]`**：至少录入 1 条可访问的 `https://` 更新监控地址，供外部工具监测模型发布、规格变更、调价或弃用（本仓库仅维护结构化目录，不内置爬虫逻辑）。
      - `kind`：`models_api` | `pricing_page` | `models_docs` | `changelog` | `news_blog` | `rss_atom` | `llms_txt` | `sdk_config` | `model_hub` | `cloud_catalog` | `deprecations` | `other`
      - `format`：`json` | `markdown` | `html` | `rss` | `atom` | `xml` | `yaml` | `text` | `unknown`
@@ -269,12 +269,14 @@ bun run build:json
 1. **强制要求（CI 硬校验 `VENDOR_MISSING_ICON`）**：
    - 每个新增模型厂商 `org`（角色含 `lab`、`provider`、`cloud`、`reseller`、`aggregator`、`community_author`，或名下拥有至少 1 个 `model`/`family`）**必须**在 `org/<ns>/<id>/icons/<variant>.jsonc` 提供至少一条图标记录（纯评测基准/数据集组织且无厂商角色或模型者豁免）。
    - 每个新增 API `provider` **必须**提供自有 `providers/<ns>/<id>/icons/<variant>.jsonc`，或将 `iconFallbackOrg` / `brandOwner` / `operator` 指向已有图标记录的合法 `org`。
-2. **建议格式与 3 个核心变体（`ICON_SVG_INCOMPLETE_VARIANTS`）**：
-   - 强烈建议提供安全净化的 **SVG** 格式（经核实授权可设 `redistribution: "allowed"`，如 MIT 协议 `@lobehub/icons-static-svg`、CC0 协议 `simple-icons` 或官方开放 Press Kit / Brand Kit SVG），并覆盖本仓库 **3 个核心变体**：**`color.svg`**、**`mono.svg`** 与 **`square-bg.svg`**（提交净化 `.svg` 或确定性 `recipe` JSONC 均可）。
-   - 凡 `org` 或 `provider` 提交了 `redistribution: "allowed"` 的可再分发 SVG，CI 将以 `ICON_SVG_INCOMPLETE_VARIANTS` 强制检查 3 个核心变体完整性（若显式声明 `layoutOnly` / `colorOnly` 单轴修改限制，则按品牌授权边界豁免受限变体）。
+2. **建议格式、`attributed` 官方品牌 SVG 与 3 个核心变体（`ICON_SVG_INCOMPLETE_VARIANTS`）**：
+   - 强烈建议提供安全净化的 **SVG** 资产：
+     - **开放授权（`redistribution: "allowed"`）**：如 MIT `@lobehub/icons-static-svg`、CC0 `simple-icons` 或官方开放 Press Kit / Brand Kit SVG，覆盖本仓库 **3 个核心变体**：**`color.svg`**、**`mono.svg`** 与 **`square-bg.svg`**（提交净化 `.svg` 或确定性 `recipe` JSONC 均可）。
+     - **官方指名归属标志（`redistribution: "attributed"`、`modification: "prohibited"`、`origin: "official"`）**：专有/受商标保护官方品牌 SVG 的标准方案。每个提交及导出的 `attributed` `.svg` **必须**在顶部包含规范的 XML 归属注释（`<!-- Source: <url> | Attribution: ... -->`），记录原始来源 URL 并声明版权与商标归原品牌方所有（由 CI `MISSING_ATTRIBUTION_COMMENT` 强制校验）。
+   - 凡 `org` 或 `provider` 提交了 `redistribution: "allowed"` 或 `"attributed"` 的 SVG，CI 将以 `ICON_SVG_INCOMPLETE_VARIANTS` 强制检查所需核心变体完整性（若显式声明 `layoutOnly` / `colorOnly` / `prohibited` 修改限制，则按品牌授权边界豁免受限变体）。
 3. **严格的版权与商标边界**：
-   - 先核查官方品牌指南（`source` 与 `rightsUrl`），在 `<entity>/icons/<variant>.jsonc` 中准确声明 `redistribution`（`allowed` | `originalOnly` | `linkOnly` | `pending`）和 `modification`（`allowed` | `colorOnly` | `layoutOnly` | `prohibited` | `pending`）。
-   - 当商标条款禁止第三方再分发时，请提交经核验的官方 SVG / 品牌指南 `linkOnly` 元数据（填写 `rightsUrl`）——**绝不可省略图标**，同时在 `redistribution` 为 `linkOnly` 或 `pending` 时**绝对禁止提交任何 `.svg` 文件**。
+   - 先核查官方品牌指南（`source` 与 `rightsUrl`），在 `<entity>/icons/<variant>.jsonc` 中准确声明 `redistribution`（`allowed` | `attributed` | `originalOnly` | `linkOnly` | `pending`）和 `modification`（`allowed` | `colorOnly` | `layoutOnly` | `prohibited` | `pending`）。
+   - `linkOnly` 仅保留给尚无官方 SVG 或品牌方明确要求下架的场景（须填写 `rightsUrl`）——**绝不可省略图标**，同时在 `redistribution` 为 `linkOnly` 或 `pending` 时**绝对禁止提交任何 `.svg` 文件**。
    - 当 `modification` 为 `prohibited` 或 `pending` 时，**绝对禁止变色、重绘或添加合成配方**。
 4. 任意变体文件名（`mono.jsonc`、`color.jsonc`、`square-bg.jsonc`、`dark.jsonc`、`wordmark.jsonc` 等）均会被自动发现。手动提交的官方原图 `.svg` 优先级永远高于合成配方，不会被覆盖。
 5. 运行 `bun run icons:build && bun run icons:check`（以及 `bun run registry lint && bun run registry stats`），验证双次临时目录构建确定性、严格 XML 白名单净化、`mr-<8hex>-` 资产前缀 ID 重写、品牌授权校验、无环回退链、亮色（`#FFFFFF`）/ 暗色（`#0B0F17`）可见性与图标覆盖率。

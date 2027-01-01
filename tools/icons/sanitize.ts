@@ -629,6 +629,7 @@ function rewriteIdsInNodes(
   nodes: OrderedXmlNode[],
   idMap: Map<string, string>,
   prefix: string,
+  usedIds: Set<string> = new Set(),
 ): void {
   for (const node of nodes) {
     const tagName = getElementTagName(node);
@@ -644,8 +645,15 @@ function rewriteIdsInNodes(
       if (localAttr === "id") {
         const trimmed = val.trim();
         if (trimmed.length > 0) {
-          attrs[rawKey] =
+          const base =
             idMap.get(trimmed) ?? (trimmed.startsWith(prefix) ? trimmed : `${prefix}${trimmed}`);
+          let candidate = base;
+          let suffix = 2;
+          while (usedIds.has(candidate)) {
+            candidate = `${base}-${suffix++}`;
+          }
+          usedIds.add(candidate);
+          attrs[rawKey] = candidate;
         }
       } else if (localAttr === "href") {
         const trimmed = val.trim();
@@ -682,7 +690,7 @@ function rewriteIdsInNodes(
       }
     }
 
-    rewriteIdsInNodes(children, idMap, prefix);
+    rewriteIdsInNodes(children, idMap, prefix, usedIds);
   }
 }
 
@@ -1490,4 +1498,87 @@ export function evaluateVisibility(
     },
     violations,
   };
+}
+
+/**
+ * Builds the canonical XML attribution comment required on every `redistribution: "attributed"`
+ * brand SVG distributed in this open-source project for nominative identification.
+ */
+export function buildIconAttributionComment(options: {
+  source: string;
+  owner?: string | Record<string, unknown>;
+}): string {
+  const safeSource = String(options.source ?? "")
+    .replace(/--/g, "%2D%2D")
+    .trim();
+  const rawOwner =
+    typeof options.owner === "string"
+      ? options.owner
+      : options.owner && typeof options.owner === "object"
+        ? String(
+            (options.owner as Record<string, unknown>).en ??
+              (options.owner as Record<string, unknown>)["zh-CN"] ??
+              Object.values(options.owner as Record<string, unknown>).find(
+                (v) => typeof v === "string",
+              ) ??
+              "the respective brand owner",
+          )
+        : "the respective brand owner";
+  const safeOwner = (rawOwner || "the respective brand owner")
+    .replace(/--/g, "-")
+    .replace(/[\r\n]+/g, " ")
+    .trim();
+  return `<!-- Source: ${safeSource} | Attribution: Official brand icon of ${safeOwner}. Copyright and trademark rights belong to their respective owners; distributed solely for nominative identification in this open-source project (see TRADEMARKS.md). -->`;
+}
+
+/**
+ * Checks whether an SVG string carries a top-level XML attribution comment containing
+ * an `https://` source URL and explicit copyright & trademark ownership attribution.
+ */
+export function hasIconAttributionComment(rawSvg: string, expectedSource?: string): boolean {
+  const head = rawSvg.slice(0, 2000);
+  const comments = head.match(/<!--[\s\S]*?-->/g);
+  if (!comments || comments.length === 0) return false;
+  return comments.some((c) => {
+    const hasUrl = /https?:\/\/[^\s<>"]+/.test(c);
+    const hasRights = /copyright|trademark|版权|商标/i.test(c);
+    if (!hasUrl || !hasRights) return false;
+    if (expectedSource) {
+      const safeExpected = expectedSource.replace(/--/g, "%2D%2D").trim();
+      return c.includes(expectedSource.trim()) || c.includes(safeExpected);
+    }
+    return true;
+  });
+}
+
+/**
+ * Prepends (or replaces) the canonical attribution comment deterministically right before `<svg`.
+ */
+export function injectIconAttributionComment(svgText: string, comment: string): string {
+  const stripped = svgText
+    .replace(/^(\s*<\?xml[^>]*\?>\s*)?(?:<!--[\s\S]*?-->\s*)*/i, "$1")
+    .trimStart();
+  if (/^<\?xml/i.test(stripped)) {
+    return stripped.replace(/^(<\?xml[^>]*\?>\s*)/i, `$1${comment}\n`);
+  }
+  return `${comment}\n${stripped}`;
+}
+
+/**
+ * Adapts pure/near-white concrete fills/strokes inside multi-color SVGs so white sub-shapes
+ * remain legible when placed on a clean `#FFFFFF` light tile.
+ */
+export function recolorNearWhiteToDark(svgText: string, darkHex = "#0F172A"): string {
+  return svgText.replace(
+    /\b(fill|stroke)="(#[0-9a-fA-F]{3,8}|white|rgb\([^)]+\))"/gi,
+    (match, attr: string, rawVal: string) => {
+      const parsed = parseCssColor(rawVal);
+      if (!parsed || parsed.a < 0.1) return match;
+      // Only remap genuinely white/near-white fills (relative luminance >= 0.90)
+      if (relativeLuminance(parsed) >= 0.9) {
+        return `${attr}="${darkHex}"`;
+      }
+      return match;
+    },
+  );
 }

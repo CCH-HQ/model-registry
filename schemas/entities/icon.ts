@@ -35,7 +35,7 @@ export const iconSchema = z
     redistribution: docField(
       "icon",
       "redistribution",
-      z.enum(["allowed", "originalOnly", "linkOnly", "pending"]),
+      z.enum(["allowed", "attributed", "originalOnly", "linkOnly", "pending"]),
     ),
     modification: docField(
       "icon",

@@ -7,7 +7,11 @@ import {
   evaluateDeclaredVariantRights,
   evaluateSynthesisRights,
 } from "../../../../tools/icons/rights.ts";
-import { evaluateVisibility, inspectAndSanitizeSvg } from "../../../../tools/icons/sanitize.ts";
+import {
+  evaluateVisibility,
+  hasIconAttributionComment,
+  inspectAndSanitizeSvg,
+} from "../../../../tools/icons/sanitize.ts";
 import type { DiscoveredVariant, IconMetadata } from "../../../../tools/icons/types.ts";
 
 function toIconMetadata(icon: Icon): IconMetadata {
@@ -55,7 +59,9 @@ function checkCanonicalVariantCompleteness(
   byVariant.set(targetIcon.variant, targetIcon);
 
   const allIcons = [...byVariant.values()];
-  const allowedIcons = allIcons.filter((item) => item.redistribution === "allowed");
+  const allowedIcons = allIcons.filter(
+    (item) => item.redistribution === "allowed" || item.redistribution === "attributed",
+  );
   if (allowedIcons.length === 0) return;
 
   const hasCoveringAsset = (variant: string): boolean => {
@@ -243,6 +249,11 @@ function main(): number {
     } else {
       const svgText = readFileSync(resolvedSvgPath, "utf8");
       const relSvg = path.relative(process.cwd(), resolvedSvgPath) || resolvedSvgPath;
+      if (icon.redistribution === "attributed" && !hasIconAttributionComment(svgText)) {
+        errors.push(
+          `[MISSING_ATTRIBUTION_COMMENT] Attributed SVG "${relSvg}" is missing a top-level XML attribution comment (<!-- Source: <url> | Attribution: ... copyright/trademark ... -->).`,
+        );
+      }
       const sanitized = inspectAndSanitizeSvg(svgText, {
         entityId: displayPath,
         variant: icon.variant,

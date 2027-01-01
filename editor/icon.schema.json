@@ -21,11 +21,12 @@
       "type": "string",
       "enum": [
         "allowed",
+        "attributed",
         "originalOnly",
         "linkOnly",
         "pending"
       ],
-      "description": "再分发许可状态：`allowed`、`originalOnly`、`linkOnly`、`pending`。`linkOnly`/`pending` 严禁在仓库提交本地 SVG。 | Redistribution permission (`allowed`, `originalOnly`, `linkOnly`, `pending`); `linkOnly`/`pending` forbids committing a local `file`. [ICN-004]"
+      "description": "再分发许可状态：`allowed`（开源/显式授权）、`attributed`（开源项目指示性标识分发，须在 SVG 注释中注明原链接与版权商标归属）、`originalOnly`、`linkOnly`、`pending`。`linkOnly`/`pending` 严禁在仓库提交本地 SVG。 | Redistribution permission (`allowed`, `attributed`, `originalOnly`, `linkOnly`, `pending`); `attributed` requires an XML source + copyright/trademark attribution comment inside the SVG, while `linkOnly`/`pending` forbids committing a local `file`. [ICN-004]"
     },
     "modification": {
       "type": "string",
@@ -50,7 +51,7 @@
     "file": {
       "type": "string",
       "pattern": "\\S",
-      "description": "同目录下提交的清洗后 SVG 文件相对名（仅当 `redistribution` 为 `allowed` 或 `originalOnly` 时允许）。 | Relative SVG filename in the icons directory (disallowed when `redistribution` is `linkOnly` or `pending`). [ICN-007]"
+      "description": "同目录下提交的清洗后 SVG 文件相对名（仅当 `redistribution` 为 `allowed`、`attributed` 或 `originalOnly` 时允许）。 | Relative SVG filename in the icons directory (disallowed when `redistribution` is `linkOnly` or `pending`). [ICN-007]"
     },
     "digest": {
       "type": "string",

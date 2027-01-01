@@ -32,7 +32,7 @@ export const ENTITY_MAIN_FILE: Record<EntityKind, string> = {
 export const STANDARD_VARIANTS = ["color", "mono", "square-bg"] as const;
 export type StandardVariant = (typeof STANDARD_VARIANTS)[number];
 
-export type IconRedistribution = "allowed" | "originalOnly" | "linkOnly" | "pending";
+export type IconRedistribution = "allowed" | "attributed" | "originalOnly" | "linkOnly" | "pending";
 
 export type IconModification = "allowed" | "colorOnly" | "layoutOnly" | "prohibited" | "pending";
 

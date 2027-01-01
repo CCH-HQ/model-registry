@@ -17,6 +17,7 @@ import type {
 
 const REDISTRIBUTION_VALUES = new Set<IconRedistribution>([
   "allowed",
+  "attributed",
   "originalOnly",
   "linkOnly",
   "pending",
@@ -285,7 +286,7 @@ export function validateIconMetadata(
   ) {
     pushErr(
       "ICON_META_INVALID_REDISTRIBUTION",
-      `Field "redistribution" must be one of: allowed, originalOnly, linkOnly, pending.`,
+      `Field "redistribution" must be one of: allowed, attributed, originalOnly, linkOnly, pending.`,
     );
   }
 

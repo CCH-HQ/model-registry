@@ -6,12 +6,15 @@ import { optimize } from "svgo";
 import { discoverEntities } from "./discover.ts";
 import { evaluateDeclaredVariantRights, evaluateSynthesisRights } from "./rights.ts";
 import {
+  buildIconAttributionComment,
   computeAssetIdPrefix,
   computeSvgDigest,
   evaluateVisibility,
   getElementAttrs,
   getElementChildren,
   getElementTagName,
+  hasIconAttributionComment,
+  injectIconAttributionComment,
   inspectAndSanitizeSvg,
   normalizeLineEndings,
   type OrderedXmlNode,
@@ -744,6 +747,21 @@ export async function buildIcons(options: BuildIconsOptions): Promise<BuildIcons
         const rawSvg = await readFile(dv.svgPath, "utf8");
         const rawSourceDigest = computeSvgDigest(rawSvg);
 
+        if (
+          dv.metadata.redistribution === "attributed" &&
+          !hasIconAttributionComment(rawSvg, dv.metadata.source)
+        ) {
+          violations.push({
+            code: "MISSING_ATTRIBUTION_COMMENT",
+            severity: "error",
+            entityId: entity.entityId,
+            variant: variantName,
+            file: relSvgPath,
+            message: `Variant "${variantName}" has redistribution="attributed" but "${relSvgPath}" lacks a top-level XML attribution comment containing source URL "${dv.metadata.source}" and copyright/trademark ownership notice.`,
+            fix: `Prepend ${buildIconAttributionComment({ source: dv.metadata.source })} to "${relSvgPath}".`,
+          });
+        }
+
         if (dv.metadata.digest && dv.metadata.digest !== rawSourceDigest) {
           violations.push({
             code: "DIGEST_MISMATCH",
@@ -780,7 +798,17 @@ export async function buildIcons(options: BuildIconsOptions): Promise<BuildIcons
           continue;
         }
 
-        const normalizedSvg = normalizeSvgWithSvgo(inspected.sanitizedSvg);
+        const baseNormalizedSvg = normalizeSvgWithSvgo(inspected.sanitizedSvg);
+        const normalizedSvg =
+          dv.metadata.redistribution === "attributed"
+            ? injectIconAttributionComment(
+                baseNormalizedSvg,
+                buildIconAttributionComment({
+                  source: dv.metadata.source,
+                  owner: entity.entityId.split("/").pop(),
+                }),
+              )
+            : baseNormalizedSvg;
         const finalInspect = inspectAndSanitizeSvg(normalizedSvg, {
           entityId: entity.entityId,
           variant: variantName,

@@ -15,10 +15,10 @@
 | [`variant`](#variant) | `ICN-001` | ✅ 必填 / Yes | `string (pattern)` | — | 图标变体名称（如 `color`、`mono`、`wordmark`、`avatar`、`light`、`dark`）。<br>Icon variant identifier (e.g. `color`, `mono`, `wordmark`, `avatar`). |
 | [`source`](#source) | `ICN-002` | ✅ 必填 / Yes | `string (uri)` | — | 图标原始官方下载页或品牌资源包 HTTPS URL。<br>Official HTTPS URL where the source icon asset was obtained. |
 | [`rightsUrl`](#rightsurl) | `ICN-003` | ✅ 必填 / Yes | `string (uri)` | — | 商标、版权或品牌使用条款页面 HTTPS URL。<br>Official trademark, copyright, or brand usage policy HTTPS URL. |
-| [`redistribution`](#redistribution) | `ICN-004` | ✅ 必填 / Yes | `enum("allowed" \| "originalOnly" \| "linkOnly" \| "pending")` | — | 再分发许可状态：`allowed`、`originalOnly`、`linkOnly`、`pending`。`linkOnly`/`pending` 严禁在仓库提交本地 SVG。<br>Redistribution permission (`allowed`, `originalOnly`, `linkOnly`, `pending`); `linkOnly`/`pending` forbids committing a local `file`. |
+| [`redistribution`](#redistribution) | `ICN-004` | ✅ 必填 / Yes | `enum("allowed" \| "attributed" \| "originalOnly" \| "linkOnly" \| "pending")` | — | 再分发许可状态：`allowed`（开源/显式授权）、`attributed`（开源项目指示性标识分发，须在 SVG 注释中注明原链接与版权商标归属）、`originalOnly`、`linkOnly`、`pending`。`linkOnly`/`pending` 严禁在仓库提交本地 SVG。<br>Redistribution permission (`allowed`, `attributed`, `originalOnly`, `linkOnly`, `pending`); `attributed` requires an XML source + copyright/trademark attribution comment inside the SVG, while `linkOnly`/`pending` forbids committing a local `file`. |
 | [`modification`](#modification) | `ICN-005` | ✅ 必填 / Yes | `enum("allowed" \| "colorOnly" \| "layoutOnly" \| "prohibited" \| "pending")` | — | 图标允许修改程度：`allowed`、`colorOnly`、`layoutOnly`、`prohibited`、`pending`。<br>Allowed modification boundary (`allowed`, `colorOnly`, `layoutOnly`, `prohibited`, `pending`). |
 | [`origin`](#origin) | `ICN-006` | ✅ 必填 / Yes | `enum("official" \| "authorized_redrawn" \| "derived")` | — | 该变体文件来源性质：`official`（官方原稿）、`authorized_redrawn`（获授权重绘）、`derived`（基于合法配方派生）。<br>Asset provenance (`official`, `authorized_redrawn`, `derived`). |
-| [`file`](#file) | `ICN-007` | 可选 / No | `string (pattern)` | — | 同目录下提交的清洗后 SVG 文件相对名（仅当 `redistribution` 为 `allowed` 或 `originalOnly` 时允许）。<br>Relative SVG filename in the icons directory (disallowed when `redistribution` is `linkOnly` or `pending`). |
+| [`file`](#file) | `ICN-007` | 可选 / No | `string (pattern)` | — | 同目录下提交的清洗后 SVG 文件相对名（仅当 `redistribution` 为 `allowed`、`attributed` 或 `originalOnly` 时允许）。<br>Relative SVG filename in the icons directory (disallowed when `redistribution` is `linkOnly` or `pending`). |
 | [`digest`](#digest) | `ICN-008` | 可选 / No | `string (pattern)` | — | 提交 SVG 文件的内容哈希（如 `sha256:...`），用于检测非预期漂移。<br>Content hash (e.g. `sha256:...`) of the committed SVG file. |
 | [`viewBox`](#viewbox) | `ICN-009` | 可选 / No | `string (pattern)` | — | SVG 画布 `viewBox` 属性值（用于规范化尺寸与居中检查）。<br>SVG `viewBox` attribute string (e.g. `0 0 64 64`). |
 | [`themes`](#themes) | `ICN-010` | ✅ 必填 / Yes | `array<enum("light" \| "dark" \| "any")> (min 1)` | — | 图标适用的界面明暗主题列表（`light`、`dark`、`any`）。<br>UI theme compatibility list (`light`, `dark`, `any`). |
@@ -78,13 +78,14 @@
 
 - **规则编号 / Rule ID**: `ICN-004`
 - **是否必填 / Required**: 必填 / Required
-- **输入类型 / Input Type**: `enum("allowed" | "originalOnly" | "linkOnly" | "pending")`
-- **中文定义**: 再分发许可状态：`allowed`、`originalOnly`、`linkOnly`、`pending`。`linkOnly`/`pending` 严禁在仓库提交本地 SVG。
-- **English Definition**: Redistribution permission (`allowed`, `originalOnly`, `linkOnly`, `pending`); `linkOnly`/`pending` forbids committing a local `file`.
-- **证据与约束 / Evidence Rule**: 未确认可再分发前不得向仓库提交 SVG 文件。
-- **修复提示 / Fix Hint**: 选择 4 个枚举值之一，并在 `linkOnly`/`pending` 时删除 `file` 字段。
+- **输入类型 / Input Type**: `enum("allowed" | "attributed" | "originalOnly" | "linkOnly" | "pending")`
+- **中文定义**: 再分发许可状态：`allowed`（开源/显式授权）、`attributed`（开源项目指示性标识分发，须在 SVG 注释中注明原链接与版权商标归属）、`originalOnly`、`linkOnly`、`pending`。`linkOnly`/`pending` 严禁在仓库提交本地 SVG。
+- **English Definition**: Redistribution permission (`allowed`, `attributed`, `originalOnly`, `linkOnly`, `pending`); `attributed` requires an XML source + copyright/trademark attribution comment inside the SVG, while `linkOnly`/`pending` forbids committing a local `file`.
+- **证据与约束 / Evidence Rule**: 若无开源许可或明确授权，须注明原链接并以 `attributed` 附带版权与商标归属注释，或标记为 `linkOnly`。
+- **修复提示 / Fix Hint**: 选择 5 个枚举值之一，并在 `linkOnly`/`pending` 时删除 `file` 字段。
 - **正确示例 / Good Examples**:
   - `"allowed"`
+  - `"attributed"`
   - `"linkOnly"`
 - **错误示例 / Bad Examples**:
   - `"public"`
@@ -124,7 +125,7 @@
 - **规则编号 / Rule ID**: `ICN-007`
 - **是否必填 / Required**: 可选 / Optional
 - **输入类型 / Input Type**: `string (pattern)`
-- **中文定义**: 同目录下提交的清洗后 SVG 文件相对名（仅当 `redistribution` 为 `allowed` 或 `originalOnly` 时允许）。
+- **中文定义**: 同目录下提交的清洗后 SVG 文件相对名（仅当 `redistribution` 为 `allowed`、`attributed` 或 `originalOnly` 时允许）。
 - **English Definition**: Relative SVG filename in the icons directory (disallowed when `redistribution` is `linkOnly` or `pending`).
 - **证据与约束 / Evidence Rule**: 提交的 SVG 必须通过静态安全审计（无脚本、无外链、无事件属性）。
 - **修复提示 / Fix Hint**: 填写相对文件名，或在受限权限下移除该字段。

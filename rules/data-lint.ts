@@ -1230,7 +1230,11 @@ function buildVendorOrgIds(catalog: RegistryCatalog): Set<string> {
 }
 
 function isRedistributableSvgRecord(rec: LoadedRecord<Icon>): boolean {
-  if (rec.data.redistribution !== "allowed" && rec.data.redistribution !== "originalOnly") {
+  if (
+    rec.data.redistribution !== "allowed" &&
+    rec.data.redistribution !== "attributed" &&
+    rec.data.redistribution !== "originalOnly"
+  ) {
     return false;
   }
   if (rec.data.file !== undefined || rec.data.recipe !== undefined) {
@@ -1414,7 +1418,7 @@ function validateEntityIcons(catalog: RegistryCatalog): RuleDiagnostic[] {
           raw: orgRec.raw,
           pointer: "/roles",
           message: `Vendor org '${orgRec.id}' (${orgRec.data.name}) has no icon record under '${orgDir}/icons/'. Every model vendor or provider organization must provide an icon.`,
-          fix: `Add '${orgDir}/icons/color.jsonc' (recommended: clean sanitized SVG with 'redistribution: "allowed"' covering 'color', 'mono', and 'square-bg' variants, or a verified official 'linkOnly' metadata record with 'rightsUrl' when trademark terms restrict redistribution).`,
+          fix: `Add '${orgDir}/icons/color.jsonc' (recommended: clean sanitized SVG with 'redistribution: "allowed"' covering 'color', 'mono', and 'square-bg' variants, or official brand SVG with 'redistribution: "attributed"' and canonical top-level XML source + copyright/trademark attribution comment; reserve 'linkOnly' with 'rightsUrl' only when no official SVG exists).`,
         }),
       );
     }
@@ -1439,17 +1443,19 @@ function validateEntityIcons(catalog: RegistryCatalog): RuleDiagnostic[] {
           raw: provRec.raw,
           pointer: provRec.data.iconFallbackOrg ? "/iconFallbackOrg" : "/operator",
           message: `Provider '${provRec.id}' (${provRec.data.name}) has no own icon record under '${provDir}/icons/' and none of its fallback orgs (${candidates.join(", ")}) have an icon record.`,
-          fix: `Add '${provDir}/icons/color.jsonc' (recommended: sanitized SVG covering 'color', 'mono', and 'square-bg') or reference a valid 'iconFallbackOrg' / 'operator' / 'brandOwner' org that provides an icon.`,
+          fix: `Add '${provDir}/icons/color.jsonc' (recommended: sanitized SVG with 'redistribution: "allowed"' covering 'color', 'mono', and 'square-bg', or 'redistribution: "attributed"' with canonical XML attribution comment; reserve 'linkOnly' only when no official SVG exists) or reference a valid 'iconFallbackOrg' / 'operator' / 'brandOwner' org that provides an icon.`,
         }),
       );
     }
   }
 
-  // Rule 12: ICON_SVG_INCOMPLETE_VARIANTS — entities committing redistributable (`allowed`) SVGs
+  // Rule 12: ICON_SVG_INCOMPLETE_VARIANTS — entities committing redistributable (`allowed` or `attributed`) SVGs
   // MUST cover the 3 core repository variants (`color`, `mono`, `square-bg`).
   const checkAllowedVariantCompleteness = (entityId: string): void => {
     const entityIcons = iconsByParent.get(entityId) ?? [];
-    const allowedIcons = entityIcons.filter((r) => r.data.redistribution === "allowed");
+    const allowedIcons = entityIcons.filter(
+      (r) => r.data.redistribution === "allowed" || r.data.redistribution === "attributed",
+    );
     if (allowedIcons.length === 0) return;
 
     const requiredVariants = getRequiredCoreVariantsForAllowedEntity(entityIcons, allowedIcons);
@@ -1472,7 +1478,7 @@ function validateEntityIcons(catalog: RegistryCatalog): RuleDiagnostic[] {
         file: anchor.file,
         raw: anchor.raw,
         pointer: "/variant",
-        message: `Entity '${entityId}' commits redistributable SVG icon(s) ('redistribution: "allowed"') under '${iconsDir}/' but is missing required core variant(s): ${missingVariants.join(", ")}.`,
+        message: `Entity '${entityId}' commits redistributable SVG icon(s) ('redistribution: "${anchor.data.redistribution}"') under '${iconsDir}/' but is missing required core variant(s): ${missingVariants.join(", ")}.`,
         fix: `Add ${missingVariants.map((v) => `'${iconsDir}/${v}.jsonc'`).join(", ")} (committed sanitized '.svg' or deterministic 'recipe' JSONC) and verify with 'bun run icons:build && bun run icons:check'.`,
       }),
     );

@@ -10,8 +10,10 @@ import {
 } from "../tools/icons/export-package.ts";
 import { parseStrictJsonc, validateIconMetadata } from "../tools/icons/jsonc.ts";
 import {
+  buildIconAttributionComment,
   computeAssetIdPrefix,
   computeSvgDigest,
+  injectIconAttributionComment,
   inspectAndSanitizeSvg,
   verifyAssetIdPrefixes,
 } from "../tools/icons/sanitize.ts";
@@ -821,6 +823,102 @@ describe("Phase-1 SVG Icon Pipeline", () => {
       expect(parsedVer.sync).toBe(false);
       expect(parsedVer.version).toBe("9.8.7");
     } finally {
+      await rm(outDir, { recursive: true, force: true });
+    }
+  });
+
+  test("11. Attributed brand icons enforce XML attribution comments and export with zero dark/black tile backgrounds", async () => {
+    const tmpRoot = await mkdtemp(path.join(os.tmpdir(), "mr-icon-attr-test-"));
+    const outDir = await mkdtemp(path.join(os.tmpdir(), "mr-icon-attr-export-"));
+    try {
+      const orgDir = path.join(tmpRoot, "org", "acme-attr", "acme-attr");
+      const iconsDir = path.join(orgDir, "icons");
+      await mkdir(iconsDir, { recursive: true });
+      await writeFile(
+        path.join(orgDir, "org.jsonc"),
+        `${JSON.stringify(
+          {
+            id: "org:acme-attr/acme-attr",
+            slug: "acme-attr",
+            name: "Acme Attr",
+            kind: "lab",
+            website: "https://acme-attr.example",
+          },
+          null,
+          2,
+        )}\n`,
+        "utf8",
+      );
+
+      // Pure white mark (low contrast on light surface) — must be remapped to dark ink on crisp white tile, NEVER black tile!
+      const rawSvg =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#FFFFFF"/></svg>\n';
+      const meta = {
+        variant: "color",
+        source: "https://acme-attr.example/brand/logo.svg",
+        rightsUrl: "https://acme-attr.example/brand",
+        redistribution: "attributed",
+        modification: "prohibited",
+        origin: "official",
+        file: "color.svg",
+        themes: ["dark"],
+        license: "Trademark-Attribution",
+      };
+      await writeFile(path.join(iconsDir, "color.jsonc"), `${JSON.stringify(meta, null, 2)}\n`);
+      await writeFile(path.join(iconsDir, "color.svg"), rawSvg, "utf8");
+
+      // Without attribution comment, checkIcons MUST fail with MISSING_ATTRIBUTION_COMMENT
+      const missingRes = await checkIcons({ rootDir: tmpRoot });
+      expect(missingRes.ok).toBe(false);
+      expect(missingRes.violations.some((v) => v.code === "MISSING_ATTRIBUTION_COMMENT")).toBe(
+        true,
+      );
+
+      // With canonical XML attribution comment, checkIcons MUST pass
+      const commentedSvg = `${injectIconAttributionComment(
+        rawSvg.trim(),
+        buildIconAttributionComment({
+          source: meta.source,
+          owner: "Acme Attr",
+        }),
+      )}\n`;
+      await writeFile(path.join(iconsDir, "color.svg"), commentedSvg, "utf8");
+
+      const okRes = await checkIcons({ rootDir: tmpRoot });
+      expect(okRes.violations).toEqual([]);
+      expect(okRes.ok).toBe(true);
+
+      // Export package: attributed icon MUST be exported with XML comments on all 4 variants and NEVER a dark tile!
+      const exported = await exportModelIconsPackage({
+        registryRoot: tmpRoot,
+        outDir,
+        version: "0.1.0",
+        silent: true,
+      });
+      expect(exported.iconCount).toBe(1);
+      for (const variant of ["color", "mono", "square-bg", "circle-bg"]) {
+        const variantSvg = await readFile(
+          path.join(outDir, "svg", variant, "acme-attr.svg"),
+          "utf8",
+        );
+        expect(variantSvg).toContain("<!-- Source: https://acme-attr.example/brand/logo.svg");
+        expect(variantSvg.toLowerCase()).toContain("trademark");
+      }
+      const squareBgSvg = await readFile(
+        path.join(outDir, "svg", "square-bg", "acme-attr.svg"),
+        "utf8",
+      );
+      const rectTagMatch = squareBgSvg.match(/<rect\b[^>]*>/i);
+      expect(rectTagMatch).not.toBeNull();
+      const rectTag = rectTagMatch![0].toLowerCase();
+      expect(rectTag).not.toContain('fill="#0b0f17"');
+      expect(rectTag).not.toContain('fill="#111827"');
+      expect(rectTag).not.toContain('fill="#000000"');
+      expect(rectTag).toMatch(/fill="#(?:fff|ffffff)"/);
+      expect(squareBgSvg).toContain("<!-- Source: https://acme-attr.example/brand/logo.svg");
+      expect(squareBgSvg.toLowerCase()).toContain('fill="#111827"');
+    } finally {
+      await rm(tmpRoot, { recursive: true, force: true });
       await rm(outDir, { recursive: true, force: true });
     }
   });

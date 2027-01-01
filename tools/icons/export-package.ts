@@ -37,11 +37,14 @@ import {
   VENDOR_DEFAULT_ICON,
 } from "./export-rules.ts";
 import {
+  buildIconAttributionComment,
   computeContrastRatio,
   computeSvgDigest,
   evaluateVisibility,
+  injectIconAttributionComment,
   inspectAndSanitizeSvg,
   parseCssColor,
+  recolorNearWhiteToDark,
   relativeLuminance,
 } from "./sanitize.ts";
 import {
@@ -368,9 +371,10 @@ function computeLightDarkContrast(
     darkContrast = maxDark > 0 ? round2(maxDark) : null;
   }
 
+  const LIGHT_MARK_MIN_CONTRAST = 1.65;
   const usesCurrentColor = analysis.usesCurrentColor;
   const lowContrastLight =
-    !usesCurrentColor && lightContrast !== null && lightContrast < MIN_CONTRAST;
+    !usesCurrentColor && lightContrast !== null && lightContrast < LIGHT_MARK_MIN_CONTRAST;
   const lowContrastDark = !usesCurrentColor && darkContrast !== null && darkContrast < MIN_CONTRAST;
 
   return {
@@ -392,90 +396,85 @@ function chooseTileStyle(
   colorSvg: string,
   metrics: ReturnType<typeof computeLightDarkContrast>,
   declaredSquareBg?: string,
-): { tileBackground: string; tileForegroundHint: "light" | "dark"; monoColor?: string } {
-  const darkBg = "#0B0F17";
+): {
+  tileBackground: string;
+  tileForegroundHint: "light" | "dark";
+  monoColor?: string;
+  remapNearWhite?: boolean;
+} {
   const lightBg = "#FFFFFF";
+  const LIGHT_TILE_MIN_CONTRAST = 1.65;
 
-  // Pure currentColor monochrome mark: white tile + crisp dark charcoal foreground
+  // 1. Pure currentColor monochrome mark: clean white tile + crisp dark charcoal foreground
   if (metrics.usesCurrentColor && metrics.lightContrast === null) {
     return { tileBackground: lightBg, tileForegroundHint: "dark", monoColor: "#111827" };
   }
 
-  // Hybrid currentColor + bright color accent (e.g., kimi, yi): dark tile + white ink for currentColor
+  // 2. Hybrid currentColor + color accent (e.g., aws, kimi, 01-ai, meituan):
+  //    NEVER fill light-mode tiles with ugly black; materialize currentColor as crisp #111827 on #FFFFFF!
   if (metrics.usesCurrentColor) {
-    const fgOnDark = materializeCurrentColor(colorSvg, "#FFFFFF");
-    const chkDark = inspectAndSanitizeSvg(fgOnDark, {
-      entityId: `tile:${slug}`,
-      variant: "color",
-      rewriteIds: false,
-    });
-    if (chkDark.analysis) {
-      const visDark = evaluateVisibility(chkDark.analysis, ["light", "dark"], {
-        entityId: `tile:${slug}`,
-        variant: "square-bg",
-        explicitSurfaceBg: darkBg,
-      });
-      if (visDark.violations.length === 0) {
-        return { tileBackground: darkBg, tileForegroundHint: "light" };
-      }
-    }
-    return { tileBackground: lightBg, tileForegroundHint: "dark" };
+    return {
+      tileBackground: lightBg,
+      tileForegroundHint: "dark",
+      remapNearWhite: true,
+    };
   }
 
-  // Respect registry's verified square-bg background when provided and passing
-  const candidates: string[] = [];
+  // 3. Honor an explicitly declared LIGHT tile background (luminance > 0.45) when contrast passes.
+  //    Ignore dark/black legacy square-bg overrides so light-mode tiles stay crisp and bright.
   if (declaredSquareBg) {
     const parsedBg = parseCssColor(declaredSquareBg);
-    if (parsedBg) {
+    if (parsedBg && relativeLuminance(parsedBg) > 0.45) {
       const toHex2 = (n: number) => Math.round(n).toString(16).padStart(2, "0").toUpperCase();
       const normBg = `#${toHex2(parsedBg.r)}${toHex2(parsedBg.g)}${toHex2(parsedBg.b)}`;
-      candidates.push(normBg);
-    }
-  }
-  if (!candidates.includes(lightBg)) candidates.push(lightBg);
-  if (!candidates.includes(darkBg)) candidates.push(darkBg);
-
-  for (const bg of candidates) {
-    const bgRgb = parseCssColor(bg)!;
-    const isLightTile = relativeLuminance(bgRgb) > 0.45;
-    const prepared = materializeCurrentColor(colorSvg, isLightTile ? "#111827" : "#FFFFFF");
-    const res = synthesizeSquareBgSvg(prepared, metrics.viewBox, {
-      entityId: `probe:${slug}`,
-      variant: "square-bg",
-      recipe: {
-        sourceVariant: "color",
-        recipeVersion: "1.0.0",
-        canvas: 64,
-        background: bg,
-        scale: 0.68,
-        offsetX: 0,
-        offsetY: 0,
-        cornerRadius: 12,
-        paddingRatio: 0.16,
-      },
-    });
-    if (res.violations.length === 0 && res.analysis) {
-      const vis = evaluateVisibility(res.analysis, ["light", "dark"], {
-        entityId: `probe:${slug}`,
-        variant: "square-bg",
-        explicitSurfaceBg: bg,
-      });
-      if (vis.violations.length === 0) {
-        return {
-          tileBackground: bg,
-          tileForegroundHint: isLightTile ? "dark" : "light",
-        };
+      if (normBg !== lightBg) {
+        const res = synthesizeSquareBgSvg(colorSvg, metrics.viewBox, {
+          entityId: `probe:${slug}`,
+          variant: "square-bg",
+          recipe: {
+            sourceVariant: "color",
+            recipeVersion: "1.0.0",
+            canvas: 64,
+            background: normBg,
+            scale: 0.68,
+            offsetX: 0,
+            offsetY: 0,
+            cornerRadius: 12,
+            paddingRatio: 0.16,
+          },
+        });
+        if (res.violations.length === 0 && res.analysis) {
+          const vis = evaluateVisibility(res.analysis, ["light", "dark"], {
+            entityId: `probe:${slug}`,
+            variant: "square-bg",
+            explicitSurfaceBg: normBg,
+          });
+          if (vis.violations.length === 0) {
+            return { tileBackground: normBg, tileForegroundHint: "dark" };
+          }
+        }
       }
     }
   }
 
-  // Fallback: pick whichever of lightBg / darkBg gives higher contrast
-  const l = metrics.lightContrast ?? 0;
-  const d = metrics.darkContrast ?? 0;
-  if (d > l) {
-    return { tileBackground: darkBg, tileForegroundHint: "light" };
+  // 4. Standard colorful or dark brand marks on clean #FFFFFF tile (avoid black box fill!).
+  //    Vibrant brand marks (NVIDIA green 2.46, Cloudflare orange 2.65, Perplexity teal 2.38,
+  //    Alibaba orange 2.87, Naver green 2.25, etc.) look crisp and authentic on pure #FFFFFF.
+  if ((metrics.lightContrast ?? 0) >= LIGHT_TILE_MIN_CONTRAST) {
+    return {
+      tileBackground: lightBg,
+      tileForegroundHint: "dark",
+      remapNearWhite: !metrics.hasBackgroundFill,
+    };
   }
-  return { tileBackground: lightBg, tileForegroundHint: "dark" };
+
+  // 5. Pure white or ultra-pale neon marks (lightContrast < 1.65, e.g. #FFFFFF / #C8FF00 / #F0FF41):
+  //    Render crisp #111827 charcoal foreground on clean #FFFFFF tile instead of an ugly black box.
+  return {
+    tileBackground: lightBg,
+    tileForegroundHint: "dark",
+    monoColor: "#111827",
+  };
 }
 
 function buildFourVariants(options: {
@@ -483,6 +482,7 @@ function buildFourVariants(options: {
   rawColorSvg: string;
   rawMonoSvg?: string;
   declaredSquareBg?: string;
+  attributionComment?: string;
 }): {
   svgs: BuiltIconRecord["svgs"];
   digests: BuiltIconRecord["digests"];
@@ -490,7 +490,7 @@ function buildFourVariants(options: {
   tileBackground: string;
   tileForegroundHint: "light" | "dark";
 } {
-  const { slug, rawColorSvg, rawMonoSvg, declaredSquareBg } = options;
+  const { slug, rawColorSvg, rawMonoSvg, declaredSquareBg, attributionComment } = options;
 
   // 1. Color variant (24x24 static dims, sanitized & asset-prefixed IDs)
   const colorNorm0 = normalizeSvgWithSvgo(rawColorSvg);
@@ -611,7 +611,10 @@ function buildFourVariants(options: {
   // 3. Tile style (shared across square-bg & circle-bg)
   const tile = chooseTileStyle(slug, colorSvg, metrics, declaredSquareBg);
   const concreteInk = tile.tileForegroundHint === "light" ? "#FFFFFF" : "#111827";
-  const tileSourceSvg = materializeCurrentColor(colorSvg, concreteInk);
+  let tileSourceSvg = materializeCurrentColor(colorSvg, concreteInk);
+  if (tile.remapNearWhite) {
+    tileSourceSvg = recolorNearWhiteToDark(tileSourceSvg, "#0F172A");
+  }
   const tileSourceCheck = inspectAndSanitizeSvg(tileSourceSvg, {
     entityId: `pkg:${slug}`,
     variant: "color",
@@ -674,10 +677,13 @@ function buildFourVariants(options: {
     64,
   );
 
-  const finalColor = colorSvg.trim();
-  const finalMono = monoSvg.trim();
-  const finalSquareBg = squareBgSvg.trim();
-  const finalCircleBg = circleBgSvg.trim();
+  const decorate = (svg: string) =>
+    attributionComment ? injectIconAttributionComment(svg.trim(), attributionComment) : svg.trim();
+
+  const finalColor = decorate(colorSvg);
+  const finalMono = decorate(monoSvg);
+  const finalSquareBg = decorate(squareBgSvg);
+  const finalCircleBg = decorate(circleBgSvg);
 
   return {
     svgs: {
@@ -833,7 +839,11 @@ export async function exportModelIconsPackage(
       }
 
       const colorMeta = entity.variants.get("color")?.metadata;
-      if (colorMeta && colorMeta.redistribution !== "allowed") {
+      if (
+        colorMeta &&
+        colorMeta.redistribution !== "allowed" &&
+        colorMeta.redistribution !== "attributed"
+      ) {
         complianceByRef.set(entity.entityId, {
           ref: entity.entityId,
           slug: vendorSlug,
@@ -848,11 +858,16 @@ export async function exportModelIconsPackage(
       }
     }
 
-    // 3. Process all allowed registry entities (orgs, providers, families)
+    // 3. Process all distributable registry entities (`allowed` + `attributed`) across orgs, providers, families
     for (const entity of sortedEntities) {
       const colorDecl = entity.variants.get("color");
       const colorMeta: IconMetadata | undefined = colorDecl?.metadata;
-      if (!colorMeta || colorMeta.redistribution !== "allowed") continue;
+      if (
+        !colorMeta ||
+        (colorMeta.redistribution !== "allowed" && colorMeta.redistribution !== "attributed")
+      ) {
+        continue;
+      }
 
       const manifestEntry = built.manifest.entities[entity.entityId];
       const builtColor = manifestEntry?.variants.color;
@@ -902,11 +917,17 @@ export async function exportModelIconsPackage(
         readEntityDisplayName(registryRoot, entity.relativePath, entity.kind) ??
         slug;
 
+      const attributionComment =
+        colorMeta.redistribution === "attributed"
+          ? buildIconAttributionComment({ source: colorMeta.source, owner: displayName })
+          : undefined;
+
       const builtFour = buildFourVariants({
         slug,
         rawColorSvg,
         rawMonoSvg,
         declaredSquareBg,
+        attributionComment,
       });
 
       const aliases: string[] = [];
@@ -921,7 +942,9 @@ export async function exportModelIconsPackage(
         category,
         entityRefs: [entity.entityId],
         aliases,
-        license: colorMeta.license ?? "MIT",
+        license:
+          colorMeta.license ??
+          (colorMeta.redistribution === "attributed" ? "Trademark-Attribution" : "MIT"),
         redistribution: colorMeta.redistribution,
         origin: colorMeta.origin,
         source: colorMeta.source,
