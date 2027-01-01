@@ -1,0 +1,234 @@
+{
+  "changeId": "chg-2027-01-01-models-amazon-ora-dflash2-0001",
+  "subject": "model:amazon/ora-dflash2",
+  "subjectPath": "models/amazon/ora-dflash2/model.jsonc",
+  "revision": "2027-01-01.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01"
+  },
+  "recordedAt": "2027-01-01T23:10:42Z",
+  "observedAt": "2027-01-01",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for Amazon FAR Ora-DFlash2 1.47B speculative text drafter (CCH-HQ/model-registry#26).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "diffusion-draft-model",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/Amazon-FAR/Ora-DFlash2-BF16",
+        "modelCardUrl": "https://huggingface.co/Amazon-FAR/Ora-DFlash2-BF16",
+        "parameters": {
+          "total": {
+            "raw": "1.47B",
+            "exact": 1472599040
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/derivedFrom",
+      "newValue": [
+        {
+          "baseModel": "model:amazon/ora",
+          "method": "speculative-draft",
+          "author": "org:amazon/aws",
+          "modelCard": "https://huggingface.co/Amazon-FAR/Ora-DFlash2-BF16",
+          "weightsUrl": "https://huggingface.co/Amazon-FAR/Ora-DFlash2-BF16",
+          "license": "Apache-2.0",
+          "note": "6-layer DFlash2 block-diffusion speculative text drafter trained via soft-target distillation against Ora top-10 log-probabilities using intermediate hidden features from 8 target policy layers [1, 5, 9, 13, 17, 21, 25, 29] and a 16,384-token frequent draft vocabulary."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Ora-DFlash2 是亚马逊前沿人工智能与机器人团队（Amazon FAR）为 Ora 策略模型专门打造的 1.47B 参数块扩散投机解码草稿模型，以 Apache-2.0 协议提供 BF16、FP8 与 NVFP4 开放权重。该模型采用 6 层轻量解码器并融合 Ora 策略 8 个中间层的隐藏特征，在单次前向中并行起草 16 词元候选块供目标策略无损校验，显著降低长程推理文本阶段的解码延迟，面向配对 Ora 在 SGLang 与 FlashRT 运行时中的实时具身交互与自托管推理加速。",
+        "en": "Ora-DFlash2 is a 1.47B-parameter open-weights block-diffusion speculative decoding draft model from Amazon Frontier AI & Robotics (Amazon FAR), built specifically to accelerate the Ora policy and released under the Apache-2.0 license in BF16, FP8, and NVFP4 checkpoints. Its 6-layer decoder conditions on hidden representations from 8 intermediate layers of the Ora backbone to draft 16-token candidate text blocks in parallel for lossless target-model verification. Designed to reduce reasoning-turn decoding latency without altering the target output distribution, it pairs with Ora on SGLang and FlashRT runtimes for real-time self-hosted embodied interaction."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-01.1",
+          "factFingerprint": "sha256:d85adb5b026d46f6a25867b69e5420a05a32cdae445d7997ec696582329e0e8a",
+          "reviewedAt": "2027-01-01"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-01.1",
+          "factFingerprint": "sha256:d85adb5b026d46f6a25867b69e5420a05a32cdae445d7997ec696582329e0e8a",
+          "reviewedAt": "2027-01-01"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://github.com/amazon-far/Ora"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": {
+          "source": "source:amazon/hf-ora-dflash2-bf16",
+          "locator": "Hugging Face Amazon-FAR/Ora-DFlash2-BF16 initial public commit e60514eb pushed 2026-12-15T17:07:08Z (companion FP8 commit b6c495f8 and NVFP4 commit cd9cf76b pushed 2026-12-15T17:07:09Z)"
+        },
+        "/architecture/parameters/total": {
+          "source": "source:amazon/hf-ora-dflash2-bf16",
+          "locator": "Safetensors metadata of Amazon-FAR/Ora-DFlash2-BF16: exact 1,472,599,040 BF16 parameters (2.95 GB) on DFlash2DraftModel (6 decoder layers: 5 sliding_attention window 4,096 + 1 full_attention, hidden_size 4,096, intermediate_size 12,288, 32Q/8KV heads)"
+        },
+        "/architecture/license": {
+          "source": "source:amazon/hf-ora-dflash2-bf16",
+          "locator": "Hugging Face YAML metadata (license: apache-2.0) and github.com/amazon-far/Ora LICENSE (Apache-2.0)"
+        },
+        "/derivedFrom": {
+          "source": "source:amazon/hf-ora-dflash2-bf16",
+          "locator": "Hugging Face model card YAML base_model: Amazon-FAR/Ora-BF16, config.json dflash_config (target_layer_ids [1,5,9,13,17,21,25,29], block_size 16), and arXiv:2612.49210v1 Section 3.3 / Appendix E.3"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:amazon/ora"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Ora-DFlash2"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Canonical speculative text drafter entry unifying Amazon FAR's three first-party Apache-2.0 precision packs released simultaneously on 2026-12-15: Amazon-FAR/Ora-DFlash2-BF16 (1,472,599,040 params, 2.95 GB), Amazon-FAR/Ora-DFlash2-FP8 (1,476,064,820 params, 1.66 GB), and Amazon-FAR/Ora-DFlash2-NVFP4 (1,076,290,584 params, 1.31 GB). Architecture: 6-layer Qwen3-style DFlash2DraftModel (5 sliding-window 4,096 + 1 full attention, hidden_size 4,096, intermediate_size 12,288, 32Q/8KV heads, head_dim 128, conv_kernel_size 2, conv_group_size 16, selector_rank 256, selector_top_k 16, block_size 16 drafting 15 candidate tokens per verification pass, 16,384-token frequent draft vocabulary covering 99.997% of Ora text tokens). Reported arXiv:2612.49210v1 speedups: 775 tok/s text generation on H200 (5.89 accepted tokens per verification step, 3.62x over autoregressive BF16 decoding). Open-weights only; no standalone hosted API exists as of 2027-01-01."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "lightweight",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:amazon/aws"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-15",
+        "dateStatus": "confirmed",
+        "source": "source:amazon/hf-ora-dflash2-bf16",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-01.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:amazon/hf-ora-dflash2-bf16",
+        "source:amazon/hf-ora-collection",
+        "source:amazon/github-ora",
+        "source:amazon/project-ora",
+        "source:amazon/arxiv-2612-49210"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "amazon",
+        "amazon-far",
+        "ora",
+        "ora-dflash2",
+        "ora-dflash2-bf16",
+        "ora-dflash2-fp8",
+        "ora-dflash2-nvfp4",
+        "dflash2",
+        "speculative-decoding",
+        "block-diffusion",
+        "draft-model",
+        "robotics",
+        "open-weights",
+        "apache-2.0"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "speculative-decoding"
+      ]
+    }
+  ],
+  "sources": [
+    "source:amazon/hf-ora-dflash2-bf16",
+    "source:amazon/hf-ora-collection",
+    "source:amazon/github-ora",
+    "source:amazon/project-ora",
+    "source:amazon/arxiv-2612-49210"
+  ]
+}

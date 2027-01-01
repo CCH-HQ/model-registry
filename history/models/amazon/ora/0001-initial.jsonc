@@ -1,0 +1,276 @@
+{
+  "changeId": "chg-2027-01-01-models-amazon-ora-0001",
+  "subject": "model:amazon/ora",
+  "subjectPath": "models/amazon/ora/model.jsonc",
+  "revision": "2027-01-01.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01"
+  },
+  "recordedAt": "2027-01-01T23:10:42Z",
+  "observedAt": "2027-01-01",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for Amazon FAR Ora 9.44B Realtime Omni Action Model (CCH-HQ/model-registry#26).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "vla",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/Amazon-FAR/Ora-BF16",
+        "modelCardUrl": "https://huggingface.co/Amazon-FAR/Ora-BF16",
+        "parameters": {
+          "total": {
+            "raw": "9.44B",
+            "exact": 9441393904
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/derivedFrom",
+      "newValue": [
+        {
+          "baseModel": "model:alibaba/qwen3.5-9b",
+          "method": "finetune",
+          "author": "org:amazon/aws",
+          "modelCard": "https://huggingface.co/Amazon-FAR/Ora-BF16",
+          "weightsUrl": "https://huggingface.co/Amazon-FAR/Ora-BF16",
+          "license": "Apache-2.0",
+          "note": "Post-trained directly inside the Qwen3.5-9B hybrid vision-language backbone (discarding MTP layers and expanding vocabulary to 252,175 tokens with 4,096 FSQ discrete action tokens plus <|robot_task_done|> and <|action_mask|>) via 13.5k hours of grounded embodied reasoning and VLM mid-training, VLM-supervised Agentic DAgger, and end-to-end on-policy RL (Dr. GRPO)."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Ora 是亚马逊前沿人工智能与机器人团队（Amazon FAR）基于 Qwen3.5-9B 视觉语言底座微调发布的 9.44B 参数实时全模态动作模型（ROMA），以 Apache-2.0 协议开放 BF16、FP8 与 NVFP4 权重。模型在单一自回归词元流中交错生成视觉文本推理与 FSQ 离散双臂动作块，借助精确匹配 KV 缓存淘汰与连续位置重排维持百万词元长程交互上下文，并在 6 Hz 决策节拍下自主决定实时执行 30 Hz 控制或插入内部思考，面向长时程具身操作、多视角仿真与真机自托管部署。",
+        "en": "Ora is a 9.44B-parameter open-weights Realtime Omni Action Model (ROMA) from Amazon Frontier AI & Robotics (Amazon FAR), fine-tuned directly inside the Qwen3.5-9B vision-language backbone and released under the Apache-2.0 license in BF16, FP8, and NVFP4 weight formats. Taking multi-camera images, video streams, text instructions, and quantized proprioceptive state as input, it autoregressively interleaves natural-language reasoning with 5-token FSQ action chunks decoded into 30 Hz bimanual trajectories. Exact-match KV cache eviction and contiguous positional re-indexing sustain million-token interaction histories while autonomous 6 Hz think-versus-act switching supports real-time SGLang and FlashRT robotics deployments."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2027-01-01.1",
+          "factFingerprint": "sha256:e99de4d8792b0c6ccc80ec318d822396f0358ff9bd48261d762dcd3322af9928",
+          "reviewedAt": "2027-01-01"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/limits",
+            "/modalities",
+            "/reasoning",
+            "/features"
+          ],
+          "revision": "2027-01-01.1",
+          "factFingerprint": "sha256:e99de4d8792b0c6ccc80ec318d822396f0358ff9bd48261d762dcd3322af9928",
+          "reviewedAt": "2027-01-01"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://github.com/amazon-far/Ora"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": {
+          "source": "source:amazon/hf-ora-bf16",
+          "locator": "Hugging Face Amazon-FAR/Ora-BF16 initial public weights commit 47fe8c7a pushed 2026-12-15T17:07:07Z (companion FP8 commit 4403a84a and NVFP4 commit 771a27ee at 17:07:08Z); GitHub amazon-far/Ora initial commit a5a61e68 at 2026-12-15T18:18:46Z; project page ora-omni.github.io initial publish at 2026-12-15T20:35:54Z; technical paper arXiv:2612.49210v1 submitted 2026-12-30T19:04:47Z"
+        },
+        "/architecture/parameters/total": {
+          "source": "source:amazon/hf-ora-bf16",
+          "locator": "Safetensors metadata of Amazon-FAR/Ora-BF16: exact 9,441,393,904 parameters (BF16: 9,441,389,296 + F32: 4,608; 18.88 GB), matching Qwen3.5-9B without MTP (9,409,813,744) plus 3,855 added vocabulary rows x 4,096 x 2; paired with frozen 12.6M-parameter FSQ action decoder in action_tokenizer.pt (arXiv:2612.49210v1 Table 6)"
+        },
+        "/architecture/license": {
+          "source": "source:amazon/hf-ora-bf16",
+          "locator": "Hugging Face YAML metadata (license: apache-2.0) and github.com/amazon-far/Ora LICENSE (Apache-2.0)"
+        },
+        "/derivedFrom": {
+          "source": "source:amazon/hf-ora-bf16",
+          "locator": "Hugging Face model card YAML base_model: Qwen/Qwen3.5-9B (base_model_relation: finetune) and arXiv:2612.49210v1 Section 3 / Appendix A (Qwen3.5-9B hybrid 24 Gated DeltaNet + 8 GQA layers, 27-layer ViT vision encoder)"
+        },
+        "/limits/contextWindow": {
+          "source": "source:amazon/arxiv-2612-49210",
+          "locator": "github.com/amazon-far/Ora README and arXiv:2612.49210v1 Abstract / Section 3.2 / Table 6: 1M-token interaction context window (5-10 min episodes; ora_config.json max_token_len 1,499,136 during training) sustained via exact-match KV cache eviction and StreamingVLM contiguous 3D MRoPE re-indexing keeping active positions within the Qwen3.5-9B backbone's native 262,144 max_position_embeddings"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:amazon/ora"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "vision": true,
+        "video_input": true,
+        "reasoning": true,
+        "interleaved_thinking": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 1000000
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "structured-data"
+        ],
+        "output": [
+          "text",
+          "structured-data"
+        ],
+        "ingestionPaths": {
+          "image": "native",
+          "video": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Ora"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Canonical policy entry unifying Amazon FAR's three first-party Apache-2.0 precision packs released simultaneously on 2026-12-15: Amazon-FAR/Ora-BF16 (9,441,393,904 params, 18.88 GB), Amazon-FAR/Ora-FP8 (9,457,799,740 params, 12.01 GB, per-row FP8 E4M3 with BF16 vision encoder), and Amazon-FAR/Ora-NVFP4 (9,442,296,560 params, 9.85 GB, NVIDIA ModelOpt AWQ-lite NVFP4 decoder MLPs + per-row FP8 attention). Action interface outputs 5 discrete FSQ tokens from a 4,096-code (8,8,8,8) codebook (60 bits/chunk) decoded by a bundled frozen 12.6M-parameter Transformer decoder (action_tokenizer.pt) into 5-step 30 Hz 20-D world-frame relative bimanual end-effector trajectories within a 166.7 ms (6 Hz) decision budget; proprioceptive state is quantized into 256 bins (~83 text tokens). Native backbone max_position_embeddings is 262,144 (262K), extended to 1M-token (5-10 min) episodes via exact-match training/inference KV cache eviction and StreamingVLM contiguous 3D MRoPE re-indexing. Served via SGLang and FlashRT with companion speculative text drafter model:amazon/ora-dflash2; interactive demo hosted at https://huggingface.co/spaces/Amazon-FAR/Ora. Reported arXiv:2612.49210v1 benchmarks: RoboCurve RoboDojo-RC Tier 1 53.5% (0.54 min), XDOF Ember-0 44.7% (3.07 min), ABC 29-task sim 72.6% BF16 / 69.0% FP8, 75 tabletop reasoning tasks 36.2%, 9-benchmark VLM average 65.5%, median action latency 58.1 ms (B200 FP4) / 80.5 ms (H200 FP8) / 107.9 ms (RTX PRO 6000 FP4). Open-weights only; no hosted commercial API or tariff exists as of 2027-01-01."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:amazon/aws"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-15",
+        "dateStatus": "confirmed",
+        "source": "source:amazon/hf-ora-bf16",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-01.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:amazon/hf-ora-bf16",
+        "source:amazon/hf-ora-collection",
+        "source:amazon/github-ora",
+        "source:amazon/project-ora",
+        "source:amazon/arxiv-2612-49210"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "amazon",
+        "amazon-far",
+        "ora",
+        "ora-bf16",
+        "ora-fp8",
+        "ora-nvfp4",
+        "roma",
+        "robotics",
+        "vla",
+        "embodied-ai",
+        "bimanual-manipulation",
+        "long-context",
+        "realtime",
+        "qwen3.5",
+        "qwen3.5-9b",
+        "fsq-action-tokenizer",
+        "interleaved-thinking",
+        "open-weights",
+        "apache-2.0"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "reasoning",
+        "image-understanding",
+        "video-understanding",
+        "realtime"
+      ]
+    }
+  ],
+  "sources": [
+    "source:amazon/hf-ora-bf16",
+    "source:amazon/hf-ora-collection",
+    "source:amazon/github-ora",
+    "source:amazon/project-ora",
+    "source:amazon/arxiv-2612-49210"
+  ]
+}
