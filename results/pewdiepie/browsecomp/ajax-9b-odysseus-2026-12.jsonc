@@ -1,0 +1,41 @@
+{
+  "benchmark": "benchmark:openai/browsecomp",
+  "resultKind": "benchmark_score",
+  "reporterRelation": "self_reported",
+  "executor": "org:pewdiepie/pewdiepie",
+  "reporter": "org:pewdiepie/pewdiepie",
+  "method": "vendor_eval",
+  "target": {
+    "model": "model:pewdiepie/ajax-9b"
+  },
+  "evaluatedAt": "2026-12-31",
+  "observedAt": "2027-01-01T12:11:00Z",
+  "config": {
+    "thinking": true,
+    "toolsEnabled": [
+      "web-search",
+      "browser",
+      "file-read",
+      "code-execution"
+    ],
+    "harnessVersion": "Odysseus tools3_1 with Ajax Tool Router (top-8)",
+    "runs": 3,
+    "extra": {
+      "precision": "bf16",
+      "adapter": "ajax-adapter (unmerged GRPO LoRA r=32, alpha=64)",
+      "contextWindow": 262144,
+      "harnessBaseline": "13.0% (ablated Qwen3.5-9B in Odysseus); 8.0% (ablated Qwen3.5-9B in stock OpenClaw)"
+    }
+  },
+  "score": {
+    "value": "31.0",
+    "metric": "accuracy",
+    "unit": "percent",
+    "rawDisplay": "31.0%"
+  },
+  "comparabilityNote": "Evaluated in the Odysseus agentic harness with Ajax Tool Router and Serper search + browser fallback (3 passes); exact BrowseComp split/sample count is not explicitly published on the primary page.",
+  "redistribution": "public_score_fact",
+  "source": "source:pewdiepie/ajax-homepage",
+  "locator": "Benchmark comparison chart and summary table (BrowseComp: Ajax 9B BF16 31.0% over 3 passes)",
+  "notes": "Self-reported by PewDiePie on data.pewdiepie.com and pewdsiepie/Ajax-9B README. The official companion 4-bit variant pewdsiepie/Ajax-9B-GPTQ-Int4 reports 35.3% over 3 passes."
+}

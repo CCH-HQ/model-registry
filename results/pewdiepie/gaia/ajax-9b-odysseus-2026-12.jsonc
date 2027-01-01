@@ -1,0 +1,41 @@
+{
+  "benchmark": "benchmark:gaia-benchmark/gaia",
+  "resultKind": "benchmark_score",
+  "reporterRelation": "self_reported",
+  "executor": "org:pewdiepie/pewdiepie",
+  "reporter": "org:pewdiepie/pewdiepie",
+  "method": "vendor_eval",
+  "target": {
+    "model": "model:pewdiepie/ajax-9b"
+  },
+  "evaluatedAt": "2026-12-31",
+  "observedAt": "2027-01-01T12:11:00Z",
+  "config": {
+    "thinking": true,
+    "toolsEnabled": [
+      "web-search",
+      "browser",
+      "file-read",
+      "code-execution"
+    ],
+    "harnessVersion": "Odysseus tools3_1 with Ajax Tool Router (top-8)",
+    "runs": 4,
+    "extra": {
+      "precision": "bf16",
+      "adapter": "ajax-adapter (unmerged GRPO LoRA r=32, alpha=64)",
+      "contextWindow": 262144,
+      "harnessBaseline": "39.7% (ablated Qwen3.5-9B in Odysseus); 26.2% (ablated Qwen3.5-9B in stock OpenClaw)"
+    }
+  },
+  "score": {
+    "value": "54.7",
+    "metric": "exact_match_accuracy",
+    "unit": "percent",
+    "rawDisplay": "54.7%"
+  },
+  "comparabilityNote": "Evaluated in the Odysseus agentic harness with Ajax Tool Router and Serper search + browser fallback (4 passes); primary page references a GAIA-145 leak scan without explicitly confirming whether accuracy covers all 165 validation items or a 145-item subset.",
+  "redistribution": "public_score_fact",
+  "source": "source:pewdiepie/ajax-homepage",
+  "locator": "Benchmark comparison chart and summary table (GAIA: Ajax 9B BF16 54.7% over 4 passes)",
+  "notes": "Self-reported by PewDiePie on data.pewdiepie.com and pewdsiepie/Ajax-9B README. Companion official quantized variants report 52.2% over 3 passes (Ajax-9B-GPTQ-Int4, -2.5 +/- 4.3), 49.7% over 1 pass (Ajax-9B-GGUF Q4_K_M), and 48.3% over 1 pass (Ajax-9B-MLX-4bit)."
+}

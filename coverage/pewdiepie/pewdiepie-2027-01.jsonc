@@ -1,0 +1,64 @@
+{
+  "lab": "org:pewdiepie/pewdiepie",
+  "group": "community",
+  "baselineDate": "2027-01-01",
+  "scope": {
+    "includeRetired": true,
+    "includeOpenWeightsOnly": true,
+    "includePreview": true,
+    "notes": "Coverage of PewDiePie's public Hugging Face catalog (huggingface.co/pewdsiepie) and official Ajax showcase (data.pewdiepie.com). Canonical full-precision BF16 model Ajax 9B is recorded with derivedFrom lineage to Alibaba Qwen3.5-9B; companion quantization packaging repos and the auxiliary 0.8B router adapter are explicitly accounted for."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://huggingface.co/pewdsiepie",
+      "kind": "model_hub",
+      "label": "Official pewdsiepie Hugging Face Profile",
+      "checkedAt": "2027-01-01"
+    },
+    {
+      "url": "https://data.pewdiepie.com/",
+      "kind": "models_docs",
+      "label": "Official PewDiePie Ajax Showcase",
+      "checkedAt": "2027-01-01"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "Ajax 9B (pewdsiepie/Ajax-9B)",
+      "modelRef": "model:pewdiepie/ajax-9b",
+      "status": "covered"
+    },
+    {
+      "officialName": "pewdsiepie/Ajax-9B-GPTQ-Int4",
+      "status": "excluded",
+      "reason": "Official mixed-precision GPTQ W4A16 quantization packaging variant of covered model:pewdiepie/ajax-9b, documented in model notes and companion source."
+    },
+    {
+      "officialName": "pewdsiepie/Ajax-9B-GGUF",
+      "status": "excluded",
+      "reason": "Official llama.cpp GGUF quantization packaging variant (Q4_K_M / Q8_0 + mmproj) of covered model:pewdiepie/ajax-9b."
+    },
+    {
+      "officialName": "pewdsiepie/Ajax-9B-MLX-4bit",
+      "status": "excluded",
+      "reason": "Official Apple Silicon MLX 4-bit quantization packaging variant of covered model:pewdiepie/ajax-9b."
+    },
+    {
+      "officialName": "pewdsiepie/Ajax-9B-MLX-8bit",
+      "status": "excluded",
+      "reason": "Official Apple Silicon MLX 8-bit quantization packaging variant of covered model:pewdiepie/ajax-9b."
+    },
+    {
+      "officialName": "pewdsiepie/Ajax-Router",
+      "status": "excluded",
+      "reason": "Auxiliary 0.8B PEFT routing adapters (tool selector and thinking gate derived from mstrasser/jeff-base / Qwen3.5-0.8B) bundled inside Ajax 9B downloads for Odysseus harness orchestration rather than a standalone general-purpose model."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "pewdiepie-open-weights",
+      "status": "excluded",
+      "reason": "PewDiePie distributes Ajax 9B exclusively as Apache-2.0 open weights for local self-hosting without a commercial hosted API rate card."
+    }
+  ]
+}

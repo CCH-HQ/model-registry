@@ -1,0 +1,207 @@
+{
+  "name": "Ajax 9B",
+  "family": "family:pewdiepie/ajax",
+  "publisher": "org:pewdiepie/pewdiepie",
+  "revision": "2027-01-01",
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "search",
+    "code",
+    "image-understanding"
+  ],
+  "positioning": [
+    "open-weights",
+    "reasoning",
+    "specialized",
+    "lightweight"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-31T23:04:31Z",
+    "dateStatus": "confirmed",
+    "source": "source:pewdiepie/odysseus-release-v1-0-4",
+    "sourceKind": "api_changelog",
+    "earlierSignals": [
+      {
+        "date": "2026-12-29T20:47:05Z",
+        "source": "source:pewdiepie/hf-ajax-9b",
+        "sourceKind": "model_card",
+        "note": "Hugging Face repository pewdsiepie/Ajax-9B created prior to public release announcement (initial weight upload commit d6054ae at 2026-12-30T22:52:50Z)."
+      },
+      {
+        "date": "2026-12-31",
+        "source": "source:pewdiepie/youtube-releasing-ajax",
+        "sourceKind": "official_social",
+        "note": "Official PewDiePie YouTube release video 'Releasing My AI Model' published on 2026-12-31."
+      }
+    ]
+  },
+  "derivedFrom": [
+    {
+      "baseModel": "model:alibaba/qwen3.5-9b",
+      "method": "finetune",
+      "author": "org:pewdiepie/pewdiepie",
+      "modelCard": "https://huggingface.co/pewdsiepie/Ajax-9B",
+      "weightsUrl": "https://huggingface.co/pewdsiepie/Ajax-9B",
+      "license": "Apache-2.0",
+      "note": "Three-stage post-training derivative of Qwen/Qwen3.5-9B: (1) arbitrary-rank refusal ablation via heretic-ara (112-tensor patch, full row normalization, KL 0.042, self-harm refusals kept, MTP head and 333-tensor vision tower preserved); (2) 3 rounds of LoRA SFT (r=32, alpha=64, merged into ablated base) on 5,360 synthetic agent trajectories distilled from DeepSeek V4 Flash with thinking; (3) 6 rounds of GRPO RL (LoRA r=32, alpha=64) shipped as an unmerged 0.35 GB PEFT adapter (ajax-adapter) alongside the 19.3 GB BF16 weights and bundled router/ adapters."
+    }
+  ],
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/pewdsiepie/Ajax-9B",
+    "modelCardUrl": "https://huggingface.co/pewdsiepie/Ajax-9B",
+    "parameters": {
+      "total": {
+        "raw": "9B",
+        "exact": 9409813744,
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 262144
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true
+  },
+  "features": {
+    "open-weights": true,
+    "reasoning": true,
+    "function-calling": true,
+    "vision": true,
+    "stream": true
+  },
+  "description": {
+    "zh-CN": "Ajax 9B 是社区创作者 PewDiePie 推出的 Ajax 系列初代开放权重推理与智能体模型，基于阿里巴巴 Qwen3.5-9B 以 Apache-2.0 协议衍生微调，专为本地自托管与多步工具编排打造。模型采用 94.1 亿参数稠密多模态架构与 262,144 词元上下文，保留原生视觉塔与多词元预测头，支持可开关思考、函数调用与流式输出；经任意秩拒答消融、多轮合并 LoRA 微调及独立 GRPO 强化学习适配器训练，并配套轻量化路由模块，适配 Odysseus、vLLM、llama.cpp 与 MLX。",
+    "en": "Ajax 9B is an Apache-2.0 open-weight agentic reasoning model created by independent community author PewDiePie as the inaugural release of the Ajax family, fine-tuned from Alibaba's Qwen3.5-9B for local self-hosted research and multi-step tool execution. Built on a 9.41B-parameter dense multimodal architecture with a 262,144-token context window, it preserves the native vision tower and multi-token prediction head while supporting text and image inputs, tool-call outputs, toggleable reasoning, and streaming. Its post-training pipeline combines arbitrary-rank refusal ablation, multi-round merged LoRA supervised fine-tuning on synthetic trajectories, and GRPO reinforcement learning shipped as an unmerged LoRA adapter alongside companion routing adapters for Odysseus, vLLM, llama.cpp, and MLX."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/tasks",
+        "/positioning",
+        "/stage",
+        "/release/date",
+        "/derivedFrom/0/baseModel",
+        "/derivedFrom/0/method",
+        "/architecture/kind",
+        "/architecture/openWeights",
+        "/architecture/license",
+        "/architecture/parameters/total/raw",
+        "/limits/contextWindow",
+        "/modalities/input",
+        "/modalities/output",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:a8172325e764b995850500c684aa807ea4422e4049ee04414bb5d9e0c1649a6e",
+      "reviewedAt": "2027-01-01",
+      "omittedChecklistItems": [
+        {
+          "item": "predecessor",
+          "reason": "Ajax 9B is the inaugural release of the Ajax family with no prior Ajax predecessor (its upstream base model Qwen3.5-9B is cited explicitly via derivedFrom)."
+        }
+      ]
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/tasks",
+        "/positioning",
+        "/stage",
+        "/release/date",
+        "/derivedFrom/0/baseModel",
+        "/derivedFrom/0/method",
+        "/architecture/kind",
+        "/architecture/openWeights",
+        "/architecture/license",
+        "/architecture/parameters/total/raw",
+        "/limits/contextWindow",
+        "/modalities/input",
+        "/modalities/output",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:a8172325e764b995850500c684aa807ea4422e4049ee04414bb5d9e0c1649a6e",
+      "reviewedAt": "2027-01-01",
+      "omittedChecklistItems": [
+        {
+          "item": "predecessor",
+          "reason": "Ajax 9B is the inaugural release of the Ajax family with no prior Ajax predecessor (its upstream base model Qwen3.5-9B is cited explicitly via derivedFrom)."
+        }
+      ]
+    }
+  },
+  "docsUrl": "https://data.pewdiepie.com/",
+  "tags": [
+    "agent",
+    "tool-use",
+    "odysseus",
+    "local-ai",
+    "qwen3.5-derivative",
+    "abliterated",
+    "lora-adapter"
+  ],
+  "sources": [
+    "source:pewdiepie/hf-ajax-9b",
+    "source:pewdiepie/ajax-homepage",
+    "source:pewdiepie/how-ajax-was-made",
+    "source:pewdiepie/how-to-download",
+    "source:pewdiepie/odysseus-release-v1-0-4",
+    "source:pewdiepie/hf-ajax-9b-gptq-int4",
+    "source:pewdiepie/hf-ajax-router",
+    "source:pewdiepie/youtube-releasing-ajax"
+  ],
+  "evidence": {
+    "/release/date": {
+      "source": "source:pewdiepie/odysseus-release-v1-0-4",
+      "locator": "GitHub Release v1.0.4 published_at 2026-12-31T23:04:31Z announcing Ajax 9B and https://huggingface.co/pewdsiepie"
+    },
+    "/derivedFrom/0": {
+      "source": "source:pewdiepie/how-ajax-was-made",
+      "locator": "8-stage pipeline from Qwen3.5-9B (ARA refusal ablation, 3-round merged LoRA SFT, 6-round unmerged GRPO LoRA ajax-adapter)"
+    },
+    "/architecture/parameters/total": {
+      "source": "source:pewdiepie/hf-ajax-9b",
+      "locator": "Hugging Face safetensors metadata reporting 9,409,813,744 BF16 parameters across main shards (plus separate mtp.safetensors and ajax-adapter)"
+    },
+    "/limits/contextWindow": {
+      "source": "source:pewdiepie/hf-ajax-9b",
+      "locator": "config.json text_config.max_position_embeddings = 262144 and README vLLM --max-model-len 262144"
+    },
+    "/modalities": {
+      "source": "source:pewdiepie/hf-ajax-9b",
+      "locator": "pipeline_tag image-text-to-text, Qwen3_5ForConditionalGeneration vision_config (333 tensors), and chat_template.jinja tool-call tags"
+    },
+    "/reasoning": {
+      "source": "source:pewdiepie/hf-ajax-9b",
+      "locator": "chat_template.jinja enable_thinking toggle emitting <think>...</think> blocks"
+    }
+  },
+  "notes": "Canonical BF16 repository (pewdsiepie/Ajax-9B) ships 19.3 GB main weights (9,409,813,744 safetensors parameters), separate mtp.safetensors speculative head, unmerged 0.35 GB GRPO LoRA adapter (ajax-adapter, r=32, alpha=64), and bundled 0.8B routing adapters (router/, also published separately at pewdsiepie/Ajax-Router). Official companion quantized variants are published under pewdsiepie/Ajax-9B-GPTQ-Int4 (11.9 GB mixed-precision W4A16 with 74 sensitive layers in BF16), pewdsiepie/Ajax-9B-GGUF (Q4_K_M / Q8_0 + mmproj-ajax-f16.gguf + ajax-adapter-f32.gguf), pewdsiepie/Ajax-9B-MLX-4bit, and pewdsiepie/Ajax-9B-MLX-8bit."
+}

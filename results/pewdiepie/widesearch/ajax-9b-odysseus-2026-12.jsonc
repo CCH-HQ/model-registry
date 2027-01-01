@@ -1,0 +1,41 @@
+{
+  "benchmark": "benchmark:bytedance/widesearch",
+  "resultKind": "benchmark_score",
+  "reporterRelation": "self_reported",
+  "executor": "org:pewdiepie/pewdiepie",
+  "reporter": "org:pewdiepie/pewdiepie",
+  "method": "vendor_eval",
+  "target": {
+    "model": "model:pewdiepie/ajax-9b"
+  },
+  "evaluatedAt": "2026-12-31",
+  "observedAt": "2027-01-01T12:11:00Z",
+  "config": {
+    "thinking": true,
+    "toolsEnabled": [
+      "web-search",
+      "browser",
+      "file-read",
+      "code-execution"
+    ],
+    "harnessVersion": "Odysseus tools3_1 with Ajax Tool Router (top-8)",
+    "runs": 3,
+    "extra": {
+      "precision": "bf16",
+      "adapter": "ajax-adapter (unmerged GRPO LoRA r=32, alpha=64)",
+      "contextWindow": 262144,
+      "harnessBaseline": "44.3 item F1 (ablated Qwen3.5-9B in Odysseus); 32.3 item F1 (ablated Qwen3.5-9B in stock OpenClaw)"
+    }
+  },
+  "score": {
+    "value": "51.3",
+    "metric": "item_f1",
+    "unit": "percent",
+    "rawDisplay": "51.3"
+  },
+  "comparabilityNote": "Evaluated in the Odysseus agentic harness with Ajax Tool Router and Serper search + browser fallback (3 passes); exact WideSearch split/sample count is not explicitly published on the primary page.",
+  "redistribution": "public_score_fact",
+  "source": "source:pewdiepie/ajax-homepage",
+  "locator": "Benchmark comparison chart and summary table (WideSearch item F1: Ajax 9B BF16 51.3 over 3 passes)",
+  "notes": "Self-reported by PewDiePie on data.pewdiepie.com and pewdsiepie/Ajax-9B README. The official companion 4-bit variant pewdsiepie/Ajax-9B-GPTQ-Int4 reports 49.3 item F1 over 3 passes."
+}
