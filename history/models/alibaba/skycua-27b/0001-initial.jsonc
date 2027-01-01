@@ -1,0 +1,258 @@
+{
+  "changeId": "alibaba-model-skycua-27b-2027-01-01-001",
+  "subject": "model:alibaba/skycua-27b",
+  "subjectPath": "models/alibaba/skycua-27b/model.jsonc",
+  "revision": "2027-01-01",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01"
+  },
+  "recordedAt": "2027-01-01T13:10:44Z",
+  "observedAt": "2027-01-01",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified model record for SkyCUA-27B (CCH-HQ/model-registry#12).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "hybrid",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/Accio-Lab/SkyCUA-27B",
+        "modelCardUrl": "https://huggingface.co/Accio-Lab/SkyCUA-27B",
+        "parameters": {
+          "total": {
+            "raw": "28.1B",
+            "exact": 28132234953,
+            "unit": "parameters"
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/derivedFrom",
+      "newValue": [
+        {
+          "baseModel": "model:alibaba/qwen3.8-27b",
+          "method": "adapter-finetune-and-latent-distillation",
+          "author": "org:alibaba/accio",
+          "modelCard": "https://huggingface.co/Accio-Lab/SkyCUA-27B",
+          "weightsUrl": "https://huggingface.co/Accio-Lab/SkyCUA-27B",
+          "license": "Apache-2.0",
+          "note": "Shared frozen Qwen/Qwen3.8-27B BF16 backbone (27,781,427,952 parameters across 18 shards in backbone/) paired with a 350,807,001-parameter F32 fast policy module (policy/model.safetensors, 1.40 GB) containing LoRA adapters, 8 learned thinking slots plus 1 action slot, signed attention fusion pointer across 384 spatial maps from 16 full-attention layers, an 8x8 within-patch offset head, and discrete action heads trained via a four-stage curriculum (spatial grounding, fast action modeling, pre-action hidden-state distillation, and fast-slow plan collaboration). On slow interventions, fast adapters and slots are disabled so the unmodified frozen Qwen3.8-27B backbone generates explicit reasoning and a short plan."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "SkyCUA-27B 是阿里巴巴 Accio 团队推出的 SkyCUA 系列开源双速实时计算机使用智能体模型，基于冻结的 Qwen3.8-27B 视觉语言基座以 Apache-2.0 协议构建，面向桌面、网页与移动网页图形界面操控。模型在 277.8 亿参数基座上集成 3.51 亿参数快速策略模块（含 LoRA、8 个思考槽、有符号注意力融合指针与 8×8 偏移头），支持 262,144 上下文与原生图像输入；经定位、动作建模、推理内化与快慢协作四阶段训练，支持单前向点击预测及按需显式推理与短规划。",
+        "en": "SkyCUA-27B is an Apache-2.0 open-weight dual-speed computer-use agent model developed by Alibaba's Accio Team in the SkyCUA family, built on a frozen Qwen3.8-27B vision-language backbone for desktop, web, and mobile web GUI interaction. Pairing the 27.78B-parameter frozen backbone with a 350.8M-parameter fast policy module (28.13B total parameters, 262,144-token context window, native image ingestion), it combines LoRA adapters, eight learned thinking slots, a signed attention fusion spatial pointer across 384 full-attention maps, an 8x8 within-patch offset head, and discrete action heads to predict clicks and UI operations in a single forward pass. Trained through a four-stage curriculum spanning spatial grounding, fast action modeling, pre-action hidden-state distillation, and fast-slow collaboration, its routing controller disables fast adapters on uncertain or stalled steps so the unmodified backbone executes explicit reasoning and hands off a short plan for subsequent self-hosted low-latency execution."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/stage",
+            "/tasks",
+            "/positioning",
+            "/release/date",
+            "/derivedFrom",
+            "/architecture/kind",
+            "/architecture/openWeights",
+            "/architecture/license",
+            "/architecture/parameters/total/exact",
+            "/limits/contextWindow",
+            "/modalities/input",
+            "/modalities/output",
+            "/reasoning"
+          ],
+          "revision": "2027-01-01",
+          "factFingerprint": "sha256:a39799381c21223c297b50bc8285c99f6a7d25c4ff10baef6395cd1d436d88d4",
+          "reviewedAt": "2027-01-01"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/family",
+            "/publisher",
+            "/stage",
+            "/tasks",
+            "/positioning",
+            "/release/date",
+            "/derivedFrom",
+            "/architecture/kind",
+            "/architecture/openWeights",
+            "/architecture/license",
+            "/architecture/parameters/total/exact",
+            "/limits/contextWindow",
+            "/modalities/input",
+            "/modalities/output",
+            "/reasoning"
+          ],
+          "revision": "2027-01-01",
+          "factFingerprint": "sha256:a39799381c21223c297b50bc8285c99f6a7d25c4ff10baef6395cd1d436d88d4",
+          "reviewedAt": "2027-01-01"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://github.com/Accio-org/SkyCUA"
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:alibaba/skycua"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open-weights": true,
+        "vision": true,
+        "reasoning": true,
+        "computer-use": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 262144
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text",
+          "computer-action"
+        ],
+        "ingestionPaths": {
+          "image": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "SkyCUA-27B"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Checkpoint parameters total 28,132,234,953 (frozen Qwen/Qwen3.8-27B backbone: 27,781,427,952 BF16 params in backbone/; fast policy module: 350,807,001 F32 params in policy/model.safetensors). Multi-step self-reported benchmarks in arXiv:2612.48821 Table 4 on custom/subset suites: OSWorld-50 (cua-speedrun 50-task subset of test_nogdrive) 65.62% at 75.9s (4.04x vs native reasoning 57.62%), ScaleWoB-162 84.57% at 8.23s (4.34x), WebArena-282 62.77% at 32.8s (4.09x), and WebGames-22 54.55% at 151.8s (4.53x)."
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "fast",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:alibaba/accio"
+    },
+    {
+      "op": "add",
+      "path": "/reasoning",
+      "newValue": {
+        "supported": true,
+        "toggleable": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-31T06:13:24Z",
+        "dateStatus": "confirmed",
+        "source": "source:alibaba/hf-skycua-27b",
+        "sourceKind": "model_card",
+        "earlierSignals": [
+          {
+            "date": "2026-12-30",
+            "source": "source:alibaba/arxiv-2612-48821",
+            "sourceKind": "benchmark_paper",
+            "note": "Technical paper 'SkyCUA: Towards Real-Time Computer-Use Agents' (arXiv:2612.48821) submitted on 2026-12-30 announcing SkyCUA-9B and SkyCUA-27B prior to the 2026-12-31 public release of SkyCUA-27B weights and GitHub code."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-01"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:alibaba/hf-skycua-27b",
+        "source:alibaba/arxiv-2612-48821",
+        "source:alibaba/github-skycua",
+        "source:alibaba/skycua-project-page",
+        "source:alibaba/hf-skycua-collection"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "skycua",
+        "computer-use",
+        "gui-agent",
+        "vision-language",
+        "dual-speed",
+        "apache-2.0",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "image-understanding",
+        "reasoning",
+        "realtime"
+      ]
+    }
+  ],
+  "sources": [
+    "source:alibaba/hf-skycua-27b",
+    "source:alibaba/arxiv-2612-48821",
+    "source:alibaba/github-skycua",
+    "source:alibaba/skycua-project-page",
+    "source:alibaba/hf-skycua-collection"
+  ]
+}
