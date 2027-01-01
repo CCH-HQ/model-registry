@@ -1,0 +1,181 @@
+{
+  "changeId": "apodex-service-apodex-api-api-2027-01-01-001",
+  "subject": "service:apodex/apodex-api/api",
+  "subjectPath": "providers/apodex/apodex-api/services/api/service.jsonc",
+  "revision": "2027-01-01",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-01"
+  },
+  "recordedAt": "2027-01-01T10:12:00Z",
+  "observedAt": "2027-01-01",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified commercial inference API service record for Apodex API (CCH-HQ/model-registry#8).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/accessRegion",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/billingEntity",
+      "newValue": "org:apodex/apodex"
+    },
+    {
+      "op": "add",
+      "path": "/channel",
+      "newValue": {
+        "origin": "own",
+        "sale": "direct",
+        "operation": "selfHosted",
+        "routing": "native",
+        "authorization": "notApplicable"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/endpoints",
+      "newValue": [
+        {
+          "url": "https://api.apodex.ai/v1",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "openai-compatible",
+          "notes": "Primary REST base URL for POST /v1/chat/completions, GET /v1/models (Bearer auth), and public GET /v1/pricing. Available in supported regions only."
+        },
+        {
+          "url": "https://api.apodex.ai/v1",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "openai-responses",
+          "notes": "Stateless OpenAI Responses subset (POST /v1/responses) for core models; stateful store, previous_response_id, and background flags are rejected on core models."
+        },
+        {
+          "url": "https://api.apodex.ai",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "protocol": "anthropic-messages",
+          "notes": "Base URL for Anthropic SDKs appending POST /v1/messages and POST /v1/messages/count_tokens; supports x-api-key or Authorization: Bearer."
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Apodex Commercial Inference API"
+    },
+    {
+      "op": "add",
+      "path": "/notes",
+      "newValue": "Account TPM quotas apply to uncached input tokens only (cached input tokens do not count against TPM). Usage tiers unlock automatically by cumulative top-up ($0+ Starter, $10+ Standard, $100+ Scale, $1,000+ Enterprise). Legacy /v1/completions, /v1/embeddings, /v1/moderations, /v1/files, /v1/batches, /v1/images/*, and /v1/audio/* routes are not supported."
+    },
+    {
+      "op": "add",
+      "path": "/offers",
+      "newValue": {
+        "payg": {
+          "name": "Pay-As-You-Go",
+          "seller": "org:apodex/apodex",
+          "billingEntity": "org:apodex/apodex",
+          "accessRegion": "global",
+          "processingScope": "global",
+          "serviceMode": "realtime",
+          "taxBehavior": "tax_exclusive",
+          "callIds": [
+            "apodex-flash-1.0",
+            "apodex-1.1"
+          ],
+          "notes": "Flat 24/7 USD pay-as-you-go billing with automatic prefix caching and no peak-hour or long-context surcharges."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/operator",
+      "newValue": "org:apodex/apodex"
+    },
+    {
+      "op": "add",
+      "path": "/processingScope",
+      "newValue": "global"
+    },
+    {
+      "op": "add",
+      "path": "/protocols",
+      "newValue": [
+        "openai-compatible",
+        "openai-responses",
+        "anthropic-messages"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/provider",
+      "newValue": "provider:apodex/apodex-api"
+    },
+    {
+      "op": "add",
+      "path": "/seller",
+      "newValue": "org:apodex/apodex"
+    },
+    {
+      "op": "add",
+      "path": "/serviceLimits",
+      "newValue": [
+        {
+          "accountTier": "Starter",
+          "tpm": 20000000,
+          "concurrency": 60,
+          "source": "source:apodex/docs-rate-limits"
+        },
+        {
+          "accountTier": "Standard",
+          "tpm": 100000000,
+          "concurrency": 200,
+          "source": "source:apodex/docs-rate-limits"
+        },
+        {
+          "accountTier": "Scale",
+          "tpm": 300000000,
+          "concurrency": 500,
+          "source": "source:apodex/docs-rate-limits"
+        },
+        {
+          "accountTier": "Enterprise",
+          "tpm": 600000000,
+          "concurrency": 1000,
+          "source": "source:apodex/docs-rate-limits"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:apodex/docs-api-reference",
+        "source:apodex/docs-models",
+        "source:apodex/docs-pricing",
+        "source:apodex/docs-openai-compatibility",
+        "source:apodex/docs-anthropic-messages",
+        "source:apodex/docs-responses-api",
+        "source:apodex/docs-rate-limits",
+        "source:apodex/terms-of-service"
+      ]
+    }
+  ],
+  "sources": [
+    "source:apodex/docs-api-reference",
+    "source:apodex/docs-models",
+    "source:apodex/docs-pricing",
+    "source:apodex/docs-openai-compatibility",
+    "source:apodex/docs-anthropic-messages",
+    "source:apodex/docs-responses-api",
+    "source:apodex/docs-rate-limits",
+    "source:apodex/terms-of-service"
+  ]
+}

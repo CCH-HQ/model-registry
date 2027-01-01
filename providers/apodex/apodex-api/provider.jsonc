@@ -1,0 +1,100 @@
+{
+  "name": "Apodex API",
+  "operator": "org:apodex/apodex",
+  "brandOwner": "org:apodex/apodex",
+  "iconFallbackOrg": "org:apodex/apodex",
+  "description": {
+    "zh-CN": "Apodex API 是由 Apodex（Apodex US, Inc.）建设与运营的第一方商业模型推理平台，面向开发者与科研机构提供 Apodex Flash 核心基础模型及 Apodex Deep 科研智能体系列的程序化访问。平台通过 api.apodex.ai 统一端点原生兼容 OpenAI Chat Completions、OpenAI Responses 及 Anthropic Messages 协议，配套自动前缀缓存、按用量分级的账号限流体系与美元按量计费结算。",
+    "en": "Apodex API is the first-party commercial model inference platform built and operated by Apodex (Apodex US, Inc.) for programmatic access to Apodex Flash core foundation models and Apodex Deep research agents. Served from api.apodex.ai across OpenAI Chat Completions, OpenAI Responses, and Anthropic Messages protocols, the platform provides automatic prefix caching, tiered account concurrency and uncached TPM quotas, and pay-as-you-go USD billing."
+  },
+  "homepage": "https://platform.apodex.ai/",
+  "docs": "https://platform.apodex.ai/docs",
+  "pricingPage": "https://platform.apodex.ai/docs/pricing",
+  "catalogUrl": "https://platform.apodex.ai/docs/models",
+  "billingEntities": [
+    "org:apodex/apodex"
+  ],
+  "supportedCurrencies": [
+    "USD"
+  ],
+  "verifiedDomains": [
+    "apodex.ai",
+    "apodex.com"
+  ],
+  "watchSources": [
+    {
+      "url": "https://api.apodex.ai/v1/pricing",
+      "kind": "pricing_page",
+      "format": "json",
+      "scope": [
+        "new_models",
+        "pricing"
+      ],
+      "authRequired": false,
+      "official": true,
+      "provider": "provider:apodex/apodex-api",
+      "label": "Apodex Public /v1/pricing JSON Feed"
+    },
+    {
+      "url": "https://api.apodex.ai/v1/models",
+      "kind": "models_api",
+      "format": "json",
+      "scope": [
+        "new_models",
+        "model_specs"
+      ],
+      "authRequired": true,
+      "official": true,
+      "provider": "provider:apodex/apodex-api",
+      "label": "Apodex /v1/models API",
+      "notes": "Requires Authorization: Bearer API key (HTTP 401 unauthenticated)."
+    },
+    {
+      "url": "https://platform.apodex.ai/llms.txt",
+      "kind": "llms_txt",
+      "format": "markdown",
+      "scope": [
+        "new_models",
+        "model_specs",
+        "pricing",
+        "changelog"
+      ],
+      "authRequired": false,
+      "official": true,
+      "provider": "provider:apodex/apodex-api",
+      "label": "Apodex API Documentation llms.txt"
+    },
+    {
+      "url": "https://platform.apodex.ai/docs/models",
+      "kind": "models_docs",
+      "format": "html",
+      "scope": [
+        "new_models",
+        "model_specs"
+      ],
+      "authRequired": false,
+      "official": true,
+      "provider": "provider:apodex/apodex-api",
+      "label": "Apodex API Models Documentation"
+    },
+    {
+      "url": "https://platform.apodex.ai/docs/pricing",
+      "kind": "pricing_page",
+      "format": "html",
+      "scope": [
+        "pricing"
+      ],
+      "authRequired": false,
+      "official": true,
+      "provider": "provider:apodex/apodex-api",
+      "label": "Apodex API Pricing Documentation"
+    }
+  ],
+  "sources": [
+    "source:apodex/docs-api-reference",
+    "source:apodex/docs-models",
+    "source:apodex/docs-pricing",
+    "source:apodex/api-pricing",
+    "source:apodex/terms-of-service"
+  ]
+}

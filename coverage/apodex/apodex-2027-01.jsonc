@@ -1,0 +1,113 @@
+{
+  "lab": "org:apodex/apodex",
+  "group": "vertical",
+  "baselineDate": "2027-01-01",
+  "catalogRevision": "2027-01-01",
+  "scope": {
+    "includeRetired": false,
+    "includeOpenWeightsOnly": false,
+    "includePreview": true,
+    "regions": [
+      "global"
+    ],
+    "notes": "Audited Apodex official announcements, platform.apodex.ai API documentation, public GET /v1/pricing feed, and huggingface.co/apodex on 2027-01-01. Initial onboarding covers Apodex Flash 1.0 (canonical call ID apodex-flash-1.0 and legacy alias apodex-1.1) and its USD pay-as-you-go tariff; Deep agent workflows and earlier Hugging Face SFT fine-tunes are tracked as pending."
+  },
+  "officialCatalogs": [
+    {
+      "url": "https://platform.apodex.ai/docs/models",
+      "kind": "models_docs",
+      "label": "Apodex API Models Catalog",
+      "checkedAt": "2027-01-01"
+    },
+    {
+      "url": "https://platform.apodex.ai/docs/pricing",
+      "kind": "pricing_page",
+      "label": "Apodex API Pricing Documentation",
+      "checkedAt": "2027-01-01"
+    },
+    {
+      "url": "https://api.apodex.ai/v1/pricing",
+      "kind": "api_models_list",
+      "label": "Apodex Public /v1/pricing JSON Feed",
+      "checkedAt": "2027-01-01"
+    },
+    {
+      "url": "https://huggingface.co/apodex",
+      "kind": "model_hub",
+      "label": "Apodex Hugging Face Organization",
+      "checkedAt": "2027-01-01"
+    }
+  ],
+  "models": [
+    {
+      "officialName": "Apodex Flash 1.0",
+      "callId": "apodex-flash-1.0",
+      "modelRef": "model:apodex/apodex-flash-1.0",
+      "status": "covered"
+    },
+    {
+      "officialName": "Apodex 1.1 (legacy alias)",
+      "callId": "apodex-1.1",
+      "modelRef": "model:apodex/apodex-flash-1.0",
+      "status": "alias_of_covered",
+      "ownerNote": "Documented legacy call ID alias transparently routed to apodex-flash-1.0."
+    },
+    {
+      "officialName": "Apodex 1.1 Deep Research",
+      "callId": "apodex-1-1-deep-research",
+      "status": "pending",
+      "reason": "Multi-step research agent model on Apodex API ($5/$20 per 1M tokens); deferred outside initial Apodex Flash 1.0 onboarding scope."
+    },
+    {
+      "officialName": "Apodex 1.1 Deep Solve",
+      "callId": "apodex-1-1-deep-solve",
+      "status": "pending",
+      "reason": "Multi-step problem-solving agent model on Apodex API ($5/$25 per 1M tokens); deferred outside initial Apodex Flash 1.0 onboarding scope."
+    },
+    {
+      "officialName": "Apodex 1.1 Deep Discover",
+      "callId": "apodex-1-1-deep-discover",
+      "status": "pending",
+      "reason": "Multi-step discovery agent model on Apodex API; deferred outside initial Apodex Flash 1.0 onboarding scope."
+    },
+    {
+      "officialName": "Apodex-1.1-mini-sft / Apodex-1.0-mini-sft",
+      "status": "pending",
+      "reason": "Open-weight Qwen3.5-based SFT checkpoints on huggingface.co/apodex; deferred outside initial Apodex Flash 1.0 onboarding scope."
+    }
+  ],
+  "pricingUnits": [
+    {
+      "unit": "per_M_tokens",
+      "serviceRef": "service:apodex/apodex-api/api",
+      "tariffOffer": "apodex-flash-1.0-payg",
+      "status": "covered"
+    },
+    {
+      "unit": "per_k_calls",
+      "serviceRef": "service:apodex/apodex-api/api",
+      "status": "pending",
+      "reason": "Standalone hosted tool rates (web_search $5/1K, web_fetch $6/1K, read_image $5/1K) apply to Deep agent workflows and hosted tool billing; Anthropic Messages /v1/messages web search is not separately billed on apodex-flash-1.0."
+    }
+  ],
+  "pendingItems": [
+    {
+      "kind": "icon",
+      "subject": "org:apodex/apodex",
+      "reason": "Apodex Commercial Terms of Service §6 retains all IP and brand rights without an open SVG redistribution license; linkOnly icon metadata recorded.",
+      "source": "source:apodex/terms-of-service"
+    },
+    {
+      "kind": "benchmark",
+      "subject": "model:apodex/apodex-flash-1.0",
+      "reason": "The Jan 1, 2027 PR Newswire announcement cites preliminary Artificial Analysis scores run on an earlier pre-RL SFT checkpoint before RL completion; official post-RL technical report and Artificial Analysis model page for apodex-flash-1.0 are pending.",
+      "source": "source:apodex/prnewswire-flash-1-0"
+    },
+    {
+      "kind": "model",
+      "subject": "Apodex Deep agent models (deep-research, deep-solve, deep-discover) and Hugging Face mini SFT checkpoints",
+      "reason": "Outside initial Apodex Flash 1.0 issue scope; tracked for follow-up.",
+      "source": "source:apodex/docs-models"
+    }
+  ]
+}

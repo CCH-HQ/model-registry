@@ -1,0 +1,234 @@
+{
+  "name": "Apodex Flash 1.0",
+  "family": "family:apodex/apodex-flash",
+  "publisher": "org:apodex/apodex",
+  "revision": "2027-01-01",
+  "tasks": [
+    "text-generation",
+    "code",
+    "reasoning"
+  ],
+  "positioning": [
+    "fast",
+    "reasoning",
+    "specialized"
+  ],
+  "stage": "ga",
+  "release": {
+    "date": "2027-01-01T08:01:00Z",
+    "dateStatus": "confirmed",
+    "source": "source:apodex/prnewswire-flash-1-0",
+    "sourceKind": "press_release",
+    "timezoneNote": "PR Newswire official press release published Jan 1, 2027 at 03:01 ET (2027-01-01T08:01:00Z)."
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": false,
+    "parameters": {
+      "total": {
+        "raw": "200B",
+        "exact": 200000000000,
+        "approximate": true,
+        "unit": "parameters"
+      },
+      "activePerToken": {
+        "raw": "~7B",
+        "exact": 7000000000,
+        "approximate": true,
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 1048576,
+    "maxOutputTokens": 262144,
+    "thinkingIncludedInOutput": true
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "tool-call"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true,
+    "thinkingIncludedInOutput": true
+  },
+  "features": {
+    "function_calling": true,
+    "parallel_function_calling": true,
+    "prompt_caching": true,
+    "context_caching_implicit": true,
+    "context_caching_explicit": false,
+    "stream": true,
+    "reasoning": true,
+    "extended_thinking": true,
+    "web_search": true,
+    "vision": false,
+    "audio_input": false,
+    "audio_output": false,
+    "pdf_input": false,
+    "batch_api": false,
+    "open_weights": false
+  },
+  "parameters": {
+    "temperature": {
+      "behavior": "effective",
+      "note": "Supported on core model requests across Chat Completions, Responses, and Anthropic Messages endpoints."
+    },
+    "top_p": {
+      "behavior": "effective",
+      "note": "Supported on core model requests across Chat Completions, Responses, and Anthropic Messages endpoints."
+    },
+    "stop": {
+      "behavior": "effective",
+      "note": "Stop sequences supported (stop on OpenAI routes, stop_sequences on Anthropic Messages)."
+    },
+    "seed": {
+      "behavior": "effective",
+      "note": "Best-effort deterministic sampling seed on Chat Completions."
+    },
+    "n": {
+      "behavior": "rejected",
+      "when": "n > 1",
+      "note": "Only single-candidate generation (n = 1) is supported."
+    },
+    "max_tokens": {
+      "behavior": "effective",
+      "note": "Up to 262,144 tokens (including reasoning) when streaming; non-streaming (stream=false) requests are capped at 32,768 output tokens and a ~600s gateway timeout."
+    },
+    "budget_tokens": {
+      "behavior": "ignored",
+      "note": "Accepted and ignored under Anthropic Messages thinking configuration; reasoning can be toggled on or off via thinking.type ('enabled' or 'disabled')."
+    },
+    "store": {
+      "behavior": "rejected",
+      "when": "store = true",
+      "note": "Core Responses API is stateless; store=true is rejected with HTTP 400 unsupported_parameter."
+    },
+    "previous_response_id": {
+      "behavior": "rejected",
+      "note": "Stateful Responses continuation is unavailable for core models and rejected with HTTP 400 unsupported_parameter."
+    },
+    "background": {
+      "behavior": "rejected",
+      "when": "background = true",
+      "note": "Background detach/resume workflows are limited to Deep agent models and rejected on core models."
+    },
+    "cache_control": {
+      "behavior": "rejected",
+      "note": "Prefix caching is automatic and implicit (optionally hinted via X-Session-Id); explicit cache_control markers are not supported."
+    }
+  },
+  "description": {
+    "zh-CN": "Apodex Flash 1.0 是 Apodex 从零自研的闭源稀疏混合专家科学推理模型，也是 Apodex Flash 家族初代版本，采用 2000 亿总参数、单步约激活 70 亿参数的 MoE 架构。模型基于生命科学、物理、地球科学与数学可执行研究环境训练，面向文献综述、假设验证、代码调试与公式复算；支持文本与工具调用、1M 上下文、流式 262K 输出（非流式 32K，含思考链）、可开关推理、自动前缀缓存、并行函数调用及服务端检索，不支持多模态输入与 Batch API。",
+    "en": "Apodex Flash 1.0 is Apodex's inaugural closed-weight sparse mixture-of-experts foundation model trained from scratch for scientific discovery in the Apodex Flash family, combining 200 billion total parameters with approximately 7 billion active parameters per decoded token. Trained across executable research environments spanning life sciences, physics, Earth science, and mathematics, it targets literature synthesis, hypothesis generation and verification, code authoring and debugging, equation-to-code calculation auditing, and quantitative data analysis. The API model handles text and tool-call inputs and outputs over a 1,048,576-token context window with a 262,144-token streaming output limit (32,768 non-streaming, including reasoning traces), default-on reasoning that can be toggled off via Anthropic Messages, automatic prefix caching, function and parallel tool calling, and server-side web search on Anthropic Messages, while excluding multimodal image/audio/file inputs and Batch API jobs."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/tasks",
+        "/positioning",
+        "/stage",
+        "/release/date",
+        "/architecture/kind",
+        "/architecture/openWeights",
+        "/architecture/parameters/total/raw",
+        "/architecture/parameters/activePerToken/raw",
+        "/limits/contextWindow",
+        "/limits/maxOutputTokens",
+        "/modalities/input",
+        "/modalities/output",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:0808d82a1486af60ee803b5cc6f33135404816e3ca8d51c222c5bffb68541bfc",
+      "reviewedAt": "2027-01-01",
+      "omittedChecklistItems": [
+        {
+          "item": "predecessor",
+          "reason": "Apodex Flash 1.0 is the inaugural foundation model of the Apodex Flash family trained from scratch with no prior Apodex Flash model in the registry (legacy call ID apodex-1.1 maps transparently to apodex-flash-1.0)."
+        }
+      ]
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/tasks",
+        "/positioning",
+        "/stage",
+        "/release/date",
+        "/architecture/kind",
+        "/architecture/openWeights",
+        "/architecture/parameters/total/raw",
+        "/architecture/parameters/activePerToken/raw",
+        "/limits/contextWindow",
+        "/limits/maxOutputTokens",
+        "/modalities/input",
+        "/modalities/output",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:0808d82a1486af60ee803b5cc6f33135404816e3ca8d51c222c5bffb68541bfc",
+      "reviewedAt": "2027-01-01",
+      "omittedChecklistItems": [
+        {
+          "item": "predecessor",
+          "reason": "Apodex Flash 1.0 is the inaugural foundation model of the Apodex Flash family trained from scratch with no prior Apodex Flash model in the registry (legacy call ID apodex-1.1 maps transparently to apodex-flash-1.0)."
+        }
+      ]
+    }
+  },
+  "docsUrl": "https://platform.apodex.ai/docs/models",
+  "tags": [
+    "scientific-discovery",
+    "moe",
+    "reasoning",
+    "coding",
+    "long-context",
+    "agentic"
+  ],
+  "sources": [
+    "source:apodex/prnewswire-flash-1-0",
+    "source:apodex/flash-product-page",
+    "source:apodex/docs-models",
+    "source:apodex/docs-chat-completions",
+    "source:apodex/docs-anthropic-messages",
+    "source:apodex/docs-responses-api",
+    "source:apodex/docs-openai-compatibility"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:apodex/prnewswire-flash-1-0"
+    ],
+    "/architecture/parameters/total": [
+      "source:apodex/prnewswire-flash-1-0"
+    ],
+    "/architecture/parameters/activePerToken": [
+      "source:apodex/prnewswire-flash-1-0"
+    ],
+    "/limits/contextWindow": [
+      "source:apodex/docs-models"
+    ],
+    "/limits/maxOutputTokens": [
+      "source:apodex/docs-models"
+    ],
+    "/modalities/input": [
+      "source:apodex/docs-models",
+      "source:apodex/docs-anthropic-messages"
+    ]
+  },
+  "notes": "API availability is restricted to supported regions (unsupported locations receive HTTP 403 unsupported_country_region_territory). Non-streaming requests (stream=false) cap output at 32,768 tokens and ~600s gateway timeout; streaming supports up to 262,144 output tokens. Official knowledge cutoff is not published. The Jan 1, 2027 PR Newswire launch release cites preliminary third-party Artificial Analysis evaluations run on an earlier pre-RL SFT checkpoint prior to post-RL completion; official post-RL technical report benchmarks are pending."
+}

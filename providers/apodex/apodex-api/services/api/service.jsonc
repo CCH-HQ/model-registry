@@ -1,0 +1,97 @@
+{
+  "name": "Apodex Commercial Inference API",
+  "provider": "provider:apodex/apodex-api",
+  "seller": "org:apodex/apodex",
+  "operator": "org:apodex/apodex",
+  "billingEntity": "org:apodex/apodex",
+  "channel": {
+    "origin": "own",
+    "sale": "direct",
+    "operation": "selfHosted",
+    "routing": "native",
+    "authorization": "notApplicable"
+  },
+  "protocols": [
+    "openai-compatible",
+    "openai-responses",
+    "anthropic-messages"
+  ],
+  "endpoints": [
+    {
+      "url": "https://api.apodex.ai/v1",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "openai-compatible",
+      "notes": "Primary REST base URL for POST /v1/chat/completions, GET /v1/models (Bearer auth), and public GET /v1/pricing. Available in supported regions only."
+    },
+    {
+      "url": "https://api.apodex.ai/v1",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "openai-responses",
+      "notes": "Stateless OpenAI Responses subset (POST /v1/responses) for core models; stateful store, previous_response_id, and background flags are rejected on core models."
+    },
+    {
+      "url": "https://api.apodex.ai",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "protocol": "anthropic-messages",
+      "notes": "Base URL for Anthropic SDKs appending POST /v1/messages and POST /v1/messages/count_tokens; supports x-api-key or Authorization: Bearer."
+    }
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "serviceLimits": [
+    {
+      "accountTier": "Starter",
+      "tpm": 20000000,
+      "concurrency": 60,
+      "source": "source:apodex/docs-rate-limits"
+    },
+    {
+      "accountTier": "Standard",
+      "tpm": 100000000,
+      "concurrency": 200,
+      "source": "source:apodex/docs-rate-limits"
+    },
+    {
+      "accountTier": "Scale",
+      "tpm": 300000000,
+      "concurrency": 500,
+      "source": "source:apodex/docs-rate-limits"
+    },
+    {
+      "accountTier": "Enterprise",
+      "tpm": 600000000,
+      "concurrency": 1000,
+      "source": "source:apodex/docs-rate-limits"
+    }
+  ],
+  "offers": {
+    "payg": {
+      "name": "Pay-As-You-Go",
+      "seller": "org:apodex/apodex",
+      "billingEntity": "org:apodex/apodex",
+      "accessRegion": "global",
+      "processingScope": "global",
+      "serviceMode": "realtime",
+      "taxBehavior": "tax_exclusive",
+      "callIds": [
+        "apodex-flash-1.0",
+        "apodex-1.1"
+      ],
+      "notes": "Flat 24/7 USD pay-as-you-go billing with automatic prefix caching and no peak-hour or long-context surcharges."
+    }
+  },
+  "sources": [
+    "source:apodex/docs-api-reference",
+    "source:apodex/docs-models",
+    "source:apodex/docs-pricing",
+    "source:apodex/docs-openai-compatibility",
+    "source:apodex/docs-anthropic-messages",
+    "source:apodex/docs-responses-api",
+    "source:apodex/docs-rate-limits",
+    "source:apodex/terms-of-service"
+  ],
+  "notes": "Account TPM quotas apply to uncached input tokens only (cached input tokens do not count against TPM). Usage tiers unlock automatically by cumulative top-up ($0+ Starter, $10+ Standard, $100+ Scale, $1,000+ Enterprise). Legacy /v1/completions, /v1/embeddings, /v1/moderations, /v1/files, /v1/batches, /v1/images/*, and /v1/audio/* routes are not supported."
+}
