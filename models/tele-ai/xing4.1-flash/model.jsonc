@@ -1,0 +1,142 @@
+{
+  "name": "Xing4.1-Flash",
+  "family": "family:tele-ai/xing",
+  "publisher": "org:tele-ai/tele-ai",
+  "revision": "2027-01-01.1",
+  "release": {
+    "date": "2026-12-30",
+    "dateStatus": "confirmed",
+    "source": "source:tele-ai/hf-xing4-1-flash",
+    "sourceKind": "model_card"
+  },
+  "tasks": [
+    "text-generation",
+    "code",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "fast",
+    "reasoning"
+  ],
+  "stage": "open_weights_only",
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+    "modelCardUrl": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+    "parameters": {
+      "total": {
+        "raw": "285B",
+        "exact": 286106822656
+      },
+      "activePerToken": {
+        "raw": "17B"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": {
+      "raw": "1M",
+      "exact": 1048576,
+      "unit": "tokens"
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text",
+      "tool-call",
+      "structured-data"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true
+  },
+  "features": {
+    "open_weights": true,
+    "reasoning": true,
+    "function_calling": true,
+    "structured_output": true,
+    "stream": true
+  },
+  "docsUrl": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+  "tags": [
+    "moe",
+    "mla",
+    "dsa",
+    "indexshare",
+    "long-context",
+    "agentic",
+    "coding",
+    "ascend-910c",
+    "mindspore",
+    "open-weights"
+  ],
+  "description": {
+    "zh-CN": "Xing4.1-Flash 是中国电信人工智能科技（TeleAI）在 Xing 系列下推出的 Apache-2.0 开放权重稀疏混合专家（MoE）大语言模型，总参数 285B、单词元激活 17B。模型依托 8,192 卡昇腾 910C 与 MindSpore 软硬件协同训练，采用 45 层宽浅架构，结合 MLA、动态稀疏注意力（DSA）与四层共享索引 IndexShare，原生支持 1M 词元上下文。提供可开关思考、原生工具调用与结构化输出，面向智能体编程、长程任务与长文档理解场景。",
+    "en": "Xing4.1-Flash is an Apache-2.0 open-weights sparse Mixture-of-Experts language model in TeleAI's Xing series, with 285B total parameters and 17B activated per token. Co-designed and trained on an 8,192-chip Ascend 910C cluster using MindSpore, it pairs a 45-layer wide-and-shallow topology with Multi-Head Latent Attention (MLA), Dynamic Sparse Attention (DSA), and IndexShare (sharing Top-K indices across every four layers) to support a native 1M-token (1,048,576) context window. Equipped with toggleable thinking, native function calling, and structured output, it targets agentic coding, long-horizon multi-step workflows, long-document comprehension, cybersecurity analysis, and Blender 3D or single-file frontend generation."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:05169a66eaaeeb363116e182f966dd8e7495cd9702dd10aab58bc6068445bab9",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:05169a66eaaeeb363116e182f966dd8e7495cd9702dd10aab58bc6068445bab9",
+      "reviewedAt": "2027-01-01"
+    }
+  },
+  "sources": [
+    "source:tele-ai/hf-xing4-1-flash",
+    "source:tele-ai/github-xing4-1-flash",
+    "source:tele-ai/paper-xing4"
+  ],
+  "evidence": {
+    "/release/date": {
+      "source": "source:tele-ai/hf-xing4-1-flash",
+      "locator": "Hugging Face repository XingChen-AGI/Xing4.1-Flash createdAt 2026-12-30T07:27:12.000Z (initial weights and README uploaded 2026-12-30)"
+    },
+    "/architecture/parameters/total/exact": {
+      "source": "source:tele-ai/hf-xing4-1-flash",
+      "locator": "Safetensors metadata: total 286,106,822,656 parameters (BF16: 286,061,707,264; F32: 45,115,392); model card reports 285B total / 17B activated"
+    },
+    "/limits/contextWindow": {
+      "source": "source:tele-ai/hf-xing4-1-flash",
+      "locator": "config.json: max_position_embeddings=1048576 (YaRN original_max_position_embeddings=32768, factor=32.0); model card reports native 1M context window"
+    },
+    "/reasoning": {
+      "source": "source:tele-ai/hf-xing4-1-flash",
+      "locator": "README.md Model Specifications: 'Thinking mode: Supports on/off (no tiered levels)'; chat_template.jinja enable_thinking toggle"
+    }
+  },
+  "notes": "Developed by China Telecom Artificial Intelligence Technology (Beijing) Co., Ltd. (Xingchen AGI Lab). Trained natively on MindSpore across 8,192 Huawei Ascend 910C chips with wide-and-shallow 45 layers (3 dense + 42 MoE layers, 256 routed + 1 shared experts, top-8, hidden_size=4096, vocab_size=131072, index_topk=2048, index_topk_freq=4) and TeleGym RL post-training. Released as 46 BF16 PyTorch safetensors shards compatible with Transformers, SGLang, vLLM (xing4-vllm-plugin), and vLLM-Ascend; also mirrored on ModelScope (XingChen-AGI/Xing4.1-Flash). Recommended sampling: temperature=0.8, top_p=0.95, repetition_penalty=1.05."
+}
