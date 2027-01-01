@@ -1,0 +1,115 @@
+{
+  "name": "Xiaomi-Robotics-2",
+  "family": "family:xiaomi/xiaomi-robotics",
+  "publisher": "org:xiaomi/xiaomi",
+  "revision": "2027-01-01.1",
+  "tasks": [
+    "decision",
+    "image-understanding"
+  ],
+  "positioning": [
+    "frontier",
+    "specialized"
+  ],
+  "stage": "research",
+  "release": {
+    "date": "2026-12-30",
+    "dateStatus": "confirmed",
+    "source": "source:xiaomi/blog-xiaomi-robotics-2",
+    "sourceKind": "official_blog"
+  },
+  "architecture": {
+    "kind": "vla",
+    "openWeights": false,
+    "parameters": {
+      "total": {
+        "raw": ">10B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "structured-data"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "Xiaomi-Robotics-2（XR-2）是小米机器人团队推出的通用机器人视觉-语言-动作（VLA）基座模型，承接 Xiaomi-Robotics-1，参数规模超过百亿。模型以视觉语言模型为主干并结合流匹配扩散 Transformer（DiT）动作解码头，融合多帧多视角图像、自然语言指令与历史动作上下文，基于逾 20 种机器人构型及第一视角、UMI 多源数据训练。它在未见开放环境中支持零微调操作柔性物体、铰链与工具，兼顾小样本高效适配与工厂及家庭长程任务的异步预填充低延迟闭环控制。",
+    "en": "Xiaomi-Robotics-2 (XR-2) is a generalist robot Vision-Language-Action (VLA) foundation model from Xiaomi Robotics succeeding Xiaomi-Robotics-1, scaling beyond 10B parameters. Pairing a vision-language model backbone with a flow-matching Diffusion Transformer (DiT) action decoder, it natively models multi-frame multi-view visual observations, natural-language task instructions, proprioceptive state, and structured action history, trained across more than 20 robot hardware configurations alongside human egocentric and UMI data. Without task-specific fine-tuning, it handles diverse open-world manipulation—from deformable objects and articulated mechanisms to tool use—while adapting efficiently from limited demonstrations and sustaining low-latency closed-loop control for long-horizon factory and household tasks via asynchronous KV-cache prefill."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01.1",
+      "factFingerprint": "sha256:9651f057047c59fe0c9b7bcc3423beb50ebdfe8f83f4e6124d42446e3171ee8f",
+      "reviewedAt": "2027-01-01",
+      "omittedChecklistItems": [
+        {
+          "item": "specs_and_capabilities",
+          "reason": "Xiaomi Robotics discloses >10B total parameter scale on its official Chinese technical blog without publishing an exact parameter count or token context limit as of 2027-01-01."
+        }
+      ]
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01.1",
+      "factFingerprint": "sha256:9651f057047c59fe0c9b7bcc3423beb50ebdfe8f83f4e6124d42446e3171ee8f",
+      "reviewedAt": "2027-01-01",
+      "omittedChecklistItems": [
+        {
+          "item": "specs_and_capabilities",
+          "reason": "Xiaomi Robotics discloses >10B total parameter scale on its official Chinese technical blog without publishing an exact parameter count or token context limit as of 2027-01-01."
+        }
+      ]
+    }
+  },
+  "docsUrl": "https://robotics.xiaomi.com/xiaomi-robotics-2.html",
+  "tags": [
+    "xiaomi",
+    "xiaomi-robotics",
+    "xr-2",
+    "vla",
+    "robotics",
+    "embodied",
+    "multimodal",
+    "dit",
+    "flow-matching"
+  ],
+  "sources": [
+    "source:xiaomi/blog-xiaomi-robotics-2",
+    "source:xiaomi/blog-xiaomi-robotics-2-zh",
+    "source:xiaomi/github-xiaomi-robotics-2"
+  ],
+  "evidence": {
+    "/release": "source:xiaomi/blog-xiaomi-robotics-2",
+    "/architecture/parameters": "source:xiaomi/blog-xiaomi-robotics-2-zh",
+    "/architecture/openWeights": "source:xiaomi/github-xiaomi-robotics-2"
+  },
+  "notes": "Announced on 2026-12-30 as Xiaomi Robotics' generalist robot foundation model (also abbreviated XR-2). Official blog states plans to open-source weights and offer API services in the near future; no public weights, API call IDs, or pricing are published as of 2027-01-01."
+}
