@@ -1,0 +1,166 @@
+{
+  "name": "GroovaMusic",
+  "family": "family:inclusionai/groovamusic",
+  "publisher": "org:inclusionai/inclusionai",
+  "revision": "2027-01-01",
+  "tasks": [
+    "music",
+    "audio-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-30T15:47:30Z",
+    "dateStatus": "confirmed",
+    "source": "source:inclusionai/hf-groovamusic",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2026-12-30T14:18:34Z",
+        "source": "source:inclusionai/arxiv-groovamusic",
+        "sourceKind": "benchmark_paper",
+        "note": "Technical report 'GroovaMusic: An End-to-End Music Generation Agent Built Around a Stable Autoregressive Text-to-Music Model with Continuous Representations' (arXiv:2612.48515 v1) submitted on 2026-12-30T14:18:34Z ahead of the synchronized 2026-12-30T15:47:30Z initial public release on GitHub and Hugging Face."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "autoregressive-flow-matching",
+    "openWeights": true,
+    "license": "groovamusic-academic-research-license",
+    "weightsUrl": "https://huggingface.co/inclusionAI/GroovaMusic",
+    "modelCardUrl": "https://huggingface.co/inclusionAI/GroovaMusic",
+    "parameters": {
+      "total": {
+        "raw": "3.10B",
+        "exact": 3095231046,
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "maxDurationSeconds": "400",
+    "sampleRatesHz": [
+      48000
+    ]
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "audio"
+    ],
+    "outputFormats": [
+      "wav"
+    ]
+  },
+  "features": {
+    "open-weights": true,
+    "audio-output": true,
+    "stream": true
+  },
+  "description": {
+    "zh-CN": "GroovaMusic 是蚂蚁集团 Groova 团队在 InclusionAI 下开源的文本生成音乐模型，公开权重含 2.98B Producer 核心与 113.6M MSVAE 解码器（共 3.10B 参数），Composer 规划模块未开源。模型以 Qwen2.5-1.5B 为底座，融合 25 Hz 连续潜空间、历史感知流匹配头、可选 ABC 乐谱思维链与 GRDO 强化学习，依据风格提示与歌词流式合成 48 kHz 立体声中英文歌曲（默认上限 400 秒），限非商用学术研究。",
+    "en": "GroovaMusic is an open-weight autoregressive text-to-music model from Ant Group's Groova Team under InclusionAI, distributing the 3.10B-parameter Producer checkpoint (2.98B generative core initialized from Qwen2.5-1.5B plus a 113.6M BigVGAN v2 MSVAE stereo decoder) while keeping the Composer planning harness closed. Operating over 25 Hz continuous acoustic latents rather than discrete audio tokens, it combines a 16-layer History-Aware Flow Head, optional ABC-notation chain-of-thought score planning, and Group-Relative Degradation-Aware Optimization (GRDO) to mitigate long-sequence drift. Accepting style prompts and structured lyrics, it synthesizes 48 kHz stereo WAV vocal songs in Chinese and English up to a 400-second default cap with chunked streaming via native PyTorch or SGLang backends under a non-commercial academic research license."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/stage",
+        "/tasks",
+        "/positioning",
+        "/release/date",
+        "/architecture/kind",
+        "/architecture/openWeights",
+        "/architecture/license",
+        "/architecture/parameters/total/exact",
+        "/limits/maxDurationSeconds",
+        "/limits/sampleRatesHz",
+        "/modalities/input",
+        "/modalities/output",
+        "/modalities/outputFormats",
+        "/features"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:ed26342514092abe1e053b63eaefa148a96c5c26def544f875fe7f5f7f405758",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/stage",
+        "/tasks",
+        "/positioning",
+        "/release/date",
+        "/architecture/kind",
+        "/architecture/openWeights",
+        "/architecture/license",
+        "/architecture/parameters/total/exact",
+        "/limits/maxDurationSeconds",
+        "/limits/sampleRatesHz",
+        "/modalities/input",
+        "/modalities/output",
+        "/modalities/outputFormats",
+        "/features"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:ed26342514092abe1e053b63eaefa148a96c5c26def544f875fe7f5f7f405758",
+      "reviewedAt": "2027-01-01"
+    }
+  },
+  "docsUrl": "https://github.com/inclusionAI/GroovaMusic",
+  "tags": [
+    "groovamusic",
+    "music-generation",
+    "text-to-music",
+    "lyrics-to-song",
+    "48khz-stereo",
+    "continuous-latents",
+    "flow-matching",
+    "abc-cot",
+    "streaming",
+    "open-weights",
+    "non-commercial"
+  ],
+  "sources": [
+    "source:inclusionai/hf-groovamusic",
+    "source:inclusionai/gh-groovamusic",
+    "source:inclusionai/arxiv-groovamusic",
+    "source:inclusionai/project-groovamusic"
+  ],
+  "evidence": {
+    "/architecture/parameters/total/exact": {
+      "source": "source:inclusionai/hf-groovamusic",
+      "locator": "F32 safetensors headers: groova/model.safetensors (2,981,655,616 params across 758 tensors) + msvae/model.safetensors (113,575,430 params across 912 tensors) = 3,095,231,046 total parameters"
+    },
+    "/architecture/license": {
+      "source": "source:inclusionai/hf-groovamusic",
+      "locator": "README.md YAML frontmatter (license_name: groovamusic-academic-research-license) and LICENSE.txt (GroovaMusic Academic Research License, Copyright (c) 2026 Ant Group)"
+    },
+    "/limits/maxDurationSeconds": {
+      "source": "source:inclusionai/gh-groovamusic",
+      "locator": "groova/model/groova.py (GroovaModel.DEFAULT_MAX_LEN = 2500 patches; 4 latent frames/patch at 25 Hz = 160 ms/patch = 400 s default cap; max_length = 9000 combined sequence budget in groova/config.json)"
+    },
+    "/limits/sampleRatesHz": {
+      "source": "source:inclusionai/hf-groovamusic",
+      "locator": "config.json (sampling_rate: 48000, audio_channels: 2) and msvae/bigvgan_v2_48khz_25hz_base_vae64.json"
+    },
+    "/modalities/input": {
+      "source": "source:inclusionai/gh-groovamusic",
+      "locator": "infer.py (style_prompt + lyrics JSON input) and groova/model/groova.py ('The entire prefix consists of text and score tokens. There is no reference audio.')"
+    },
+    "/modalities/output": {
+      "source": "source:inclusionai/gh-groovamusic",
+      "locator": "infer.py (48 kHz 16-bit stereo PCM WAV output via Msvae.decode / Msvae.decode_stream)"
+    }
+  },
+  "notes": "Public open-weights checkpoint (model_type: groovamusic, architectures: [GroovaModel]) releases the Producer text-to-music model and MSVAE stereo decoder; the Composer multimodal planning harness (Qwen3-VL-235B-A22B-Instruct + Qwen3-235B-A22B-Instruct) is not open-sourced. Exact packaged F32 safetensors parameter breakdown: groova/model.safetensors = 2,981,655,616 (base_lm initialized from Qwen2.5-1.5B: 1,543,714,304; 16-layer HA-FlowHead feat_decoder: 613,771,840; 8-layer residual_lm: 374,384,128; abc_head: 233,373,696; 12-layer LocEnc feat_encoder: 201,456,640; FSQ/projections/stop heads: 14,955,008) + msvae/model.safetensors = 113,575,430 (BigVGAN v2 48 kHz 25 Hz 64-dim stereo VAE decoder), cast to bfloat16 (groova) and float32 (msvae) at inference. Supports native PyTorch and SGLang backends, optional ABC-CoT (--cot, default 3,000 tokens, cap 8,192), and chunked streaming (--streaming, default 10 s chunks). Paper Section 7 notes current scope is primarily Chinese and English vocal songs (instrumental music remains work in progress). License (GroovaMusic Academic Research License) restricts use strictly to non-commercial academic research and prohibits commercial use, hosted music-generation APIs, and training or distilling competing AI models from the weights or outputs."
+}
