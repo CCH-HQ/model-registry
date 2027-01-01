@@ -1,0 +1,184 @@
+{
+  "name": "Realtime-Venus-Omni-1.5",
+  "family": "family:inclusionai/realtime-venus",
+  "publisher": "org:inclusionai/inclusionai",
+  "revision": "2027-01-01",
+  "tasks": [
+    "text-generation",
+    "image-understanding",
+    "video-understanding",
+    "audio-understanding",
+    "audio-generation",
+    "realtime",
+    "decision"
+  ],
+  "positioning": [
+    "open-weights",
+    "fast",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-12-31T15:59:33Z",
+    "dateStatus": "confirmed",
+    "source": "source:inclusionai/hf-realtime-venus-omni-1-5",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2026-12-29T04:17:34Z",
+        "source": "source:inclusionai/arxiv-realtime-venus-omni-1-5",
+        "sourceKind": "benchmark_paper",
+        "note": "Technical report 'Realtime-Venus-Omni-1.5: Faster Responses, Enhanced Streaming Understanding, and Native Tool Use in Full-Duplex Interaction' (arXiv:2612.45903 v1) submitted on 2026-12-29T04:17:34Z ahead of the 2026-12-31 public release (project page 07:15:08Z, GitHub 12:38:22Z, Hugging Face weight upload 15:59:33Z)."
+      }
+    ]
+  },
+  "derivedFrom": [
+    {
+      "baseModel": "model:openbmb/minicpm-o-4-5",
+      "method": "finetune",
+      "author": "org:inclusionai/inclusionai",
+      "modelCard": "https://huggingface.co/inclusionAI/Realtime-Venus-Omni-1.5",
+      "weightsUrl": "https://huggingface.co/inclusionAI/Realtime-Venus-Omni-1.5",
+      "license": "Apache-2.0",
+      "note": "Post-trained from openbmb/MiniCPM-o-4_5 (VenusOmniModel / Omni-Flow architecture: MiniCPM-o 4.5 Thinker with Qwen3-8B language backbone, SigLIP2 vision encoder, and Whisper-Medium audio encoder, paired with a 20-layer Llama Talker adapted for 500 ms chunks and S3 Token2wav vocoder). Checkpoint weights span 5 BF16 safetensors shards totaling 19,472,596,072 bytes and 9,736,298,036 exact parameters."
+    }
+  ],
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/inclusionAI/Realtime-Venus-Omni-1.5",
+    "modelCardUrl": "https://huggingface.co/inclusionAI/Realtime-Venus-Omni-1.5",
+    "parameters": {
+      "total": {
+        "raw": "9B",
+        "exact": 9736298036,
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 40960,
+    "sampleRatesHz": [
+      16000,
+      24000
+    ]
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "output": [
+      "text",
+      "audio",
+      "tool-call"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "audio": "native",
+      "video": "native"
+    }
+  },
+  "features": {
+    "open-weights": true,
+    "vision": true,
+    "audio-input": true,
+    "audio-output": true,
+    "video-input": true,
+    "stream": true,
+    "function-calling": true
+  },
+  "description": {
+    "zh-CN": "Realtime-Venus-Omni-1.5 是蚂蚁集团 Venus 团队与清华大学在 InclusionAI 下发布的 9B 级开源全双工音视频交互模型，作为 Realtime-Venus-Omni 的升级版本，基于 MiniCPM-o 4.5 在单权重内统一离线理解与实时双工交互。模型保留 40,960 上下文与 24 kHz 语音合成，将切片缩至 500 毫秒，并新增原生工具调用、Duplex-STL、OmniBus 与 OmniStream Memory，面向低延迟实时音视频智能体。",
+    "en": "Realtime-Venus-Omni-1.5 is an Apache-2.0 open-weight 9B full-duplex audio-visual interaction model from Ant Group's Venus Team and Tsinghua University under InclusionAI, upgrading Realtime-Venus-Omni while unifying offline multimodal chat and real-time streaming within a single checkpoint. Post-trained from MiniCPM-o 4.5 with a 40,960-token Thinker context window and 24 kHz speech synthesis, it halves streaming input chunks from one second to 500 ms for twice-per-second turn-taking decisions and adds native frontend tool calling alongside asynchronous Realtime-Venus-Harness delegation. Combined with Duplex-STL state-transition learning, OmniBus transport, and independent audio-visual OmniStream Memory, it excels at responsive live voice-and-video assistants, proactive monitoring, and real-time agent workflows."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/stage",
+        "/tasks",
+        "/positioning",
+        "/release/date",
+        "/derivedFrom",
+        "/architecture/kind",
+        "/architecture/openWeights",
+        "/architecture/license",
+        "/architecture/parameters/total/exact",
+        "/limits/contextWindow",
+        "/limits/sampleRatesHz",
+        "/modalities/input",
+        "/modalities/output"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:cb8ac30a73752f51e3c5d76bec972c0bc610dc41ac90856ab03ab98bdefd20ea",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/stage",
+        "/tasks",
+        "/positioning",
+        "/release/date",
+        "/derivedFrom",
+        "/architecture/kind",
+        "/architecture/openWeights",
+        "/architecture/license",
+        "/architecture/parameters/total/exact",
+        "/limits/contextWindow",
+        "/limits/sampleRatesHz",
+        "/modalities/input",
+        "/modalities/output"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:cb8ac30a73752f51e3c5d76bec972c0bc610dc41ac90856ab03ab98bdefd20ea",
+      "reviewedAt": "2027-01-01"
+    }
+  },
+  "docsUrl": "https://github.com/inclusionAI/Realtime-Venus-Omni-1.5",
+  "tags": [
+    "realtime-venus",
+    "full-duplex",
+    "omni",
+    "audio-visual",
+    "realtime",
+    "speech",
+    "tool-use",
+    "apache-2.0",
+    "open-weights"
+  ],
+  "sources": [
+    "source:inclusionai/hf-realtime-venus-omni-1-5",
+    "source:inclusionai/ms-realtime-venus-omni-1-5",
+    "source:inclusionai/gh-realtime-venus-omni-1-5",
+    "source:inclusionai/arxiv-realtime-venus-omni-1-5",
+    "source:inclusionai/project-realtime-venus"
+  ],
+  "evidence": {
+    "/architecture/parameters/total/exact": {
+      "source": "source:inclusionai/hf-realtime-venus-omni-1-5",
+      "locator": "model.safetensors.index.json and safetensors headers (5 BF16 shards, 19,472,596,072 bytes, 9,736,298,036 parameters)"
+    },
+    "/limits/contextWindow": {
+      "source": "source:inclusionai/hf-realtime-venus-omni-1-5",
+      "locator": "README.md Section 3 (Thinker context length: 40,960 tokens) and config.json (thinker_config.max_position_embeddings: 40960)"
+    },
+    "/limits/sampleRatesHz": {
+      "source": "source:inclusionai/hf-realtime-venus-omni-1-5",
+      "locator": "README.md Section 3 (16 kHz mono 500 ms input chunks / 8,000 samples; 24 kHz Token2wav speech output)"
+    },
+    "/modalities/output": {
+      "source": "source:inclusionai/hf-realtime-venus-omni-1-5",
+      "locator": "README.md Section 3 and chat_template.jinja (text, 24 kHz speech audio, native <tool_call> tool calls, and asynchronous <delegate> requests)"
+    }
+  },
+  "notes": "Single Apache-2.0 checkpoint (model_type: venus_omni, architectures: [VenusOmniModel]) supporting both offline multimodal chat and 500 ms full-duplex streaming. Also mirrored on ModelScope (https://www.modelscope.cn/models/inclusionAI/Realtime-Venus-Omni-1.5). Self-reported system metrics in arXiv:2612.45903: mean turn-taking latency reduced from 1.87 s to 0.82 s (-56.1%) on Full-Duplex-Bench v1, 69.0% Pass@1 on Full-Duplex-Bench v3 streaming tool use, and 1.824 s end-to-end mobile latency with OmniBus transport. Bundled third-party reference audio/speech-token/Token2wav assets retain their respective NOTICE terms."
+}

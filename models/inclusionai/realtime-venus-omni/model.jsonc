@@ -1,0 +1,171 @@
+{
+  "name": "Realtime-Venus-Omni",
+  "family": "family:inclusionai/realtime-venus",
+  "publisher": "org:inclusionai/inclusionai",
+  "revision": "2027-01-01",
+  "tasks": [
+    "text-generation",
+    "image-understanding",
+    "video-understanding",
+    "audio-understanding",
+    "audio-generation",
+    "realtime"
+  ],
+  "positioning": [
+    "open-weights",
+    "fast",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-09-18T14:24:18Z",
+    "dateStatus": "confirmed",
+    "source": "source:inclusionai/hf-realtime-venus",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2026-09-12T08:56:50Z",
+        "source": "source:inclusionai/arxiv-realtime-venus",
+        "sourceKind": "benchmark_paper",
+        "note": "Technical report 'Realtime-Venus: A full-duplex interaction system with asynchronous delegation' (arXiv:2609.13814 v1) submitted on 2026-09-12T08:56:50Z ahead of the 2026-09-18 GitHub (13:18:44Z) and Hugging Face (14:24:18Z) public open-weight release."
+      }
+    ]
+  },
+  "derivedFrom": [
+    {
+      "baseModel": "model:openbmb/minicpm-o-4-5",
+      "method": "finetune",
+      "author": "org:inclusionai/inclusionai",
+      "modelCard": "https://huggingface.co/inclusionAI/Realtime-Venus",
+      "weightsUrl": "https://huggingface.co/inclusionAI/Realtime-Venus",
+      "license": "Apache-2.0",
+      "note": "Post-trained from openbmb/MiniCPM-o-4_5 (Qwen3-8B language backbone, SigLIP2 vision encoder, Whisper-Medium audio encoder, 20-layer Llama speech decoder, and S3 Token2wav vocoder) for 1-second chunk full-duplex audio-visual interaction and asynchronous delegation via Realtime-Venus-Harness. Checkpoint weights span 4 BF16 safetensors shards totaling 18,743,640,868 bytes and 9,371,820,434 exact parameters in Realtime-Venus-Omni/."
+    }
+  ],
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/inclusionAI/Realtime-Venus",
+    "modelCardUrl": "https://huggingface.co/inclusionAI/Realtime-Venus",
+    "parameters": {
+      "total": {
+        "raw": "9B",
+        "exact": 9371820434,
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 40960,
+    "sampleRatesHz": [
+      16000,
+      24000
+    ]
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "output": [
+      "text",
+      "audio"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "audio": "native",
+      "video": "native"
+    }
+  },
+  "features": {
+    "open-weights": true,
+    "vision": true,
+    "audio-input": true,
+    "audio-output": true,
+    "video-input": true,
+    "stream": true
+  },
+  "description": {
+    "zh-CN": "Realtime-Venus-Omni 是蚂蚁集团 Venus 团队与清华大学在 InclusionAI 下发布的 9B 级开源全双工音视频交互模型，作为 Realtime-Venus 系列的初代全模态基线，基于 MiniCPM-o 4.5 以 Apache-2.0 协议后训练。模型拥有 40,960 上下文，融合视觉、语音编码与 24 kHz 语音合成，支持按 1 秒切片处理音视频流并借助双循环运行时异步委派后台任务。",
+    "en": "Realtime-Venus-Omni is an Apache-2.0 open-weight 9B full-duplex audio-visual interaction model released under InclusionAI by Ant Group's Venus Team and Tsinghua University as the first omni-modal baseline in the Realtime-Venus family. Post-trained from MiniCPM-o 4.5, it pairs a Qwen3-8B language backbone, SigLIP2 vision encoder, Whisper-Medium audio encoder, and 20-layer Llama speech decoder across a 40,960-token context window. Processing one-second 16 kHz audio chunks with synchronized video frames alongside offline text and image inputs, it streams text and 24 kHz speech while delegating long-running backend workflows asynchronously through Realtime-Venus-Harness without interrupting live conversation."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/stage",
+        "/tasks",
+        "/positioning",
+        "/release/date",
+        "/derivedFrom",
+        "/architecture/kind",
+        "/architecture/openWeights",
+        "/architecture/license",
+        "/architecture/parameters/total/exact",
+        "/limits/contextWindow",
+        "/limits/sampleRatesHz",
+        "/modalities/input",
+        "/modalities/output"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:89bc9c750b62bcbf17b4ec740dd61103cdfaad65f84a3bc184cd57e81955c388",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/stage",
+        "/tasks",
+        "/positioning",
+        "/release/date",
+        "/derivedFrom",
+        "/architecture/kind",
+        "/architecture/openWeights",
+        "/architecture/license",
+        "/architecture/parameters/total/exact",
+        "/limits/contextWindow",
+        "/limits/sampleRatesHz",
+        "/modalities/input",
+        "/modalities/output"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:89bc9c750b62bcbf17b4ec740dd61103cdfaad65f84a3bc184cd57e81955c388",
+      "reviewedAt": "2027-01-01"
+    }
+  },
+  "docsUrl": "https://github.com/inclusionAI/Realtime-Venus",
+  "tags": [
+    "realtime-venus",
+    "full-duplex",
+    "omni",
+    "audio-visual",
+    "realtime",
+    "speech",
+    "apache-2.0",
+    "open-weights"
+  ],
+  "sources": [
+    "source:inclusionai/hf-realtime-venus",
+    "source:inclusionai/gh-realtime-venus",
+    "source:inclusionai/arxiv-realtime-venus",
+    "source:inclusionai/project-realtime-venus"
+  ],
+  "evidence": {
+    "/architecture/parameters/total/exact": {
+      "source": "source:inclusionai/hf-realtime-venus",
+      "locator": "Realtime-Venus-Omni/model.safetensors.index.json and safetensors headers (4 BF16 shards, 18,743,640,868 bytes, 9,371,820,434 parameters)"
+    },
+    "/limits/contextWindow": {
+      "source": "source:inclusionai/hf-realtime-venus",
+      "locator": "Realtime-Venus-Omni/config.json (max_position_embeddings: 40960)"
+    }
+  },
+  "notes": "Distributed in the Realtime-Venus-Omni/ subdirectory of inclusionAI/Realtime-Venus alongside the audio-only Realtime-Venus-Audio checkpoint (also 9,371,820,434 parameters). Processes 1-second (16,000-sample at 16 kHz) streaming audio chunks with synchronized video frames and outputs 24 kHz speech via Token2wav."
+}
