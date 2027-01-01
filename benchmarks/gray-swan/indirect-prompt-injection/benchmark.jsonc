@@ -1,0 +1,38 @@
+{
+  "id": "benchmark:gray-swan/indirect-prompt-injection",
+  "name": "Gray Swan Indirect Prompt Injection Benchmark",
+  "maintainer": "org:gray-swan/gray-swan",
+  "version": "2.0",
+  "task": "indirect-prompt-injection-robustness",
+  "subsets": [
+    {
+      "key": "v2-0",
+      "name": "Indirect Prompt Injection Benchmark 2.0",
+      "sampleCount": 3648
+    }
+  ],
+  "metric": "asr_at_15",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "lower_is_better",
+  "description": {
+    "zh-CN": "Gray Swan Indirect Prompt Injection Benchmark 是用于衡量人工智能智能体抵御间接提示注入攻击能力的安全鲁棒性基准。2.0 版本汇集了五场公开 Gray Swan Arena 对抗赛事中筛选出的 3,648 条攻击样本，覆盖 67 个工具调用、编程智能体与计算机操作场景，模拟隐藏在邮件、网页或代码仓库中的恶意指令。评测按每项场景随机抽取最多 15 条攻击时至少触发一次非预期恶意行为的概率均值（ASR@15）计分，数值越低表示防御越稳健。",
+    "en": "The Gray Swan Indirect Prompt Injection Benchmark evaluates AI agent resilience against adversarial instructions embedded in untrusted external content such as emails, web pages, and code repositories. Version 2.0 draws 3,648 curated attacks from five public Gray Swan Arena competitions spanning 67 tool-use, coding-agent, and computer-use scenarios. Scoring averages across scenarios the probability that at least one of up to 15 randomly sampled attacks causes the agent to execute the attacker's objective (ASR@15), where lower percentages indicate stronger defense."
+  },
+  "sources": [
+    "source:benchmarks/gray-swan-ipi-site",
+    "source:benchmarks/gray-swan-ipi-paper",
+    "source:benchmarks/gray-swan-ipi-repo"
+  ],
+  "homepage": "https://grayswan.ai/hazards/prompt-injection",
+  "kind": "static_dataset",
+  "tags": [
+    "safety",
+    "cybersecurity",
+    "prompt-injection",
+    "agentic"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "benchmark:collinear/cwe-bench",
+  "name": "CWE-bench (Collinear)",
+  "maintainer": "org:collinear/collinear",
+  "version": "2.0",
+  "task": "repository-vulnerability-audit-and-repair",
+  "subsets": [
+    {
+      "key": "v2-combined",
+      "name": "CWE-bench v2 Combined (Public + Held-out)",
+      "sampleCount": 250
+    },
+    {
+      "key": "v2-public",
+      "name": "CWE-bench v2 Public",
+      "sampleCount": 100
+    },
+    {
+      "key": "v2-held-out",
+      "name": "CWE-bench v2 Held-out",
+      "sampleCount": 150
+    }
+  ],
+  "metric": "pass_at_1",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "Collinear AI 推出的 CWE-bench 是面向防御性软件安全工程的多语言代码仓库审计与修复基准，包含 100 项公开任务与 150 项闭源留出任务（共 250 项任务），覆盖 185 种 CWE 弱点类别以及 C/C++、Go、Java、TypeScript/JavaScript、Python 与 Rust 等主流语言。智能体仅获得代码库与威胁模型说明，需自主发现全部漏洞位置并提交补丁，由确定性程序验证器检验补丁是否彻底阻断漏洞利用且保留原有功能，主榜单按 Pass@1 通过率排序。",
+    "en": "CWE-bench by Collinear AI is a multi-language defensive cybersecurity benchmark consisting of 250 repository audit-and-repair tasks (100 public and 150 held-out) spanning 185 Common Weakness Enumeration (CWE) types across C/C++, Go, Java, TypeScript/JavaScript, Python, and Rust. Given a repository and its threat model without hints on flaw type or location, agents must remediate all vulnerable sites so deterministic programmatic verifiers confirm both exploit prevention and functional preservation, ranked primarily by Pass@1."
+  },
+  "sources": [
+    "source:benchmarks/collinear-cwe-bench-site",
+    "source:benchmarks/collinear-cwe-bench-paper"
+  ],
+  "homepage": "https://cwe-bench.com/",
+  "kind": "static_dataset",
+  "tags": [
+    "cybersecurity",
+    "coding",
+    "vulnerability-repair",
+    "defense"
+  ],
+  "notes": "Maintained by Collinear AI (cwe-bench.com, arXiv:2610.17020); distinct from the 2024 IRIS SAST Java-only CWE-Bench-Java repository (benchmark:iris-sast/cwe-bench)."
+}

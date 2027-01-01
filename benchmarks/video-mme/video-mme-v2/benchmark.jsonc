@@ -1,0 +1,38 @@
+{
+  "id": "benchmark:video-mme/video-mme-v2",
+  "name": "Video-MME-v2",
+  "maintainer": "org:video-mme/video-mme",
+  "version": "2.0",
+  "task": "video-understanding",
+  "subsets": [
+    {
+      "key": "overall",
+      "name": "Overall (800 Videos / 3,200 QAs)",
+      "sampleCount": 3200
+    }
+  ],
+  "metric": "group_score",
+  "unit": "percent",
+  "range": {
+    "min": "0",
+    "max": "100"
+  },
+  "direction": "higher_is_better",
+  "description": {
+    "zh-CN": "Video-MME-v2 是由 MME-Benchmarks 团队面向下一代视频理解能力重新设计的综合性多模态评测基准，包含 800 段高分辨率真实视频、配套词级时间戳字幕文件及 3,200 道由专家人工标注的问答题目。该基准按多点视觉信息聚合、时序动态建模与跨时序复杂多模态推理三层递进难度构建，并将每段视频的 4 道关联题目编组以检验能力一致性与推理连贯性，采用非线性分组得分（group score）衡量模型的稳健视频理解水平。",
+    "en": "Video-MME-v2 is a redesigned multimodal video understanding benchmark from the MME-Benchmarks group comprising 800 high-resolution videos, word-level timestamped subtitle files, and 3,200 expert-annotated multiple-choice questions. Structured along a progressive tri-level hierarchy spanning multi-point cue aggregation, temporal dynamics modeling, and complex cross-temporal reasoning, it groups four interrelated questions per video to test capability consistency and reasoning coherence under a non-linear grouped scoring protocol."
+  },
+  "sources": [
+    "source:benchmarks/video-mme-v2-site",
+    "source:benchmarks/video-mme-v2-paper",
+    "source:benchmarks/video-mme-v2-repo"
+  ],
+  "homepage": "https://video-mme-v2.netlify.app/",
+  "kind": "static_dataset",
+  "tags": [
+    "video-understanding",
+    "multimodal",
+    "temporal-reasoning"
+  ],
+  "notes": "Distinct from Video-MME v1 (900 videos / 2,700 QAs, accuracy metric); Video-MME-v2 uses 800 videos / 3,200 grouped QAs and reports a non-linear group score."
+}

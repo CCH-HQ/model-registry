@@ -1,0 +1,35 @@
+{
+  "benchmark": "benchmark:openai/graphwalks",
+  "subset": "bfs",
+  "resultKind": "benchmark_score",
+  "reporterRelation": "self_reported",
+  "executor": "org:google/deepmind",
+  "reporter": "org:google/deepmind",
+  "method": "official_harness",
+  "target": {
+    "model": "model:google/gemini-helium"
+  },
+  "evaluatedAt": "2026-12",
+  "observedAt": "2027-01-01",
+  "config": {
+    "thinking": true,
+    "promptStrategy": "pass@1, single attempt",
+    "harnessVersion": "256k-1M",
+    "extra": {
+      "contextWindow": "256k-1M",
+      "safetyFilters": true,
+      "thinkingSelection": "highest-scoring thinking level"
+    }
+  },
+  "score": {
+    "value": "86.8",
+    "metric": "f1",
+    "unit": "percent",
+    "sampleSize": 200,
+    "rawDisplay": "86.8%"
+  },
+  "comparabilityNote": "Self-computed by Google DeepMind on 200 GraphWalks BFS problems with context lengths between 256k and 1M tokens, reporting F1 score at the highest-scoring thinking level.",
+  "redistribution": "public_score_fact",
+  "source": "source:google/model-card-gemini-helium",
+  "locator": "Gemini-Helium-Model-Card.pdf page 5 (Table 1: GraphWalks, 256k to 1M, BFS (F1) = 86.8%) & gemini_helium_model_evaluation.pdf pages 3, 4"
+}
