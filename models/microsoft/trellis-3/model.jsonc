@@ -1,0 +1,134 @@
+{
+  "name": "TRELLIS.3",
+  "family": "family:microsoft/trellis",
+  "publisher": "org:microsoft/microsoft",
+  "revision": "2027-01-01",
+  "release": {
+    "date": "2026-12-30T18:50:52Z",
+    "dateStatus": "confirmed",
+    "source": "source:microsoft/project-trellis-3",
+    "sourceKind": "official_blog",
+    "earlierSignals": [
+      {
+        "date": "2026-12-30T18:43:11Z",
+        "source": "source:microsoft/arxiv-2612-49085",
+        "sourceKind": "benchmark_paper",
+        "note": "Technical report 'A Unified 3D Generation Model for the Agent Era' (arXiv:2612.49085) submitted v1 on 2026-12-30T18:43:11Z, 7 minutes prior to the initial project site commit; both the project page and GitHub repository linked the arXiv paper on 2026-12-31T06:58:58Z."
+      }
+    ]
+  },
+  "tasks": [
+    "3d-generation"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "research",
+  "architecture": {
+    "kind": "diffusion-transformer",
+    "openWeights": false,
+    "parameters": {
+      "total": {
+        "raw": "3.88B",
+        "approximate": true,
+        "unit": "parameters"
+      }
+    }
+  },
+  "limits": {
+    "resolutions": [
+      "512^3",
+      "1024^3",
+      "2048^3",
+      "4096^3"
+    ]
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "3d"
+    ],
+    "output": [
+      "3d"
+    ],
+    "outputFormats": [
+      "ply"
+    ]
+  },
+  "features": {
+    "open_weights": false,
+    "vision": true
+  },
+  "docsUrl": "https://microsoft.github.io/TRELLIS.3/",
+  "tags": [
+    "3d-generation",
+    "flow-matching",
+    "diffusion-transformer",
+    "agentic-3d",
+    "vae-free",
+    "geometry"
+  ],
+  "description": {
+    "zh-CN": "TRELLIS.3 是微软研究院推出的 38.8 亿参数统一三维几何基础模型，面向智能体“生成—检视—修改”闭环创作。模型摒弃三维 VAE，以局部—全局稀疏扩散 Transformer 直接在显式表面位移场上执行流匹配，支持开放与非流形拓扑，且编辑时不改写域外几何。融合文本、多视角图像、空间线索与几何上下文，单模型覆盖塑形、精修、补全、场景扩展与部件生成；推理支持 512³ 至 2048³（窗口化达 4096³），输出无纹理几何，MIT 仓库仅含推理代码，权重待审批未公开。",
+    "en": "TRELLIS.3 is a 3.88B-parameter unified 3D geometry foundation model from Microsoft Research designed for closed-loop generate-inspect-modify agentic workflows. Eliminating a 3D VAE, its local-global sparse Diffusion Transformer performs flow matching directly on an explicit 4D spherical surface-displacement field, handling open and non-manifold surfaces while keeping geometry outside the edit domain intact without re-encoding drift. Conditioning on text prompts, multi-view reference images, 3D spatial cues, and clean geometric context, one model unifies coarse shape synthesis, detail refinement, completion, local editing, scene outpainting, and part assembly. Standalone inference generates untextured PLY meshes from 512^3 to 2048^3, extending via windowed agentic sampling up to 4096^3; inference code is published under the MIT license, while pretrained checkpoints remain unreleased pending approval."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/tasks",
+        "/positioning",
+        "/stage",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:6b48c76e142b3367b58e0236df625a0f4b70c8a00cc8a372af94ca03f60721e5",
+      "reviewedAt": "2027-01-01"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/tasks",
+        "/positioning",
+        "/stage",
+        "/release/date",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-01",
+      "factFingerprint": "sha256:6b48c76e142b3367b58e0236df625a0f4b70c8a00cc8a372af94ca03f60721e5",
+      "reviewedAt": "2027-01-01"
+    }
+  },
+  "sources": [
+    "source:microsoft/project-trellis-3",
+    "source:microsoft/arxiv-2612-49085",
+    "source:microsoft/gh-trellis-3"
+  ],
+  "evidence": {
+    "/release/date": "source:microsoft/project-trellis-3",
+    "/architecture/kind": "source:microsoft/arxiv-2612-49085",
+    "/architecture/openWeights": "source:microsoft/gh-trellis-3",
+    "/architecture/parameters/total": "source:microsoft/arxiv-2612-49085",
+    "/limits/resolutions": [
+      "source:microsoft/gh-trellis-3",
+      "source:microsoft/arxiv-2612-49085"
+    ],
+    "/modalities": [
+      "source:microsoft/arxiv-2612-49085",
+      "source:microsoft/gh-trellis-3"
+    ]
+  },
+  "notes": "Trainable generator G_theta totals 3,884.66M (3.88B) parameters per arXiv:2612.49085 Table 3 (VoxelFlowMMEncoderDecoderModel: 32-layer DiT trunk width 2048, 16 heads x 128 dim, SwiGLU hidden 6144, Internal Guidance at layer 4, 2-stage local packing/unpacking, 5-layer NoPE semantic encoder, 5-layer windowed 3D-RoPE spatial encoder + PointNet), excluding frozen auxiliary condition backbones Qwen3-VL-2B-Instruct (2.13B) and DINOv3-ViT-L/16 (0.30B). Standalone GitHub inference code (MIT License, Copyright (c) Microsoft Corporation) supports up to 8 reference images and/or text prompts at 512^3, 1024^3, and 2048^3 exporting mesh.ply; windowed agentic workflows in the paper scale up to 4096^3 voxels. Pretrained model weights are explicitly marked subject to approval and not publicly released as of 2027-01-01; current model outputs untextured geometry without PBR textures (Section 7). Self-reported pairwise human preference study (Table 5, 700 total trials) reports 83.9% win rate (151/180) vs. TRELLIS.2 and 85.6% overall across four baselines."
+}
