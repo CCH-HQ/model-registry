@@ -1,0 +1,144 @@
+{
+  "name": "Abaxi 9B",
+  "family": "family:decapod-labs/abaxi",
+  "publisher": "org:decapod-labs/decapod-labs",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "code"
+  ],
+  "positioning": [
+    "reasoning",
+    "specialized",
+    "edge",
+    "open-weights"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2027-01-02T04:53:26Z",
+    "dateStatus": "confirmed",
+    "source": "source:decapod-labs/hf-abaxi",
+    "sourceKind": "model_card"
+  },
+  "derivedFrom": [
+    {
+      "baseModel": "model:mlx-community/qwen3-5-9b-mlx-4bit",
+      "method": "lora",
+      "author": "org:decapod-labs/decapod-labs",
+      "modelCard": "https://huggingface.co/DecapodLabsAI/abaxi",
+      "weightsUrl": "https://huggingface.co/DecapodLabsAI/abaxi",
+      "license": "Apache-2.0",
+      "quantization": "MLX 4-bit QLoRA (F32 adapter)",
+      "note": "Round 1 portable MLX QLoRA SFT adapter (v0.1.0; rank 16, scale 16.0, dropout 0.05, 100 iters, cosine lr 2.5e-5) targeting the top 8 decoder layers (layers 24-31) of mlx-community/Qwen3.5-9B-MLX-4bit (rev 938d8919941c6e7efd3c7150eff7fe9d12afa631; upstream Qwen/Qwen3.5-9B rev c202236235762e1c871ad0ccb60c8ee5ba337b9a). Covers self_attn.{q,k,v,o}_proj, linear_attn.out_proj, and mlp.{gate,up,down}_proj while excluding linear_attn.in_proj_a/b for Gated DeltaNet stability. Ships as adapters.safetensors (76 F32 tensors on disk, 8,060,928 trainable parameters, 30.76 MiB; README and release manifest label it BF16). Standalone 4-bit fused deployment is explicitly rejected."
+    }
+  ],
+  "architecture": {
+    "kind": "hybrid-deltanet-lora-adapter",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/DecapodLabsAI/abaxi",
+    "modelCardUrl": "https://huggingface.co/DecapodLabsAI/abaxi",
+    "parameters": {
+      "total": {
+        "raw": "8.06M rank-16 LoRA adapter on Qwen3.5-9B-MLX-4bit (8.95B text / 9.65B total base)",
+        "exact": 8060928
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 262144
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true,
+    "toggleable": true
+  },
+  "features": {
+    "open-weights": true,
+    "reasoning": true
+  },
+  "description": {
+    "zh-CN": "Abaxi 9B 是 Decapod Labs 推出的便携式 MLX 四比特 QLoRA 文本推理适配器，基于 Qwen3.5-9B-MLX-4bit 面向 Apple Silicon 本地推理，采用 Apache-2.0 许可。它仅对混合 Gated DeltaNet 顶层八层做 rank 16 微调（806 万参数、76 张量），并跳过线性注意力衰减投影以保数值稳定。聚焦数学、形式化验证与软件工程，支持可切换思考模式与二十六万词元原生上下文上限，需动态挂载基座运行，无托管商业 API。",
+    "en": "Abaxi 9B is an Apache-2.0 portable MLX QLoRA text-only reasoning adapter published by Decapod Labs for local Apple Silicon inference, trained atop mlx-community/Qwen3.5-9B-MLX-4bit (derived from Alibaba's Qwen3.5-9B). Applying rank-16 adaptation exclusively to the top eight decoder layers—8.06M adapter parameters across 76 tensors—while deliberately excluding linear_attn.in_proj_a and in_proj_b preserves Gated DeltaNet numerical stability. Post-trained for mathematical reasoning, formal verification, and software engineering with toggleable thinking support and an inherited 262,144-token architectural context ceiling (locally verified at 4,096 tokens), it mounts dynamically onto its pinned 4-bit MLX runtime base rather than shipping fused 4-bit weights, with no hosted commercial API."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:e70a89a6a72e775b2fd5fa03e04ce0ed3994ab1a79237f0d75332a91f162c993",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/limits",
+        "/modalities",
+        "/reasoning",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:e70a89a6a72e775b2fd5fa03e04ce0ed3994ab1a79237f0d75332a91f162c993",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/DecapodLabsAI/abaxi",
+  "tags": [
+    "open-weights",
+    "lora",
+    "qlora",
+    "mlx",
+    "apple-silicon",
+    "reasoning",
+    "qwen3.5-derivative"
+  ],
+  "sources": [
+    "source:decapod-labs/hf-abaxi",
+    "source:decapod-labs/x-abaxi-launch"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:decapod-labs/hf-abaxi"
+    ],
+    "/derivedFrom": [
+      "source:decapod-labs/hf-abaxi"
+    ],
+    "/architecture/parameters/total": [
+      "source:decapod-labs/hf-abaxi"
+    ],
+    "/architecture/license": [
+      "source:decapod-labs/hf-abaxi"
+    ],
+    "/limits/contextWindow": [
+      "source:decapod-labs/hf-abaxi"
+    ],
+    "/modalities": [
+      "source:decapod-labs/hf-abaxi"
+    ],
+    "/stage": [
+      "source:decapod-labs/hf-abaxi"
+    ]
+  },
+  "notes": "Open-weight portable MLX LoRA adapter v0.1.0 on Hugging Face (DecapodLabsAI/abaxi; initial empty repo commit 06d5e02e24d1f99286bc4540cb1d181f17e0a42b at 2027-01-01T23:45:46Z; tagged v0.1.0 release commit 2429106c500f81b780b5d1a17362944948b442c4 at 2027-01-02T04:53:26Z; abaxi_release_manifest.json created_at_utc 2027-01-02T04:49:11Z; founder Alex H. Raber X launch post at 2027-01-02T04:55:19Z). Built on Qwen/Qwen3.5-9B (c202236235762e1c871ad0ccb60c8ee5ba337b9a) and pinned to 4-bit affine MLX runtime base mlx-community/Qwen3.5-9B-MLX-4bit (938d8919941c6e7efd3c7150eff7fe9d12afa631, group_size=64). Direct safetensors header inspection of adapters.safetensors (32,253,142 bytes / 30.76 MiB, SHA-256 6a5ae37ab867699b902aaf66ad5e0a7fac09318badfd5b5288f3f9041e065e6b, __metadata__=null) verifies 76 F32 tensors (38 lora_a + 38 lora_b) totaling 8,060,928 parameters (32,243,712 weight bytes, 0.090% of 8,953,802,000 text params) across top 8 layers (layers.24-layers.31: 6 Gated DeltaNet + 2 full-attention layers), targeting self_attn.{q,k,v,o}_proj, linear_attn.out_proj, and mlp.{gate,up,down}_proj while excluding linear_attn.in_proj_a/b to prevent DeltaNet exponential-decay gradient divergence. Note dtype discrepancy: README.md and abaxi_release_manifest.json describe the adapter as BF16, whereas the serialized tensors on disk in adapters.safetensors are F32. Explicitly text-only (abaxi_identity.json unsupported_modalities: image, audio, video); architectural context_window_max is 262,144 while verified_local_context_budget is 4,096 (training max_seq_length 640, eval caps 512-768, chat template default enable_thinking=False). Standalone 4-bit fused deployment (mlx_lm.fuse) is explicitly rejected due to re-quantization regression. Training curricula combine Apache-2.0 first-party math/formal/SWE/Neural Nuance corpora with MIT openai/grade-school-math and openai/prm800k. Author-built small held-out 3x3 local suites (n=72 math/Z3/SWE, n=24 Neural Nuance, n=16 coding) are excluded from registry results/ as non-standard benchmarks. Abaxi is the model; Abaxi Studio is a separate development environment. No hosted commercial API."
+}
