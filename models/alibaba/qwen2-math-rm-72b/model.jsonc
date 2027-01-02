@@ -1,0 +1,113 @@
+{
+  "name": "Qwen2-Math-RM-72B",
+  "family": "family:alibaba/qwen",
+  "publisher": "org:alibaba/qwen",
+  "revision": "r1",
+  "tasks": [
+    "reasoning",
+    "classification"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized",
+    "reasoning"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:alibaba/hf-qwen2-math-rm-72b",
+    "sourceKind": "model_card",
+    "date": "2024-09-17",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Tongyi Qianwen License",
+    "weightsUrl": "https://huggingface.co/Qwen/Qwen2-Math-RM-72B",
+    "modelCardUrl": "https://huggingface.co/Qwen/Qwen2-Math-RM-72B",
+    "parameters": {
+      "total": {
+        "raw": "72.7B",
+        "exact": 72773328897
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 4096
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true
+  },
+  "derivedFrom": [
+    {
+      "baseModel": "model:alibaba/qwen2-math-72b-instruct",
+      "method": "reward-modeling",
+      "modelCard": "https://huggingface.co/Qwen/Qwen2-Math-RM-72B",
+      "weightsUrl": "https://huggingface.co/Qwen/Qwen2-Math-RM-72B",
+      "license": "Tongyi Qianwen License",
+      "author": "org:alibaba/qwen"
+    }
+  ],
+  "docsUrl": "https://huggingface.co/Qwen/Qwen2-Math-RM-72B",
+  "tags": [
+    "math",
+    "reward-model",
+    "qwen2-math",
+    "best-of-n"
+  ],
+  "description": {
+    "zh-CN": "Qwen2-Math-RM-72B 是通义千问团队于 2024 年 9 月 17 日发布的 72.7B 参数数学专用结果奖励模型，基于 Qwen2-Math-72B-Instruct 架构训练并遵循通义千问开源许可协议。该模型针对竞赛级代数、几何与高等数学推导过程进行精细打分，可高效配合多路采样重排序（Best-of-N）筛选正确解答，并作为大规模数学强化学习与拒绝采样微调的核心验证裁判模型。",
+    "en": "Qwen2-Math-RM-72B is the Qwen team's 72.7B-parameter mathematical reward model released on September 17, 2024 under the Tongyi Qianwen License on top of the Qwen2-Math-72B-Instruct backbone. Trained specifically to score multi-step algebraic, geometric, and competition-level proofs across a 4,096-token window, it serves as a high-capacity verifier for Best-of-N test-time reranking, rejection sampling data curation, and reinforcement learning pipelines targeting mathematical reasoning. Pairing its high-capacity scalar verification head with Qwen2-Math policy models helps teams filter subtle algebraic sign slips and flawed induction steps during large-scale synthetic proof generation."
+  },
+  "sources": [
+    "source:alibaba/hf-qwen2-math-rm-72b"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/derivedFrom",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/reasoning",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:817a52575b0e2c6641fba759f5fa13bd75ac1ed5427accd4af6a2e7d38ed3813",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/derivedFrom",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/reasoning",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:817a52575b0e2c6641fba759f5fa13bd75ac1ed5427accd4af6a2e7d38ed3813",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

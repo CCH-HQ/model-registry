@@ -1,0 +1,81 @@
+{
+  "name": "RQ-VAE",
+  "family": "family:kakao/rq-vae",
+  "publisher": "org:kakao/kakao",
+  "revision": "r1",
+  "tasks": [
+    "image-generation"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "research",
+  "release": {
+    "source": "source:kakao/arxiv-2203-01941-rq-vae",
+    "sourceKind": "benchmark_paper",
+    "date": "2022-03-03",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "autoregressive",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "image"
+    ]
+  },
+  "docsUrl": "https://github.com/kakaobrain/rq-vae-transformer",
+  "tags": [
+    "residual-quantization",
+    "vqvae",
+    "autoregressive",
+    "cvpr-2022"
+  ],
+  "description": {
+    "zh-CN": "RQ-VAE（Residual-Quantized VAE）是 Kakao Brain 于 2022 年 3 月 3 日发表于 CVPR 2022 的残差量化视觉自编码器与自回归图像生成模型。针对传统 VQ-VAE 提高分辨率时离散特征图过长导致 Transformer 算力爆炸的问题，它在空间上采用更高倍率下采样，并在每个空间位置叠加多层残差离散码本，配合 RQ-Transformer 大幅缩短序列长度并提升高分辨率图像重建与采样效率。",
+    "en": "RQ-VAE (Residual-Quantized VAE) is Kakao Brain's residual vector-quantization tokenizer and autoregressive image generation model introduced on March 3, 2022 for CVPR 2022. To prevent sequence-length explosion in autoregressive visual Transformers, it pairs aggressive spatial downsampling with multi-depth residual code stacks at every spatial location, decoded efficiently by an RQ-Transformer. Its residual quantization paradigm profoundly influenced modern discrete image, video, and audio neural codecs. Stacking discrete residual quantization codes lets autoregressive image transformers model high-resolution textures at a fraction of standard sequence length, directly influencing subsequent audio and visual codecs."
+  },
+  "sources": [
+    "source:kakao/arxiv-2203-01941-rq-vae",
+    "source:kakao/gh-rq-vae-transformer"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:4eaa95b74822d082d3bc69e8d4aac965959c0da4f743fcabceb561bef0c142b9",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:4eaa95b74822d082d3bc69e8d4aac965959c0da4f743fcabceb561bef0c142b9",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

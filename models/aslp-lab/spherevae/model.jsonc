@@ -1,0 +1,85 @@
+{
+  "name": "SphereVAE",
+  "family": "family:aslp-lab/aslp-audio",
+  "publisher": "org:aslp-lab/aslp-lab",
+  "revision": "r1",
+  "tasks": [
+    "audio-generation",
+    "audio-understanding"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized",
+    "lightweight"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:aslp-lab/hf-spherevae",
+    "sourceKind": "model_card",
+    "date": "2026-09-11",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "vae",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/ASLP-lab/SphereVAE",
+    "modelCardUrl": "https://huggingface.co/ASLP-lab/SphereVAE"
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "audio",
+      "embedding"
+    ]
+  },
+  "docsUrl": "https://huggingface.co/ASLP-lab/SphereVAE",
+  "tags": [
+    "speech-vae",
+    "hyperspherical-latent",
+    "audio-codec"
+  ],
+  "description": {
+    "zh-CN": "SphereVAE 是 ASLP-lab 于 2026 年 9 月 11 日以 Apache-2.0 协议开源的超球面潜在语音变分自编码器。针对连续自回归语音生成中常见的误差累积与分布偏移问题，该模型将语音潜在表征约束于单位超球面流形上，提供幅值有界且抗噪鲁棒的连续声学编码与高保真波形重建，适合作为下一代连续自回归语音大模型的底层声学编解码器。",
+    "en": "SphereVAE is an Apache-2.0 hyperspherical latent speech variational autoencoder released by ASLP-lab on September 11, 2026 for robust autoregressive speech modeling. By constraining continuous speech latents onto a bounded hyperspherical manifold, it mitigates exposure bias and norm drift during long-horizon autoregressive rollout while maintaining natural waveform reconstruction. Audio researchers adopt it as a continuous tokenizer backbone for speech language models and neural vocoding pipelines. Constraining latents onto a unit hypersphere prevents variance collapse and simplifies classifier-free guidance tuning, making downstream latent speech and music synthesis pipelines easier to train and stabilize."
+  },
+  "sources": [
+    "source:aslp-lab/hf-spherevae"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:cea1271c600b1f2db48b2ac174b70eda1a98426b86e89a2a822f427bb5dedc34",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:cea1271c600b1f2db48b2ac174b70eda1a98426b86e89a2a822f427bb5dedc34",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

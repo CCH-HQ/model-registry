@@ -1,0 +1,98 @@
+{
+  "name": "Q-Insight",
+  "family": "family:bytedance/q-insight",
+  "publisher": "org:bytedance/bytedance",
+  "revision": "r1",
+  "tasks": [
+    "image-understanding",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "reasoning",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:bytedance/arxiv-2503-22679-q-insight",
+    "sourceKind": "benchmark_paper",
+    "date": "2025-03-28",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/ByteDance/Q-Insight",
+    "modelCardUrl": "https://huggingface.co/ByteDance/Q-Insight",
+    "parameters": {
+      "total": {
+        "raw": "7B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true
+  },
+  "docsUrl": "https://huggingface.co/ByteDance/Q-Insight",
+  "tags": [
+    "iqa",
+    "visual-rl",
+    "grpo",
+    "qwen2.5-vl"
+  ],
+  "description": {
+    "zh-CN": "Q-Insight 是字节跳动团队于 2025 年 3 月 28 日发布并随后以 Apache-2.0 协议开源的视觉强化学习图像质量评估模型，基于 Qwen2.5-VL-7B 主干通过组相对策略优化（GRPO）训练。相比只输出黑盒分数的传统画质模型，它能围绕模糊、噪点、压缩失真与构图细节给出结构化推理链、零样本双图对比及细粒度打分，适用于生成图像自动质检、数据清洗与视觉奖励建模。",
+    "en": "Q-Insight is ByteDance's reinforcement-learned multimodal image quality understanding model introduced on March 28, 2025 and released under the Apache-2.0 license on a Qwen2.5-VL-7B backbone. Trained via Group Relative Policy Optimization using score-regression and degradation-perception rewards, it moves beyond opaque scalar regression to produce explicit reasoning traces about blur, noise, compression artifacts, and pairwise image comparisons. Teams deploy it for generative visual quality filtering, dataset curation, and interpretable perceptual evaluation. By pairing reinforcement-learned visual critique with explicit reasoning chains, it helps image-generation teams diagnose localized artifacts, lighting flaws, and semantic mismatches beyond opaque scalar quality scores."
+  },
+  "sources": [
+    "source:bytedance/arxiv-2503-22679-q-insight",
+    "source:bytedance/hf-q-insight"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/reasoning",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:3177a42b51e027bad31303672c4315581e6cb72ac8223d23eaebaedc1a8ddb52",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/reasoning",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:3177a42b51e027bad31303672c4315581e6cb72ac8223d23eaebaedc1a8ddb52",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

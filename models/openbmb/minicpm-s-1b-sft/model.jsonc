@@ -1,0 +1,96 @@
+{
+  "name": "MiniCPM-S-1B-sft",
+  "family": "family:openbmb/minicpm",
+  "publisher": "org:openbmb/openbmb",
+  "revision": "r1",
+  "tasks": [
+    "text-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "edge",
+    "lightweight",
+    "fast"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:openbmb/hf-minicpm-s-1b-sft",
+    "sourceKind": "model_card",
+    "date": "2024-06-03",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/openbmb/MiniCPM-S-1B-sft",
+    "modelCardUrl": "https://huggingface.co/openbmb/MiniCPM-S-1B-sft",
+    "parameters": {
+      "total": {
+        "raw": "1.36B",
+        "exact": 1360246272
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 4096
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "docsUrl": "https://huggingface.co/openbmb/MiniCPM-S-1B-sft",
+  "tags": [
+    "minicpm-s",
+    "sparse-activation",
+    "prosparse",
+    "edge"
+  ],
+  "description": {
+    "zh-CN": "MiniCPM-S-1B-sft 是 OpenBMB 于 2024 年 6 月 3 日以 Apache-2.0 协议发布的 1.36B 参数原生稀疏激活端侧语言模型，支持 4,096 token 上下文。借助 ProSparse 渐进式 ReLU 稀疏化训练技术，该模型在前馈层实现高达约 87% 的神经元稀疏激活率，在保持与稠密 1B 模型相当语言质量的前提下大幅削减端侧内存带宽与算力消耗，助力极速 CPU 推理。",
+    "en": "MiniCPM-S-1B-sft is OpenBMB's 1.36B-parameter Apache-2.0 natively sparse-activation edge language model released on June 3, 2024 with a 4,096-token context window. Trained via ProSparse progressive ReLU sparsification, it achieves high feed-forward activation sparsity while retaining dense-comparable bilingual generation capability. The resulting reduction in active memory bandwidth and matrix multiplications translates directly into accelerated CPU and mobile inference for battery-powered edge devices. Inducing structured activation sparsity across feed-forward layers cuts compute and memory-bandwidth demand during autoregressive decoding without requiring exotic custom hardware, benefiting battery-constrained edge inference."
+  },
+  "sources": [
+    "source:openbmb/hf-minicpm-s-1b-sft"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:593b78e0ecebebab21102b8e7792b2384d5dda3ed69da58c0f69a275915ca928",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:593b78e0ecebebab21102b8e7792b2384d5dda3ed69da58c0f69a275915ca928",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

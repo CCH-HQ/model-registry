@@ -1,0 +1,94 @@
+{
+  "name": "BPO",
+  "family": "family:zhipu/bpo",
+  "publisher": "org:zhipu/zhipu",
+  "revision": "r1",
+  "tasks": [
+    "text-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:zhipu/hf-zhipu-bpo",
+    "sourceKind": "model_card",
+    "date": "2023-11-20",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "weightsUrl": "https://huggingface.co/zai-org/BPO",
+    "modelCardUrl": "https://huggingface.co/zai-org/BPO",
+    "parameters": {
+      "total": {
+        "raw": "7B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 4096
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "docsUrl": "https://huggingface.co/zai-org/BPO",
+  "tags": [
+    "prompt-optimization",
+    "alignment",
+    "acl-2024",
+    "black-box"
+  ],
+  "description": {
+    "zh-CN": "BPO（Black-box Prompt Optimization）是清华大学与智谱 AI 于 2023 年 11 月 20 日开源的 7B 参数黑盒提示词自动对齐优化模型，支持 4,096 token 上下文。该模型无需访问或微调目标大语言模型参数，而是将用户简略原始提问自动改写为结构更清晰、意图更精准的偏好对齐提示词，能够即插即用地提升各类闭源 API 及开源对话模型的回复质量。",
+    "en": "BPO (Black-box Prompt Optimization) is Tsinghua University and Zhipu AI's 7B-parameter open-weight prompt optimizer released on November 20, 2023 with a 4,096-token context window. Rather than fine-tuning target language models directly, BPO rewrites brief user queries into clearer, preference-aligned instructions before sending them downstream, acting as a model-agnostic front-end enhancer that improves response quality across both proprietary APIs and self-hosted LLMs. Rewriting raw user prompts into detailed, model-friendly instructions prior to inference lets teams align black-box commercial APIs and open models alike without modifying downstream model weights."
+  },
+  "sources": [
+    "source:zhipu/hf-zhipu-bpo",
+    "source:zhipu/arxiv-2311-04155-bpo"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:155f36c3fc05880addf71580d661dc662ba96df86943f1f62d8441f7c15e90b0",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:155f36c3fc05880addf71580d661dc662ba96df86943f1f62d8441f7c15e90b0",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

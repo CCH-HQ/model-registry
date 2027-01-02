@@ -1,0 +1,90 @@
+{
+  "name": "SeedVR",
+  "family": "family:bytedance/seedvr",
+  "publisher": "org:bytedance/seed",
+  "revision": "r1",
+  "tasks": [
+    "video-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:bytedance/arxiv-2501-01320-seedvr",
+    "sourceKind": "benchmark_paper",
+    "date": "2025-01-02",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "diffusion-transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/ByteDance-Seed/SeedVR-7B",
+    "modelCardUrl": "https://huggingface.co/ByteDance-Seed/SeedVR-7B",
+    "parameters": {
+      "total": {
+        "raw": "7B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "video"
+    ],
+    "output": [
+      "video"
+    ]
+  },
+  "docsUrl": "https://huggingface.co/ByteDance-Seed/SeedVR-7B",
+  "tags": [
+    "video-restoration",
+    "super-resolution",
+    "dit",
+    "shifted-window"
+  ],
+  "description": {
+    "zh-CN": "SeedVR 是字节跳动 Seed 团队于 2025 年 1 月 2 日发布并以 Apache-2.0 协议开放权重的初代通用扩散变换器视频修复模型，也是后续单步加速系列 SeedVR2 的基础架构。它设计了面向任意长宽比与任意帧长输入的移位窗口扩散变换器（Swin-DiT）及因果视频自编码器，能够对严重压缩、模糊与噪点退化的老旧影像和 AIGC 视频进行高保真超分辨率重建。",
+    "en": "SeedVR is ByteDance Seed's inaugural Diffusion Transformer for generic video restoration, published on January 2, 2025 with Apache-2.0 weights released on Hugging Face and later succeeded by the one-step SeedVR2 series. Introducing a shifted-window Diffusion Transformer paired with a causal video autoencoder, it handles arbitrary clip lengths and aspect ratios without fixed-window seams. Restoration engineers use it to upscale and de-artifact archival footage, compressed streams, and AI-generated video clips. Its arbitrary-resolution window shifting eliminates tiling boundary seams on high-definition footage, establishing the architectural foundation that later evolved into the single-step SeedVR2 restoration family."
+  },
+  "sources": [
+    "source:bytedance/arxiv-2501-01320-seedvr",
+    "source:bytedance/hf-seedvr-7b"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:6e4a978844c7d0110cbecf3ea65956ecb7fdf3d93fed0f6308712f5fe80cb110",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:6e4a978844c7d0110cbecf3ea65956ecb7fdf3d93fed0f6308712f5fe80cb110",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

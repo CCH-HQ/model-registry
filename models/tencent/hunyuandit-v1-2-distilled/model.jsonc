@@ -1,0 +1,89 @@
+{
+  "name": "HunyuanDiT-v1.2-Distilled",
+  "family": "family:tencent/hy-image",
+  "publisher": "org:tencent/hunyuan",
+  "revision": "r1",
+  "tasks": [
+    "image-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "fast"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:tencent/hf-hunyuandit-v1-2-diffusers-distilled",
+    "sourceKind": "model_card",
+    "date": "2024-07-01",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "diffusion-transformer",
+    "openWeights": true,
+    "license": "Tencent Hunyuan Community License",
+    "weightsUrl": "https://huggingface.co/Tencent-Hunyuan/HunyuanDiT-v1.2-Diffusers-Distilled",
+    "modelCardUrl": "https://huggingface.co/Tencent-Hunyuan/HunyuanDiT-v1.2-Diffusers-Distilled",
+    "parameters": {
+      "total": {
+        "raw": "1.5B",
+        "exact": 1499952032
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "image"
+    ]
+  },
+  "docsUrl": "https://huggingface.co/Tencent-Hunyuan/HunyuanDiT-v1.2-Diffusers-Distilled",
+  "tags": [
+    "hunyuandit",
+    "distilled",
+    "fast-sampling",
+    "bilingual"
+  ],
+  "description": {
+    "zh-CN": "HunyuanDiT-v1.2-Distilled 是腾讯混元于 2024 年 7 月 1 日发布的 1.5B 参数步数蒸馏加速版中英双语文生图模型，原生采用 Diffusers 权重格式。通过对 HunyuanDiT-v1.2 实施渐进对抗与一致性蒸馏，它在无需无分类器引导（CFG）双倍前向计算的前提下大幅压缩推理采样步数，将生成速度提升数倍同时保持逼近完整教师模型的双语绘图美学。",
+    "en": "HunyuanDiT-v1.2-Distilled is Tencent Hunyuan's 1.5B-parameter step-distilled bilingual text-to-image model released on July 1, 2024 in native Diffusers format. Distilled from HunyuanDiT-v1.2 to eliminate classifier-free guidance overhead and sharply reduce denoising steps, it cuts inference latency significantly while preserving natural bilingual prompt understanding and visual aesthetics, enabling interactive creative applications on mid-range GPUs. Consistency distillation compresses iterative denoising into far fewer forward passes, letting production pipelines preserve HunyuanDiT v1.2's bilingual visual fidelity under interactive latency targets."
+  },
+  "sources": [
+    "source:tencent/hf-hunyuandit-v1-2-diffusers-distilled"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:834b0d3685a73e481ab61c4bcbd0c1f07387a6bd07143080674bdfcaecc98613",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:834b0d3685a73e481ab61c4bcbd0c1f07387a6bd07143080674bdfcaecc98613",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

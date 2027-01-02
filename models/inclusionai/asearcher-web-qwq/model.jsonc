@@ -1,0 +1,115 @@
+{
+  "name": "ASearcher-Web-QwQ",
+  "family": "family:inclusionai/asearcher",
+  "publisher": "org:inclusionai/inclusionai",
+  "revision": "r1",
+  "tasks": [
+    "search",
+    "reasoning",
+    "decision"
+  ],
+  "positioning": [
+    "open-weights",
+    "reasoning",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:inclusionai/hf-asearcher-web-qwq",
+    "sourceKind": "model_card",
+    "date": "2025-08-05",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/inclusionAI/ASearcher-Web-QwQ",
+    "modelCardUrl": "https://huggingface.co/inclusionAI/ASearcher-Web-QwQ",
+    "parameters": {
+      "total": {
+        "raw": "32B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 131072
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text",
+      "tool-call"
+    ]
+  },
+  "reasoning": {
+    "supported": true
+  },
+  "derivedFrom": [
+    {
+      "baseModel": "model:alibaba/qwq-32b",
+      "method": "reinforcement-learning",
+      "modelCard": "https://huggingface.co/inclusionAI/ASearcher-Web-QwQ",
+      "weightsUrl": "https://huggingface.co/inclusionAI/ASearcher-Web-QwQ",
+      "license": "Apache-2.0",
+      "author": "org:inclusionai/inclusionai"
+    }
+  ],
+  "docsUrl": "https://huggingface.co/inclusionAI/ASearcher-Web-QwQ",
+  "tags": [
+    "search-agent",
+    "deep-research",
+    "qwq",
+    "async-rl"
+  ],
+  "description": {
+    "zh-CN": "ASearcher-Web-QwQ 是蚂蚁集团 InclusionAI 于 2025 年 8 月 5 日以 Apache-2.0 协议开源的 32B 参数深度网络搜索推理智能体模型，基于 QwQ-32B 主干经大规模异步强化学习训练并支持 131,072 token 长上下文。它突破固定回合检索上限，能够自主规划多轮联网搜索、网页精读、线索追问与证据交叉核验，在开放式多跳信息搜集与复杂深度研究问答场景中展现稳健的自主探索能力。",
+    "en": "ASearcher-Web-QwQ is InclusionAI's 32B-parameter Apache-2.0 deep-research search agent released on August 5, 2025, trained atop QwQ-32B via large-scale asynchronous reinforcement learning with a 131,072-token context window. Removing rigid turn caps during rollout, it autonomously orchestrates multi-dozen-step web search queries, full-page reading, hypothesis refinement, and cross-source verification. Developers deploy it as an open-weight foundation for autonomous deep-research workflows and complex multi-hop fact synthesis. Training asynchronously against live multi-hop web search environments teaches the agent to refine queries, cross-check conflicting sources, and synthesize well-cited answers across complex research questions."
+  },
+  "sources": [
+    "source:inclusionai/hf-asearcher-web-qwq"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/derivedFrom",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/reasoning",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:a6bf4ff39a3cab6461dc377164b1c91fbfd2eed3a2b07507bb3c3e111b1f6696",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/derivedFrom",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/reasoning",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:a6bf4ff39a3cab6461dc377164b1c91fbfd2eed3a2b07507bb3c3e111b1f6696",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

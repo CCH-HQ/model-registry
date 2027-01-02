@@ -1,0 +1,87 @@
+{
+  "name": "StableToken",
+  "family": "family:tencent/stabletoken",
+  "publisher": "org:tencent/hunyuan",
+  "revision": "r1",
+  "tasks": [
+    "video-understanding",
+    "video-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:tencent/arxiv-2509-22220-stabletoken",
+    "sourceKind": "benchmark_paper",
+    "date": "2025-09-26",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "hybrid",
+    "openWeights": true,
+    "license": "StableToken Custom License",
+    "weightsUrl": "https://huggingface.co/tencent/StableToken",
+    "modelCardUrl": "https://huggingface.co/tencent/StableToken"
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "video"
+    ],
+    "output": [
+      "embedding",
+      "audio"
+    ]
+  },
+  "docsUrl": "https://huggingface.co/tencent/StableToken",
+  "tags": [
+    "tokenizer",
+    "noise-robust",
+    "multimodal",
+    "tencent"
+  ],
+  "description": {
+    "zh-CN": "StableToken 是腾讯混元团队于 2025 年 9 月 26 日提出并开放权重的抗噪声鲁棒离散语义分词器。针对真实环境背景噪声或输入扰动极易引发离散音频/多模态码本索引剧烈抖动的问题，该架构在量化表征训练中引入多分支一致性约束，显著提高离散 token 的语义稳定性与重建保真度，为大规模多模态语音和视频语言模型提供可靠前端离散表征。",
+    "en": "StableToken is Tencent Hunyuan's open-weight noise-robust discrete semantic tokenizer introduced on September 26, 2025. Tackling the brittleness of conventional vector-quantized tokenizers under background noise and real-world acoustic perturbations, it enforces multi-branch representation consistency during quantization so discrete code sequences stay semantically stable and faithful, providing a dependable tokenization backbone for downstream speech and multimodal foundation models. Enforcing semantic stability across consecutive video frames eliminates token flickering, giving unified multimodal transformers cleaner discrete visual sequences for both video comprehension and generation."
+  },
+  "sources": [
+    "source:tencent/arxiv-2509-22220-stabletoken",
+    "source:tencent/hf-stabletoken"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:f3486ac04ac209d520932922505f7fb9c0fe5c77109002713352831a7635174c",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:f3486ac04ac209d520932922505f7fb9c0fe5c77109002713352831a7635174c",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

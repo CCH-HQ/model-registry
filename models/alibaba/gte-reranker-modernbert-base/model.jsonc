@@ -1,0 +1,96 @@
+{
+  "name": "GTE-Reranker-ModernBERT-Base",
+  "family": "family:alibaba/qwen-reranker",
+  "publisher": "org:alibaba/qwen",
+  "revision": "r1",
+  "tasks": [
+    "rerank",
+    "search"
+  ],
+  "positioning": [
+    "open-weights",
+    "fast",
+    "lightweight"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:alibaba/hf-gte-reranker-modernbert-base",
+    "sourceKind": "model_card",
+    "date": "2025-01-20",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "encoder",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/Alibaba-NLP/gte-reranker-modernbert-base",
+    "modelCardUrl": "https://huggingface.co/Alibaba-NLP/gte-reranker-modernbert-base",
+    "parameters": {
+      "total": {
+        "raw": "149M",
+        "exact": 149605633
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 8192
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "docsUrl": "https://huggingface.co/Alibaba-NLP/gte-reranker-modernbert-base",
+  "tags": [
+    "gte",
+    "reranker",
+    "modernbert",
+    "cross-encoder"
+  ],
+  "description": {
+    "zh-CN": "GTE-Reranker-ModernBERT-Base 是通义实验室（Alibaba-NLP）于 2025 年 1 月 20 日发布的 149M 参数轻量级交叉编码器重排序模型，采用 Apache-2.0 协议。该模型以 ModernBERT-base 为主干并原生支持 8,192 token 长文本对相关性打分，结合交替局部/全局注意力与高吞吐硬件优化，在极低计算成本下完成检索候选精排，适合延迟敏感的在线搜索与 RAG 上下文过滤。",
+    "en": "GTE-Reranker-ModernBERT-Base is Alibaba-NLP's compact 149M-parameter Apache-2.0 cross-encoder reranker published on January 20, 2025. Built atop ModernBERT-base with alternating local-global attention and native 8,192-token sequence support, it scores long query-passage pairs with minimal memory footprint and high batch throughput. Engineering teams adopt it as a fast second-stage reranker in latency-sensitive enterprise search and retrieval-augmented generation pipelines. Its Rotary Position Embeddings and unpadded Flash Attention path make rescoring long candidate passages fast enough for strict interactive search latency budgets on single consumer GPUs."
+  },
+  "sources": [
+    "source:alibaba/hf-gte-reranker-modernbert-base"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:2e76842c459d6205815ab5b916fe89b944df0a3eb6062c138f296195554f9a77",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:2e76842c459d6205815ab5b916fe89b944df0a3eb6062c138f296195554f9a77",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "name": "CascadeV",
+  "family": "family:bytedance/bytedance-vision-research",
+  "publisher": "org:bytedance/bytedance",
+  "revision": "r1",
+  "tasks": [
+    "video-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:bytedance/hf-cascadev",
+    "sourceKind": "model_card",
+    "date": "2024-09-02",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "diffusion",
+    "openWeights": true,
+    "license": "OpenRAIL++",
+    "weightsUrl": "https://huggingface.co/ByteDance/CascadeV",
+    "modelCardUrl": "https://huggingface.co/ByteDance/CascadeV"
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "video"
+    ]
+  },
+  "docsUrl": "https://huggingface.co/ByteDance/CascadeV",
+  "tags": [
+    "video-generation",
+    "cascaded-diffusion",
+    "open-weights"
+  ],
+  "description": {
+    "zh-CN": "CascadeV 是字节跳动于 2024 年 9 月 2 日开源的级联式高分辨率视频扩散生成模型，遵循 OpenRAIL++ 许可协议。该模型采用多阶段由粗到精的级联时空生成策略，先在紧凑潜空间构建全局运动结构，再经由高分辨率时空增强模块补全纹理细节与动态锐度，在控制单阶段显存峰值的同时提升复杂动态场景的视觉清晰度，适合视频生成管线研究与多阶段超分扩散实验。",
+    "en": "CascadeV is ByteDance's cascaded high-resolution video diffusion model published on September 2, 2024 under the OpenRAIL++ license. Following a multi-stage coarse-to-fine synthesis design, it decouples global motion layout generation in a compact latent space from subsequent high-resolution spatiotemporal detail refinement. This cascaded architecture caps peak per-stage compute while sharpening fine motion textures, serving video generation researchers studying scalable multi-stage diffusion pipelines and spatio-temporal super-resolution. Splitting temporal layout planning and high-resolution spatial refinement across cascaded stages lets teams generate sharper motion textures while staying within practical multi-stage inference memory budgets."
+  },
+  "sources": [
+    "source:bytedance/hf-cascadev"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:13a773ea0e0621f6f5cad37691cb72ba7a95314b33124b4c9026587c0b8243db",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:13a773ea0e0621f6f5cad37691cb72ba7a95314b33124b4c9026587c0b8243db",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

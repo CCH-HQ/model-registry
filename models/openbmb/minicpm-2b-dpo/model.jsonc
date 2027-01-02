@@ -1,0 +1,99 @@
+{
+  "name": "MiniCPM-2B-DPO",
+  "family": "family:openbmb/minicpm",
+  "publisher": "org:openbmb/openbmb",
+  "revision": "r1",
+  "tasks": [
+    "text-generation",
+    "code",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "edge",
+    "lightweight"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:openbmb/hf-minicpm-2b-dpo-fp32",
+    "sourceKind": "model_card",
+    "date": "2024-01-30",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "General Model License",
+    "weightsUrl": "https://huggingface.co/openbmb/MiniCPM-2B-dpo-fp32",
+    "modelCardUrl": "https://huggingface.co/openbmb/MiniCPM-2B-dpo-fp32",
+    "parameters": {
+      "total": {
+        "raw": "2.4B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 4096
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "code"
+    ],
+    "output": [
+      "text",
+      "code"
+    ]
+  },
+  "docsUrl": "https://huggingface.co/openbmb/MiniCPM-2B-dpo-fp32",
+  "tags": [
+    "minicpm",
+    "edge",
+    "dpo",
+    "alignment"
+  ],
+  "description": {
+    "zh-CN": "MiniCPM-2B-DPO 是 OpenBMB 于 2024 年 1 月 30 日发布的 2.4B 参数直接偏好优化（DPO）端侧对齐权重，支持 4,096 token 上下文并以全精度 FP32 检查点提供。在 MiniCPM-2B-SFT 基础上进一步经由高质量人类偏好数据对齐后，该版本显著改善多轮对话指令遵循、中文表达流畅度与回复安全性，同时便于开发者量化导出至移动端与桌面本地推理框架。",
+    "en": "MiniCPM-2B-DPO is OpenBMB's 2.4B-parameter Direct Preference Optimization aligned checkpoint released on January 30, 2024 with a 4,096-token context window in full FP32 precision. Refining the MiniCPM-2B-SFT weights with curated human-preference alignment data, it improves multi-turn instruction adherence, conversational helpfulness, and response consistency while giving edge engineers clean high-precision weights suitable for downstream 4-bit quantization and on-device mobile deployment. Direct Preference Optimization sharpens instruction adherence and conversational tone over the SFT checkpoint while preserving low-memory inference characteristics suited to smartphones, laptops, and embedded kiosks."
+  },
+  "sources": [
+    "source:openbmb/hf-minicpm-2b-dpo-fp32"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:ae0f6deea351267906a0dc8235e2ab7c1173a820a93e2141d46d75044ccb4e43",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:ae0f6deea351267906a0dc8235e2ab7c1173a820a93e2141d46d75044ccb4e43",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

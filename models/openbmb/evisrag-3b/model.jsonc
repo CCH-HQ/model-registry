@@ -1,0 +1,105 @@
+{
+  "name": "EVisRAG-3B",
+  "family": "family:openbmb/visrag",
+  "publisher": "org:openbmb/openbmb",
+  "revision": "r1",
+  "tasks": [
+    "image-understanding",
+    "ocr",
+    "search",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "lightweight",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:openbmb/hf-evisrag-3b",
+    "sourceKind": "model_card",
+    "date": "2025-10-07",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/openbmb/EVisRAG-3B",
+    "modelCardUrl": "https://huggingface.co/openbmb/EVisRAG-3B",
+    "parameters": {
+      "total": {
+        "raw": "4.07B",
+        "exact": 4065787904
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 128000
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "document",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "reasoning": {
+    "supported": true
+  },
+  "docsUrl": "https://huggingface.co/openbmb/EVisRAG-3B",
+  "tags": [
+    "visrag",
+    "document-rag",
+    "multimodal-rag",
+    "qwen2.5-vl"
+  ],
+  "description": {
+    "zh-CN": "EVisRAG-3B 是 OpenBMB 于 2025 年 10 月 7 日以 Apache-2.0 协议开源的 4.07B 参数循证视觉文档检索增强生成模型，基于 Qwen2.5-VL-3B-Instruct 架构并支持 128,000 token 上下文。针对多页图文混排、财务报表与复杂版式文档检索问答，它直接以原始页面图像作为知识证据，跳过易损的 OCR 文本解析环节并强化跨页证据溯源与推理严谨性。",
+    "en": "EVisRAG-3B is OpenBMB's 4.07B-parameter Apache-2.0 evidence-guided visual retrieval-augmented generation model released on October 7, 2025 atop Qwen2.5-VL-3B-Instruct with a 128,000-token context window. Designed for multi-page documents rich in tables, charts, and diagrams, it reasons directly over retrieved page images instead of fragile OCR pipelines, grounding answers in verifiable visual evidence for enterprise document intelligence and visual RAG workflows. Reading retrieved document page images directly eliminates brittle OCR preprocessing errors on dense tables, charts, and scanned forms, streamlining end-to-end visual retrieval-augmented generation pipelines."
+  },
+  "sources": [
+    "source:openbmb/hf-evisrag-3b"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/reasoning",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:fef1a459c4fd2db5fa45850cb633622aa93605c5115b8d924c71a6d0754d1dc4",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/reasoning",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:fef1a459c4fd2db5fa45850cb633622aa93605c5115b8d924c71a6d0754d1dc4",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

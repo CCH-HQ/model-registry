@@ -1,0 +1,102 @@
+{
+  "name": "LaSER-Qwen3-0.6B",
+  "family": "family:alibaba/qwen-embedding",
+  "publisher": "org:alibaba/qwen",
+  "revision": "r1",
+  "tasks": [
+    "embedding",
+    "search",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "lightweight",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:alibaba/hf-laser-qwen3-0-6b",
+    "sourceKind": "model_card",
+    "date": "2026-03-31",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/Alibaba-NLP/LaSER-Qwen3-0.6B",
+    "modelCardUrl": "https://huggingface.co/Alibaba-NLP/LaSER-Qwen3-0.6B",
+    "parameters": {
+      "total": {
+        "raw": "596M",
+        "exact": 596049920
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 40960
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ]
+  },
+  "reasoning": {
+    "supported": true
+  },
+  "docsUrl": "https://huggingface.co/Alibaba-NLP/LaSER-Qwen3-0.6B",
+  "tags": [
+    "dense-retrieval",
+    "latent-reasoning",
+    "embedding",
+    "qwen3"
+  ],
+  "description": {
+    "zh-CN": "LaSER-Qwen3-0.6B 是通义实验室（Alibaba-NLP）于 2026 年 3 月 31 日以 MIT 协议发布的 596M 参数潜在空间推理稠密检索模型，基于 Qwen3-0.6B 主干并支持 40,960 token 上下文。借助潜空间显式推理自蒸馏（LaSER）框架，该模型无需生成冗长文本思维链即可在连续潜在 token 内完成隐式多步推导，在保持紧凑编码器低延迟吞吐的同时显著提升复杂推理型查询检索召回质量。",
+    "en": "LaSER-Qwen3-0.6B is Alibaba-NLP's 596M-parameter MIT-licensed latent-reasoning dense retriever published on March 31, 2026 on a Qwen3-0.6B backbone with a 40,960-token context window. Through Latent Space Explicit Reasoning self-distillation, it internalizes chain-of-thought deduction into continuous latent tokens so the encoder thinks silently without emitting verbose text. This preserves compact single-pass retrieval latency while strengthening recall on reasoning-intensive, multi-constraint search queries. Because latent reasoning occurs strictly inside fixed forward passes rather than autoregressive token generation, search engines gain deeper multi-hop query comprehension without blowing up p99 retrieval latency."
+  },
+  "sources": [
+    "source:alibaba/hf-laser-qwen3-0-6b"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/reasoning",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:c48de22c1e1bcd518cf85bbc286955c12b46ec34179bd6c2afa1762d74432ff1",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/reasoning",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:c48de22c1e1bcd518cf85bbc286955c12b46ec34179bd6c2afa1762d74432ff1",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "name": "BGE-Reranker-Base",
+  "family": "family:baai/bge",
+  "publisher": "org:baai/baai",
+  "revision": "r1",
+  "tasks": [
+    "rerank",
+    "search"
+  ],
+  "positioning": [
+    "open-weights",
+    "lightweight",
+    "workhorse"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:baai/hf-bge-reranker-base",
+    "sourceKind": "model_card",
+    "date": "2023-09-11",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "encoder",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/BAAI/bge-reranker-base",
+    "modelCardUrl": "https://huggingface.co/BAAI/bge-reranker-base",
+    "parameters": {
+      "total": {
+        "raw": "278M",
+        "exact": 278044931
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 514
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "docsUrl": "https://huggingface.co/BAAI/bge-reranker-base",
+  "tags": [
+    "bge",
+    "reranker",
+    "cross-encoder",
+    "bilingual"
+  ],
+  "description": {
+    "zh-CN": "BGE-Reranker-Base 是智源研究院（BAAI）于 2023 年 9 月 11 日发布的 278M 参数中英双语交叉编码器重排序模型，遵循 MIT 开源协议。不同于独立编码查询与文档的双塔向量模型，它基于 XLM-RoBERTa 架构将查询和候选段落拼接输入以执行全注意力细粒度交互打分，在保持低推理延迟的同时显著提升初步召回结果的排序精准度，是开源 RAG 系统的经典2 阶段精排组件。",
+    "en": "BGE-Reranker-Base is BAAI's 278M-parameter MIT-licensed bilingual Chinese-English cross-encoder reranker released on September 11, 2023. Built on XLM-RoBERTa rather than a bi-encoder, it jointly encodes query and passage pairs up to 514 tokens with full cross-attention to compute fine-grained relevance scores directly. Widely paired with dense and lexical first-stage retrievers, it serves as a lightweight second-stage reranking component across production RAG stacks. Scoring query-document pairs jointly across cross-attention layers resolves subtle lexical ambiguity that bi-encoders miss, helping multilingual search teams boost precision within tight GPU inference budgets."
+  },
+  "sources": [
+    "source:baai/hf-bge-reranker-base"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:644908d6d2e7938e4ddc9f4db609683e1b0d9f7dc27d2ea4d7d32713b34ea902",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:644908d6d2e7938e4ddc9f4db609683e1b0d9f7dc27d2ea4d7d32713b34ea902",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

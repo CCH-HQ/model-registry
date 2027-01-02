@@ -1,0 +1,98 @@
+{
+  "name": "E2Rank-4B",
+  "family": "family:alibaba/e2rank",
+  "publisher": "org:alibaba/qwen",
+  "revision": "r1",
+  "tasks": [
+    "embedding",
+    "rerank",
+    "search"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized",
+    "lightweight"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:alibaba/hf-e2rank-4b",
+    "sourceKind": "model_card",
+    "date": "2025-10-24",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "dense",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/Alibaba-NLP/E2Rank-4B",
+    "modelCardUrl": "https://huggingface.co/Alibaba-NLP/E2Rank-4B",
+    "parameters": {
+      "total": {
+        "raw": "4.02B",
+        "exact": 4022468096
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 40960
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "embedding",
+      "text"
+    ]
+  },
+  "docsUrl": "https://huggingface.co/Alibaba-NLP/E2Rank-4B",
+  "tags": [
+    "embedding",
+    "reranker",
+    "listwise",
+    "qwen3"
+  ],
+  "description": {
+    "zh-CN": "E2Rank-4B 是通义实验室（Alibaba-NLP）于 2025 年 10 月 24 日发布的 4.02B 参数 Apache-2.0 开源统一检索与重排序模型，基于 Qwen3-4B 架构并支持 40,960 token 上下文。该模型创新性地将高效稠密向量编码与列表级相关性重排整合于单一权重中，避免独立维护2 套检索服务的显存与运维开销，适用于企业级 RAG 知识库、长文档多路召回精排及资源受限的私有化搜索集群。",
+    "en": "E2Rank-4B is Alibaba-NLP's 4.02B-parameter Apache-2.0 unified embedding and reranking model released on October 24, 2025 on a Qwen3-4B backbone with a 40,960-token context window. By unifying dense bi-encoder vector representation and listwise relevance reranking inside a single checkpoint, it eliminates the memory and operational overhead of serving separate retrieval and reranker models. Search teams deploy it for enterprise RAG pipelines, long-document retrieval, and compact self-hosted ranking services. Sharing weights across initial candidate encoding and listwise rescoring reduces deployment VRAM and simplifies vector-index upgrades when operating hybrid search infrastructure on modest enterprise GPU clusters."
+  },
+  "sources": [
+    "source:alibaba/hf-e2rank-4b"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:549fa6e4dd6bbe7b569bd13a39c0e8ef5ecd74e87ce828a0e927565d685fa382",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:549fa6e4dd6bbe7b569bd13a39c0e8ef5ecd74e87ce828a0e927565d685fa382",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

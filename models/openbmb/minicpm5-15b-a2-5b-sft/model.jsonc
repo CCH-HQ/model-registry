@@ -1,0 +1,103 @@
+{
+  "name": "MiniCPM5-15B-A2.5B-SFT",
+  "family": "family:openbmb/minicpm",
+  "publisher": "org:openbmb/openbmb",
+  "revision": "r1",
+  "tasks": [
+    "text-generation",
+    "code",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "fast",
+    "workhorse"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "source": "source:openbmb/hf-minicpm5-15b-a2-5b-sft",
+    "sourceKind": "model_card",
+    "date": "2026-11-18",
+    "dateStatus": "confirmed"
+  },
+  "architecture": {
+    "kind": "moe",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-SFT",
+    "modelCardUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-SFT",
+    "parameters": {
+      "total": {
+        "raw": "15.0B",
+        "exact": 15002552320
+      },
+      "activePerToken": {
+        "raw": "2.5B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 524288
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "code"
+    ],
+    "output": [
+      "text",
+      "code"
+    ]
+  },
+  "docsUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-SFT",
+  "tags": [
+    "minicpm5",
+    "moe",
+    "sft",
+    "512k-context"
+  ],
+  "description": {
+    "zh-CN": "MiniCPM5-15B-A2.5B-SFT 是面壁智能 OpenBMB 于 2026 年 11 月 18 日以 Apache-2.0 协议开源的 15.0B 总参数、每 token 仅激活约 2.5B 参数的混合专家有监督微调检查点，原生支持高达 524,288 token 超长上下文。凭借稀疏 MoE 架构，它在保持接近 2B 稠密模型推理速度的同时拥有 15B 级广阔知识库容量，为长文档代理与自定义强化学习提供高性价比起点。",
+    "en": "MiniCPM5-15B-A2.5B-SFT is OpenBMB's Apache-2.0 Mixture-of-Experts supervised fine-tuned checkpoint published on November 18, 2026, packing 15.0B total parameters with roughly 2.5B active per token and a native 524,288-token context window. By pairing sparse expert routing with half-million-token context support, it delivers 15B-class knowledge capacity at 2B-class decoding speed, giving researchers and enterprise teams a strong pre-RL starting point for long-context agents and custom alignment. Activating only 2.5B parameters per token out of 15B total lets self-hosted teams fine-tune and serve high-capacity bilingual reasoning models at the decoding speed of a compact dense checkpoint."
+  },
+  "sources": [
+    "source:openbmb/hf-minicpm5-15b-a2-5b-sft"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:6a43b3ecbce65f9b93612d228cc39c0a9e64707359c68101525c1a26fd863e72",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/family",
+        "/limits",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "revision": "r1",
+      "factFingerprint": "sha256:6a43b3ecbce65f9b93612d228cc39c0a9e64707359c68101525c1a26fd863e72",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}
