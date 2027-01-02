@@ -1,0 +1,127 @@
+{
+  "name": "π1",
+  "family": "family:physical-intelligence/pi-vla",
+  "publisher": "org:physical-intelligence/physical-intelligence",
+  "revision": "2027-01-02.1",
+  "release": {
+    "date": "2026-12-16",
+    "dateStatus": "confirmed",
+    "source": "source:physical-intelligence/blog-pi1",
+    "sourceKind": "official_blog"
+  },
+  "tasks": [
+    "decision",
+    "reasoning",
+    "image-understanding",
+    "video-understanding"
+  ],
+  "positioning": [
+    "flagship",
+    "specialized"
+  ],
+  "stage": "preview",
+  "architecture": {
+    "kind": "vla",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text",
+      "computer-action"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "video": "native"
+    }
+  },
+  "reasoning": {
+    "supported": true
+  },
+  "features": {
+    "open_weights": false,
+    "vision": true,
+    "video_input": true,
+    "reasoning": true
+  },
+  "docsUrl": "https://www.pi.website/pi1",
+  "description": {
+    "zh-CN": "π1 是 Physical Intelligence 于 2026 年 12 月 16 日发布的动作原生多模态通用机器人基础模型，归属 pi VLA 家族。区别于基于视觉语言模型微调的 π0 系列，π1 在预训练阶段即将机器人动作与文本、图像、视频统一建模，以混合 Transformer 架构融合 8B 语言骨干、自研视觉编码器、动作视频联合流匹配专家及价值专家。模型支持异步高层推理与跨构型连续灵巧控制，面向长时程物理操作任务；权重未公开，通过 Pi API 候补预览向合作方提供微调与托管推理。",
+    "en": "π1 is an action-native multimodal robot foundation model introduced by Physical Intelligence on December 16, 2026 within the pi Vision-Language-Action family. Unlike earlier π0-series models adapted from pretrained vision-language backbones, π1 treats robotic actions as a first-class pre-training modality alongside text, images, and video. Its Mixture-of-Transformers architecture pairs an 8B language backbone and custom vision encoder with a joint action-video flow-matching generation expert and a value expert for reinforcement learning conditioning. Processing multi-view visual inputs, language instructions, and proprioceptive state, π1 combines asynchronous high-level task reasoning with continuous cross-embodiment dexterous control across multi-step physical workflows. Weights remain closed, with partner fine-tuning and hosted inference offered through the Pi API preview waitlist."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/modalities",
+        "/reasoning",
+        "/features",
+        "/tasks"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:86fbdf8d2dfc564099f7c94f77ab274d806b47476472063f717433860af69311",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/family",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/release",
+        "/architecture",
+        "/modalities",
+        "/reasoning",
+        "/features",
+        "/tasks"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:86fbdf8d2dfc564099f7c94f77ab274d806b47476472063f717433860af69311",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "sources": [
+    "source:physical-intelligence/blog-pi1",
+    "source:physical-intelligence/pi-api"
+  ],
+  "evidence": {
+    "/release/date": {
+      "source": "source:physical-intelligence/blog-pi1",
+      "locator": "Physical Intelligence official technical blog 'π1: Expanding the Horizon of Physical Autonomy' (https://www.pi.website/pi1) published 2026-12-16"
+    },
+    "/architecture": {
+      "source": "source:physical-intelligence/blog-pi1",
+      "locator": "Action-native multimodal Mixture-of-Transformers architecture pairing an 8B language backbone (Qwen3 8B) and custom vision encoder with a flow-matching generation expert (continuous robot actions and future video latents) and a value expert for RL conditioning; total combined parameter count across all experts is not publicly disclosed; weights remain closed (absent from github.com/Physical-Intelligence/openpi and huggingface.co/physical-intelligence as of 2027-01-02)"
+    },
+    "/stage": {
+      "source": "source:physical-intelligence/pi-api",
+      "locator": "Partner-waitlist beta hosted fine-tuning and cloud inference via Pi API (https://www.pi.website/api) with no public self-serve GA API or published rate card as of 2027-01-02"
+    }
+  },
+  "tags": [
+    "physical-intelligence",
+    "pi1",
+    "pi-1",
+    "π1",
+    "vla",
+    "robotics",
+    "embodied-ai",
+    "action-native",
+    "flow-matching",
+    "mixture-of-transformers",
+    "long-horizon",
+    "multimodal"
+  ],
+  "notes": "Action-native multimodal Mixture-of-Transformers robot foundation model published on 2026-12-16 via https://www.pi.website/pi1 (no standalone arXiv paper published as of 2027-01-02). Initialized from an 8B language-only backbone (Qwen3 8B) paired with a custom vision encoder, a flow-matching generation expert jointly modeling continuous robot action chunks and future video latents, and a distributional value/Q-function expert for RL conditioning; total combined parameter count across all experts is not publicly disclosed. On Physical Intelligence's internal METR-inspired physical task-horizon evaluation (task duration at 50% progress), π1 reached 6 minutes 53 seconds compared with 39 seconds for pi0.7 and 8 seconds for pi0.5, demonstrating zero-shot generalization across unseen embodiments (such as FANUC CRX-30iA and Dexmate Vega-1P) and complex multi-step workflows (cooking, grocery unpacking, laundry sorting, espresso dialing, wire harness assembly). Weights remain closed; accessible to select partners via waitlist Pi API beta (https://www.pi.website/api) without public self-serve pricing."
+}
