@@ -1,0 +1,54 @@
+{
+  "changeId": "0002-release-date-confirmed",
+  "subject": "model:machinefi/trio-lumen",
+  "subjectPath": "models/machinefi/trio-lumen/model.jsonc",
+  "revision": "2027-01-02.1",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "fact_update",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T06:30:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "author-m5-3",
+    "role": "trusted_agent"
+  },
+  "reason": "Upgrade Trio Lumen release date from pending to confirmed 2026-11-21 using MachineFi's official Trio-Lumen 1.0 launch blog.",
+  "sources": [
+    "source:machinefi/blog-trio-lumen-1-0"
+  ],
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/release",
+      "oldValue": {
+        "dateStatus": "pending",
+        "source": "source:machinefi/openapi-lumen",
+        "sourceKind": "api_docs"
+      },
+      "newValue": {
+        "date": "2026-11-21",
+        "dateStatus": "confirmed",
+        "source": "source:machinefi/blog-trio-lumen-1-0",
+        "sourceKind": "official_blog"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/sources",
+      "oldValue": [
+        "source:machinefi/openapi-lumen",
+        "source:machinefi/pricing",
+        "source:machinefi/docs"
+      ],
+      "newValue": [
+        "source:machinefi/blog-trio-lumen-1-0",
+        "source:machinefi/openapi-lumen",
+        "source:machinefi/pricing",
+        "source:machinefi/docs"
+      ]
+    }
+  ]
+}

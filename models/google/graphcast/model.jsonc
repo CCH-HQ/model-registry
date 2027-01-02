@@ -1,0 +1,79 @@
+{
+  "name": "GraphCast",
+  "family": "family:google/weathernext",
+  "publisher": "org:google/deepmind",
+  "tasks": [
+    "world-simulation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2023-11-14",
+    "dateStatus": "confirmed",
+    "source": "source:google/blog-graphcast",
+    "sourceKind": "official_blog",
+    "earlierSignals": [
+      {
+        "date": "2022-12-24",
+        "source": "source:google/arxiv-graphcast",
+        "sourceKind": "benchmark_paper",
+        "note": "Initial GraphCast preprint posted on arXiv (2212.12794)."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "graph-neural-network",
+    "openWeights": true,
+    "license": "CC-BY-4.0",
+    "weightsUrl": "https://github.com/google-deepmind/graphcast"
+  },
+  "modalities": {
+    "input": [
+      "structured-data"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "description": {
+    "zh-CN": "GraphCast（又称 WeatherNext 1 Graph）是 Google DeepMind 研发的确定性全球中期天气预报图神经网络模型，2022 年底公开预印本并于 2023 年 11 月随《科学》论文开源代码与预训练权重。模型采用编码器-多尺度二十面体网格处理器-解码器架构，基于数十年 ERA5 气象再分析资料训练，可在 0.25° 全球分辨率下以 6 小时步长自回归推演未来 10 天的大气与地表气象变量，适用于热带气旋路径追踪、大气河及极端气温预警研究。",
+    "en": "GraphCast (also known as WeatherNext 1 Graph) is Google DeepMind's deterministic machine-learning model for global medium-range weather forecasting, first shared as a preprint in December 2022 and published in Science with open code and weights in November 2023. Using an encode-process-decode graph neural network over a multi-mesh icosahedral Earth representation trained on four decades of ERA5 reanalysis data, GraphCast autoregressively predicts surface and multi-level atmospheric variables at 0.25-degree resolution in 6-hour steps out to 10 days. It supports rapid forecasting of severe weather events including tropical cyclones, atmospheric rivers, and temperature extremes."
+  },
+  "sources": [
+    "source:google/blog-graphcast",
+    "source:google/arxiv-graphcast"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "factFingerprint": "sha256:fdc34b4e7136b417d7791c4aa56b221c63e2e77692539159f409d32eacca470f",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "factFingerprint": "sha256:fdc34b4e7136b417d7791c4aa56b221c63e2e77692539159f409d32eacca470f",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

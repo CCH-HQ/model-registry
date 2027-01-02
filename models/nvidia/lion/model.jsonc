@@ -1,0 +1,78 @@
+{
+  "name": "LION",
+  "family": "family:nvidia/lion",
+  "publisher": "org:nvidia/nvidia",
+  "tasks": [
+    "3d-generation"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "research",
+  "release": {
+    "date": "2022-11-29",
+    "dateStatus": "confirmed",
+    "source": "source:nvidia/pub-lion",
+    "sourceKind": "benchmark_paper",
+    "earlierSignals": [
+      {
+        "date": "2022-10-12",
+        "source": "source:nvidia/arxiv-lion",
+        "sourceKind": "benchmark_paper",
+        "note": "Initial LION preprint posted on arXiv (2210.06978) ahead of NeurIPS 2022."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "hierarchical-latent-diffusion",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "3d"
+    ],
+    "output": [
+      "3d"
+    ]
+  },
+  "description": {
+    "zh-CN": "LION（Latent Point Diffusion Model）是 NVIDIA Research 发表于 NeurIPS 2022 的分层潜在点云扩散三维形状生成模型。该架构采用变分自编码器将三维点云映射为全局形状潜在向量与局部逐点潜在特征两级表征，并在两层潜在空间分别训练去噪扩散模型，同时配合表面重建模块将生成点云转为光滑网格。LION 支持无条件三维形状生成、多模态补全、体素引导合成以及结合文本与图像条件的三维编辑。",
+    "en": "LION (Latent Point Diffusion Model) is a hierarchical generative 3D shape model published by NVIDIA Research at NeurIPS 2022. Built as a variational autoencoder paired with two hierarchical denoising diffusion models operating in latent space, LION separates global shape structure from fine-grained local point-level latent representations before reconstructing smooth 3D surface meshes. This hierarchical latent formulation enables diverse unconditional 3D shape synthesis alongside controllable workflows including multimodal shape completion, voxel-guided generation, and text- or image-driven 3D editing."
+  },
+  "sources": [
+    "source:nvidia/pub-lion",
+    "source:nvidia/arxiv-lion"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "factFingerprint": "sha256:1141cad7b953ffff1433bd2f05380b31117afb56b98799b306e257f0c198092d",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "factFingerprint": "sha256:1141cad7b953ffff1433bd2f05380b31117afb56b98799b306e257f0c198092d",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

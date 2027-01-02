@@ -1,0 +1,79 @@
+{
+  "name": "GenCast",
+  "family": "family:google/weathernext",
+  "publisher": "org:google/deepmind",
+  "tasks": [
+    "world-simulation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-12-04",
+    "dateStatus": "confirmed",
+    "source": "source:google/blog-gencast",
+    "sourceKind": "official_blog",
+    "earlierSignals": [
+      {
+        "date": "2023-12-25",
+        "source": "source:google/pub-gencast",
+        "sourceKind": "benchmark_paper",
+        "note": "Initial GenCast preprint published on Google DeepMind Research Publications and arXiv (2312.15796)."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "graph-diffusion",
+    "openWeights": true,
+    "license": "CC-BY-4.0",
+    "weightsUrl": "https://github.com/google-deepmind/graphcast"
+  },
+  "modalities": {
+    "input": [
+      "structured-data"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "description": {
+    "zh-CN": "GenCast（又称 WeatherNext 1 Gen）是 Google DeepMind 研发的概率式全球中期集合天气预报扩散模型，于 2023 年底发表预印本并于 2024 年 12 月随《自然》论文公开代码与权重。模型基于球面图神经网络与条件去噪扩散架构，在 ERA5 历史再分析气象数据上训练，以 0.25° 全球空间分辨率和 12 小时步长生成未来长达 15 天的多成员物理一致天气轨迹集合，支持热带气旋路径、极端高温与风电出力等不确定性风险预测。",
+    "en": "GenCast (also known as WeatherNext 1 Gen) is Google DeepMind's probabilistic diffusion model for global medium-range ensemble weather forecasting, first disclosed in December 2023 and released with open code and weights alongside its Nature publication in December 2024. Built on a spherical graph transformer denoiser trained on ERA5 atmospheric reanalysis records, GenCast generates physically coherent ensembles of 15-day global weather trajectories at 0.25-degree resolution in 12-hour steps. By modeling joint uncertainty distributions across dozens of surface and atmospheric variables, it supports extreme-weather risk assessment, tropical cyclone tracking, and renewable energy planning."
+  },
+  "sources": [
+    "source:google/blog-gencast",
+    "source:google/pub-gencast"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "factFingerprint": "sha256:ad629b50cf65dd28360ca8ad86de79fea39b62ea5c76cc244df6848bdcfcc298",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "factFingerprint": "sha256:ad629b50cf65dd28360ca8ad86de79fea39b62ea5c76cc244df6848bdcfcc298",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

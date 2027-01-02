@@ -1,0 +1,88 @@
+{
+  "name": "Ferret",
+  "family": "family:apple/ferret",
+  "publisher": "org:apple/apple",
+  "tasks": [
+    "image-understanding",
+    "text-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "research",
+  "release": {
+    "date": "2023-12",
+    "dateStatus": "confirmed",
+    "source": "source:apple/research-ferret",
+    "sourceKind": "official_blog",
+    "earlierSignals": [
+      {
+        "date": "2023-10-11",
+        "source": "source:apple/arxiv-ferret",
+        "sourceKind": "benchmark_paper",
+        "note": "Initial Ferret research paper published on arXiv (2310.07704)."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "vision-language-transformer",
+    "openWeights": true,
+    "license": "Apple Non-Commercial Research License",
+    "weightsUrl": "https://github.com/apple/ml-ferret",
+    "parameters": {
+      "total": {
+        "raw": "7B / 13B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text",
+      "structured-data"
+    ]
+  },
+  "description": {
+    "zh-CN": "Ferret 是 Apple 机器学习研究团队与哥伦比亚大学合作提出的多模态大语言模型（提供 7B 与 13B 参数版本），专注于图像中任意形态与任意粒度的空间指代理解与视觉定位。模型引入结合离散坐标与连续区域特征的混合区域表征，并设计空间感知视觉采样器以处理点、框或自由手绘区域输入，同时依托 GRIT 细粒度指代定位数据集训练，能够在对话生成中准确识别局部目标并输出对应边界框坐标。",
+    "en": "Ferret is a multimodal large language model developed by Apple Machine Learning Research and Columbia University in 7B and 13B parameter scales for fine-grained spatial referring and grounding at arbitrary granularity. It introduces a hybrid region representation combining discrete coordinates with continuous visual features alongside a spatial-aware visual sampler capable of interpreting points, bounding boxes, and free-form sketches. Trained on the GRIT dataset for region-level instruction following and grounding, Ferret enables conversational reasoning over localized image elements while outputting grounded bounding coordinates, with research weights released under an Apple non-commercial license."
+  },
+  "sources": [
+    "source:apple/research-ferret",
+    "source:apple/arxiv-ferret"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "factFingerprint": "sha256:4bc4a56d4844f1e56a8a3cd5dac6682b871bb0953296e3dc18f0b5565fd5f0f4",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "factFingerprint": "sha256:4bc4a56d4844f1e56a8a3cd5dac6682b871bb0953296e3dc18f0b5565fd5f0f4",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "name": "MolmoMotion",
+  "family": "family:allenai/molmo",
+  "publisher": "org:allenai/allenai",
+  "tasks": [
+    "video-understanding",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-06-17",
+    "dateStatus": "confirmed",
+    "source": "source:allenai/blog-molmo-motion",
+    "sourceKind": "official_blog",
+    "earlierSignals": [
+      {
+        "date": "2026-06-15",
+        "source": "source:allenai/hf-molmomotion-4b-h1-f32",
+        "sourceKind": "model_card",
+        "note": "Hugging Face checkpoints (MolmoMotion-4B-H1-F32 and H3-F30) uploaded two days prior to the official Ai2 blog post."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "vision-language-transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/allenai/MolmoMotion-4B-H1-F32",
+    "modelCardUrl": "https://huggingface.co/allenai/MolmoMotion-4B-H1-F32",
+    "parameters": {
+      "total": {
+        "raw": "4B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "structured-data",
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "MolmoMotion 是艾伦人工智能研究所（Ai2）于 2026 年 6 月发布的 4B 参数开放权重视觉语言运动预测模型，依据 Apache-2.0 许可公开权重检查点。模型输入短时段 RGB 视觉观测序列、用户指定的2D 查询点及其3D 运动历史，并结合自然语言动作指令，直接预测目标点在未来 3D 空间中的连续运动轨迹。通过将具身物理动态表达为稀疏 3D 点轨迹，MolmoMotion 适用于机器人操作规划、空间动作理解与条件化运动预测研究。",
+    "en": "MolmoMotion is a 4-billion-parameter open-weight vision-language model released by the Allen Institute for AI (Ai2) in June 2026 under the Apache-2.0 license for language-conditioned 3D point trajectory forecasting. Given a brief RGB observation history, user-specified 2D query points with their prior 3D motion history, and a natural-language action instruction, the model predicts how those target points move through 3D space over future frames. Published in multiple horizon configurations such as H1-F32 and H3-F30, MolmoMotion bridges visual language understanding with physical motion planning for robotics and embodied AI."
+  },
+  "sources": [
+    "source:allenai/blog-molmo-motion",
+    "source:allenai/hf-molmomotion-4b-h1-f32"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "factFingerprint": "sha256:0ace49db0f5553de3f712f621dc942ae437c843537fae3e5870cbdbe782274aa",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "factFingerprint": "sha256:0ace49db0f5553de3f712f621dc942ae437c843537fae3e5870cbdbe782274aa",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

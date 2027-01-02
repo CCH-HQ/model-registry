@@ -1,0 +1,87 @@
+{
+  "name": "Moirai-MoE",
+  "family": "family:salesforce/moirai",
+  "publisher": "org:salesforce/salesforce",
+  "tasks": [
+    "world-simulation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-11-08",
+    "dateStatus": "confirmed",
+    "source": "source:salesforce/blog-moirai-moe",
+    "sourceKind": "official_blog",
+    "earlierSignals": [
+      {
+        "date": "2024-10-14",
+        "source": "source:salesforce/arxiv-moirai-moe",
+        "sourceKind": "benchmark_paper",
+        "note": "Initial Moirai-MoE technical paper posted on arXiv (2410.10469)."
+      },
+      {
+        "date": "2024-11-01",
+        "source": "source:salesforce/hf-moirai-moe-base",
+        "sourceKind": "model_card",
+        "note": "Hugging Face checkpoints moirai-moe-1.0-R-small and moirai-moe-1.0-R-base uploaded one week before the Salesforce blog post."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "sparse-moe-transformer",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://huggingface.co/Salesforce/moirai-moe-1.0-R-base",
+    "modelCardUrl": "https://huggingface.co/Salesforce/moirai-moe-1.0-R-base"
+  },
+  "modalities": {
+    "input": [
+      "structured-data"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "description": {
+    "zh-CN": "Moirai-MoE 是 Salesforce AI Research 推出的稀疏混合专家通用时间序列预测基础模型，于 2024 年 11 月公开 Small 与 Base 2 档开放权重检查点（CC-BY-NC-4.0 许可）。模型采用仅解码器（Decoder-only）稀疏 MoE Transformer 架构，以 token 级路由动态将不同采样频率与分布模式的序列片段分配至专门化专家子网络，摆脱传统按频率人工指定分块尺寸的限制，在零样本与概率多变量时序预测中兼顾表达能力与计算效率。",
+    "en": "Moirai-MoE is a sparse Mixture-of-Experts universal time-series forecasting foundation model introduced by Salesforce AI Research and released in November 2024 in Small and Base checkpoints under the CC-BY-NC-4.0 license. Adopting a decoder-only sparse MoE Transformer with token-level routing, Moirai-MoE automatically specializes expert subnetworks across heterogeneous temporal frequencies and distributions without relying on manual frequency-specific patch heuristics. It supports zero-shot probabilistic forecasting across diverse industrial, financial, energy, and telemetry time series while activating only a subset of parameters per step."
+  },
+  "sources": [
+    "source:salesforce/blog-moirai-moe",
+    "source:salesforce/hf-moirai-moe-base",
+    "source:salesforce/arxiv-moirai-moe"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "factFingerprint": "sha256:2b485ed27ff39ea0f66442886504dd30d5ec5bc91c4365d044497f123ca85c60",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "factFingerprint": "sha256:2b485ed27ff39ea0f66442886504dd30d5ec5bc91c4365d044497f123ca85c60",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

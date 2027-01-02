@@ -1,0 +1,80 @@
+{
+  "name": "LLaVA-Critic",
+  "family": "family:bytedance/llava-critic",
+  "publisher": "org:bytedance/seed",
+  "tasks": [
+    "image-understanding",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-10-03",
+    "dateStatus": "confirmed",
+    "source": "source:bytedance/paper-llava-critic",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "vision-language-transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/lmms-lab/llava-critic-7b",
+    "modelCardUrl": "https://huggingface.co/lmms-lab/llava-critic-7b",
+    "parameters": {
+      "total": {
+        "raw": "7B / 72B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "description": {
+    "zh-CN": "LLaVA-Critic 是字节跳动 Seed 团队与学术合作者于 2024 年 10 月开源的多模态大语言模型评审模型，提供 7B 与 72B 2 种规模并采用 Apache-2.0 许可发布。模型基于 LLaVA-OneVision 底座，在大规模多模态评审指令数据集上训练，涵盖单回复逐点打分与双回复成对偏好比较2 类范式。LLaVA-Critic 既可作为自动化多模态裁判输出带理由的评估结论，也可在迭代偏好优化流程中充当奖励模型为视觉语言模型对齐提供反馈信号。",
+    "en": "LLaVA-Critic is an open-weight large multimodal evaluator model co-developed by ByteDance Seed and academic collaborators and released in October 2024 under the Apache-2.0 license in 7B and 72B checkpoints. Fine-tuned from LLaVA-OneVision on a curated critic instruction dataset spanning diverse visual question answering and reasoning tasks, it performs both pointwise scoring and pairwise preference ranking accompanied by textual rationales. Beyond serving as an open multimodal judge for model evaluation, LLaVA-Critic provides preference reward signals to guide iterative alignment and self-improvement of vision-language models."
+  },
+  "sources": [
+    "source:bytedance/paper-llava-critic",
+    "source:bytedance/hf-llava-critic-7b"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "factFingerprint": "sha256:294a35e8b091b047347e060df4383ca2f95d641fe9bc3405ba3991a0c5df2e22",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "factFingerprint": "sha256:294a35e8b091b047347e060df4383ca2f95d641fe9bc3405ba3991a0c5df2e22",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}

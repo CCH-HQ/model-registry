@@ -1,0 +1,77 @@
+{
+  "name": "SpecMaskGIT",
+  "family": "family:sony-ai/sony-audio",
+  "publisher": "org:sony-ai/sony-ai",
+  "tasks": [
+    "audio-generation"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "research",
+  "release": {
+    "date": "2024-07-01",
+    "dateStatus": "confirmed",
+    "source": "source:sony-ai/pub-specmaskgit",
+    "sourceKind": "benchmark_paper",
+    "earlierSignals": [
+      {
+        "date": "2024-06-25",
+        "source": "source:sony-ai/arxiv-specmaskgit",
+        "sourceKind": "benchmark_paper",
+        "note": "Initial SpecMaskGIT preprint posted on arXiv (2406.17672)."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "masked-generative-transformer",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "audio"
+    ],
+    "output": [
+      "audio"
+    ]
+  },
+  "description": {
+    "zh-CN": "SpecMaskGIT 是 Sony AI 发表于 ISMIR 2024 的基于掩码生成建模的高效音频频谱合成模型。模型将音频梅尔频谱图离散化为2D token 网格，并采用双向掩码 Transformer 结合并行迭代解码机制，仅需少量推理步数即可根据文本条件生成高质量环境音效与声学片段；同时得益于非自回归掩码预测范式，模型天然支持零样本音频补全（inpainting）与外推续写（outpainting），兼具生成速度与灵活编辑能力。",
+    "en": "SpecMaskGIT is a masked generative audio synthesis model published by Sony AI at ISMIR 2024 for efficient text-to-audio generation and zero-shot audio editing. Encoding audio spectrograms into discrete 2D token grids via SpecVQGAN, SpecMaskGIT applies a bidirectional masked Transformer with parallel iterative decoding to synthesize acoustic scenes in far fewer sampling steps than conventional diffusion or autoregressive audio models. Its masked-token formulation also supports zero-shot audio inpainting and outpainting without task-specific retraining."
+  },
+  "sources": [
+    "source:sony-ai/pub-specmaskgit",
+    "source:sony-ai/arxiv-specmaskgit"
+  ],
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "factFingerprint": "sha256:bf25df5332cf7bb15fb05cad058d85cad4a6372f2c598fca3aa91aa799ef572b",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/architecture",
+        "/modalities",
+        "/name",
+        "/positioning",
+        "/publisher",
+        "/release",
+        "/stage",
+        "/tasks"
+      ],
+      "factFingerprint": "sha256:bf25df5332cf7bb15fb05cad058d85cad4a6372f2c598fca3aa91aa799ef572b",
+      "reviewedAt": "2027-01-02"
+    }
+  }
+}
