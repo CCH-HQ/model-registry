@@ -1,0 +1,108 @@
+{
+  "name": "OpenMed PII SuperClinical Small 44M v1",
+  "family": "family:openmed/openmed-privacy",
+  "publisher": "org:openmed/openmed",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "classification",
+    "moderation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized",
+    "lightweight",
+    "fast"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-01-13",
+    "dateStatus": "confirmed",
+    "source": "source:openmed/hf-openmed-pii-superclinical-small",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "encoder-transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/OpenMed/OpenMed-PII-SuperClinical-Small-44M-v1",
+    "modelCardUrl": "https://huggingface.co/OpenMed/OpenMed-PII-SuperClinical-Small-44M-v1",
+    "parameters": {
+      "total": {
+        "raw": "141M",
+        "approximate": false
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "document"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "features": {
+    "open_weights": true
+  },
+  "description": {
+    "zh-CN": "OpenMed PII SuperClinical Small 44M v1 是 OpenMed 于 2026 年 1 月以 Apache-2.0 协议开放的英语临床文本个人隐私与受保护健康信息（PII/PHI）实体检测模型。模型采用 DeBERTa-v3-small 架构（44M 骨干参数，含词嵌入总计 141M 参数），专门针对电子病历、出院小结及临床记录中的姓名、病历号、日期与联系信息进行高速token 级识别，服务 HIPAA 合规去标识化流水线。",
+    "en": "OpenMed PII SuperClinical Small 44M v1 is OpenMed's January 2026 Apache-2.0 open-weights token-classification model specialized for detecting personally identifiable and protected health information in English clinical text. Built on the DeBERTa-v3-small architecture (44M transformer backbone parameters; 141M total parameters including vocabulary embeddings), it rapidly tags patient identifiers, dates, medical record numbers, and contact attributes inside clinical notes and discharge summaries to support HIPAA-compliant de-identification pipelines. Because of its compact DeBERTa-v3-small footprint, it runs efficiently on CPU servers for high-volume batch redaction before downstream clinical NLP or LLM processing."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:e99ec38f380be5db6910745a3781f1189284a98f15b7993215c52c637f1ef555",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:e99ec38f380be5db6910745a3781f1189284a98f15b7993215c52c637f1ef555",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/OpenMed/OpenMed-PII-SuperClinical-Small-44M-v1",
+  "tags": [
+    "openmed",
+    "pii",
+    "phi",
+    "deberta-v3",
+    "hipaa",
+    "clinical",
+    "apache-2.0",
+    "open-weights"
+  ],
+  "sources": [
+    "source:openmed/hf-openmed-pii-superclinical-small"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:openmed/hf-openmed-pii-superclinical-small"
+    ],
+    "/architecture/license": [
+      "source:openmed/hf-openmed-pii-superclinical-small"
+    ],
+    "/architecture/parameters/total": [
+      "source:openmed/hf-openmed-pii-superclinical-small"
+    ]
+  },
+  "notes": "Named 'Small-44M' after DeBERTa-v3-small's 44M non-embedding backbone; full safetensors checkpoint totals 141M parameters including its 128K-token embedding table."
+}

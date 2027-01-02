@@ -1,0 +1,109 @@
+{
+  "name": "MS-CLAP",
+  "family": "family:microsoft/msclap",
+  "publisher": "org:microsoft/microsoft",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "embedding",
+    "audio-understanding",
+    "classification",
+    "search"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2023-10-12",
+    "dateStatus": "confirmed",
+    "source": "source:microsoft/hf-msclap",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2023-09-11",
+        "source": "source:microsoft/arxiv-2309-05767",
+        "sourceKind": "benchmark_paper",
+        "note": "Natural Language Supervision for General-Purpose Audio Representations (arXiv:2309.05767) documented the 2023 CLAP release."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "contrastive-audio-text-encoder",
+    "openWeights": true,
+    "license": "MS-PL",
+    "weightsUrl": "https://huggingface.co/microsoft/msclap",
+    "modelCardUrl": "https://huggingface.co/microsoft/msclap"
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ],
+    "ingestionPaths": {
+      "audio": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "audio_input": true
+  },
+  "description": {
+    "zh-CN": "MS-CLAP 是微软于 2023 年 10 月以 Microsoft Public License（MS-PL）发布的对比式语言-音频多模态预训练模型套件，在大规模 4.6M 对音频与自然语言描述对上联合训练声学编码器与文本编码器，将声音与文本投影至同一归一化向量空间。模型广泛用于零样本环境声音分类、声学事件检测、跨模态音效检索以及音频生成模型的语义评测指标计算。",
+    "en": "MS-CLAP is Microsoft's October 2023 open-weights Contrastive Language-Audio Pretraining model suite (MS-PL) jointly aligning acoustic and text encoders across 4.6 million audio-caption pairs inside a shared embedding space. Supporting zero-shot sound event classification, text-to-audio retrieval, and general-purpose acoustic representation extraction, MS-CLAP also serves widely as an evaluation encoder for generative audio benchmarks. Providing clean PyTorch audio-text encoders trained on diverse acoustic captions, MS-CLAP remains widely integrated into open audio retrieval tools and generative sound evaluation pipelines."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:c17036fb39cd4b4fe8839e13e5b7ad57f605384ea041f568191fd5f9f9dcfd7a",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:c17036fb39cd4b4fe8839e13e5b7ad57f605384ea041f568191fd5f9f9dcfd7a",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/microsoft/msclap",
+  "tags": [
+    "microsoft",
+    "msclap",
+    "clap",
+    "audio-embedding",
+    "zero-shot",
+    "open-weights"
+  ],
+  "sources": [
+    "source:microsoft/hf-msclap",
+    "source:microsoft/arxiv-2309-05767"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:microsoft/hf-msclap"
+    ],
+    "/architecture/license": [
+      "source:microsoft/hf-msclap"
+    ]
+  }
+}

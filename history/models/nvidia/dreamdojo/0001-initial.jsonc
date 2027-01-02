@@ -1,0 +1,196 @@
+{
+  "changeId": "chg-2027-01-02-models-nvidia-dreamdojo-0001",
+  "subject": "model:nvidia/dreamdojo",
+  "subjectPath": "models/nvidia/dreamdojo/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for DreamDojo (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "action-conditioned-robot-world-model",
+        "openWeights": true,
+        "license": "NVIDIA Open Model License",
+        "weightsUrl": "https://huggingface.co/nvidia/DreamDojo",
+        "modelCardUrl": "https://huggingface.co/nvidia/DreamDojo"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "DreamDojo 是 NVIDIA 于 2026 年 2 月开放的通用机器人操作世界基础模型（NVIDIA Open Model License）。模型首先从海量第一视角人类日常手物交互视频中通过连续潜在动作预训练掌握开放世界物理规律，随后在多种双臂与灵巧手机器人本体动作数据上后训练并经蒸馏实现实时交互，用于策略离线评测、动作规划推演与安全虚拟遥操作训练。",
+        "en": "DreamDojo is NVIDIA's February 2026 open-weights generalist robot world model released under the NVIDIA Open Model License. Pretrained on large-scale egocentric human manipulation videos using continuous latent action representations before adapting to diverse robot embodiments and distilling for real-time interaction, DreamDojo enables reliable offline policy evaluation, model-based planning, and interactive virtual teleoperation. Its continuous latent action space decouples motion dynamics from specific robot joint layouts, streamlining transfer across diverse robotic arms, hands, and mobile manipulators."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:709ad30b244bba89d477e15c95f93c0e3e3e807fa6b32f7ebc7b9d4f25295aa1",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:709ad30b244bba89d477e15c95f93c0e3e3e807fa6b32f7ebc7b9d4f25295aa1",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://github.com/NVIDIA/DreamDojo"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:nvidia/hf-dreamdojo"
+        ],
+        "/architecture/license": [
+          "source:nvidia/hf-dreamdojo"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:nvidia/dreamdojo"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "vision": true,
+        "video_input": true,
+        "fine_tuning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "video",
+          "image",
+          "structured-data"
+        ],
+        "output": [
+          "video"
+        ],
+        "ingestionPaths": {
+          "video": "native",
+          "image": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "DreamDojo"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "flagship",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:nvidia/nvidia"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-02-14",
+        "dateStatus": "confirmed",
+        "source": "source:nvidia/hf-dreamdojo",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:nvidia/hf-dreamdojo",
+        "source:nvidia/arxiv-2602-06949"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "nvidia",
+        "dreamdojo",
+        "world-model",
+        "robotics",
+        "manipulation",
+        "embodied-ai",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "world-simulation",
+        "video-generation",
+        "decision"
+      ]
+    }
+  ],
+  "sources": [
+    "source:nvidia/hf-dreamdojo",
+    "source:nvidia/arxiv-2602-06949"
+  ]
+}

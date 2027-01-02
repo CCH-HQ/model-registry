@@ -1,0 +1,99 @@
+{
+  "name": "CutLER",
+  "family": "family:meta/cutler",
+  "publisher": "org:meta/meta",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "image-understanding"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2023-01-26",
+    "dateStatus": "confirmed",
+    "source": "source:meta/arxiv-2301-11320",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "cascade-mask-rcnn",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://github.com/facebookresearch/CutLER",
+    "modelCardUrl": "https://github.com/facebookresearch/CutLER"
+  },
+  "modalities": {
+    "input": [
+      "image"
+    ],
+    "output": [
+      "structured-data",
+      "image"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true,
+    "fine_tuning": true
+  },
+  "description": {
+    "zh-CN": "CutLER 是 Meta AI 于 2023 年 1 月开源的无监督多目标检测与实例分割模型，全程仅依赖无标注 ImageNet 图像与自监督 DINO 特征训练，无需任何人工标注框或像素掩码。模型先通过 MaskCut 迭代谱聚类发现单图内的多物体粗掩码，再结合丢弃损失（DropLoss）与多轮自训练精炼 Cascade Mask R-CNN 与 Mask R-CNN 检测器，支持跨领域零样本检测与低样本监督微调初始化。",
+    "en": "CutLER (Cut-and-Learn) is Meta AI's January 2023 open-weights unsupervised object detection and instance segmentation model trained purely on unlabeled ImageNet images using self-supervised DINO features. By applying iterative MaskCut spectral clustering to discover multiple coarse object masks per image and training Cascade Mask R-CNN and Mask R-CNN detectors with DropLoss self-training, CutLER enables zero-shot multi-object discovery and serves as a strong pretraining initialization for few-shot detection. Because both discovery masks and detector weights emerge without human bounding-box labels, CutLER serves as an open foundation for label-efficient object detection and domain adaptation."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:08aac053ca9d0b70d539242591739583de296d679eb49e3b62bda099f2200293",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:08aac053ca9d0b70d539242591739583de296d679eb49e3b62bda099f2200293",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/facebookresearch/CutLER",
+  "tags": [
+    "meta",
+    "cutler",
+    "unsupervised",
+    "object-detection",
+    "instance-segmentation",
+    "open-weights"
+  ],
+  "sources": [
+    "source:meta/arxiv-2301-11320",
+    "source:meta/github-cutler"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:meta/arxiv-2301-11320"
+    ],
+    "/architecture/license": [
+      "source:meta/arxiv-2301-11320"
+    ]
+  }
+}

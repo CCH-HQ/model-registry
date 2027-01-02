@@ -1,0 +1,120 @@
+{
+  "name": "MMS-300M",
+  "family": "family:meta/mms",
+  "publisher": "org:meta/meta",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "audio-understanding",
+    "asr",
+    "classification"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized",
+    "lightweight"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2023-05-22",
+    "dateStatus": "confirmed",
+    "source": "source:meta/hf-mms-300m",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "wav2vec2-encoder",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://huggingface.co/facebook/mms-300m",
+    "modelCardUrl": "https://huggingface.co/facebook/mms-300m",
+    "parameters": {
+      "total": {
+        "raw": "317M",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "sampleRatesHz": [
+      16000
+    ]
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "embedding",
+      "text"
+    ],
+    "ingestionPaths": {
+      "audio": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "audio_input": true,
+    "fine_tuning": true
+  },
+  "description": {
+    "zh-CN": "MMS-300M 是 Meta AI 于 2023 年 5 月以 CC-BY-NC-4.0 协议开放的 317M 参数大规模多语言自监督语音基础模型，采用 wav2vec 2.0 编码器并在涵盖 1,406 种语言、约 491K小时的 16 kHz 无标注多语言语音数据上预训练。作为低资源语种语音技术的轻量基座，模型可通过 CTC 适配器或监督微调快速适配千余种语言的语音识别、语种识别与声学表征抽取。",
+    "en": "MMS-300M is Meta AI's May 2023 CC-BY-NC-4.0 open-weights 317M-parameter self-supervised speech foundation model from the Massively Multilingual Speech project. Pretrained with wav2vec 2.0 contrastive learning on roughly 491,000 hours of 16 kHz unlabeled audio spanning 1,406 languages, MMS-300M serves as a compact acoustic backbone ready for lightweight adapter or full fine-tuning on automatic speech recognition, spoken language identification, and low-resource speech processing. Covering over a thousand languages inside a single 317M-parameter encoder, MMS-300M lowers the compute barrier for building speech tools in underrepresented linguistic communities."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:e689216c82450b450fafd66f0731370399947e70f4b03d0e478e69aa07f56685",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:e689216c82450b450fafd66f0731370399947e70f4b03d0e478e69aa07f56685",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/facebook/mms-300m",
+  "tags": [
+    "meta",
+    "mms",
+    "multilingual",
+    "speech",
+    "wav2vec2",
+    "1400-languages",
+    "cc-by-nc-4.0",
+    "open-weights"
+  ],
+  "sources": [
+    "source:meta/hf-mms-300m",
+    "source:meta/arxiv-2305-13516"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:meta/hf-mms-300m"
+    ],
+    "/architecture/license": [
+      "source:meta/hf-mms-300m"
+    ],
+    "/architecture/parameters/total": [
+      "source:meta/hf-mms-300m"
+    ]
+  }
+}

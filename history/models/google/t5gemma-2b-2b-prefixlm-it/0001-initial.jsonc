@@ -1,0 +1,206 @@
+{
+  "changeId": "chg-2027-01-02-models-google-t5gemma-2b-2b-prefixlm-it-0001",
+  "subject": "model:google/t5gemma-2b-2b-prefixlm-it",
+  "subjectPath": "models/google/t5gemma-2b-2b-prefixlm-it/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for T5Gemma 2B-2B PrefixLM IT (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder-decoder-transformer",
+        "openWeights": true,
+        "license": "Gemma",
+        "weightsUrl": "https://huggingface.co/google/t5gemma-2b-2b-prefixlm-it",
+        "modelCardUrl": "https://huggingface.co/google/t5gemma-2b-2b-prefixlm-it",
+        "parameters": {
+          "total": {
+            "raw": "5.6B",
+            "approximate": false
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "T5Gemma 2B-2B PrefixLM IT 是 Google 于 2025 年 6 月发布的开放权重编码器-解码器指令微调模型，通过 PrefixLM 适配机制将预训练仅解码器 Gemma 2 2B 转化为对称 2B 编码器加 2B 解码器结构，总计约 5.6B 参数（含词表嵌入）。相比纯解码器结构，其双向编码器能够更充分编码长输入上下文并提升推理效率，在 Gemma 许可下适用于问答、摘要、代码与多任务指令微调。",
+        "en": "T5Gemma 2B-2B PrefixLM IT is Google's June 2025 open-weights instruction-tuned encoder-decoder model adapted from pretrained decoder-only Gemma 2 2B via PrefixLM adaptation. Pairing a 2B bidirectional encoder with a 2B autoregressive decoder for 5.6B total parameters including embeddings, it brings encoder-decoder quality-efficiency trade-offs to the Gemma ecosystem. Released under the Gemma license, it supports instruction following, summarization, question answering, and downstream fine-tuning with improved bidirectional input representation. Because the encoder processes source prompts bidirectionally before autoregressive decoding begins, the model suits structured generation tasks requiring comprehensive source-text conditioning."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:3efd2ceff7706b2f1b25b7ca6c37c9dfe9c2f749809546e2e6b0597aa85f8818",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:3efd2ceff7706b2f1b25b7ca6c37c9dfe9c2f749809546e2e6b0597aa85f8818",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/google/t5gemma-2b-2b-prefixlm-it"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:google/hf-t5gemma-2b-2b"
+        ],
+        "/architecture/license": [
+          "source:google/hf-t5gemma-2b-2b"
+        ],
+        "/architecture/parameters/total": [
+          "source:google/hf-t5gemma-2b-2b"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:google/gemma"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "fine_tuning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "code"
+        ],
+        "output": [
+          "text",
+          "code"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "T5Gemma 2B-2B PrefixLM IT"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "workhorse",
+        "lightweight"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-06-19",
+        "dateStatus": "confirmed",
+        "source": "source:google/hf-t5gemma-2b-2b",
+        "sourceKind": "model_card",
+        "earlierSignals": [
+          {
+            "date": "2025-04-08",
+            "source": "source:google/arxiv-2504-06225",
+            "sourceKind": "benchmark_paper",
+            "note": "Technical paper 'Encoder-Decoder Gemma: Improving the Quality-Efficiency Trade-Off via Adaptation' (arXiv:2504.06225) published prior to Hugging Face checkpoint release."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:google/hf-t5gemma-2b-2b",
+        "source:google/arxiv-2504-06225"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "google",
+        "gemma",
+        "t5gemma",
+        "encoder-decoder",
+        "prefixlm",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "code"
+      ]
+    }
+  ],
+  "sources": [
+    "source:google/hf-t5gemma-2b-2b",
+    "source:google/arxiv-2504-06225"
+  ]
+}

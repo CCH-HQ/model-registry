@@ -1,0 +1,113 @@
+{
+  "name": "SpiRit-LM",
+  "family": "family:meta/spirit-lm",
+  "publisher": "org:meta/meta",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "audio-generation",
+    "audio-understanding",
+    "text-generation",
+    "asr",
+    "tts"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-02-08",
+    "dateStatus": "confirmed",
+    "source": "source:meta/arxiv-2402-05755",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "decoder-only-speech-lm",
+    "openWeights": true,
+    "license": "Llama 2 Community License",
+    "weightsUrl": "https://github.com/facebookresearch/spiritlm",
+    "modelCardUrl": "https://github.com/facebookresearch/spiritlm",
+    "parameters": {
+      "total": {
+        "raw": "7B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "audio"
+    ],
+    "output": [
+      "text",
+      "audio"
+    ],
+    "ingestionPaths": {
+      "audio": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "audio_input": true,
+    "audio_output": true
+  },
+  "description": {
+    "zh-CN": "SpiRit-LM 是 Meta FAIR 于 2024 年 2 月开源的 7B 参数语音与文本词级交错基础语言模型，基于 Llama 2 7B 权重并以词级对齐的文本 token和离散语音单元继续预训练，涵盖专注语义音素的 Base 版本与额外引入音高和风格 token的 Expressive 表现力版本。模型可原生在口语与书面语之间自由切换，统一完成少样本语音识别、语音合成、跨模态分类及带情绪语调的口语续写。",
+    "en": "SpiRit-LM is Meta FAIR's February 2024 open-weights 7B-parameter interleaved speech and text foundation language model initialized from Llama 2 7B and continuously pretrained on word-level interleaved text tokens and discrete HuBERT speech units. Released in both Base (phonetic units) and Expressive (adding pitch and style tokens) variants, it natively bridges spoken and written modalities for few-shot ASR, TTS, cross-modal understanding, and expressive spoken continuation. Training jointly on interleaved spoken and written sequences preserves Llama 2 text capabilities while allowing smooth mid-sentence transitions between speech audio and text generation."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:bfa8da46016d968ede2e1b1f4b2e155a8724d284c6c2d12c0d15a4cb0ac8ff40",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:bfa8da46016d968ede2e1b1f4b2e155a8724d284c6c2d12c0d15a4cb0ac8ff40",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/facebookresearch/spiritlm",
+  "tags": [
+    "meta",
+    "spirit-lm",
+    "speech-llm",
+    "interleaved",
+    "multimodal",
+    "open-weights"
+  ],
+  "sources": [
+    "source:meta/arxiv-2402-05755",
+    "source:meta/github-spiritlm"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:meta/arxiv-2402-05755"
+    ],
+    "/architecture/license": [
+      "source:meta/arxiv-2402-05755"
+    ],
+    "/architecture/parameters/total": [
+      "source:meta/arxiv-2402-05755"
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "name": "BLIP-Diffusion",
+  "family": "family:salesforce/blip-diffusion",
+  "publisher": "org:salesforce/salesforce",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "image-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2023-09-21",
+    "dateStatus": "confirmed",
+    "source": "source:salesforce/hf-blipdiffusion",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2023-05-24",
+        "source": "source:salesforce/arxiv-2305-14720",
+        "sourceKind": "benchmark_paper",
+        "note": "BLIP-Diffusion paper (arXiv:2305.14720) published ahead of Hugging Face Diffusers release."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "qformer-latent-diffusion",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/salesforce/blipdiffusion",
+    "modelCardUrl": "https://huggingface.co/salesforce/blipdiffusion"
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "image"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true,
+    "image_output": true
+  },
+  "description": {
+    "zh-CN": "BLIP-Diffusion 是 Salesforce Research 于 2023 年 9 月以 Apache-2.0 许可发布的开放权重多模态主体驱动图像生成与编辑模型，通过两阶段预训练将 BLIP-2 Q-Former 多模态主体表征直接对齐至潜在扩散 U-Net 文本条件空间。模型无需漫长单主体微调即可执行零样本参考主体跨场景重绘、风格迁移，并可与 ControlNet 无缝组合实现结构受控定制创作。",
+    "en": "BLIP-Diffusion is Salesforce Research's September 2023 Apache-2.0 open-weights multimodal subject-driven image generation and editing model. Aligning a pretrained BLIP-2 Q-Former encoder directly with a latent diffusion U-Net text space through two-stage multimodal representation learning, it enables zero-shot subject-driven synthesis, rapid few-step personalization, style transfer, and direct ControlNet integration for consistent visual creation from reference objects. By pretraining multimodal subject representations directly in diffusion space, it bypasses lengthy per-subject DreamBooth optimization while preserving prompt controllability across diverse visual styles."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:d3ecf56136d9d9d361856d6d5318f61314cfba1d7147adc1603ba1a58baa10f5",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:d3ecf56136d9d9d361856d6d5318f61314cfba1d7147adc1603ba1a58baa10f5",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/salesforce/blipdiffusion",
+  "tags": [
+    "salesforce",
+    "blip-diffusion",
+    "subject-driven",
+    "image-generation",
+    "apache-2.0",
+    "open-weights"
+  ],
+  "sources": [
+    "source:salesforce/hf-blipdiffusion",
+    "source:salesforce/arxiv-2305-14720"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:salesforce/hf-blipdiffusion"
+    ],
+    "/architecture/license": [
+      "source:salesforce/hf-blipdiffusion"
+    ]
+  }
+}

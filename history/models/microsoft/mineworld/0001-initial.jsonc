@@ -1,0 +1,202 @@
+{
+  "changeId": "chg-2027-01-02-models-microsoft-mineworld-0001",
+  "subject": "model:microsoft/mineworld",
+  "subjectPath": "models/microsoft/mineworld/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for MineWorld (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "visual-action-autoregressive-transformer",
+        "openWeights": true,
+        "license": "MIT",
+        "weightsUrl": "https://github.com/microsoft/MineWorld",
+        "modelCardUrl": "https://github.com/microsoft/MineWorld",
+        "parameters": {
+          "total": {
+            "raw": "1.2B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "MineWorld 是微软研究院于 2025 年 4 月以 MIT 协议开源的实时交互式 Minecraft 视觉-动作世界模型（提供 300M、700M 与 1.2B 检查点）。模型把游戏帧离散视觉 token与玩家键盘鼠标动作序列交错编码进纯视觉动作自回归 Transformer，并提出并行对角线解码加速算法大幅提升单帧生成速率，能以交互帧率实时响应动作输入并保持开放世界状态连贯。",
+        "en": "MineWorld is Microsoft Research's April 2025 MIT-licensed real-time interactive world model on Minecraft, released across 300M, 700M, and 1.2B open-weights checkpoints. Interleaving discrete visual frame tokens with keyboard and mouse action tokens inside a visual-action autoregressive Transformer accelerated by parallel diagonal decoding, MineWorld generates controllable, spatially consistent game environments interactively at real-time frame rates. By decoding spatial patches along diagonal wavefronts in parallel, MineWorld preserves fine action responsiveness across interactive exploration, block placement, and environment navigation."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:a685b41e6e6fb6806e4d124aca22b8865ab89fd21a996fd56135e387c7af24a4",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:a685b41e6e6fb6806e4d124aca22b8865ab89fd21a996fd56135e387c7af24a4",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://github.com/microsoft/MineWorld"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:microsoft/arxiv-2504-08388"
+        ],
+        "/architecture/license": [
+          "source:microsoft/arxiv-2504-08388"
+        ],
+        "/architecture/parameters/total": [
+          "source:microsoft/arxiv-2504-08388"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:microsoft/mineworld"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "vision": true,
+        "video_input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "video",
+          "structured-data"
+        ],
+        "output": [
+          "video"
+        ],
+        "ingestionPaths": {
+          "video": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "MineWorld"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized",
+        "fast"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:microsoft/microsoft"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-04-11",
+        "dateStatus": "confirmed",
+        "source": "source:microsoft/arxiv-2504-08388",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:microsoft/arxiv-2504-08388",
+        "source:microsoft/github-mineworld"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "microsoft",
+        "mineworld",
+        "world-model",
+        "minecraft",
+        "realtime",
+        "mit",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "world-simulation",
+        "video-generation",
+        "realtime"
+      ]
+    }
+  ],
+  "sources": [
+    "source:microsoft/arxiv-2504-08388",
+    "source:microsoft/github-mineworld"
+  ]
+}

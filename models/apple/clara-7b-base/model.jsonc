@@ -1,0 +1,115 @@
+{
+  "name": "CLaRa-7B-Base",
+  "family": "family:apple/clara",
+  "publisher": "org:apple/apple",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "text-generation",
+    "search",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-12-02",
+    "dateStatus": "confirmed",
+    "source": "source:apple/hf-clara-7b-base",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2025-11-24",
+        "source": "source:apple/arxiv-2511-18659",
+        "sourceKind": "benchmark_paper",
+        "note": "CLaRa paper (arXiv:2511.18659) published shortly before Hugging Face checkpoint release."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "latent-compression-rag-llm",
+    "openWeights": true,
+    "license": "Apple Machine Learning Research Model License",
+    "weightsUrl": "https://huggingface.co/apple/CLaRa-7B-Base",
+    "modelCardUrl": "https://huggingface.co/apple/CLaRa-7B-Base",
+    "parameters": {
+      "total": {
+        "raw": "7B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "document"
+    ],
+    "output": [
+      "text",
+      "embedding"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "fine_tuning": true
+  },
+  "description": {
+    "zh-CN": "CLaRa-7B-Base 是 Apple 于 2025 年 12 月发布的 7B 级连续潜在推理检索增强生成（RAG）预训练基础检查点，采用显著性保留压缩（SCP）策略将检索文档按 16 倍或 128 倍压缩比映射为连续记忆向量，保留关键事实与语义逻辑而非机械截断文本。该基础版本面向文档压缩表示预训练研究与下游垂直领域 RAG 微调。",
+    "en": "CLaRa-7B-Base is Apple's December 2025 open-weights 7B-class Continuous Latent Reasoning foundation checkpoint trained with Salient Compressor Pretraining (SCP). Rather than feeding raw long documents into an LLM context window, it compresses passages by 16x or 128x into compact continuous memory tokens preserving salient facts and reasoning cues, providing a clean base checkpoint for custom latent-RAG fine-tuning and retrieval compression research. Released in standard open-weights format alongside compression recipes, CLaRa-7B-Base lets researchers investigate high-ratio latent memory representations for long-context retrieval-augmented generation."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:da0ddd54a68b75c97b2b253789a95c9e10689b46f3b2dc89ad386defd01c4eb5",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:da0ddd54a68b75c97b2b253789a95c9e10689b46f3b2dc89ad386defd01c4eb5",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/apple/CLaRa-7B-Base",
+  "tags": [
+    "apple",
+    "clara",
+    "rag",
+    "document-compression",
+    "latent-reasoning",
+    "open-weights"
+  ],
+  "sources": [
+    "source:apple/hf-clara-7b-base",
+    "source:apple/arxiv-2511-18659"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:apple/hf-clara-7b-base"
+    ],
+    "/architecture/license": [
+      "source:apple/hf-clara-7b-base"
+    ],
+    "/architecture/parameters/total": [
+      "source:apple/hf-clara-7b-base"
+    ]
+  }
+}

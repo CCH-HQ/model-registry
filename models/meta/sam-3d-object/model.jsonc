@@ -1,0 +1,108 @@
+{
+  "name": "SAM 3D Objects",
+  "family": "family:meta/sam",
+  "publisher": "org:meta/meta",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "3d-generation",
+    "image-understanding"
+  ],
+  "positioning": [
+    "open-weights",
+    "flagship",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-11-19",
+    "dateStatus": "confirmed",
+    "source": "source:meta/hf-sam-3d-objects",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2025-11-20",
+        "source": "source:meta/arxiv-2511-16624",
+        "sourceKind": "benchmark_paper",
+        "note": "Technical report 'SAM 3D: 3Dfy Anything in Images' (arXiv:2511.16624) posted alongside the SAM 3D Objects release."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "flow-matching-3d-transformer",
+    "openWeights": true,
+    "license": "SAM License",
+    "weightsUrl": "https://huggingface.co/facebook/sam-3d-objects",
+    "modelCardUrl": "https://huggingface.co/facebook/sam-3d-objects"
+  },
+  "modalities": {
+    "input": [
+      "image"
+    ],
+    "output": [
+      "3d"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "SAM 3D Objects 是 Meta 于 2025 年 11 月发布的开放权重单图三维物体重建基础模型，将 Segment Anything 生态从二维分割延伸至真实自然场景下的完整三维重建。输入单张常规照片与目标二维掩码，模型即可联合预测遮挡杂乱环境中的物体三维几何形状、表面材质纹理以及在场景坐标系中的相对空间布局，支持导出网格与三维高斯资产以服务 AR/VR 与具身仿真。",
+    "en": "SAM 3D Objects is Meta's November 2025 open-weights foundation model extending the Segment Anything ecosystem from 2D masks to full single-image 3D object reconstruction in natural scenes. Given a photograph and target object mask, it jointly predicts occluded 3D geometry, surface textures, and scene-consistent 3D layout even amid heavy real-world clutter, outputting mesh and 3D Gaussian representations for AR/VR creation, robotics simulation, and spatial computing. Distributed with open inference weights and interactive reconstruction pipelines, it bridges 2D object segmentation masks directly into editable 3D scene assets."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:18470ed1390fc8e17859f2d9c61da31625764048b3597d5ad9d7e93304a77e93",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:18470ed1390fc8e17859f2d9c61da31625764048b3597d5ad9d7e93304a77e93",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/facebookresearch/sam-3d-objects",
+  "tags": [
+    "meta",
+    "sam",
+    "sam-3d",
+    "3d-generation",
+    "3d-reconstruction",
+    "open-weights"
+  ],
+  "sources": [
+    "source:meta/hf-sam-3d-objects",
+    "source:meta/github-sam-3d-objects",
+    "source:meta/arxiv-2511-16624"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:meta/hf-sam-3d-objects"
+    ],
+    "/architecture/license": [
+      "source:meta/hf-sam-3d-objects"
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "name": "PartPacker",
+  "family": "family:nvidia/partpacker",
+  "publisher": "org:nvidia/nvidia",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "3d-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-05-27",
+    "dateStatus": "confirmed",
+    "source": "source:nvidia/hf-partpacker",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "dual-volume-3d-diffusion",
+    "openWeights": true,
+    "license": "NVIDIA Non-Commercial License",
+    "weightsUrl": "https://huggingface.co/nvidia/PartPacker",
+    "modelCardUrl": "https://huggingface.co/nvidia/PartPacker"
+  },
+  "modalities": {
+    "input": [
+      "image"
+    ],
+    "output": [
+      "3d"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "PartPacker 是 NVIDIA 研究院于 2025 年 5 月开源的部件级三维物体生成扩散模型，创新性地提出双互补体素空间打包机制，将复杂三维物体的所有相邻零部件无重叠地编码至2 个潜在体素场中联合去噪。仅输入单张二维图像即可一次生成表面精细、内部遮挡结构完整且天然解耦为独立子部件的可编辑三维网格资产，大幅简化 3D 拆件绑定与纹理贴图流程。",
+    "en": "PartPacker is NVIDIA Research's May 2025 open-weights single-image part-level 3D object generation model built around a dual-volume packing representation. Encoding non-adjacent 3D object parts cleanly across two complementary latent spatial volumes during flow-matching generation, PartPacker synthesizes detailed 3D meshes whose constituent parts remain geometrically complete, separable, and directly editable for downstream rigging and animation. Producing complete interior surfaces even where adjacent parts meet makes generated 3D assets immediately suitable for mechanical decomposition, material assignment, and interactive editing."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:c2c1a03a208fca2e3f0e400c6cc8906590d73d0f2b074f55884d0cd6d09f116e",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:c2c1a03a208fca2e3f0e400c6cc8906590d73d0f2b074f55884d0cd6d09f116e",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/NVlabs/PartPacker",
+  "tags": [
+    "nvidia",
+    "partpacker",
+    "3d-generation",
+    "part-level-3d",
+    "mesh",
+    "open-weights"
+  ],
+  "sources": [
+    "source:nvidia/hf-partpacker",
+    "source:nvidia/arxiv-2506-09980"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:nvidia/hf-partpacker"
+    ],
+    "/architecture/license": [
+      "source:nvidia/hf-partpacker"
+    ]
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "changeId": "chg-2027-01-02-models-kyutai-hibiki-2b-0001",
+  "subject": "model:kyutai/hibiki-2b",
+  "subjectPath": "models/kyutai/hibiki-2b/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for Hibiki 2B (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "audio-language-transformer",
+        "openWeights": true,
+        "license": "CC-BY-4.0",
+        "weightsUrl": "https://huggingface.co/kyutai/hibiki-2b-pytorch-bf16",
+        "modelCardUrl": "https://huggingface.co/kyutai/hibiki-2b-pytorch-bf16",
+        "parameters": {
+          "total": {
+            "raw": "2B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Hibiki 2B 是 Kyutai 于 2025 年 2 月以 CC-BY-4.0 许可发布的 2B 参数旗舰级实时同声传译语音语言模型，延续 Moshi 多流架构与 Mimi 音频编解码体系，面向法语至英语的高保真流式语音与文本同步翻译。相较轻量版 Hibiki 1B，其翻倍的骨干参数容量提升了复杂长句语义准确度、跨语种重排稳定性与原说话人声音克隆自然度，适合服务端实时双语交互部署。",
+        "en": "Hibiki 2B is Kyutai's February 2025 CC-BY-4.0 open-weights 2B-parameter flagship simultaneous speech-to-speech and speech-to-text translation model built on the Moshi multistream Transformer and 24 kHz Mimi codec. Translating streaming French speech directly into synchronized English voice and text with speaker-voice preservation, Hibiki 2B doubles backbone capacity over Hibiki 1B to enhance translation fluency, contextual alignment across long utterances, and natural acoustic fidelity for real-time bilingual interpretation. Paired with open PyTorch and Rust inference code, the 2B checkpoint serves applications prioritizing richer spoken translation quality over minimal mobile memory footprints."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features",
+            "/limits"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:73adc181ebd09cde57968bd6de1f1e84350e7ad484c98383acec181997b49186",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features",
+            "/limits"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:73adc181ebd09cde57968bd6de1f1e84350e7ad484c98383acec181997b49186",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/kyutai/hibiki-2b-pytorch-bf16"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:kyutai/hf-hibiki-2b"
+        ],
+        "/architecture/license": [
+          "source:kyutai/hf-hibiki-2b"
+        ],
+        "/architecture/parameters/total": [
+          "source:kyutai/hf-hibiki-2b"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:kyutai/hibiki"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "audio_input": true,
+        "audio_output": true,
+        "stream": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "sampleRatesHz": [
+          24000
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "audio",
+          "text"
+        ],
+        "ingestionPaths": {
+          "audio": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Hibiki 2B"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "flagship",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:kyutai/kyutai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-02-05",
+        "dateStatus": "confirmed",
+        "source": "source:kyutai/hf-hibiki-2b",
+        "sourceKind": "model_card",
+        "earlierSignals": [
+          {
+            "date": "2025-02-05",
+            "source": "source:kyutai/arxiv-2502-03382",
+            "sourceKind": "benchmark_paper",
+            "note": "Technical paper 'High-Fidelity Simultaneous Speech-To-Speech Translation' (arXiv:2502.03382) released simultaneously."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:kyutai/hf-hibiki-2b",
+        "source:kyutai/arxiv-2502-03382"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "kyutai",
+        "hibiki",
+        "speech-translation",
+        "simultaneous",
+        "realtime",
+        "cc-by-4.0",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-generation",
+        "audio-understanding",
+        "realtime"
+      ]
+    }
+  ],
+  "sources": [
+    "source:kyutai/hf-hibiki-2b",
+    "source:kyutai/arxiv-2502-03382"
+  ]
+}

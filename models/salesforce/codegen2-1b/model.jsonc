@@ -1,0 +1,113 @@
+{
+  "name": "CodeGen2-1B",
+  "family": "family:salesforce/codegen",
+  "publisher": "org:salesforce/salesforce",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "code",
+    "text-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "lightweight",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2023-04-25",
+    "dateStatus": "confirmed",
+    "source": "source:salesforce/hf-codegen2-1b",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "decoder-only-transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/Salesforce/codegen2-1B_P",
+    "modelCardUrl": "https://huggingface.co/Salesforce/codegen2-1B_P",
+    "parameters": {
+      "total": {
+        "raw": "1B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 2048
+  },
+  "modalities": {
+    "input": [
+      "code",
+      "text"
+    ],
+    "output": [
+      "code",
+      "text"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "fine_tuning": true
+  },
+  "description": {
+    "zh-CN": "CodeGen2-1B 是 Salesforce Research 于 2023 年 4 月以 Apache-2.0 许可发布的 1B 参数轻量级多语言程序合成与代码插补自回归模型，在宽松许可开源代码数据集 The Stack v1.1 与自然语言语料上统一采用因果续写和跨度掩码填充（Infill）目标训练。凭借紧凑体积与 2048 上下文窗口，它适合本地 IDE 低延迟补全与代码模型蒸馏基线研究。",
+    "en": "CodeGen2-1B is Salesforce Research's April 2023 Apache-2.0 open-weights 1B-parameter program synthesis model trained on permissive source code from The Stack v1.1 alongside natural language corpora. Combining left-to-right causal generation with span-corruption infilling inside a 2,048-token context window, CodeGen2-1B handles both next-line completion and middle-of-file code infilling for lightweight local IDE tooling and academic code-generation baselines. Training on permissively licensed code with unified causal and infill objectives makes CodeGen2-1B a clean, compact open checkpoint for local autocomplete and code-modeling experiments."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:271420db7f1e963716f8f0cf006a36ac1f40594d159ea675dbe952099cdd439d",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:271420db7f1e963716f8f0cf006a36ac1f40594d159ea675dbe952099cdd439d",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/Salesforce/codegen2-1B_P",
+  "tags": [
+    "salesforce",
+    "codegen2",
+    "code",
+    "infilling",
+    "1b",
+    "apache-2.0",
+    "open-weights"
+  ],
+  "sources": [
+    "source:salesforce/hf-codegen2-1b",
+    "source:salesforce/arxiv-2305-02309"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:salesforce/hf-codegen2-1b"
+    ],
+    "/architecture/license": [
+      "source:salesforce/hf-codegen2-1b"
+    ],
+    "/architecture/parameters/total": [
+      "source:salesforce/hf-codegen2-1b"
+    ]
+  }
+}

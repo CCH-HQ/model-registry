@@ -1,0 +1,102 @@
+{
+  "name": "Latent Spatial Memory",
+  "family": "family:microsoft/latent-spatial-memory",
+  "publisher": "org:microsoft/microsoft",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "world-simulation",
+    "video-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-06-08",
+    "dateStatus": "confirmed",
+    "source": "source:microsoft/arxiv-2606-09828",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "spatial-memory-video-world-model",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://github.com/microsoft/LatentSpatialMemory",
+    "modelCardUrl": "https://github.com/microsoft/LatentSpatialMemory"
+  },
+  "modalities": {
+    "input": [
+      "video",
+      "image",
+      "structured-data"
+    ],
+    "output": [
+      "video"
+    ],
+    "ingestionPaths": {
+      "video": "native",
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true,
+    "video_input": true
+  },
+  "description": {
+    "zh-CN": "Latent Spatial Memory 是微软研究院于 2026 年 6 月发布的视频世界模型长时程空间记忆架构与开源检查点，旨在破解常规视频生成模型在长距离漫游与视角回看时丢失既往三维场景细节的瓶颈。通过在潜空间中构建随相机位姿增量写入与检索的几何对齐空间记忆体，模型在多轮视角探索后返回原区域仍能保持一致的建筑布局与物体位置。",
+    "en": "Latent Spatial Memory is Microsoft Research's June 2026 open-source spatial memory video world model designed to maintain 3D scene permanence over long-horizon camera trajectories. Writing and querying pose-aligned geometric features inside a persistent latent spatial memory bank as viewpoints move, it preserves room layouts, landmarks, and object placement faithfully when the camera turns away and later revisits previously explored regions. Querying stored 3D-aware latent memory rather than relying solely on short sliding frame windows resolves spatial drift and object forgetting in extended video world simulation."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:a9b16f4ede2fad1e128530b2d9d17a47f31c6d5d987b09f924690894cb0f749a",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:a9b16f4ede2fad1e128530b2d9d17a47f31c6d5d987b09f924690894cb0f749a",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/microsoft/LatentSpatialMemory",
+  "tags": [
+    "microsoft",
+    "latent-spatial-memory",
+    "world-model",
+    "3d-consistency",
+    "video-generation",
+    "open-weights"
+  ],
+  "sources": [
+    "source:microsoft/arxiv-2606-09828",
+    "source:microsoft/github-latent-spatial-memory"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:microsoft/arxiv-2606-09828"
+    ],
+    "/architecture/license": [
+      "source:microsoft/arxiv-2606-09828"
+    ]
+  }
+}

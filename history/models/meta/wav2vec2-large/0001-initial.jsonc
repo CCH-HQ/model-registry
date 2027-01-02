@@ -1,0 +1,211 @@
+{
+  "changeId": "chg-2027-01-02-models-meta-wav2vec2-large-0001",
+  "subject": "model:meta/wav2vec2-large",
+  "subjectPath": "models/meta/wav2vec2-large/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for wav2vec 2.0 Large (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "wav2vec2-encoder",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/facebook/wav2vec2-large",
+        "modelCardUrl": "https://huggingface.co/facebook/wav2vec2-large",
+        "parameters": {
+          "total": {
+            "raw": "317M",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "wav2vec 2.0 Large 是 Meta AI 于 2020 年 6 月以 Apache-2.0 协议开放的 317M 参数经典自监督英语语音表示模型，由多层一维卷积声学特征编码器与 24 层上下文 Transformer 组成。模型直接在 16 kHz 原始音频波形上执行掩码对比量化预训练，仅需极少标注语音即可通过 CTC 微调获得高质量语音识别能力，同时广泛用于说话人识别、情感分析与语音检索下游任务。",
+        "en": "wav2vec 2.0 Large is Meta AI's June 2020 Apache-2.0 open-weights 317M-parameter self-supervised speech representation model combining a multi-layer convolutional waveform encoder with a 24-layer contextual Transformer. Pretrained directly on 16 kHz raw English audio via masked contrastive prediction over quantized latent speech units, it serves as a foundational checkpoint for low-label CTC speech recognition fine-tuning, speaker verification, emotion classification, and acoustic embedding extraction. Its masked latent contrastive pretraining paradigm established self-supervised audio encoders as the standard foundation for data-efficient automatic speech recognition across academic and industrial systems."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features",
+            "/limits"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:37e331b2a60890e62192cf291cb2b598aa8c3d29c56e91ee25a37ec54e2b70fa",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features",
+            "/limits"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:37e331b2a60890e62192cf291cb2b598aa8c3d29c56e91ee25a37ec54e2b70fa",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/facebook/wav2vec2-large"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:meta/arxiv-2006-11477"
+        ],
+        "/architecture/license": [
+          "source:meta/arxiv-2006-11477"
+        ],
+        "/architecture/parameters/total": [
+          "source:meta/arxiv-2006-11477"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:meta/wav2vec2"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "audio_input": true,
+        "fine_tuning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "sampleRatesHz": [
+          16000
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "embedding"
+        ],
+        "ingestionPaths": {
+          "audio": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "wav2vec 2.0 Large"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "workhorse",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:meta/meta"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2020-06-20",
+        "dateStatus": "confirmed",
+        "source": "source:meta/arxiv-2006-11477",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:meta/arxiv-2006-11477",
+        "source:meta/hf-wav2vec2-large"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "meta",
+        "wav2vec2",
+        "speech",
+        "self-supervised",
+        "asr",
+        "apache-2.0",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-understanding",
+        "asr"
+      ]
+    }
+  ],
+  "sources": [
+    "source:meta/arxiv-2006-11477",
+    "source:meta/hf-wav2vec2-large"
+  ]
+}

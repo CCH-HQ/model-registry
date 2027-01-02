@@ -1,0 +1,113 @@
+{
+  "name": "Longformer Base (4096)",
+  "family": "family:allenai/longformer",
+  "publisher": "org:allenai/allenai",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "embedding",
+    "classification"
+  ],
+  "positioning": [
+    "open-weights",
+    "workhorse",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2020-04-10",
+    "dateStatus": "confirmed",
+    "source": "source:allenai/arxiv-2004-05150",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "sparse-attention-encoder",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/allenai/longformer-base-4096",
+    "modelCardUrl": "https://huggingface.co/allenai/longformer-base-4096",
+    "parameters": {
+      "total": {
+        "raw": "149M",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 4096
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "document"
+    ],
+    "output": [
+      "embedding",
+      "structured-data"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "fine_tuning": true
+  },
+  "description": {
+    "zh-CN": "Longformer Base (4096) 是艾伦人工智能研究所（Ai2）于 2020 年 4 月以 Apache-2.0 协议开放的 149M 参数长文档双向编码器，从 RoBERTa-Base 初始化并在长文档语料上继续掩码语言建模预训练。模型通过局部滑动窗口注意力叠加任务指定的全局注意力机制，使自注意力计算随序列长度呈线性扩展，原生处理最长 4,096 token文档的分类、抽取式问答与共指消解任务。",
+    "en": "Longformer Base (4096) is Ai2's April 2020 Apache-2.0 open-weights 149M-parameter long-document encoder initialized from RoBERTa-Base and continuously pretrained on long texts. Combining local sliding-window attention with task-selected global attention to replace quadratic self-attention with linear complexity, it processes full documents up to 4,096 tokens natively for document classification, coreference resolution, and long-context question answering. Allowing practitioners to assign global attention selectively to task-critical tokens such as question prompts or classification markers preserves full-document reasoning without quadratic memory blowup."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:f1aa58a45bc1ac1ccc4c41509b70d736dbcecd74e06ecc0ca9728a9560784ffd",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:f1aa58a45bc1ac1ccc4c41509b70d736dbcecd74e06ecc0ca9728a9560784ffd",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/allenai/longformer-base-4096",
+  "tags": [
+    "allenai",
+    "longformer",
+    "long-context",
+    "4096",
+    "sparse-attention",
+    "apache-2.0",
+    "open-weights"
+  ],
+  "sources": [
+    "source:allenai/arxiv-2004-05150",
+    "source:allenai/hf-longformer-base"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:allenai/arxiv-2004-05150"
+    ],
+    "/architecture/license": [
+      "source:allenai/arxiv-2004-05150"
+    ],
+    "/architecture/parameters/total": [
+      "source:allenai/arxiv-2004-05150"
+    ]
+  }
+}

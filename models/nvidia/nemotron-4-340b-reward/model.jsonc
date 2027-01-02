@@ -1,0 +1,111 @@
+{
+  "name": "Nemotron-4-340B-Reward",
+  "family": "family:nvidia/nemotron",
+  "publisher": "org:nvidia/nvidia",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "classification",
+    "moderation",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "flagship",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-06-13",
+    "dateStatus": "confirmed",
+    "source": "source:nvidia/hf-nemotron-4-340b-reward",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "multi-attribute-reward-model",
+    "openWeights": true,
+    "license": "NVIDIA Open Model License",
+    "weightsUrl": "https://huggingface.co/nvidia/Nemotron-4-340B-Reward",
+    "modelCardUrl": "https://huggingface.co/nvidia/Nemotron-4-340B-Reward",
+    "parameters": {
+      "total": {
+        "raw": "340B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 4096
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "features": {
+    "open_weights": true
+  },
+  "description": {
+    "zh-CN": "Nemotron-4-340B-Reward 是 NVIDIA 于 2024 年 6 月以 NVIDIA Open Model License 发布的 340B 参数多维度人类偏好奖励模型，基于 Nemotron-4-340B-Base 替换线性回归头并在 HelpSteer2 人类标注数据上训练。模型针对任意问答回复同步输出有用性、正确性、连贯性、复杂度与冗长性 5 项精细连续评分，广泛用于大规模合成指令数据质量筛选与 RLHF 偏好对齐。",
+    "en": "Nemotron-4-340B-Reward is NVIDIA's June 2024 340B-parameter multi-attribute reward model released under the NVIDIA Open Model License atop Nemotron-4-340B-Base and trained on HelpSteer2 preference data. Scoring candidate assistant responses across five fine-grained dimensions—helpfulness, correctness, coherence, complexity, and verbosity—it serves as a flagship open synthetic-data quality filter and RLHF alignment judge. Paired with Nemotron-4-340B-Instruct inside NVIDIA's open synthetic data pipeline, the reward model enables transparent preference scoring and iterative alignment without proprietary API judges."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:9f52bc9a17c28ad0918d1fd2c8980a2090f929310eb155e20e6ee360ecbbeb39",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:9f52bc9a17c28ad0918d1fd2c8980a2090f929310eb155e20e6ee360ecbbeb39",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/nvidia/Nemotron-4-340B-Reward",
+  "tags": [
+    "nvidia",
+    "nemotron",
+    "reward-model",
+    "rlhf",
+    "synthetic-data",
+    "340b",
+    "open-weights"
+  ],
+  "sources": [
+    "source:nvidia/hf-nemotron-4-340b-reward",
+    "source:nvidia/arxiv-2406-08673"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:nvidia/hf-nemotron-4-340b-reward"
+    ],
+    "/architecture/license": [
+      "source:nvidia/hf-nemotron-4-340b-reward"
+    ],
+    "/architecture/parameters/total": [
+      "source:nvidia/hf-nemotron-4-340b-reward"
+    ]
+  }
+}

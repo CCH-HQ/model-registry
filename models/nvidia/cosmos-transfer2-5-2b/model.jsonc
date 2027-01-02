@@ -1,0 +1,114 @@
+{
+  "name": "Cosmos-Transfer2.5-2B",
+  "family": "family:nvidia/cosmos",
+  "publisher": "org:nvidia/nvidia",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "world-simulation",
+    "video-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "fast",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-07-18",
+    "dateStatus": "confirmed",
+    "source": "source:nvidia/hf-cosmos-transfer2-5-2b",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "controllable-diffusion-world-model",
+    "openWeights": true,
+    "license": "NVIDIA Open Model License",
+    "weightsUrl": "https://huggingface.co/nvidia/Cosmos-Transfer2.5-2B",
+    "modelCardUrl": "https://huggingface.co/nvidia/Cosmos-Transfer2.5-2B",
+    "parameters": {
+      "total": {
+        "raw": "2B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "video",
+      "text",
+      "image"
+    ],
+    "output": [
+      "video"
+    ],
+    "ingestionPaths": {
+      "video": "native",
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true,
+    "video_input": true,
+    "fine_tuning": true
+  },
+  "description": {
+    "zh-CN": "Cosmos-Transfer2.5-2B 是 NVIDIA 于 2025 年 7 月发布的 2B 参数高效多控制条件仿真到真实（Sim2Real）世界迁移模型（NVIDIA Open Model License）。相比初代架构显著精简参数量，模型支持将深度图、语义分割图、边缘线稿、高清地图或仿真渲染视频按空间权重融合并受文本提示引导，高保真转化为逼真的真实光照与多天气物理视频，加速机器人与自动驾驶域随机化。",
+    "en": "Cosmos-Transfer2.5-2B is NVIDIA's July 2025 compact 2B-parameter controllable world-transfer model under the NVIDIA Open Model License for photorealistic Sim2Real translation. Conditioning video synthesis on weighted combinations of depth, segmentation, edge, and simulator control maps alongside text prompts, it transforms synthetic 3D rollouts into diverse photorealistic lighting and weather conditions at substantially higher efficiency than earlier Cosmos-Transfer generations. By fusing multiple spatially aligned control signals with adjustable weights, it gives autonomous vehicle and robotics teams fine-grained control over synthetic domain randomization."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:10b78e33abba4943b45c6780e62ea174fc3fde279c32e9b2ec907ded3d36a87c",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:10b78e33abba4943b45c6780e62ea174fc3fde279c32e9b2ec907ded3d36a87c",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/nvidia/Cosmos-Transfer2.5-2B",
+  "tags": [
+    "nvidia",
+    "cosmos",
+    "cosmos-transfer",
+    "sim2real",
+    "world-model",
+    "2b",
+    "open-weights"
+  ],
+  "sources": [
+    "source:nvidia/hf-cosmos-transfer2-5-2b",
+    "source:nvidia/arxiv-2511-00062"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:nvidia/hf-cosmos-transfer2-5-2b"
+    ],
+    "/architecture/license": [
+      "source:nvidia/hf-cosmos-transfer2-5-2b"
+    ],
+    "/architecture/parameters/total": [
+      "source:nvidia/hf-cosmos-transfer2-5-2b"
+    ]
+  }
+}

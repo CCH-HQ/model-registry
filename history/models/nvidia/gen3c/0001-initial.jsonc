@@ -1,0 +1,191 @@
+{
+  "changeId": "chg-2027-01-02-models-nvidia-gen3c-0001",
+  "subject": "model:nvidia/gen3c",
+  "subjectPath": "models/nvidia/gen3c/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for GEN3C (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "3d-cache-guided-video-diffusion",
+        "openWeights": true,
+        "license": "NVIDIA Open Model License",
+        "weightsUrl": "https://github.com/nv-tlabs/GEN3C",
+        "modelCardUrl": "https://arxiv.org/abs/2503.03751"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "GEN3C 是 NVIDIA 多伦多实验室于 2025 年 3 月推出的三维缓存引导精确相机控制视频生成模型。模型通过将单图或多视角输入反投影为持久化三维点云缓存，沿任意给定 6DoF 相机轨迹渲染可见区域及遮挡掩码作为视频扩散模型强几何条件，在复杂 360 度环拍、长距镜头穿梭与多轮视角回访中实现稳定无漂移的三维世界一致性视频合成。",
+        "en": "GEN3C is NVIDIA Toronto AI Lab's March 2025 open-weights 3D-informed video generation model for precise 6DoF camera control. Unprojecting input images or video clips into an explicit evolving 3D point-cloud cache rendered along target camera paths to condition video diffusion, GEN3C synthesizes geometrically consistent novel-view videos across dramatic camera turns, disocclusions, and closed-loop trajectories. Because explicit 3D point-cloud rendering anchors geometry between camera moves, GEN3C minimizes structural drift and hallmarked background warping during wide orbital or dolly motions."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:df455016ab1fe5f5a4bcc6a61f271eb126818e008794cc8d4fd23ec6d7a3f2e1",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:df455016ab1fe5f5a4bcc6a61f271eb126818e008794cc8d4fd23ec6d7a3f2e1",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://research.nvidia.com/labs/toronto-ai/GEN3C/"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:nvidia/arxiv-2503-03751"
+        ],
+        "/architecture/license": [
+          "source:nvidia/arxiv-2503-03751"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:nvidia/gen3c"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "vision": true,
+        "video_input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "video",
+          "structured-data"
+        ],
+        "output": [
+          "video"
+        ],
+        "ingestionPaths": {
+          "image": "native",
+          "video": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "GEN3C"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:nvidia/nvidia"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-03-05",
+        "dateStatus": "confirmed",
+        "source": "source:nvidia/arxiv-2503-03751",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:nvidia/arxiv-2503-03751"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "nvidia",
+        "gen3c",
+        "3d-consistent",
+        "camera-control",
+        "video-generation",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "video-generation",
+        "world-simulation",
+        "3d-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:nvidia/arxiv-2503-03751"
+  ]
+}

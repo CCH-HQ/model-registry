@@ -1,0 +1,200 @@
+{
+  "changeId": "chg-2027-01-02-models-allenai-flexolmo-0001",
+  "subject": "model:allenai/flexolmo",
+  "subjectPath": "models/allenai/flexolmo/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for FlexOlmo (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "moe-transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/collections/allenai/flexolmo",
+        "modelCardUrl": "https://arxiv.org/abs/2507.07024",
+        "parameters": {
+          "total": {
+            "raw": "37B",
+            "approximate": true
+          },
+          "activePerToken": {
+            "raw": "13B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "FlexOlmo 是艾伦人工智能研究所（Ai2）于 2025 年 7 月开源的可插拔混合专家（MoE）语言模型（典型配置为 7×7B、总参数约 37B、单步激活约 13B）。其核心设计允许不同机构在互不泄露原始闭源数据的前提下，依托共享公开基座独立训练各自领域专家权重并在推理期组合成 MoE 模型，且支持随时动态启用或剔除任意数据对应的专家，兼顾隐私合规与知识扩展。",
+        "en": "FlexOlmo is Ai2's July 2025 Apache-2.0 open-weights modular Mixture-of-Experts language model (7x7B configuration, ~37B total and ~13B active parameters) designed for distributed training without data sharing and data-flexible inference. Data holders independently train domain experts atop a shared public base model on private datasets, allowing deployments to merge, include, or opt out specific expert-data contributions dynamically at inference time. Decoupling expert training across institutional boundaries enables collaborative open language modeling over regulated or proprietary corpora while guaranteeing verifiable data opt-out at inference."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:e173b73039047aa35df46556c3efd0499e7fbc8d7632c398b79fe6d7f1463fb6",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:e173b73039047aa35df46556c3efd0499e7fbc8d7632c398b79fe6d7f1463fb6",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://arxiv.org/abs/2507.07024"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:allenai/arxiv-2507-07024"
+        ],
+        "/architecture/license": [
+          "source:allenai/arxiv-2507-07024"
+        ],
+        "/architecture/parameters/total": [
+          "source:allenai/arxiv-2507-07024"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:allenai/flexolmo"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "fine_tuning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "code"
+        ],
+        "output": [
+          "text",
+          "code"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "FlexOlmo"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:allenai/allenai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-07-09",
+        "dateStatus": "confirmed",
+        "source": "source:allenai/arxiv-2507-07024",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:allenai/arxiv-2507-07024"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "allenai",
+        "flexolmo",
+        "moe",
+        "data-flexible",
+        "privacy",
+        "apache-2.0",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "reasoning",
+        "code"
+      ]
+    }
+  ],
+  "sources": [
+    "source:allenai/arxiv-2507-07024"
+  ]
+}

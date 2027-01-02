@@ -1,0 +1,106 @@
+{
+  "name": "CAD-Editor",
+  "family": "family:microsoft/cad-models",
+  "publisher": "org:microsoft/microsoft",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "3d-generation",
+    "code"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-07-09",
+    "dateStatus": "confirmed",
+    "source": "source:microsoft/hf-cad-editor",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2025-02-06",
+        "source": "source:microsoft/arxiv-2502-03997",
+        "sourceKind": "benchmark_paper",
+        "note": "CAD-Editor ICML 2025 paper (arXiv:2502.03997) preceded public MIT checkpoint upload."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "locate-infill-cad-llm",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/microsoft/CAD-Editor",
+    "modelCardUrl": "https://huggingface.co/microsoft/CAD-Editor"
+  },
+  "modalities": {
+    "input": [
+      "3d",
+      "text",
+      "code"
+    ],
+    "output": [
+      "3d",
+      "code"
+    ]
+  },
+  "features": {
+    "open_weights": true
+  },
+  "description": {
+    "zh-CN": "CAD-Editor 是微软研究院于 2025 年 7 月以 MIT 许可开放的文本指令驱动三维参数化 CAD 模型局部编辑模型（ICML 2025）。针对既有工业零件的参数化建模历史序列，模型遵循“先定位后填充（Locate-then-Infill）”两阶段范式，并依托自动化视觉语言辅助合成编辑数据训练，精准定位需要改动的特征草图或拉伸参数并完成局部重构，保持其余几何完好无损。",
+    "en": "CAD-Editor is Microsoft Research's July 2025 MIT-licensed open-weights text-guided 3D CAD editing model (ICML 2025) designed to modify existing parametric engineering models from natural-language requests. Adopting a locate-then-infill decomposition trained with automated VLM-assisted synthetic editing triplets, it isolates target sketch or extrusion segments inside a CAD command sequence and regenerates only the requested geometric changes while preserving untouched parts. Restricting regeneration to localized command spans maintains parametric design history and prevents unintended geometric regressions across complex multi-feature 3D CAD assemblies."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:3239c34a681dce8b0ebef92b7750811b30f58885679bc2f81c835bfd89a85324",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:3239c34a681dce8b0ebef92b7750811b30f58885679bc2f81c835bfd89a85324",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/microsoft/CAD-Editor",
+  "tags": [
+    "microsoft",
+    "cad-editor",
+    "cad",
+    "3d-editing",
+    "mit",
+    "open-weights"
+  ],
+  "sources": [
+    "source:microsoft/hf-cad-editor",
+    "source:microsoft/github-cad-editor",
+    "source:microsoft/arxiv-2502-03997"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:microsoft/hf-cad-editor"
+    ],
+    "/architecture/license": [
+      "source:microsoft/hf-cad-editor"
+    ]
+  }
+}

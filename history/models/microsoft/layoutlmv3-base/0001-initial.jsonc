@@ -1,0 +1,214 @@
+{
+  "changeId": "chg-2027-01-02-models-microsoft-layoutlmv3-base-0001",
+  "subject": "model:microsoft/layoutlmv3-base",
+  "subjectPath": "models/microsoft/layoutlmv3-base/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for LayoutLMv3 Base (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "multimodal-document-transformer",
+        "openWeights": true,
+        "license": "CC-BY-NC-SA-4.0",
+        "weightsUrl": "https://huggingface.co/microsoft/layoutlmv3-base",
+        "modelCardUrl": "https://huggingface.co/microsoft/layoutlmv3-base",
+        "parameters": {
+          "total": {
+            "raw": "125M",
+            "approximate": false
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "LayoutLMv3 Base 是微软研究院于 2022 年 4 月以 CC-BY-NC-SA-4.0 许可发布的 125M 参数经典多模态文档智能预训练编码器。作为首个去除外置 CNN 目标检测器、直接线性投影文档图像块并与 OCR 文本及二维布局框在统一 12 层 Transformer 中联合执行掩码语言、掩码图像与词块对齐预训练的模型，它长期被广泛微调于票据抽取、表单解析与文档分类任务。",
+        "en": "LayoutLMv3 Base is Microsoft Research's April 2022 CC-BY-NC-SA-4.0 open-weights 125M-parameter multimodal document AI encoder. Replacing external CNN object detectors with direct linear image-patch embeddings fused with OCR text and 2D bounding-box coordinates inside a unified 12-layer Transformer pretrained with masked language, masked image, and word-patch alignment objectives, it remains a widely adopted backbone for form understanding and receipt extraction. Removing slow external object-detection preprocessing simplifies deployment pipelines and accelerates end-to-end training across invoice parsing, receipt understanding, and visually rich document classification."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features",
+            "/limits"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:d815af6a77e2e5fe218af7bb1c285836f83221de46b9ff242ee94f738446502e",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features",
+            "/limits"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:d815af6a77e2e5fe218af7bb1c285836f83221de46b9ff242ee94f738446502e",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/microsoft/layoutlmv3-base"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:microsoft/hf-layoutlmv3-base"
+        ],
+        "/architecture/license": [
+          "source:microsoft/hf-layoutlmv3-base"
+        ],
+        "/architecture/parameters/total": [
+          "source:microsoft/hf-layoutlmv3-base"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:microsoft/layoutlm"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "vision": true,
+        "fine_tuning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 512
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "document",
+          "image",
+          "text"
+        ],
+        "output": [
+          "embedding",
+          "structured-data"
+        ],
+        "ingestionPaths": {
+          "image": "native",
+          "document": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LayoutLMv3 Base"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "workhorse",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:microsoft/microsoft"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2022-04-18",
+        "dateStatus": "confirmed",
+        "source": "source:microsoft/hf-layoutlmv3-base",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:microsoft/hf-layoutlmv3-base",
+        "source:microsoft/arxiv-2204-08387"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "microsoft",
+        "layoutlm",
+        "layoutlmv3",
+        "document-ai",
+        "ocr",
+        "cc-by-nc-sa-4.0",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "ocr",
+        "classification",
+        "image-understanding"
+      ]
+    }
+  ],
+  "sources": [
+    "source:microsoft/hf-layoutlmv3-base",
+    "source:microsoft/arxiv-2204-08387"
+  ]
+}

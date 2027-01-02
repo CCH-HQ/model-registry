@@ -1,0 +1,96 @@
+{
+  "name": "Guided Diffusion (ADM)",
+  "family": "family:openai/openai-diffusion",
+  "publisher": "org:openai/openai",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "image-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2021-05-11",
+    "dateStatus": "confirmed",
+    "source": "source:openai/arxiv-2105-05233",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "diffusion-unet",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://github.com/openai/guided-diffusion",
+    "modelCardUrl": "https://github.com/openai/guided-diffusion"
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "image_output": true
+  },
+  "description": {
+    "zh-CN": "Guided Diffusion（ADM）是 OpenAI 在 2021 年 5 月随论文《Diffusion Models Beat GANs on Image Synthesis》发布的 MIT 许可开放权重像素空间图像扩散模型。该模型在 U-Net 中系统引入多头注意力分辨率配置、自适应组归一化与 BigGAN 残差上下采样模块，并提出分类器梯度引导机制实现保真度与多样性的显式权衡，涵盖 64 至 512 像素多分辨率检查点。",
+    "en": "Guided Diffusion (ADM, Ablated Diffusion Model) is OpenAI's MIT-licensed open-weights pixel-space image diffusion model released in May 2021 alongside the paper Diffusion Models Beat GANs on Image Synthesis. It refines the diffusion U-Net architecture with multi-resolution attention, adaptive group normalization, and BigGAN residual blocks, while introducing classifier guidance to trade off sample fidelity and diversity during reverse sampling across ImageNet 64x64, 128x128, 256x256, and 512x512 upsampling and generation checkpoints. Released alongside full training and classifier-guided sampling code, its architectural refinements directly informed subsequent latent diffusion and text-to-image model generations."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:eb2b3f1e739b4db702953bf112a3f7fc64abd094820d84b363eab54cb43cf2e1",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:eb2b3f1e739b4db702953bf112a3f7fc64abd094820d84b363eab54cb43cf2e1",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/openai/guided-diffusion",
+  "tags": [
+    "openai",
+    "guided-diffusion",
+    "adm",
+    "diffusion",
+    "image-generation",
+    "mit",
+    "open-weights"
+  ],
+  "sources": [
+    "source:openai/arxiv-2105-05233",
+    "source:openai/github-guided-diffusion"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:openai/arxiv-2105-05233"
+    ],
+    "/architecture/license": [
+      "source:openai/arxiv-2105-05233"
+    ]
+  }
+}

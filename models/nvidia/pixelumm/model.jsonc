@@ -1,0 +1,107 @@
+{
+  "name": "PixelUMM",
+  "family": "family:nvidia/pixelumm",
+  "publisher": "org:nvidia/nvidia",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "image-understanding",
+    "video-understanding",
+    "image-generation",
+    "video-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-10-01",
+    "dateStatus": "confirmed",
+    "source": "source:nvidia/hf-pixelumm",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "encoder-free-unified-multimodal",
+    "openWeights": true,
+    "license": "NVIDIA Non-Commercial License",
+    "weightsUrl": "https://huggingface.co/nvidia/PixelUMM",
+    "modelCardUrl": "https://huggingface.co/nvidia/PixelUMM"
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "video",
+      "text"
+    ],
+    "output": [
+      "image",
+      "video",
+      "text"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "video": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true,
+    "video_input": true,
+    "image_output": true
+  },
+  "description": {
+    "zh-CN": "PixelUMM 是 NVIDIA 多伦多实验室于 2026 年 10 月开源的无外置视觉编码器（Encoder-Free）统一图像与视频理解生成多模态模型。模型摒弃传统拼接冻结 ViT 视觉编码器与独立扩散 VAE 的异构设计，直接基于原始像素块在单一统一主干内联合学习文本理解、图像问答、视频理解与文生图及视频生成任务，探索端到端原生多模态架构新范式。",
+    "en": "PixelUMM is NVIDIA Toronto AI Lab's October 2026 open-weights encoder-free unified multimodal model handling image and video understanding alongside visual generation inside a single end-to-end architecture. Eliminating separate frozen ViT perception encoders, PixelUMM processes raw visual patches directly alongside text tokens to unify visual QA, video comprehension, and image-video synthesis under one coherent backbone. Treating visual perception and synthesis uniformly at the pixel-patch level simplifies multimodal scaling and removes representation mismatches between external encoders and generative decoders."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:1eaeda10d485d08de3695820430cabfe742cd00bd458ce9a30bf050f955e381b",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:1eaeda10d485d08de3695820430cabfe742cd00bd458ce9a30bf050f955e381b",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/nv-tlabs/PixelUMM",
+  "tags": [
+    "nvidia",
+    "pixelumm",
+    "encoder-free",
+    "unified-multimodal",
+    "video-generation",
+    "open-weights"
+  ],
+  "sources": [
+    "source:nvidia/hf-pixelumm",
+    "source:nvidia/github-pixelumm"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:nvidia/hf-pixelumm"
+    ],
+    "/architecture/license": [
+      "source:nvidia/hf-pixelumm"
+    ]
+  }
+}

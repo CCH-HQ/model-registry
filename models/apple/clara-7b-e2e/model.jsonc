@@ -1,0 +1,117 @@
+{
+  "name": "CLaRa-7B-E2E",
+  "family": "family:apple/clara",
+  "publisher": "org:apple/apple",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "text-generation",
+    "search",
+    "rerank",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "flagship",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-12-02",
+    "dateStatus": "confirmed",
+    "source": "source:apple/hf-clara-7b-e2e",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2025-11-24",
+        "source": "source:apple/arxiv-2511-18659",
+        "sourceKind": "benchmark_paper",
+        "note": "CLaRa paper (arXiv:2511.18659) published shortly before Hugging Face checkpoint release."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "end-to-end-latent-rag-llm",
+    "openWeights": true,
+    "license": "Apple Machine Learning Research Model License",
+    "weightsUrl": "https://huggingface.co/apple/CLaRa-7B-E2E",
+    "modelCardUrl": "https://huggingface.co/apple/CLaRa-7B-E2E",
+    "parameters": {
+      "total": {
+        "raw": "7B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "document"
+    ],
+    "output": [
+      "text",
+      "embedding"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "reasoning": true
+  },
+  "description": {
+    "zh-CN": "CLaRa-7B-E2E 是 Apple 于 2025 年 12 月发布的 CLaRa 家族旗舰端到端联合优化模型，借助可微分 Top-k 选择器将查询检索、文档连续潜在压缩与答案生成三大环节统一在单一语言建模损失函数下端到端训练。该架构使检索相关性排序直接服务于最终推理准确度，无需独立训练外部重排器即可完成紧凑高效的检索增强生成。",
+    "en": "CLaRa-7B-E2E is Apple's December 2025 flagship open-weights end-to-end Continuous Latent Reasoning model jointly training retrieval, continuous document compression, and answer generation under a single language-modeling objective via a differentiable top-k selector. By aligning document selection directly with downstream generative reasoning inside a unified 7B-class backbone, CLaRa-7B-E2E removes pipeline disconnect between external retrievers and RAG generators. End-to-end gradient flow from answer generation back into differentiable document selection trains the retriever and compressed reader jointly for coherent multi-hop reasoning."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:bf25eff0827cd914c7187663a89c7524a64473273daae6f9ff54b7427600721d",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:bf25eff0827cd914c7187663a89c7524a64473273daae6f9ff54b7427600721d",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/apple/CLaRa-7B-E2E",
+  "tags": [
+    "apple",
+    "clara",
+    "rag",
+    "end-to-end",
+    "differentiable-retrieval",
+    "open-weights"
+  ],
+  "sources": [
+    "source:apple/hf-clara-7b-e2e",
+    "source:apple/arxiv-2511-18659"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:apple/hf-clara-7b-e2e"
+    ],
+    "/architecture/license": [
+      "source:apple/hf-clara-7b-e2e"
+    ],
+    "/architecture/parameters/total": [
+      "source:apple/hf-clara-7b-e2e"
+    ]
+  }
+}

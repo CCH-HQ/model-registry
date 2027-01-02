@@ -1,0 +1,189 @@
+{
+  "changeId": "chg-2027-01-02-models-nvidia-vipe-0001",
+  "subject": "model:nvidia/vipe",
+  "subjectPath": "models/nvidia/vipe/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for ViPE (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dynamic-video-slam-depth-engine",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://github.com/nv-tlabs/vipe",
+        "modelCardUrl": "https://research.nvidia.com/labs/toronto-ai/vipe"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "ViPE（Video Pose Engine）是 NVIDIA 多伦多实验室于 2025 年 8 月以 Apache-2.0 协议开源的通用动态视频相机位姿与稠密三维几何标注引擎。针对常规 SfM 在动态运动前景与多样镜头畸变下易失效的难题，ViPE 融合语义动态掩码、几何光流与稠密深度优化，支持对普通针孔、广角及 360 度全景无约束视频快速恢复精确相机内外参轨迹与度量深度。",
+        "en": "ViPE (Video Pose Engine) is NVIDIA Toronto AI Lab's August 2025 Apache-2.0 open-weights 3D geometric perception engine for unconstrained dynamic videos. Combining semantic dynamic-object masking, neural optical flow, and dense bundle adjustment across standard, wide-angle, and 360-degree camera models, ViPE recovers robust camera intrinsics, 6DoF poses, and metric depth maps to annotate massive training corpora for spatial AI models. Handling dynamic foreground actors automatically without manual masks, ViPE turns raw internet and robotic videos into metric camera-pose and depth annotations at scale."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:3a5f5ba1a11e537e7b948b7ea50ea32271609a03c4534ef49422db15b1666b69",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:3a5f5ba1a11e537e7b948b7ea50ea32271609a03c4534ef49422db15b1666b69",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://research.nvidia.com/labs/toronto-ai/vipe"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:nvidia/arxiv-2508-10934"
+        ],
+        "/architecture/license": [
+          "source:nvidia/arxiv-2508-10934"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:nvidia/vipe"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "vision": true,
+        "video_input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "video"
+        ],
+        "output": [
+          "3d",
+          "structured-data"
+        ],
+        "ingestionPaths": {
+          "video": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "ViPE"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:nvidia/nvidia"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-08-12",
+        "dateStatus": "confirmed",
+        "source": "source:nvidia/arxiv-2508-10934",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:nvidia/arxiv-2508-10934"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "nvidia",
+        "vipe",
+        "camera-pose",
+        "3d-geometry",
+        "metric-depth",
+        "apache-2.0",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "video-understanding",
+        "3d-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:nvidia/arxiv-2508-10934"
+  ]
+}

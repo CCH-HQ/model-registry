@@ -1,0 +1,93 @@
+{
+  "name": "WMReward",
+  "family": "family:meta/wmreward",
+  "publisher": "org:meta/meta",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "video-understanding",
+    "decision",
+    "world-simulation"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "research",
+  "release": {
+    "date": "2026-01-15",
+    "dateStatus": "confirmed",
+    "source": "source:meta/arxiv-2601-10553",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "latent-world-reward-model",
+    "openWeights": false
+  },
+  "modalities": {
+    "input": [
+      "video"
+    ],
+    "output": [
+      "structured-data"
+    ],
+    "ingestionPaths": {
+      "video": "native"
+    }
+  },
+  "features": {
+    "open_weights": false,
+    "vision": true,
+    "video_input": true
+  },
+  "description": {
+    "zh-CN": "WMReward 是 Meta FAIR 于 2026 年 1 月发表的基于潜在视频世界模型的物理合理性奖励研究模型，依托大规模人类视频自监督预训练的 V-JEPA 2 世界模型在表征空间衡量候选视频的物理因果预测误差。该奖励信号无需人工标注物理偏好即可在推理期驱动生成式视频模型的 Best-of-N 重排序与搜索优化，显著减少穿模、重力违背与物体畸变现象。",
+    "en": "WMReward is a January 2026 Meta FAIR research reward model that repurposes a pretrained latent video world model (V-JEPA 2) to score the physical plausibility of synthesized videos. Measuring latent future-state prediction surprise without human preference labels, WMReward enables inference-time scaling and best-of-N trajectory selection for video diffusion models, reducing physical artifacts such as gravity violations, impossible collisions, and temporal object morphing. Because reward scores derive directly from latent physical predictability rather than human ratings, the approach scales cleanly across diverse video-generation backbones without retraining."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:3d2abf821faba1a2ebf73e899a18d552973aed2961edc02013407035e3db1f4b",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:3d2abf821faba1a2ebf73e899a18d552973aed2961edc02013407035e3db1f4b",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://facebookresearch.github.io/WMReward/",
+  "tags": [
+    "meta",
+    "wmreward",
+    "v-jepa",
+    "world-model",
+    "physics-reward",
+    "video-generation"
+  ],
+  "sources": [
+    "source:meta/arxiv-2601-10553",
+    "source:meta/project-wmreward"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:meta/arxiv-2601-10553"
+    ]
+  }
+}

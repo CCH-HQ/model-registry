@@ -1,0 +1,128 @@
+{
+  "name": "Hibiki 1B",
+  "family": "family:kyutai/hibiki",
+  "publisher": "org:kyutai/kyutai",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "audio-generation",
+    "audio-understanding",
+    "realtime"
+  ],
+  "positioning": [
+    "open-weights",
+    "lightweight",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-02-05",
+    "dateStatus": "confirmed",
+    "source": "source:kyutai/hf-hibiki-1b",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2025-02-05",
+        "source": "source:kyutai/arxiv-2502-03382",
+        "sourceKind": "benchmark_paper",
+        "note": "Technical paper 'High-Fidelity Simultaneous Speech-To-Speech Translation' (arXiv:2502.03382) released simultaneously."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "audio-language-transformer",
+    "openWeights": true,
+    "license": "CC-BY-4.0",
+    "weightsUrl": "https://huggingface.co/kyutai/hibiki-1b-pytorch-bf16",
+    "modelCardUrl": "https://huggingface.co/kyutai/hibiki-1b-pytorch-bf16",
+    "parameters": {
+      "total": {
+        "raw": "1B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "sampleRatesHz": [
+      24000
+    ]
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "audio",
+      "text"
+    ],
+    "ingestionPaths": {
+      "audio": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "audio_input": true,
+    "audio_output": true,
+    "stream": true
+  },
+  "description": {
+    "zh-CN": "Hibiki 1B 是 Kyutai 于 2025 年 2 月以 CC-BY-4.0 协议开放的 1B 参数端到端实时同声传译语音模型，基于 Moshi 多流音频语言架构与 24 kHz Mimi 神经音频编解码器构建。模型可在接收法语流式语音输入的同时，以极低延迟同步输出英语翻译文本与保留原说话人音色特征的英语合成语音，并通过紧凑规模适配消费级 GPU 与端侧移动设备实时推理。",
+    "en": "Hibiki 1B is Kyutai's February 2025 CC-BY-4.0 open-weights 1B-parameter simultaneous speech-to-speech and speech-to-text translation model built on the Moshi multistream audio-language architecture and 24 kHz Mimi neural audio codec. Streaming French speech input into aligned English text transcripts and English voice output in real time, Hibiki 1B preserves the source speaker's vocal timbre while dynamically adapting translation delay to run interactively on consumer GPUs and edge devices. Distributed with PyTorch, MLX, and Rust Candle inference backends, the compact 1B checkpoint enables low-latency local speech translation experiments without cloud dependencies."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:390402523801de2b27a9b0ce027e6c8f86913a7b7372a1fae86c30b232145fc0",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:390402523801de2b27a9b0ce027e6c8f86913a7b7372a1fae86c30b232145fc0",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/kyutai/hibiki-1b-pytorch-bf16",
+  "tags": [
+    "kyutai",
+    "hibiki",
+    "speech-translation",
+    "simultaneous",
+    "realtime",
+    "cc-by-4.0",
+    "open-weights"
+  ],
+  "sources": [
+    "source:kyutai/hf-hibiki-1b",
+    "source:kyutai/arxiv-2502-03382"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:kyutai/hf-hibiki-1b"
+    ],
+    "/architecture/license": [
+      "source:kyutai/hf-hibiki-1b"
+    ],
+    "/architecture/parameters/total": [
+      "source:kyutai/hf-hibiki-1b"
+    ]
+  }
+}

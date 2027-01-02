@@ -1,0 +1,102 @@
+{
+  "name": "ScreenAI",
+  "family": "family:google/screenai",
+  "publisher": "org:google/deepmind",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "image-understanding",
+    "ocr",
+    "decision"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "research",
+  "release": {
+    "date": "2024-02-07",
+    "dateStatus": "confirmed",
+    "source": "source:google/arxiv-2402-04615",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "encoder-decoder-vlm",
+    "openWeights": false,
+    "parameters": {
+      "total": {
+        "raw": "5B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text",
+      "document"
+    ],
+    "output": [
+      "text"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": false,
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "ScreenAI 是 Google 于 2024 年 2 月发表的面向用户界面屏幕与信息图表理解的视觉语言研究模型，基于 PaLI-3 架构并结合 pix2struct 可变纵横比图像分块策略，最大规模达约 5B 参数。模型引入统一的文本化屏幕标注表示法，将移动应用、网页界面与复杂统计图表映射为结构化元素语义，可执行控件问答、屏幕摘要、元素定位与多步导航推理等界面理解任务。",
+    "en": "ScreenAI is a Google research vision-language model published in February 2024 targeting user interface screens and complex infographics, scaling up to roughly 5B parameters on a PaLI-3 encoder-decoder backbone paired with pix2struct flexible aspect-ratio patching. Using a unified textual screen annotation schema that represents UI elements and chart structures consistently across mobile, web, and desktop layouts, ScreenAI performs screen question answering, navigation prediction, UI element grounding, and visual summarization. Published as a research architecture rather than open weights, the work also contributed open screen-understanding benchmarks and design foundations for subsequent GUI-capable multimodal models."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:fbab36662bcb9463132a65fb376fc21347b6bb0cd8ee5461d106db4a7ed28362",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:fbab36662bcb9463132a65fb376fc21347b6bb0cd8ee5461d106db4a7ed28362",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://arxiv.org/abs/2402.04615",
+  "tags": [
+    "google",
+    "screenai",
+    "pali-3",
+    "pix2struct",
+    "ui-understanding",
+    "infographics"
+  ],
+  "sources": [
+    "source:google/arxiv-2402-04615"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:google/arxiv-2402-04615"
+    ],
+    "/architecture/parameters/total": [
+      "source:google/arxiv-2402-04615"
+    ]
+  }
+}

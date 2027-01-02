@@ -1,0 +1,111 @@
+{
+  "name": "OmniParser v2.0",
+  "family": "family:microsoft/omniparser",
+  "publisher": "org:microsoft/microsoft",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "image-understanding",
+    "ocr",
+    "decision"
+  ],
+  "positioning": [
+    "open-weights",
+    "flagship",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-02-12",
+    "dateStatus": "confirmed",
+    "source": "source:microsoft/hf-omniparser-v2",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2024-08-01",
+        "source": "source:microsoft/arxiv-2408-00203",
+        "sourceKind": "benchmark_paper",
+        "note": "Original OmniParser paper (arXiv:2408.00203) preceded the v2.0 upgraded weights."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "gui-detection-caption-pipeline",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/microsoft/OmniParser-v2.0",
+    "modelCardUrl": "https://huggingface.co/microsoft/OmniParser-v2.0"
+  },
+  "modalities": {
+    "input": [
+      "image"
+    ],
+    "output": [
+      "structured-data",
+      "text"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true,
+    "computer_use": true
+  },
+  "description": {
+    "zh-CN": "OmniParser v2.0 是微软于 2025 年 2 月发布的第二代纯视觉 GUI 屏幕解析模型套件，包含微调后的可交互控件检测器与基于 Florence-2 的轻量功能图标描述模型。相比初版，v2.0 大幅提升了细小界面图标的定位召回率与推理速度，可将任意桌面或移动端截图转换为带编号边界框与语义标签的结构化界面图谱，赋能大语言模型精准操作计算机界面。",
+    "en": "OmniParser v2.0 is Microsoft's February 2025 second-generation open-weights pure-vision GUI screen parsing model suite pairing a fine-tuned interactable element detector with a compact Florence-2 icon captioner. Delivering substantially faster inference and sharper detection of tiny UI icons than v1, it converts raw desktop and mobile screenshots into structured indexed action maps that ground general LLMs and VLMs for computer-use agents. Because its parsing output relies purely on visual screenshots without requiring OS accessibility trees, OmniParser v2.0 generalizes cleanly across web, desktop, and mobile interfaces."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:20207dd7f887474096e2281bf4669a46ca568aa4ec7a9092907d6cfaaddf0218",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:20207dd7f887474096e2281bf4669a46ca568aa4ec7a9092907d6cfaaddf0218",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/microsoft/OmniParser",
+  "tags": [
+    "microsoft",
+    "omniparser",
+    "gui-grounding",
+    "computer-use",
+    "mit",
+    "open-weights"
+  ],
+  "sources": [
+    "source:microsoft/hf-omniparser-v2",
+    "source:microsoft/github-omniparser",
+    "source:microsoft/arxiv-2408-00203"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:microsoft/hf-omniparser-v2"
+    ],
+    "/architecture/license": [
+      "source:microsoft/hf-omniparser-v2"
+    ]
+  }
+}

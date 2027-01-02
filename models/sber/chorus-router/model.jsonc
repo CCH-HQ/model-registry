@@ -1,0 +1,111 @@
+{
+  "name": "CHORUS-Router",
+  "family": "family:sber/chorus",
+  "publisher": "org:sber/sber",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "decision",
+    "classification"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-11-30",
+    "dateStatus": "confirmed",
+    "source": "source:sber/hf-chorus-router",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2026-01-12",
+        "source": "source:sber/arxiv-2601-07206",
+        "sourceKind": "benchmark_paper",
+        "note": "CHORUS routing methodology documented in arXiv:2601.07206."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "decoder-router-transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/ai-forever/CHORUS-router",
+    "modelCardUrl": "https://huggingface.co/ai-forever/CHORUS-router",
+    "parameters": {
+      "total": {
+        "raw": "9.41B",
+        "approximate": false
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "features": {
+    "open_weights": true
+  },
+  "description": {
+    "zh-CN": "CHORUS-Router 是 Sber AI 于 2026 年 11 月以 Apache-2.0 协议发布的 9.41B 参数开放权重多模型路由与查询难度评估模型。系统在用户提示送往后端大模型池之前实时评估任务推理复杂度、知识覆盖需求与不同候选模型的胜率分布，从而将简单请求分流至高效小模型、将复杂推理交由强力模型处理，帮助多模型网关降低推理开销并稳定服务质量。",
+    "en": "CHORUS-Router is Sber AI's November 2026 Apache-2.0 open-weights 9.41B-parameter query-difficulty estimation and multi-LLM routing model. Evaluating incoming prompts prior to generation to estimate reasoning difficulty and expected candidate-model performance, CHORUS-Router dispatches routine queries to lightweight models while escalating complex tasks to stronger models, improving overall cost-quality trade-offs across heterogeneous inference fleets. By predicting query complexity before invoking expensive frontier endpoints, CHORUS-Router helps production serving platforms optimize latency and inference spend across tiered model pools."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:c5046feaedf0df6b1ad007cbdec16cf58f6ba2554016e333f0b528a4cba1a2e7",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:c5046feaedf0df6b1ad007cbdec16cf58f6ba2554016e333f0b528a4cba1a2e7",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/ai-forever/CHORUS-router",
+  "tags": [
+    "sber",
+    "chorus",
+    "llm-router",
+    "decision",
+    "apache-2.0",
+    "open-weights"
+  ],
+  "sources": [
+    "source:sber/hf-chorus-router",
+    "source:sber/arxiv-2601-07206"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:sber/hf-chorus-router"
+    ],
+    "/architecture/license": [
+      "source:sber/hf-chorus-router"
+    ],
+    "/architecture/parameters/total": [
+      "source:sber/hf-chorus-router"
+    ]
+  }
+}

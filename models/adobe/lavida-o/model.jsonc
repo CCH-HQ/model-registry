@@ -1,0 +1,103 @@
+{
+  "name": "Lavida-O",
+  "family": "family:adobe/lavida",
+  "publisher": "org:adobe/adobe",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "image-understanding",
+    "image-generation",
+    "reasoning"
+  ],
+  "positioning": [
+    "specialized"
+  ],
+  "stage": "research",
+  "release": {
+    "date": "2025-09-23",
+    "dateStatus": "confirmed",
+    "source": "source:adobe/arxiv-2509-19244",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "masked-diffusion-mot",
+    "openWeights": false,
+    "parameters": {
+      "total": {
+        "raw": "8.4B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text",
+      "image"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": false,
+    "vision": true,
+    "image_output": true
+  },
+  "description": {
+    "zh-CN": "Lavida-O 是 Adobe Research 于 2025 年 9 月参与发布的 8.4B 参数统一弹性掩码扩散多模态模型，采用弹性混合 Transformer（Elastic-MoT）结构将视觉理解分支与图像生成分支深度融合。模型支持多模态视觉问答、目标指代定位、自然语言图像编辑以及最高 1024×1024 分辨率的层次化文生图，并借助“先规划思考再生成”与推理期迭代反思机制改善复杂场景的空间布局与指令遵循。",
+    "en": "Lavida-O is a September 2025 ~8.4B-parameter unified multimodal masked diffusion model co-authored by Adobe Research using an Elastic Mixture-of-Transformers architecture that couples understanding and generation branches cleanly. Within a single non-autoregressive masked diffusion framework, it performs visual question answering, object grounding, instruction-guided image editing, and stratified high-resolution 1024x1024 text-to-image generation, leveraging planning-before-synthesis and iterative reflection to improve compositional fidelity and spatial reasoning. Its decoupled yet interacting transformer branches let developers explore unified multimodal understanding and non-autoregressive image synthesis inside a single shared diffusion parameter space."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:559d0a324aba995406064b96b263067145144fb75b5af4d01e0a379815979ae6",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:559d0a324aba995406064b96b263067145144fb75b5af4d01e0a379815979ae6",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://arxiv.org/abs/2509.19244",
+  "tags": [
+    "adobe",
+    "lavida-o",
+    "masked-diffusion",
+    "multimodal",
+    "image-generation",
+    "image-editing"
+  ],
+  "sources": [
+    "source:adobe/arxiv-2509-19244"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:adobe/arxiv-2509-19244"
+    ],
+    "/architecture/parameters/total": [
+      "source:adobe/arxiv-2509-19244"
+    ]
+  }
+}

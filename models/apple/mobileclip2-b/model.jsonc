@@ -1,0 +1,101 @@
+{
+  "name": "MobileCLIP2-B",
+  "family": "family:apple/mobileclip",
+  "publisher": "org:apple/apple",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "embedding",
+    "classification",
+    "search",
+    "image-understanding"
+  ],
+  "positioning": [
+    "open-weights",
+    "workhorse"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-08-19",
+    "dateStatus": "confirmed",
+    "source": "source:apple/hf-mobileclip2-b",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "clip-vit-b-16",
+    "openWeights": true,
+    "license": "Apple Machine Learning Research Model License",
+    "weightsUrl": "https://huggingface.co/apple/MobileCLIP2-B",
+    "modelCardUrl": "https://huggingface.co/apple/MobileCLIP2-B"
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "embedding"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "MobileCLIP2-B 是 Apple 于 2025 年 8 月发布的标准 ViT-B/16 视觉塔版本多模态强化 CLIP 编码器，面向需要直接替换既有 OpenCLIP ViT-B/16 权重但希望获得更强跨模态语义对齐质量的应用场景。借助改进型合成标注与集成教师知识蒸馏，其在保持标准 ViT-B 计算拓扑不变的同时显著提升零样本识别、细粒度检索与视觉特征迁移表现。",
+    "en": "MobileCLIP2-B is Apple's August 2025 standard ViT-B/16 checkpoint trained with MobileCLIP2's multimodal reinforced distillation framework under the Apple Machine Learning Research License. Offering a drop-in replacement for conventional OpenCLIP ViT-B/16 pipelines without architecture changes, it upgrades zero-shot visual recognition, cross-modal text-image retrieval, and downstream VLM vision encoding using enriched synthetic captions and strong teacher ensembles. Because its ViT-B/16 topology matches existing OpenCLIP interfaces exactly, developers can upgrade visual-language embeddings immediately without modifying downstream retrieval indexes or VLM adapters."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:bd1eeb95c56080bc3e91432ac9949911080e03c3fe00a9fde78c0b0e85e6d30f",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:bd1eeb95c56080bc3e91432ac9949911080e03c3fe00a9fde78c0b0e85e6d30f",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/apple/MobileCLIP2-B",
+  "tags": [
+    "apple",
+    "mobileclip",
+    "mobileclip2",
+    "vit-b",
+    "clip",
+    "open-weights"
+  ],
+  "sources": [
+    "source:apple/hf-mobileclip2-b",
+    "source:apple/arxiv-2508-20691"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:apple/hf-mobileclip2-b"
+    ],
+    "/architecture/license": [
+      "source:apple/hf-mobileclip2-b"
+    ]
+  }
+}

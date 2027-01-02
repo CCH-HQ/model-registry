@@ -1,0 +1,110 @@
+{
+  "name": "Nemotron-3-Diarization",
+  "family": "family:nvidia/nemo-speech",
+  "publisher": "org:nvidia/nvidia",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "audio-understanding",
+    "realtime"
+  ],
+  "positioning": [
+    "open-weights",
+    "lightweight",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-09-01",
+    "dateStatus": "confirmed",
+    "source": "source:nvidia/hf-nemotron-3-diarization",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "streaming-speaker-diarization",
+    "openWeights": true,
+    "license": "OpenMDW-1.1",
+    "weightsUrl": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
+    "modelCardUrl": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
+    "parameters": {
+      "total": {
+        "raw": "99.2M",
+        "approximate": false
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "structured-data"
+    ],
+    "ingestionPaths": {
+      "audio": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "audio_input": true,
+    "stream": true
+  },
+  "description": {
+    "zh-CN": "Nemotron-3-Diarization 是 NVIDIA 于 2026 年 9 月以 OpenMDW-1.1 协议开放的 99.2M 参数轻量化多说话人日志（Speaker Diarization）专用模型，配套原生 C++ 轻量运行库 NeMo-Speech.cpp 支持跨平台低延迟流式部署。模型面向多人会议纪要、客服通话分离与实时语音转写管线，能够稳定区分重叠发言区间并标注各时段对应说话人身份。",
+    "en": "Nemotron-3-Diarization is NVIDIA's September 2026 99.2M-parameter open-weights speaker diarization model licensed under OpenMDW-1.1 and supported by the lightweight native C++ NeMo-Speech.cpp runtime. Engineered for low-latency streaming and cross-hardware deployment, it accurately segments multi-speaker audio and attributes overlapping speech turns in meetings, call-center transcripts, and real-time voice agent pipelines. Pairing its compact 99.2M-parameter footprint with native C++ inference allows deployment on edge devices, enterprise CPUs, and GPU servers alongside streaming ASR engines."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:ea4f8fcd0ee1017ff6fe69a1cc80159b700f71f47fa1b82245e8d977d7da072b",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:ea4f8fcd0ee1017ff6fe69a1cc80159b700f71f47fa1b82245e8d977d7da072b",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/NVIDIA/NeMo-Speech.cpp",
+  "tags": [
+    "nvidia",
+    "nemotron",
+    "diarization",
+    "speech",
+    "streaming",
+    "openmdw-1.1",
+    "open-weights"
+  ],
+  "sources": [
+    "source:nvidia/hf-nemotron-3-diarization",
+    "source:nvidia/github-nemo-speech-cpp"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:nvidia/hf-nemotron-3-diarization"
+    ],
+    "/architecture/license": [
+      "source:nvidia/hf-nemotron-3-diarization"
+    ],
+    "/architecture/parameters/total": [
+      "source:nvidia/hf-nemotron-3-diarization"
+    ]
+  }
+}

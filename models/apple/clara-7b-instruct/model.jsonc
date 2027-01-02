@@ -1,0 +1,115 @@
+{
+  "name": "CLaRa-7B-Instruct",
+  "family": "family:apple/clara",
+  "publisher": "org:apple/apple",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "text-generation",
+    "search",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized",
+    "workhorse"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-12-02",
+    "dateStatus": "confirmed",
+    "source": "source:apple/hf-clara-7b-instruct",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2025-11-24",
+        "source": "source:apple/arxiv-2511-18659",
+        "sourceKind": "benchmark_paper",
+        "note": "CLaRa paper (arXiv:2511.18659) published shortly before Hugging Face checkpoint release."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "latent-compression-rag-llm",
+    "openWeights": true,
+    "license": "Apple Machine Learning Research Model License",
+    "weightsUrl": "https://huggingface.co/apple/CLaRa-7B-Instruct",
+    "modelCardUrl": "https://huggingface.co/apple/CLaRa-7B-Instruct",
+    "parameters": {
+      "total": {
+        "raw": "7B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "document"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "reasoning": true
+  },
+  "description": {
+    "zh-CN": "CLaRa-7B-Instruct 是 Apple 于 2025 年 12 月发布的 7B 级指令微调连续潜在推理 RAG 模型，承接 CLaRa-7B-Base 的 16x 与 128x连续文档压缩能力并针对多跳问答、开放域知识推理与文档综合指令进行微调。模型直接在压缩后的连续记忆 token上完成推理并生成自然语言答案，有效降低多文档问答的显存占用与预填充延迟。",
+    "en": "CLaRa-7B-Instruct is Apple's December 2025 open-weights 7B-class instruction-tuned Continuous Latent Reasoning model extending CLaRa-7B-Base for multi-hop question answering and knowledge-grounded instruction following. Operating directly over 16x or 128x compressed continuous document memory tokens rather than lengthy raw passages, it answers complex multi-document queries with substantially lower prefill compute and KV-cache overhead. Compressing retrieved passages directly into continuous latent vectors allows multi-document QA workloads to fit far more background evidence inside practical GPU memory budgets."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:0944df24ffaf17aa386d44e0df11b693fa92107c9fbd5ad3f9aa1974d21b6bdf",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:0944df24ffaf17aa386d44e0df11b693fa92107c9fbd5ad3f9aa1974d21b6bdf",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/apple/CLaRa-7B-Instruct",
+  "tags": [
+    "apple",
+    "clara",
+    "rag",
+    "instruct",
+    "document-compression",
+    "open-weights"
+  ],
+  "sources": [
+    "source:apple/hf-clara-7b-instruct",
+    "source:apple/arxiv-2511-18659"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:apple/hf-clara-7b-instruct"
+    ],
+    "/architecture/license": [
+      "source:apple/hf-clara-7b-instruct"
+    ],
+    "/architecture/parameters/total": [
+      "source:apple/hf-clara-7b-instruct"
+    ]
+  }
+}

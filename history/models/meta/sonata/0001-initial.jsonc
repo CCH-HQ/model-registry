@@ -1,0 +1,200 @@
+{
+  "changeId": "chg-2027-01-02-models-meta-sonata-0001",
+  "subject": "model:meta/sonata",
+  "subjectPath": "models/meta/sonata/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for Sonata (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "point-transformer-v3",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/facebook/sonata",
+        "modelCardUrl": "https://huggingface.co/facebook/sonata",
+        "parameters": {
+          "total": {
+            "raw": "108M",
+            "approximate": false
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Sonata 是 Meta 于 2025 年 3 月以 Apache-2.0 协议开放的 108M 参数三维点云自监督表示基础模型，基于 Point Transformer V3 骨干并在 140K个真实与合成三维点云场景上预训练。研究针对点云自监督学习过度依赖局部几何坐标的“几何捷径”问题提出去噪蒸馏与空间一致性约束，学习到可直接线性探测与少样本迁移的语义级三维点表征。",
+        "en": "Sonata is Meta's March 2025 Apache-2.0 open-weights 108M-parameter self-supervised 3D point-cloud representation model built on Point Transformer V3 and trained over 140K indoor and outdoor 3D scenes. Addressing the geometric shortcut collapse common in 3D self-supervised learning through masked self-distillation and spatial feature regularization, Sonata yields rich semantic point features ready for linear probing, 3D segmentation, and embodied scene perception. Pretrained completely without manual 3D annotations, Sonata transfers cleanly to indoor and outdoor LiDAR or RGB-D point clouds with minimal labeled fine-tuning data."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:2eb78370562c8656de5269e5f54ff2a7259954c56a83f3a1e09660ca67723c5b",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:2eb78370562c8656de5269e5f54ff2a7259954c56a83f3a1e09660ca67723c5b",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://github.com/facebookresearch/sonata"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:meta/hf-sonata"
+        ],
+        "/architecture/license": [
+          "source:meta/hf-sonata"
+        ],
+        "/architecture/parameters/total": [
+          "source:meta/hf-sonata"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:meta/sonata"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "fine_tuning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "3d"
+        ],
+        "output": [
+          "embedding",
+          "structured-data"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Sonata"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:meta/meta"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-03-07",
+        "dateStatus": "confirmed",
+        "source": "source:meta/hf-sonata",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:meta/hf-sonata",
+        "source:meta/github-sonata",
+        "source:meta/arxiv-2503-16429"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "meta",
+        "sonata",
+        "point-cloud",
+        "3d",
+        "self-supervised",
+        "ptv3",
+        "apache-2.0",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "3d-generation",
+        "embedding",
+        "classification"
+      ]
+    }
+  ],
+  "sources": [
+    "source:meta/hf-sonata",
+    "source:meta/github-sonata",
+    "source:meta/arxiv-2503-16429"
+  ]
+}

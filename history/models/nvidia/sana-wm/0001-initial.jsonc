@@ -1,0 +1,190 @@
+{
+  "changeId": "chg-2027-01-02-models-nvidia-sana-wm-0001",
+  "subject": "model:nvidia/sana-wm",
+  "subjectPath": "models/nvidia/sana-wm/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for SANA-WM (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "hybrid-linear-dit-world-model",
+        "openWeights": true,
+        "license": "NVIDIA Non-Commercial License",
+        "weightsUrl": "https://github.com/NVlabs/Sana",
+        "modelCardUrl": "https://arxiv.org/abs/2605.15178"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "SANA-WM 是 NVIDIA 研究院于 2026 年 5 月发布的面向分钟级长时程世界建模的混合线性扩散 Transformer（Hybrid Linear DiT）模型。通过把线性复杂度时空注意力与轻量局部窗口建模有机结合，模型大幅缓解了传统全注意力世界模型随生成时长平方膨胀的显存瓶颈，可依据用户控制信号持续推演长达数分钟且场景结构稳定的交互式物理世界视频。",
+        "en": "SANA-WM is NVIDIA Research's May 2026 hybrid linear-attention diffusion Transformer designed for efficient minute-scale interactive world modeling. Replacing quadratic spatiotemporal full attention with hybrid linear attention blocks, SANA-WM dramatically lowers memory and compute scaling over long horizons to generate sustained, spatially stable multi-minute world rollouts conditioned on user control inputs. Running with substantially reduced inference latency compared with dense attention video transformers, SANA-WM unlocks interactive long-horizon environment exploration on single workstation GPUs."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:5e58c39db694a1a9aa4b98ae595e078b21745bd60c1e63afeb6ac13c2423c845",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:5e58c39db694a1a9aa4b98ae595e078b21745bd60c1e63afeb6ac13c2423c845",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://github.com/NVlabs/Sana"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:nvidia/arxiv-2605-15178"
+        ],
+        "/architecture/license": [
+          "source:nvidia/arxiv-2605-15178"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:nvidia/sana"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "vision": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text",
+          "structured-data"
+        ],
+        "output": [
+          "video"
+        ],
+        "ingestionPaths": {
+          "image": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "SANA-WM"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "fast",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:nvidia/nvidia"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-05-14",
+        "dateStatus": "confirmed",
+        "source": "source:nvidia/arxiv-2605-15178",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:nvidia/arxiv-2605-15178"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "nvidia",
+        "sana",
+        "sana-wm",
+        "world-model",
+        "linear-attention",
+        "minute-scale",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "world-simulation",
+        "video-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:nvidia/arxiv-2605-15178"
+  ]
+}

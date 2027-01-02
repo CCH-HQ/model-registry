@@ -1,0 +1,101 @@
+{
+  "name": "RoboTracker-Warp",
+  "family": "family:allenai/robotracker",
+  "publisher": "org:allenai/allenai",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "video-understanding",
+    "decision"
+  ],
+  "positioning": [
+    "open-weights",
+    "flagship",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-11-18",
+    "dateStatus": "confirmed",
+    "source": "source:allenai/hf-robotracker-warp",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "spatiotemporal-point-tracker",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://huggingface.co/allenai/RoboTracker-Warp",
+    "modelCardUrl": "https://huggingface.co/allenai/RoboTracker-Warp"
+  },
+  "modalities": {
+    "input": [
+      "video"
+    ],
+    "output": [
+      "structured-data"
+    ],
+    "ingestionPaths": {
+      "video": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true,
+    "video_input": true
+  },
+  "description": {
+    "zh-CN": "RoboTracker-Warp 是艾伦人工智能研究所（Ai2）于 2026 年 11 月发布的机器人操作点追踪增强变体，按 CC-BY-NC-4.0 许可面向科研开放。相较基础版 RoboTracker，Warp 变体额外引入几何扭曲与视角形变监督强化跨帧外观对应建模，在快速相机摆动、大角度物体翻转与长时间机械臂遮挡重现场景中进一步提升关键点轨迹追踪精度与鲁棒性。",
+    "en": "RoboTracker-Warp is Ai2's November 2026 CC-BY-NC-4.0 enhanced variant of RoboTracker for real-world robotic manipulation point tracking. Incorporating explicit geometric warping and cross-frame correspondence supervision atop the base tracker, RoboTracker-Warp strengthens long-horizon keypoint recovery across rapid camera sweeps, large object rotations, and extended robotic gripper occlusions in academic manipulation benchmarks. By explicitly modeling cross-frame geometric warps alongside appearance features, it maintains stable point correspondences even when grippers temporarily block target objects completely."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:e7de6f76e902720636ad219f1b289cff0b4e10f7b8d01947df035cc53aafcb97",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:e7de6f76e902720636ad219f1b289cff0b4e10f7b8d01947df035cc53aafcb97",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/allenai/robotrack",
+  "tags": [
+    "allenai",
+    "robotracker",
+    "point-tracking",
+    "robotics",
+    "cc-by-nc-4.0",
+    "open-weights"
+  ],
+  "sources": [
+    "source:allenai/hf-robotracker-warp",
+    "source:allenai/github-robotrack",
+    "source:allenai/arxiv-2611-35306"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:allenai/hf-robotracker-warp"
+    ],
+    "/architecture/license": [
+      "source:allenai/hf-robotracker-warp"
+    ]
+  }
+}

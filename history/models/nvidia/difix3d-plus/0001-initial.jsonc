@@ -1,0 +1,209 @@
+{
+  "changeId": "chg-2027-01-02-models-nvidia-difix3d-plus-0001",
+  "subject": "model:nvidia/difix3d-plus",
+  "subjectPath": "models/nvidia/difix3d-plus/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for Difix3D+ (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "single-step-image-diffusion",
+        "openWeights": true,
+        "license": "NVIDIA Non-Commercial License",
+        "weightsUrl": "https://huggingface.co/nvidia/difix",
+        "modelCardUrl": "https://huggingface.co/nvidia/difix",
+        "parameters": {
+          "total": {
+            "raw": "866M",
+            "approximate": false
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Difix3D+ 是 NVIDIA 多伦多实验室于 2025 年 6 月发布的 866M 参数单步图像扩散三维重建增强模型，专攻三维高斯泼溅（3DGS）与神经辐射场（NeRF）在稀疏输入视角下出现的新视角渲染重影、空洞与浮空噪声问题。模型结合邻近参考真值视图在单步推理内即可修复畸变画面，并支持在三维重建迭代过程中作为闭环伪真值监督持续精修底层三维表示。",
+        "en": "Difix3D+ is NVIDIA Toronto AI Lab's June 2025 866M-parameter open-weights single-step image diffusion model for enhancing 3D Gaussian Splatting (3DGS) and NeRF reconstructions under sparse or under-constrained viewpoints. Conditioned on rendered novel views alongside nearby reference views, it removes floaters and geometric artifacts in one forward pass and feeds cleaned frames back into iterative 3D reconstruction refinement. Because each enhancement pass completes in a single diffusion step, Difix3D+ integrates practically into rapid 3DGS optimization loops and real-time novel-view rendering pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:89ff3ecda3fceaf3650a12a3f8f9032421eb1ebada98da2a08757a3f11b176e2",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:89ff3ecda3fceaf3650a12a3f8f9032421eb1ebada98da2a08757a3f11b176e2",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://github.com/nv-tlabs/Difix3D"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:nvidia/hf-difix"
+        ],
+        "/architecture/license": [
+          "source:nvidia/hf-difix"
+        ],
+        "/architecture/parameters/total": [
+          "source:nvidia/hf-difix"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:nvidia/difix3d"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "vision": true,
+        "image_output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "image"
+        ],
+        "ingestionPaths": {
+          "image": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Difix3D+"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "fast",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:nvidia/nvidia"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-06-03",
+        "dateStatus": "confirmed",
+        "source": "source:nvidia/hf-difix",
+        "sourceKind": "model_card",
+        "earlierSignals": [
+          {
+            "date": "2025-03-03",
+            "source": "source:nvidia/arxiv-2503-01774",
+            "sourceKind": "benchmark_paper",
+            "note": "Difix3D+ paper (arXiv:2503.01774) published ahead of Hugging Face weight upload."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:nvidia/hf-difix",
+        "source:nvidia/arxiv-2503-01774"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "nvidia",
+        "difix3d",
+        "3dgs",
+        "nerf",
+        "novel-view",
+        "diffusion",
+        "866m",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "3d-generation",
+        "image-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:nvidia/hf-difix",
+    "source:nvidia/arxiv-2503-01774"
+  ]
+}

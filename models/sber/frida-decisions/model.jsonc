@@ -1,0 +1,106 @@
+{
+  "name": "FRIDA-Decisions",
+  "family": "family:sber/frida-orbit",
+  "publisher": "org:sber/sber",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "decision",
+    "classification",
+    "moderation",
+    "rerank"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-10-02",
+    "dateStatus": "confirmed",
+    "source": "source:sber/hf-frida-decisions",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "t5-encoder",
+    "openWeights": true,
+    "license": "MIT",
+    "weightsUrl": "https://huggingface.co/ai-forever/FRIDA-Decisions",
+    "modelCardUrl": "https://huggingface.co/ai-forever/FRIDA-Decisions",
+    "parameters": {
+      "total": {
+        "raw": "823M",
+        "approximate": false
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "structured-data"
+    ]
+  },
+  "features": {
+    "open_weights": true
+  },
+  "description": {
+    "zh-CN": "FRIDA-Decisions 是 Sber AI 于 2026 年 10 月以 MIT 许可发布的 823M 参数双语（俄语/英语）通用决策与路由编码器模型，基于 FRED-T5 编码器主干在 FRIDA 语义表征体系上扩展。模型通过统一自然语言指令前缀在单次前向计算中完成零样本意图分类、内容安全护栏判定、查询路由与文档相关性评分，适合高吞吐企业检索与智能体编排网关。",
+    "en": "FRIDA-Decisions is Sber AI's October 2026 MIT-licensed open-weights 823M-parameter Russian-English decision and routing encoder built on the FRED-T5 encoder backbone within the FRIDA representation family. Accepting task instructions directly alongside input queries, it executes zero-shot intent classification, content safety guardrail checks, query routing, and relevance scoring in a single encoder pass for high-throughput enterprise orchestration. Replacing heavyweight generative judge calls with a compact bidirectional encoder allows low-latency batch classification, policy gating, and semantic routing across Russian and English services."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:7e78896ad194bf02245a324a14300f06ca444f8cc3e8e1200c08dff4ca50fc0f",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:7e78896ad194bf02245a324a14300f06ca444f8cc3e8e1200c08dff4ca50fc0f",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/ai-forever/FRIDA-Decisions",
+  "tags": [
+    "sber",
+    "frida",
+    "decision",
+    "classification",
+    "guardrails",
+    "routing",
+    "mit",
+    "open-weights"
+  ],
+  "sources": [
+    "source:sber/hf-frida-decisions"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:sber/hf-frida-decisions"
+    ],
+    "/architecture/license": [
+      "source:sber/hf-frida-decisions"
+    ],
+    "/architecture/parameters/total": [
+      "source:sber/hf-frida-decisions"
+    ]
+  }
+}

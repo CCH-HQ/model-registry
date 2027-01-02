@@ -1,0 +1,197 @@
+{
+  "changeId": "chg-2027-01-02-models-nvidia-pixelumm-0001",
+  "subject": "model:nvidia/pixelumm",
+  "subjectPath": "models/nvidia/pixelumm/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for PixelUMM (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder-free-unified-multimodal",
+        "openWeights": true,
+        "license": "NVIDIA Non-Commercial License",
+        "weightsUrl": "https://huggingface.co/nvidia/PixelUMM",
+        "modelCardUrl": "https://huggingface.co/nvidia/PixelUMM"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "PixelUMM 是 NVIDIA 多伦多实验室于 2026 年 10 月开源的无外置视觉编码器（Encoder-Free）统一图像与视频理解生成多模态模型。模型摒弃传统拼接冻结 ViT 视觉编码器与独立扩散 VAE 的异构设计，直接基于原始像素块在单一统一主干内联合学习文本理解、图像问答、视频理解与文生图及视频生成任务，探索端到端原生多模态架构新范式。",
+        "en": "PixelUMM is NVIDIA Toronto AI Lab's October 2026 open-weights encoder-free unified multimodal model handling image and video understanding alongside visual generation inside a single end-to-end architecture. Eliminating separate frozen ViT perception encoders, PixelUMM processes raw visual patches directly alongside text tokens to unify visual QA, video comprehension, and image-video synthesis under one coherent backbone. Treating visual perception and synthesis uniformly at the pixel-patch level simplifies multimodal scaling and removes representation mismatches between external encoders and generative decoders."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:1eaeda10d485d08de3695820430cabfe742cd00bd458ce9a30bf050f955e381b",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:1eaeda10d485d08de3695820430cabfe742cd00bd458ce9a30bf050f955e381b",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://github.com/nv-tlabs/PixelUMM"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:nvidia/hf-pixelumm"
+        ],
+        "/architecture/license": [
+          "source:nvidia/hf-pixelumm"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:nvidia/pixelumm"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "vision": true,
+        "video_input": true,
+        "image_output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "video",
+          "text"
+        ],
+        "output": [
+          "image",
+          "video",
+          "text"
+        ],
+        "ingestionPaths": {
+          "image": "native",
+          "video": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "PixelUMM"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:nvidia/nvidia"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-10-01",
+        "dateStatus": "confirmed",
+        "source": "source:nvidia/hf-pixelumm",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:nvidia/hf-pixelumm",
+        "source:nvidia/github-pixelumm"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "nvidia",
+        "pixelumm",
+        "encoder-free",
+        "unified-multimodal",
+        "video-generation",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "image-understanding",
+        "video-understanding",
+        "image-generation",
+        "video-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:nvidia/hf-pixelumm",
+    "source:nvidia/github-pixelumm"
+  ]
+}

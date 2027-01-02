@@ -1,0 +1,190 @@
+{
+  "changeId": "chg-2027-01-02-models-google-wavenet-0001",
+  "subject": "model:google/wavenet",
+  "subjectPath": "models/google/wavenet/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for WaveNet (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "dilated-causal-cnn",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "WaveNet 是 Google DeepMind 于 2016 年 9 月提出的里程碑式原始音频波形深度自回归生成模型，摒弃传统拼接式与参数式语音合成管线，直接以每秒 16 kHz 及以上频率逐采样点预测音频幅值分布。模型通过指数级扩张的空洞因果卷积、残差跳连与门控激活单元捕获长程声学依赖，支持基于语言学特征的多说话人语音合成、音乐片段生成及音素声学识别。",
+        "en": "WaveNet is Google DeepMind's landmark September 2016 deep autoregressive generative model for raw audio waveforms, directly modeling per-sample amplitude probabilities at 16 kHz and above rather than relying on concatenative or parametric speech pipelines. Utilizing stacked exponentially dilated causal convolutions, gated activation units, and residual skip connections to expand receptive fields efficiently, WaveNet enables natural multi-speaker text-to-speech when conditioned on linguistic features, raw musical audio synthesis, and acoustic modeling. Its dilated causal convolution design became a foundational neural vocoder paradigm across modern speech synthesis, voice conversion, and generative audio research."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features",
+            "/limits"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:6289e3568b578794e8eeaa96ca413ffb7174354eba866ab2fffaaadd60b0e02b",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features",
+            "/limits"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:6289e3568b578794e8eeaa96ca413ffb7174354eba866ab2fffaaadd60b0e02b",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://arxiv.org/abs/1609.03499"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:google/arxiv-1609-03499"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:google/wavenet"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": false,
+        "audio_output": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "sampleRatesHz": [
+          16000
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "audio"
+        ],
+        "output": [
+          "audio"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "WaveNet"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2016-09-12",
+        "dateStatus": "confirmed",
+        "source": "source:google/arxiv-1609-03499",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:google/arxiv-1609-03499"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "research"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "google",
+        "deepmind",
+        "wavenet",
+        "tts",
+        "vocoder",
+        "raw-audio",
+        "waveform"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "audio-generation",
+        "tts",
+        "music"
+      ]
+    }
+  ],
+  "sources": [
+    "source:google/arxiv-1609-03499"
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "changeId": "chg-2027-01-02-models-adobe-long-lrm-0001",
+  "subject": "model:adobe/long-lrm",
+  "subjectPath": "models/adobe/long-lrm/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for Long-LRM (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "hybrid-mamba2-transformer",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Long-LRM 是 Adobe Research 于 2024 年 10 月发表的长序列场景级大型三维重建模型，面向宽视野复杂室内外环境的快速 3D 高斯泼溅重建。架构将线性复杂度的 Mamba2 状态空间块与全局自注意力 Transformer 块交替组合，配合token 合并压缩策略，可在单次前向推理中同时处理多达 32 张 960×540 高清视角与约 250K 图像块 token，在数秒内输出完整 3D 高斯场景。",
+        "en": "Long-LRM is an October 2024 Adobe Research feed-forward 3D scene reconstruction model designed for wide-coverage 3D Gaussian Splatting from many sparse input views. Combining linear-complexity Mamba2 state-space layers with global self-attention Transformer blocks and token merging, Long-LRM processes up to 32 high-resolution 960x540 images—roughly 250K patch tokens—in a single forward pass, reconstructing complete room-scale and outdoor 3D Gaussian scenes within seconds without per-scene optimization. By avoiding iterative per-scene optimization, the architecture brings multi-view 3D Gaussian scene capture closer to interactive workflows for architecture, robotics, and spatial media."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:5c992ce607194cadfe122ce0554fbffa3d90a6bf699e526b369555380bb4fb94",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:5c992ce607194cadfe122ce0554fbffa3d90a6bf699e526b369555380bb4fb94",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://arxiv.org/abs/2410.12781"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:adobe/arxiv-2410-12781"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:adobe/lrm"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": false,
+        "vision": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "3d"
+        ],
+        "ingestionPaths": {
+          "image": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Long-LRM"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:adobe/adobe"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-10-16",
+        "dateStatus": "confirmed",
+        "source": "source:adobe/arxiv-2410-12781",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:adobe/arxiv-2410-12781"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "research"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "adobe",
+        "long-lrm",
+        "mamba2",
+        "gaussian-splatting",
+        "3d-reconstruction",
+        "3d-generation"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "3d-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:adobe/arxiv-2410-12781"
+  ]
+}

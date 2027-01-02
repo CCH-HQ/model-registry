@@ -1,0 +1,107 @@
+{
+  "name": "Switch-Base-8",
+  "family": "family:google/switch-transformers",
+  "publisher": "org:google/deepmind",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "text-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2021-01-11",
+    "dateStatus": "confirmed",
+    "source": "source:google/arxiv-2101-03961",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "moe-encoder-decoder",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/google/switch-base-8",
+    "modelCardUrl": "https://huggingface.co/google/switch-base-8",
+    "parameters": {
+      "total": {
+        "raw": "620M",
+        "approximate": true
+      },
+      "activePerToken": {
+        "raw": "223M",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "fine_tuning": true
+  },
+  "description": {
+    "zh-CN": "Switch-Base-8 是 Google 发布的稀疏混合专家（MoE）T5 编码器-解码器开放权重模型，按 Apache-2.0 协议开放，在总计约 620M 参数中配置 8 组前馈专家并采用 Top-1 单专家路由，使每 个 token的激活计算量与常规约 223M 的 T5-Base 持平。模型在 C4 语料上经跨度去噪预训练并辅以负载均衡损失，适合作为稀疏 MoE 路由研究与高效下游序列微调的标准开源基线。",
+    "en": "Switch-Base-8 is Google's Apache-2.0 open-weights sparse Mixture-of-Experts encoder-decoder checkpoint from the Switch Transformers architecture. Replacing dense feed-forward blocks with 8 sparse experts routed via simplified top-1 gating, it expands total capacity to roughly 620M parameters while keeping per-token active compute aligned with a ~223M T5-Base model. Pretrained on C4 with auxiliary load-balancing loss, Switch-Base-8 is widely used for MoE routing research, expert distillation, and downstream sequence-to-sequence fine-tuning. Although its sparse routing layer introduces modest memory overhead across experts, per-example inference cost stays comparable to a dense Base encoder-decoder model."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:b6fb73db1a42e23fdfe7d0c081ff558245f5d6e32e8e8e76d35b513a0093cfa4",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:b6fb73db1a42e23fdfe7d0c081ff558245f5d6e32e8e8e76d35b513a0093cfa4",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/google/switch-base-8",
+  "tags": [
+    "google",
+    "switch-transformers",
+    "moe",
+    "sparse",
+    "apache-2.0",
+    "open-weights"
+  ],
+  "sources": [
+    "source:google/arxiv-2101-03961",
+    "source:google/hf-switch-base-8"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:google/arxiv-2101-03961"
+    ],
+    "/architecture/license": [
+      "source:google/arxiv-2101-03961"
+    ],
+    "/architecture/parameters/total": [
+      "source:google/arxiv-2101-03961"
+    ]
+  }
+}

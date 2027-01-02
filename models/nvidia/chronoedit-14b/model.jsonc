@@ -1,0 +1,120 @@
+{
+  "name": "ChronoEdit-14B",
+  "family": "family:nvidia/chronoedit",
+  "publisher": "org:nvidia/nvidia",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "image-generation",
+    "video-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "flagship",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-10-28",
+    "dateStatus": "confirmed",
+    "source": "source:nvidia/hf-chronoedit-14b",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2025-10-05",
+        "source": "source:nvidia/arxiv-2510-04290",
+        "sourceKind": "benchmark_paper",
+        "note": "ChronoEdit paper (arXiv:2510.04290) introduced temporal-reasoning image editing ahead of Apache-2.0 Diffusers weights."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "temporal-diffusion-editor",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/nvidia/ChronoEdit-14B-Diffusers",
+    "modelCardUrl": "https://huggingface.co/nvidia/ChronoEdit-14B-Diffusers",
+    "parameters": {
+      "total": {
+        "raw": "16.4B",
+        "approximate": false
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "image",
+      "video"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true,
+    "image_output": true
+  },
+  "description": {
+    "zh-CN": "ChronoEdit-14B 是 NVIDIA 研究院于 2025 年 10 月以 Apache-2.0 许可开放的 16.4B 总参数时序推理图像编辑模型，基于大型视频扩散骨干构建。模型把图像编辑视为输入帧与编辑后目标帧之间的物理演进轨迹，先生成短暂的隐式中间过渡推演帧再精准定格最终编辑画面，在物体位移、姿态变化、镜像反射与物理交互修改中保持高度一致的背景与光照结构。",
+    "en": "ChronoEdit-14B is NVIDIA Research's October 2025 Apache-2.0 open-weights 16.4B-parameter temporal-reasoning image editing model built atop a large video diffusion backbone. Framing image editing as a short physical trajectory between input and edited frames with intermediate temporal reasoning steps, it maintains faithful lighting, reflections, object permanence, and realistic physical interactions across demanding compositional and action edits. By allocating dedicated reasoning frames prior to generating the final edited image, ChronoEdit-14B handles complex viewpoint, lighting, and physical state transitions cleanly."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:8742efa90becc56dc8dc7e5c6fd9a9480b65c829adaabc16c77601c8484874f5",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:8742efa90becc56dc8dc7e5c6fd9a9480b65c829adaabc16c77601c8484874f5",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/nv-tlabs/ChronoEdit",
+  "tags": [
+    "nvidia",
+    "chronoedit",
+    "image-editing",
+    "physical-consistency",
+    "apache-2.0",
+    "14b",
+    "open-weights"
+  ],
+  "sources": [
+    "source:nvidia/hf-chronoedit-14b",
+    "source:nvidia/arxiv-2510-04290"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:nvidia/hf-chronoedit-14b"
+    ],
+    "/architecture/license": [
+      "source:nvidia/hf-chronoedit-14b"
+    ],
+    "/architecture/parameters/total": [
+      "source:nvidia/hf-chronoedit-14b"
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "name": "SAM 3D Body (ViT-H)",
+  "family": "family:meta/sam",
+  "publisher": "org:meta/meta",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "3d-generation",
+    "image-understanding"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-11-19",
+    "dateStatus": "confirmed",
+    "source": "source:meta/hf-sam-3d-body-vith",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "promptable-3d-mesh-transformer",
+    "openWeights": true,
+    "license": "SAM License",
+    "weightsUrl": "https://huggingface.co/facebook/sam-3d-body-vith",
+    "modelCardUrl": "https://huggingface.co/facebook/sam-3d-body-vith"
+  },
+  "modalities": {
+    "input": [
+      "image"
+    ],
+    "output": [
+      "3d"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "SAM 3D Body (ViT-H) 是 Meta 于 2025 年 11 月随 SAM 3D Body 系列同步开放的 ViT-Huge 骨干版本三维人体网格重建模型，共享与 DINOv3 版本一致的可提示编码器-解码器框架及 Momentum Human Rig（MHR）人体参数化体系。通过标准 ViT-H 视觉编码器在单张图像上恢复全身姿态、体型及手足细节，为既有 ViT 视觉管线与人体姿态研究提供兼容的高精度开放权重方案。",
+    "en": "SAM 3D Body (ViT-H) is the ViT-Huge backbone variant of Meta's November 2025 open-weights promptable 3D human mesh recovery architecture, sharing the same prompt-conditioned decoder and Momentum Human Rig (MHR) representation as SAM 3D Body (DINOv3). Reconstructing full-body pose, shape, hands, and feet from single in-the-wild images with optional mask or keypoint prompts, it offers an alternative standard ViT-H encoder checkpoint for human-centric 3D vision workflows. Maintaining identical prompt inputs and MHR parametric outputs allows direct architectural comparisons between standard ViT-Huge and DINOv3 encoders across human mesh recovery benchmarks."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:15301a08fdc5863c7db8d2ee8de34fe2359ebb7f97dbd585fc2c2378cd0c8602",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:15301a08fdc5863c7db8d2ee8de34fe2359ebb7f97dbd585fc2c2378cd0c8602",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/facebookresearch/sam-3d-body",
+  "tags": [
+    "meta",
+    "sam",
+    "sam-3d-body",
+    "vit-h",
+    "human-mesh",
+    "3d-reconstruction",
+    "open-weights"
+  ],
+  "sources": [
+    "source:meta/hf-sam-3d-body-vith",
+    "source:meta/github-sam-3d-body"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:meta/hf-sam-3d-body-vith"
+    ],
+    "/architecture/license": [
+      "source:meta/hf-sam-3d-body-vith"
+    ]
+  }
+}

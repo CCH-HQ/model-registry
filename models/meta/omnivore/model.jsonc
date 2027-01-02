@@ -1,0 +1,117 @@
+{
+  "name": "Omnivore (Swin-L)",
+  "family": "family:meta/omnivore",
+  "publisher": "org:meta/meta",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "classification",
+    "image-understanding",
+    "video-understanding"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2022-01-20",
+    "dateStatus": "confirmed",
+    "source": "source:meta/arxiv-2201-08377",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "swin-transformer-3d",
+    "openWeights": true,
+    "license": "CC-BY-NC-4.0",
+    "weightsUrl": "https://github.com/facebookresearch/omnivore",
+    "modelCardUrl": "https://github.com/facebookresearch/omnivore",
+    "parameters": {
+      "total": {
+        "raw": "197M",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "video",
+      "3d"
+    ],
+    "output": [
+      "embedding",
+      "structured-data"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "video": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true,
+    "video_input": true,
+    "fine_tuning": true
+  },
+  "description": {
+    "zh-CN": "Omnivore（Swin-L）是 Meta AI 于 2022 年 1 月按 CC-BY-NC-4.0 许可发布的 197M 参数多视觉模态统一骨干模型，基于三维滑动窗口 Swin-Large Transformer 架构。模型将单帧二维图像、多帧时空视频以及单视角 RGB-D 深度三维场景转化为统一时空块序列，使用同一套共享参数联合在 ImageNet、Kinetics 与 SUN RGB-D 上训练，支持跨图像、视频与深度感知的共享特征抽取。",
+    "en": "Omnivore (Swin-L) is Meta AI's January 2022 CC-BY-NC-4.0 open-weights 197M-parameter unified visual recognition backbone built on a 3D Swin-Large Transformer. Encoding 2D images, multi-frame videos, and single-view RGB-D 3D scenes into a single shared spatiotemporal patch representation, Omnivore trains one parameter set jointly across ImageNet, Kinetics, and SUN RGB-D, delivering shared cross-modality visual features and strong zero-shot transfer across diverse visual sensors. Sharing every network weight across image, video, and depth inputs allows representation improvements from large image collections to transfer automatically to 3D and video recognition tasks."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:eabb88060f0939c4ebe604e9ffe8aa1dcd8b370b2907e508e6fda0b91b65dbe7",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:eabb88060f0939c4ebe604e9ffe8aa1dcd8b370b2907e508e6fda0b91b65dbe7",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/facebookresearch/omnivore",
+  "tags": [
+    "meta",
+    "omnivore",
+    "swin",
+    "image",
+    "video",
+    "rgbd",
+    "3d",
+    "cc-by-nc-4.0",
+    "open-weights"
+  ],
+  "sources": [
+    "source:meta/arxiv-2201-08377",
+    "source:meta/github-omnivore"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:meta/arxiv-2201-08377"
+    ],
+    "/architecture/license": [
+      "source:meta/arxiv-2201-08377"
+    ],
+    "/architecture/parameters/total": [
+      "source:meta/arxiv-2201-08377"
+    ]
+  }
+}

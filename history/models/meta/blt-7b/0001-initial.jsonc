@@ -1,0 +1,203 @@
+{
+  "changeId": "chg-2027-01-02-models-meta-blt-7b-0001",
+  "subject": "model:meta/blt-7b",
+  "subjectPath": "models/meta/blt-7b/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for BLT-7B (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "byte-latent-transformer",
+        "openWeights": true,
+        "license": "BLT Research License",
+        "weightsUrl": "https://huggingface.co/facebook/blt-7b",
+        "modelCardUrl": "https://huggingface.co/facebook/blt-7b",
+        "parameters": {
+          "total": {
+            "raw": "10.6B",
+            "approximate": false
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "BLT-7B 是 Meta FAIR 于 2025 年 4 月开源的 7B 级别（含本地字节编解码器与哈希 n-gram 嵌入共计约 10.6B 参数）字节潜在 Transformer 预训练语言模型。它完全取消传统固定子词词表，基于轻量熵模型将原始字节序列动态划分为自适应补丁输入全局主干，从而把推理算力集中分配给高信息熵片段，在字符级操作、拼写噪声鲁棒性与低资源多语言建模方面优势突出。",
+        "en": "BLT-7B is Meta FAIR's April 2025 open-weights 7B-class Byte Latent Transformer (10.6B total parameters including local byte encoder-decoder modules and hash n-gram embeddings) that operates directly on raw UTF-8 bytes without a fixed subword tokenizer. Dynamically grouping byte sequences into variable-length patches based on next-byte entropy, BLT concentrates compute on complex spans and exhibits heightened robustness to character-level manipulations, noisy inputs, and long-tail orthographies. By allocating fewer patches to predictable byte spans and more compute to high-entropy regions, BLT explores scalable tokenizer-free language modeling across multilingual and code domains."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:b18607d63536d6733a0e6ddb8261798b109695b621f4ff2444138732186d1445",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:b18607d63536d6733a0e6ddb8261798b109695b621f4ff2444138732186d1445",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/facebook/blt-7b"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:meta/hf-blt-7b"
+        ],
+        "/architecture/license": [
+          "source:meta/hf-blt-7b"
+        ],
+        "/architecture/parameters/total": [
+          "source:meta/hf-blt-7b"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:meta/blt"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "code"
+        ],
+        "output": [
+          "text",
+          "code"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "BLT-7B"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:meta/meta"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-04-15",
+        "dateStatus": "confirmed",
+        "source": "source:meta/hf-blt-7b",
+        "sourceKind": "model_card",
+        "earlierSignals": [
+          {
+            "date": "2024-12-13",
+            "source": "source:meta/arxiv-2412-09871",
+            "sourceKind": "benchmark_paper",
+            "note": "BLT architecture paper (arXiv:2412.09871) published ahead of Hugging Face weight release."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:meta/hf-blt-7b",
+        "source:meta/arxiv-2412-09871"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "meta",
+        "blt",
+        "byte-level",
+        "tokenizer-free",
+        "entropy-patching",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "code"
+      ]
+    }
+  ],
+  "sources": [
+    "source:meta/hf-blt-7b",
+    "source:meta/arxiv-2412-09871"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "name": "FlexOlmo",
+  "family": "family:allenai/flexolmo",
+  "publisher": "org:allenai/allenai",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "text-generation",
+    "reasoning",
+    "code"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-07-09",
+    "dateStatus": "confirmed",
+    "source": "source:allenai/arxiv-2507-07024",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "moe-transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/collections/allenai/flexolmo",
+    "modelCardUrl": "https://arxiv.org/abs/2507.07024",
+    "parameters": {
+      "total": {
+        "raw": "37B",
+        "approximate": true
+      },
+      "activePerToken": {
+        "raw": "13B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "text",
+      "code"
+    ],
+    "output": [
+      "text",
+      "code"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "fine_tuning": true
+  },
+  "description": {
+    "zh-CN": "FlexOlmo 是艾伦人工智能研究所（Ai2）于 2025 年 7 月开源的可插拔混合专家（MoE）语言模型（典型配置为 7×7B、总参数约 37B、单步激活约 13B）。其核心设计允许不同机构在互不泄露原始闭源数据的前提下，依托共享公开基座独立训练各自领域专家权重并在推理期组合成 MoE 模型，且支持随时动态启用或剔除任意数据对应的专家，兼顾隐私合规与知识扩展。",
+    "en": "FlexOlmo is Ai2's July 2025 Apache-2.0 open-weights modular Mixture-of-Experts language model (7x7B configuration, ~37B total and ~13B active parameters) designed for distributed training without data sharing and data-flexible inference. Data holders independently train domain experts atop a shared public base model on private datasets, allowing deployments to merge, include, or opt out specific expert-data contributions dynamically at inference time. Decoupling expert training across institutional boundaries enables collaborative open language modeling over regulated or proprietary corpora while guaranteeing verifiable data opt-out at inference."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:e173b73039047aa35df46556c3efd0499e7fbc8d7632c398b79fe6d7f1463fb6",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:e173b73039047aa35df46556c3efd0499e7fbc8d7632c398b79fe6d7f1463fb6",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://arxiv.org/abs/2507.07024",
+  "tags": [
+    "allenai",
+    "flexolmo",
+    "moe",
+    "data-flexible",
+    "privacy",
+    "apache-2.0",
+    "open-weights"
+  ],
+  "sources": [
+    "source:allenai/arxiv-2507-07024"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:allenai/arxiv-2507-07024"
+    ],
+    "/architecture/license": [
+      "source:allenai/arxiv-2507-07024"
+    ],
+    "/architecture/parameters/total": [
+      "source:allenai/arxiv-2507-07024"
+    ]
+  }
+}

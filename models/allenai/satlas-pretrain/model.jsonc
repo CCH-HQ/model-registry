@@ -1,0 +1,111 @@
+{
+  "name": "SatlasPretrain",
+  "family": "family:allenai/satlas",
+  "publisher": "org:allenai/allenai",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "image-understanding",
+    "classification",
+    "embedding"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2023-08-15",
+    "dateStatus": "confirmed",
+    "source": "source:allenai/hf-satlas-pretrain",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2022-11-28",
+        "source": "source:allenai/arxiv-2211-15660",
+        "sourceKind": "benchmark_paper",
+        "note": "SatlasPretrain ICCV 2023 paper (arXiv:2211.15660) preceded the Hugging Face model collection release."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "swin-remote-sensing-backbone",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/allenai/satlas-pretrain",
+    "modelCardUrl": "https://huggingface.co/allenai/satlas-pretrain"
+  },
+  "modalities": {
+    "input": [
+      "image"
+    ],
+    "output": [
+      "embedding",
+      "structured-data"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true,
+    "fine_tuning": true
+  },
+  "description": {
+    "zh-CN": "SatlasPretrain 是艾伦人工智能研究所（Ai2）于 2023 年 8 月以 Apache-2.0 协议开放的卫星与航空遥感影像预训练视觉基础模型套件（ICCV 2023），包含 Swin Transformer 与 ResNet 多种骨干，覆盖单帧及多时相高分辨率航空 RGB 与多光谱 Sentinel-2 输入。模型在超过 300M 条覆盖全球的地理遥感标注上预训练，广泛用于风电光伏检测、森林退化与地物分割微调。",
+    "en": "SatlasPretrain is Ai2's August 2023 Apache-2.0 open-weights remote-sensing foundation model suite (ICCV 2023) offering Swin Transformer and ResNet backbones for single-image and multi-temporal high-resolution aerial RGB and multi-spectral Sentinel-2 satellite imagery. Pretrained on over 300 million global geospatial labels across seven task categories, it provides strong transfer priors for renewable infrastructure detection, land-cover segmentation, and environmental monitoring. Publishing pretrained weights across both single-frame and multi-image temporal inputs allows remote-sensing researchers to adapt standard vision backbones rapidly to custom satellite monitoring tasks."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:11635366e6881947cd8a7a3914d8d01265faf15a9ef75dff19886ebedd83e084",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:11635366e6881947cd8a7a3914d8d01265faf15a9ef75dff19886ebedd83e084",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/allenai/satlaspretrain_models",
+  "tags": [
+    "allenai",
+    "satlas",
+    "remote-sensing",
+    "satellite",
+    "sentinel-2",
+    "apache-2.0",
+    "open-weights"
+  ],
+  "sources": [
+    "source:allenai/hf-satlas-pretrain",
+    "source:allenai/github-satlaspretrain",
+    "source:allenai/arxiv-2211-15660"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:allenai/hf-satlas-pretrain"
+    ],
+    "/architecture/license": [
+      "source:allenai/hf-satlas-pretrain"
+    ]
+  }
+}

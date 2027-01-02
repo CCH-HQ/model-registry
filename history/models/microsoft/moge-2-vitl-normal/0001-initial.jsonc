@@ -1,0 +1,190 @@
+{
+  "changeId": "chg-2027-01-02-models-microsoft-moge-2-vitl-normal-0001",
+  "subject": "model:microsoft/moge-2-vitl-normal",
+  "subjectPath": "models/microsoft/moge-2-vitl-normal/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for MoGe-2 (ViT-L Normal) (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "monocular-geometry-vit",
+        "openWeights": true,
+        "license": "CC-BY-NC-SA-4.0",
+        "weightsUrl": "https://huggingface.co/microsoft/moge-2-vitl-normal",
+        "modelCardUrl": "https://huggingface.co/microsoft/moge-2-vitl-normal"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "MoGe-2 (ViT-L Normal) 是微软研究院 MoGe-2 系列的表面法线联合预测旗舰变体（官方微软仓库发布于 2026 年 12 月，CC-BY-NC-SA-4.0）。在输出开放域单张图像的真实尺度度量三维点图、深度图与相机内参的同时，该模型增设精细表面法线预测分支，为逆渲染、重打光、三维网格表面重建与机器人抓取姿态估计提供几何一致的高频朝向先验。",
+        "en": "MoGe-2 (ViT-L Normal) is the joint surface-normal variant of Microsoft Research's second-generation ViT-Large monocular 3D geometry model (CC-BY-NC-SA-4.0). Alongside recovering metric-scale 3D point maps, metric depth, and camera intrinsics from single open-domain images, this checkpoint predicts crisp per-pixel surface normal maps aligned with scene geometry for relighting, mesh reconstruction, and robotic grasp planning. Jointly predicting metric depth and surface normals inside one shared ViT-Large pass ensures strong geometric consistency between reconstructed surfaces and local shading orientation."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:f689f660e0f46281661f91bba39bf226fcbe5e46cec773e31bc522cb9f7c9b2b",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:f689f660e0f46281661f91bba39bf226fcbe5e46cec773e31bc522cb9f7c9b2b",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://github.com/microsoft/moge"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:microsoft/hf-moge-2-vitl-normal"
+        ],
+        "/architecture/license": [
+          "source:microsoft/hf-moge-2-vitl-normal"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:microsoft/moge"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "vision": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image"
+        ],
+        "output": [
+          "3d",
+          "image"
+        ],
+        "ingestionPaths": {
+          "image": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "MoGe-2 (ViT-L Normal)"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:microsoft/microsoft"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-12-11",
+        "dateStatus": "confirmed",
+        "source": "source:microsoft/hf-moge-2-vitl-normal",
+        "sourceKind": "model_card"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:microsoft/hf-moge-2-vitl-normal",
+        "source:microsoft/github-moge"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "microsoft",
+        "moge",
+        "moge-2",
+        "surface-normals",
+        "monocular-depth",
+        "vit-l",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "3d-generation",
+        "image-understanding"
+      ]
+    }
+  ],
+  "sources": [
+    "source:microsoft/hf-moge-2-vitl-normal",
+    "source:microsoft/github-moge"
+  ]
+}

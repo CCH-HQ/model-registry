@@ -1,0 +1,111 @@
+{
+  "name": "NV-Reason-PathWSI",
+  "family": "family:nvidia/nv-reason-pathwsi",
+  "publisher": "org:nvidia/nvidia",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "image-understanding",
+    "reasoning",
+    "classification"
+  ],
+  "positioning": [
+    "open-weights",
+    "reasoning",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-10-21",
+    "dateStatus": "confirmed",
+    "source": "source:nvidia/hf-nv-reason-pathwsi",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2025-10-05",
+        "source": "source:nvidia/arxiv-2510-04587",
+        "sourceKind": "benchmark_paper",
+        "note": "Digital pathology WSI reasoning framework (arXiv:2510.04587) preceded the OpenMDW-1.1 model release."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "pathology-wsi-reasoning-vlm",
+    "openWeights": true,
+    "license": "OpenMDW-1.1",
+    "weightsUrl": "https://huggingface.co/nvidia/NV-Reason-PathWSI",
+    "modelCardUrl": "https://huggingface.co/nvidia/NV-Reason-PathWSI"
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true,
+    "reasoning": true
+  },
+  "description": {
+    "zh-CN": "NV-Reason-PathWSI 是 NVIDIA 于 2026 年 10 月以 OpenMDW-1.1 许可开放的gigapixel 级数字病理全切片图像（WSI）视觉推理基础模型。模型融合多尺度切片特征聚合与显式病理推理链生成，能针对超大型组织病理切片输出结构化形态学依据与分步肿瘤分型及预后科研分析，面向计算病理学研究并不可直接用于临床诊断决策。",
+    "en": "NV-Reason-PathWSI is NVIDIA's October 2026 OpenMDW-1.1 open-weights multimodal reasoning model engineered for gigapixel digital pathology Whole Slide Images (WSI). Integrating multi-scale slide-level feature aggregation with explicit histological reasoning chains, it produces interpretable morphological analyses and tissue-subtyping insights for computational pathology research rather than direct clinical diagnosis. By surfacing step-by-step morphological rationales across multi-resolution slide tiles, the model supports transparent histopathology benchmark evaluation, slide-level biomarker discovery, and reproducible academic computational pathology pipelines."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:df1817ea218c53060f9de1590626bfa3157f01245a759e03176f9d494b22acc6",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:df1817ea218c53060f9de1590626bfa3157f01245a759e03176f9d494b22acc6",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/nvidia/NV-Reason-PathWSI",
+  "tags": [
+    "nvidia",
+    "pathology",
+    "wsi",
+    "medical",
+    "reasoning",
+    "openmdw-1.1",
+    "open-weights"
+  ],
+  "sources": [
+    "source:nvidia/hf-nv-reason-pathwsi",
+    "source:nvidia/arxiv-2510-04587"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:nvidia/hf-nv-reason-pathwsi"
+    ],
+    "/architecture/license": [
+      "source:nvidia/hf-nv-reason-pathwsi"
+    ]
+  }
+}

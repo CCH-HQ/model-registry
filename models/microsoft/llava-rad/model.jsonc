@@ -1,0 +1,119 @@
+{
+  "name": "LLaVA-Rad",
+  "family": "family:microsoft/llava-rad",
+  "publisher": "org:microsoft/microsoft",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "image-understanding",
+    "text-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized",
+    "lightweight"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-03-20",
+    "dateStatus": "confirmed",
+    "source": "source:microsoft/hf-llava-rad",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2024-03-12",
+        "source": "source:microsoft/arxiv-2403-08002",
+        "sourceKind": "benchmark_paper",
+        "note": "LLaVA-Rad research paper (arXiv:2403.08002) published prior to public Hugging Face checkpoint release."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "vision-language-transformer",
+    "openWeights": true,
+    "license": "Microsoft Research License",
+    "weightsUrl": "https://huggingface.co/microsoft/llava-rad",
+    "modelCardUrl": "https://huggingface.co/microsoft/llava-rad",
+    "parameters": {
+      "total": {
+        "raw": "7B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text"
+    ],
+    "output": [
+      "text"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "LLaVA-Rad 是微软健康未来研究院开发的 7B 级轻量化胸部 X 光放射学视觉语言模型，于 2025 年 3 月以微软研究许可开放权重。模型通过模块化两阶段训练将专用 BiomedCLIP-CXR 医学视觉编码器与 7B 语言解码器对齐，并结合来自数百 K 份临床影像报告的精细化发现摘要数据，在单卡环境下即可高效生成结构化胸部 X 光放射学发现报告，仅限科研使用。",
+    "en": "LLaVA-Rad is Microsoft Research Health Futures' lightweight 7B-class chest X-ray radiology vision-language model released in March 2025 under the Microsoft Research License for non-clinical research. Adopting a modular training recipe that aligns a domain-specific BiomedCLIP-CXR encoder with a 7B language decoder over large curated chest radiograph-report pairs, LLaVA-Rad generates concise structured radiology findings efficiently on modest local GPU hardware. Keeping the vision encoder and language backbone modular allows rapid adaptation over curated radiograph datasets while keeping inference feasible on hospital research workstations."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:b9aee737d81536282c4138e3c750b02fb460a5c1c8246fa6993c865237ab5523",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:b9aee737d81536282c4138e3c750b02fb460a5c1c8246fa6993c865237ab5523",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/microsoft/llava-rad",
+  "tags": [
+    "microsoft",
+    "llava-rad",
+    "radiology",
+    "chest-xray",
+    "medical",
+    "vlm",
+    "open-weights"
+  ],
+  "sources": [
+    "source:microsoft/hf-llava-rad",
+    "source:microsoft/github-llava-rad",
+    "source:microsoft/arxiv-2403-08002"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:microsoft/hf-llava-rad"
+    ],
+    "/architecture/license": [
+      "source:microsoft/hf-llava-rad"
+    ],
+    "/architecture/parameters/total": [
+      "source:microsoft/hf-llava-rad"
+    ]
+  }
+}

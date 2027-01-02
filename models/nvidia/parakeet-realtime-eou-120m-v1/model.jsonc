@@ -1,0 +1,112 @@
+{
+  "name": "Parakeet Realtime EOU 120M v1",
+  "family": "family:nvidia/parakeet",
+  "publisher": "org:nvidia/nvidia",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "asr",
+    "realtime"
+  ],
+  "positioning": [
+    "open-weights",
+    "fast",
+    "lightweight",
+    "edge"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-10-10",
+    "dateStatus": "confirmed",
+    "source": "source:nvidia/hf-parakeet-eou-120m",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "fastconformer-rnnt-eou",
+    "openWeights": true,
+    "license": "NVIDIA Open Model License",
+    "weightsUrl": "https://huggingface.co/nvidia/parakeet_realtime_eou_120m-v1",
+    "modelCardUrl": "https://huggingface.co/nvidia/parakeet_realtime_eou_120m-v1",
+    "parameters": {
+      "total": {
+        "raw": "120M",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "text",
+      "structured-data"
+    ],
+    "ingestionPaths": {
+      "audio": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "audio_input": true,
+    "stream": true
+  },
+  "description": {
+    "zh-CN": "Parakeet Realtime EOU 120M v1 是 NVIDIA 于 2025 年 10 月发布的 120M 参数超低延迟流式语音识别与话轮结束检测（End-of-Utterance, EOU）联合模型。基于缓存感知 FastConformer-RNNT 架构，模型在 16kHz 音频流输入下以 160ms 分块实时输出英文转写文本并原生预测语义级话轮结束标记，无需外挂独立静音 VAD 即可驱动流畅自然的实时语音对话智能体。",
+    "en": "Parakeet Realtime EOU 120M v1 is NVIDIA's October 2025 120M-parameter open-weights streaming English ASR model with integrated End-of-Utterance (EOU) turn detection. Built on a cache-aware FastConformer-RNNT architecture processing 16kHz audio in low-latency chunks, it emits live transcripts alongside semantic end-of-turn tokens directly from speech, minimizing conversational turn-taking latency in real-time voice agents. Because end-of-utterance detection runs jointly inside the streaming FastConformer-RNNT encoder, voice bots avoid brittle silence-only VAD cutoffs and unnecessary conversational pauses."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:abe24fc8c743572b4e7e52b17bcb7deac16fa4b1772b9f0632e285666545fc33",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:abe24fc8c743572b4e7e52b17bcb7deac16fa4b1772b9f0632e285666545fc33",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/nvidia/parakeet_realtime_eou_120m-v1",
+  "tags": [
+    "nvidia",
+    "parakeet",
+    "asr",
+    "eou",
+    "streaming",
+    "voice-agent",
+    "120m",
+    "open-weights"
+  ],
+  "sources": [
+    "source:nvidia/hf-parakeet-eou-120m"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:nvidia/hf-parakeet-eou-120m"
+    ],
+    "/architecture/license": [
+      "source:nvidia/hf-parakeet-eou-120m"
+    ],
+    "/architecture/parameters/total": [
+      "source:nvidia/hf-parakeet-eou-120m"
+    ]
+  }
+}

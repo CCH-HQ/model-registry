@@ -1,0 +1,205 @@
+{
+  "changeId": "chg-2027-01-02-models-allenai-led-base-16384-0001",
+  "subject": "model:allenai/led-base-16384",
+  "subjectPath": "models/allenai/led-base-16384/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for LED Base (16384) (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "sparse-encoder-decoder",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/allenai/led-base-16384",
+        "modelCardUrl": "https://huggingface.co/allenai/led-base-16384",
+        "parameters": {
+          "total": {
+            "raw": "162M",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "LED Base (16384) 是艾伦人工智能研究所（Ai2）于 2020 年 4 月以 Apache-2.0 许可发布的 162M 参数长文档编码器-解码器序列生成模型，由 BART-Base 权重扩展而来，将编码器自注意力替换为 Longformer 局部加全局稀疏注意力并将位置编码扩展至 16,384 token。它无需截断即可通读整篇科研论文或长报告，广泛用于长文档抽象式摘要与多文档综合微调。",
+        "en": "LED Base (16384) is Ai2's April 2020 Apache-2.0 open-weights 162M-parameter Longformer Encoder-Decoder model initialized from BART-Base by replacing quadratic encoder self-attention with Longformer local-plus-global attention and extending positional embeddings to 16,384 tokens. Capable of encoding full academic articles and lengthy reports without aggressive chunking, it serves as an efficient fine-tuning backbone for long-document abstractive summarization. Because its sparse encoder scales linearly to 16,384 tokens while inheriting pretrained BART weights, LED Base adapts rapidly to long scientific and legal summarization corpora."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features",
+            "/limits"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:4d6a828868fddccc74feb5167e8980f73dd86da6bc81761462165e6a0ce7b013",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features",
+            "/limits"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:4d6a828868fddccc74feb5167e8980f73dd86da6bc81761462165e6a0ce7b013",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/allenai/led-base-16384"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:allenai/arxiv-2004-05150"
+        ],
+        "/architecture/license": [
+          "source:allenai/arxiv-2004-05150"
+        ],
+        "/architecture/parameters/total": [
+          "source:allenai/arxiv-2004-05150"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:allenai/led"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "fine_tuning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/limits",
+      "newValue": {
+        "contextWindow": 16384
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text",
+          "document"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "LED Base (16384)"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "workhorse",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:allenai/allenai"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2020-04-10",
+        "dateStatus": "confirmed",
+        "source": "source:allenai/arxiv-2004-05150",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:allenai/arxiv-2004-05150",
+        "source:allenai/hf-led-base"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "allenai",
+        "led",
+        "long-context",
+        "16384",
+        "summarization",
+        "apache-2.0",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:allenai/arxiv-2004-05150",
+    "source:allenai/hf-led-base"
+  ]
+}

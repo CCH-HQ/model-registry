@@ -1,0 +1,110 @@
+{
+  "name": "MambaVision",
+  "family": "family:nvidia/mambavision",
+  "publisher": "org:nvidia/nvidia",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "classification",
+    "image-understanding",
+    "embedding"
+  ],
+  "positioning": [
+    "open-weights",
+    "fast",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2024-07-10",
+    "dateStatus": "confirmed",
+    "source": "source:nvidia/arxiv-2407-08083",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "hybrid-mamba-transformer-vision",
+    "openWeights": true,
+    "license": "NVIDIA Source Code License",
+    "weightsUrl": "https://huggingface.co/collections/nvidia/mambavision",
+    "modelCardUrl": "https://arxiv.org/abs/2407.08083",
+    "parameters": {
+      "total": {
+        "raw": "227M",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "image"
+    ],
+    "output": [
+      "embedding",
+      "structured-data"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true,
+    "fine_tuning": true
+  },
+  "description": {
+    "zh-CN": "MambaVision 是 NVIDIA 研究院于 2024 年 7 月推出的混合 Mamba 状态空间模型与 Transformer 层次化视觉骨干系列（覆盖 T/S/B/L 多规格，主力 L 版约 227M 参数）。模型在浅层使用去因果化的双向视觉 Mamba 混合器实现高分辨率线性计算，在深层最后数个阶段引入常规多头自注意力补强全局空间依赖，广泛用于高吞吐图像识别、检测与实例分割任务。",
+    "en": "MambaVision is NVIDIA Research's July 2024 open-weights hybrid Mamba-Transformer vision backbone series (spanning Tiny through Large up to ~227M parameters). Pairing redesigned non-causal Mamba mixers in early high-resolution stages with multi-head self-attention blocks in final stages, MambaVision combines linear-time high-resolution efficiency with strong global context modeling for image classification, object detection, and semantic segmentation. Available as drop-in timm and Hugging Face vision backbones across multiple parameter tiers, MambaVision integrates directly into standard PyTorch detection, segmentation, and classification frameworks."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:b4bb66931f1f42990a921602750c3fbae57238c19dc8cdc29dc4ed2a0608fb06",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:b4bb66931f1f42990a921602750c3fbae57238c19dc8cdc29dc4ed2a0608fb06",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/NVlabs/MambaVision",
+  "tags": [
+    "nvidia",
+    "mambavision",
+    "mamba",
+    "ssm",
+    "vision-backbone",
+    "open-weights"
+  ],
+  "sources": [
+    "source:nvidia/arxiv-2407-08083"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:nvidia/arxiv-2407-08083"
+    ],
+    "/architecture/license": [
+      "source:nvidia/arxiv-2407-08083"
+    ],
+    "/architecture/parameters/total": [
+      "source:nvidia/arxiv-2407-08083"
+    ]
+  }
+}

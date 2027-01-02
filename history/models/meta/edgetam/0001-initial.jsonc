@@ -1,0 +1,206 @@
+{
+  "changeId": "chg-2027-01-02-models-meta-edgetam-0001",
+  "subject": "model:meta/edgetam",
+  "subjectPath": "models/meta/edgetam/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for EdgeTAM (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "mobile-video-segmentation",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/facebook/EdgeTAM",
+        "modelCardUrl": "https://huggingface.co/facebook/EdgeTAM"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "EdgeTAM 是 Meta Reality Labs 于 2025 年 4 月以 Apache-2.0 协议开放的端侧实时可提示视频目标分割与追踪模型，针对 SAM 2 在移动硬件上的内存注意力瓶颈进行系统性架构重设计。模型引入 2D 空间感知器（2D Spatial Perceiver）大幅压缩记忆特征并保留关键二维空间结构，在未量化条件下即可在智能手机端流畅执行实时交互式图像分割与多帧目标追踪。",
+        "en": "EdgeTAM is Meta Reality Labs' April 2025 Apache-2.0 open-weights on-device promptable video segmentation and tracking model engineered to resolve SAM 2's memory-attention bottlenecks on mobile processors. Replacing dense spatio-temporal memory attention with a 2D Spatial Perceiver that preserves spatial layout while drastically reducing latency, EdgeTAM achieves interactive real-time video object segmentation directly on smartphone hardware without requiring aggressive post-training quantization. Maintaining prompt compatibility with SAM 2 while cutting mobile compute overhead, EdgeTAM enables practical interactive object masking and tracking in resource-constrained edge applications."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:38d0147f8e70bbfce168dc46a5ed3a45449dd185ce7680cb55fa1a56f25934b7",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:38d0147f8e70bbfce168dc46a5ed3a45449dd185ce7680cb55fa1a56f25934b7",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://github.com/facebookresearch/EdgeTAM"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:meta/hf-edgetam"
+        ],
+        "/architecture/license": [
+          "source:meta/hf-edgetam"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:meta/sam"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "vision": true,
+        "video_input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "video",
+          "image"
+        ],
+        "output": [
+          "image"
+        ],
+        "ingestionPaths": {
+          "video": "native",
+          "image": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "EdgeTAM"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "edge",
+        "fast",
+        "lightweight"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:meta/meta"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2025-04-30",
+        "dateStatus": "confirmed",
+        "source": "source:meta/hf-edgetam",
+        "sourceKind": "model_card",
+        "earlierSignals": [
+          {
+            "date": "2025-01-13",
+            "source": "source:meta/arxiv-2501-07256",
+            "sourceKind": "benchmark_paper",
+            "note": "EdgeTAM paper (arXiv:2501.07256) published ahead of Hugging Face Apache-2.0 checkpoint release."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:meta/hf-edgetam",
+        "source:meta/github-edgetam",
+        "source:meta/arxiv-2501-07256"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "meta",
+        "edgetam",
+        "sam-2",
+        "video-segmentation",
+        "edge",
+        "mobile",
+        "apache-2.0",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "video-understanding",
+        "image-understanding",
+        "realtime"
+      ]
+    }
+  ],
+  "sources": [
+    "source:meta/hf-edgetam",
+    "source:meta/github-edgetam",
+    "source:meta/arxiv-2501-07256"
+  ]
+}

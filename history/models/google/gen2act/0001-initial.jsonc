@@ -1,0 +1,185 @@
+{
+  "changeId": "chg-2027-01-02-models-google-gen2act-0001",
+  "subject": "model:google/gen2act",
+  "subjectPath": "models/google/gen2act/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for Gen2Act (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "video-conditioned-policy",
+        "openWeights": false
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "Gen2Act 是 Google DeepMind 于 2024 年 9 月发布的零样本通用机器人操作框架与策略模型。系统将大规模互联网视频预训练模型生成的任务条件人类操作视频与下游机器人动作策略相结合：推理时先基于当前场景图像与自然语言指令合成未来人类示范视频，再由闭环动作策略将其转化为精确的机械臂控制轨迹，从而在无需目标任务机器人微调的条件下泛化至全新物体与环境。",
+        "en": "Gen2Act is a September 2024 Google DeepMind robotic manipulation model that leverages internet-scale human video generation to unlock zero-shot policy generalization. Given an initial scene observation and a natural-language task description, a frozen video generation model synthesizes a plausible human demonstration trajectory, which then conditions a closed-loop robotic action policy trained on limited robot interaction data to execute manipulation tasks across novel objects, scene layouts, and unseen tasks without task-specific robot demonstrations."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:8630ebb32b1d5f7aca8258b54f497cc296553aeebf2aa3d4c68526a3e45ba422",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:8630ebb32b1d5f7aca8258b54f497cc296553aeebf2aa3d4c68526a3e45ba422",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://arxiv.org/abs/2409.16283"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:google/arxiv-2409-16283"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:google/gen2act"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": false,
+        "vision": true,
+        "video_input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "image",
+          "text",
+          "video"
+        ],
+        "output": [
+          "video",
+          "structured-data"
+        ],
+        "ingestionPaths": {
+          "image": "native",
+          "video": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "Gen2Act"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2024-09-24",
+        "dateStatus": "confirmed",
+        "source": "source:google/arxiv-2409-16283",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:google/arxiv-2409-16283"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "research"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "google",
+        "deepmind",
+        "gen2act",
+        "robotics",
+        "video-generation",
+        "manipulation"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "decision",
+        "video-generation",
+        "world-simulation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:google/arxiv-2409-16283"
+  ]
+}

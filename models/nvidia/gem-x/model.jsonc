@@ -1,0 +1,104 @@
+{
+  "name": "GEM-X",
+  "family": "family:nvidia/gem-x",
+  "publisher": "org:nvidia/nvidia",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "video-understanding",
+    "image-understanding",
+    "3d-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-03-11",
+    "dateStatus": "confirmed",
+    "source": "source:nvidia/hf-gem-x",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "unified-body-hand-pose-estimator",
+    "openWeights": true,
+    "license": "NVIDIA Open Model License",
+    "weightsUrl": "https://huggingface.co/nvidia/GEM-X",
+    "modelCardUrl": "https://huggingface.co/nvidia/GEM-X"
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "video"
+    ],
+    "output": [
+      "3d",
+      "structured-data"
+    ],
+    "ingestionPaths": {
+      "image": "native",
+      "video": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true,
+    "video_input": true
+  },
+  "description": {
+    "zh-CN": "GEM-X 是 NVIDIA 于 2026 年 3 月以 NVIDIA Open Model License 开放的统一全身姿态、手部精细姿态与时序人体运动估计基础模型。模型基于统一 SOMA 骨骼表征，直接从单目图像或无标定视频恢复世界坐标系下的人体全身运动轨迹与灵巧手指关节角度，无需昂贵光学动捕设备即可为人形机器人模仿学习、手物操作数据管线与数字内容制作提取高质量运动学真值。",
+    "en": "GEM-X is NVIDIA's March 2026 open-weights unified full-body pose, dexterous hand pose, and temporal human motion estimation model built on the SOMA skeleton under the NVIDIA Open Model License. Recovering metric world-space body kinematics and articulated finger poses directly from monocular images and unconstrained videos, GEM-X supplies markerless motion capture for humanoid imitation learning and 3D animation. Unifying global body trajectory recovery with fine finger articulation in world coordinates eliminates separate body and hand trackers across robotics teleoperation and VFX workflows."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:1da5fed433179611cf94377fc722e6382b9d260217328c89d678cec810817710",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:1da5fed433179611cf94377fc722e6382b9d260217328c89d678cec810817710",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/nvidia/GEM-X",
+  "tags": [
+    "nvidia",
+    "gem-x",
+    "pose-estimation",
+    "hand-pose",
+    "soma",
+    "robotics",
+    "open-weights"
+  ],
+  "sources": [
+    "source:nvidia/hf-gem-x",
+    "source:nvidia/arxiv-2505-01425"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:nvidia/hf-gem-x"
+    ],
+    "/architecture/license": [
+      "source:nvidia/hf-gem-x"
+    ]
+  }
+}

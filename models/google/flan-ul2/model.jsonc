@@ -1,0 +1,118 @@
+{
+  "name": "Flan-UL2",
+  "family": "family:google/ul2",
+  "publisher": "org:google/deepmind",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "text-generation",
+    "reasoning"
+  ],
+  "positioning": [
+    "open-weights",
+    "workhorse"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2023-03-03",
+    "dateStatus": "confirmed",
+    "source": "source:google/hf-flan-ul2",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2022-05-10",
+        "source": "source:google/arxiv-2205-05131",
+        "sourceKind": "benchmark_paper",
+        "note": "Base UL2 pretraining framework introduced in arXiv:2205.05131."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "encoder-decoder-transformer",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/google/flan-ul2",
+    "modelCardUrl": "https://huggingface.co/google/flan-ul2",
+    "parameters": {
+      "total": {
+        "raw": "20B",
+        "approximate": true
+      }
+    }
+  },
+  "limits": {
+    "contextWindow": 2048
+  },
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "features": {
+    "open_weights": true,
+    "fine_tuning": true
+  },
+  "description": {
+    "zh-CN": "Flan-UL2 是 Google 于 2023 年 3 月以 Apache-2.0 协议开放的 20B 参数编码器-解码器指令微调模型，基于 UL2 混合去噪器预训练检查点进一步采用 Flan 指令数据集微调，并将有效感受野从 512 token扩展至 2,048 token。相较原始 UL2，它免除了强制模式前缀依赖，支持零样本与少样本上下文学习及思维链推理，广泛用于开源通用自然语言处理与科研基线评测。",
+    "en": "Flan-UL2 is Google's March 2023 Apache-2.0 open-weights 20B-parameter encoder-decoder model derived by applying Flan instruction tuning on top of the UL2 Mixture-of-Denoisers backbone. Compared with the original UL2 checkpoint, Flan-UL2 expands its receptive field from 512 to 2,048 tokens for practical few-shot in-context learning and eliminates the requirement for mode-switching tokens during standard inference, making it a versatile open checkpoint for zero-shot reasoning, summarization, and downstream fine-tuning. Its encoder-decoder checkpoint integrates directly with standard Transformers and T5X inference stacks, remaining widely referenced in comparative instruction-tuning studies."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:22cfe9a61cab314faf0f0fa95dc65039d4e7a40ac44335ffcbdb973630674aba",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features",
+        "/limits"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:22cfe9a61cab314faf0f0fa95dc65039d4e7a40ac44335ffcbdb973630674aba",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://huggingface.co/google/flan-ul2",
+  "tags": [
+    "google",
+    "flan-ul2",
+    "ul2",
+    "encoder-decoder",
+    "instruction-tuned",
+    "apache-2.0",
+    "open-weights"
+  ],
+  "sources": [
+    "source:google/hf-flan-ul2",
+    "source:google/arxiv-2205-05131"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:google/hf-flan-ul2"
+    ],
+    "/architecture/license": [
+      "source:google/hf-flan-ul2"
+    ],
+    "/architecture/parameters/total": [
+      "source:google/hf-flan-ul2"
+    ]
+  }
+}

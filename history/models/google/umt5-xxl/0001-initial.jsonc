@@ -1,0 +1,205 @@
+{
+  "changeId": "chg-2027-01-02-models-google-umt5-xxl-0001",
+  "subject": "model:google/umt5-xxl",
+  "subjectPath": "models/google/umt5-xxl/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for uMT5-XXL (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder-decoder-transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/google/umt5-xxl",
+        "modelCardUrl": "https://huggingface.co/google/umt5-xxl",
+        "parameters": {
+          "total": {
+            "raw": "11B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "uMT5-XXL 是 Google 于 2023 年 7 月以 Apache-2.0 协议发布的 11B 参数升级版多语言 T5 编码器-解码器模型，引入 UniMax 均衡语言采样策略以缓解低资源语言过拟合问题，并将相对位置偏置改进为逐层独立计算。该模型在 107 种语言的 mC4 语料上预训练，其编码器不仅支持多语言微调，更被 Wan 等新一代开源视频生成模型广泛选作多语言文本条件编码器。",
+        "en": "uMT5-XXL is Google's July 2023 Apache-2.0 open-weights 11B-parameter upgraded multilingual T5 encoder-decoder model trained across 107 languages using UniMax sampling to balance token budgets without overfitting low-resource corpora. Incorporating per-layer relative position bias updates over mT5, uMT5-XXL serves both as a high-capacity multilingual fine-tuning backbone and as a widely deployed frozen multilingual text encoder in modern open video diffusion models such as Wan. Because UniMax allocates pretraining updates more evenly across language families, its frozen encoder handles non-English prompt semantics more reliably than earlier mT5 checkpoints."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:16c936c0e84d8b808b1e61e838d8b2551d2e5e14e5280382855e0f654167bba2",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:16c936c0e84d8b808b1e61e838d8b2551d2e5e14e5280382855e0f654167bba2",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/google/umt5-xxl"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:google/hf-umt5-xxl"
+        ],
+        "/architecture/license": [
+          "source:google/hf-umt5-xxl"
+        ],
+        "/architecture/parameters/total": [
+          "source:google/hf-umt5-xxl"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:google/t5"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "fine_tuning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text",
+          "embedding"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "uMT5-XXL"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "flagship"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2023-07-02",
+        "dateStatus": "confirmed",
+        "source": "source:google/hf-umt5-xxl",
+        "sourceKind": "model_card",
+        "earlierSignals": [
+          {
+            "date": "2023-04-18",
+            "source": "source:google/arxiv-2304-09151",
+            "sourceKind": "benchmark_paper",
+            "note": "UniMax sampling and uMT5 architecture introduced in arXiv:2304.09151."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:google/hf-umt5-xxl",
+        "source:google/arxiv-2304-09151"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "google",
+        "umt5",
+        "t5",
+        "multilingual",
+        "unimax",
+        "text-encoder",
+        "apache-2.0",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation",
+        "embedding"
+      ]
+    }
+  ],
+  "sources": [
+    "source:google/hf-umt5-xxl",
+    "source:google/arxiv-2304-09151"
+  ]
+}

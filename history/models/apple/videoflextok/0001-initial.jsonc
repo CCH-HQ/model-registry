@@ -1,0 +1,190 @@
+{
+  "changeId": "chg-2027-01-02-models-apple-videoflextok-0001",
+  "subject": "model:apple/videoflextok",
+  "subjectPath": "models/apple/videoflextok/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for VideoFlexTok (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "1d-discrete-video-tokenizer",
+        "openWeights": true,
+        "license": "Apple Sample Code License",
+        "weightsUrl": "https://github.com/apple/ml-videoflextok",
+        "modelCardUrl": "https://github.com/apple/ml-videoflextok"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "VideoFlexTok 是 Apple 于 2026 年 4 月开源的弹性长度一维离散视频分词器，能把三维时空视频片段压缩为按“由粗到细”信息重要性有序排列的一维离散编码序列。不同于固定网格压缩比的常规视频 VAE，VideoFlexTok 允许单套模型在推理时按算力或比特率需求动态截取前 K 个 token进行渐进式视频重建，大幅提升自回归与掩码视频生成系统的训练与采样弹性。",
+        "en": "VideoFlexTok is Apple's April 2026 open-weights flexible-length 1D discrete video tokenizer that encodes spatiotemporal video clips into ordered coarse-to-fine discrete token sequences. Departing from fixed-grid video VAEs, a single VideoFlexTok checkpoint reconstructs videos smoothly across variable token counts truncated at inference time, enabling adaptive compute budgets for downstream autoregressive and masked generative video architectures. Ordering visual tokens monotonically from coarse structure to fine detail allows a single video tokenizer to adapt seamlessly across varying bandwidth, memory, and quality constraints."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:e54edce1caec07c11129d419988808218222d8cabe3e29def3e04a36f5f5859e",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:e54edce1caec07c11129d419988808218222d8cabe3e29def3e04a36f5f5859e",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://github.com/apple/ml-videoflextok"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:apple/arxiv-2604-12887"
+        ],
+        "/architecture/license": [
+          "source:apple/arxiv-2604-12887"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:apple/videoflextok"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "vision": true,
+        "video_input": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "video"
+        ],
+        "output": [
+          "video",
+          "embedding"
+        ],
+        "ingestionPaths": {
+          "video": "native"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "VideoFlexTok"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "specialized"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:apple/apple"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2026-04-14",
+        "dateStatus": "confirmed",
+        "source": "source:apple/arxiv-2604-12887",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:apple/arxiv-2604-12887",
+        "source:apple/github-ml-videoflextok"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "apple",
+        "videoflextok",
+        "video-tokenizer",
+        "1d-tokens",
+        "discrete",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "video-understanding",
+        "video-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:apple/arxiv-2604-12887",
+    "source:apple/github-ml-videoflextok"
+  ]
+}

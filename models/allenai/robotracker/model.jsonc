@@ -1,0 +1,101 @@
+{
+  "name": "RoboTracker",
+  "family": "family:allenai/robotracker",
+  "publisher": "org:allenai/allenai",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "video-understanding",
+    "decision"
+  ],
+  "positioning": [
+    "open-weights",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-11-17",
+    "dateStatus": "confirmed",
+    "source": "source:allenai/hf-robotracker",
+    "sourceKind": "model_card"
+  },
+  "architecture": {
+    "kind": "spatiotemporal-point-tracker",
+    "openWeights": true,
+    "license": "Apache-2.0",
+    "weightsUrl": "https://huggingface.co/allenai/RoboTracker",
+    "modelCardUrl": "https://huggingface.co/allenai/RoboTracker"
+  },
+  "modalities": {
+    "input": [
+      "video"
+    ],
+    "output": [
+      "structured-data"
+    ],
+    "ingestionPaths": {
+      "video": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true,
+    "video_input": true
+  },
+  "description": {
+    "zh-CN": "RoboTracker 是艾伦人工智能研究所（Ai2）于 2026 年 11 月以 Apache-2.0 协议开放的面向真实世界机器人操作视频的点追踪专用模型。针对常规通用视频点追踪器在机械臂遮挡、手腕视角剧烈运动及非刚性物体抓取场景下容易跟丢的痛点，模型专门在真实机器人操作轨迹语料上训练，可输出稳定稠密的二维与空间点运动流以辅助具身策略学习与操作评估。",
+    "en": "RoboTracker is Ai2's November 2026 Apache-2.0 open-weights point-tracking model tailored for real-world robotic manipulation videos. Overcoming tracking failures that generic video trackers suffer under gripper self-occlusion, wrist-camera motion, and deformable object handling, RoboTracker is trained on manipulation-focused trajectories to produce reliable object and end-effector point tracks for visuomotor policies and skill evaluation. Running cleanly on real wrist-mounted and third-person manipulation cameras, RoboTracker supplies dense object motion supervision for policy learning, affordance estimation, and robotic video analysis."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:168e883d86e6db87d7648cacd19ace1d52bbe9d43fe2f1c86d48dbb4bc3b2e7d",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:168e883d86e6db87d7648cacd19ace1d52bbe9d43fe2f1c86d48dbb4bc3b2e7d",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/allenai/robotrack",
+  "tags": [
+    "allenai",
+    "robotracker",
+    "point-tracking",
+    "robotics",
+    "manipulation",
+    "apache-2.0",
+    "open-weights"
+  ],
+  "sources": [
+    "source:allenai/hf-robotracker",
+    "source:allenai/github-robotrack",
+    "source:allenai/arxiv-2611-35306"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:allenai/hf-robotracker"
+    ],
+    "/architecture/license": [
+      "source:allenai/hf-robotracker"
+    ]
+  }
+}

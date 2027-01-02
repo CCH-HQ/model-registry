@@ -1,0 +1,194 @@
+{
+  "changeId": "chg-2027-01-02-models-google-mt5-xl-0001",
+  "subject": "model:google/mt5-xl",
+  "subjectPath": "models/google/mt5-xl/model.jsonc",
+  "revision": "2027-01-02.1",
+  "changeKind": "initial_record",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T07:00:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "ding113",
+    "role": "maintainer"
+  },
+  "reason": "Initial primary-source-verified record for mT5-XL (Stream M5-5A).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/architecture",
+      "newValue": {
+        "kind": "encoder-decoder-transformer",
+        "openWeights": true,
+        "license": "Apache-2.0",
+        "weightsUrl": "https://huggingface.co/google/mt5-xl",
+        "modelCardUrl": "https://huggingface.co/google/mt5-xl",
+        "parameters": {
+          "total": {
+            "raw": "3.7B",
+            "approximate": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/description",
+      "newValue": {
+        "zh-CN": "mT5-XL 是 Google 于 2020 年 10 月开源的 3.7B 参数大规模多语言编码器-解码器模型，按 Apache-2.0 协议发布。依托 T5 v1.1 的 GEGLU 门控前馈结构并在覆盖 101 种语言的 mC4 语料上进行纯无监督跨度掩码预训练，mT5-XL 在低资源语言迁移、多语言长文本生成及跨模态文本编码场景中提供远高于常规尺度的表征深度与微调上限。",
+        "en": "mT5-XL is Google's October 2020 Apache-2.0 open-weights 3.7B-parameter large-scale multilingual encoder-decoder Transformer built with T5 v1.1 GEGLU feed-forward layers. Pretrained exclusively via unsupervised span denoising across 101 languages in mC4, mT5-XL supplies substantial multilingual representational capacity for downstream fine-tuning on low-resource translation, multilingual summarization, cross-lingual QA, and frozen multilingual text conditioning in generative multimodal systems. Its bidirectional encoder is also frequently extracted independently to supply multilingual text conditioning for cross-modal retrieval and generative visual-language research pipelines."
+      }
+    },
+    {
+      "op": "add",
+      "path": "/descriptionBasis",
+      "newValue": {
+        "zh-CN": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:53f6a78c16ebf3a9c215fed2fb20d63a1cc5fa8f934a8b7624b098ee8e82af6a",
+          "reviewedAt": "2027-01-02"
+        },
+        "en": {
+          "factPaths": [
+            "/name",
+            "/publisher",
+            "/positioning",
+            "/stage",
+            "/architecture",
+            "/modalities",
+            "/features"
+          ],
+          "revision": "2027-01-02.1",
+          "factFingerprint": "sha256:53f6a78c16ebf3a9c215fed2fb20d63a1cc5fa8f934a8b7624b098ee8e82af6a",
+          "reviewedAt": "2027-01-02"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/docsUrl",
+      "newValue": "https://huggingface.co/google/mt5-xl"
+    },
+    {
+      "op": "add",
+      "path": "/evidence",
+      "newValue": {
+        "/release/date": [
+          "source:google/arxiv-2010-11934"
+        ],
+        "/architecture/license": [
+          "source:google/arxiv-2010-11934"
+        ],
+        "/architecture/parameters/total": [
+          "source:google/arxiv-2010-11934"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/family",
+      "newValue": "family:google/t5"
+    },
+    {
+      "op": "add",
+      "path": "/features",
+      "newValue": {
+        "open_weights": true,
+        "fine_tuning": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/modalities",
+      "newValue": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/name",
+      "newValue": "mT5-XL"
+    },
+    {
+      "op": "add",
+      "path": "/positioning",
+      "newValue": [
+        "open-weights",
+        "flagship"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/publisher",
+      "newValue": "org:google/deepmind"
+    },
+    {
+      "op": "add",
+      "path": "/release",
+      "newValue": {
+        "date": "2020-10-22",
+        "dateStatus": "confirmed",
+        "source": "source:google/arxiv-2010-11934",
+        "sourceKind": "benchmark_paper"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/revision",
+      "newValue": "2027-01-02.1"
+    },
+    {
+      "op": "add",
+      "path": "/sources",
+      "newValue": [
+        "source:google/arxiv-2010-11934",
+        "source:google/hf-mt5-xl"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/stage",
+      "newValue": "open_weights_only"
+    },
+    {
+      "op": "add",
+      "path": "/tags",
+      "newValue": [
+        "google",
+        "mt5",
+        "t5",
+        "multilingual",
+        "encoder-decoder",
+        "apache-2.0",
+        "open-weights"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/tasks",
+      "newValue": [
+        "text-generation"
+      ]
+    }
+  ],
+  "sources": [
+    "source:google/arxiv-2010-11934",
+    "source:google/hf-mt5-xl"
+  ]
+}

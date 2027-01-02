@@ -1,0 +1,114 @@
+{
+  "name": "SAM Audio Large",
+  "family": "family:meta/sam",
+  "publisher": "org:meta/meta",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "audio-generation",
+    "audio-understanding",
+    "music"
+  ],
+  "positioning": [
+    "open-weights",
+    "flagship",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2025-12-16",
+    "dateStatus": "confirmed",
+    "source": "source:meta/hf-sam-audio-large",
+    "sourceKind": "model_card",
+    "earlierSignals": [
+      {
+        "date": "2025-12-19",
+        "source": "source:meta/arxiv-2512-18099",
+        "sourceKind": "benchmark_paper",
+        "note": "Technical paper 'SAM Audio: Segment Anything in Audio' (arXiv:2512.18099) published shortly after the Hugging Face checkpoint release."
+      }
+    ]
+  },
+  "architecture": {
+    "kind": "flow-matching-audio-transformer",
+    "openWeights": true,
+    "license": "SAM License",
+    "weightsUrl": "https://huggingface.co/facebook/sam-audio-large",
+    "modelCardUrl": "https://huggingface.co/facebook/sam-audio-large"
+  },
+  "modalities": {
+    "input": [
+      "audio",
+      "text",
+      "video"
+    ],
+    "output": [
+      "audio"
+    ],
+    "ingestionPaths": {
+      "audio": "native",
+      "video": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "audio_input": true,
+    "audio_output": true,
+    "video_input": true
+  },
+  "description": {
+    "zh-CN": "SAM Audio Large 是 Meta 于 2025 年 12 月发布的旗舰级统一多模态音频源分离基础模型，将 Segment Anything 可提示分割范式拓展至复杂混合声场。该模型同时支持自然语言文本提示、视频中指定目标物体的视觉掩码提示以及音频时间区间跨度提示，从环境噪声、对话或音乐混音中精准分离目标声源与残差背景，适用于影视后期、播客降噪与视听编辑。",
+    "en": "SAM Audio Large is Meta's December 2025 flagship open-weights unified multimodal audio separation model extending the promptable Segment Anything paradigm to complex acoustic mixtures. Supporting natural-language text prompts, visual object masks from synchronized video frames, and temporal span markers, it isolates arbitrary target sounds—speech, musical instruments, or environmental events—alongside residual background tracks for post-production, video editing, and acoustic scene analysis. By accepting text, visual, and timestamp prompts within one unified architecture, it streamlines selective audio extraction across film post-production, accessibility tooling, and multimodal research."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:b89765658bc154ca6deb97701a0abfc90d2afc0f9948345aa607565b79d5976b",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:b89765658bc154ca6deb97701a0abfc90d2afc0f9948345aa607565b79d5976b",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/facebookresearch/sam-audio",
+  "tags": [
+    "meta",
+    "sam",
+    "sam-audio",
+    "audio-separation",
+    "multimodal",
+    "open-weights"
+  ],
+  "sources": [
+    "source:meta/hf-sam-audio-large",
+    "source:meta/github-sam-audio",
+    "source:meta/arxiv-2512-18099"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:meta/hf-sam-audio-large"
+    ],
+    "/architecture/license": [
+      "source:meta/hf-sam-audio-large"
+    ]
+  }
+}
