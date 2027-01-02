@@ -1,0 +1,81 @@
+{
+  "offer": "mapbox-geocoding-temporary",
+  "service": "service:mapbox/mapbox/api",
+  "target": "model:mapbox/mapbox-geocoding-navigation",
+  "seller": "org:mapbox/mapbox",
+  "billingEntity": "org:mapbox/mapbox",
+  "callIds": [
+    "mapbox-geocoding-navigation"
+  ],
+  "observedOn": "2027-01-02",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_k_calls",
+  "coverage": "partial",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02",
+    "checkedAt": "2027-01-02"
+  },
+  "quotes": {
+    "USD": {
+      "source": "source:mapbox/pricing",
+      "sources": [
+        "source:mapbox/pricing",
+        "source:mapbox/geocoding"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_k_calls",
+      "charges": {
+        "request": {
+          "price": "0.75",
+          "unit": "per_k_calls",
+          "meter": "request",
+          "freeAllowance": {
+            "quantity": 100000,
+            "unit": "request",
+            "resetPeriod": "monthly",
+            "scope": "account"
+          },
+          "note": "Temporary Geocoding API pay-as-you-go base paid tier (100,001-500,000 requests/month) after 100,000 free monthly requests."
+        }
+      },
+      "rules": {
+        "monthly_volume_tiers": {
+          "kind": "volume",
+          "mode": "graduated",
+          "period": "monthly",
+          "basis": "requests",
+          "affects": [
+            "request"
+          ],
+          "bands": {
+            "tier_100k_500k": {
+              "gt": 100000,
+              "lte": 500000,
+              "charges": {
+                "request": "0.75"
+              }
+            },
+            "tier_500k_1m": {
+              "gt": 500000,
+              "lte": 1000000,
+              "charges": {
+                "request": "0.60"
+              }
+            },
+            "tier_1m_5m": {
+              "gt": 1000000,
+              "lte": 5000000,
+              "charges": {
+                "request": "0.45"
+              }
+            }
+          },
+          "source": "source:mapbox/pricing",
+          "note": "Graduated monthly volume tiers for Temporary Geocoding API; >5,000,000 requests/month requires custom volume pricing."
+        }
+      },
+      "notes": "Verified from https://www.mapbox.com/pricing (2027-01-02). Navigation and Search Box APIs are metered separately."
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "offer": "paxmod-text-standard",
+  "service": "service:paxmod/paxmod-api/api",
+  "target": "model:paxmod/paxmod-text-standard",
+  "seller": "org:paxmod/paxmod",
+  "billingEntity": "org:paxmod/paxmod",
+  "callIds": [
+    "standard"
+  ],
+  "observedOn": "2027-01-02",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_k_calls",
+  "coverage": "partial",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02",
+    "checkedAt": "2027-01-02"
+  },
+  "quotes": {
+    "USD": {
+      "source": "source:paxmod/pricing",
+      "sources": [
+        "source:paxmod/pricing",
+        "source:paxmod/docs-skill"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_k_calls",
+      "charges": {
+        "request": {
+          "price": "0.40",
+          "unit": "per_k_calls",
+          "meter": "message",
+          "note": "Indie plan ($19/mo incl. 50,000 credits) overage rate: $0.40 per 1,000 credits (Standard consumes 1 credit per message)."
+        }
+      },
+      "rules": {
+        "studio_overage": {
+          "kind": "service_tier",
+          "tier": "studio",
+          "effect": "absolute_replace",
+          "affects": [
+            "request"
+          ],
+          "charges": {
+            "request": "0.25"
+          },
+          "unit": "per_k_calls",
+          "source": "source:paxmod/pricing",
+          "note": "Studio plan ($99/mo incl. 500,000 credits) overage rate: $0.25 per 1,000 credits (1 credit/message)."
+        }
+      },
+      "notes": "Verified from https://www.paxmod.com/pricing and https://www.paxmod.com/SKILL.md (2027-01-02). Free tier includes 2,500 credits/mo; Enterprise custom."
+    }
+  }
+}

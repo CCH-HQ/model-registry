@@ -1,0 +1,68 @@
+{
+  "offer": "mapbox-geocoding-permanent",
+  "service": "service:mapbox/mapbox/api",
+  "target": "model:mapbox/mapbox-geocoding-navigation",
+  "seller": "org:mapbox/mapbox",
+  "billingEntity": "org:mapbox/mapbox",
+  "callIds": [
+    "mapbox-geocoding-navigation"
+  ],
+  "observedOn": "2027-01-02",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_k_calls",
+  "coverage": "partial",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02",
+    "checkedAt": "2027-01-02"
+  },
+  "quotes": {
+    "USD": {
+      "source": "source:mapbox/pricing",
+      "sources": [
+        "source:mapbox/pricing",
+        "source:mapbox/geocoding"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_k_calls",
+      "charges": {
+        "request": {
+          "price": "5.00",
+          "unit": "per_k_calls",
+          "meter": "request",
+          "note": "Permanent Geocoding API pay-as-you-go base tier (1-500,000 requests/month; no free tier)."
+        }
+      },
+      "rules": {
+        "monthly_volume_tiers": {
+          "kind": "volume",
+          "mode": "graduated",
+          "period": "monthly",
+          "basis": "requests",
+          "affects": [
+            "request"
+          ],
+          "bands": {
+            "tier_1_500k": {
+              "gte": 1,
+              "lte": 500000,
+              "charges": {
+                "request": "5.00"
+              }
+            },
+            "tier_500k_1m": {
+              "gt": 500000,
+              "lte": 1000000,
+              "charges": {
+                "request": "4.00"
+              }
+            }
+          },
+          "source": "source:mapbox/pricing",
+          "note": "Graduated monthly volume tiers for Permanent Geocoding API; >1,000,000 requests/month requires custom volume pricing."
+        }
+      },
+      "notes": "Verified from https://www.mapbox.com/pricing (2027-01-02)."
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "offer": "pangram-4-2",
+  "service": "service:pangram/pangram/api",
+  "target": "model:pangram/pangram-4-2",
+  "seller": "org:pangram/pangram",
+  "billingEntity": "org:pangram/pangram",
+  "callIds": [
+    "pangram-4-2"
+  ],
+  "observedOn": "2027-01-02",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_100_words",
+  "coverage": "complete",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02",
+    "checkedAt": "2027-01-02"
+  },
+  "quotes": {
+    "USD": {
+      "source": "source:pangram/pricing",
+      "sources": [
+        "source:pangram/pricing"
+      ],
+      "pricingStatus": "public",
+      "unit": "per_100_words",
+      "charges": {
+        "input": {
+          "price": "0.05",
+          "unit": "per_100_words",
+          "denominator": "100",
+          "meter": "word",
+          "note": "Standard API pay-as-you-go rate ($0.05 per 100 words; 1 API credit = 1,000 words, minimum 1 credit per request)."
+        }
+      },
+      "rules": {
+        "bulk_text_api": {
+          "kind": "service_tier",
+          "tier": "bulk_text_api",
+          "effect": "absolute_replace",
+          "affects": [
+            "input"
+          ],
+          "charges": {
+            "input": "0.04"
+          },
+          "unit": "per_100_words",
+          "source": "source:pangram/pricing",
+          "note": "Bulk text API tier (20% discount): $0.04 per 100 words."
+        }
+      },
+      "notes": "Verified from https://www.pangram.com/pricing (2027-01-02)."
+    }
+  }
+}
