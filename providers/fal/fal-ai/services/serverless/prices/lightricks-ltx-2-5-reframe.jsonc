@@ -1,0 +1,83 @@
+{
+  "offer": "fal-lightricks-ltx-2-5-reframe",
+  "service": "service:fal/fal-ai/serverless",
+  "target": "model:lightricks/ltx-2.5",
+  "seller": "org:fal/fal",
+  "billingEntity": "org:fal/fal",
+  "callIds": [
+    "lightricks/ltx-2.5/reframe"
+  ],
+  "observedOn": "2027-01-02",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fal/ep-lightricks-ltx-2-5-reframe",
+      "sources": [
+        "source:fal/ep-lightricks-ltx-2-5-reframe",
+        "source:fal/pricing",
+        "source:fal/tos"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2027-01-02",
+        "checkedAt": "2027-01-02"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_input": "0.20"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "720p": "0.10",
+          "1080p": "0.20"
+        }
+      },
+      "rules": {
+        "res-720p": {
+          "kind": "service_tier",
+          "tier": "720p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_input"
+          ],
+          "charges": {
+            "video_input": "0.10"
+          },
+          "note": "720p output resolution per second of input video: $0.10/s.",
+          "source": "source:fal/ep-lightricks-ltx-2-5-reframe"
+        },
+        "res-1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_input"
+          ],
+          "charges": {
+            "video_input": "0.20"
+          },
+          "note": "1080p output resolution (default) per second of input video: $0.20/s.",
+          "source": "source:fal/ep-lightricks-ltx-2-5-reframe"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-720p",
+            "res-1080p"
+          ],
+          "charges": [
+            "video_input"
+          ],
+          "note": "Single output resolution tier per request.",
+          "source": "source:fal/ep-lightricks-ltx-2-5-reframe"
+        }
+      ],
+      "notes": "Verbatim fal.ai pricing (LTX 2.5 Reframe): $0.10/s (720p) or $0.20/s (1080p default) per second of input video based on output resolution."
+    }
+  }
+}

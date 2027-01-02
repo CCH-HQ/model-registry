@@ -1,0 +1,85 @@
+{
+  "offer": "wavespeed-vidu-q3-ad",
+  "service": "service:wavespeed-ai/wavespeed-ai/api",
+  "target": "model:vidu/viduq3-ad",
+  "seller": "org:wavespeed-ai/wavespeed-ai",
+  "billingEntity": "org:wavespeed-ai/wavespeed-ai",
+  "callIds": [
+    "vidu/q3-ad"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2027-01-02",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:wavespeed-ai/ep-vidu-q3-ad",
+      "sources": [
+        "source:wavespeed-ai/ep-vidu-q3-ad",
+        "source:wavespeed-ai/how-pricing-works",
+        "source:wavespeed-ai/pricing"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2027-01-02",
+        "checkedAt": "2027-01-02"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.15"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "720p": "0.15",
+          "1080p": "0.18"
+        }
+      },
+      "rules": {
+        "res-720p": {
+          "kind": "service_tier",
+          "tier": "720p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.15"
+          },
+          "note": "720p output video (default): $0.15/s.",
+          "source": "source:wavespeed-ai/ep-vidu-q3-ad"
+        },
+        "res-1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.18"
+          },
+          "note": "1080p output video: $0.18/s.",
+          "source": "source:wavespeed-ai/ep-vidu-q3-ad"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-720p",
+            "res-1080p"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "note": "Single output resolution per generation.",
+          "source": "source:wavespeed-ai/ep-vidu-q3-ad"
+        }
+      ],
+      "notes": "Verbatim WaveSpeedAI pricing: $0.15/s (720p default) or $0.18/s (1080p) per generated video second."
+    }
+  }
+}

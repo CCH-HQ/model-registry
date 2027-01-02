@@ -1,0 +1,100 @@
+{
+  "offer": "wavespeed-wavespeed-ai-kandinsky-image-sr-2-0",
+  "service": "service:wavespeed-ai/wavespeed-ai/api",
+  "target": "model:sber/kandinsky-imagesr-2-0",
+  "seller": "org:wavespeed-ai/wavespeed-ai",
+  "billingEntity": "org:wavespeed-ai/wavespeed-ai",
+  "callIds": [
+    "wavespeed-ai/kandinsky/image-sr-2.0"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2027-01-02",
+  "unit": "per_image",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:wavespeed-ai/ep-wavespeed-ai-kandinsky-image-sr-2-0",
+      "sources": [
+        "source:wavespeed-ai/ep-wavespeed-ai-kandinsky-image-sr-2-0",
+        "source:wavespeed-ai/how-pricing-works",
+        "source:wavespeed-ai/pricing"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2027-01-02",
+        "checkedAt": "2027-01-02"
+      },
+      "unit": "per_image",
+      "pricingStatus": "public",
+      "charges": {
+        "image_output": "0.05"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "2k": "0.025",
+          "4k": "0.05",
+          "8k": "0.10"
+        }
+      },
+      "rules": {
+        "res-2k": {
+          "kind": "service_tier",
+          "tier": "2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.025"
+          },
+          "note": "2K super-resolution output: $0.025 per image.",
+          "source": "source:wavespeed-ai/ep-wavespeed-ai-kandinsky-image-sr-2-0"
+        },
+        "res-4k": {
+          "kind": "service_tier",
+          "tier": "4k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.05"
+          },
+          "note": "4K super-resolution output (default): $0.05 per image.",
+          "source": "source:wavespeed-ai/ep-wavespeed-ai-kandinsky-image-sr-2-0"
+        },
+        "res-8k": {
+          "kind": "service_tier",
+          "tier": "8k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.10"
+          },
+          "note": "8K super-resolution output: $0.10 per image.",
+          "source": "source:wavespeed-ai/ep-wavespeed-ai-kandinsky-image-sr-2-0"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-2k",
+            "res-4k",
+            "res-8k"
+          ],
+          "charges": [
+            "image_output"
+          ],
+          "note": "Single target output resolution per upscale.",
+          "source": "source:wavespeed-ai/ep-wavespeed-ai-kandinsky-image-sr-2-0"
+        }
+      ],
+      "notes": "Verbatim WaveSpeedAI pricing: $0.025 (2K), $0.05 (4K default), $0.10 (8K) per upscaled image."
+    }
+  }
+}

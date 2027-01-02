@@ -1,0 +1,119 @@
+{
+  "offer": "replicate-lightricks-ltx-2-5-fast",
+  "service": "service:replicate/replicate/api",
+  "target": "model:lightricks/ltx-2-5-fast",
+  "seller": "org:replicate/replicate",
+  "billingEntity": "org:replicate/replicate",
+  "callIds": [
+    "lightricks/ltx-2.5-fast"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "accountTier": "pay_as_you_go",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2027-01-02",
+  "term": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:replicate/model-lightricks-ltx-2-5-fast",
+      "sources": [
+        "source:replicate/model-lightricks-ltx-2-5-fast",
+        "source:replicate/pricing"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2027-01-02",
+        "checkedAt": "2027-01-02"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.06"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "720p": "0.03",
+          "1080p": "0.06",
+          "2k": "0.12",
+          "4k": "0.24"
+        }
+      },
+      "rules": {
+        "res-720p": {
+          "kind": "service_tier",
+          "tier": "720p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.03"
+          },
+          "note": "720p output video: $0.03/s.",
+          "source": "source:replicate/model-lightricks-ltx-2-5-fast"
+        },
+        "res-1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.06"
+          },
+          "note": "1080p output video (default): $0.06/s.",
+          "source": "source:replicate/model-lightricks-ltx-2-5-fast"
+        },
+        "res-2k": {
+          "kind": "service_tier",
+          "tier": "2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.12"
+          },
+          "note": "2K output video: $0.12/s.",
+          "source": "source:replicate/model-lightricks-ltx-2-5-fast"
+        },
+        "res-4k": {
+          "kind": "service_tier",
+          "tier": "4k",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.24"
+          },
+          "note": "4K output video: $0.24/s.",
+          "source": "source:replicate/model-lightricks-ltx-2-5-fast"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-720p",
+            "res-1080p",
+            "res-2k",
+            "res-4k"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "note": "Single target output resolution per prediction.",
+          "source": "source:replicate/model-lightricks-ltx-2-5-fast"
+        }
+      ],
+      "notes": "Live Replicate billingConfig (video_output_duration_seconds) for lightricks/ltx-2.5-fast: $0.03/s (720p), $0.06/s (1080p default), $0.12/s (2k), $0.24/s (4k)."
+    }
+  }
+}

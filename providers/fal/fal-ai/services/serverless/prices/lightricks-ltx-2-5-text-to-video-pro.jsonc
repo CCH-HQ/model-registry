@@ -1,0 +1,83 @@
+{
+  "offer": "fal-lightricks-ltx-2-5-text-to-video-pro",
+  "service": "service:fal/fal-ai/serverless",
+  "target": "model:lightricks/ltx-2-5-pro",
+  "seller": "org:fal/fal",
+  "billingEntity": "org:fal/fal",
+  "callIds": [
+    "lightricks/ltx-2.5/text-to-video/pro"
+  ],
+  "observedOn": "2027-01-02",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fal/ep-lightricks-ltx-2-5-text-to-video-pro",
+      "sources": [
+        "source:fal/ep-lightricks-ltx-2-5-text-to-video-pro",
+        "source:fal/pricing",
+        "source:fal/tos"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2027-01-02",
+        "checkedAt": "2027-01-02"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.17"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "720p": "0.12",
+          "1080p": "0.17"
+        }
+      },
+      "rules": {
+        "res-720p": {
+          "kind": "service_tier",
+          "tier": "720p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.12"
+          },
+          "note": "720p output video: $0.12/s.",
+          "source": "source:fal/ep-lightricks-ltx-2-5-text-to-video-pro"
+        },
+        "res-1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.17"
+          },
+          "note": "1080p output video (default): $0.17/s.",
+          "source": "source:fal/ep-lightricks-ltx-2-5-text-to-video-pro"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-720p",
+            "res-1080p"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "note": "Single output resolution per generation.",
+          "source": "source:fal/ep-lightricks-ltx-2-5-text-to-video-pro"
+        }
+      ],
+      "notes": "Verbatim fal.ai pricing: $0.12/s (720p) or $0.17/s (1080p default) per generated video second. Mapped to canonical model:lightricks/ltx-2-5-pro."
+    }
+  }
+}

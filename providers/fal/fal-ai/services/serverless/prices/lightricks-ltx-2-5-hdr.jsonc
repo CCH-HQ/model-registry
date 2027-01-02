@@ -1,0 +1,98 @@
+{
+  "offer": "fal-lightricks-ltx-2-5-hdr",
+  "service": "service:fal/fal-ai/serverless",
+  "target": "model:lightricks/ltx-2.5",
+  "seller": "org:fal/fal",
+  "billingEntity": "org:fal/fal",
+  "callIds": [
+    "lightricks/ltx-2.5/hdr"
+  ],
+  "observedOn": "2027-01-02",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fal/ep-lightricks-ltx-2-5-hdr",
+      "sources": [
+        "source:fal/ep-lightricks-ltx-2-5-hdr",
+        "source:fal/pricing",
+        "source:fal/tos"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2027-01-02",
+        "checkedAt": "2027-01-02"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_input": "0.20"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "1080p": "0.20",
+          "1440p": "0.40",
+          "2160p": "0.80"
+        }
+      },
+      "rules": {
+        "res-1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_input"
+          ],
+          "charges": {
+            "video_input": "0.20"
+          },
+          "note": "Up to 1920x1080 input video: $0.20/s.",
+          "source": "source:fal/ep-lightricks-ltx-2-5-hdr"
+        },
+        "res-1440p": {
+          "kind": "service_tier",
+          "tier": "1440p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_input"
+          ],
+          "charges": {
+            "video_input": "0.40"
+          },
+          "note": "Up to 2560x1440 input video: $0.40/s.",
+          "source": "source:fal/ep-lightricks-ltx-2-5-hdr"
+        },
+        "res-2160p": {
+          "kind": "service_tier",
+          "tier": "2160p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_input"
+          ],
+          "charges": {
+            "video_input": "0.80"
+          },
+          "note": "Above 2560x1440 (2160p) input video: $0.80/s.",
+          "source": "source:fal/ep-lightricks-ltx-2-5-hdr"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-1080p",
+            "res-1440p",
+            "res-2160p"
+          ],
+          "charges": [
+            "video_input"
+          ],
+          "note": "Single input pixel-count tier per request.",
+          "source": "source:fal/ep-lightricks-ltx-2-5-hdr"
+        }
+      ],
+      "notes": "Verbatim fal.ai pricing (LTX 2.5 SDR to HDR v2): $0.20/s (1080p), $0.40/s (1440p), $0.80/s (2160p) per second of input video based on input pixel count."
+    }
+  }
+}

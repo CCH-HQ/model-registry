@@ -1,0 +1,115 @@
+{
+  "offer": "wavespeed-lightricks-ltx-2-5-image-to-video",
+  "service": "service:wavespeed-ai/wavespeed-ai/api",
+  "target": "model:lightricks/ltx-2.5",
+  "seller": "org:wavespeed-ai/wavespeed-ai",
+  "billingEntity": "org:wavespeed-ai/wavespeed-ai",
+  "callIds": [
+    "lightricks/ltx-2.5/image-to-video"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2027-01-02",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:wavespeed-ai/ep-lightricks-ltx-2-5-image-to-video",
+      "sources": [
+        "source:wavespeed-ai/ep-lightricks-ltx-2-5-image-to-video",
+        "source:wavespeed-ai/how-pricing-works",
+        "source:wavespeed-ai/pricing"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2027-01-02",
+        "checkedAt": "2027-01-02"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.10"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "720p": "0.10",
+          "1080p": "0.14",
+          "2k": "0.21",
+          "4k": "0.33"
+        }
+      },
+      "rules": {
+        "res-720p": {
+          "kind": "service_tier",
+          "tier": "720p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.10"
+          },
+          "note": "720p output video (default): $0.10/s (native audio included).",
+          "source": "source:wavespeed-ai/ep-lightricks-ltx-2-5-image-to-video"
+        },
+        "res-1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.14"
+          },
+          "note": "1080p output video: $0.14/s (native audio included).",
+          "source": "source:wavespeed-ai/ep-lightricks-ltx-2-5-image-to-video"
+        },
+        "res-2k": {
+          "kind": "service_tier",
+          "tier": "2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.21"
+          },
+          "note": "2K output video: $0.21/s (native audio included).",
+          "source": "source:wavespeed-ai/ep-lightricks-ltx-2-5-image-to-video"
+        },
+        "res-4k": {
+          "kind": "service_tier",
+          "tier": "4k",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.33"
+          },
+          "note": "4K output video: $0.33/s (native audio included).",
+          "source": "source:wavespeed-ai/ep-lightricks-ltx-2-5-image-to-video"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-720p",
+            "res-1080p",
+            "res-2k",
+            "res-4k"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "note": "Single output resolution per generation.",
+          "source": "source:wavespeed-ai/ep-lightricks-ltx-2-5-image-to-video"
+        }
+      ],
+      "notes": "Verbatim WaveSpeedAI pricing: $0.10/s (720p default), $0.14/s (1080p), $0.21/s (2K), $0.33/s (4K) per generated video second; native audio included."
+    }
+  }
+}

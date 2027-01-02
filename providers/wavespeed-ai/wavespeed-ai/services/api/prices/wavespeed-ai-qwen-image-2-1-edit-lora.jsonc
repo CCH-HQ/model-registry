@@ -1,0 +1,103 @@
+{
+  "offer": "wavespeed-wavespeed-ai-qwen-image-2-1-edit-lora",
+  "service": "service:wavespeed-ai/wavespeed-ai/api",
+  "target": "model:alibaba/qwen-image-2.1",
+  "seller": "org:wavespeed-ai/wavespeed-ai",
+  "billingEntity": "org:wavespeed-ai/wavespeed-ai",
+  "callIds": [
+    "wavespeed-ai/qwen-image-2.1/edit-lora"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2027-01-02",
+  "unit": "per_image",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:wavespeed-ai/ep-wavespeed-ai-qwen-image-2-1-edit-lora",
+      "sources": [
+        "source:wavespeed-ai/ep-wavespeed-ai-qwen-image-2-1-edit-lora",
+        "source:wavespeed-ai/how-pricing-works",
+        "source:wavespeed-ai/pricing"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2027-01-02",
+        "checkedAt": "2027-01-02"
+      },
+      "unit": "per_image",
+      "pricingStatus": "public",
+      "charges": {
+        "image_output": "0.035"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "1k": "0.035",
+          "1.5k": "0.065",
+          "2k": "0.125",
+          "1k_extra_input_image": "0.01",
+          "1.5k_extra_input_image": "0.015",
+          "2k_extra_input_image": "0.02"
+        }
+      },
+      "rules": {
+        "res-1k": {
+          "kind": "service_tier",
+          "tier": "1k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.035"
+          },
+          "note": "1K LoRA edit (default, 1 input image): $0.035 per image (+$0.01 per extra input image).",
+          "source": "source:wavespeed-ai/ep-wavespeed-ai-qwen-image-2-1-edit-lora"
+        },
+        "res-1-5k": {
+          "kind": "service_tier",
+          "tier": "1.5k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.065"
+          },
+          "note": "1.5K LoRA edit (1 input image): $0.065 per image (+$0.015 per extra input image).",
+          "source": "source:wavespeed-ai/ep-wavespeed-ai-qwen-image-2-1-edit-lora"
+        },
+        "res-2k": {
+          "kind": "service_tier",
+          "tier": "2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.125"
+          },
+          "note": "2K LoRA edit (1 input image): $0.125 per image (+$0.02 per extra input image).",
+          "source": "source:wavespeed-ai/ep-wavespeed-ai-qwen-image-2-1-edit-lora"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-1k",
+            "res-1-5k",
+            "res-2k"
+          ],
+          "charges": [
+            "image_output"
+          ],
+          "note": "Single output resolution per edit.",
+          "source": "source:wavespeed-ai/ep-wavespeed-ai-qwen-image-2-1-edit-lora"
+        }
+      ],
+      "notes": "Verbatim WaveSpeedAI pricing (1 input image base with LoRA): $0.035 (1K default, +$0.01/extra input image), $0.065 (1.5K, +$0.015/extra input image), $0.125 (2K, +$0.02/extra input image)."
+    }
+  }
+}

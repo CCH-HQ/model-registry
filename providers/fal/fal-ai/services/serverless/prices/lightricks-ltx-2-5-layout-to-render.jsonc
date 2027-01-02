@@ -1,0 +1,98 @@
+{
+  "offer": "fal-lightricks-ltx-2-5-layout-to-render",
+  "service": "service:fal/fal-ai/serverless",
+  "target": "model:lightricks/ltx-2.5",
+  "seller": "org:fal/fal",
+  "billingEntity": "org:fal/fal",
+  "callIds": [
+    "lightricks/ltx-2.5/layout-to-render"
+  ],
+  "observedOn": "2027-01-02",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fal/ep-lightricks-ltx-2-5-layout-to-render",
+      "sources": [
+        "source:fal/ep-lightricks-ltx-2-5-layout-to-render",
+        "source:fal/pricing",
+        "source:fal/tos"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2027-01-02",
+        "checkedAt": "2027-01-02"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.15"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "720p": "0.15",
+          "1080p": "0.20",
+          "1920px": "0.30"
+        }
+      },
+      "rules": {
+        "res-720p": {
+          "kind": "service_tier",
+          "tier": "720p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.15"
+          },
+          "note": "Output shorter side up to 720 px: $0.15/s.",
+          "source": "source:fal/ep-lightricks-ltx-2-5-layout-to-render"
+        },
+        "res-1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.20"
+          },
+          "note": "Output shorter side 721 to 1080 px: $0.20/s.",
+          "source": "source:fal/ep-lightricks-ltx-2-5-layout-to-render"
+        },
+        "res-1920px": {
+          "kind": "service_tier",
+          "tier": "1920px",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.30"
+          },
+          "note": "Output shorter side 1081 to 1920 px: $0.30/s.",
+          "source": "source:fal/ep-lightricks-ltx-2-5-layout-to-render"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-720p",
+            "res-1080p",
+            "res-1920px"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "note": "Single output resolution tier per generation.",
+          "source": "source:fal/ep-lightricks-ltx-2-5-layout-to-render"
+        }
+      ],
+      "notes": "Verbatim fal.ai pricing (LTX 2.5 Layout to Render): $0.15/s (<=720 px), $0.20/s (721-1080 px), $0.30/s (1081-1920 px) per second of output video based on shorter side."
+    }
+  }
+}

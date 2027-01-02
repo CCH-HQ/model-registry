@@ -1,0 +1,100 @@
+{
+  "offer": "wavespeed-wavespeed-ai-qwen-image-2-1-text-to-image-lora",
+  "service": "service:wavespeed-ai/wavespeed-ai/api",
+  "target": "model:alibaba/qwen-image-2.1",
+  "seller": "org:wavespeed-ai/wavespeed-ai",
+  "billingEntity": "org:wavespeed-ai/wavespeed-ai",
+  "callIds": [
+    "wavespeed-ai/qwen-image-2.1/text-to-image-lora"
+  ],
+  "accessRegion": "global",
+  "processingScope": "global",
+  "taxBehavior": "tax_exclusive",
+  "observedOn": "2027-01-02",
+  "unit": "per_image",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:wavespeed-ai/ep-wavespeed-ai-qwen-image-2-1-text-to-image-lora",
+      "sources": [
+        "source:wavespeed-ai/ep-wavespeed-ai-qwen-image-2-1-text-to-image-lora",
+        "source:wavespeed-ai/how-pricing-works",
+        "source:wavespeed-ai/pricing"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2027-01-02",
+        "checkedAt": "2027-01-02"
+      },
+      "unit": "per_image",
+      "pricingStatus": "public",
+      "charges": {
+        "image_output": "0.025"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "1k": "0.025",
+          "1.5k": "0.045",
+          "2k": "0.085"
+        }
+      },
+      "rules": {
+        "res-1k": {
+          "kind": "service_tier",
+          "tier": "1k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.025"
+          },
+          "note": "1K resolution with LoRA (default): $0.025 per image.",
+          "source": "source:wavespeed-ai/ep-wavespeed-ai-qwen-image-2-1-text-to-image-lora"
+        },
+        "res-1-5k": {
+          "kind": "service_tier",
+          "tier": "1.5k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.045"
+          },
+          "note": "1.5K resolution with LoRA: $0.045 per image.",
+          "source": "source:wavespeed-ai/ep-wavespeed-ai-qwen-image-2-1-text-to-image-lora"
+        },
+        "res-2k": {
+          "kind": "service_tier",
+          "tier": "2k",
+          "effect": "absolute_replace",
+          "affects": [
+            "image_output"
+          ],
+          "charges": {
+            "image_output": "0.085"
+          },
+          "note": "2K resolution with LoRA: $0.085 per image.",
+          "source": "source:wavespeed-ai/ep-wavespeed-ai-qwen-image-2-1-text-to-image-lora"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-1k",
+            "res-1-5k",
+            "res-2k"
+          ],
+          "charges": [
+            "image_output"
+          ],
+          "note": "Single output resolution per generation.",
+          "source": "source:wavespeed-ai/ep-wavespeed-ai-qwen-image-2-1-text-to-image-lora"
+        }
+      ],
+      "notes": "Verbatim WaveSpeedAI pricing: $0.025 (1K default), $0.045 (1.5K), $0.085 (2K) per generated image with LoRA."
+    }
+  }
+}

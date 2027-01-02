@@ -1,0 +1,113 @@
+{
+  "offer": "fal-lightricks-ltx-2-5-image-to-video-fast",
+  "service": "service:fal/fal-ai/serverless",
+  "target": "model:lightricks/ltx-2-5-fast",
+  "seller": "org:fal/fal",
+  "billingEntity": "org:fal/fal",
+  "callIds": [
+    "lightricks/ltx-2.5/image-to-video/fast"
+  ],
+  "observedOn": "2027-01-02",
+  "taxBehavior": "tax_exclusive",
+  "unit": "per_second",
+  "coverage": "complete",
+  "quotes": {
+    "USD": {
+      "source": "source:fal/ep-lightricks-ltx-2-5-image-to-video-fast",
+      "sources": [
+        "source:fal/ep-lightricks-ltx-2-5-image-to-video-fast",
+        "source:fal/pricing",
+        "source:fal/tos"
+      ],
+      "term": {
+        "kind": "observed_snapshot",
+        "observedOn": "2027-01-02",
+        "checkedAt": "2027-01-02"
+      },
+      "unit": "per_second",
+      "pricingStatus": "public",
+      "charges": {
+        "video_output": "0.13"
+      },
+      "rateTables": {
+        "by_resolution": {
+          "720p": "0.09",
+          "1080p": "0.13",
+          "1440p": "0.19",
+          "4k": "0.30"
+        }
+      },
+      "rules": {
+        "res-720p": {
+          "kind": "service_tier",
+          "tier": "720p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.09"
+          },
+          "note": "720p output video: $0.09/s (native audio included).",
+          "source": "source:fal/ep-lightricks-ltx-2-5-image-to-video-fast"
+        },
+        "res-1080p": {
+          "kind": "service_tier",
+          "tier": "1080p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.13"
+          },
+          "note": "1080p output video (default): $0.13/s (native audio included).",
+          "source": "source:fal/ep-lightricks-ltx-2-5-image-to-video-fast"
+        },
+        "res-1440p": {
+          "kind": "service_tier",
+          "tier": "1440p",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.19"
+          },
+          "note": "1440p output video: $0.19/s (native audio included).",
+          "source": "source:fal/ep-lightricks-ltx-2-5-image-to-video-fast"
+        },
+        "res-4k": {
+          "kind": "service_tier",
+          "tier": "4k",
+          "effect": "absolute_replace",
+          "affects": [
+            "video_output"
+          ],
+          "charges": {
+            "video_output": "0.30"
+          },
+          "note": "4K output video: $0.30/s (native audio included).",
+          "source": "source:fal/ep-lightricks-ltx-2-5-image-to-video-fast"
+        }
+      },
+      "combinations": [
+        {
+          "kind": "exclusive",
+          "members": [
+            "res-720p",
+            "res-1080p",
+            "res-1440p",
+            "res-4k"
+          ],
+          "charges": [
+            "video_output"
+          ],
+          "note": "Single output resolution per generation.",
+          "source": "source:fal/ep-lightricks-ltx-2-5-image-to-video-fast"
+        }
+      ],
+      "notes": "Verbatim fal.ai pricing: $0.09/s (720p), $0.13/s (1080p default), $0.19/s (1440p), $0.30/s (4K) per generated video second; native audio included. Mapped to canonical model:lightricks/ltx-2-5-fast."
+    }
+  }
+}
