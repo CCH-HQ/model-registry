@@ -64,6 +64,110 @@ const BANNED_PATTERNS: BannedPatternRule[] = [
   },
 ];
 
+interface ZhTranslatedNumeralMatch {
+  matched: string;
+  label: string;
+}
+
+const AUTH_LINGPAI_PREFIX_RE =
+  /(?:访问|身份|授权|认证|安全|会话|刷新|连接|鉴权|登录|个人|临时|一次性|Bearer\s*|OAuth\s*|JWT\s*|API\s*|SDK\s*)$/i;
+const AUTH_LINGPAI_SUFFIX_RE = /^(?:鉴权|认证|授权)/;
+
+const ZH_TRANSLATED_NUMERAL_RULES: Array<{ regex: RegExp; label: string }> = [
+  {
+    regex: /词元/g,
+    label: "machine-translated token noun ('词元' -> use 'token')",
+  },
+  {
+    regex: /[零〇○一二三四五六七八九]{4}\s*年/g,
+    label: "Chinese-spelled year (use Arabic digits, e.g. '2026 年')",
+  },
+  {
+    regex:
+      /(?:(?:19|20)\d{2}\s*年\s*)?(?:十[一二]|[一二三四五六七八九十])月\s*(?:二?十[一二三四五六七八九]?|三十一?|[一二三四五六七八九])日/g,
+    label: "Chinese-spelled date (use Arabic digits, e.g. '2026 年 10 月 10 日')",
+  },
+  {
+    regex: /(?:19|20)\d{2}\s*年\s*(?:十[一二]|[一二三四五六七八九十])月/g,
+    label: "Chinese-spelled month (use Arabic digits, e.g. '2026 年 6 月')",
+  },
+  {
+    regex: /百分之[零一二两三四五六七八九十百千点]+/g,
+    label: "Chinese-spelled percentage (use Arabic digits + '%', e.g. '95%')",
+  },
+  {
+    regex:
+      /(?<![零一二两三四五六七八九十百千])[零一二两三四五六七八九十百千]+点[零一二三四五六七八九]+(?!滴|线)/g,
+    label: "Chinese-spelled decimal (use Arabic digits, e.g. '5.4')",
+  },
+  {
+    regex:
+      /(?:千赫兹|兆赫兹|(?<![数几上近逾超零一二两三四五六七八九十百千])[零一二两三四五六七八九十百千]+赫兹|帧每秒|每秒\s*(?:[零一二两三四五六七八九十百]+|\d+(?:\.\d+)?)\s*帧|千字节|兆字节|吉字节|太字节|百万像素|(?<![数几上近逾超零一二两三四五六七八九十百千])(?:亚?百|[零一二两三四五六七八九十百千]+)(?:毫秒|微秒)|(?<![低高多单双零一二两三四五六七八九十百])[零一二两三四五六七八九十百]+(?:比特(?=量化|浮点|整数|权重|精度|色深|音频|采样|编码|通道)|位(?=量化|浮点|精度|色深|采样)))/g,
+    label:
+      "Chinese-translated technical unit (use standard English unit: kHz/MHz/Hz, fps, KB/MB/GB/TB, MP, ms/μs, 4-bit)",
+  },
+  {
+    regex:
+      /(?:(?<!\d)\d+(?:\.\d+)?\s*(?:万亿|千亿|百亿|十亿|亿|百万)|(?<![数几上近逾超零一二两三四五六七八九十百千万点])亚?[零一二两三四五六七八九十百千万点]+亿)\s*(?:(?:余|多)\s*)?(?:(?:级|个)\s*)?(?:总|活跃|激活|有效|骨干|专家|视觉|语言|模型|稀疏|稠密)?参数/g,
+    label: "Chinese-scaled parameter count (use Arabic digits + M/B/T, e.g. '220B 参数')",
+  },
+  {
+    regex:
+      /(?:参数(?:量|规模)?|权重(?:量|规模)?)(?:约|达|为|共|近|超过|高达|突破|含|包含|精确包含)?\s*(?:\d+(?:\.\d+)?\s*(?:万亿|千亿|百亿|十亿|亿|百万)|(?<![数几上近逾超])[零一二两三四五六七八九十百千万点]+亿)(?!亿次)/g,
+    label: "Chinese-scaled parameter count (use Arabic digits + M/B/T, e.g. '参数量约 220B')",
+  },
+  {
+    regex:
+      /(?:(?<!\d)\d+(?:\.\d+)?|(?<![数几上近逾超零一二两三四五六七八九十百千万点])[零一二两三四五六七八九十百千万点]+)\s*(?:万亿|千亿|百亿|十亿|亿|百万|十万|万|千)\s*(?:(?:余|多)\s*)?(?:(?:级|个)\s*)?(?:[Tt]okens?|上下文|窗口|最大输出|输出长度|输入长度|输出上限|输入上限)/g,
+    label:
+      "Chinese-scaled token or context count (use Arabic digits + K/M/B/T + 'token', e.g. '1M token 上下文')",
+  },
+  {
+    regex:
+      /(?<![数几上近逾超\d零一二两三四五六七八九十百千万亿点])(?:万亿|千亿|百亿|十亿|亿|百万|十万)\s*(?:(?:余|多)\s*)?(?:(?:级|个)\s*)?(?:[Tt]okens?|上下文|窗口|最大输出|输出长度|输入长度|输出上限|输入上限)/g,
+    label:
+      "Chinese-scaled token or context count (use Arabic digits + K/M/B/T + 'token', e.g. '1M token')",
+  },
+  {
+    regex:
+      /(?<![零一二两三四五六七八九十百千万亿第数几上近逾超])(?:[一二两三四五六七八九]千(?:零?[一二三四五六七八九]?百)?(?:零?[一二三四五六七八九]?十)?[一二三四五六七八九]?|[一二两三四五六七八九]百(?:零?[一二三四五六七八九]?十)?[一二三四五六七八九]?|[二三四五六七八九]十[一二三四五六七八九]?|十[一二三四五六七八九])(?:余|多)?(?:种|个|项|类|门|层|道|张|部|名|位|维|倍|步|次|帧|秒|分钟|小时|天|页|行|专家|语言|语种|模态|任务|场景|领域|基准|维度|通道|像素|线|代|集|篇|句|词|字符|样本|实例|工具|插件|平台|国家|地区|行业|学科|类别|标签|电极|关节|视角|镜头|乐器|音色|声道|说话人|分辨率)(?!分之一|进制|面体)/g,
+    label: "Chinese-spelled technical count >= 10 (use Arabic digits, e.g. '24 层', '14 种语言')",
+  },
+];
+
+/**
+ * Detect machine-translated Chinese numerals, dates, token nouns, and technical units
+ * in `zh-CN` descriptions so copy aligns with the canonical Arabic-numeral & English-unit style.
+ */
+export function findZhTranslatedNumeralIssues(text: string): ZhTranslatedNumeralMatch[] {
+  const matches: ZhTranslatedNumeralMatch[] = [];
+
+  // Check LLM '令牌' while allowing genuine auth/security/API tokens.
+  for (const m of text.matchAll(/令牌/g)) {
+    const idx = m.index ?? 0;
+    const prefix = text.slice(Math.max(0, idx - 16), idx);
+    const suffix = text.slice(idx + m[0].length, idx + m[0].length + 8);
+    if (!AUTH_LINGPAI_PREFIX_RE.test(prefix) && !AUTH_LINGPAI_SUFFIX_RE.test(suffix)) {
+      matches.push({
+        matched: m[0],
+        label:
+          "machine-translated LLM token noun ('令牌' -> use 'token'; auth/security tokens like '访问令牌' are allowed)",
+      });
+      break;
+    }
+  }
+
+  for (const rule of ZH_TRANSLATED_NUMERAL_RULES) {
+    rule.regex.lastIndex = 0;
+    const m = rule.regex.exec(text);
+    if (m) {
+      matches.push({ matched: m[0], label: rule.label });
+    }
+  }
+
+  return matches;
+}
+
 /**
  * Compute the deterministic SHA-256 fingerprint for a set of JSON Pointer `factPaths`
  * against an entity document (Spec §7.2, T21).
@@ -235,6 +339,24 @@ export function validateEntityDescription(options: DescriptionAuditOptions): Rul
             fix: "Remove ephemeral/hype wording (or record an explicit warningOverride if legitimately quoted).",
           }),
         );
+      }
+    }
+
+    if (locale === "zh-CN") {
+      for (const hit of findZhTranslatedNumeralIssues(trimmed)) {
+        if (!isTermOverridden(hit.matched, overrides)) {
+          diagnostics.push(
+            makeDiagnostic({
+              ruleId: "DESC_ZH_TRANSLATED_NUMERAL",
+              severity: "error",
+              file: options.file,
+              raw: options.raw,
+              pointer,
+              message: `Description 'zh-CN' on '${options.entityId}' contains forbidden ${hit.label}: '${hit.matched}'.`,
+              fix: "Use Arabic numerals, standard English units (M/B/T, K/M token, kHz, fps, GB/MB, ms, 4-bit), and 'token' instead of machine-translated Chinese numerals/units.",
+            }),
+          );
+        }
       }
     }
 

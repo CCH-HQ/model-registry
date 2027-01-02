@@ -56,7 +56,7 @@
     "open_weights": true
   },
   "description": {
-    "zh-CN": "Nemotron-Labs-TwoTower-30B-A3B-Base 是英伟达 Nemotron Labs 推出的开放权重分块自回归扩散基座，主打高吞吐并行生成研究。它基于 Nemotron-3-Nano-30B-A3B 混合 Mamba-2 与 MoE 主干，将上下文编码与迭代去噪解耦为双塔：冻结 30B 上下文塔维护因果状态，经约 2.1T 词元适配的 30B 扩散塔通过块内双向注意力并行细化文本。BF16 权重含双塔约 60B 参数，支持 256K 窗口与 128K 输入输出，按 OpenMDW-1.1 开放。",
+    "zh-CN": "Nemotron-Labs-TwoTower-30B-A3B-Base 是英伟达 Nemotron Labs 推出的开放权重分块自回归扩散基座，主打高吞吐并行生成研究。它基于 Nemotron-3-Nano-30B-A3B 混合 Mamba-2 与 MoE 主干，将上下文编码与迭代去噪解耦为双塔：冻结 30B 上下文塔维护因果状态，经约 2.1T token 适配的 30B 扩散塔通过块内双向注意力并行细化文本。BF16 权重含双塔约 60B 参数，支持 256K 窗口与 128K 输入输出，按 OpenMDW-1.1 开放。",
     "en": "Nemotron-Labs-TwoTower-30B-A3B-Base is an open-weight, block-wise autoregressive diffusion base language model from NVIDIA's Nemotron Labs built for high-throughput parallel text generation and decoding research. Constructed from two 52-layer copies of the Nemotron-3-Nano-30B-A3B hybrid Mamba-2, attention, and MoE backbone, it decouples context representation from iterative denoising: a frozen 30B causal context tower maintains clean KV and Mamba-2 states while a trainable 30B mask-diffusion denoiser tower—adapted over roughly 2.1T tokens—refines masked token blocks in parallel through bidirectional block attention and context cross-attention. The BF16 checkpoint ships both towers (~60B total, 63,185,902,848 exact parameters) with 256K positional embeddings, 128K max input and output limits, and OpenMDW-1.1 licensing for downstream fine-tuning and confidence-unmasking parallel decoding experiments."
   },
   "descriptionBasis": {

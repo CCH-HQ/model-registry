@@ -1,0 +1,32 @@
+{
+  "changeId": "2027-01-02-zh-cn-numerals",
+  "subject": "model:nvidia/nemotron-labs-twotower-30b-a3b-base",
+  "subjectPath": "models/nvidia/nemotron-labs-twotower-30b-a3b-base/model.jsonc",
+  "revision": "2027-01-02-zh-cn-numerals",
+  "previousRevision": "2027-01-01.1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T10:20:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "maintainer:cch-hq-core",
+    "role": "maintainer",
+    "identity": "ding113"
+  },
+  "reason": "Normalize zh-CN description numerals, dates, token nouns, and technical units to canonical style.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/description/zh-CN",
+      "oldValue": "Nemotron-Labs-TwoTower-30B-A3B-Base 是英伟达 Nemotron Labs 推出的开放权重分块自回归扩散基座，主打高吞吐并行生成研究。它基于 Nemotron-3-Nano-30B-A3B 混合 Mamba-2 与 MoE 主干，将上下文编码与迭代去噪解耦为双塔：冻结 30B 上下文塔维护因果状态，经约 2.1T 词元适配的 30B 扩散塔通过块内双向注意力并行细化文本。BF16 权重含双塔约 60B 参数，支持 256K 窗口与 128K 输入输出，按 OpenMDW-1.1 开放。",
+      "newValue": "Nemotron-Labs-TwoTower-30B-A3B-Base 是英伟达 Nemotron Labs 推出的开放权重分块自回归扩散基座，主打高吞吐并行生成研究。它基于 Nemotron-3-Nano-30B-A3B 混合 Mamba-2 与 MoE 主干，将上下文编码与迭代去噪解耦为双塔：冻结 30B 上下文塔维护因果状态，经约 2.1T token 适配的 30B 扩散塔通过块内双向注意力并行细化文本。BF16 权重含双塔约 60B 参数，支持 256K 窗口与 128K 输入输出，按 OpenMDW-1.1 开放。"
+    }
+  ],
+  "sources": [
+    "source:nvidia/hf-nemotron-labs-twotower-30b-a3b-base",
+    "source:nvidia/arxiv-nemotron-labs-twotower"
+  ]
+}

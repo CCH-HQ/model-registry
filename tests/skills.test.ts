@@ -725,6 +725,7 @@ describe("skill scripts execution on good and bad examples", () => {
     expect(badDesc.output).toContain("DESC_BANNED_BENCHMARK");
     expect(badDesc.output).toContain("DESC_BANNED_AVAILABILITY");
     expect(badDesc.output).toContain("DESC_BANNED_SUPERLATIVE");
+    expect(badDesc.output).toContain("DESC_ZH_TRANSLATED_NUMERAL");
     expect(badDesc.output).toContain("DESC_BASIS_DRIFT");
   }, 120_000);
 

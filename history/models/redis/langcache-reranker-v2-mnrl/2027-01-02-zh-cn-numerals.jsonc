@@ -1,0 +1,31 @@
+{
+  "changeId": "2027-01-02-zh-cn-numerals",
+  "subject": "model:redis/langcache-reranker-v2-mnrl",
+  "subjectPath": "models/redis/langcache-reranker-v2-mnrl/model.jsonc",
+  "revision": "2027-01-02-zh-cn-numerals",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T10:20:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "maintainer:cch-hq-core",
+    "role": "maintainer",
+    "identity": "ding113"
+  },
+  "reason": "Normalize zh-CN description numerals, dates, token nouns, and technical units to canonical style.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/description/zh-CN",
+      "oldValue": "Redis 发布的第二代语义缓存交叉编码重排模型，保持约 1.50 亿参数的 ModernBERT 主干与 8,192 词元上下文容量，训练目标由二元交叉熵切换为多负样本排序损失（MNRL）。通过批次内多难负例对比优化排序区分度，模型在候选缓存集合重排与语义匹配阈值校准中提供更稳定的相关度排序，以 Apache-2.0 开源协议开放完整权重供生产级检索系统使用。",
+      "newValue": "Redis 发布的第二代语义缓存交叉编码重排模型，保持约 150M 参数的 ModernBERT 主干与 8,192 token 上下文容量，训练目标由二元交叉熵切换为多负样本排序损失（MNRL）。通过批次内多难负例对比优化排序区分度，模型在候选缓存集合重排与语义匹配阈值校准中提供更稳定的相关度排序，以 Apache-2.0 开源协议开放完整权重供生产级检索系统使用。"
+    }
+  ],
+  "sources": [
+    "source:redis/hf-langcache-reranker-v2"
+  ]
+}

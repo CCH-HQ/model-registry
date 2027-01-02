@@ -1,0 +1,33 @@
+{
+  "changeId": "2027-01-02-zh-cn-numerals",
+  "subject": "model:pinecone/pinecone-rerank-v0",
+  "subjectPath": "models/pinecone/pinecone-rerank-v0/model.jsonc",
+  "revision": "2027-01-02-zh-cn-numerals",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T10:20:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "maintainer:cch-hq-core",
+    "role": "maintainer",
+    "identity": "ding113"
+  },
+  "reason": "Normalize zh-CN description numerals, dates, token nouns, and technical units to canonical style.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/description/zh-CN",
+      "oldValue": "Pinecone Rerank v0 是 Pinecone 于 2024 年 12 月发布的第一方搜索重排序模型，面向检索增强生成管线的二阶段相关性精排。该模型针对每个查询与候选文档对输出零到一区间的相关性分值，每组查询文档对最大上下文窗口为 512 个词元，单次请求最多重排 100 篇文档，并支持通过参数控制超长文本尾部截断或报错返回。该模型通过 Pinecone Inference 独立接口及索引集成重排提供服务，官方已将其标记为弃用并建议新项目迁移至其他托管重排模型。",
+      "newValue": "Pinecone Rerank v0 是 Pinecone 于 2024 年 12 月发布的第一方搜索重排序模型，面向检索增强生成管线的二阶段相关性精排。该模型针对每个查询与候选文档对输出零到一区间的相关性分值，每组查询文档对最大上下文窗口为 512 个 token，单次请求最多重排 100 篇文档，并支持通过参数控制超长文本尾部截断或报错返回。该模型通过 Pinecone Inference 独立接口及索引集成重排提供服务，官方已将其标记为弃用并建议新项目迁移至其他托管重排模型。"
+    }
+  ],
+  "sources": [
+    "source:pinecone/model-rerank-v0",
+    "source:pinecone/blog-cascading-retrieval",
+    "source:pinecone/models-overview"
+  ]
+}

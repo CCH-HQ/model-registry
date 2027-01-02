@@ -1,0 +1,33 @@
+{
+  "changeId": "2027-01-02-zh-cn-numerals",
+  "subject": "model:apple/dstreamer",
+  "subjectPath": "models/apple/dstreamer/model.jsonc",
+  "revision": "2027-01-02-zh-cn-numerals",
+  "previousRevision": "2026-12-30.1",
+  "changeKind": "correction",
+  "effective": {
+    "kind": "observed_snapshot",
+    "observedOn": "2027-01-02"
+  },
+  "recordedAt": "2027-01-02T10:20:00Z",
+  "observedAt": "2027-01-02",
+  "actor": {
+    "id": "maintainer:cch-hq-core",
+    "role": "maintainer",
+    "identity": "ding113"
+  },
+  "reason": "Normalize zh-CN description numerals, dates, token nouns, and technical units to canonical style.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/description/zh-CN",
+      "oldValue": "DStreamer 是 Apple 于 2026 年 12 月按 Apple AMLR 许可公开的无损扩散推测解码草稿适配器模型（被 ICLR 2027 录用），以 Qwen3-4B 为目标模型构建。其轻量级适配器直接读取目标模型自身的 KV 缓存并在单次前向中并行起草整段词元窗口，无需额外维护草稿 KV 缓存，同时严格保证输出与目标模型自回归解码分布完全一致；该设计结合扩散初始化、一致性蒸馏与接收率对齐强化学习，显著提升 vLLM 高并发服务吞吐与在线 RLVR 训练速度。",
+      "newValue": "DStreamer 是 Apple 于 2026 年 12 月按 Apple AMLR 许可公开的无损扩散推测解码草稿适配器模型（被 ICLR 2027 录用），以 Qwen3-4B 为目标模型构建。其轻量级适配器直接读取目标模型自身的 KV 缓存并在单次前向中并行起草整段 token 窗口，无需额外维护草稿 KV 缓存，同时严格保证输出与目标模型自回归解码分布完全一致；该设计结合扩散初始化、一致性蒸馏与接收率对齐强化学习，显著提升 vLLM 高并发服务吞吐与在线 RLVR 训练速度。"
+    }
+  ],
+  "sources": [
+    "source:apple/hf-dstreamer",
+    "source:apple/paper-dstreamer",
+    "source:apple/gh-dstreamer"
+  ]
+}

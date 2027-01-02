@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { findZhTranslatedNumeralIssues } from "../rules/descriptions.ts";
 import {
   applySetPatch,
   checkSourceAuthority,
@@ -33,6 +34,7 @@ import {
   validateCatalog,
   validateCombinations,
   validateDescriptions,
+  validateEntityDescription,
   validateHistory,
   validatePointerAuthority,
   validatePricing,
@@ -1321,6 +1323,157 @@ describe("7. Bilingual description discipline & descriptionBasis SHA-256 drift (
     expect(diags.some((d) => d.ruleId === "DESC_BANNED_PRICE")).toBe(true);
     expect(diags.some((d) => d.ruleId === "DESC_BANNED_BENCHMARK")).toBe(true);
     expect(diags.some((d) => d.ruleId === "DESC_BANNED_AVAILABILITY")).toBe(true);
+  });
+
+  test("DESC_ZH_TRANSLATED_NUMERAL rejects machine-translated Chinese numerals/units/tokens and allows canonical zh-CN copy & auth tokens", () => {
+    const validCases = [
+      "该模型知识截止时间更新至 2026 年 6 月，支持 1M token 上下文与 128K 输出上限，总参数量约 220B、单 token 激活约 12B，支持 48kHz 音频、30fps 视频与 4-bit 量化，适用于 3D 建模与多语言任务。",
+      "该平台通过访问令牌、API 令牌、身份令牌、Bearer 令牌、OAuth 令牌、会话令牌与统一令牌鉴权完成认证，提供 24GB 显存加速与 10ms 低延迟推理。",
+      "模型以 19 世纪数学家命名，支持统一架构、一体化部署、零样本推理、少样本适配、单步生成、双向编码、第一代与第二代演进、低比特量化、三维重建、十六进制解析、二十面体网格与三位整数答案。",
+      "在数十万亿 token 语料上完成预训练，覆盖数十亿参数乃至上百亿参数模型家族，首字节响应延迟低至数十毫秒至数百毫秒，一点一滴积累并打通两点一线与三点一线工作流。",
+    ];
+    for (const [idx, zh] of validCases.entries()) {
+      const diags = validateEntityDescription({
+        entityId: `model:acme/valid-${idx}`,
+        file: `models/acme/valid-${idx}/model.jsonc`,
+        raw: "{}",
+        entityData: {},
+        description: {
+          "zh-CN": zh,
+          en: "Canonical English description for unit testing Arabic numerals and standard units.",
+        },
+        isFormalModel: false,
+      });
+      expect(
+        diags.filter((d) => d.ruleId === "DESC_ZH_TRANSLATED_NUMERAL"),
+        `valid case #${idx} must have 0 DESC_ZH_TRANSLATED_NUMERAL errors`,
+      ).toEqual([]);
+    }
+
+    const invalidCases: Array<{ name: string; zh: string; expectedSubstring: string }> = [
+      {
+        name: "词元",
+        zh: "该模型支持 128K 词元上下文窗口。",
+        expectedSubstring: "词元",
+      },
+      {
+        name: "LLM 令牌",
+        zh: "该模型支持 128K 输入令牌与视觉令牌处理。",
+        expectedSubstring: "令牌",
+      },
+      {
+        name: "LLM billing 统一令牌池",
+        zh: "该服务按统一令牌池与统一令牌单价结算。",
+        expectedSubstring: "令牌",
+      },
+      {
+        name: "Chinese-spelled year",
+        zh: "该模型于二〇二六年发布并开源权重。",
+        expectedSubstring: "二〇二六年",
+      },
+      {
+        name: "Chinese-spelled date",
+        zh: "该模型知识截止至 2025年十一月二十日。",
+        expectedSubstring: "2025年十一月二十日",
+      },
+      {
+        name: "Chinese-spelled month",
+        zh: "该模型知识截止至 2026 年三月。",
+        expectedSubstring: "2026 年三月",
+      },
+      {
+        name: "Chinese-spelled percentage",
+        zh: "在复杂工作流中压缩率可达百分之九十五。",
+        expectedSubstring: "百分之九十五",
+      },
+      {
+        name: "Chinese-spelled decimal",
+        zh: "该数据集包含五点四小时双语语音标注。",
+        expectedSubstring: "五点四",
+      },
+      {
+        name: "Chinese-translated Hz/fps/bytes/bit units",
+        zh: "支持四十八千赫兹音频、30 帧每秒视频、二十四吉字节显存与四比特量化。",
+        expectedSubstring: "千赫兹",
+      },
+      {
+        name: "Chinese-scaled parameters (Arabic)",
+        zh: "该模型总计包含 700 亿参数并开放权重。",
+        expectedSubstring: "700 亿参数",
+      },
+      {
+        name: "Chinese-scaled parameters (spelled-out)",
+        zh: "该模型采用二十三点九亿参数与百亿级参数架构。",
+        expectedSubstring: "二十三点九亿参数",
+      },
+      {
+        name: "Chinese-scaled token/context count",
+        zh: "该模型支持 12.8 万上下文与 15 万亿 token 语料预训练。",
+        expectedSubstring: "12.8 万上下文",
+      },
+      {
+        name: "Chinese-spelled technical count >= 10",
+        zh: "模型采用二十四层编码器并覆盖十四种语言。",
+        expectedSubstring: "二十四层",
+      },
+    ];
+
+    for (const tc of invalidCases) {
+      const diags = validateEntityDescription({
+        entityId: "model:acme/bad-zh",
+        file: "models/acme/bad-zh/model.jsonc",
+        raw: "{}",
+        entityData: {},
+        description: {
+          "zh-CN": tc.zh,
+          en: "English description for testing Chinese numeral lint rules.",
+        },
+        isFormalModel: false,
+      });
+      const hits = diags.filter((d) => d.ruleId === "DESC_ZH_TRANSLATED_NUMERAL");
+      expect(hits.length, `expected DESC_ZH_TRANSLATED_NUMERAL for ${tc.name}`).toBeGreaterThan(0);
+      expect(hits[0]?.severity).toBe("error");
+      expect(hits.some((h) => h.message.includes(tc.expectedSubstring))).toBe(true);
+    }
+
+    // warningOverrides suppresses a specific matched term cleanly
+    const overridden = validateEntityDescription({
+      entityId: "model:acme/overridden",
+      file: "models/acme/overridden/model.jsonc",
+      raw: "{}",
+      entityData: {},
+      description: {
+        "zh-CN": "该评测集引用了专有名词词元示例。",
+        en: "Benchmark referencing an explicitly overridden term.",
+      },
+      descriptionBasis: {
+        "zh-CN": {
+          factPaths: [],
+          factFingerprint: computeFactFingerprint({}, []),
+          warningOverrides: [{ term: "词元", context: "Quoted proper term" }],
+        },
+        en: {
+          factPaths: [],
+          factFingerprint: computeFactFingerprint({}, []),
+        },
+      },
+      isFormalModel: false,
+    });
+    expect(overridden.filter((d) => d.ruleId === "DESC_ZH_TRANSLATED_NUMERAL")).toEqual([]);
+
+    // ReDoS regression: adversarial long runs of Chinese numerals, digits, or whitespace stay O(N)
+    const redosInputs = [
+      `${"一".repeat(20_000)}X`,
+      `${"1".repeat(20_000)}X`,
+      `100 亿${" ".repeat(20_000)}X`,
+      `10 万${" ".repeat(20_000)}X`,
+      `百万${" ".repeat(20_000)}X`,
+    ];
+    const redosStart = performance.now();
+    for (const input of redosInputs) {
+      expect(findZhTranslatedNumeralIssues(input)).toEqual([]);
+    }
+    expect(performance.now() - redosStart).toBeLessThan(200);
   });
 });
 

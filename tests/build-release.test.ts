@@ -170,7 +170,7 @@ function createSyntheticUnpricedFixture(): string {
     },
     description: {
       "zh-CN":
-        "GPT-5 是 OpenAI 于 2026 年 8 月 1 日正式发布的 GPT 系列通用与推理旗舰模型，承接上一代通用模型定位并面向生产级软件开发、复杂文档分析与多模态理解场景。该闭源模型支持 40 万上下文窗口与最高 128K 输出上限，兼容文本与图像输入，适合长链路任务编排、结构化工具调用与高可靠企业级自动化工作流。",
+        "GPT-5 是 OpenAI 于 2026 年 8 月 1 日正式发布的 GPT 系列通用与推理旗舰模型，承接上一代通用模型定位并面向生产级软件开发、复杂文档分析与多模态理解场景。该闭源模型支持 400K token 上下文窗口与最高 128K 输出上限，兼容文本与图像输入，适合长链路任务编排、结构化工具调用与高可靠企业级自动化工作流。",
       en: "GPT-5 is OpenAI's general-purpose flagship reasoning model in the GPT family, released on August 1, 2026 as the production successor for software engineering, complex document synthesis, and multimodal analysis. Offered as a proprietary model with a 400,000-token context window and 128,000-token maximum output limit, it accepts text and image inputs while focusing on reliable multi-step problem solving, structured tool use, and sustained enterprise automation workflows.",
     },
     sources: ["source:openai/gpt-5-pricing"],
