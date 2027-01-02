@@ -1,0 +1,107 @@
+{
+  "name": "SANA-WM",
+  "family": "family:efficient-large-model/sana",
+  "publisher": "org:efficient-large-model/efficient-large-model",
+  "revision": "2027-01-02.1",
+  "tasks": [
+    "world-simulation",
+    "video-generation"
+  ],
+  "positioning": [
+    "open-weights",
+    "fast",
+    "specialized"
+  ],
+  "stage": "open_weights_only",
+  "release": {
+    "date": "2026-05-14",
+    "dateStatus": "confirmed",
+    "source": "source:efficient-large-model/arxiv-2605-15178",
+    "sourceKind": "benchmark_paper"
+  },
+  "architecture": {
+    "kind": "hybrid-linear-dit-world-model",
+    "openWeights": true,
+    "weightsUrl": "https://github.com/NVlabs/Sana",
+    "modelCardUrl": "https://arxiv.org/abs/2605.15178",
+    "parameters": {
+      "total": {
+        "raw": "2.6B",
+        "approximate": true
+      }
+    }
+  },
+  "modalities": {
+    "input": [
+      "image",
+      "text",
+      "structured-data"
+    ],
+    "output": [
+      "video"
+    ],
+    "ingestionPaths": {
+      "image": "native"
+    }
+  },
+  "features": {
+    "open_weights": true,
+    "vision": true
+  },
+  "description": {
+    "zh-CN": "SANA-WM 是 Efficient Large Model Lab 与 NVIDIA 研究团队于 2026 年 5 月发布的 2.6B 参数分钟级世界建模混合线性扩散 Transformer（Hybrid Linear DiT）模型。模型将帧级门控 DeltaNet 线性注意力与局部全注意力结合，配合双分支 6-DoF 相机位姿控制与两阶段长视频精修管线，可在单卡环境下持续生成 720p、60s 级交互式物理世界视频，大幅降低长时程世界模拟的计算与显存成本。",
+    "en": "SANA-WM is Efficient Large Model Lab and NVIDIA Research's May 2026 2.6B-parameter hybrid linear-attention diffusion Transformer designed for efficient minute-scale interactive world modeling. Combining frame-wise Gated DeltaNet linear attention with periodic softmax attention, dual-branch 6-DoF camera trajectory control, and a two-stage long-video refinement pipeline, SANA-WM generates high-fidelity 720p 60-second world rollouts on a single GPU while dramatically lowering spatiotemporal memory and compute overhead compared with dense attention video world models."
+  },
+  "descriptionBasis": {
+    "zh-CN": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:43cd19cbbbe754dae200fc081db4c700460f210b3dbd59d58e9c8cab507d8a0e",
+      "reviewedAt": "2027-01-02"
+    },
+    "en": {
+      "factPaths": [
+        "/name",
+        "/publisher",
+        "/positioning",
+        "/stage",
+        "/architecture",
+        "/modalities",
+        "/features"
+      ],
+      "revision": "2027-01-02.1",
+      "factFingerprint": "sha256:43cd19cbbbe754dae200fc081db4c700460f210b3dbd59d58e9c8cab507d8a0e",
+      "reviewedAt": "2027-01-02"
+    }
+  },
+  "docsUrl": "https://github.com/NVlabs/Sana",
+  "tags": [
+    "efficient-large-model",
+    "nvidia",
+    "sana",
+    "sana-wm",
+    "world-model",
+    "linear-attention",
+    "minute-scale",
+    "open-weights"
+  ],
+  "sources": [
+    "source:efficient-large-model/arxiv-2605-15178"
+  ],
+  "evidence": {
+    "/release/date": [
+      "source:efficient-large-model/arxiv-2605-15178"
+    ],
+    "/architecture/parameters/total": [
+      "source:efficient-large-model/arxiv-2605-15178"
+    ]
+  }
+}
